@@ -1,167 +1,88 @@
-From: "tioan" <tioan@dunwyn.xyz>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotenberg: 8.36.0 -> 8.40.0
-Date: Sat, 24 Oct 2026 17:32:42 +0000
-Message-ID: <578403.patch.cc0a23e4567a@nixpkgs.nixlore.dev>
-In-Reply-To: <578403@nixpkgs.nixlore.dev>
-References: <578403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gotenberg: use upstreams forked unoconv
+Date: Sat, 24 Oct 2026 17:32:58 +0000
+Message-ID: <578404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578403/commits/cc0a23e4567a949f024d02e3cb79852059379f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578404
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotenberg 8.37.0 pins unoconverter v0.5.0, which already contains the
-change from 5.patch and also drops the remaining LooseVersion call in
-the listener, so the patch goes away. 8.37.0 requires Go 1.27, and no
-longer exports telemetry to localhost when no OTEL_*_EXPORTER is set.
+Manual backport of #558211 to release-26.05.
 
-8.39.0 and 8.40.0 carry security fixes. 8.40.0 is the final release of
-Gotenberg 8.
+On 26.05, Gotenberg's `UNOCONVERTER_BIN_PATH` points at plain unoconv 0.9.0,
+but Gotenberg 8.34.0 passes flags that only its fork
+[gotenberg/unoconverter](https://github.com/gotenberg/unoconverter) knows. For
+example, when a client sends `updateIndexes=false`, Gotenberg adds
+`--disable-update-indexes`
+([libreoffice.go#L321-L323](https://github.com/gotenberg/gotenberg/blob/v8.34.0/pkg/modules/libreoffice/api/libreoffice.go#L321-L323)).
+unoconv 0.9.0 exits with status 255 on it and Gotenberg answers HTTP 500.
+paperless-ngx 3.x always sends `updateIndexes=false`, so with
+`services.paperless.configureTika = true` every office document
+(docx/xlsx/odt/...) fails to consume on 26.05.
 
-Also convert a document through LibreOffice in the NixOS test: it only
-checked /health so far, which is how the plain unoconv regression went
-unnoticed.
+Differences from the master commit:
+- unoconverter **0.3.0** instead of 0.4.0, because that is what Gotenberg
+  8.34.0's [build/Dockerfile](https://github.com/gotenberg/gotenberg/blob/v8.34.0/build/Dockerfile#L91)
+  pins (the version check from #558211 enforces this).
+- The distutils removal comes from the two upstream commits that went into
+  unoconverter v0.5.0
+  ([22c69ee](https://github.com/gotenberg/unoconverter/commit/22c69eef64fbefda9e56c49a95f518e2957bec0d),
+  [5940b20](https://github.com/gotenberg/unoconverter/commit/5940b20d7c225825e886bd21f8c6c79241b1c8aa))
+  via `fetchpatch` instead of `5.patch`. Both apply cleanly to 0.3.0, and the
+  second one also drops the `LooseVersion` call in `Listener.__init__`
+  (`unoconv --listener`), which `5.patch` leaves behind.
 
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.37.0
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.38.0
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.38.1
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.39.0
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.40.0
+I did not cherry-pick the 8.35.0/8.36.0 bumps from master because 8.35.0
+stops inheriting `HTTP_PROXY`/`HTTPS_PROXY` implicitly, which is a breaking
+change for a stable branch.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Testing, on x86_64-linux with this commit on top of nixos-26.05 (da6dc0e7,
+so that Chromium came from the cache):
+- `gotenberg` builds, including its test suite.
+- `nixosTests.gotenberg` with an additional LibreOffice conversion using
+  `updateIndexes=false` (the test change from #578403) passes. The same test
+  against unmodified release-26.05 fails with `exit status 255`.
+- The equivalent change as a local override fixed office document
+  consumption on a host running paperless-ngx 3.3.4.
+
+Disclosure: I used Claude Code (Claude Opus 5.5) to investigate the failure
+and draft this change and description; I reviewed both and tested the result.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/gotenberg.nix             |  9 ++++++
- pkgs/by-name/go/gotenberg/5.patch     | 41 ---------------------------
- pkgs/by-name/go/gotenberg/package.nix | 20 +++++--------
- 3 files changed, 16 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/by-name/go/gotenberg/5.patch
-
-diff --git a/nixos/tests/gotenberg.nix b/nixos/tests/gotenberg.nix
-index fc1cdc12bfd4..0c4278968407 100644
---- a/nixos/tests/gotenberg.nix
-+++ b/nixos/tests/gotenberg.nix
-@@ -22,5 +22,14 @@
- 
-     # Ensure healthcheck endpoint succeeds
-     machine.succeed("curl http://localhost:3000/health")
-+
-+    # Convert a document through LibreOffice; updateIndexes=false makes
-+    # Gotenberg pass a flag only its unoconv fork understands
-+    machine.succeed("echo hello > /tmp/test.txt")
-+    machine.succeed(
-+        "curl -sf -F files=@/tmp/test.txt -F updateIndexes=false"
-+        " -o /tmp/test.pdf http://localhost:3000/forms/libreoffice/convert"
-+    )
-+    machine.succeed("head -c 4 /tmp/test.pdf | grep -q '%PDF'")
-   '';
- }
-diff --git a/pkgs/by-name/go/gotenberg/5.patch b/pkgs/by-name/go/gotenberg/5.patch
-deleted file mode 100644
-index 8e6db3242adc..000000000000
---- a/pkgs/by-name/go/gotenberg/5.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From 4d74bc8e315c92cd6b2d51b246e37ed07fb92f69 Mon Sep 17 00:00:00 2001
--From: Sandro <sandro.jaeckel@gmail.com>
--Date: Mon, 31 Aug 2026 01:20:37 +0200
--Subject: [PATCH] Remove compatibility fixes for very old LO/OO.
--
--Based on https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch
-----
-- unoconv | 8 ++------
-- 1 file changed, 2 insertions(+), 6 deletions(-)
--
--diff --git a/unoconv b/unoconv
--index 40fb840..b95137a 100644
----- a/unoconv
--+++ b/unoconv
--@@ -16,7 +16,6 @@
-- 
-- from __future__ import print_function
-- 
---from distutils.version import LooseVersion
-- import getopt
-- import glob
-- import os
--@@ -873,10 +872,7 @@ class Convertor:
--             info(3, "Launching our own listener using %s." % office.binary)
--             try:
--                 product = self.svcmgr.createInstance("com.sun.star.configuration.ConfigurationProvider").createInstanceWithArguments("com.sun.star.configuration.ConfigurationAccess", UnoProps(nodepath="/org.openoffice.Setup/Product"))
---                if product.ooName not in ('LibreOffice', 'LOdev') or LooseVersion(product.ooSetupVersion) <= LooseVersion('3.3'):
---                    args = [office.binary, "-headless", "-invisible", "-nocrashreport", "-nodefault", "-nofirststartwizard", "-nologo", "-norestore", "-accept=%s" % op.connection]
---                else:
---                    args = [office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nofirststartwizard", "--nologo", "--norestore", "--accept=%s" % op.connection]
--+                args = [office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nofirststartwizard", "--nologo", "--norestore", "--accept=%s" % op.connection]
--                 if op.userProfile:
--                     args.append("-env:UserInstallation=file://" + realpath(op.userProfile))
--                 info(2, '%s listener arguments are %s.' % (product.ooName, args))
--@@ -1489,4 +1485,4 @@ if __name__ == '__main__':
--         main()
--     except KeyboardInterrupt:
--         die(6, 'Exiting on user request')
---    die(exitcode)
--\ No newline at end of file
--+    die(exitcode)
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index 4b047515d881..1e9e9ca1135f 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGo126Module,
-+  buildGo127Module,
-   chromium,
-   fetchFromGitHub,
-   libreoffice,
-@@ -25,21 +25,15 @@ let
- 
-   unoconverter = stdenvNoCC.mkDerivation (finalAttrs: {
-     pname = "unoconverter";
--    version = "0.4.0";
-+    version = "0.5.0";
- 
-     src = fetchFromGitHub {
-       owner = "gotenberg";
-       repo = "unoconverter";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-K3d/6jvj0Tt1e83hVTHZ0N7FzPgJsjxlUBS1nbp82zw=";
-+      hash = "sha256-YxhZjsT/NkuzacQsWxLy5CkM2OMoBrLPR89Njy3Iexg=";
-     };
- 
--    patches = [
--      # Remove compatibility fixes for very old LO/OO
--      # https://github.com/gotenberg/unoconverter/pull/5
--      ./5.patch
--    ];
--
-     postPatch = ''
-       substituteInPlace unoconv \
-         --replace-fail "#!/usr/bin/env python" "#!${libreoffice.unwrapped.python.interpreter}"
-@@ -67,9 +61,9 @@ let
-     };
-   });
- in
--buildGo126Module (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "gotenberg";
--  version = "8.36.0";
-+  version = "8.40.0";
- 
-   outputs = [
-     "out"
-@@ -80,10 +74,10 @@ buildGo126Module (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mIaTANaES3FilK5345FlaVBfwaPRmryV44AJkSgak4w=";
-+    hash = "sha256-51ylEbKMcLiKP4xZGZ7Nnl9dKiH58VqEEbp7ieSEL58=";
-   };
- 
--  vendorHash = "sha256-sU1yquAP63+/q102b7PkBY5hr/xlCOjS/AYDF4lp8OY=";
-+  vendorHash = "sha256-u31PCNvwFJagJWUZbaSVxHP4+K68jNMvW+hhAt9r0yQ=";
- 
-   postPatch = ''
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
+GitHub: https://github.com/NixOS/nixpkgs/pull/578404
+base-commit: 9010467672793828b37aef74fba3d31066e28816
