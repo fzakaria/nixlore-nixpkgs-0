@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.confight: modernize
-Date: Sat, 24 Oct 2026 10:39:55 +0000
-Message-ID: <578250.c6383212697@nixpkgs.nixlore.dev>
-In-Reply-To: <578250@nixpkgs.nixlore.dev>
-References: <578250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: drop
+Date: Sat, 24 Oct 2026 10:40:46 +0000
+Message-ID: <578188.c6383220404@nixpkgs.nixlore.dev>
+In-Reply-To: <578188@nixpkgs.nixlore.dev>
+References: <578188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578250#issuecomment-6383212697
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578188#issuecomment-6383220404
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Yeah, would be good to have a proper response or have it written out somewhere. I did a bit of digging in my old work, and we were similairly confused before ^^
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578250`
-Commit: `42079055b0a2292b12c524c16d5711ecb26518eb`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- lxd-image-server
-- python314Packages.confight
-- python313Packages.confight
+https://github.com/NixOS/nixpkgs/pull/402260#issuecomment-2833423546
