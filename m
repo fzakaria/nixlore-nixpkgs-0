@@ -1,43 +1,47 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: use cacert bundle instead of vendored CA bundle
-Date: Sat, 24 Oct 2026 22:30:56 +0000
-Message-ID: <578545.patch.751980922810@nixpkgs.nixlore.dev>
-In-Reply-To: <578545@nixpkgs.nixlore.dev>
-References: <578545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: enable support for darwin
+Date: Sat, 24 Oct 2026 22:31:23 +0000
+Message-ID: <578546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578545/commits/751980922810d8b1655aa86b3aca37a407d855c0
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/cu/cudatext/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/cu/cudatext/package.nix b/pkgs/by-name/cu/cudatext/package.nix
-index 5cda38bdde48..28034f533e72 100644
---- a/pkgs/by-name/cu/cudatext/package.nix
-+++ b/pkgs/by-name/cu/cudatext/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  cacert,
-   coreutils,
-   lazarus,
-   fpc,
-@@ -130,6 +131,11 @@ stdenv.mkDerivation (finalAttrs: {
-     fi
-   '') additionalLexers;
- 
-+  postFixup = ''
-+    rm $out/share/cudatext/py/sys/certifi/cacert.pem
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/cudatext/py/sys/certifi/cacert.pem
-+  '';
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578546
+base-commit: 40bf631a2dd99f3c1e35845cf83018b63ab4b7aa
