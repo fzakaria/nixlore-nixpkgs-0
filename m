@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.raven: use cacert bundle instead of vendored CA file
-Date: Sat, 24 Oct 2026 12:36:21 +0000
-Message-ID: <577134.c6384288394@nixpkgs.nixlore.dev>
-In-Reply-To: <577134@nixpkgs.nixlore.dev>
-References: <577134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.robot-descriptions: 3.2.0 -> 3.3.0
+Date: Sat, 24 Oct 2026 12:38:14 +0000
+Message-ID: <577176.c6384306092@nixpkgs.nixlore.dev>
+In-Reply-To: <577176@nixpkgs.nixlore.dev>
+References: <577176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577134#issuecomment-6384288394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577176#issuecomment-6384306092
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 577134`
-Commit: `d1ba4d092b353ee8717262e3f23ccbc8e917c765`
+Command: `nixpkgs-review pr 577176`
+Commit: `27222f53f575bd6a3dad11ae91f5ba4fd480285e`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 2 packages built:
 
-- python313Packages.raven
-- python314Packages.raven
-- kcc
+- python313Packages.robot-descriptions
+- python314Packages.robot-descriptions
