@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 72 -> 74
-Date: Sat, 24 Oct 2026 12:57:53 +0000
-Message-ID: <578296.merged.1792846673@nixpkgs.nixlore.dev>
-In-Reply-To: <578296@nixpkgs.nixlore.dev>
-References: <578296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: drop
+Date: Sat, 24 Oct 2026 12:58:40 +0000
+Message-ID: <578188.r5638326279@nixpkgs.nixlore.dev>
+In-Reply-To: <578188@nixpkgs.nixlore.dev>
+References: <578188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578296
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578188#pullrequestreview-5638326279
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b0d06318d7b370e8f987478dbb25a208fd4f28b.
+Approved.
+
+As much as I don't want to, I approve. I loved what this was going to be. Thanks for opening the PR.
+
+Reviewed-by: randoneering <randoneering@users.noreply.github.com>
