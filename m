@@ -1,47 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acltoolkit: update pname
-Date: Sat, 24 Oct 2026 09:32:42 +0000
-Message-ID: <578229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acltoolkit: update pname
+Date: Sat, 24 Oct 2026 09:32:43 +0000
+Message-ID: <578229.patch.26dfe8e40959@nixpkgs.nixlore.dev>
+In-Reply-To: <578229@nixpkgs.nixlore.dev>
+References: <578229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578229/commits/26dfe8e4095937f477b6a791f7918e7b45e58c3e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578229
-base-commit: 99daddf339ad511fa41bef74d8c66c3115da0d4a
+ pkgs/by-name/ac/acltoolkit/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acltoolkit/package.nix b/pkgs/by-name/ac/acltoolkit/package.nix
+index 835995193872..4a5e50eca0eb 100644
+--- a/pkgs/by-name/ac/acltoolkit/package.nix
++++ b/pkgs/by-name/ac/acltoolkit/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ python3Packages.buildPythonPackage (finalAttrs: {
+-  pname = "acltoolkit";
++  pname = "acltoolkit-ad";
+   version = "0.2.2-unstable-2023-02-03";
+   pyproject = true;
+ 
+@@ -17,10 +17,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
+     hash = "sha256-97cbkGyIkq2Pk1hydMcViXWoh+Ipi3m0YvEYiaV4zcM=";
+   };
+ 
+-  postPatch = ''
+-    # Ignore pinned versions
+-    sed -i -e "s/==[0-9.]*//" setup.py
+-  '';
++  pythonRelaxDeps = true;
+ 
+   build-system = with python3Packages; [ setuptools ];
+ 
