@@ -1,42 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pylutron-caseta: 0.29.0 -> 0.30.1
-Date: Sat, 24 Oct 2026 22:38:20 +0000
-Message-ID: <578549.patch.f65361706a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: 2026.10.3 -> 2026.10.4
+Date: Sat, 24 Oct 2026 22:38:21 +0000
+Message-ID: <578549.patch.2071aa6c68fb@nixpkgs.nixlore.dev>
 In-Reply-To: <578549@nixpkgs.nixlore.dev>
 References: <578549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578549/commits/f65361706a5cf6b528d0c5eeb398a51862a3390b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578549/commits/2071aa6c68fb515a726eaded0da700f244e5f8f7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gurumitts/pylutron-caseta/compare/v0.29.0...v0.30.1
+Diff: https://github.com/home-assistant/core/compare/2026.10.3...2026.10.4
 
-Changelog: https://github.com/gurumitts/pylutron-caseta/blob/v0.30.1/CHANGELOG.md
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.10.4
 ---
- pkgs/development/python-modules/pylutron-caseta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
-index 34fd2777f6ba..49f6d0d40dc0 100644
---- a/pkgs/development/python-modules/pylutron-caseta/default.nix
-+++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5b197e726d59..fb0dac5d7901 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage (finalAttrs: {
-   pname = "pylutron-caseta";
--  version = "0.29.0";
-+  version = "0.30.1";
-   pyproject = true;
+ {
+-  version = "2026.10.3";
++  version = "2026.10.4";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3c4422c4b937..77afb3539a51 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -152,7 +152,7 @@ let
+   extraBuildInputs = extraPackages python3Packages;
  
-   src = fetchFromGitHub {
-     owner = "gurumitts";
-     repo = "pylutron-caseta";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YGdx/WQLM7Dglo4FSEr+QJDKTf7Dyn8V3qSFWNlEu00=";
-+    hash = "sha256-pc1GzW0sMhR3B3DOWbkDinD+stGUgloR+xWaaEB8M0E=";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2026.10.3";
++  hassVersion = "2026.10.4";
+ 
+ in
+ python3Packages.buildPythonApplication rec {
+@@ -173,13 +173,13 @@ python3Packages.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-VZeBOPp1K737SffYJkIhv9h8ZqmytD4XEs1uPSXk2A0=";
++    hash = "sha256-RMjpLX8zFslvCkR6jYeinBpbKKYdiC+gdff90S4Dz4w=";
    };
  
-   build-system = [ hatchling ];
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-OP9uuqIuoBLEJ9OhNJqUTLOy59VzPAssZ7Dm7jpiJQ0=";
++    hash = "sha256-hBD+y0NKuUs/dyTNgFhAUPDO64VsFu5wICwkA31iI4o=";
+   };
+ 
+   build-system = with python3Packages; [
