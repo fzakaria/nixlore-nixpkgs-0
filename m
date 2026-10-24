@@ -1,49 +1,44 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Subhrajyoti Sen" <subhrajyoti12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotlin-native: 2.2.21 -> 2.4.21
-Date: Sat, 24 Oct 2026 21:26:57 +0000
-Message-ID: <578507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotlin-native: 2.2.21 -> 2.4.21
+Date: Sat, 24 Oct 2026 21:26:58 +0000
+Message-ID: <578507.patch.aaccb61c1879@nixpkgs.nixlore.dev>
+In-Reply-To: <578507@nixpkgs.nixlore.dev>
+References: <578507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578507/commits/aaccb61c18799288d355ab114ee65705453518f1
 X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JetBrains/kotlin/releases/tag/v2.4.21
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578507
-base-commit: 93a2b89e821d49f7ae7ce047153140dcef569e46
+ pkgs/by-name/ko/kotlin-native/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ko/kotlin-native/package.nix b/pkgs/by-name/ko/kotlin-native/package.nix
+index ea5ea5368aec..a1fb48d4a85c 100644
+--- a/pkgs/by-name/ko/kotlin-native/package.nix
++++ b/pkgs/by-name/ko/kotlin-native/package.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kotlin-native";
+-  version = "2.2.21";
++  version = "2.4.21";
+ 
+   src =
+     let
+@@ -26,9 +26,9 @@ stdenv.mkDerivation rec {
+       getHash =
+         arch:
+         {
+-          "macos-aarch64" = "sha256-UnDl9wj/7RXrEaApuAaLczIfz0lscQPf+pCeSdJxJeY=";
+-          "macos-x86_64" = "sha256-mmsBQrx0yKqvvhnD8CU+oxqhWsOT1RzvzSniN3CeG7g=";
+-          "linux-x86_64" = "sha256-oTW6qe+SklxcKu8gwc8DZzTKj+L65duYYXO+uWp6gfg=";
++          "macos-aarch64" = "sha256-v07bUm2R4X0IYhAvaSUFJdeI55AR+GwsZDYnSa3yYK4=";
++          "macos-x86_64" = "sha256-dBeZ8WOtJA9/5U+uUzRJDFqKj8qbnp05SV20l7Txdjw=";
++          "linux-x86_64" = "sha256-STXYyNqQotKo/1HafSwmTA1gJuHTWo8WniGNkgmWVng=";
+         }
+         .${arch};
+     in
