@@ -1,59 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyfibaro: 0.8.4 -> 0.8.5
-Date: Sat, 24 Oct 2026 20:09:43 +0000
-Message-ID: <578456.c6388971170@nixpkgs.nixlore.dev>
-In-Reply-To: <578456@nixpkgs.nixlore.dev>
-References: <578456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avro-cpp: 1.12.0 -> 1.12.2
+Date: Sat, 24 Oct 2026 20:14:36 +0000
+Message-ID: <578484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578456#issuecomment-6388971170
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578484
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+[![](https://hydra-banner.harinn.dev/build/349636236)](https://hydra.nixos.org/build/349636236)
 
-Command: `nixpkgs-review pr 578456`
-Commit: [`b7c16f88fc52c87a8e097d7152f392e0d8ff02a8`](https://github.com/NixOS/nixpkgs/commit/b7c16f88fc52c87a8e097d7152f392e0d8ff02a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7c16f88fc52c87a8e097d7152f392e0d8ff02a8..pull/578456/head))
-Merge: [`0ceea94099ca91f5e192ef3789dcf760d19ef694`](https://github.com/NixOS/nixpkgs/commit/0ceea94099ca91f5e192ef3789dcf760d19ef694)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40128206277/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- python313Packages.pyfibaro
-- python314Packages.pyfibaro
-- python313Packages.nrgkick-api
-- python314Packages.nrgkick-api
-- tests.home-assistant-components.nrgkick
-- tests.home-assistant-components.fibaro
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- python313Packages.pyfibaro
-- python314Packages.pyfibaro
-- python314Packages.nrgkick-api
-- python313Packages.nrgkick-api
-- tests.home-assistant-components.fibaro
-- tests.home-assistant-components.nrgkick
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.nrgkick-api
-- python313Packages.pyfibaro
-- python314Packages.nrgkick-api
-- python314Packages.pyfibaro
+GitHub: https://github.com/NixOS/nixpkgs/pull/578484
+base-commit: 2a9edc5db4cc06c3b32cd72d50e8e46647f0df43
