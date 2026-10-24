@@ -1,15 +1,15 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buzz-agent, buzz-dev-mcp, git-credential-nostr, git-sign-nostr, buzz-acp, buzz-backend-kubernetes: init at 0.5.28
-Date: Fri, 23 Oct 2026 23:43:55 +0000
-Message-ID: <570552.closed.1792799035@nixpkgs.nixlore.dev>
-In-Reply-To: <570552@nixpkgs.nixlore.dev>
-References: <570552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: use Lua 5.5
+Date: Sat, 24 Oct 2026 04:25:54 +0000
+Message-ID: <570529.merged.1792815954@nixpkgs.nixlore.dev>
+In-Reply-To: <570529@nixpkgs.nixlore.dev>
+References: <570529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570552
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570529
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ad7baa3a82c03c0e45f354bce8b6f2f393ccaf7e.
