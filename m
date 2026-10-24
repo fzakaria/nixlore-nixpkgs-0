@@ -1,17 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uu-grep: init at 0.2.0
-Date: Sat, 24 Oct 2026 19:55:56 +0000
-Message-ID: <578261.rc4368324903@nixpkgs.nixlore.dev>
-In-Reply-To: <578261.patch.526969d5640c@nixpkgs.nixlore.dev>
-References: <578261@nixpkgs.nixlore.dev> <578261.patch.526969d5640c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nrgkick-api: 1.7.1 -> 1.8.1
+Date: Sat, 24 Oct 2026 19:57:04 +0000
+Message-ID: <578465.c6388843137@nixpkgs.nixlore.dev>
+In-Reply-To: <578465@nixpkgs.nixlore.dev>
+References: <578465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578261#discussion_r4368324903
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578465#issuecomment-6388843137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uu/uu-grep/package.nix b/pkgs/by-name/uu/uu-grep/package.nix
+## `nixpkgs-review` result
 
-Consider adding an update script.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578465`
+Commit: `8df3e596ae3d0aee3b8e81da3f7a2f6275ad39e9`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.nrgkick-api
+- python313Packages.nrgkick-api
+- tests.home-assistant-components.nrgkick
