@@ -1,34 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aetcd: fix postPatch
-Date: Sat, 24 Oct 2026 09:19:53 +0000
-Message-ID: <578222.patch.a0d2dd70a5f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aetcd: migrate to finalAttrs
+Date: Sat, 24 Oct 2026 09:19:54 +0000
+Message-ID: <578222.patch.0b03c90cb151@nixpkgs.nixlore.dev>
 In-Reply-To: <578222@nixpkgs.nixlore.dev>
 References: <578222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578222/commits/a0d2dd70a5f6834547a1c6930a54ba3183e0d3f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578222/commits/0b03c90cb151b57487a1cd6749e5ebb0c99a7812
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aetcd/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aetcd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aetcd/default.nix b/pkgs/development/python-modules/aetcd/default.nix
-index 33480a7b428c..e54161cbd2d9 100644
+index e54161cbd2d9..7dbf294d9613 100644
 --- a/pkgs/development/python-modules/aetcd/default.nix
 +++ b/pkgs/development/python-modules/aetcd/default.nix
-@@ -25,8 +25,9 @@ buildPythonPackage rec {
+@@ -12,7 +12,7 @@
+   setuptools-scm,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aetcd";
+   version = "1.0.0";
+   pyproject = true;
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "martyanov";
+     repo = "aetcd";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-wGs1YG/7gCVMd6iS2RLoMBVJ93aO3dAG1x6/rrhK+C0=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "setuptools_scm==6.3.2" "setuptools_scm"
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==82.0.1" "setuptools" \
-+      --replace-fail "setuptools-scm[toml]==10.0.5" "setuptools_scm"
-   '';
- 
-   pythonRelaxDeps = [ "protobuf" ];
+@@ -59,8 +59,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python asyncio-based client for etcd";
+     homepage = "https://github.com/martyanov/aetcd";
+-    changelog = "https://github.com/martyanov/aetcd/blob/${src.tag}/docs/changelog.rst";
++    changelog = "https://github.com/martyanov/aetcd/blob/${finalAttrs.src.tag}/docs/changelog.rst";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
