@@ -1,32 +1,17 @@
-From: "zimward" <zimward@zimward.moe>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltspice: fix source hash
-Date: Sat, 24 Oct 2026 16:59:02 +0000
-Message-ID: <578388.patch.9e831b95dc57@nixpkgs.nixlore.dev>
-In-Reply-To: <578388@nixpkgs.nixlore.dev>
-References: <578388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.9 -> 1.10.10
+Date: Sat, 24 Oct 2026 17:00:08 +0000
+Message-ID: <578210.r5639060771@nixpkgs.nixlore.dev>
+In-Reply-To: <578210@nixpkgs.nixlore.dev>
+References: <578210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578388/commits/9e831b95dc57d1fe7f99b018cae399bcb1ceb05e
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578210#pullrequestreview-5639060771
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-analog seems to have updated ltspice again without bumping version
----
- pkgs/by-name/lt/ltspice/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-index 71de42732b57..6f7b221699fa 100644
---- a/pkgs/by-name/lt/ltspice/package.nix
-+++ b/pkgs/by-name/lt/ltspice/package.nix
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   version = "26.1.1";
-   src = fetchurl {
-     url = "https://ltspice.analog.com/download/${finalAttrs.version}/LTspice64.msi";
--    hash = "sha256-IQxrgX5kcwhBGWlSzWj9HmkMlzwCou+EsE8k92qU9EY=";
-+    hash = "sha256-8iFj8VQg5DotXGZEDgOO8DGp8BmhgfOWuV7c717rw1c=";
-   };
-   dontUnpack = true;
-   dontConfigure = true;
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
