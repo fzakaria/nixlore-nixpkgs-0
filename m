@@ -1,49 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ubootPythonTools.dtoc,ubootPythonTools.binman: fix build
-Date: Sat, 24 Oct 2026 21:33:33 +0000
-Message-ID: <578510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ubootPythonTools.dtoc: fix build
+Date: Sat, 24 Oct 2026 21:33:34 +0000
+Message-ID: <578510.patch.8dadf847de51@nixpkgs.nixlore.dev>
+In-Reply-To: <578510@nixpkgs.nixlore.dev>
+References: <578510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578510/commits/8dadf847de51c076484b0ae3c7ed51c709736190
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meson installs pylibfdt
+dtc installs the libfdt Python module with meson, without dist-info
+metadata, so the runtime deps check can't find pylibfdt.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578510
-base-commit: 245adca5be138c830865012dffa34684c2416144
+ pkgs/misc/uboot/python.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/misc/uboot/python.nix b/pkgs/misc/uboot/python.nix
+index dc81ec04f37f..2df86f451952 100644
+--- a/pkgs/misc/uboot/python.nix
++++ b/pkgs/misc/uboot/python.nix
+@@ -69,6 +69,9 @@ rec {
+         u_boot_pylib
+       ];
+ 
++    # libfdt (dtc) is installed by meson without dist-info metadata
++    pythonRemoveDeps = [ "pylibfdt" ];
++
+     pythonImportsCheck = [ "dtoc" ];
+   };
+ 
