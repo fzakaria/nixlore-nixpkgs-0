@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-pw: 2.8.1 -> 2.9.0
-Date: Sat, 24 Oct 2026 22:41:11 +0000
-Message-ID: <578550.patch.9399ba4ad1c2@nixpkgs.nixlore.dev>
-In-Reply-To: <578550@nixpkgs.nixlore.dev>
-References: <578550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.29.5 -> 0.29.6
+Date: Sat, 24 Oct 2026 22:41:29 +0000
+Message-ID: <578467.c6390453518@nixpkgs.nixlore.dev>
+In-Reply-To: <578467@nixpkgs.nixlore.dev>
+References: <578467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578550/commits/9399ba4ad1c2849d5684df736be8af23e303b327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578467#issuecomment-6390453518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-pw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/gi/git-pw/package.nix b/pkgs/by-name/gi/git-pw/package.nix
-index 88c1930e0d1b..ff9fa5c33bc4 100644
---- a/pkgs/by-name/gi/git-pw/package.nix
-+++ b/pkgs/by-name/gi/git-pw/package.nix
-@@ -9,7 +9,7 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "git-pw";
--  version = "2.8.1";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   env.PBR_VERSION = finalAttrs.version;
-@@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "getpatchwork";
-     repo = "git-pw";
-     tag = finalAttrs.version;
--    hash = "sha256-r9jdGweNiWSynjTy9HeZI93Bcnh7VOU0OpMZY7bSRWQ=";
-+    hash = "sha256-Oi6k7r/agSV+TjJtaCI1VbkEpe4/pKsf/DMZoyg09wY=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-578467-to-release-26.05 origin/release-26.05
+cd .worktree/backport-578467-to-release-26.05
+git switch --create backport-578467-to-release-26.05
+git cherry-pick -x 8544a89fdbf2cf0ad9da7a6cfb02e4b28c2c3a86
+```
