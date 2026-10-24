@@ -1,27 +1,16 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectdo: init at 1.0.0
-Date: Fri, 02 Oct 2026 16:02:26 +0000
-Message-ID: <444705.rc4167487806@nixpkgs.nixlore.dev>
-In-Reply-To: <444705.rc4159004350@nixpkgs.nixlore.dev>
-References: <444705@nixpkgs.nixlore.dev> <444705.rc4159004350@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: graalvmPackages.graalvm-oracle
+Date: Sat, 24 Oct 2026 17:38:47 +0000
+Message-ID: <444804.c6387417833@nixpkgs.nixlore.dev>
+In-Reply-To: <444804@nixpkgs.nixlore.dev>
+References: <444804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705#discussion_r4167487806
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444804#issuecomment-6387417833
+X-GitHub-Login: umbrageodotus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projectdo/package.nix b/pkgs/by-name/pr/projectdo/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  dontBuild = true;
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    make test
-> +    runHook postCheck
-> +  '';
-
-Removed the override of `checkPhase`; `doCheck` doesn't appear to be enabled by default (nixos/rfcs#95)
+@bennyandresen @hlolli @glittershark @ericdallo 
+bump.
