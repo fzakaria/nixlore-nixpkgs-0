@@ -1,49 +1,21 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] twenty: 2.62.0 -> 2.65.0
-Date: Sat, 24 Oct 2026 18:41:59 +0000
-Message-ID: <578427.patch.465eb593615a@nixpkgs.nixlore.dev>
-In-Reply-To: <578427@nixpkgs.nixlore.dev>
-References: <578427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rom: init at 0.3.1
+Date: Sat, 24 Oct 2026 18:42:44 +0000
+Message-ID: <578391.c6388079823@nixpkgs.nixlore.dev>
+In-Reply-To: <578391@nixpkgs.nixlore.dev>
+References: <578391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578427/commits/465eb593615a0fb2b4eff7dec1beb0b1ac891ea9
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578391#issuecomment-6388079823
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twenty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Nope, since we use rom as a crate. We do also have a stand-alone CLI, but nh does not depend on this being in nixpkgs at all. :)
 
-diff --git a/pkgs/by-name/tw/twenty/package.nix b/pkgs/by-name/tw/twenty/package.nix
-index 6afddbe43337..409841a96005 100644
---- a/pkgs/by-name/tw/twenty/package.nix
-+++ b/pkgs/by-name/tw/twenty/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "twenty";
--  version = "2.62.0";
-+  version = "2.65.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "twentyhq";
-     repo = "twenty";
-     tag = "twenty/v${finalAttrs.version}";
--    hash = "sha256-XiX6grfzwj6FMdDPb9UnSyHXaYZko8FHylDLkfN4bYU=";
-+    hash = "sha256-6Dr63fqAmfUjP3XSfenDwtPkokUBc67GXnMBaL+XulU=";
-   };
- 
-   postPatch = ''
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-Yapq4leJ5H/krxFTjEsS/iHuJptcgSySKwAPOS71fyA=";
-+    hash = "sha256-2DQcqcN0z7rqG7JhtXROd6EEDLOt1ukOBLkB350pDJc=";
-   };
- 
-   preBuild = ''
+Thats great!
+
+> It'd also make sense for all of us at manic-systems, or at least @amaanq, @NotAShelf, and I,to be maintainers of rom as well. I suppose at some point we should create a github team for us.
+
+Added
