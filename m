@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpylyzer: 2.2.1 -> 2.3.0b2
-Date: Sat, 24 Oct 2026 20:02:41 +0000
-Message-ID: <568976.c6388899649@nixpkgs.nixlore.dev>
-In-Reply-To: <568976@nixpkgs.nixlore.dev>
-References: <568976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.extension-helpers: 1.4.0 -> 1.5.0
+Date: Sat, 24 Oct 2026 20:23:17 +0000
+Message-ID: <568600.rc4368402265@nixpkgs.nixlore.dev>
+In-Reply-To: <568600.patch.367c81f85453@nixpkgs.nixlore.dev>
+References: <568600@nixpkgs.nixlore.dev> <568600.patch.367c81f85453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568976#issuecomment-6388899649
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568600#discussion_r4368402265
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
+> @@ -14,14 +14,14 @@
+>  
+>  buildPythonPackage rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7842
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
+mind doing finalAttrs on this one too?
