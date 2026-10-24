@@ -1,17 +1,44 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Sat, 24 Oct 2026 15:02:41 +0000
-Message-ID: <576853.c6385751132@nixpkgs.nixlore.dev>
-In-Reply-To: <576853@nixpkgs.nixlore.dev>
-References: <576853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pear-desktop: bump electron to 44
+Date: Sat, 24 Oct 2026 15:15:32 +0000
+Message-ID: <576890.c6385886984@nixpkgs.nixlore.dev>
+In-Reply-To: <576890@nixpkgs.nixlore.dev>
+References: <576890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6385751132
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576890#issuecomment-6385886984
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so pin a revision/hash if you need reproducible builds.
+## :x: `nixpkgs-review` result
 
-[nix flake](https://nix.dev/manual/nix/2.35/command-ref/new-cli/nix3-flake.html) input and https://github.com/andir/npins is a thing.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 576890`
+Commit: [`dc9e617a7004b96375ffc796d73bcb8166dd5d4a`](https://github.com/NixOS/nixpkgs/commit/dc9e617a7004b96375ffc796d73bcb8166dd5d4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc9e617a7004b96375ffc796d73bcb8166dd5d4a..pull/576890/head))
+Merge: [`a199cc01234eaaa5dfa44ba930d896a49639944b`](https://github.com/NixOS/nixpkgs/commit/a199cc01234eaaa5dfa44ba930d896a49639944b)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40105845059/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pear-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pear-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- pear-desktop
