@@ -1,49 +1,39 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Lythe Marvin L. Lacre" <vcs@4rsxyzt.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] contour: 0.7.0.8982 -> 0.8.0.9335
-Date: Sat, 24 Oct 2026 17:24:44 +0000
-Message-ID: <578401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libunicode: 0.9.3 -> 0.9.4
+Date: Sat, 24 Oct 2026 17:24:45 +0000
+Message-ID: <578401.patch.fda4aa0ae051@nixpkgs.nixlore.dev>
+In-Reply-To: <578401@nixpkgs.nixlore.dev>
+References: <578401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578401/commits/fda4aa0ae051a16ef2b9e30844b99cb4d3ad64d0
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/contour-terminal/libunicode/releases/tag/v0.9.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+changelog: https://github.com/contour-terminal/libunicode/releases/tag/v0.9.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578401
-base-commit: 8522ea3027688916284a87d2254355db43789dee
+ pkgs/by-name/li/libunicode/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libunicode/package.nix b/pkgs/by-name/li/libunicode/package.nix
+index 0d7fd1a8fc91..556e7f333f78 100644
+--- a/pkgs/by-name/li/libunicode/package.nix
++++ b/pkgs/by-name/li/libunicode/package.nix
+@@ -21,13 +21,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libunicode";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "contour-terminal";
+     repo = "libunicode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-teyo4KYVdS6+WIjOdS5p7fXZJoMQsL7lPugoaAQ07r4=";
++    hash = "sha256-vHJ1o3rP5LjKZzhSFN5RUWAgY69z80H8oWi86h/CjVI=";
+   };
+ 
+   nativeBuildInputs = [
