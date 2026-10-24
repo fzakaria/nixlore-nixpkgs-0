@@ -1,78 +1,258 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "0x4bs3nt" <hi@4bs3nt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zen-browser: init at 1.23.4b
-Date: Sat, 24 Oct 2026 15:55:23 +0000
-Message-ID: <578360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zen-browser-unwrapped: init at 1.23.4b
+Date: Sat, 24 Oct 2026 15:55:24 +0000
+Message-ID: <578360.patch.6bc1b73d57e8@nixpkgs.nixlore.dev>
+In-Reply-To: <578360@nixpkgs.nixlore.dev>
+References: <578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360/commits/6bc1b73d57e8d3dbdfd011b642a9ee6d3acda3a3
 X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Zen Browser](https://zen-browser.app/) 1.23.4b, a Firefox-based browser with workspaces.
+Build Zen Browser from source using the shared Mozilla builder.
+Add an update script and a NixOS browser integration test.
 
-[Upstream release](https://github.com/zen-browser/desktop/releases/tag/1.23.4b)
+Built and tested on x86_64-linux. aarch64-linux evaluation passed,
+but builds and runtime testing remain unverified.
+Currently includes only en-US; upstream provides 41 locales.
 
-The package builds from source using the shared Mozilla builder and exposes `zen-browser` as the wrapped application.
+https://github.com/zen-browser/desktop/releases/tag/1.23.4b
 
-- Enables PGO and LTO, including Zen UI training and upstream's pinned JetStream extended corpus.
-- Includes all 41 locales from the official Linux release, combining pinned Mozilla translations with Zen's translations.
-- Adds an updater for Zen, its required Firefox version, translation and corpus revisions, and source/dependency hashes.
-- Registers `nixosTests.zen-browser`, also exposed through `zen-browser-unwrapped.tests.zen-browser`.
-
-### Previous reviews and maintenance
-
-This follows the earlier discussions in #347222 and #363992, particularly the [revert explanation](https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2508814428).
-
-The runtime closure is approximately 1.5 GiB on x86_64-linux. It excludes the compiler toolchains, Node.js, prepared browser source and profiling corpus, addressing the previous concern about build dependencies entering the runtime closure.
-
-The updater was tested both when already current and with deliberately stale versions, revisions and hashes in a temporary checkout. It does not replace security review of upstream updates.
-
-I am willing to maintain this package, including timely security updates. No active Nixpkgs committer has yet agreed to co-maintain it. pkgs/README.md requires a committer among the maintainers of browser forks who actively reviews, merges and backports updates. The contribution-guidelines checkbox remains unchecked for this reason.
-
-### Known limitations
-
-- No Google Safe Browsing, Google Location Service or Mozilla API keys are bundled. **Google Safe Browsing threat-list updates and hash lookups are unavailable.** Network geolocation uses the shared Mozilla builder's beaconDB configuration. Acceptance of this limitation requires review.
-- `aarch64-linux` package and test evaluation passed, but I have not built or run the browser on ARM. ARM build and runtime coverage is requested.
-- The profiling configuration uses upstream's Linux extended corpus; this is not a claim of identical performance or binaries.
-
-### Validation
-
-- Full x86_64-linux source build with PGO and LTO passed.
-- Rendering, JavaScript, H.264 playback, Zen UI initialization, version, telemetry and wrapper-policy checks passed.
-- All 41 locales are present. Packaged localization resources match the official Linux release byte for byte.
-- Runtime checks passed for eight locales, including Arabic and Hebrew RTL behavior. Persisted language switching across restarts also passed.
-- The registered NixOS container test passed, including page loading, audio checks and screenshot capture.
-- `nixpkgs-review --tests` reviewed both commits together on x86_64-linux: two packages and one test passed, with no failures. Existing validated build outputs were reused.
-- CI-configured formatting, nixf-diagnose, EditorConfig, keep-sorted, ShellCheck, Bash/Nix parsing, `git diff --check`, metadata checks and `nixpkgs-vet` passed.
-
-The release/advisory check on October 24, 2026 matched Zen 1.23.4b's required Firefox 158.0.1 against [MFSA 2026-111](https://www.mozilla.org/en-US/security/advisories/mfsa2026-111/). [MFSA 2026-116](https://www.mozilla.org/en-US/security/advisories/mfsa2026-116/) concerns Firefox for Android 158.0.2.
-
-### AI assistance
-
-Codex partly assisted with implementation and research, using GPT-6-Astra and GPT-6. The commits include `Assisted-by:` trailers.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Assisted-by: Codex (GPT-6-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578360
-base-commit: 12bd5de301d4e97f2970004eecde038ed17e856e
+ nixos/tests/all-tests.nix                     |   6 +
+ .../ze/zen-browser-unwrapped/package.nix      | 151 ++++++++++++++++++
+ .../ze/zen-browser-unwrapped/update.sh        |  29 ++++
+ pkgs/top-level/all-packages.nix               |   5 +
+ 4 files changed, 191 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+ create mode 100755 pkgs/by-name/ze/zen-browser-unwrapped/update.sh
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7e01294176f7..04e6de17f5bb 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2079,6 +2079,12 @@ in
+   your_spotify = runTest ./your_spotify.nix;
+   zammad = runTest ./zammad.nix;
+   zapret2 = runTest ./zapret2.nix;
++  zen-browser = runTest {
++    imports = [ ./firefox.nix ];
++    _module.args.firefoxPackage = pkgs.zen-browser.override {
++      extraPrefs = ''lockPref("zen.welcome-screen.seen", true);'';
++    };
++  };
+   zenohd = runTest ./zenohd.nix;
+   zerobyte = runTest ./zerobyte.nix;
+   zeronet-conservancy = runTest ./zeronet-conservancy.nix;
+diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+new file mode 100644
+index 000000000000..dd853aaadbcf
+--- /dev/null
++++ b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+@@ -0,0 +1,151 @@
++{
++  lib,
++  buildMozillaMach,
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchurl,
++  gitMinimal,
++  jq,
++  nixosTests,
++  nodejs_22,
++  pkg-config,
++  python3,
++  rustPlatform,
++  vips,
++}:
++
++let
++  version = "1.23.4b";
++  firefoxVersion = "158.0.1";
++
++  zenSource = fetchFromGitHub {
++    owner = "zen-browser";
++    repo = "desktop";
++    tag = version;
++    hash = "sha256-8hXSzjjCxDO/uLb2DgPYH8bgLXLjuM421FI7CD9fMU4=";
++  };
++
++  firefoxSource = fetchurl {
++    url = "mirror://mozilla/firefox/releases/${firefoxVersion}/source/firefox-${firefoxVersion}.source.tar.xz";
++    hash = "sha256-tb7/VfpzoppnSoZ9pZIvXXaZ9R41Hmu+RAX8xLpVqCQ=";
++  };
++
++  ffprefs = rustPlatform.buildRustPackage {
++    pname = "zen-browser-ffprefs";
++    inherit version;
++    src = zenSource;
++    sourceRoot = "source/tools/ffprefs";
++    cargoHash = "sha256-DZMwxeulQiIiSATU0MoyqiUMA0USZq6umhkr67hZH1Q=";
++  };
++
++  preparedSource = buildNpmPackage {
++    pname = "zen-browser-source";
++    inherit version;
++    src = zenSource;
++    nodejs = nodejs_22; # Matches upstream's .nvmrc.
++    npmDepsHash = "sha256-kBquKwMPQD/h50dFW4eST9shJq+xoOVX3uja2Mk8D5c=";
++    makeCacheWritable = true;
++
++    nativeBuildInputs = [
++      ffprefs
++      gitMinimal
++      jq
++      pkg-config
++      python3
++    ];
++    buildInputs = [ vips ];
++
++    postConfigure = ''
++      # The pinned Firefox source is supplied by Nix; builds cannot check the network.
++      substituteInPlace node_modules/@zen-browser/surfer/dist/index.js \
++        --replace-fail 'await (0, update_check_1.updateCheck)();' ""
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      jq -e \
++        '.version.version == "${firefoxVersion}" and .brands.release.release.displayVersion == "${version}"' \
++        surfer.json
++
++      mkdir engine
++      tar -xf ${firefoxSource} -C engine --strip-components=1
++      npm exec -- surfer ci --brand release --display-version ${version}
++      ffprefs .
++      python scripts/update_service_dumps.py
++      npm exec -- surfer import
++      python scripts/update_en_US_packs.py
++
++      # Surfer normally writes these during compilation, which buildMozillaMach handles.
++      for file in version.txt version_display.txt; do
++        echo ${version} > engine/browser/config/$file
++      done
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      # Surfer links source files into the engine tree; make the result self-contained.
++      cp -rL engine "$out"
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++  };
++in
++(buildMozillaMach {
++  pname = "zen-browser";
++  version = firefoxVersion;
++  packageVersion = version;
++  applicationName = "Zen";
++  binaryName = "zen";
++  branding = "browser/branding/release";
++  src = preparedSource;
++
++  extraConfigureFlags = [
++    "--with-app-basename=Zen"
++    "--enable-update-channel=release"
++  ];
++
++  extraPreConfigure = ''
++    # Match upstream's compile-time telemetry setting as well as its preferences.
++    export MOZ_TELEMETRY_REPORTING=
++
++    # Zen uses the underlying Firefox version for extension compatibility and blocklists.
++    export ZEN_FIREFOX_VERSION=${firefoxVersion}
++  '';
++
++  tests = { inherit (nixosTests) zen-browser; };
++  updateScript = ./update.sh;
++
++  extraPassthru = {
++    inherit
++      ffprefs
++      firefoxSource
++      firefoxVersion
++      zenSource
++      ;
++  };
++
++  meta = {
++    description = "Firefox-based browser with vertical tabs and workspaces";
++    homepage = "https://zen-browser.app/";
++    changelog = "https://github.com/zen-browser/desktop/releases/tag/${version}";
++    license = lib.licenses.mpl20;
++    maintainers = [ lib.maintainers._0x4bs3nt ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "zen";
++  };
++}).override
++  {
++    enableAddonSigning = false;
++    enableAddonSideload = true;
++    enableCrashReporter = false;
++    enableDataReporting = false;
++  }
+diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/update.sh b/pkgs/by-name/ze/zen-browser-unwrapped/update.sh
+new file mode 100755
+index 000000000000..550eac207ece
+--- /dev/null
++++ b/pkgs/by-name/ze/zen-browser-unwrapped/update.sh
+@@ -0,0 +1,29 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts curl jq nix-update
++
++set -euo pipefail
++
++cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
++packageFile=pkgs/by-name/ze/zen-browser-unwrapped/package.nix
++attribute=zen-browser-unwrapped
++
++version=$(curl --fail --silent --show-error \
++  https://api.github.com/repos/zen-browser/desktop/releases/latest | jq -er .tag_name)
++currentVersion=$(nix eval --raw -f . "$attribute.version")
++
++if [[ "$version" == "$currentVersion" ]]; then
++  echo "Zen Browser is already at $version"
++  exit 0
++fi
++
++update-source-version "$attribute" "$version" \
++  --source-key=zenSource --file="$packageFile"
++
++sourcePath=$(nix-build --no-out-link -A "$attribute.zenSource")
++firefoxVersion=$(jq -er .version.version "$sourcePath/surfer.json")
++
++update-source-version "$attribute" "$firefoxVersion" \
++  --version-key=firefoxVersion --source-key=firefoxSource --file="$packageFile"
++
++nix-update --version=skip --no-src --override-filename "$packageFile" "$attribute.ffprefs"
++nix-update --version=skip --no-src --override-filename "$packageFile" "$attribute.src"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2863dfb8e605..5793b92adf05 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9274,6 +9274,11 @@ with pkgs;
+ 
+   zed-editor-fhs = zed-editor.fhs;
+ 
++  zen-browser = wrapFirefox zen-browser-unwrapped {
++    pname = "zen-browser";
++    hasMozSystemDirPatch = true;
++  };
++
+   zynaddsubfx-fltk = zynaddsubfx.override {
+     guiModule = "fltk";
+   };
