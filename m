@@ -1,152 +1,124 @@
-From: "KiyoNetcat" <KiyoNetcat@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pumpkin
-Date: Sat, 24 Oct 2026 23:39:00 +0000
-Message-ID: <578568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autopsy: use cacert bundle instead of vendored CA bundles
+Date: Sat, 24 Oct 2026 23:40:46 +0000
+Message-ID: <578569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578568
-X-GitHub-Login: KiyoNetcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578569
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Part of #576541.
 
-- Unstable (26.11)
+The Autopsy release `autopsy-4.23.1.zip` has Windows builds of `plaso` and `GStreamer`, and the package copies them into its output. Two files of these builds are bundled CA stores. `autopsy/plaso/plaso-20180818-amd64/certifi/cacert.pem` has 127 certificates, and 55 of them are not in `cacert`. `autopsy/gstreamer/1.0/x86_64/etc/ssl/certs/ca-certificates.crt` has 163 certificates, and 102 of them are not in `cacert`. The two trust stores have `AAA Certificate Services`, but not `emSign ECC Root CA - G3`. In `postInstall`, this change replaces the two files with symlinks to the `ca-bundle.crt` file of `cacert`.
 
-### Steps to reproduce
+> [!NOTE]
+> **AI Disclosure**: Claude Code made the code change, the commit message and the first version of this pull request description, with [patchix](https://github.com/antimemes/patchix). Claude Code used Claude Opus 5.5. This pull request description is written in ASD-STE100 (Simplified Technical English), examined with [memelint](https://github.com/antimemes/memelint) in `strict` mode. As the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) requires, I established confidence in this output: by manual review of the code change and of this description, and with the verification tooling that this description discloses.
 
-simply do `services.pumpkin.enable = true` to reproduce this build failure
+### Test
 
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/350395208
-
-### Relevant log output
-
-```console
-structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/fqgkw0v38nbw32xw0ghmbdkxpqmlf7lc-source
-source root is source
-Executing cargoSetupPostUnpackHook
-Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-Executing cargoSetupPostPatchHook
-Validating consistency between /build/source/Cargo.lock and /build/pumpkin-0.2.0+26.3-26.51-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Running phase: buildPhase
-Executing cargoBuildHook
-cargoBuildHook flags: -j 2 --target x86_64-unknown-linux-gnu --offline --profile release --package pumpkin
-   Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
-   Compiling unicode-ident v1.0.24
-   Compiling libc v0.2.189
-   Compiling syn v2.0.119
-   Compiling cfg-if v1.0.4
-   Compiling syn v3.0.5
-   Compiling zeroize_derive v1.5.0
-   Compiling subtle v2.6.1
-
-   {...omitting several lines of Compiling...}   
-
-   Compiling pumpkin-data v0.2.0+26.3-26.51 (/build/source/crates/pumpkin-data)
-   Compiling num-bigint v0.4.8
-   Compiling http-body-util v0.1.5
-   Compiling rtc-rtp v0.20.5
-   Compiling sha2 v0.11.0
-   Compiling munge_macro v0.4.7
-   Compiling parking v2.2.1
-   Compiling compression-core v0.4.33
-   Compiling io-extras v0.19.0
-   Compiling rustversion v1.0.23
-   Compiling rayon-core v1.13.0
-   Compiling compression-codecs v0.4.42
-   Compiling event-listener v5.4.2
-   Compiling munge v0.4.7
-   Compiling der-parser v9.0.0
-   Compiling pumpkin-macros v0.2.0+26.3-26.51 (/build/source/crates/pumpkin-macros)
-   Compiling elliptic-curve v0.14.1
-error: rustc interrupted by SIGSEGV, printing backtrace
-
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x8f92d6) [0x7ffff338a2d6]
-/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6(+0x429f0) [0x7ffff28ba9f0]
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15cecb7) [0x7ffff405fcb7]
-
-### cycle encountered after 3 frames with period 4
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15e42c4) [0x7ffff40752c4]
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15fc814) [0x7ffff408d814]
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15ccada) [0x7ffff405dada]
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15cec4d) [0x7ffff405fc4d]
-### recursed 63 times
-
-/nix/store/1qg7z7i461qsv0lczc40nyi8ps6snlca-rustc-1.99.0/bin/../lib/librustc_driver-a15dcb0dc897e451.so(+0x15e42c4) [0x7ffff40752c4]
-
-note: rustc unexpectedly overflowed its stack! this is a bug
-note: maximum backtrace depth reached, frames may have been lost
-note: we would appreciate a report at https://github.com/rust-lang/rust
-help: you can increase rustc's stack size by setting RUST_MIN_STACK=33554432
-   Compiling rend v0.5.4
-
-thread 'main' (6642) panicked at cargo-auditable/src/rustc_wrapper.rs:35:10:
-rustc was terminated by a deadly signal
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: could not compile `pumpkin-data` (lib)
-
-Caused by:
-  process didn't exit successfully: `/nix/store/fd7yrr5i1kp3zb7qaiqdldl2c5kgg2kk-cargo-auditable-0.7.6/bin/cargo-auditable rustc --crate-name pumpkin_data --edition=2024 crates/pumpkin-data/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C linker-plugin-lto -C codegen-units=16 '--deny=clippy::pedantic' '--deny=clippy::nursery' '--deny=clippy::cargo' '--deny=clippy::all' '--allow=clippy::while_float' '--deny=clippy::verbose_file_reads' '--deny=clippy::useless_let_if_seq' '--deny=clippy::use_self' '--deny=clippy::unwrap_used' '--allow=clippy::unused_async_trait_impl' '--allow=clippy::unreadable_literal' '--deny=clippy::unreachable' '--deny=clippy::uninit_vec' '--deny=clippy::uninit_assumed_init' '--deny=clippy::unimplemented' '--deny=clippy::undocumented_unsafe_blocks' '--deny=clippy::todo' '--allow=clippy::suspicious_operation_groupings' '--allow=clippy::suboptimal_flops' '--allow=clippy::struct_excessive_bools' '--deny=clippy::string_lit_chars_any' '--allow=clippy::single_call_fn' '--allow=clippy::similar_names' '--allow=clippy::significant_drop_tightening' '--deny=clippy::significant_drop_in_scrutinee' '--deny=clippy::set_contains_or_insert' '--deny=clippy::separated_literal_suffix' '--deny=clippy::semicolon_outside_block' '--deny=clippy::redundant_test_prefix' '--deny=clippy::redundant_clone' '--deny=clippy::rc_buffer' '--deny=clippy::ptr_as_ptr' '--deny=clippy::print_stdout' '--deny=clippy::print_stderr' '--deny=clippy::panic' '--allow=clippy::or_fun_call' '--deny=clippy::option_if_let_else' '--deny=clippy::non_zero_suggestions' '--deny=clippy::needless_pass_by_ref_mut' '--deny=clippy::needless_collect' '--deny=clippy::mut_mut' '--allow=clippy::multiple_crate_versions' '--allow=clippy::module_name_repetitions' '--allow=clippy::missing_panics_doc' '--allow=clippy::missing_errors_doc' '--deny=clippy::match_wild_err_arm' '--allow=clippy::many_single_char_names' '--allow=clippy::literal_string_with_formatting_args' '--deny=clippy::invalid_upcast_comparisons' '--deny=clippy::if_then_some_else_none' '--allow=clippy::future_not_send' '--allow=clippy::float_cmp' '--deny=clippy::fallible_impl_from' '--deny=clippy::expect_used' '--deny=clippy::equatable_if_let' '--deny=clippy::empty_structs_with_brackets' '--deny=clippy::empty_enum_variants_with_brackets' '--deny=clippy::dbg_macro' '--allow=clippy::clone_on_ref_ptr' '--deny=clippy::char_lit_as_u8' '--allow=clippy::cast_sign_loss' '--deny=clippy::cast_ptr_alignment' '--allow=clippy::cast_precision_loss' '--allow=clippy::cast_possible_wrap' '--allow=clippy::cast_possible_truncation' '--allow=clippy::cast_lossless' '--allow=clippy::cargo_common_metadata' '--deny=clippy::branches_sharing_code' --cfg 'feature="advancement"' --cfg 'feature="attributes"' --cfg 'feature="bedrock_biome"' --cfg 'feature="bedrock_creative"' --cfg 'feature="biome"' --cfg 'feature="block"' --cfg 'feature="block_transformer"' --cfg 'feature="carver"' --cfg 'feature="chunk"' --cfg 'feature="chunk_status"' --cfg 'feature="composter"' --cfg 'feature="configured_feature"' --cfg 'feature="damage"' --cfg 'feature="data_component"' --cfg 'feature="default"' --cfg 'feature="dimension"' --cfg 'feature="dye_color"' --cfg 'feature="effect"' --cfg 'feature="enchantment"' --cfg 'feature="entity"' --cfg 'feature="entity_pose"' --cfg 'feature="entity_status"' --cfg 'feature="entity_type"' --cfg 'feature="environment_attribute"' --cfg 'feature="flower_pot"' --cfg 'feature="fluid"' --cfg 'feature="game_event"' --cfg 'feature="game_rules"' --cfg 'feature="item"' --cfg 'feature="jukebox_song"' --cfg 'feature="map_color"' --cfg 'feature="map_decoration"' --cfg 'feature="material_rule"' --cfg 'feature="message_type"' --cfg 'feature="meta_data_type"' --cfg 'feature="noise_parameter"' --cfg 'feature="noise_router"' --cfg 'feature="noise_settings"' --cfg 'feature="packet"' --cfg 'feature="particle"' --cfg 'feature="placed_feature"' --cfg 'feature="potion"' --cfg 'feature="potion_brewing"' --cfg 'feature="recipes"' --cfg 'feature="registry"' --cfg 'feature="scoreboard"' --cfg 'feature="screen"' --cfg 'feature="slot_ranges"' --cfg 'feature="sound"' --cfg 'feature="spawn_egg"' --cfg 'feature="statistic"' --cfg 'feature="structures"' --cfg 'feature="tag"' --cfg 'feature="tracked_data"' --cfg 'feature="translation"' --cfg 'feature="trial_spawner"' --cfg 'feature="villager"' --cfg 'feature="world"' --cfg 'feature="world_event"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("advancement", "attributes", "bedrock_biome", "bedrock_creative", "biome", "block", "block_transformer", "carver", "chunk", "chunk_gen_settings", "chunk_status", "composter", "configured_feature", "damage", "data_component", "default", "dimension", "dye_color", "effect", "enchantment", "entity", "entity_pose", "entity_status", "entity_type", "environment_attribute", "flower_pot", "fluid", "game_event", "game_rules", "item", "jukebox_song", "map_color", "map_decoration", "material_rule", "message_type", "meta_data_type", "noise_parameter", "noise_router", "noise_settings", "packet", "particle", "placed_feature", "potion", "potion_brewing", "recipes", "registry", "scoreboard", "screen", "slot_ranges", "sound", "spawn_egg", "statistic", "structures", "tag", "tracked_data", "translation", "trial_spawner", "villager", "world", "world_event"))' -C metadata=72cf3a88bd71d56a -C extra-filename=-7e8fb4ae28f33fbf --out-dir /build/source/target/x86_64-unknown-linux-gnu/release/deps --target x86_64-unknown-linux-gnu -C linker=/nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0/bin/cc -L dependency=/build/source/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/target/release/deps --extern crc_fast=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcrc_fast-b078cdc2d3d5ac87.rlib --extern phf=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libphf-8e7c1cffe61a35c6.rmeta --extern pumpkin_nbt=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpumpkin_nbt-35f293a80a8206ab.rmeta --extern pumpkin_util=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpumpkin_util-8a8ec59ca153475f.rmeta --extern rand=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librand-6f972bb706dfd7b2.rmeta --extern serde=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libserde-0c0efe67df3b97f4.rmeta -Cforce-frame-pointers=yes` (exit status: 101)
-warning: build failed, waiting for other jobs to finish...
+[nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness) examines the package before and after this change. A local copy of nixpkgs is not necessary.
+```sh
+nix run github:irgolic/nix-cacert-harness -- autopsy --pr 578569 --emudhra
 ```
+Output of harness: autopsy
+```console
+[1/2] static check + eMudhra chains: offline, reproducible
+base (before) = dac5e22db3ed2be013da0eba8050c05140bd3f30
+reference: fprs4zi8r6227x12qbsd1grvfrpz6201-nss-cacert-3.131.1 TLS roots=118 all=169
+==================================================================
+ATTR autopsy
+before: dac5e22db3ed2be013da0eba8050c05140bd3f30   after: worktree <worktree>
+before ok (0 built, 2s)
+        drv /nix/store/8dj7gz9yh2if5i5knldp541qx05z1a1v-autopsy-4.23.1.drv
+after  ok (0 built, 4s)
+        drv /nix/store/v1cfqida9yzhpca4fiaarssb1c2j7asa-autopsy-4.23.1.drv
 
-### Additional context
+| output:path | before | after |
+|---|---|---|
+| out:/autopsy/gstreamer/1.0/x86_64/etc/ssl/certs/ca-certificates.crt | pem 163 certs: 102 not in cacert, 19 in cacert but not for TLS, 76 cacert TLS roots missing; scanner: AAA | symlink->cacert:ca-bundle.crt pem 169 certs (118 TLS roots + 51 non-TLS, i.e. cacert's own trust-rules bundle) |
+| out:/autopsy/plaso/plaso-20180818-amd64/certifi/cacert.pem | pem 127 certs: 55 not in cacert, 18 in cacert but not for TLS, 64 cacert TLS roots missing; scanner: AAA | symlink->cacert:ca-bundle.crt pem 169 certs (118 TLS roots + 51 non-TLS, i.e. cacert's own trust-rules bundle) |
+| out:/bin/autopsy-mcp-stdio.exe | pem 131 certs: 40 not in cacert, 17 in cacert but not for TLS, 44 cacert TLS roots missing; scanner: AAA,ECC G3 | pem 131 certs: 40 not in cacert, 17 in cacert but not for TLS, 44 cacert TLS roots missing; scanner: AAA,ECC G3 |
 
-_No response_
+inside archives (scanner only; a symlink in the installed output cannot reach them, issue #576542 class):
+  before out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.p12  roots=37 trusts AAA Certificate Services
+  before out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.jks  roots=37 trusts AAA Certificate Services
+  before out:/autopsy/modules/ext/jython-standalone-2.7.4.jar!Lib/ensurepip/_bundled/pip-19.1-py2.py3-none-any.whl!pip/_vendor/certifi/cacert.pem  roots=134 trusts AAA Certificate Services,emSign ECC Root CA - C3,emSign ECC Root CA - G3,emSign Root CA - C1,emSign Root CA - G1
+  after  out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.p12  roots=37 trusts AAA Certificate Services
+  after  out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.jks  roots=37 trusts AAA Certificate Services
+  after  out:/autopsy/modules/ext/jython-standalone-2.7.4.jar!Lib/ensurepip/_bundled/pip-19.1-py2.py3-none-any.whl!pip/_vendor/certifi/cacert.pem  roots=134 trusts AAA Certificate Services,emSign ECC Root CA - C3,emSign ECC Root CA - G3,emSign Root CA - C1,emSign Root CA - G1
 
-### System metadata
+jar signature blocks (META-INF/*.RSA|DSA|EC: code-signing certificate chains, not trust stores; not counted; listed in static/<side>/sigblocks.tsv):
+  before 0 files + 18 in archives
+  after 0 files + 18 in archives
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.56, NixOS, 26.11 (Zokor), 26.11.20261015.fe13242`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.95.4
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux, riscv64-linux, x86_64-windows
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/kiyo/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/kiyo/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/kiyo/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/kiyo/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/kifn6scbsbsa88p44mf49hxx3mkrd38x-lix-2.95.4/share`
- - nixpkgs: `/nix/store/2g1ydkkflg5kl8hb1f8js0s0p9v4gl53-source`
+cacert in runtime closure (before): no
+cacert in runtime closure (after): yes
+CAs trusted before but not trusted for TLS by cacert (137 total), e.g.:
+  - C=GB, O=Comodo CA Limited, CN=AAA Certificate Services
+  - C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign ECC Root CA - G3
+  - C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign ECC Root CA - C3
+  - C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign Root CA - C1
+  - C=AT, O=e-commerce monitoring GmbH, CN=GLOBALTRUST 2020
+  - C=BE, O=GlobalSign nv-sa, OU=Root CA, CN=GlobalSign Root CA
+  - C=BM, O=QuoVadis Limited, CN=QuoVadis Root CA 2
+  - C=BM, O=QuoVadis Limited, CN=QuoVadis Root CA 3
+  - C=BM, O=QuoVadis Limited, OU=Root Certification Authority, CN=QuoVadis Root Certification Authority
+  - C=ch, O=Swisscom, OU=Digital Certificate Services, CN=Swisscom Root CA 1
+VERDICT autopsy: NOT FIXED: an after-side store is not equivalent to cacert (see table) (+ bundles inside archives remain, see above)
 
-### Notify maintainers
+eMudhra chains (--emudhra; offline and reproducible): the 14 chains in fixtures/emudhra,
+each leaf verified against each store (openssl verify -purpose sslserver, at 2026-10-23):
+| output:path | before | after |
+|---|---|---|
+| out:/autopsy/gstreamer/1.0/x86_64/etc/ssl/certs/ca-certificates.crt | pem: accepted 7/14 (g3: 0/7, aaa: 7/7, noct: 1/2) | symlink->cacert:ca-bundle.crt pem: accepted 0/14 |
+| out:/autopsy/plaso/plaso-20180818-amd64/certifi/cacert.pem | pem: accepted 7/14 (g3: 0/7, aaa: 7/7, noct: 1/2) | symlink->cacert:ca-bundle.crt pem: accepted 0/14 |
+| out:/bin/autopsy-mcp-stdio.exe | pem: accepted 0/14 | pem: accepted 0/14 |
+inside archives (zip members, extracted):
+| out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.jks | keystore: accepted 7/14 (g3: 0/7, aaa: 7/7, noct: 1/2) | keystore: accepted 7/14 (g3: 0/7, aaa: 7/7, noct: 1/2) |
+| out:/autopsy/modules/ext/google-api-client-2.7.0.jar!com/google/api/client/googleapis/google.p12 | n/a (keystore (password changeit): no certificates readable) | n/a (keystore (password changeit): no certificates readable) |
+| out:/autopsy/modules/ext/jython-standalone-2.7.4.jar!Lib/ensurepip/_bundled/pip-19.1-py2.py3-none-any.whl!pip/_vendor/certifi/cacert.pem | n/a (nested archive) | n/a (nested archive) |
+VERDICT autopsy emudhra: FIXED: before accepted 7/14 compromised eMudhra chains (g3: 0/7, aaa: 7/7, noct: 1/2); after 0/14 (+ after-side archive members accept 7/14 (g3: 0/7, aaa: 7/7, noct: 1/2), see table)
 
-@DerGrumpf @06kellyjac
+[2/2] live eMudhra test hosts: needs network, NOT reproducible offline
+(no shims/autopsy.{nix,sh} or shims/live/autopsy.{nix,sh}: live check skipped)
+```
+The harness tests the package with the certificate chains of the eMudhra incident. Before this change, the `plaso` file and the `GStreamer` file each accept 7 of the 14 chains (`accepted 7/14`). These files accept the eMudhra intermediate certificates through the Sectigo cross-sign by `AAA Certificate Services`. After this change, the two symlinks accept no chain (`accepted 0/14`). The harness gives `VERDICT autopsy: NOT FIXED` because of `bin/autopsy-mcp-stdio.exe`. This file is a Windows executable with 131 constant root certificates. A symlink cannot change the roots in an executable, thus this change keeps the file. The harness also shows three trust stores in jar files. A symlink cannot change a file in a jar, thus this change does not change them. The harness has no live test for Autopsy.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/578568
+GitHub: https://github.com/NixOS/nixpkgs/pull/578569
+base-commit: c17757c80527f4688a30b7fcded6df83b0f282a3
