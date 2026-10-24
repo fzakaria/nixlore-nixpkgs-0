@@ -1,15 +1,28 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_2.2.0_=E2=86=92_2.3.0?=
-Date: Sat, 24 Oct 2026 08:26:39 +0000
-Message-ID: <578162.c6381985954@nixpkgs.nixlore.dev>
-In-Reply-To: <578162@nixpkgs.nixlore.dev>
-References: <578162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.line-profiler update build-system
+Date: Sat, 24 Oct 2026 08:27:24 +0000
+Message-ID: <578202.c6381992487@nixpkgs.nixlore.dev>
+In-Reply-To: <578202@nixpkgs.nixlore.dev>
+References: <578202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578162#issuecomment-6381985954
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578202#issuecomment-6381992487
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an important bugfix, but I’m cooking up another feature that can use this now that I better researched the TUNA mirror.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578202`
+Commit: `b6662f8453d2feb66b0deb5cadbc2f88c8809115`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.line-profiler
+- python314Packages.line-profiler
