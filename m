@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyghidra: 3.1.0 -> 3.2.0
-Date: Sat, 24 Oct 2026 20:39:33 +0000
-Message-ID: <578454.c6389268382@nixpkgs.nixlore.dev>
-In-Reply-To: <578454@nixpkgs.nixlore.dev>
-References: <578454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: prune deps before install
+Date: Sat, 24 Oct 2026 20:39:44 +0000
+Message-ID: <578158.c6389270089@nixpkgs.nixlore.dev>
+In-Reply-To: <578158@nixpkgs.nixlore.dev>
+References: <578158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578454#issuecomment-6389268382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578158#issuecomment-6389270089
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 578454`
-Commit: `5506a700cc56109b381d83f65f8b310ecba5506b`
+Command: `nixpkgs-review pr 578158`
+Commit: `00d48eeb16213622011df62361a5e5669e1abbb2`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 11 packages built:
+  ✅ 1 package built:
 
-- mcp-reva
-- python313Packages.binsync
-- python313Packages.declib
-- python313Packages.nrgkick-api
-- python313Packages.pyghidra
-- python314Packages.binsync
-- python314Packages.declib
-- python314Packages.nrgkick-api
-- python314Packages.pyghidra
-- angr-management
-- tests.home-assistant-components.nrgkick
+- eas-cli
