@@ -1,55 +1,28 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.phx-class-registry: 5.1.1 -> 5.2.2
-Date: Sat, 24 Oct 2026 21:38:33 +0000
-Message-ID: <578517.patch.e84db6dc3552@nixpkgs.nixlore.dev>
-In-Reply-To: <578517@nixpkgs.nixlore.dev>
-References: <578517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.repoze-who: 3.1.0 -> 3.2.0
+Date: Sat, 24 Oct 2026 21:38:37 +0000
+Message-ID: <578508.c6389854722@nixpkgs.nixlore.dev>
+In-Reply-To: <578508@nixpkgs.nixlore.dev>
+References: <578508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578517/commits/e84db6dc35529f77ac9986c7bdd82b74f8eb3ffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578508#issuecomment-6389854722
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched the build backend to hatchling.
+## `nixpkgs-review` result
 
-Changelog: https://github.com/todofixthis/class-registry/releases/tag/5.2.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: claude-opus-5-5
+Command: `nixpkgs-review pr 578508`
+Commit: `46f81dcca4d42592b803150639a058f2e56a09a0`
+
 ---
- .../python-modules/phx-class-registry/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
-index ae61e8764eca..5d426defda9d 100644
---- a/pkgs/development/python-modules/phx-class-registry/default.nix
-+++ b/pkgs/development/python-modules/phx-class-registry/default.nix
-@@ -2,23 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "phx-class-registry";
--  version = "5.1.1";
-+  version = "5.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "todofixthis";
-     repo = "class-registry";
-     tag = version;
--    hash = "sha256-MI63b77ydmhQSbtKovla7BCEUjLF43DW80VABjAVEI0=";
-+    hash = "sha256-lZxnZiCR2ZhEUTKH8Udmcp6VvISregGSBmwt5cqdQqo=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+  ✅ 2 packages built:
+
+- python313Packages.repoze-who
+- python314Packages.repoze-who
