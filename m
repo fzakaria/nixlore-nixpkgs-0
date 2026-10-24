@@ -1,28 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.http-sf: 1.4.0 -> 1.5.0
-Date: Sat, 24 Oct 2026 19:41:14 +0000
-Message-ID: <578442.c6388684105@nixpkgs.nixlore.dev>
-In-Reply-To: <578442@nixpkgs.nixlore.dev>
-References: <578442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk_6_0: 2.54.1 -> 2.54.2
+Date: Sat, 24 Oct 2026 19:41:52 +0000
+Message-ID: <578459.r5639673538@nixpkgs.nixlore.dev>
+In-Reply-To: <578459@nixpkgs.nixlore.dev>
+References: <578459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578442#issuecomment-6388684105
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578459#pullrequestreview-5639673538
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578442`
-Commit: `42c64f026400cb9d787f7e7238b3b682922ffd80`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.http-sf
-- python314Packages.http-sf
+The PR's base branch is set to `master`, and this PR causes 561 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
