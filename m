@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oca-port: 0.22 -> 0.24
-Date: Sat, 24 Oct 2026 12:59:12 +0000
-Message-ID: <578317.patch.ee749b05a7d7@nixpkgs.nixlore.dev>
-In-Reply-To: <578317@nixpkgs.nixlore.dev>
-References: <578317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-geotiff: fix build
+Date: Sat, 24 Oct 2026 13:03:40 +0000
+Message-ID: <578310.c6384550047@nixpkgs.nixlore.dev>
+In-Reply-To: <578310@nixpkgs.nixlore.dev>
+References: <578310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578317/commits/ee749b05a7d70c01a18accb3df4d4d3c2609c28f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578310#issuecomment-6384550047
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oca-port/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/oca-port/default.nix b/pkgs/development/python-modules/oca-port/default.nix
-index 59296d0898a3..94d576da257c 100644
---- a/pkgs/development/python-modules/oca-port/default.nix
-+++ b/pkgs/development/python-modules/oca-port/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "oca-port";
--  version = "0.22";
-+  version = "0.24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "OCA";
-     repo = "oca-port";
-     tag = "v${version}";
--    hash = "sha256-8YaWgbq75bvUdnMdgdqNZkPDKZ5PgQ3qYHBeIliyCzI=";
-+    hash = "sha256-JTxUn0XvPg6Y1pe+t14j3ZYZ3A/KMA2SH3B1MffW3Gc=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578310`
+Commit: `b8bcfc8d8d3e8dcaee1f7ce58caadc32f3eab736`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.async-geotiff
+- python314Packages.rio-tiler
+- python313Packages.async-geotiff
+- python313Packages.rio-tiler
