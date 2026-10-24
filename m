@@ -1,47 +1,48 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gradio: use mcp_1 and unmark broken
-Date: Sat, 24 Oct 2026 19:55:41 +0000
-Message-ID: <578477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gradio: use mcp_1 and unmark broken
+Date: Sat, 24 Oct 2026 19:55:42 +0000
+Message-ID: <578477.patch.a077bb6d821d@nixpkgs.nixlore.dev>
+In-Reply-To: <578477@nixpkgs.nixlore.dev>
+References: <578477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578477/commits/a077bb6d821d86178f29e6e813b44338f9f4815c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578477
-base-commit: 3d7fece4fe85a94a9a5242f8c7e26ac038b3ab15
+ pkgs/development/python-modules/gradio/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index ede774967a31..e21dddd7c766 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -66,7 +66,7 @@
+   gradio-pdf,
+   ffmpeg,
+   ipython,
+-  mcp,
++  mcp_1,
+   polars,
+   pytest-asyncio,
+   respx,
+@@ -178,7 +178,7 @@ buildPythonPackage (finalAttrs: {
+     gradio-pdf
+     hypothesis
+     ipython
+-    mcp
++    mcp_1
+     polars
+     pytest-asyncio
+     pytestCheckHook
+@@ -483,7 +483,6 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   meta = {
+-    broken = lib.versionAtLeast mcp.version "2"; # https://github.com/gradio-app/gradio/pull/13921
+     homepage = "https://www.gradio.app/";
+     changelog = "https://github.com/gradio-app/gradio/releases/tag/${finalAttrs.src.tag}";
+     description = "Python library for easily interacting with trained machine learning models";
