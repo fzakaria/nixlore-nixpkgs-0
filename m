@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0-rolling-2026-10-21_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-10-23?=
-Date: Sat, 24 Oct 2026 21:10:28 +0000
-Message-ID: <577831.merged.1792876228@nixpkgs.nixlore.dev>
-In-Reply-To: <577831@nixpkgs.nixlore.dev>
-References: <577831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autenticacao-gov-pt-bin: use cacert bundle instead of vendored CA bundle
+Date: Sat, 24 Oct 2026 21:11:04 +0000
+Message-ID: <577806.merged.1792876264@nixpkgs.nixlore.dev>
+In-Reply-To: <577806@nixpkgs.nixlore.dev>
+References: <577806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577806
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4e6e38a4aa40e38f230dad6a93baef0687b4bb.
+Merged into master as 295a2906c212837ad51609546c4f4c63263e1fe8.
