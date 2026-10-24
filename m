@@ -1,49 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.asyncwhois: 1.1.14 -> 1.1.15
-Date: Sat, 24 Oct 2026 18:48:15 +0000
-Message-ID: <578395.c6388136485@nixpkgs.nixlore.dev>
-In-Reply-To: <578395@nixpkgs.nixlore.dev>
-References: <578395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] twenty: init at 2.65.0
+Date: Sat, 24 Oct 2026 18:50:11 +0000
+Message-ID: <578427.r5639489693@nixpkgs.nixlore.dev>
+In-Reply-To: <578427@nixpkgs.nixlore.dev>
+References: <578427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578395#issuecomment-6388136485
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578427#pullrequestreview-5639489693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 578395`
-Commit: [`218d13c2358ebf571ee50363bb695291a0a3e533`](https://github.com/NixOS/nixpkgs/commit/218d13c2358ebf571ee50363bb695291a0a3e533) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/218d13c2358ebf571ee50363bb695291a0a3e533..pull/578395/head))
-Merge: [`d059c9f1990645bf11b8bcab0b9ab1ecf533289d`](https://github.com/NixOS/nixpkgs/commit/d059c9f1990645bf11b8bcab0b9ab1ecf533289d)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40122053124/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.asyncwhois
-- python314Packages.asyncwhois
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.asyncwhois
-- python314Packages.asyncwhois
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.asyncwhois
-- python314Packages.asyncwhois
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
