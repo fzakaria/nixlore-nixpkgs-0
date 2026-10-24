@@ -1,17 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: add updateScript
-Date: Sat, 24 Oct 2026 21:53:49 +0000
-Message-ID: <574055.r5640174573@nixpkgs.nixlore.dev>
-In-Reply-To: <574055@nixpkgs.nixlore.dev>
-References: <574055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.py-expression-eval: migrate to pyproject
+Date: Sat, 24 Oct 2026 22:18:58 +0000
+Message-ID: <573768.merged.1792880338@nixpkgs.nixlore.dev>
+In-Reply-To: <573768@nixpkgs.nixlore.dev>
+References: <573768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574055#pullrequestreview-5640174573
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573768
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bfortz <bfortz@users.noreply.github.com>
+Merged into master as 8323a7081f6d6d1f26917d3650d697bb12ffa986.
