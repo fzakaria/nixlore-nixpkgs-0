@@ -1,46 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.261.0 -> 1.262.0
-Date: Sat, 24 Oct 2026 01:07:50 +0000
-Message-ID: <578115.patch.f8e99fed1257@nixpkgs.nixlore.dev>
-In-Reply-To: <578115@nixpkgs.nixlore.dev>
-References: <578115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: fix notification name and icon
+Date: Sat, 24 Oct 2026 01:08:34 +0000
+Message-ID: <578110.c6377959936@nixpkgs.nixlore.dev>
+In-Reply-To: <578110@nixpkgs.nixlore.dev>
+References: <578110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578115/commits/f8e99fed1257e145ab3a0143038ff039fbd6ed25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578110#issuecomment-6377959936
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 43d474b1edd2..58d61bf0b0d7 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -8,20 +8,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-tools";
--  version = "1.261.0";
-+  version = "1.262.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-scSPUam/rtEwPNec2JSJbQkmAnlJ2VC7ouXV6rpUxuc=";
-+    hash = "sha256-qOzJL19OboEhKiMMr+1NQXKB/OUYUcDcbPIRZlAhkOo=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-PZQcFflja6EK9VxR7eD1qzwl3+jbfF5kVE3yuvESk+I=";
-+  cargoHash = "sha256-2M/5JXWBWpH/3fdyoUVsWwtVBBgbvaxzfudSBvimtmQ=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578110`
+Commit: [`b1a3c3ba35c318c80b8a4d138ff980d8a56cb7cd`](https://github.com/NixOS/nixpkgs/commit/b1a3c3ba35c318c80b8a4d138ff980d8a56cb7cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1a3c3ba35c318c80b8a4d138ff980d8a56cb7cd..pull/578110/head))
+Merge: [`eb55186a20dbf1770b1264e1f7edb68bec5c7129`](https://github.com/NixOS/nixpkgs/commit/eb55186a20dbf1770b1264e1f7edb68bec5c7129)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/40047859523/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- heroic-unwrapped
+- heroic
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- heroic-unwrapped
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
