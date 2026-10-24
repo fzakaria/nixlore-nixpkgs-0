@@ -1,76 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 44.151.2 -> 44.181.0
-Date: Sat, 24 Oct 2026 23:29:09 +0000
-Message-ID: <578107.c6390886725@nixpkgs.nixlore.dev>
-In-Reply-To: <578107@nixpkgs.nixlore.dev>
-References: <578107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] contour: 0.7.0.8982 -> 0.8.0.9335
+Date: Sat, 24 Oct 2026 23:32:02 +0000
+Message-ID: <578401.merged.1792884722@nixpkgs.nixlore.dev>
+In-Reply-To: <578401@nixpkgs.nixlore.dev>
+References: <578401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578107#issuecomment-6390886725
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578401
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
-
-Command: `nixpkgs-review pr 578107`
-Commit: [`ae9ea63b06002f8a941ec67b0dc7010de6018663`](https://github.com/NixOS/nixpkgs/commit/ae9ea63b06002f8a941ec67b0dc7010de6018663) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae9ea63b06002f8a941ec67b0dc7010de6018663..pull/578107/head))
-Merge: [`1599c18fb51ebd20b2c698fbb475c863383a48f3`](https://github.com/NixOS/nixpkgs/commit/1599c18fb51ebd20b2c698fbb475c863383a48f3)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40142155942/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pwnx7jvqyvqy4kdyv97nbwwadw09qgiw-renovate-44.181.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/gd1fd2wngbyw47iszdzvkj16n8b3r6af-renovate-44.181.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xnwg76w9l227k3qkhn1nhsb5qcvk55x3-renovate-44.181.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- renovate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- renovate
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- renovate
+Merged into master as bd1c43074212641723f21b2ce128c44d0768a3c4.
