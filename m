@@ -1,33 +1,15 @@
-From: "ActuallyRuben" <ruben@actuallyruben.nl>
+From: "Shochraos" <Shochraos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hydra: fix invocations of runuser in hydra-init
-Date: Sat, 24 Oct 2026 12:53:58 +0000
-Message-ID: <578316.patch.98215ce1d73f@nixpkgs.nixlore.dev>
-In-Reply-To: <578316@nixpkgs.nixlore.dev>
-References: <578316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_discord_1.0.161_=E2=86=92_1.0.166?=
+Date: Sat, 24 Oct 2026 12:54:36 +0000
+Message-ID: <578304.closed.1792846476@nixpkgs.nixlore.dev>
+In-Reply-To: <578304@nixpkgs.nixlore.dev>
+References: <578304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578316/commits/98215ce1d73f1afafcc94d54bfa1808365a27599
-X-GitHub-Login: ActuallyRuben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578304
+X-GitHub-Login: Shochraos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/continuous-integration/hydra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index cc5a1a2ed868..4d69118d0c3c 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -894,8 +894,8 @@ in
- 
-         ${lib.optionalString haveLocalDB ''
-           if ! [ -e ${baseDir}/.db-created ]; then
--            runuser -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createuser hydra
--            runuser -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createdb -- -O hydra hydra
-+            runuser -u ${config.services.postgresql.superUser} -- ${config.services.postgresql.package}/bin/createuser hydra
-+            runuser -u ${config.services.postgresql.superUser} -- ${config.services.postgresql.package}/bin/createdb -O hydra hydra
-             touch ${baseDir}/.db-created
-           fi
-           echo "create extension if not exists pg_trgm" | runuser -u ${config.services.postgresql.superUser} -- ${config.services.postgresql.package}/bin/psql hydra
+Closed as a duplicate.
