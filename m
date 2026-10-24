@@ -1,45 +1,35 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] lib/strings/escapeShellArg: partially apply primops
-Date: Sat, 24 Oct 2026 03:23:25 +0000
-Message-ID: <578148.patch.1d5ab8a26e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] lib/strings/isValidPosixName: partially apply primop
+Date: Sat, 24 Oct 2026 03:23:26 +0000
+Message-ID: <578148.patch.bfa9a21a0587@nixpkgs.nixlore.dev>
 In-Reply-To: <578148@nixpkgs.nixlore.dev>
 References: <578148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578148/commits/1d5ab8a26e258ccdd48d9ab9e75284c1faa80436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578148/commits/bfa9a21a0587a1cca45ca0a542365afac9a4ea5f
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ lib/strings.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 530ae26a1f78..18dd49604098 100644
+index 18dd49604098..420cc2e11c72 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -1249,6 +1249,10 @@ rec {
+@@ -1321,7 +1321,11 @@ rec {
+ 
      :::
    */
-   escapeShellArg =
+-  isValidPosixName = name: match "[a-zA-Z_][a-zA-Z0-9_]*" name != null;
++  isValidPosixName =
 +    let
-+      alreadyEscaped = match "[[:alnum:],._+:@%/-]+";
-+      escapeQuotes = replaceString "'" "'\\''";
++      matchPosixName = match "[a-zA-Z_][a-zA-Z0-9_]*";
 +    in
-     arg:
-     let
-       string =
-@@ -1260,10 +1264,7 @@ rec {
-         # dependency on the entire original source.
-         if isPath arg && !isStorePath arg then "${arg}" else toString arg;
-     in
--    if match "[[:alnum:],._+:@%/-]+" string == null then
--      "'${replaceString "'" "'\\''" string}'"
--    else
--      string;
-+    if alreadyEscaped string == null then "'${escapeQuotes string}'" else string;
++    name: matchPosixName name != null;
  
    /**
-     Quote all arguments that have special characters to be safely passed to the
+     Translate a Nix value into a shell variable declaration, with proper escaping.
