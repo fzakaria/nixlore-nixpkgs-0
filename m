@@ -1,15 +1,15 @@
-From: "r-xyz" <r-xyz@users.noreply.github.com>
+From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport 568057 to release 26.05
-Date: Sat, 24 Oct 2026 13:19:29 +0000
-Message-ID: <574909.closed.1792847969@nixpkgs.nixlore.dev>
-In-Reply-To: <574909@nixpkgs.nixlore.dev>
-References: <574909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lookapp: 0.7.1 -> 0.7.5
+Date: Sat, 24 Oct 2026 15:56:23 +0000
+Message-ID: <574744.c6386312749@nixpkgs.nixlore.dev>
+In-Reply-To: <574744@nixpkgs.nixlore.dev>
+References: <574744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574909
-X-GitHub-Login: r-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574744#issuecomment-6386312749
+X-GitHub-Login: kunkka19xx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Well, how to get it merged?
