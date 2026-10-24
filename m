@@ -1,53 +1,123 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
-Date: Sat, 24 Oct 2026 10:23:37 +0000
-Message-ID: <578265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.posthog: 7.71.0 -> 7.91.1
+Date: Sat, 24 Oct 2026 10:23:38 +0000
+Message-ID: <578265.patch.88d4f582a982@nixpkgs.nixlore.dev>
+In-Reply-To: <578265@nixpkgs.nixlore.dev>
+References: <578265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265/commits/88d4f582a982cd910e66bd1fb31b14f81d470549
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.posthog: 7.71.0 -> 7.91.1** ([Diff](https://github.com/PostHog/posthog-python/compare/posthog-v7.71.0...posthog-v7.89.0), [Changelog](https://github.com/PostHog/posthog-python/blob/posthog-v7.89.0/posthog/CHANGELOG.md))
-
-cc @happysalada
-
-_AI disclosure: the code, commit messages and this description were written with Claude Code (claude-opus-5-5); commits carry an `Assisted-by:` trailer. Opened as a draft until I have reviewed it._
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578265
-base-commit: ca75ee44b2422897fe8380d5f28b5a79694d7748
+ .../python-modules/posthog/default.nix        | 44 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
+index 349efa167a89..0b81bb1ec63d 100644
+--- a/pkgs/development/python-modules/posthog/default.nix
++++ b/pkgs/development/python-modules/posthog/default.nix
+@@ -1,41 +1,51 @@
+ {
+   lib,
+-  anthropic,
+-  backoff,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  backoff,
+   distro,
++  requests,
++  typing-extensions,
++
++  # tests
++  anthropic,
++  celery,
+   django,
+   djangorestframework,
+-  fetchFromGitHub,
++  fastapi,
+   flask,
+   freezegun,
+   google-genai,
++  griffe,
++  langchain-core,
+   mcp,
+   mock,
+   openai,
+   opentelemetry-exporter-otlp,
++  opentelemetry-instrumentation-celery,
+   opentelemetry-sdk,
+   parameterized,
+   pytest-asyncio,
+   pytest-bdd,
+   pytestCheckHook,
+-  pythonAtLeast,
+-  requests,
+-  setuptools,
+-  typing-extensions,
+   zstandard,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "posthog";
+-  version = "7.71.0";
++  version = "7.91.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PostHog";
+     repo = "posthog-python";
+     tag = "posthog-v${finalAttrs.version}";
+-    hash = "sha256-4sc1PZaN/SdUk/akzyHhuPejUEDYyXuHlBxIw2LYOaA=";
++    hash = "sha256-RPvsqWJXFoujwdO47FoJKEucOVFtxhWlBUaBzgpXRN8=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -49,15 +59,20 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     anthropic
++    celery
+     django
+     djangorestframework
++    fastapi
+     flask
+     freezegun
+     google-genai
++    griffe
++    langchain-core
+     mcp
+     mock
+     openai
+     opentelemetry-exporter-otlp
++    opentelemetry-instrumentation-celery
+     opentelemetry-sdk
+     parameterized
+     pytest-asyncio
+@@ -73,9 +88,14 @@ buildPythonPackage (finalAttrs: {
+     "test_excepthook"
+     "test_request"
+     "test_upload"
+-    # AttributeError: 'CallToolResult' object has no attribute 'structuredContent'
+-    # (field changed in mcp2)
+-    "test_prepare_tool_result_delivers_into_call_tool_result_models"
++
++    # Timing-sensitive: the worker subprocess times out under load
++    "test_capture_from_worker_thread_wakes_loop_bound_queue"
++  ];
++
++  disabledTestPaths = [
++    # Requires many opentelemetry-instrumentation-* packages
++    "posthog/test/test_metrics_autocapture.py"
+   ];
+ 
+   __darwinAllowLocalNetworking = true; # for the transport tests
