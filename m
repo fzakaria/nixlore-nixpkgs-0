@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] matrix-synapse: 1.163.0 -> 1.163.2, fix tests
-Date: Sat, 24 Oct 2026 17:58:05 +0000
-Message-ID: <578412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-commander: fix build
+Date: Sat, 24 Oct 2026 17:58:06 +0000
+Message-ID: <578412.patch.5f4775fb40bf@nixpkgs.nixlore.dev>
+In-Reply-To: <578412@nixpkgs.nixlore.dev>
+References: <578412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578412/commits/5f4775fb40bf3d69bdb10e4aaa08e7e895583f28
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578336.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 11fb3a21b7c25de86c5d8a0643359f77ba2f0145)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578412
-base-commit: 2a47c1bc285c269cba421dd796c56850694f1bab
+ pkgs/by-name/ma/matrix-commander/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ma/matrix-commander/package.nix b/pkgs/by-name/ma/matrix-commander/package.nix
+index 97ed63a26da1..635e7a36f1e5 100644
+--- a/pkgs/by-name/ma/matrix-commander/package.nix
++++ b/pkgs/by-name/ma/matrix-commander/package.nix
+@@ -25,6 +25,7 @@ python3Packages.buildPythonApplication rec {
+       -e '/argparse/d' \
+       -e '/asyncio/d' \
+       -e '/datetime/d' \
++      -e '/async-timeout/d' \
+       setup.cfg requirements.txt
+   '';
+ 
