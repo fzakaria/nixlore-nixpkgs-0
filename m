@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.icalendar-searcher: 1.1.0 -> 1.3.0
-Date: Sat, 24 Oct 2026 14:54:32 +0000
-Message-ID: <578345.patch.1c287e4f43e2@nixpkgs.nixlore.dev>
-In-Reply-To: <578345@nixpkgs.nixlore.dev>
-References: <578345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvfs: remove libgcrypt dependency
+Date: Sat, 24 Oct 2026 14:55:06 +0000
+Message-ID: <578332.r5638678664@nixpkgs.nixlore.dev>
+In-Reply-To: <578332@nixpkgs.nixlore.dev>
+References: <578332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578345/commits/1c287e4f43e2762ac8b16dd8d7f112c9759092d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578332#pullrequestreview-5638678664
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/icalendar-searcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you.
 
-diff --git a/pkgs/development/python-modules/icalendar-searcher/default.nix b/pkgs/development/python-modules/icalendar-searcher/default.nix
-index 1cb174551852..219df721c4fa 100644
---- a/pkgs/development/python-modules/icalendar-searcher/default.nix
-+++ b/pkgs/development/python-modules/icalendar-searcher/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "icalendar-searcher";
--  version = "1.1.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-caldav";
-     repo = "icalendar-searcher";
-     tag = "v${version}";
--    hash = "sha256-doYeDgOdobCf2z2mPmeb23z8Akzy8bCEd2LgM6NSkYg=";
-+    hash = "sha256-FNrc+SQar8vftn2zGtMtQW5Tb9KwELSozt8oO4ogxn0=";
-   };
- 
-   build-system = [
+Your analysis is correct, though note the AFP deprecation was only done in 1.62.0, which is only in staging, not on master, at the moment. But it should still compile fine, just [reject non-anonymous access at runtime](https://github.com/GNOME/gvfs/blob/1c4508545b4814672f43c048b835136606c800cb/daemon/gvfsafpserver.c#L715-L728).
+
+But could you please include the context in the git message so it is not required to look at GitHub. Also please use a stable link for the deprecation `https://gitlab.gnome.org/GNOME/gvfs/-/commit/3d61f25537e004c205bfa749061f2c97f1f2c447`.
