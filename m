@@ -1,49 +1,38 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nftables: drop unneeded dependency on libpcap
-Date: Sat, 24 Oct 2026 21:01:33 +0000
-Message-ID: <578498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nftables: drop unneeded dependency on libpcap
+Date: Sat, 24 Oct 2026 21:01:34 +0000
+Message-ID: <578498.patch.bb3c35c947f0@nixpkgs.nixlore.dev>
+In-Reply-To: <578498@nixpkgs.nixlore.dev>
+References: <578498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578498/commits/bb3c35c947f0cea3c6a1732c143bfba347cd1c7c
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found this while trying to optimise my eval, needs someone who's better versed in this stuff to confirm but I *think* this dependency is just fully not needed, appeared in #66839 with no explanation
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578498
-base-commit: 83475a41c5c0f3129594dcc11cfc84253fc551e2
+ pkgs/os-specific/linux/nftables/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index 6ba71a0b4b8b..09b3df4ded74 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -12,7 +12,6 @@
+   docbook_xsl,
+   libmnl,
+   libnftnl,
+-  libpcap,
+   gmp,
+   jansson,
+   autoreconfHook,
+@@ -59,7 +58,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libmnl
+     libnftnl
+-    libpcap
+     gmp
+     jansson
+   ]
