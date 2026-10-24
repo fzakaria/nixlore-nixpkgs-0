@@ -1,17 +1,27 @@
-From: "ScatteredCognition" <ScatteredCognition@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/config/fonts: Bengali fonts have rendering issues with default font packages
-Date: Sat, 24 Oct 2026 11:11:13 +0000
-Message-ID: <578274.c6383496295@nixpkgs.nixlore.dev>
-In-Reply-To: <578274@nixpkgs.nixlore.dev>
-References: <578274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weka: modernize the expression
+Date: Sat, 24 Oct 2026 11:14:02 +0000
+Message-ID: <578285.c6383522488@nixpkgs.nixlore.dev>
+In-Reply-To: <578285@nixpkgs.nixlore.dev>
+References: <578285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578274#issuecomment-6383496295
-X-GitHub-Login: ScatteredCognition
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578285#issuecomment-6383522488
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into it further, [65-nonlatin.conf](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/b25ffeabd15b76f86c0c6736f6df2f1b89858010/conf.d/65-nonlatin.conf) from upstream fontconfig declares font fallbacks in addition to the `69-unifont.conf` file.
+## `nixpkgs-review` result
 
-However, if I understand it correctly, as alot of those fonts are not installed when using `fonts.enableDefaultPackages = true;`, it then falls back to using `69-unifont.conf` as a last resort, which matches GNU Freefonts.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578285`
+Commit: `790bbc769173c6dddb28f931702f10b825a600ef`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- weka
