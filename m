@@ -1,51 +1,41 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meli: fix rustfmt splicing when cross-compiling
-Date: Sat, 24 Oct 2026 21:00:42 +0000
-Message-ID: <578497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meli: fix cross compilation
+Date: Sat, 24 Oct 2026 21:00:43 +0000
+Message-ID: <578497.patch.010c33d4430e@nixpkgs.nixlore.dev>
+In-Reply-To: <578497@nixpkgs.nixlore.dev>
+References: <578497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578497/commits/010c33d4430e7dc7737fef3c8b39ad76942049d4
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select rustfmt from buildPackages before overriding asNightly.
-
 Assisted-by: Pi (gpt-6.1-sol)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578497
-base-commit: ecd8360cef4ce1ed9f804bf189cb1d0fa4b5add0
+ pkgs/by-name/me/meli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index 7a9bfc91a060..9032a7f66bf3 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -10,7 +10,7 @@
+   installShellFiles,
+   makeWrapper,
+   mandoc,
+-  rustfmt,
++  buildPackages,
+   file,
+   writableTmpDirAsHomeHook,
+ 
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
+     makeWrapper
+     mandoc
+     rustPlatform.bindgenHook
+-    (rustfmt.override { asNightly = true; })
++    (buildPackages.rustfmt.override { asNightly = true; })
+   ];
+ 
+   buildInputs = [
