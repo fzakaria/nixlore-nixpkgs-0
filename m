@@ -1,49 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pynuki: 1.6.3 -> 1.7.0
-Date: Sat, 24 Oct 2026 19:25:59 +0000
-Message-ID: <578453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pynuki: 1.6.3 -> 1.7.0
+Date: Sat, 24 Oct 2026 19:26:00 +0000
+Message-ID: <578453.patch.9f98cd24a960@nixpkgs.nixlore.dev>
+In-Reply-To: <578453@nixpkgs.nixlore.dev>
+References: <578453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578453/commits/9f98cd24a9608c93ed241f1673f88532b6fb9f92
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pschmitt/pynuki/releases/tag/1.7.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578453
-base-commit: c6897727e5b9756686e9f89eaa920c6c5d3418de
+ .../development/python-modules/pynuki/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynuki/default.nix b/pkgs/development/python-modules/pynuki/default.nix
+index 5fd1cbb52e1c..413c19aa128b 100644
+--- a/pkgs/development/python-modules/pynuki/default.nix
++++ b/pkgs/development/python-modules/pynuki/default.nix
+@@ -2,26 +2,31 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  uv-build,
+   pynacl,
+   requests,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynuki";
+-  version = "1.6.3";
++  version = "1.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pschmitt";
+     repo = "pynuki";
+     tag = version;
+-    hash = "sha256-PF5FmAuPcJXq8gQ8HyzdtL2HiiUjueT+LAS1lYRvrwM=";
++    hash = "sha256-oEdR4Ze11IfNzNup8oOECDTIWPjjAyE/KhGdgAQZHGE=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.13.0,<0.14.0" "uv_build"
++  '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ uv-build ];
++
++  dependencies = [
+     pynacl
+     requests
+   ];
