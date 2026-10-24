@@ -1,35 +1,27 @@
 From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
-Date: Sat, 24 Oct 2026 05:04:12 +0000
-Message-ID: <577983.rc4366066008@nixpkgs.nixlore.dev>
-In-Reply-To: <577983.rc4364143289@nixpkgs.nixlore.dev>
-References: <577983@nixpkgs.nixlore.dev> <577983.rc4364143289@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 05:15:44 +0000
+Message-ID: <577983.c6380269997@nixpkgs.nixlore.dev>
+In-Reply-To: <577983@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4366066008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#issuecomment-6380269997
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maintainerr/package.nix b/pkgs/by-name/ma/maintainerr/package.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +  meta = {
-> +    description = "Rules-based media library maintenance tool for Plex/Jellyfin";
-> +    homepage = "https://github.com/Maintainerr/Maintainerr";
-> +    changelog = "https://github.com/Maintainerr/Maintainerr/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ kiriwalawren ];
-> +    mainProgram = "maintainerr";
-> +    platforms = lib.platforms.linux;
+## `nixpkgs-review` result
 
-That action builds the CI's dev shell not the package. Setting `meta.platforms = lib.platforms.linux;` also tells CI to only build it on linux.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> What would be the process for verifying if it works on darwin if the author does not own a Mac?
+Command: `nixpkgs-review pr 577983`
+Commit: `da3fb68a3b51f0ddf4939e5668ccf34c331c6465`
 
-You could ask a Darwin user to review, but I wouldn't bother then. For that reason, packages are underrepresented on Darwin which is a bit sad but no huge problem.
+---
+### `x86_64-linux`
 
-`meta.platforms` states [what is supported](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#platforms-var-meta-platforms) by you as the maintainer.
+  :white_check_mark: 1 package built:
 
-I was mainly asking because I was curious, it's perfectly fine this way.
+- maintainerr
