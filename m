@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.4.20 -> 2.4.21
-Date: Sat, 24 Oct 2026 20:45:35 +0000
-Message-ID: <571697.closed.1792874735@nixpkgs.nixlore.dev>
-In-Reply-To: <571697@nixpkgs.nixlore.dev>
-References: <571697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] layerx: 1.6.1 -> 1.6.2
+Date: Sun, 25 Oct 2026 17:13:47 +0000
+Message-ID: <572054.c6400658545@nixpkgs.nixlore.dev>
+In-Reply-To: <572054@nixpkgs.nixlore.dev>
+References: <572054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571697
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572054#issuecomment-6400658545
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
