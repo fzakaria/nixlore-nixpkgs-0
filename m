@@ -1,39 +1,66 @@
-From: "akrine346b" <akrine346b@users.noreply.github.com>
+From: =?utf-8?q?=E7=81=AF=E7=81=AF=E7=90=86=E7=90=86?= <76834320+akrine346b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Stcgal: init at 1.10
-Date: Sun, 25 Oct 2026 07:51:18 +0000
-Message-ID: <578655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stcgal: init at 1.10
+Date: Sun, 25 Oct 2026 07:51:19 +0000
+Message-ID: <578655.patch.dc5da432fddd@nixpkgs.nixlore.dev>
+In-Reply-To: <578655@nixpkgs.nixlore.dev>
+References: <578655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578655/commits/dc5da432fddd51f56e506db3f7d3dab5c2d5e115
 X-GitHub-Login: akrine346b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a CLI tool for MCU8051 and add my ID into maintainer-list.nix.
-
-Stcgal's Homepage: https://github.com/grigorig/stcgal
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578655
-base-commit: 1288ba784d8c6a513eb68c1c9f345c5124501837
+ pkgs/by-name/st/stcgal/package.nix | 41 ++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/st/stcgal/package.nix
+
+diff --git a/pkgs/by-name/st/stcgal/package.nix b/pkgs/by-name/st/stcgal/package.nix
+new file mode 100644
+index 000000000000..8bc78df18272
+--- /dev/null
++++ b/pkgs/by-name/st/stcgal/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "stcgal";
++  version = "1.10";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "grigorig";
++    repo = "stcgal";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-SM2wtpJ1F6sfBwfX+2124fLfTtVNjwa5NqsWrhORGhI=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = with python3Packages; [
++    pyserial
++    tqdm
++    pyusb
++  ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "stcgal" ];
++
++  meta = {
++    description = "Command line flash programming tool for STC 8051 microcontrollers";
++    homepage = "https://github.com/grigorig/stcgal";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ akrine346b ];
++    mainProgram = "stcgal";
++  };
++})
