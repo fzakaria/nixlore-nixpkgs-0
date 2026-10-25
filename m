@@ -1,46 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kando: 3.0.0 -> 3.0.1
-Date: Sun, 25 Oct 2026 06:01:12 +0000
-Message-ID: <578638.patch.866a28362292@nixpkgs.nixlore.dev>
-In-Reply-To: <578638@nixpkgs.nixlore.dev>
-References: <578638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresql_19: 19beta4 -> 19rc1
+Date: Sun, 25 Oct 2026 06:11:00 +0000
+Message-ID: <578639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578638/commits/866a283622927bb9f937e4bdd51a8c5b2d9b87d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578639
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kando/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ka/kando/package.nix b/pkgs/by-name/ka/kando/package.nix
-index cc57d9f7a3c7..7839a3027532 100644
---- a/pkgs/by-name/ka/kando/package.nix
-+++ b/pkgs/by-name/ka/kando/package.nix
-@@ -23,20 +23,20 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "kando";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "kando-menu";
-     repo = "kando";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UBah/yWcGGyrZpSmahYO4mdYuaP3WQ2PnoZ1gfgWSZk=";
-+    hash = "sha256-ZkhN31zXqrVqHGdYfsJxDgzcmDm7+kpXvsh2oZIgwNw=";
-   };
- 
-   patches = [
-     ./add-deep-link-note.patch
-   ];
- 
--  npmDepsHash = "sha256-OUtUYSOjxBi8RPswGUTQKpt86ovW3k+qffcCxW2N9xw=";
-+  npmDepsHash = "sha256-u/1239QXrhiOiDHnox7uW1gzJD1BGPgU7LpU2WeDD4w=";
- 
-   npmFlags = [ "--ignore-scripts" ];
- 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578639
+base-commit: ea99fbef475b961e7cd50c2a1078578e4b075985
