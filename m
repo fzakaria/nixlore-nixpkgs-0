@@ -1,51 +1,44 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afew: fix build
-Date: Sun, 25 Oct 2026 10:36:40 +0000
-Message-ID: <578744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afew: fix documentation build with sphinx in postInstall
+Date: Sun, 25 Oct 2026 10:36:41 +0000
+Message-ID: <578744.patch.23de7d57cf47@nixpkgs.nixlore.dev>
+In-Reply-To: <578744@nixpkgs.nixlore.dev>
+References: <578744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578744/commits/23de7d57cf47344cd53724b680c788ae54340396
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure for `afew` by resolving two issues:
-- Corrected argument separation syntax in `makeWrapperArgs` so flags are properly parsed by the wrapper hook.
-- Added explicit `sphinx-build` step in `postInstall` to generate and install manpages into the `$man` output directory (`share/man/man1`), preventing empty output build errors.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is only a workaound until #573479 hits master.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578744
-base-commit: c5e095988fe37615661152c7ee2fb4e01767a816
+ pkgs/by-name/af/afew/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/af/afew/package.nix b/pkgs/by-name/af/afew/package.nix
+index 4a73e3afecd7..7d677f205bbd 100644
+--- a/pkgs/by-name/af/afew/package.nix
++++ b/pkgs/by-name/af/afew/package.nix
+@@ -25,6 +25,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     python3Packages.sphinxHook
+   ];
+ 
++  sphinxRoot = "docs";
+   sphinxBuilders = [
+     "html"
+     "man"
+@@ -58,6 +59,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "man"
+   ];
+ 
++  # Workaround for upstream packaging paths, can be removed once #573479 is resolved
++  postInstall = ''
++    sphinx-build -b man docs docs/build/man
++    install -Dm644 docs/build/man/*.1 -t $man/share/man/man1/
++  '';
++
+   meta = {
+     homepage = "https://github.com/afewmail/afew";
+     description = "Initial tagging script for notmuch mail";
