@@ -1,29 +1,17 @@
 From: "kiriwalawren" <kiriwalawren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
-Date: Sun, 25 Oct 2026 21:07:54 +0000
-Message-ID: <577983.rc4372425919@nixpkgs.nixlore.dev>
-In-Reply-To: <577983.rc4364143289@nixpkgs.nixlore.dev>
-References: <577983@nixpkgs.nixlore.dev> <577983.rc4364143289@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 21:18:09 +0000
+Message-ID: <577983.c6403421855@nixpkgs.nixlore.dev>
+In-Reply-To: <577983@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4372425919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#issuecomment-6403421855
 X-GitHub-Login: kiriwalawren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maintainerr/package.nix b/pkgs/by-name/ma/maintainerr/package.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +  meta = {
-> +    description = "Rules-based media library maintenance tool for Plex/Jellyfin";
-> +    homepage = "https://github.com/Maintainerr/Maintainerr";
-> +    changelog = "https://github.com/Maintainerr/Maintainerr/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ kiriwalawren ];
-> +    mainProgram = "maintainerr";
-> +    platforms = lib.platforms.linux;
+I still need to test this package on my server. When I do, I will mark this PR as ready for review. That will probably be a little bit later today.
 
-> That action builds the CI's dev shell not the package. Setting meta.platforms = lib.platforms.linux; also tells CI to only build it on linux.
-
-Thanks for letting me know. I was not aware of that. The PR template does not make that clear.
+Also, thanks for the warm welcome, @lennartmueh.  I've been using Nix for a few years now, I feel like I should have been here sooner.
