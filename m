@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] janus-gateway: 1.4.1 -> 1.4.3
-Date: Sun, 25 Oct 2026 23:12:48 +0000
-Message-ID: <579011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] janus-gateway: 1.4.1 -> 1.4.3
+Date: Sun, 25 Oct 2026 23:12:49 +0000
+Message-ID: <579011.patch.786ec9b10e26@nixpkgs.nixlore.dev>
+In-Reply-To: <579011@nixpkgs.nixlore.dev>
+References: <579011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579011/commits/786ec9b10e262a35a341f2cd4303f1dd0d103dcb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566498.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b654d0fab29d729a1106c252ef01a98cb657d095)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579011
-base-commit: 6c76cbb0dacc3e95a0f0c22f036fba7df8e2e428
+ pkgs/by-name/ja/janus-gateway/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/janus-gateway/package.nix b/pkgs/by-name/ja/janus-gateway/package.nix
+index 66618388dbee..65fd2ca80e39 100644
+--- a/pkgs/by-name/ja/janus-gateway/package.nix
++++ b/pkgs/by-name/ja/janus-gateway/package.nix
+@@ -34,13 +34,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "janus-gateway";
+-  version = "1.4.1";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "meetecho";
+     repo = "janus-gateway";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-/201zFwahtN9cH+iHqeAi5FCTXUE3Z6J1G5Xh0xzc3Q=";
++    sha256 = "sha256-P6+j9w5jqWJvnvjc2pNb1m8cU9SFj70AQI01qEctYrg=";
+   };
+ 
+   nativeBuildInputs = [
