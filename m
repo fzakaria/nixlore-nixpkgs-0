@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{bioutils,biocommons-seqrepo,hgvs,ga4gh,refgen-detector}: init
-Date: Sat, 24 Oct 2026 02:32:24 +0000
-Message-ID: <564215.rc4365694273@nixpkgs.nixlore.dev>
-In-Reply-To: <564215.patch.382bad066b1c@nixpkgs.nixlore.dev>
-References: <564215@nixpkgs.nixlore.dev> <564215.patch.382bad066b1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: fix build with vulkan-headers 1.4.350+
+Date: Sun, 25 Oct 2026 08:47:01 +0000
+Message-ID: <564173.r5642319608@nixpkgs.nixlore.dev>
+In-Reply-To: <564173@nixpkgs.nixlore.dev>
+References: <564173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215#discussion_r4365694273
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564173#pullrequestreview-5642319608
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/biocommons-seqrepo/default.nix b/pkgs/development/python-modules/biocommons-seqrepo/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  vcrpy,
-> +  htslib,
-> +  lib,
-> +}:
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "biocommons.seqrepo";
-> +  version = "0.6.11";
-> +  format = "setuptools";
+Approved.
 
-```suggestion
-  pyproject = true;
-```
+Thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
