@@ -1,79 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.extract-msg: 0.56.1 -> 0.57.0
-Date: Sun, 25 Oct 2026 12:10:31 +0000
-Message-ID: <578777.patch.5bc665a86544@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.docling-serve: relax websockets
+Date: Sun, 25 Oct 2026 12:10:32 +0000
+Message-ID: <578777.patch.7db3257284eb@nixpkgs.nixlore.dev>
 In-Reply-To: <578777@nixpkgs.nixlore.dev>
 References: <578777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578777/commits/5bc665a86544c9c774086fb9f514d59272c947af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578777/commits/7db3257284eb70f2ff14ca7a025e906b30069116
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TeamMsgExtractor/msg-extractor/compare/v0.56.1...v0.57.0
-
-Changelog: https://github.com/TeamMsgExtractor/msg-extractor/blob/v0.57.0/CHANGELOG.md
 ---
- .../python-modules/extract-msg/default.nix    | 24 +++++++++----------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ .../python-modules/docling-serve/default.nix           | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
-index 54a7edabff23..0fa25059e57d 100644
---- a/pkgs/development/python-modules/extract-msg/default.nix
-+++ b/pkgs/development/python-modules/extract-msg/default.nix
-@@ -1,34 +1,29 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--
--  # build-system
--  setuptools,
--
--  # dependencies
-   beautifulsoup4,
-+  buildPythonPackage,
-   compressed-rtf,
-   ebcdic,
-+  fetchFromGitHub,
-   olefile,
-+  pypdf,
-+  pytestCheckHook,
-   red-black-tree-mod,
-   rtfde,
-+  setuptools,
-   tzlocal,
--
--  # tests
--  pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "extract-msg";
--  version = "0.56.1";
-+  version = "0.57.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TeamMsgExtractor";
-     repo = "msg-extractor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9d4eu7fJyQBQ3XhPK7O16YIBha2YwaP8AvYh/6A2AYo=";
-+    hash = "sha256-CAj6plqIdMh5iUv9Hf/slZBu0A3B4gB9U/s3JnIv/0A=";
+diff --git a/pkgs/development/python-modules/docling-serve/default.nix b/pkgs/development/python-modules/docling-serve/default.nix
+index c9182ecaa97b..bde5bc7cc9fe 100644
+--- a/pkgs/development/python-modules/docling-serve/default.nix
++++ b/pkgs/development/python-modules/docling-serve/default.nix
+@@ -61,14 +61,16 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-sYpi7vgeUH2xw2Jq8Rgou8SsS8aq+TWgq29gqv/xNnU=";
    };
  
+-  build-system = [
+-    hatchling
+-  ];
+-
    pythonRelaxDeps = [
-@@ -48,7 +43,10 @@ buildPythonPackage (finalAttrs: {
-     tzlocal
+     "fastapi"
+     "opentelemetry-instrumentation-fastapi"
++    "websockets"
    ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pypdf
-+    pytestCheckHook
++
++  build-system = [
++    hatchling
 +  ];
- 
-   pythonImportsCheck = [ "extract_msg" ];
- 
++
+   dependencies = [
+     docling-core
+     docling-jobkit
