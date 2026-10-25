@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_gost:_3.3.0_=E2=86=92_3.3.?= =?utf-8?q?1?=
-Date: Sun, 25 Oct 2026 12:38:15 +0000
-Message-ID: <578784@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gost:_3.3.0_=E2=86=92_3.3.1?=
+Date: Sun, 25 Oct 2026 12:38:16 +0000
+Message-ID: <578784.patch.a0a6ba215980@nixpkgs.nixlore.dev>
+In-Reply-To: <578784@nixpkgs.nixlore.dev>
+References: <578784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578784/commits/a0a6ba2159803a8cdd60967a5dea9ffabd3e61e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578719.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7a7f57a4b5c4b8ce4e962bb3a4367531a3edba56)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578784
-base-commit: 3ea16152199721889ec1b3e9ab1503dbadc583ef
+ pkgs/by-name/go/gost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gost/package.nix b/pkgs/by-name/go/gost/package.nix
+index bdc03a19a4f6..08ec0a6c3009 100644
+--- a/pkgs/by-name/go/gost/package.nix
++++ b/pkgs/by-name/go/gost/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gost";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gost";
+     repo = "gost";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+g8YjOuH1WKfEYPLbrKB2YIHnY7HXJv0rQfxiL/jdQI=";
++    hash = "sha256-4c6x4NlAr79o7djGpyuLYg40VH3M3hp9MBQWLfPqzGQ=";
+   };
+ 
+-  vendorHash = "sha256-lEPJpOXyPiMbFEbVlMGdhBGRYj5JTx2zun7YmX19r4k=";
++  vendorHash = "sha256-KBOBJVkM2spogyGiLbnZMyZIJLohs1fwrQyKxJEuqnA=";
+ 
+   # Based on ldflags in upstream's .goreleaser.yaml
+   ldflags = [
