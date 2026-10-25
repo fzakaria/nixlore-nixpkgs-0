@@ -1,27 +1,27 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] mautrix-bluesky: init at 25.10
-Date: Sun, 25 Oct 2026 23:27:03 +0000
-Message-ID: <579016.patch.cf87889f9ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] mautrix-gvoice: init at 26.05
+Date: Sun, 25 Oct 2026 23:27:04 +0000
+Message-ID: <579016.patch.0a2880e6580a@nixpkgs.nixlore.dev>
 In-Reply-To: <579016@nixpkgs.nixlore.dev>
 References: <579016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/cf87889f9ca228916434e1abfcd70a24d0a646a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/0a2880e6580aa42fa7f47875d88e8a0fa4a23ff0
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-bluesky/package.nix | 77 +++++++++++++++++++++
+ pkgs/by-name/ma/mautrix-gvoice/package.nix | 77 ++++++++++++++++++++++
  1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-bluesky/package.nix
+ create mode 100644 pkgs/by-name/ma/mautrix-gvoice/package.nix
 
-diff --git a/pkgs/by-name/ma/mautrix-bluesky/package.nix b/pkgs/by-name/ma/mautrix-bluesky/package.nix
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/package.nix b/pkgs/by-name/ma/mautrix-gvoice/package.nix
 new file mode 100644
-index 000000000000..f014b02e9236
+index 000000000000..f4f9480bfc0e
 --- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-bluesky/package.nix
++++ b/pkgs/by-name/ma/mautrix-gvoice/package.nix
 @@ -0,0 +1,77 @@
 +{
 +  lib,
@@ -43,20 +43,20 @@ index 000000000000..f014b02e9236
 +  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
 +in
 +buildGoModule (finalAttrs: {
-+  pname = "mautrix-bluesky";
-+  version = "25.10";
++  pname = "mautrix-gvoice";
++  version = "26.05";
 +  tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mautrix";
-+    repo = "bluesky";
++    repo = "gvoice";
 +    tag = finalAttrs.tag;
-+    hash = "sha256-tADkD2WSATOubXiLX76qoqFp5aOst62qx40TjhLN2os=";
++    hash = "sha256-nzWrEwA3OVYAV6JIoCfe5NLpjdy7S9bfefAH6iRzOxg=";
 +  };
 +
-+  vendorHash = "sha256-4vX9KV2+TMxKkO7OGTazhDF9jx5/HNbenSUIN8qajLs=";
++  vendorHash = "sha256-iNOMX7gonvkQSH6r0tCtqD71fyUfQfHmclrWbH11XiU=";
 +
 +  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
 +
@@ -91,12 +91,12 @@ index 000000000000..f014b02e9236
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/mautrix/bluesky";
-+    description = "Matrix-Bluesky DM puppeting bridge";
++    homepage = "https://github.com/mautrix/gvoice";
++    description = "Matrix-Google Voice puppeting bridge";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [
 +      logn
 +    ];
-+    mainProgram = "mautrix-bluesky";
++    mainProgram = "mautrix-gvoice";
 +  };
 +})
