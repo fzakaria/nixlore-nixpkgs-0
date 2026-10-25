@@ -1,12 +1,12 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Sun, 25 Oct 2026 15:16:21 +0000
-Message-ID: <569784.c6399390103@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 16:08:55 +0000
+Message-ID: <569784.c6399958003@nixpkgs.nixlore.dev>
 In-Reply-To: <569784@nixpkgs.nixlore.dev>
 References: <569784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6399390103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6399958003
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 569784`
 Commit: `17532b74898e31f81b09adc0645814569fdaf3c3`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   ✅ 1 package built:
 
