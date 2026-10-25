@@ -1,46 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "one-d-wide" <one-d-wide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jython: build from source
-Date: Sun, 25 Oct 2026 14:27:20 +0000
-Message-ID: <578816.c6398866586@nixpkgs.nixlore.dev>
-In-Reply-To: <578816@nixpkgs.nixlore.dev>
-References: <578816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/i2pd: rename {client,server}Tunnels -> tunnels
+Date: Sun, 25 Oct 2026 14:34:06 +0000
+Message-ID: <578822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578816#issuecomment-6398866586
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578822
+X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Rename `{client,server}Tunnels` to just `tunnels`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+The renaming is done using `lib.mkChangedOptionModule`, inserting the now required `type` attribute where needed, so existing configurations keep working.
 
-Command: `nixpkgs-review pr 578816`
-Commit: [`514f28e5a205ec058b569057af297911dad6b94d`](https://github.com/NixOS/nixpkgs/commit/514f28e5a205ec058b569057af297911dad6b94d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/514f28e5a205ec058b569057af297911dad6b94d..pull/578816/head))
-Merge: [`597a23a18ec1c705e6dc05fb09bb26be59cfd19c`](https://github.com/NixOS/nixpkgs/commit/597a23a18ec1c705e6dc05fb09bb26be59cfd19c)
+In addition to being unnecessary https://github.com/NixOS/nixpkgs/pull/560212#discussion_r3940939777, the client/server distinction doesn't make sense now that i2pd has `torrent` tunnels https://github.com/NixOS/nixpkgs/issues/569458#issuecomment-6303484239. Thanks to @3JlOy-PYCCKUi for pointing out.
 
-Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/40201727049/attempts/1
+@h7x4 @edwtjo Could we merge this before 26.11 release please?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- jython
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- jython
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- jython
+GitHub: https://github.com/NixOS/nixpkgs/pull/578822
+base-commit: 601162bad86475308d0d22acee4f5ff6a859b5cc
