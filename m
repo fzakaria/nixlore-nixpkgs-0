@@ -1,35 +1,66 @@
 From: "Ludovic Vanasse" <mail@ludovicvanasse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tracecompass: document 12.1.0 update in release notes
-Date: Sun, 25 Oct 2026 17:07:40 +0000
-Message-ID: <578901.patch.d41f378fcd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tracecompass: keep launcher creation in installPhase
+Date: Sun, 25 Oct 2026 17:07:41 +0000
+Message-ID: <578901.patch.0c01f8a33f77@nixpkgs.nixlore.dev>
 In-Reply-To: <578901@nixpkgs.nixlore.dev>
 References: <578901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578901/commits/d41f378fcd78940bc237ee4d1073dfe5165209ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578901/commits/0c01f8a33f7718eb3c016a4ee44546245e5933ec
 X-GitHub-Login: lvanasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Summarize the CTF2 support and trace indexing fixes included in the
-11.2.0 to 12.1.0 update for Nixpkgs 26.11.
+Create the shell launcher during installation, then add the GApps
+environment in preFixup. This preserves the installPhase insertion point
+used by #577599 while keeping the GSettings smoke check working.
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- doc/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/tr/tracecompass/package.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index cd1e79d133fb..b8d1964deabd 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -400,6 +400,8 @@
+diff --git a/pkgs/by-name/tr/tracecompass/package.nix b/pkgs/by-name/tr/tracecompass/package.nix
+index e2003f29896a..8f562aa20245 100644
+--- a/pkgs/by-name/tr/tracecompass/package.nix
++++ b/pkgs/by-name/tr/tracecompass/package.nix
+@@ -78,8 +78,19 @@ stdenv.mkDerivation (finalAttrs: rec {
+   dontWrapGApps = true;
  
- - `whisparr` is now an alias for `whisparr_2`, and `whisparr_3` is now available.
- 
-+- `tracecompass` has been updated from 11.2.0 to 12.1.0. This adds support for more CTF2 field types and fixes trace indexing issues. See the upstream [12.0](https://github.com/eclipse-tracecompass/org.eclipse.tracecompass/wiki/NewIn12.0) and [12.1](https://github.com/eclipse-tracecompass/org.eclipse.tracecompass/wiki/NewIn12.1) release notes.
+   preFixup = ''
++    wrapProgramShell $out/bin/tracecompass "''${gappsWrapperArgs[@]}"
++  '';
 +
- - `homebox` v0.26.0 introduced a new, required value to be set, `HBOX_AUTH_API_KEY_PEPPER`. If one is not provided the module will create one, it is recommended that you back this up as it is part of API Key generation and validation.
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r . $out/trace-compass
++
++    patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/trace-compass/tracecompass
++
++    mkdir -p $out/bin
+     makeShellWrapper $out/trace-compass/tracecompass $out/bin/tracecompass \
+-      "''${gappsWrapperArgs[@]}" \
+       --prefix PATH : ${lib.makeBinPath [ jdk21 ]} \
+       --set JAVA_HOME ${jdk21} \
+       --prefix LD_LIBRARY_PATH : ${
+@@ -99,17 +110,6 @@ stdenv.mkDerivation (finalAttrs: rec {
+       --run 'if [[ " $* " != *" -configuration "* ]]; then
+          set -- -configuration "$HOME/.tracecompass/${version}/configuration" "$@"
+        fi'
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp -r . $out/trace-compass
+-
+-    patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/trace-compass/tracecompass
+-
+-    mkdir -p $out/bin
  
- - `nextpnr` introduced support for the nexus and gatemate architectures. Building support for each individual architecture can be configured using the package parameters.
+     mkdir -p $out/share/applications
+     cp ${desktopItem}/share/applications/* $out/share/applications
