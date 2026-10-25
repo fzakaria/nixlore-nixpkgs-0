@@ -1,17 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpr: 1.15.0 -> 1.15.1
-Date: Sun, 25 Oct 2026 21:54:37 +0000
-Message-ID: <578219.c6403856902@nixpkgs.nixlore.dev>
-In-Reply-To: <578219@nixpkgs.nixlore.dev>
-References: <578219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oapi-codegen: 2.8.0 -> 2.8.1
+Date: Sun, 25 Oct 2026 21:56:24 +0000
+Message-ID: <578135.merged.1792965384@nixpkgs.nixlore.dev>
+In-Reply-To: <578135@nixpkgs.nixlore.dev>
+References: <578135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578219#issuecomment-6403856902
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @yzhou216! The maa-assistant-arknights and maa-cli builds are already failing in Hydra so should not block the merge.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2aaa420fb8e8608fa349064db1ae2618127e5f5d.
