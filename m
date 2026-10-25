@@ -1,37 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
-Date: Sun, 25 Oct 2026 15:21:14 +0000
-Message-ID: <567590.c6399441933@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspecbleach: 0.3.1 -> 0.4.1
+Date: Sun, 25 Oct 2026 20:28:05 +0000
+Message-ID: <567954.c6402801666@nixpkgs.nixlore.dev>
+In-Reply-To: <567954@nixpkgs.nixlore.dev>
+References: <567954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-6399441933
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567954#issuecomment-6402801666
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567590`
-Commit: `e67c1c678c7d23c6dcb34d5a572381f7c15875dc`
-
----
-### `aarch64-darwin`
-
-  ✅ 11 packages built:
-
-- dukpy
-- markdown-to-confluence
-- python313Packages.dukpy
-- python313Packages.markdown-to-confluence
-- python313Packages.pyobjc-framework-SystemConfiguration
-- python313Packages.pypac
-- python314Packages.dukpy
-- python314Packages.markdown-to-confluence
-- python314Packages.pyobjc-framework-SystemConfiguration
-- python314Packages.pypac
-- mcp-atlassian
+superseded by https://github.com/NixOS/nixpkgs/pull/578969
