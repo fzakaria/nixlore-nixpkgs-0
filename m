@@ -1,36 +1,29 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azure-cli-extensions.k8s-configuration: relax pycryptodome dependency
-Date: Sun, 25 Oct 2026 09:18:04 +0000
-Message-ID: <578708.patch.bb875b0eed4c@nixpkgs.nixlore.dev>
-In-Reply-To: <578708@nixpkgs.nixlore.dev>
-References: <578708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qingping-ble: 1.2.0 -> 1.3.0
+Date: Sun, 25 Oct 2026 09:20:46 +0000
+Message-ID: <578698.c6395877411@nixpkgs.nixlore.dev>
+In-Reply-To: <578698@nixpkgs.nixlore.dev>
+References: <578698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578708/commits/bb875b0eed4c45fba4aec5f57dda9aecea6d2d6b
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578698#issuecomment-6395877411
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The extension pins pycryptodome~=3.21.0, which fails the runtime
-dependency check against 3.23.0. 2.3.0 is the latest version.
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/build/349636636
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: claude-opus-5-5
+Command: `nixpkgs-review pr 578698`
+Commit: `554e3ae1fd49c94082fb10105daf4e1260603a11`
+
 ---
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index e8471012ed52..cf97a263bcb1 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -270,6 +270,7 @@
-       pycryptodome
-       pyyaml
-     ];
-+    pythonRelaxDeps = [ "pycryptodome" ];
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
-   };
- 
+  ✅ 3 packages built:
+
+- python314Packages.qingping-ble
+- python313Packages.qingping-ble
+- tests.home-assistant-components.qingping
