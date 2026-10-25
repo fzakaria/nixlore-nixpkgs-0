@@ -1,61 +1,34 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solo2-cli: 0.2.2 -> 0.3.0-unstable-2026-08-20, add maintainer
-Date: Sun, 25 Oct 2026 02:35:15 +0000
-Message-ID: <578605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] solo2-cli: add maintainer
+Date: Sun, 25 Oct 2026 02:35:16 +0000
+Message-ID: <578605.patch.4bdcf8f676ab@nixpkgs.nixlore.dev>
+In-Reply-To: <578605@nixpkgs.nixlore.dev>
+References: <578605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578605/commits/4bdcf8f676ab8cb3bbc6169af8303841a9a4bf7c
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Update from 0.2.2 to 0.3.0-unstable-2026-08-20
-
-The [original](https://github.com/solokeys/solo2-cli) `solo2-cli` repository was archived on June 19th 2026.
-
-The Solokeys organisation now uses a [monorepo](https://github.com/solokeys/solo2) for the Solo 2 security key. The cli application is contained inside. Thus update `meta.homepage` and `src`.
-
-Version 0.2.2 of the application is not included in the monorepo, it starts from version 0.3.0. A new release has not been made, thus we bump to unstable.
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/579923
-
-### Add Maintainer
-
-I have added myself as a maintainer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578605
-base-commit: 41b8747244c337d0aa600bb27e41110a677bf879
+ pkgs/by-name/so/solo2-cli/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/solo2-cli/package.nix b/pkgs/by-name/so/solo2-cli/package.nix
+index f321561ea00d..25eb23630a63 100644
+--- a/pkgs/by-name/so/solo2-cli/package.nix
++++ b/pkgs/by-name/so/solo2-cli/package.nix
+@@ -54,7 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       asl20
+       mit
+     ]; # either at your option
+-    maintainers = with lib.maintainers; [ lukegb ];
++    maintainers = with lib.maintainers; [
++      magicquark
++      lukegb
++    ];
+     mainProgram = "solo2";
+   };
+ })
