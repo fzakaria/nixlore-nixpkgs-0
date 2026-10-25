@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark: 1.14.2 -> 1.17.2
-Date: Sun, 25 Oct 2026 10:02:12 +0000
-Message-ID: <578730.patch.82a90bffabfe@nixpkgs.nixlore.dev>
-In-Reply-To: <578730@nixpkgs.nixlore.dev>
-References: <578730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_*: update kernel patches
+Date: Sun, 25 Oct 2026 10:03:44 +0000
+Message-ID: <578687.rc4370433907@nixpkgs.nixlore.dev>
+In-Reply-To: <578687.patch.159c34882e31@nixpkgs.nixlore.dev>
+References: <578687@nixpkgs.nixlore.dev> <578687.patch.159c34882e31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578730/commits/82a90bffabfe7865cb0d600b0215ba2cb06e864f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578687#discussion_r4370433907
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -23,39 +24,6 @@ let
+> [...]
+> -    stripLen = 1;
+> -    extraPrefix = "kernel/";
+> -  };
+> -
+> -  kernel_6_19_patch = fetchpatch {
+> -    url = "https://github.com/CachyOS/CachyOS-PKGBUILDS/raw/d5629d64ac1f9e298c503e407225b528760ffd37/nvidia/nvidia-utils/kernel-6.19.patch";
+> -    hash = "sha256-YuJjSUXE6jYSuZySYGnWSNG5sfVei7vvxDcHx3K+IN4=";
+> -  };
 
-diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
-index 535a50344026..e96604234454 100644
---- a/pkgs/by-name/bu/bulwark/package.nix
-+++ b/pkgs/by-name/bu/bulwark/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "bulwark";
--  version = "1.14.2";
-+  version = "1.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "bulwarkmail";
-     repo = "webmail";
-     tag = finalAttrs.version;
--    hash = "sha256-fVYFas6YWt3IEXPFodduTLDk4jtGUaZpgSGXP7yUZcQ=";
-+    hash = "sha256-kgu+XoJZy7YG/erAnHP0dZYsFqMC+Cfy4wpMl6eEH7c=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  npmDepsHash = "sha256-0a/41q/e7h6FdBSJKhVPBHxEFsUdPLaA4yIpptBeQIU=";
-+  npmDepsHash = "sha256-Ke7Ey+PO086utG6YMGdQmSDWPJc4sKkOviFAixuQZPw=";
- 
-   strictDeps = true;
- 
+```suggestion
+  kernel_6_19_patch = fetchpatch {
+    url = "https://github.com/CachyOS/CachyOS-PKGBUILDS/raw/d5629d64ac1f9e298c503e407225b528760ffd37/nvidia/nvidia-utils/kernel-6.19.patch";
+    hash = "sha256-YuJjSUXE6jYSuZySYGnWSNG5sfVei7vvxDcHx3K+IN4=";
+  };
+```
+
+Revert for stable
