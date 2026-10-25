@@ -1,40 +1,24 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swaylock-effects: modernize
-Date: Sun, 25 Oct 2026 01:45:21 +0000
-Message-ID: <578596.patch.ad0a021c28ff@nixpkgs.nixlore.dev>
-In-Reply-To: <578596@nixpkgs.nixlore.dev>
-References: <578596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] moon-buggy: add starryreverie to maintainer list
+Date: Sun, 25 Oct 2026 01:45:34 +0000
+Message-ID: <578597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578596/commits/ad0a021c28ff200ca36b0752e506db2d56ecab5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578597
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bcd4073792ce58b2a9bbd206f2be72960fc2e4cf)
----
- pkgs/by-name/sw/swaylock-effects/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #577287.
 
-diff --git a/pkgs/by-name/sw/swaylock-effects/package.nix b/pkgs/by-name/sw/swaylock-effects/package.nix
-index 4478a364fb11..c3b9484f6bda 100644
---- a/pkgs/by-name/sw/swaylock-effects/package.nix
-+++ b/pkgs/by-name/sw/swaylock-effects/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "jirutka";
-     repo = "swaylock-effects";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cuFM+cbUmGfI1EZu7zOsQUj4rA4Uc4nUXcvIfttf9zE=";
-   };
- 
-@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i "s/version: '1\.3',/version: '${finalAttrs.version}',/" meson.build
-   '';
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578597
+base-commit: 27d5de576cda182b5da9ad9313b039da50fec7e4
