@@ -1,21 +1,26 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ki-ng: init at 0.0.20a; ki: switch to use maintained fork
-Date: Sun, 25 Oct 2026 10:07:38 +0000
-Message-ID: <575506.c6396314833@nixpkgs.nixlore.dev>
-In-Reply-To: <575506@nixpkgs.nixlore.dev>
-References: <575506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordcraft: 0.6.1 -> 0.9.0
+Date: Sun, 25 Oct 2026 10:09:49 +0000
+Message-ID: <575546.rc4370457833@nixpkgs.nixlore.dev>
+In-Reply-To: <575546.patch.f30941c21949@nixpkgs.nixlore.dev>
+References: <575546@nixpkgs.nixlore.dev> <575546.patch.f30941c21949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575506#issuecomment-6396314833
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575546#discussion_r4370457833
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As such, I've opened [this issue](https://github.com/langfield/ki/issues/180) to discuss the maintenance future with upstream.
+> diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
 
-Upstream author replied and they're in favor with switching to the fork:
+I think you can add these mime types
 
-> I think for now, your colleague's suggestion here about pointing to your fork and changing the attrpath is best.
+"application/vnd.ms-word.document.macroEnabled.12"
+"application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+"application/vnd.ms-word.template.macroEnabled.12"
+"application/msword"
+"application/msword-template"
 
-This said, I also want to backport our current fixes upstream, which the author said they'd be happy to review.
+https://github.com/storytold/wordcraft/blob/v0.9.0/packaging/linux/ai.storyteller.wordcraft.desktop
+same: https://github.com/storytold/wordcraft/blob/v0.10.0/packaging/linux/ai.storyteller.wordcraft.desktop
