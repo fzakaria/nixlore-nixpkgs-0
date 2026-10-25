@@ -1,22 +1,22 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gekko: 1.3.2 -> 1.3.3
-Date: Sun, 25 Oct 2026 20:33:29 +0000
-Message-ID: <578194.c6402876908@nixpkgs.nixlore.dev>
-In-Reply-To: <578194@nixpkgs.nixlore.dev>
-References: <578194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundcraft: 0.6.1 -> 0.12.1
+Date: Sun, 25 Oct 2026 20:33:30 +0000
+Message-ID: <578303.c6402877154@nixpkgs.nixlore.dev>
+In-Reply-To: <578303@nixpkgs.nixlore.dev>
+References: <578303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578194#issuecomment-6402876908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578303#issuecomment-6402877154
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BatteredBunny wants to merge this PR.
+@gaelj wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
@@ -24,6 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: BatteredBunny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: gaelj is a maintainer of all touched packages on the master branch.
 
 :x: Pull Request could not be merged (#305350)
