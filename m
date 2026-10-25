@@ -1,53 +1,122 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] make-initrd-ng: handle dlopen SONAME alternatives
-Date: Sun, 25 Oct 2026 15:04:28 +0000
-Message-ID: <578841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] make-initrd-ng: handle dlopen SONAME alternatives
+Date: Sun, 25 Oct 2026 15:04:29 +0000
+Message-ID: <578841.patch.45e574d8f183@nixpkgs.nixlore.dev>
+In-Reply-To: <578841@nixpkgs.nixlore.dev>
+References: <578841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578841/commits/45e574d8f183196619e88a0ab89e9aed4e0f4b19
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Treat `soname` entries in `.note.dlopen` notes as ordered alternatives rather than independent dependencies. `make-initrd-ng` now resolves the first matching library found in `rpaths`, avoiding spurious missing-dependency warnings for unused fallback SONAMEs.
-
-I've been driving this for months without issues https://github.com/qweered/hyprnixos/commit/c7e152dfbb95db2e3cebe304aae5e2a6e29fbd31, originally fixes cachyos kernel warning
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 Assisted-by: codex with gpt-5.6-sol-high
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578841
-base-commit: a1defbae3313281d3151e9be6d229154e59e189e
+ .../kernel/make-initrd-ng/src/main.rs         | 57 ++++++++++++-------
+ 1 file changed, 36 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+index b04e546d388a..00567a96dcc1 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
++++ b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+@@ -80,6 +80,23 @@ impl<T: Clone + Eq + Hash> NonRepeatingQueue<T> {
+     }
+ }
+ 
++fn find_library(
++    sonames: &[String],
++    rpaths: &[Box<Path>],
++    is_available: impl Fn(&Path) -> bool,
++) -> Option<PathBuf> {
++    for soname in sonames {
++        for rpath in rpaths {
++            let library = rpath.join(soname);
++            if is_available(&library) {
++                return Some(library);
++            }
++        }
++    }
++
++    None
++}
++
+ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr> + std::fmt::Debug>(
+     source: P,
+     elf: Elf,
+@@ -109,7 +126,7 @@ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr> + std::fmt::Debug>(
+                 .position(|x| *x == 0)
+                 .unwrap_or(note.desc.len())];
+             let parsed = serde_json::from_slice::<Vec<DLOpenNote>>(payload)?;
+-            for mut parsed_note in parsed {
++            for parsed_note in parsed {
+                 if dlopen.use_priority
+                     >= parsed_note.priority.unwrap_or(DLOpenPriority::Recommended)
+                     || parsed_note
+@@ -117,7 +134,9 @@ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr> + std::fmt::Debug>(
+                         .map(|f| dlopen.features.contains(&f))
+                         .unwrap_or(false)
+                 {
+-                    dlopen_libraries.append(&mut parsed_note.soname);
++                    // SONAMEs in one note are ordered alternatives, not
++                    // independent dependencies.
++                    dlopen_libraries.push(parsed_note.soname);
+                 }
+             }
+         }
+@@ -137,39 +156,35 @@ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr> + std::fmt::Debug>(
+         .map(|p| Box::<Path>::from(Path::new(p)))
+         .collect::<Vec<_>>();
+ 
+-    for line in elf
++    for sonames in elf
+         .libraries
+         .into_iter()
+-        .map(|s| s.to_string())
++        .map(|s| vec![s.to_string()])
+         .chain(dlopen_libraries)
+     {
+-        let mut found = false;
+-        for path in &rpaths_as_path {
+-            let lib = path.join(&line);
+-            if lib.exists() {
+-                // No need to recurse. The queue will bring it back round.
+-                queue.push_back(StorePath {
+-                    path: Box::from(lib.as_path()),
+-                    dlopen: dlopen.clone(),
+-                });
+-                found = true;
+-                break;
+-            }
+-        }
+-        if !found {
++        if let Some(library) = find_library(&sonames, &rpaths_as_path, Path::exists) {
++            // No need to recurse. The queue will bring it back round.
++            queue.push_back(StorePath {
++                path: library.into_boxed_path(),
++                dlopen: dlopen.clone(),
++            });
++        } else {
+             // In Nix, glibc's own libraries lack rpath entries pointing to
+             // themselves, so the dynamic linker (ld-linux-*.so.*) and libc.so.*
+             // can never be resolved through rpath alone. They are always present
+             // in the initrd: the linker via elf.interpreter above, and libc via
+             // at least one binary's rpath. Suppress these known-benign cases.
+             // See also: the ld*.so.? skip in stage-1.nix findLibs.
+-            let is_glibc_runtime = (line.starts_with("ld-") && line.contains(".so"))
+-                || line.starts_with("libc.so");
++            let is_glibc_runtime = sonames.len() == 1 && {
++                let soname = &sonames[0];
++                (soname.starts_with("ld-") && soname.contains(".so"))
++                    || soname.starts_with("libc.so")
++            };
+ 
+             if !is_glibc_runtime {
+                 eprintln!(
+                     "Warning: Couldn't satisfy dependency {} for {:?}",
+-                    line,
++                    sonames.join(" or "),
+                     OsStr::new(&source)
+                 );
+             }
