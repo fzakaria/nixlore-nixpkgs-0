@@ -1,42 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.multipart: 2.0.0 -> 2.0.1
-Date: Sun, 25 Oct 2026 17:33:11 +0000
-Message-ID: <578914.patch.5486f5428d41@nixpkgs.nixlore.dev>
-In-Reply-To: <578914@nixpkgs.nixlore.dev>
-References: <578914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pkginfo: 1.12.1.2 -> 1.13.3
+Date: Sun, 25 Oct 2026 17:34:15 +0000
+Message-ID: <578911.r5644367153@nixpkgs.nixlore.dev>
+In-Reply-To: <578911@nixpkgs.nixlore.dev>
+References: <578911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578914/commits/5486f5428d416f1d64ed5139b79c3a7739d03b5a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578911#pullrequestreview-5644367153
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/defnull/multipart/compare/v2.0.0...v2.0.1
-
-Changelog: https://github.com/defnull/multipart/blob/v2.0.1/CHANGELOG.rst
----
- pkgs/development/python-modules/multipart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
-index 439de00b98cc..691fbf5b4687 100644
---- a/pkgs/development/python-modules/multipart/default.nix
-+++ b/pkgs/development/python-modules/multipart/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "multipart";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "defnull";
-     repo = "multipart";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1/G8qUnY7i5OvxkTSebC2pae9lzzfvnozJSVVylqB7w=";
-+    hash = "sha256-Klo2HaIBo3xrCzQT2BxVpRCdaaKqCT1vtITMPABE6s0=";
-   };
- 
-   build-system = [ flit-core ];
+The PR's base branch is set to `master`, and this PR causes 671 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
