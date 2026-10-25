@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuls: build with `GOEXPERIMENT=jsonv2`
-Date: Sun, 25 Oct 2026 17:56:00 +0000
-Message-ID: <578831.r5644488282@nixpkgs.nixlore.dev>
-In-Reply-To: <578831@nixpkgs.nixlore.dev>
-References: <578831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pkginfo: 1.12.1.2 -> 1.13.3
+Date: Sun, 25 Oct 2026 17:56:12 +0000
+Message-ID: <578911.closed.1792950972@nixpkgs.nixlore.dev>
+In-Reply-To: <578911@nixpkgs.nixlore.dev>
+References: <578911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578831#pullrequestreview-5644488282
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
