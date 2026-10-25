@@ -1,87 +1,51 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paraview: add headless EGL render test
-Date: Sun, 25 Oct 2026 15:44:25 +0000
-Message-ID: <578856.patch.d1aab5af2867@nixpkgs.nixlore.dev>
-In-Reply-To: <578856@nixpkgs.nixlore.dev>
-References: <578856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mqattack: 0.1.2 -> 0.1.3
+Date: Sun, 25 Oct 2026 15:44:45 +0000
+Message-ID: <578857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578856/commits/d1aab5af28671299f8bfbf7e3c855c4f74bfb90a
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run pvpython --force-offscreen-rendering on Mesa's software EGL with no
-display and assert that the render window class is vtkEGLRenderWindow
-and the rendered image is not uniform.
+Diff: https://github.com/affolter-engineering/mqattack/compare/0.1.2...0.1.3
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Changelog: https://github.com/affolter-engineering/mqattack/releases/tag/0.1.3
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pa/paraview/package.nix        | 16 +++++++++++++++
- pkgs/by-name/pa/paraview/test-egl-render.py | 22 +++++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/pa/paraview/test-egl-render.py
-
-diff --git a/pkgs/by-name/pa/paraview/package.nix b/pkgs/by-name/pa/paraview/package.nix
-index 6046db5170e9..2aa7f3cd4ff8 100644
---- a/pkgs/by-name/pa/paraview/package.nix
-+++ b/pkgs/by-name/pa/paraview/package.nix
-@@ -8,6 +8,8 @@
-   protobuf,
-   vtk-full,
-   testers,
-+  runCommand,
-+  mesa,
- }:
- let
-   paraviewFilesUrl = "https://www.paraview.org/files";
-@@ -118,6 +120,20 @@ stdenv.mkDerivation (finalAttrs: {
-         qt6Packages.wrapQtAppsHook
-       ];
-     };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    # Render offscreen through EGL with Mesa's software rasterizer: no GPU, no X.
-+    egl-render =
-+      runCommand "paraview-test-egl-render"
-+        {
-+          nativeBuildInputs = [ mesa.llvmpipeHook ];
-+          env.EGL_PLATFORM = "surfaceless";
-+        }
-+        ''
-+          # Automatic window selection (no DISPLAY) must reach EGL.
-+          mkdir $out
-+          ${finalAttrs.finalPackage}/bin/pvpython --force-offscreen-rendering ${./test-egl-render.py} $out/render.png
-+        '';
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/pa/paraview/test-egl-render.py b/pkgs/by-name/pa/paraview/test-egl-render.py
-new file mode 100644
-index 000000000000..eb08e4c58295
---- /dev/null
-+++ b/pkgs/by-name/pa/paraview/test-egl-render.py
-@@ -0,0 +1,22 @@
-+import sys
-+
-+from paraview.simple import GetActiveViewOrCreate, Render, SaveScreenshot, Show, Sphere
-+from vtkmodules.vtkIOImage import vtkPNGReader
-+
-+out = sys.argv[1]
-+
-+Show(Sphere())
-+view = GetActiveViewOrCreate("RenderView")
-+Render(view)
-+
-+window = view.GetRenderWindow()
-+
-+# Guard against a silent fallback to another window class (X11, OSMesa).
-+assert window.GetClassName() == "vtkEGLRenderWindow", window.GetClassName()
-+
-+assert SaveScreenshot(out, view, ImageResolution=[64, 64])
-+reader = vtkPNGReader()
-+reader.SetFileName(out)
-+reader.Update()
-+low, high = reader.GetOutput().GetPointData().GetScalars().GetRange()
-+assert high > low, "rendered image is uniform"
+GitHub: https://github.com/NixOS/nixpkgs/pull/578857
+base-commit: 79b7cedfeb312b0186e9f3309749091212827bb5
