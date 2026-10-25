@@ -1,34 +1,27 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] headscale: 0.29.3 -> 0.29.6
-Date: Sun, 25 Oct 2026 19:37:17 +0000
-Message-ID: <578921.c6402228540@nixpkgs.nixlore.dev>
-In-Reply-To: <578921@nixpkgs.nixlore.dev>
-References: <578921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
+Date: Sun, 25 Oct 2026 19:38:28 +0000
+Message-ID: <578908.rc4372132398@nixpkgs.nixlore.dev>
+In-Reply-To: <578908.patch.04bcf623a00a@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev> <578908.patch.04bcf623a00a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578921#issuecomment-6402228540
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#discussion_r4372132398
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+> @@ -66,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # The IPC test scripts put `#!/bin/bash` after the license header, so
+> +    # ctest cannot execute them (exec format error).
+> +    # https://github.com/oneapi-src/unified-memory-framework/pull/1618
+> +    (fetchpatch {
+> +      name = "move-shebangs-to-the-top.patch";
+> +      url = "https://github.com/oneapi-src/unified-memory-framework/commit/3ab0bc195f72060555f154475ec3abe01d2ba742.patch";
+> +      hash = "sha256-0+dgOFNmGrxXPWxtsc1mvzj0V8+eJhH2HkGooDcNdhs=";
+> +    })
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578921`
-Commit: `ff3d01c89d30c9167e1a07fb95642c67fb23a983`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- headscale
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- headscale
+For an unmerged PR, `fetchpatch` is unstable as it will break once its merged/closed (and GitHub runs GC)
