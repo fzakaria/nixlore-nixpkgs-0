@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 3.7.0 -> 3.9.0
-Date: Sun, 25 Oct 2026 10:26:35 +0000
-Message-ID: <576822.merged.1792923995@nixpkgs.nixlore.dev>
-In-Reply-To: <576822@nixpkgs.nixlore.dev>
-References: <576822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Sun, 25 Oct 2026 11:29:47 +0000
+Message-ID: <576743.rc4370672690@nixpkgs.nixlore.dev>
+In-Reply-To: <576743.patch.94d27d96ed35@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev> <576743.patch.94d27d96ed35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4370672690
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70242f9d262685722fbbe423a678922c4888fa36.
+> diff --git a/pkgs/by-name/mi/mitos/package.nix b/pkgs/by-name/mi/mitos/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    in
+> +    extraGrammars
+> +    // helixGrammars
+> +    // {
+> +      # already fixed in the revisions mitos pins
+> +      tree-sitter-perl = helixGrammars.tree-sitter-perl.overrideAttrs { postPatch = ""; };
+> +      tree-sitter-tlaplus = helixGrammars.tree-sitter-tlaplus.overrideAttrs { dontPatch = true; };
+> +    };
+
+I feel like this part can leverage #562257 to override more elegantly instead.
