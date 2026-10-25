@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janus-gateway: 1.4.1 -> 1.4.3
-Date: Sun, 25 Oct 2026 23:12:49 +0000
-Message-ID: <579011.patch.786ec9b10e26@nixpkgs.nixlore.dev>
-In-Reply-To: <579011@nixpkgs.nixlore.dev>
-References: <579011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-gemm: fix build
+Date: Sun, 25 Oct 2026 23:12:52 +0000
+Message-ID: <578978.r5645827152@nixpkgs.nixlore.dev>
+In-Reply-To: <578978@nixpkgs.nixlore.dev>
+References: <578978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579011/commits/786ec9b10e262a35a341f2cd4303f1dd0d103dcb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578978#pullrequestreview-5645827152
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b654d0fab29d729a1106c252ef01a98cb657d095)
----
- pkgs/by-name/ja/janus-gateway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ja/janus-gateway/package.nix b/pkgs/by-name/ja/janus-gateway/package.nix
-index 66618388dbee..65fd2ca80e39 100644
---- a/pkgs/by-name/ja/janus-gateway/package.nix
-+++ b/pkgs/by-name/ja/janus-gateway/package.nix
-@@ -34,13 +34,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "janus-gateway";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "meetecho";
-     repo = "janus-gateway";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-/201zFwahtN9cH+iHqeAi5FCTXUE3Z6J1G5Xh0xzc3Q=";
-+    sha256 = "sha256-P6+j9w5jqWJvnvjc2pNb1m8cU9SFj70AQI01qEctYrg=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
