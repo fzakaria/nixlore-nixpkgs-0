@@ -1,29 +1,17 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniux: 0.13.0 -> 0.14.0
-Date: Sun, 25 Oct 2026 10:39:28 +0000
-Message-ID: <578717.c6396608084@nixpkgs.nixlore.dev>
-In-Reply-To: <578717@nixpkgs.nixlore.dev>
-References: <578717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-slugify: 8.0.4 -> 9.1.3
+Date: Sun, 25 Oct 2026 10:39:59 +0000
+Message-ID: <578741.r5642776065@nixpkgs.nixlore.dev>
+In-Reply-To: <578741@nixpkgs.nixlore.dev>
+References: <578741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578717#issuecomment-6396608084
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578741#pullrequestreview-5642776065
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Tested basic IPv4, IPv6 and onion service functionality through curl using `check.torproject.org/api/ip`, `ip4.infr.ax`, and `ip6.infr.ax`.
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578717`
-Commit: `9d08b3b42e221e54f0ef142ff5115e4639c26a3b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- oniux
+The PR's base branch is set to `master`, but this PR causes 1428 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
