@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsrx: 1.0.2 -> 1.0.3
-Date: Sun, 25 Oct 2026 17:06:08 +0000
-Message-ID: <578045.merged.1792947968@nixpkgs.nixlore.dev>
-In-Reply-To: <578045@nixpkgs.nixlore.dev>
-References: <578045@nixpkgs.nixlore.dev>
+Subject: Re: Out-of-Bounds Write in Google Brotli Decoder
+Date: Sun, 25 Oct 2026 17:34:15 +0000
+Message-ID: <577796.c6400882456@nixpkgs.nixlore.dev>
+In-Reply-To: <577796@nixpkgs.nixlore.dev>
+References: <577796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578045
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577796#issuecomment-6400882456
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c8a169889e14c1ded03608259ef991872fa7202.
+PR that will bring this to `release-26.05`:
+
+* https://github.com/NixOS/nixpkgs/pull/575490
