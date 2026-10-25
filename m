@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: use build binaries in `check` to fix cross compilation
-Date: Sun, 25 Oct 2026 11:19:13 +0000
-Message-ID: <578753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: use build binaries in `check` to fix cross compilation
+Date: Sun, 25 Oct 2026 11:19:14 +0000
+Message-ID: <578753.patch.825ab00534dc@nixpkgs.nixlore.dev>
+In-Reply-To: <578753@nixpkgs.nixlore.dev>
+References: <578753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578753/commits/825ab00534dc83e0247e70bdf35284187dfff20e
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,6 +18,7 @@ $ nix-build --expr '((import ./. {}).pkgsCross.aarch64-multiplatform.nixos {
     services.btrfs.autoScrub.enable = true;
   }).config.systemd.units."btrfs-scrub@.service".unit'
 ```
+
 which would previously fail like:
 ```
 building '/nix/store/95nbdjsasnira5mdhkz1wk3c8cggflzc-pythoncheck.sh.drv'...
@@ -27,44 +30,86 @@ error: builder for '/nix/store/95nbdjsasnira5mdhkz1wk3c8cggflzc-pythoncheck.sh.d
             nix log /nix/store/95nbdjsasnira5mdhkz1wk3c8cggflzc-pythoncheck.sh.drv
 error: 1 dependencies of derivation '/nix/store/j2qs14w9vmvjfnxjm07kfpva9ykphjig-unit-btrfs-scrub-.service.drv' failed to build
 ```
+
 or a more detached repro:
 ```
 $ nix-build -E "(import ./. {}).pkgsCross.aarch64-multiplatform.writers.writePython3 ''hello'' {} ''
     print('hello world')
   ''"
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578753
-base-commit: 4fa2332e7a9c1e003e83b11477d6a97355199a3a
+ pkgs/build-support/writers/scripts.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index ac9c23ae77b7..6361ee04024b 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -409,13 +409,13 @@ rec {
+         argsOrScript
+         // {
+           interpreter = "${lib.getExe pkgs.dash}";
+-          check = argsOrScript.check or "${lib.getExe pkgs.dash} -n";
++          check = argsOrScript.check or "${lib.getExe buildPackages.dash} -n";
+         }
+       ) name
+     else
+       makeScriptWriter {
+         interpreter = "${lib.getExe pkgs.dash}";
+-        check = "${lib.getExe pkgs.dash} -n";
++        check = "${lib.getExe buildPackages.dash} -n";
+       } name argsOrScript;
+ 
+   /**
+@@ -490,13 +490,13 @@ rec {
+         argsOrScript
+         // {
+           interpreter = "${lib.getExe pkgs.fish} --no-config";
+-          check = "${lib.getExe pkgs.fish} --no-config --no-execute"; # syntax check only
++          check = "${lib.getExe buildPackages.fish} --no-config --no-execute"; # syntax check only
+         }
+       ) name
+     else
+       makeScriptWriter {
+         interpreter = "${lib.getExe pkgs.fish} --no-config";
+-        check = "${lib.getExe pkgs.fish} --no-config --no-execute"; # syntax check only
++        check = "${lib.getExe buildPackages.fish} --no-config --no-execute"; # syntax check only
+       } name argsOrScript;
+ 
+   /**
+@@ -606,7 +606,7 @@ rec {
+     {
+       makeWrapperArgs ? [ ],
+       babashka ? pkgs.babashka-unwrapped,
+-      check ? "${lib.getExe pkgs.clj-kondo} --lint",
++      check ? "${lib.getExe buildPackages.clj-kondo} --lint",
+       ...
+     }@args:
+     makeScriptWriter (
+@@ -947,7 +947,7 @@ rec {
+         interpreter =
+           if libraries == [ ] then "${ruby}/bin/ruby" else "${(ruby.withPackages (ps: libraries))}/bin/ruby";
+         # Rubocop doesn't seem to like running in this fashion.
+-        #check = (writeDash "rubocop.sh" ''
++        #check = (buildPackages.writers.writeDash "rubocop.sh" ''
+         #  exec ${lib.getExe buildRubyPackages.rubocop} "$1"
+         #'');
+       }
+@@ -992,7 +992,7 @@ rec {
+         # else (lua.withPackages (ps: libraries)).interpreter
+         # This should support packages! I just cant figure out why some dependency collision happens whenever I try to run this.
+         check = (
+-          writeDash "luacheck.sh" ''
++          buildPackages.writers.writeDash "luacheck.sh" ''
+             exec ${buildLuaPackages.luacheck}/bin/luacheck "$1"
+           ''
+         );
+@@ -1214,7 +1214,7 @@ rec {
+           else
+             (python.withPackages (toFunction libraries)).interpreter;
+         check = optionalString (python.isPy3k && doCheck) (
+-          writeDash "pythoncheck.sh" ''
++          buildPackages.writers.writeDash "pythoncheck.sh" ''
+             exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
+           ''
+         );
