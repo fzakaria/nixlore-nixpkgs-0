@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veracrypt: 1.26.29 -> 1.26.30
-Date: Sun, 25 Oct 2026 22:57:42 +0000
-Message-ID: <579008.patch.3bfdbf0242af@nixpkgs.nixlore.dev>
-In-Reply-To: <579008@nixpkgs.nixlore.dev>
-References: <579008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiontfy: 0.8.5 -> 0.8.6
+Date: Sun, 25 Oct 2026 22:59:22 +0000
+Message-ID: <578865.r5645784683@nixpkgs.nixlore.dev>
+In-Reply-To: <578865@nixpkgs.nixlore.dev>
+References: <578865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579008/commits/3bfdbf0242af4119476b079712e58de4fe414ea9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578865#pullrequestreview-5645784683
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4fd9b568f7f73122413965282345af39ef3b40e7)
----
- pkgs/by-name/ve/veracrypt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-index 4ed9843fc890..a9b4a113c318 100644
---- a/pkgs/by-name/ve/veracrypt/package.nix
-+++ b/pkgs/by-name/ve/veracrypt/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "veracrypt";
--  version = "1.26.29";
-+  version = "1.26.30";
- 
-   src = fetchFromGitHub {
-     owner = "veracrypt";
-     repo = "VeraCrypt";
-     tag = "VeraCrypt_${finalAttrs.version}";
--    hash = "sha256-Q+WUz8F63cP9/KlZUn9xLu2V9wO4FeY7AtErE1T9Km4=";
-+    hash = "sha256-sjccuVsHU9C76tgRRw8Ew8scaDOT900+/7SnpqRjPRQ=";
-   };
- 
-   patches = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578865`
+Commit: `d9039f70ada3091f832642432e6f0ad228353269`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.aiontfy
+- python314Packages.aiontfy
+- tests.home-assistant-components.ntfy
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
