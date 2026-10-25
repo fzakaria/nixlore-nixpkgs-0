@@ -1,17 +1,19 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] citrix-workspace: fix runtime integration and package logging service
-Date: Sun, 25 Oct 2026 05:59:44 +0000
-Message-ID: <564624.c6394164510@nixpkgs.nixlore.dev>
-In-Reply-To: <564624@nixpkgs.nixlore.dev>
-References: <564624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ags, astal: drop
+Date: Sun, 25 Oct 2026 21:12:04 +0000
+Message-ID: <564635.c6403347739@nixpkgs.nixlore.dev>
+In-Reply-To: <564635@nixpkgs.nixlore.dev>
+References: <564635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564624#issuecomment-6394164510
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564635#issuecomment-6403347739
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this PR caused the data dir for `selfservice`: `~/.local/share/selfservice` to now be `~/.local/share/.selfservice-wrapped`.
+> Let's drop this after 2026-10-26 (CC #567960)
 
-Could this be potentially restored? It's a tad bit annoying having to change my impermanence setup because an executable is now wrapped by Nix.
+I don't quite understand what you mean by this. Tomorrow is the deadline for breaking changes, not the start of a phase where breaking changes would be allowed.
+
+So far it has been an unwritten policy that dropping leaf packages is not considered breaking, but this PR also drops build tooling so it is a little larger in scope than that.
