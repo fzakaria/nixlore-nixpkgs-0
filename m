@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: fix system libs
-Date: Sun, 25 Oct 2026 15:16:34 +0000
-Message-ID: <578522.merged.1792941394@nixpkgs.nixlore.dev>
-In-Reply-To: <578522@nixpkgs.nixlore.dev>
-References: <578522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
+Date: Sun, 25 Oct 2026 15:19:13 +0000
+Message-ID: <578499.rc4371319296@nixpkgs.nixlore.dev>
+In-Reply-To: <578499.rc4371284884@nixpkgs.nixlore.dev>
+References: <578499@nixpkgs.nixlore.dev> <578499.rc4371284884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578522
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4371319296
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1bc866df05e757525d7566ddc4e43919752bd9aa.
+> diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
+> @@ -31,6 +31,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>    nativeCheckInputs = with python3Packages; [
+>      pytestCheckHook
+> +    pytest-asyncio
+> +  ];
+> +
+> +  disabledTests = [
+> +    "test_console_script_nonexistent_repository_exits_with_one_line_error"
+> +    "test_git_add_nonexistent_file_is_git_error"
+
+Will do, as soon as I am back on my laptop!
