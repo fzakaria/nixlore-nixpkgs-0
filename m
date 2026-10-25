@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cglm: 0.9.6 -> 0.9.7
-Date: Sun, 25 Oct 2026 22:23:42 +0000
-Message-ID: <579000.patch.a26d87bc2fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <579000@nixpkgs.nixlore.dev>
-References: <579000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-linkedin: init at 26.09
+Date: Sun, 25 Oct 2026 22:24:19 +0000
+Message-ID: <578974.c6404224889@nixpkgs.nixlore.dev>
+In-Reply-To: <578974@nixpkgs.nixlore.dev>
+References: <578974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579000/commits/a26d87bc2fe141d0827cf03b7ebf8deceee12350
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578974#issuecomment-6404224889
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cglm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cg/cglm/package.nix b/pkgs/by-name/cg/cglm/package.nix
-index 5af03055982f..3b190a3865d3 100644
---- a/pkgs/by-name/cg/cglm/package.nix
-+++ b/pkgs/by-name/cg/cglm/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cglm";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "recp";
-     repo = "cglm";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-caDw9Sqf4hS2JNbNxG/xaFIvO6oIlvT+hZQhdX37BKw=";
-+    sha256 = "sha256-jfzqBT3+Y/pe7qyg1xAVuA0CMB8xJmD5587v8lMCOMU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578974`
+Commit: [`32cb9f768db02152048da58e69f6024efedecd50`](https://github.com/NixOS/nixpkgs/commit/32cb9f768db02152048da58e69f6024efedecd50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32cb9f768db02152048da58e69f6024efedecd50..pull/578974/head))
+Merge: [`a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77`](https://github.com/NixOS/nixpkgs/commit/a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/40239621383/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mautrix-linkedin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mautrix-linkedin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mautrix-linkedin
