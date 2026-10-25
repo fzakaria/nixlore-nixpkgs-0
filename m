@@ -1,59 +1,28 @@
-From: "tylerstyle" <tylerstyle.de@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iamb: install bundled themes
-Date: Sun, 25 Oct 2026 14:24:51 +0000
-Message-ID: <578820.patch.b35c4db5c483@nixpkgs.nixlore.dev>
-In-Reply-To: <578820@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.48.2 -> 0.49.0
+Date: Sun, 25 Oct 2026 14:25:45 +0000
+Message-ID: <578813.c6398849915@nixpkgs.nixlore.dev>
+In-Reply-To: <578813@nixpkgs.nixlore.dev>
+References: <578813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820/commits/b35c4db5c483e324f3d7a5cdcfe8b6b7ecfb62da
-X-GitHub-Login: tylerstyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578813#issuecomment-6398849915
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since v0.0.13, iamb ships themes that it looks up in
-$XDG_DATA_DIRS/iamb/themes. Install them as listed in upstream's
-PACKAGING.md so that `:theme` and the `theme` option can use them.
+## `nixpkgs-review` result
 
-Nothing puts $out/share on XDG_DATA_DIRS in nix-shell, on macOS or in
-NixOS profiles (share/iamb is not in environment.pathsToLink), so the
-wrapper appends it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Command: `nixpkgs-review pr 578813 --additional-package atlantis.passthru.tests`
+Commit: `ca8441c398561f60a9293c6e91033cf429d7318f`
+
 ---
- pkgs/by-name/ia/iamb/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
-index ff3697e1f7c1..280f235aaec0 100644
---- a/pkgs/by-name/ia/iamb/package.nix
-+++ b/pkgs/by-name/ia/iamb/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   installShellFiles,
-+  makeWrapper,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    makeWrapper
-   ];
- 
-   postInstall = ''
-@@ -31,6 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     install -D $src/docs/iamb.svg -t $out/share/icons/hicolor/scalable/apps
-     install -D $src/docs/iamb.metainfo.xml $out/share/appdata/chat.iamb.iamb.appdata.xml
-     install -D $src/iamb.desktop -t $out/share/applications
-+    install -Dm644 $src/themes/*.toml -t $out/share/iamb/themes
-+
-+    # iamb finds its themes only in $XDG_DATA_DIRS/iamb/themes, and neither nix-shell,
-+    # macOS nor NixOS profiles (share/iamb is not in pathsToLink) put them there
-+    wrapProgram $out/bin/iamb --suffix XDG_DATA_DIRS : $out/share
-   '';
- 
-   nativeInstallCheckInputs = [
+  :white_check_mark: 2 packages built:
+
+- atlantis
+- atlantis.passthru.tests.atlantis
