@@ -1,49 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amass: 5.1.1 -> 5.1.2
-Date: Sun, 25 Oct 2026 10:17:44 +0000
-Message-ID: <578736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amass: 5.1.1 -> 5.1.2
+Date: Sun, 25 Oct 2026 10:17:45 +0000
+Message-ID: <578736.patch.19c083db1774@nixpkgs.nixlore.dev>
+In-Reply-To: <578736@nixpkgs.nixlore.dev>
+References: <578736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578736/commits/19c083db1774f07869999b004c5a4e1f8e0bcfc2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/owasp-amass/amass/releases/tag/v5.1.2
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578736
-base-commit: 2bcf487057314880d915279130fece612254f9ab
+ pkgs/by-name/am/amass/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/am/amass/package.nix b/pkgs/by-name/am/amass/package.nix
+index e6bd8dc65538..de9dba63bf06 100644
+--- a/pkgs/by-name/am/amass/package.nix
++++ b/pkgs/by-name/am/amass/package.nix
+@@ -1,13 +1,14 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   pkg-config,
+   libpostalWithData,
+ }:
+-buildGoModule (finalAttrs: {
++
++buildGo127Module (finalAttrs: {
+   pname = "amass";
+-  version = "5.1.1";
++  version = "5.1.2";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libpostalWithData ];
+@@ -16,10 +17,10 @@ buildGoModule (finalAttrs: {
+     owner = "owasp-amass";
+     repo = "Amass";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-d4zy64W5cIseOVAaekN5Q4I5WuLz+M/cP7FXQ3CQ+mk=";
++    hash = "sha256-mcn2toApgVm9zYN/bw14fW7j0b3wJG54jm4cTEpuOmY=";
+   };
+ 
+-  vendorHash = "sha256-3MpE61ixMps4IRIZkqjzG225zk4fsERkssoNoItUXbQ=";
++  vendorHash = "sha256-5gRMV65BmDepQyKSY78XHkxOybVav7MlRzqX7gSoi4A=";
+ 
+   # https://github.com/owasp-amass/amass/issues/640
+   doCheck = false;
