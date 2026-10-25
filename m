@@ -1,63 +1,46 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.14.3 -> 1.14.4
-Date: Sun, 25 Oct 2026 01:12:20 +0000
-Message-ID: <578589.patch.029440a6d74e@nixpkgs.nixlore.dev>
-In-Reply-To: <578589@nixpkgs.nixlore.dev>
-References: <578589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brutus: 1.9.0 -> 1.15.0
+Date: Sun, 25 Oct 2026 01:15:42 +0000
+Message-ID: <578582.c6391831105@nixpkgs.nixlore.dev>
+In-Reply-To: <578582@nixpkgs.nixlore.dev>
+References: <578582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578589/commits/029440a6d74ed9a84992966496f0f172533e8afd
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578582#issuecomment-6391831105
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index d0408d6c00c7..8aaad03e860e 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -19,7 +19,7 @@ assert lib.assertMsg (
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
-   # NOTE: also update cronet-go
--  version = "1.14.3";
-+  version = "1.14.4";
- 
-   __structuredAttrs = true;
- 
-@@ -28,27 +28,21 @@ buildGoModule (finalAttrs: {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Cy95gViVKmMYSXTKDbOxCOna7nBJ2b7/b8min1hZ2mM=";
-+    hash = "sha256-1tP0gXUTLGVR32c11nypsZSx2FtBOmKMTJkt+7j/fJU=";
-   };
- 
-   # Remove distrusted CA certificates from the embedded root stores.
-   # TODO: Remove once upstream updates its bundled CA certificates.
-   postPatch = ''
--    for cert in \
--      "AAA Certificate Services" \
--      "emSign ECC Root CA - G3" \
--      "emSign Root CA - C1" \
--      "emSign ECC Root CA - C3"; do
--      grep -Fxq "// $cert" common/certificate/mozilla.go
--    done
-+    grep -Fxq "// AAA Certificate Services" common/certificate/mozilla.go
-     grep -Fq '// CN=emSign ECC Root CA - G3;' common/certificate/chrome.go
- 
-     sed -i -E \
--      '/^\/\/ (CN=)?(AAA Certificate Services|emSign ECC Root CA - G3|emSign Root CA - C1|emSign ECC Root CA - C3)(;|$)/,/^-----END CERTIFICATE-----$/d' \
-+      '/^\/\/ (CN=)?(AAA Certificate Services|emSign ECC Root CA - G3)(;|$)/,/^-----END CERTIFICATE-----$/d' \
-       common/certificate/{mozilla,chrome}.go
-   '';
- 
--  vendorHash = "sha256-wWe4aUpiCD+wgsj7YPJYVER7PxfgUbVTAhjarEzLtTc=";
-+  vendorHash = "sha256-xZWWzvyTrbaxqHG1UdKOVLOd5dPf9z6JfPJf3WeTm5Y=";
- 
-   tags = [
-     "with_gvisor"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578582`
+Commit: [`b6b92be802d2d8f36dfb8a7e8bd5b49694ce394c`](https://github.com/NixOS/nixpkgs/commit/b6b92be802d2d8f36dfb8a7e8bd5b49694ce394c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6b92be802d2d8f36dfb8a7e8bd5b49694ce394c..pull/578582/head))
+Merge: [`ec3bf37a2b512cb05bbe69013fd722d185209de0`](https://github.com/NixOS/nixpkgs/commit/ec3bf37a2b512cb05bbe69013fd722d185209de0)
+
+Triggered by @fabaff (116184)
+Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40149380772/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- brutus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- brutus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- brutus
