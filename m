@@ -1,27 +1,19 @@
-From: "I-Al-Istannen" <I-Al-Istannen@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] securo: init at 0.23.0, nixos/securo: init module, nixos/tests/securo: init tests
-Date: Tue, 20 Oct 2026 21:44:43 +0000
-Message-ID: <533641.rc4330669922@nixpkgs.nixlore.dev>
-In-Reply-To: <533641.patch.1d248674315e@nixpkgs.nixlore.dev>
-References: <533641@nixpkgs.nixlore.dev> <533641.patch.1d248674315e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vite-plus: init at 1.1.0
+Date: Sun, 25 Oct 2026 12:39:21 +0000
+Message-ID: <533925.c6397744967@nixpkgs.nixlore.dev>
+In-Reply-To: <533925@nixpkgs.nixlore.dev>
+References: <533925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4330669922
-X-GitHub-Login: I-Al-Istannen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533925#issuecomment-6397744967
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/securo/package.nix b/pkgs/by-name/se/securo/package.nix
-> @@ -0,0 +1,176 @@
-> [...]
-> +  };
-> +
-> +  # TODO: drop these overrides once fastapi-users and
-> +  # fastapi-users-db-sqlalchemy land in nixpkgs.
-> +  # https://github.com/NixOS/nixpkgs/pull/487106
-> +  py = python3.override {
-> +    packageOverrides = self: super: {
-> +      fastapi-users = self.buildPythonPackage rec {
+I got a source build from upstream pnpm lockfile.
 
-You might need to relax `pwdlib`? Not sure tbh.
+https://github.com/nix-community/nur-combined/blob/main/repos/merrkry/pkgs/vite-plus/default.nix#L292
+
+Not sure if this is the correct approach, it compiles too many things...
