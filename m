@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.32.0 -> 1.33.0
-Date: Sun, 25 Oct 2026 10:07:16 +0000
-Message-ID: <578705.merged.1792922836@nixpkgs.nixlore.dev>
-In-Reply-To: <578705@nixpkgs.nixlore.dev>
-References: <578705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.199 -> 4.211
+Date: Sun, 25 Oct 2026 10:08:25 +0000
+Message-ID: <578660.c6396322721@nixpkgs.nixlore.dev>
+In-Reply-To: <578660@nixpkgs.nixlore.dev>
+References: <578660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578705
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578660#issuecomment-6396322721
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5f55aecb8e1b44b64251143f230bc7d937ad091.
+@NixOS/nixpkgs-merge-bot merge
