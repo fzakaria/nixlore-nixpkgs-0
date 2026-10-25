@@ -1,42 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylacus: 1.26.0 -> 1.27.0
-Date: Sun, 25 Oct 2026 09:16:01 +0000
-Message-ID: <578703.patch.1788d7fe9d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lookyloo-models: 0.4.7 -> 0.5.0
+Date: Sun, 25 Oct 2026 09:16:02 +0000
+Message-ID: <578703.patch.b7443bd99f06@nixpkgs.nixlore.dev>
 In-Reply-To: <578703@nixpkgs.nixlore.dev>
 References: <578703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578703/commits/1788d7fe9d7c1a9fe1baae25a6d3ae296c79648e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578703/commits/b7443bd99f064d5074c4d89f474ed63d6a2b1f77
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ail-project/PyLacus/compare/v1.26.0...v1.27.0
-
-Changelog: https://github.com/ail-project/PyLacus/releases/tag/v1.27.0
+Changelog: https://github.com/Lookyloo/lookyloo-models/releases/tag/vv0.5.0
 ---
- pkgs/development/python-modules/pylacus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/lookyloo-models/default.nix        | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylacus/default.nix b/pkgs/development/python-modules/pylacus/default.nix
-index c60fcdc6adf5..ba768ba4f1f9 100644
---- a/pkgs/development/python-modules/pylacus/default.nix
-+++ b/pkgs/development/python-modules/pylacus/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/lookyloo-models/default.nix b/pkgs/development/python-modules/lookyloo-models/default.nix
+index cb5e97f0d59e..c639ba238183 100644
+--- a/pkgs/development/python-modules/lookyloo-models/default.nix
++++ b/pkgs/development/python-modules/lookyloo-models/default.nix
+@@ -12,22 +12,25 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylacus";
--  version = "1.26.0";
-+  version = "1.27.0";
+   pname = "lookyloo-models";
+-  version = "0.4.7";
++  version = "0.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "PyLacus";
+     owner = "Lookyloo";
+     repo = "lookyloo-models";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-C6mVGmvchtD/HL9gJJUF57PmGVbfD4P354MtaiD7hQY=";
-+    hash = "sha256-4plXvT5L4PgfKzOq45yZWgV88XsX+Qm2LqpDt4V2Hls=";
+-    hash = "sha256-bFF3AX/WyCceiezIl0YNHaNdtlOKhN7aTbrJO0pCvYs=";
++    hash = "sha256-JQJxGlwBMJpIHRbk5snxY0Y0WkE5suv/p7H7Z0qqK2s=";
    };
  
-   build-system = [ poetry-core ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.12,<0.13" "uv_build"
++      --replace-fail "uv_build>=0.13,<0.14" "uv_build"
+   '';
+ 
+-  pythonRelaxDeps = [ "pydantic" ];
++  pythonRelaxDeps = [
++    "orjson"
++    "pydantic"
++  ];
+ 
+   build-system = [ uv-build ];
+ 
