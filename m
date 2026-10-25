@@ -1,80 +1,91 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql_jdbc: 13.4.0 -> 13.6.2
-Date: Sun, 25 Oct 2026 05:53:25 +0000
-Message-ID: <562237.c6394116514@nixpkgs.nixlore.dev>
-In-Reply-To: <562237@nixpkgs.nixlore.dev>
-References: <562237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl_4_1: init at 4.1.0
+Date: Sun, 25 Oct 2026 09:09:37 +0000
+Message-ID: <562276.c6395773341@nixpkgs.nixlore.dev>
+In-Reply-To: <562276@nixpkgs.nixlore.dev>
+References: <562276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562237#issuecomment-6394116514
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562276#issuecomment-6395773341
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562237`
-Commit: [`2aee870b958481150bb497673959e0164bee9a2b`](https://github.com/NixOS/nixpkgs/commit/2aee870b958481150bb497673959e0164bee9a2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2aee870b958481150bb497673959e0164bee9a2b..pull/562237/head))
-Merge: [`8e55eefd8ffbd7a69f1a0391c2f8d84ee8e4008d`](https://github.com/NixOS/nixpkgs/commit/8e55eefd8ffbd7a69f1a0391c2f8d84ee8e4008d)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40166431349/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/9jsyp9qydd425h67zb1y6d46y5z0xp2m-squirrel-sql-5.1.0 \
-  /nix/store/m0yk1b9ldw087dzgjigy3fr1arn9i61h-mssql-jdbc-13.6.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ykqg1x6lbfgppf8n9kdx0pb0pf2sas4q-mssql-jdbc-13.6.1 \
-  /nix/store/7c157qv4qmib4n0qlbq5n45f0b31nfrr-squirrel-sql-5.1.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7c5am5ndm3vfglhasn58mwkvkfsqzpq8-mssql-jdbc-13.6.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mssql_jdbc
-- squirrel-sql
+Command: `nixpkgs-review pr 562276`
+Commit: `ebd8adae2ae614a114e1d412a0d897eb193dfe12`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
 
-- mssql_jdbc
-- squirrel-sql
+- openssl_4_0
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.devpi-web
+- python313Packages.devpi-web
+
+  ✅ 10 packages built:
+
+- openssl_4_1
+- nginx (nginxStable)
+- nginxShibboleth
+- nginxMainline
+- python314Packages.devpi-server
+- python314Packages.devpi-ldap
+- devpi-server
+- devpi-client
+- python313Packages.devpi-server
+- python313Packages.devpi-ldap
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+python314Packages.devpi-web
+<pre>  /nix/store/7q2c5jnhpzg5n9dd2s9ap4rvyp970is1-python3.14-webob-1.8.10/lib/python3.14/site-packages/webob/response.py:1206: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.expires = datetime.utcnow() + timedelta(seconds=seconds)
 
-- mssql_jdbc
+tests/test_views.py::test_markdown_description_with_content_type
+  /nix/store/d40d09zmsi8xazqbv96hjdvllacmv2mr-python3.14-readme-renderer-45.0/lib/python3.14/site-packages/readme_renderer/markdown.py:82: UserWarning: Markdown renderers are not available. Install &#x27;readme_renderer[md]&#x27; to enable Markdown rendering.
+    warnings.warn(_EXTRA_WARNING)
+
+tests/test_views_misc.py::test_refresh_button
+  /nix/store/7q2c5jnhpzg5n9dd2s9ap4rvyp970is1-python3.14-webob-1.8.10/lib/python3.14/site-packages/webob/response.py:1199: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.expires = datetime.utcnow()
+
+tests/test_views_misc.py::TestReplicaStatusView::test_role
+  /nix/store/kpcqm8lfsv8fwdkb0s3b23ybwbm8mglk-python3.14-devpi-server-6.20.3/lib/python3.14/site-packages/devpi_server/config.py:1090: DeprecationWarning: The --master-url option is deprecated, use --primary-url instead.
+    if self.primary_url:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_views.py:668: Needs inheritance_rules
+FAILED tests/test_views.py::test_markdown_description_with_content_type - assert False
+===== 1 failed, 189 passed, 1 skipped, 1 deselected, 16 warnings in 47.39s =====</pre>
+
+python313Packages.devpi-web
+<pre>  /nix/store/m692yqdyn0lxc66mb1qfchz752jlaqjv-python3.13-webob-1.8.10/lib/python3.13/site-packages/webob/response.py:1206: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.expires = datetime.utcnow() + timedelta(seconds=seconds)
+
+tests/test_views.py::test_markdown_description_with_content_type
+  /nix/store/ha90h5k7wcfgr2amqrlqqldb50921byg-python3.13-readme-renderer-45.0/lib/python3.13/site-packages/readme_renderer/markdown.py:82: UserWarning: Markdown renderers are not available. Install &#x27;readme_renderer[md]&#x27; to enable Markdown rendering.
+    warnings.warn(_EXTRA_WARNING)
+
+tests/test_views_misc.py::test_refresh_button
+  /nix/store/m692yqdyn0lxc66mb1qfchz752jlaqjv-python3.13-webob-1.8.10/lib/python3.13/site-packages/webob/response.py:1199: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.expires = datetime.utcnow()
+
+tests/test_views_misc.py::TestReplicaStatusView::test_role
+  /nix/store/2hlmayazbcxw7wlpw2v0s4vvclfpiwgd-python3.13-devpi-server-6.20.3/lib/python3.13/site-packages/devpi_server/config.py:1090: DeprecationWarning: The --master-url option is deprecated, use --primary-url instead.
+    if self.primary_url:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_views.py:668: Needs inheritance_rules
+FAILED tests/test_views.py::test_markdown_description_with_content_type - assert False
+===== 1 failed, 189 passed, 1 skipped, 1 deselected, 16 warnings in 48.73s =====</pre>
