@@ -1,37 +1,72 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x32edit,m32edit: fix launch when /lib and /lib64 don't exist on the host
-Date: Sun, 25 Oct 2026 14:04:03 +0000
-Message-ID: <578810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x32edit,m32edit: fix launch
+Date: Sun, 25 Oct 2026 14:04:04 +0000
+Message-ID: <578810.patch.d7e64e9c1bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <578810@nixpkgs.nixlore.dev>
+References: <578810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578810/commits/d7e64e9c1bd64ddfd1b6dabbac6b50d038b4f242
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #578570
-
-The wrapper used `bwrap --dev-bind / /` and then bound the Debian libraries onto `/lib` and `/lib64`. Because the host root is the mount base, bwrap has to create those mountpoints on the real root filesystem. Unprivileged users can't do that on systems where `/lib` and `/lib64` don't exist (the NixOS default):
-
-    bwrap: Can't create file /lib: Permission denied
-
-Running once as root "fixes" it because it permanently creates `/lib` on the host, which matches the report in the issue. It works on systems where something (e.g. `programs.nix-ld`) already provides `/lib64`.
-
-Instead, let bwrap build its own tmpfs root and bind every top-level host entry except `/lib`, `/lib64` and `/usr` into it, so the mountpoints are created in the sandbox only. Top-level symlinks are recreated with `--symlink`. `/usr` is still hidden behind a tmpfs as before.
-
-The wrapper is now written with a quoted heredoc plus `substituteInPlace`, and forwards its arguments to the wrapped binary.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Launched `x32-edit` on a system without `/lib` and `/lib64`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
-cc @owobred
-
+when /lib and /lib64 don't exist on the host
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578810
-base-commit: a7ddf69987bb0c133b74a769f64df805e390b8de
+ pkgs/applications/audio/midas/generic.nix | 40 ++++++++++++++++++-----
+ 1 file changed, 32 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/audio/midas/generic.nix b/pkgs/applications/audio/midas/generic.nix
+index fdb60633f2dc..cf84b4ddb8f7 100644
+--- a/pkgs/applications/audio/midas/generic.nix
++++ b/pkgs/applications/audio/midas/generic.nix
+@@ -42,16 +42,40 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/bin
+     cp ${type}-Edit $out/bin/.${finalAttrs.pname}
+ 
+-    cat >$out/bin/${finalAttrs.pname} <<EOF
+-    #!${runtimeShell} -eu
+-    exec ${lib.getExe bubblewrap} \
+-      --dev-bind / / \
+-      --ro-bind "${debian}/lib" /lib \
+-      --ro-bind "${debian}/lib64" /lib64 \
++    cat >$out/bin/${finalAttrs.pname} <<'EOF'
++    #!@runtimeShell@
++    set -eu
++
++    # Build the sandbox root from scratch (bwrap's default tmpfs root), so
++    # mountpoints for /lib and /lib64 are created there instead of on the
++    # host's real root, where unprivileged users can't write.
++    args=()
++    for p in /*; do
++      case "$p" in
++        /lib|/lib64|/usr) continue ;;
++      esac
++      if [ -L "$p" ]; then
++        args+=(--symlink "$(readlink "$p")" "$p")
++      else
++        args+=(--dev-bind "$p" "$p")
++      fi
++    done
++
++    exec @bwrap@ \
++      "''${args[@]}" \
++      --ro-bind "@debian@/lib" /lib \
++      --ro-bind "@debian@/lib64" /lib64 \
+       --tmpfs /usr \
+-      --ro-bind "${debian}/usr/lib" /usr/lib \
+-      $out/bin/.${finalAttrs.pname}
++      --ro-bind "@debian@/usr/lib" /usr/lib \
++      "@out@/bin/.@pname@" "$@"
+     EOF
++
++    substituteInPlace $out/bin/${finalAttrs.pname} \
++      --subst-var-by runtimeShell "${runtimeShell}" \
++      --subst-var-by bwrap "${lib.getExe bubblewrap}" \
++      --subst-var-by debian "${debian}" \
++      --subst-var-by out "$out" \
++      --subst-var-by pname "${finalAttrs.pname}"
+     chmod 755 $out/bin/${finalAttrs.pname}
+   '';
+ 
