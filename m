@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 3.15.0 -> 3.15.1
-Date: Sun, 25 Oct 2026 07:33:16 +0000
-Message-ID: <578622.merged.1792913596@nixpkgs.nixlore.dev>
-In-Reply-To: <578622@nixpkgs.nixlore.dev>
-References: <578622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql_19: 19beta4 -> 19rc1
+Date: Sun, 25 Oct 2026 07:49:20 +0000
+Message-ID: <578639.c6395060162@nixpkgs.nixlore.dev>
+In-Reply-To: <578639@nixpkgs.nixlore.dev>
+References: <578639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578639#issuecomment-6395060162
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb6afd608ef42af06ab6b0735a0b90b581c3a0a7.
+Thanks!
