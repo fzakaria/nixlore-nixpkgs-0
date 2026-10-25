@@ -1,51 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.homematicip: 2.19.0 -> 2.19.1
-Date: Sun, 25 Oct 2026 09:26:08 +0000
-Message-ID: <578706.c6395930351@nixpkgs.nixlore.dev>
-In-Reply-To: <578706@nixpkgs.nixlore.dev>
-References: <578706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: patch script interpreters before userspace builds
+Date: Sun, 25 Oct 2026 09:27:25 +0000
+Message-ID: <578710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578706#issuecomment-6395930351
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578710
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+ZFS runs `scripts/zfs-tests.sh -c` during the userspace build to prepare the test command links. Its `/usr/bin/env bash` interpreter is not available in the build sandbox, so the command fails with exit 126, which Make ignores. Run `patchShebangs scripts` before the userspace build, as the kernel-module build already does.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Built ZFS 2.4.4 on x86_64-linux before and after the change. Both generator invocations fail before the change and succeed afterwards; the package build and install checks pass. No ZFS source code changes are involved.
 
-Command: `nixpkgs-review pr 578706`
-Commit: [`0c3582cf1f78e4b00bdb1e7bbb56bfedb37aa8e6`](https://github.com/NixOS/nixpkgs/commit/0c3582cf1f78e4b00bdb1e7bbb56bfedb37aa8e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c3582cf1f78e4b00bdb1e7bbb56bfedb37aa8e6..pull/578706/head))
-Merge: [`84df9000d67431f0f577f0b02e737835e040c862`](https://github.com/NixOS/nixpkgs/commit/84df9000d67431f0f577f0b02e737835e040c862)
+Prepared with OpenAI Codex (GPT-6).
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40180358636/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.homematicip
-- python314Packages.homematicip
-- tests.home-assistant-components.homematicip_cloud
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.homematicip
-- python313Packages.homematicip
-- tests.home-assistant-components.homematicip_cloud
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- python313Packages.homematicip
-- python314Packages.homematicip
+GitHub: https://github.com/NixOS/nixpkgs/pull/578710
+base-commit: f8cd2added4a9d8062c25639a9c6fbb838e4a462
