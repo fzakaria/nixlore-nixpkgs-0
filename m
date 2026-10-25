@@ -1,53 +1,71 @@
-From: "polybjorn" <polybjorn@users.noreply.github.com>
+From: =?utf-8?b?QmrDuHJuIEEuIEFuZGVyc2Vu?= <polybjorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mistral-vibe: use mcp_1
-Date: Sun, 25 Oct 2026 09:55:16 +0000
-Message-ID: <578726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-vibe: use mcp_1
+Date: Sun, 25 Oct 2026 09:55:17 +0000
+Message-ID: <578726.patch.7ac0949ef61d@nixpkgs.nixlore.dev>
+In-Reply-To: <578726@nixpkgs.nixlore.dev>
+References: <578726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578726/commits/7ac0949ef61dade9770295a9a0aa1bbca857c803
 X-GitHub-Login: polybjorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mistral-vibe fails to build since the mcp 2 bump (#575004): 12 tests in `test_mcp_oauth.py` fail with `TypeError: Invalid "auth" argument`. The same error breaks MCP OAuth at runtime, since vibe is written against mcp 1.x and httpx rejects its OAuth provider under mcp 2.
-
-This builds it against `mcp_1`, as music-assistant and lasuite-meet already do. All tests pass on x86_64-linux.
-
-AI disclosure: made with help from Claude Code (Claude Opus 5.5). I reviewed the change and the test results.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578726
-base-commit: e4bcfae367eed2c3aa79988ceb40cc0c110eb576
+ pkgs/by-name/mi/mistral-vibe/package.nix | 27 ++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index e11b4e2d9253..e863d7fead4e 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -13,7 +13,16 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-python3Packages.buildPythonApplication (finalAttrs: {
++let
++  pythonPackages = python3Packages.overrideScope (
++    final: prev: {
++      # Upstream pins mcp==1.28.1; v2's OAuthClientProvider subclasses httpx2.Auth,
++      # which httpx rejects as the auth of the MCP OAuth flow
++      mcp = final.mcp_1;
++    }
++  );
++in
++pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+   version = "3.0.1";
+   pyproject = true;
+@@ -73,7 +82,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = true;
+   dependencies =
+-    with python3Packages;
++    with pythonPackages;
+     [
+       agent-client-protocol
+       annotated-types
+@@ -180,13 +189,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   nativeCheckInputs = [
+     # vibe.core.agent_loop.TeleportError: Teleport requires git to be installed.
+     gitMinimal
+-    python3Packages.pyte
+-    python3Packages.pytest-asyncio
+-    python3Packages.pytest-textual-snapshot
+-    python3Packages.pytest-xdist
+-    python3Packages.pytestCheckHook
+-    python3Packages.respx
+-    python3Packages.tomlkit
++    pythonPackages.pyte
++    pythonPackages.pytest-asyncio
++    pythonPackages.pytest-textual-snapshot
++    pythonPackages.pytest-xdist
++    pythonPackages.pytestCheckHook
++    pythonPackages.respx
++    pythonPackages.tomlkit
+     uv
+     versionCheckHook
+     writableTmpDirAsHomeHook
