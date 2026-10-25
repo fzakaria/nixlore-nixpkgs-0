@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apex: 25.09 -> 26.09
-Date: Sun, 25 Oct 2026 18:15:51 +0000
-Message-ID: <577202.merged.1792952151@nixpkgs.nixlore.dev>
-In-Reply-To: <577202@nixpkgs.nixlore.dev>
-References: <577202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_114: 11.4.12 -> 11.4.13
+Date: Sun, 25 Oct 2026 21:54:04 +0000
+Message-ID: <577451.r5645518962@nixpkgs.nixlore.dev>
+In-Reply-To: <577451@nixpkgs.nixlore.dev>
+References: <577451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577202
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577451#pullrequestreview-5645518962
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb036ef3db655db4f446dc79bd6c85ad1c6a7f7.
+Approved.
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
