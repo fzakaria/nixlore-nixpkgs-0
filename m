@@ -1,66 +1,26 @@
-From: "Ludovic Vanasse" <mail@ludovicvanasse.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tracecompass: keep launcher creation in installPhase
-Date: Sun, 25 Oct 2026 17:07:41 +0000
-Message-ID: <578901.patch.0c01f8a33f77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tracecompass: 11.2.0 -> 12.1.0, fix GSettings schema lookup
+Date: Sun, 25 Oct 2026 17:08:19 +0000
+Message-ID: <578901.r5644266866@nixpkgs.nixlore.dev>
 In-Reply-To: <578901@nixpkgs.nixlore.dev>
 References: <578901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578901/commits/0c01f8a33f7718eb3c016a4ee44546245e5933ec
-X-GitHub-Login: lvanasse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578901#pullrequestreview-5644266866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create the shell launcher during installation, then add the GApps
-environment in preFixup. This preserves the installPhase insertion point
-used by #577599 while keeping the GSettings smoke check working.
+Thanks for contributing to the documentation.
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/tr/tracecompass/package.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/pkgs/by-name/tr/tracecompass/package.nix b/pkgs/by-name/tr/tracecompass/package.nix
-index e2003f29896a..8f562aa20245 100644
---- a/pkgs/by-name/tr/tracecompass/package.nix
-+++ b/pkgs/by-name/tr/tracecompass/package.nix
-@@ -78,8 +78,19 @@ stdenv.mkDerivation (finalAttrs: rec {
-   dontWrapGApps = true;
- 
-   preFixup = ''
-+    wrapProgramShell $out/bin/tracecompass "''${gappsWrapperArgs[@]}"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r . $out/trace-compass
-+
-+    patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/trace-compass/tracecompass
-+
-+    mkdir -p $out/bin
-     makeShellWrapper $out/trace-compass/tracecompass $out/bin/tracecompass \
--      "''${gappsWrapperArgs[@]}" \
-       --prefix PATH : ${lib.makeBinPath [ jdk21 ]} \
-       --set JAVA_HOME ${jdk21} \
-       --prefix LD_LIBRARY_PATH : ${
-@@ -99,17 +110,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-       --run 'if [[ " $* " != *" -configuration "* ]]; then
-          set -- -configuration "$HOME/.tracecompass/${version}/configuration" "$@"
-        fi'
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp -r . $out/trace-compass
--
--    patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/trace-compass/tracecompass
--
--    mkdir -p $out/bin
- 
-     mkdir -p $out/share/applications
-     cp ${desktopItem}/share/applications/* $out/share/applications
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
