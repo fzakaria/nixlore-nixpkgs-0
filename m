@@ -1,27 +1,24 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghidra: 12.1.4 -> 12.2
-Date: Sun, 25 Oct 2026 12:34:21 +0000
-Message-ID: <578761.rc4370853390@nixpkgs.nixlore.dev>
-In-Reply-To: <578761.rc4370847900@nixpkgs.nixlore.dev>
-References: <578761@nixpkgs.nixlore.dev> <578761.rc4370847900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_gost:_3.3.0_=E2=86=92_3.3.?= =?utf-8?q?1?=
+Date: Sun, 25 Oct 2026 12:38:15 +0000
+Message-ID: <578784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578761#discussion_r4370853390
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
-> @@ -15,12 +15,13 @@
-> [...]
-> +  nix-update-script,
->  }:
->  
->  let
->    pkg_path = "$out/lib/ghidra";
->    pname = "ghidra";
-> -  version = "12.1.4";
-> +  version = "12.2";
+Bot-based backport to `release-26.05`, triggered by a label in #578719.
 
-No, they never put the final .0 (it was the same for 12.1 and 12.0: https://github.com/NationalSecurityAgency/ghidra/releases)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578784
+base-commit: 3ea16152199721889ec1b3e9ab1503dbadc583ef
