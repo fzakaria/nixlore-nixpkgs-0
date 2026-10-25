@@ -1,51 +1,34 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "L14m" <liamthexpl0rer@l14mx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] livekit: 1.13.10 -> 1.13.11
-Date: Sun, 25 Oct 2026 13:42:12 +0000
-Message-ID: <578804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] livekit: add maintainer
+Date: Sun, 25 Oct 2026 13:42:13 +0000
+Message-ID: <578804.patch.f830d6bb136c@nixpkgs.nixlore.dev>
+In-Reply-To: <578804@nixpkgs.nixlore.dev>
+References: <578804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578804/commits/f830d6bb136cc549d0f05ada68af11914578c43b
 X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/livekit/livekit/releases/tag/v1.13.11
-
-Updating and adopting package (see #576945). nixpkgs-review will follow.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578804
-base-commit: bf88c85cfade8f83061a9d3f90efdb580e83116f
+ pkgs/by-name/li/livekit/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/livekit/package.nix b/pkgs/by-name/li/livekit/package.nix
+index 12973940a4ef..af038c68569a 100644
+--- a/pkgs/by-name/li/livekit/package.nix
++++ b/pkgs/by-name/li/livekit/package.nix
+@@ -30,7 +30,10 @@ buildGoModule (finalAttrs: {
+     description = "End-to-end stack for WebRTC. SFU media server and SDKs";
+     homepage = "https://livekit.io/";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ mgdelacroix ];
++    maintainers = with lib.maintainers; [
++      mgdelacroix
++      liamthexpl0rer
++    ];
+     mainProgram = "livekit-server";
+   };
+ })
