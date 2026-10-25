@@ -1,74 +1,51 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bump-my-version: 1.2.7 -> 1.6.5
-Date: Sun, 25 Oct 2026 12:43:14 +0000
-Message-ID: <578785.patch.670544a47c84@nixpkgs.nixlore.dev>
-In-Reply-To: <578785@nixpkgs.nixlore.dev>
-References: <578785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] you-have-mail-cli: drop
+Date: Sun, 25 Oct 2026 12:43:19 +0000
+Message-ID: <578786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578785/commits/670544a47c84277854570544de63dd2bbac11785
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578786
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build: 1.2.7 pins click<8.4. 1.6.5 switched from httpx to httpx2.
+[Upstream](https://github.com/LeanderBB/you-have-mail-cli) archived the repo.
 
-Changelog: https://github.com/callowayproject/bump-my-version/releases/tag/1.6.5
+Relates to https://github.com/NixOS/nixpkgs/issues/576544
 
-Assisted-by: claude-opus-5-5
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/bump-my-version/default.nix      | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bump-my-version/default.nix b/pkgs/development/python-modules/bump-my-version/default.nix
-index 1a9e82417e41..d193926c2ce7 100644
---- a/pkgs/development/python-modules/bump-my-version/default.nix
-+++ b/pkgs/development/python-modules/bump-my-version/default.nix
-@@ -9,7 +9,7 @@
- 
-   # dependencies
-   click,
--  httpx,
-+  httpx2,
-   pydantic,
-   pydantic-settings,
-   questionary,
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "bump-my-version";
--  version = "1.2.7";
-+  version = "1.6.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "callowayproject";
-     repo = "bump-my-version";
-     tag = version;
--    hash = "sha256-fqbh1Ul1TzB2/HkTTlGFoUO6/hLNLNykcXjNb6I+Kpc=";
-+    hash = "sha256-jUOciATMiZf6xtvgYSRZ1f/VvOQCizm1uv3ngz0tXpc=";
-   };
- 
-   build-system = [
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     click
--    httpx
-+    httpx2
-     pydantic
-     pydantic-settings
-     questionary
-@@ -76,6 +76,11 @@ buildPythonPackage rec {
-     versionCheckHook
-   ];
- 
-+  disabledTests = [
-+    # runs `echo` with an environment without PATH, so it is looked up in /bin:/usr/bin
-+    "test_no_shell_expansion_of_args"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   pythonImportsCheck = [ "bumpversion" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/578786
+base-commit: 1945d8502d2ce810a8306d410dedafb4c20971b5
