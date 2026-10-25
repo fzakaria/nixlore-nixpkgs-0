@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-markdown: 0.5.3 -> 0.5.4
-Date: Sun, 25 Oct 2026 09:08:59 +0000
-Message-ID: <578282.c6395767674@nixpkgs.nixlore.dev>
-In-Reply-To: <578282@nixpkgs.nixlore.dev>
-References: <578282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.allure-python-commons-test: 2.16.0 -> 2.16.2
+Date: Sun, 25 Oct 2026 09:09:57 +0000
+Message-ID: <578224.c6395776390@nixpkgs.nixlore.dev>
+In-Reply-To: <578224@nixpkgs.nixlore.dev>
+References: <578224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578282#issuecomment-6395767674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578224#issuecomment-6395776390
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 578282`
-Commit: [`e978ff3ca30cddfce035e58ae749f1c265d39047`](https://github.com/NixOS/nixpkgs/commit/e978ff3ca30cddfce035e58ae749f1c265d39047) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e978ff3ca30cddfce035e58ae749f1c265d39047..pull/578282/head))
-Merge: [`05fed7f9ba23b05e2331cac9bcbd10244c67a787`](https://github.com/NixOS/nixpkgs/commit/05fed7f9ba23b05e2331cac9bcbd10244c67a787)
+Command: `nixpkgs-review pr 578224`
+Commit: [`24028b8fc620b0b24becbcc001fb94a51ae17e0b`](https://github.com/NixOS/nixpkgs/commit/24028b8fc620b0b24becbcc001fb94a51ae17e0b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24028b8fc620b0b24becbcc001fb94a51ae17e0b..pull/578224/head))
+Merge: [`054d704bf9d45311c6b732a8ba1c6bb4d443447d`](https://github.com/NixOS/nixpkgs/commit/054d704bf9d45311c6b732a8ba1c6bb4d443447d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40177980984/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40178433235/attempts/1
 
 Download packages from cache:
 
@@ -32,14 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lpjhwrbfb7hxq6xsx2bpsc7asmhk96m2-evil-helix-20250915 \
-  /nix/store/1ss23cm3lsskzqr68a0m0hag101j3m4l-python3.14-tree-sitter-markdown-0.5.4-dist \
-  /nix/store/45hwpq35yyv3yxmsdm3xpj455qlz9k12-helix-25.07.1 \
-  /nix/store/652b45dliffigh6is99h17pahvij9g2w-python3.13-tree-sitter-markdown-0.5.4-dist \
-  /nix/store/q5mxlc8qhsmdllkx0xrhvaqd0d65lq6i-python3.13-tree-sitter-markdown-0.5.4 \
-  /nix/store/1cdmbwz7d79iq8adpal8p80a12if5fh3-steelix-0-unstable-2026-10-18 \
-  /nix/store/iv2jmh1pppbf4pacsxr1i3il8dwvaq0c-python3.14-tree-sitter-markdown-0.5.4 \
-  /nix/store/65cc8cl8yvq5yidp3z9l0m09cj3xy8f8-tree-sitter-markdown-0.5.4
+  /nix/store/jn6d3xgbb4gg6bzd7qz8xsxlrd087ims-python3.13-allure-python-commons-test-2.16.2-dist \
+  /nix/store/34cx992bizx5v1g16i3d5370zbiz9wlw-python3.14-allure-python-commons-test-2.16.2-dist \
+  /nix/store/q4pxc40d75zly4zr8kknn4mjbmpgfdif-python3.13-allure-python-commons-test-2.16.2 \
+  /nix/store/bgpjdslvcryb9z8mb5c5553kwp324aml-python3.14-allure-python-commons-test-2.16.2
 ```
 - `aarch64-linux`
 ```shell
@@ -49,20 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rjcgsxd98h5ljaa5w61jqnpxkjpbb1z9-tree-sitter-markdown-0.5.4 \
-  /nix/store/vq7w74chzhg56k940x24yn3g088kv54d-python3.13-tree-sitter-markdown-inline-0.5.3-dist \
-  /nix/store/lblp72jxz3imdqrpg5r7sdn8nqw4paiw-python3.14-tree-sitter-markdown-inline-0.5.3-dist \
-  /nix/store/lg39p8n9hy00h4sgp43af77cppisnqh3-python3.14-tree-sitter-markdown-0.5.4-dist \
-  /nix/store/442bh8rip8qr16pjhj1v3in9q1l28i83-python3.14-tree-sitter-markdown-inline-0.5.3 \
-  /nix/store/vl6ijcg7pzv0ld2yg51i0mill0m3gxza-tree-sitter-markdown_inline-0.5.3 \
-  /nix/store/s7857aic9a69niqrgrycp92szrxlmvh5-python3.14-tree-sitter-markdown-0.5.4 \
-  /nix/store/q4lby4lf8dbm76cx5xr65qsqi8s6yl2l-steelix-0-unstable-2026-10-18 \
-  /nix/store/c46la5c3wxvjdpajv14d1xvz524pswlx-diffsitter-0.8.4 \
-  /nix/store/qib4ii4xrrlg42f59pavvyb9dh4nrjjc-evil-helix-20250915 \
-  /nix/store/60imlfqvm6sw5nx6gyr7zaglhnkmlgkw-python3.13-tree-sitter-markdown-0.5.4 \
-  /nix/store/cbwgcvcbgcnd139rs2jvysrmxv34zyf9-helix-25.07.1 \
-  /nix/store/zp6s1vc87bghdcdmfhc3pk1as2219k72-python3.13-tree-sitter-markdown-inline-0.5.3 \
-  /nix/store/rxj8i8cv8gz37ckkwbzq2vsmzidyslz3-python3.13-tree-sitter-markdown-0.5.4-dist
+  /nix/store/nzdki6lls59ra58qy2k0y53gnlb4xk4l-python3.14-allure-python-commons-test-2.16.2-dist \
+  /nix/store/n30zdz1z6invsnqzjzqw4iz9kylbmg0h-python3.14-allure-python-commons-test-2.16.2 \
+  /nix/store/0qcb0g565hmdvw7svx91fg6i40s2nw54-python3.13-allure-python-commons-test-2.16.2-dist \
+  /nix/store/cvbq9xid8h32hxj493ggyq0ncjl7n39g-python3.13-allure-python-commons-test-2.16.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -72,68 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4gywyfp8ijk26driainaq4fdc0lnsjwi-python3.13-tree-sitter-markdown-0.5.4 \
-  /nix/store/xpg2bxcrszrr6n74zk80k3045j45kfz5-tree-sitter-markdown_inline-0.5.3 \
-  /nix/store/vm3saih3jalkalrp1ajm92hbpvmlp2xg-helix-25.07.1 \
-  /nix/store/gpw1nli0p2vc615cwcdbpys6va3wh3l0-steelix-0-unstable-2026-10-18 \
-  /nix/store/7rp2cdqnwql741b3m7a5gfd03z8v3bni-evil-helix-20250915 \
-  /nix/store/m75mqnfd59lfh5p5lap0jyk1s8dimykl-python3.14-tree-sitter-markdown-inline-0.5.3-dist \
-  /nix/store/9fqmhq8irzvamfpi0p7iryvgpvzsq2w0-diffsitter-0.8.4 \
-  /nix/store/paw582yr5xs2jzbyxm05d6yvdx721cs5-python3.14-tree-sitter-markdown-inline-0.5.3 \
-  /nix/store/2xznmd174gjn3x0s16nkqsbmv8wv907v-python3.13-tree-sitter-markdown-0.5.4-dist \
-  /nix/store/1i8sl55b5qlnx0fgndq1rlms4n0qcfyn-python3.14-tree-sitter-markdown-0.5.4 \
-  /nix/store/qza5906wclrycjdcpdcd6xqgkn8m463r-python3.13-tree-sitter-markdown-inline-0.5.3 \
-  /nix/store/frkwyrib9zwag4s64yzy5ll5sm2sxxfd-python3.13-tree-sitter-markdown-inline-0.5.3-dist \
-  /nix/store/wq30vzm44g9b69dha4gifdcrmzsbyczm-python3.14-tree-sitter-markdown-0.5.4-dist \
-  /nix/store/afcknvflxnxz020ab7k3cxjp3cw6qwqj-tree-sitter-markdown-0.5.4
+  /nix/store/kfjbhrdd76lcd6dpaam3c8v7aa0qnann-python3.14-allure-python-commons-test-2.16.2-dist \
+  /nix/store/sdsv2pj2gv6l3cn3nhxa1x3c6dlcy5jb-python3.13-allure-python-commons-test-2.16.2 \
+  /nix/store/9190r18gw2c3dvma6n8i5m9iqcm2l1px-python3.13-allure-python-commons-test-2.16.2-dist \
+  /nix/store/zdyphqpxm2kr1kbll88nb7vz5zb7n7fs-python3.14-allure-python-commons-test-2.16.2
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- diffsitter
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- tree-sitter-grammars.tree-sitter-markdown-inline
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-
-  :white_check_mark: 6 packages built:
-
-- evil-helix
-- helix
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown
-- steelix
+- python313Packages.allure-python-commons-test
+- python314Packages.allure-python-commons-test
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- helix
-- evil-helix
-- diffsitter
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown-inline
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- steelix
+- python314Packages.allure-python-commons-test
+- python313Packages.allure-python-commons-test
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- diffsitter
-- evil-helix
-- helix
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- steelix
-- tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown-inline
+- python313Packages.allure-python-commons-test
+- python314Packages.allure-python-commons-test
