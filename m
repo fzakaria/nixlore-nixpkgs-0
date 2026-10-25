@@ -1,607 +1,360 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] roundcube: migrate to by-name
-Date: Sun, 25 Oct 2026 02:02:49 +0000
-Message-ID: <578599.patch.1a79cab31e96@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] hw-probe: migrate to by-name
+Date: Sun, 25 Oct 2026 02:02:50 +0000
+Message-ID: <578599.patch.dd5878c35673@nixpkgs.nixlore.dev>
 In-Reply-To: <578599@nixpkgs.nixlore.dev>
 References: <578599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578599/commits/1a79cab31e968d04a6643ca385ed56f48be32d1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578599/commits/dd5878c35673a8f269d23ca21499a7daea42f83d
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...mlinks-when-trying-to-find-INSTALL_P.patch | 57 ++++++++++++++++++
- pkgs/by-name/ro/roundcube/package.nix         | 58 +++++++++++++++++++
- .../ro/roundcube/plugins/carddav/default.nix  | 11 ++++
- .../roundcube/plugins/contextmenu/default.nix | 11 ++++
- .../roundcube/plugins/custom_from/default.nix | 11 ++++
- pkgs/by-name/ro/roundcube/plugins/default.nix | 11 ++++
- .../plugins/persistent_login/default.nix      | 13 +++++
- pkgs/by-name/ro/roundcube/plugins/plugins.nix | 13 +++++
- .../ro/roundcube/plugins/roundcube-plugin.nix | 11 ++++
- .../plugins/thunderbird_labels/default.nix    | 11 ++++
- ...mlinks-when-trying-to-find-INSTALL_P.patch | 57 ------------------
- pkgs/servers/roundcube/default.nix            | 58 -------------------
- .../roundcube/plugins/carddav/default.nix     | 11 ----
- .../roundcube/plugins/contextmenu/default.nix | 11 ----
- .../roundcube/plugins/custom_from/default.nix | 11 ----
- pkgs/servers/roundcube/plugins/default.nix    | 11 ----
- .../plugins/persistent_login/default.nix      | 13 -----
- pkgs/servers/roundcube/plugins/plugins.nix    | 13 -----
- .../roundcube/plugins/roundcube-plugin.nix    | 11 ----
- .../plugins/thunderbird_labels/default.nix    | 11 ----
- pkgs/top-level/all-packages.nix               |  4 +-
- 21 files changed, 208 insertions(+), 210 deletions(-)
- create mode 100644 pkgs/by-name/ro/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
- create mode 100644 pkgs/by-name/ro/roundcube/package.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/carddav/default.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/contextmenu/default.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/custom_from/default.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/default.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/persistent_login/default.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/plugins.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/roundcube-plugin.nix
- create mode 100644 pkgs/by-name/ro/roundcube/plugins/thunderbird_labels/default.nix
- delete mode 100644 pkgs/servers/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
- delete mode 100644 pkgs/servers/roundcube/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/carddav/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/contextmenu/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/custom_from/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/persistent_login/default.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/plugins.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/roundcube-plugin.nix
- delete mode 100644 pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
+ pkgs/by-name/hw/hw-probe/package.nix   | 155 ++++++++++++++++++++++++
+ pkgs/tools/system/hw-probe/default.nix | 158 -------------------------
+ pkgs/top-level/all-packages.nix        |   2 -
+ 3 files changed, 155 insertions(+), 160 deletions(-)
+ create mode 100644 pkgs/by-name/hw/hw-probe/package.nix
+ delete mode 100644 pkgs/tools/system/hw-probe/default.nix
 
-diff --git a/pkgs/by-name/ro/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch b/pkgs/by-name/ro/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
+diff --git a/pkgs/by-name/hw/hw-probe/package.nix b/pkgs/by-name/hw/hw-probe/package.nix
 new file mode 100644
-index 000000000000..4d8168ed742a
+index 000000000000..a3ab3d20fc02
 --- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
-@@ -0,0 +1,57 @@
-+From c6b017ce9e85e7a27f65429ba41d3642bd6dc393 Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Tue, 2 Apr 2019 16:20:50 +0200
-+Subject: [PATCH] Don't resolve symlinks when trying to find INSTALL_PATH
-+
-+Nix specific patch. This behavior breaks roundcube setups where plugins
-+are in a store path with symlinks to the actual source.
-+
-+Also, __DIR__ resolves the symlink from `buildEnv`, so we do
-+$_SERVER['SCRIPT_FILENAME'] instead.
-+---
-+ bin/update.sh          | 2 +-
-+ public_html/index.php  | 1 +
-+ public_html/static.php | 2 +-
-+ 3 files changed, 3 insertions(+), 2 deletions(-)
-+
-+diff --git a/bin/update.sh b/bin/update.sh
-+index 4d8e829cc..3810aa2b9 100755
-+--- a/bin/update.sh
-++++ b/bin/update.sh
-+@@ -19,7 +19,7 @@
-+  +-----------------------------------------------------------------------+
-+ */
-+ 
-+-define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
-++define('INSTALL_PATH', dirname(dirname($argv[0])).'/');
-+ 
-+ require_once INSTALL_PATH . 'program/include/clisetup.php';
-+ 
-+diff --git a/public_html/index.php b/public_html/index.php
-+index f8a0c4973..5fd1c57ec 100644
-+--- a/public_html/index.php
-++++ b/public_html/index.php
-+@@ -36,6 +36,7 @@
-+  +-------------------------------------------------------------------------+
-+ */
-+ 
-++define('INSTALL_PATH', dirname($_SERVER['SCRIPT_FILENAME']) . '/../');
-+ // include environment
-+ require_once __DIR__ . '/../program/include/iniset.php';
-+ 
-+diff --git a/public_html/static.php b/public_html/static.php
-+index f954ef365..a2cc3c24c 100644
-+--- a/public_html/static.php
-++++ b/public_html/static.php
-+@@ -54,7 +54,7 @@ const ALLOWED_PATHS = [
-+     'skins/',
-+ ];
-+ 
-+-define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
-++define('INSTALL_PATH', dirname($_SERVER['SCRIPT_FILENAME']) . '/../');
-+ 
-+ $path = validateStaticFile($_SERVER['PATH_INFO']);
-+ 
-+-- 
-+2.51.2
-+
-diff --git a/pkgs/by-name/ro/roundcube/package.nix b/pkgs/by-name/ro/roundcube/package.nix
-new file mode 100644
-index 000000000000..cac799cae046
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/hw/hw-probe/package.nix
+@@ -0,0 +1,155 @@
 +{
-+  fetchurl,
 +  lib,
 +  stdenv,
-+  buildEnv,
-+  roundcube,
-+  roundcubePlugins,
-+  nixosTests,
-+  runCommand,
++  fetchFromGitHub,
++  makeWrapper,
++
++  # Perl libraries
++  perlPackages,
++
++  # Required
++  coreutils,
++  curl, # Preferred to using the Perl HTTP libs - according to hw-probe.
++  dmidecode,
++  gnugrep,
++  gnutar,
++  hwinfo,
++  iproute2,
++  kmod,
++  pciutils,
++  perl,
++  smartmontools,
++  usbutils,
++  libv4l,
++  xz,
++
++  # Conditionally recommended
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  systemd,
++
++  # Recommended
++  withRecommended ? true, # Install recommended tools
++  mcelog,
++  hdparm,
++  acpica-tools,
++  drm_info,
++  mesa-demos,
++  memtester,
++  sysstat,
++  cpuid,
++  util-linuxMinimal,
++  xinput,
++  libva-utils,
++  inxi,
++  vulkan-tools,
++  i2c-tools,
++  opensc,
++
++  # Suggested
++  withSuggested ? false, # Install (most) suggested tools
++  hplip,
++  sane-backends,
++  # , pnputils # pnputils (lspnp) isn't currently in nixpkgs and appears to be poorly maintained
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "roundcube";
-+  version = "1.7.5";
-+
-+  src = fetchurl {
-+    url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
-+    sha256 = "sha256-k6ZslOPv/325MYfBydfzVUZkej4ee5MnzIeRFWTt+dE=";
-+  };
-+
-+  patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
-+
-+  dontBuild = true;
-+
-+  # FIXME: this should be removed after upstream releases the update forcing the use of public_html.
-+  dontCheckForBrokenSymlinks = true;
-+
-+  installPhase = ''
-+    mkdir $out
-+    cp -r * $out/
-+    ln -sf /etc/roundcube/config.inc.php $out/config/config.inc.php
-+    rm -rf $out/installer
-+  '';
-+
-+  passthru.withPlugins =
-+    f:
-+    buildEnv {
-+      name = "${roundcube.name}-with-plugins";
-+      paths = (f roundcubePlugins) ++ [
-+        roundcube
-+        (runCommand "dummy" { } ''
-+          mkdir -p $out/public_html/
-+        '')
-+      ];
-+    };
-+
-+  passthru.tests = { inherit (nixosTests) roundcube; };
-+
-+  meta = {
-+    description = "Open Source Webmail Software";
-+    maintainers = with lib.maintainers; [
-+      vskilet
-+      ma27
-+    ];
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/carddav/default.nix b/pkgs/by-name/ro/roundcube/plugins/carddav/default.nix
-new file mode 100644
-index 000000000000..25013b5330d9
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/carddav/default.nix
-@@ -0,0 +1,11 @@
-+{ roundcubePlugin, fetchzip }:
-+
-+roundcubePlugin rec {
-+  pname = "carddav";
-+  version = "5.1.3";
-+
-+  src = fetchzip {
-+    url = "https://github.com/mstilkerich/rcmcarddav/releases/download/v${version}/carddav-v${version}.tar.gz";
-+    sha256 = "sha256-INWMFNVs+hDJb0tYjmM3x6JtXpR6WAwPn2ZuVuDzjXo=";
-+  };
-+}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/contextmenu/default.nix b/pkgs/by-name/ro/roundcube/plugins/contextmenu/default.nix
-new file mode 100644
-index 000000000000..90f130a83f94
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/contextmenu/default.nix
-@@ -0,0 +1,11 @@
-+{ roundcubePlugin, fetchzip }:
-+
-+roundcubePlugin rec {
-+  pname = "contextmenu";
-+  version = "3.3.1";
-+
-+  src = fetchzip {
-+    url = "https://github.com/johndoh/roundcube-contextmenu/archive/refs/tags/${version}.tar.gz";
-+    sha256 = "0aya3nv8jwfvd9rlvxfxnyfpdcpw858745xal362l3zzkbkhcrmb";
-+  };
-+}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/custom_from/default.nix b/pkgs/by-name/ro/roundcube/plugins/custom_from/default.nix
-new file mode 100644
-index 000000000000..d7b87a795e8a
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/custom_from/default.nix
-@@ -0,0 +1,11 @@
-+{ roundcubePlugin, fetchzip }:
-+
-+roundcubePlugin rec {
-+  pname = "custom_from";
++  pname = "hw-probe";
 +  version = "1.6.6";
 +
-+  src = fetchzip {
-+    url = "https://github.com/r3c/custom_from/archive/refs/tags/${version}.zip";
-+    hash = "sha256-QvMYwFWY0BZOkzhDtW7XJ77i5mVkDNAiN4JBdsCuUy0=";
-+  };
-+}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/default.nix b/pkgs/by-name/ro/roundcube/plugins/default.nix
-new file mode 100644
-index 000000000000..ccb5ad9f4e9c
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/default.nix
-@@ -0,0 +1,11 @@
-+{ newScope, pkgs }:
-+
-+let
-+
-+  callPackage = newScope (pkgs // plugins);
-+
-+  plugins = import ./plugins.nix { inherit callPackage; };
-+
-+in
-+
-+plugins
-diff --git a/pkgs/by-name/ro/roundcube/plugins/persistent_login/default.nix b/pkgs/by-name/ro/roundcube/plugins/persistent_login/default.nix
-new file mode 100644
-index 000000000000..0b97dd8a0502
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/persistent_login/default.nix
-@@ -0,0 +1,13 @@
-+{ roundcubePlugin, fetchFromGitHub }:
-+
-+roundcubePlugin rec {
-+  pname = "persistent_login";
-+  version = "5.3.0";
-+
 +  src = fetchFromGitHub {
-+    owner = "mfreiholz";
++    owner = "linuxhw";
 +    repo = pname;
-+    rev = "version-${version}";
-+    sha256 = "1qf7q1sypwa800pgxa3bg6ngcpkf4dqgg6jqx8cnd6cb7ikbfldb";
++    rev = version;
++    sha256 = "sha256-8dLfk2k7xG2CXMHfMPrpgq43j3ttj5a0bgNPEahl2rQ=";
++  };
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ perl ];
++
++  makeWrapperArgs =
++    let
++      requiredPrograms = [
++        hwinfo
++        dmidecode
++        smartmontools
++        pciutils
++        usbutils
++        iproute2 # (ip)
++        coreutils # (sort)
++        gnugrep
++        curl
++        gnutar
++        libv4l
++        xz
++        kmod # (lsmod)
++      ];
++      recommendedPrograms = [
++        mcelog
++        hdparm
++        acpica-tools
++        drm_info
++        mesa-demos
++        memtester
++        sysstat # (iostat)
++        util-linuxMinimal # (rfkill)
++        xinput
++        libva-utils # (vainfo)
++        inxi
++        vulkan-tools
++        i2c-tools
++        opensc
++      ]
++      # cpuid is only compatible with i686 and x86_64
++      ++ lib.optional (lib.elem stdenv.hostPlatform.system cpuid.meta.platforms) cpuid;
++      conditionallyRecommendedPrograms = lib.optional systemdSupport systemd; # (systemd-analyze)
++      suggestedPrograms = [
++        hplip # (hp-probe)
++        sane-backends # (sane-find-scanner)
++        # pnputils # (lspnp)
++      ];
++      programs =
++        requiredPrograms
++        ++ conditionallyRecommendedPrograms
++        ++ lib.optionals withRecommended recommendedPrograms
++        ++ lib.optionals withSuggested suggestedPrograms;
++    in
++    [
++      "--set"
++      "PERL5LIB"
++      "${perlPackages.makePerlPath (
++        with perlPackages;
++        [
++          LWP
++          LWPProtocolHttps
++          HTTPMessage
++          URI
++          HTTPDate
++          TryTiny
++        ]
++      )}"
++      "--prefix"
++      "PATH"
++      ":"
++      "${lib.makeBinPath programs}"
++    ];
++
++  postInstall = ''
++    wrapProgram $out/bin/hw-probe \
++      $makeWrapperArgs
++  '';
++
++  meta = {
++    description = "Probe for hardware, check operability and find drivers";
++    homepage = "https://github.com/linuxhw/hw-probe";
++    platforms = with lib.platforms; (linux ++ freebsd ++ netbsd ++ openbsd);
++    license = with lib.licenses; [
++      lgpl21
++      bsdOriginal
++    ];
++    maintainers = with lib.maintainers; [ rehno-lindeque ];
++    mainProgram = "hw-probe";
 +  };
 +}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/plugins.nix b/pkgs/by-name/ro/roundcube/plugins/plugins.nix
-new file mode 100644
-index 000000000000..8e986f056f25
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/plugins.nix
-@@ -0,0 +1,13 @@
-+{ callPackage }:
-+
-+{
-+  inherit callPackage;
-+
-+  roundcubePlugin = callPackage ./roundcube-plugin.nix { };
-+
-+  carddav = callPackage ./carddav { };
-+  contextmenu = callPackage ./contextmenu { };
-+  custom_from = callPackage ./custom_from { };
-+  persistent_login = callPackage ./persistent_login { };
-+  thunderbird_labels = callPackage ./thunderbird_labels { };
-+}
-diff --git a/pkgs/by-name/ro/roundcube/plugins/roundcube-plugin.nix b/pkgs/by-name/ro/roundcube/plugins/roundcube-plugin.nix
-new file mode 100644
-index 000000000000..e5e5ed150f54
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/roundcube-plugin.nix
-@@ -0,0 +1,11 @@
-+{ runCommand }:
-+{
-+  pname,
-+  version,
-+  src,
-+}:
-+
-+runCommand "roundcube-plugin-${pname}-${version}" { inherit pname version; } ''
-+  mkdir -p $out/plugins/
-+  cp -r ${src} $out/plugins/${pname}
-+''
-diff --git a/pkgs/by-name/ro/roundcube/plugins/thunderbird_labels/default.nix b/pkgs/by-name/ro/roundcube/plugins/thunderbird_labels/default.nix
-new file mode 100644
-index 000000000000..38afc81c36b0
---- /dev/null
-+++ b/pkgs/by-name/ro/roundcube/plugins/thunderbird_labels/default.nix
-@@ -0,0 +1,11 @@
-+{ roundcubePlugin, fetchzip }:
-+
-+roundcubePlugin rec {
-+  pname = "thunderbird_labels";
-+  version = "1.6.2";
-+
-+  src = fetchzip {
-+    url = "https://github.com/mike-kfed/roundcube-thunderbird_labels/archive/refs/tags/v${version}.tar.gz";
-+    hash = "sha256-i06kfA9oxRX+tICTPWBobOyHedqbjBb4JLBmC9ruBmM=";
-+  };
-+}
-diff --git a/pkgs/servers/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch b/pkgs/servers/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
+diff --git a/pkgs/tools/system/hw-probe/default.nix b/pkgs/tools/system/hw-probe/default.nix
 deleted file mode 100644
-index 4d8168ed742a..000000000000
---- a/pkgs/servers/roundcube/0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch
+index 238dc62bf872..000000000000
+--- a/pkgs/tools/system/hw-probe/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
--From c6b017ce9e85e7a27f65429ba41d3642bd6dc393 Mon Sep 17 00:00:00 2001
--From: Maximilian Bosch <maximilian@mbosch.me>
--Date: Tue, 2 Apr 2019 16:20:50 +0200
--Subject: [PATCH] Don't resolve symlinks when trying to find INSTALL_PATH
--
--Nix specific patch. This behavior breaks roundcube setups where plugins
--are in a store path with symlinks to the actual source.
--
--Also, __DIR__ resolves the symlink from `buildEnv`, so we do
--$_SERVER['SCRIPT_FILENAME'] instead.
-----
-- bin/update.sh          | 2 +-
-- public_html/index.php  | 1 +
-- public_html/static.php | 2 +-
-- 3 files changed, 3 insertions(+), 2 deletions(-)
--
--diff --git a/bin/update.sh b/bin/update.sh
--index 4d8e829cc..3810aa2b9 100755
----- a/bin/update.sh
--+++ b/bin/update.sh
--@@ -19,7 +19,7 @@
--  +-----------------------------------------------------------------------+
-- */
-- 
---define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
--+define('INSTALL_PATH', dirname(dirname($argv[0])).'/');
-- 
-- require_once INSTALL_PATH . 'program/include/clisetup.php';
-- 
--diff --git a/public_html/index.php b/public_html/index.php
--index f8a0c4973..5fd1c57ec 100644
----- a/public_html/index.php
--+++ b/public_html/index.php
--@@ -36,6 +36,7 @@
--  +-------------------------------------------------------------------------+
-- */
-- 
--+define('INSTALL_PATH', dirname($_SERVER['SCRIPT_FILENAME']) . '/../');
-- // include environment
-- require_once __DIR__ . '/../program/include/iniset.php';
-- 
--diff --git a/public_html/static.php b/public_html/static.php
--index f954ef365..a2cc3c24c 100644
----- a/public_html/static.php
--+++ b/public_html/static.php
--@@ -54,7 +54,7 @@ const ALLOWED_PATHS = [
--     'skins/',
-- ];
-- 
---define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
--+define('INSTALL_PATH', dirname($_SERVER['SCRIPT_FILENAME']) . '/../');
-- 
-- $path = validateStaticFile($_SERVER['PATH_INFO']);
-- 
---- 
--2.51.2
--
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-deleted file mode 100644
-index cac799cae046..000000000000
---- a/pkgs/servers/roundcube/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,158 +0,0 @@
 -{
--  fetchurl,
 -  lib,
 -  stdenv,
--  buildEnv,
--  roundcube,
--  roundcubePlugins,
--  nixosTests,
--  runCommand,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  makePerlPath,
+-
+-  # Perl libraries
+-  LWP,
+-  LWPProtocolHttps,
+-  HTTPMessage,
+-  HTTPDate,
+-  URI,
+-  TryTiny,
+-
+-  # Required
+-  coreutils,
+-  curl, # Preferred to using the Perl HTTP libs - according to hw-probe.
+-  dmidecode,
+-  gnugrep,
+-  gnutar,
+-  hwinfo,
+-  iproute2,
+-  kmod,
+-  pciutils,
+-  perl,
+-  smartmontools,
+-  usbutils,
+-  libv4l,
+-  xz,
+-
+-  # Conditionally recommended
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
+-
+-  # Recommended
+-  withRecommended ? true, # Install recommended tools
+-  mcelog,
+-  hdparm,
+-  acpica-tools,
+-  drm_info,
+-  mesa-demos,
+-  memtester,
+-  sysstat,
+-  cpuid,
+-  util-linuxMinimal,
+-  xinput,
+-  libva-utils,
+-  inxi,
+-  vulkan-tools,
+-  i2c-tools,
+-  opensc,
+-
+-  # Suggested
+-  withSuggested ? false, # Install (most) suggested tools
+-  hplip,
+-  sane-backends,
+-  # , pnputils # pnputils (lspnp) isn't currently in nixpkgs and appears to be poorly maintained
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "roundcube";
--  version = "1.7.5";
--
--  src = fetchurl {
--    url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-k6ZslOPv/325MYfBydfzVUZkej4ee5MnzIeRFWTt+dE=";
--  };
--
--  patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
--
--  dontBuild = true;
--
--  # FIXME: this should be removed after upstream releases the update forcing the use of public_html.
--  dontCheckForBrokenSymlinks = true;
--
--  installPhase = ''
--    mkdir $out
--    cp -r * $out/
--    ln -sf /etc/roundcube/config.inc.php $out/config/config.inc.php
--    rm -rf $out/installer
--  '';
--
--  passthru.withPlugins =
--    f:
--    buildEnv {
--      name = "${roundcube.name}-with-plugins";
--      paths = (f roundcubePlugins) ++ [
--        roundcube
--        (runCommand "dummy" { } ''
--          mkdir -p $out/public_html/
--        '')
--      ];
--    };
--
--  passthru.tests = { inherit (nixosTests) roundcube; };
--
--  meta = {
--    description = "Open Source Webmail Software";
--    maintainers = with lib.maintainers; [
--      vskilet
--      ma27
--    ];
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/servers/roundcube/plugins/carddav/default.nix b/pkgs/servers/roundcube/plugins/carddav/default.nix
-deleted file mode 100644
-index 25013b5330d9..000000000000
---- a/pkgs/servers/roundcube/plugins/carddav/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ roundcubePlugin, fetchzip }:
--
--roundcubePlugin rec {
--  pname = "carddav";
--  version = "5.1.3";
--
--  src = fetchzip {
--    url = "https://github.com/mstilkerich/rcmcarddav/releases/download/v${version}/carddav-v${version}.tar.gz";
--    sha256 = "sha256-INWMFNVs+hDJb0tYjmM3x6JtXpR6WAwPn2ZuVuDzjXo=";
--  };
--}
-diff --git a/pkgs/servers/roundcube/plugins/contextmenu/default.nix b/pkgs/servers/roundcube/plugins/contextmenu/default.nix
-deleted file mode 100644
-index 90f130a83f94..000000000000
---- a/pkgs/servers/roundcube/plugins/contextmenu/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ roundcubePlugin, fetchzip }:
--
--roundcubePlugin rec {
--  pname = "contextmenu";
--  version = "3.3.1";
--
--  src = fetchzip {
--    url = "https://github.com/johndoh/roundcube-contextmenu/archive/refs/tags/${version}.tar.gz";
--    sha256 = "0aya3nv8jwfvd9rlvxfxnyfpdcpw858745xal362l3zzkbkhcrmb";
--  };
--}
-diff --git a/pkgs/servers/roundcube/plugins/custom_from/default.nix b/pkgs/servers/roundcube/plugins/custom_from/default.nix
-deleted file mode 100644
-index d7b87a795e8a..000000000000
---- a/pkgs/servers/roundcube/plugins/custom_from/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ roundcubePlugin, fetchzip }:
--
--roundcubePlugin rec {
--  pname = "custom_from";
+-  pname = "hw-probe";
 -  version = "1.6.6";
 -
--  src = fetchzip {
--    url = "https://github.com/r3c/custom_from/archive/refs/tags/${version}.zip";
--    hash = "sha256-QvMYwFWY0BZOkzhDtW7XJ77i5mVkDNAiN4JBdsCuUy0=";
--  };
--}
-diff --git a/pkgs/servers/roundcube/plugins/default.nix b/pkgs/servers/roundcube/plugins/default.nix
-deleted file mode 100644
-index ccb5ad9f4e9c..000000000000
---- a/pkgs/servers/roundcube/plugins/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ newScope, pkgs }:
--
--let
--
--  callPackage = newScope (pkgs // plugins);
--
--  plugins = import ./plugins.nix { inherit callPackage; };
--
--in
--
--plugins
-diff --git a/pkgs/servers/roundcube/plugins/persistent_login/default.nix b/pkgs/servers/roundcube/plugins/persistent_login/default.nix
-deleted file mode 100644
-index 0b97dd8a0502..000000000000
---- a/pkgs/servers/roundcube/plugins/persistent_login/default.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ roundcubePlugin, fetchFromGitHub }:
--
--roundcubePlugin rec {
--  pname = "persistent_login";
--  version = "5.3.0";
--
 -  src = fetchFromGitHub {
--    owner = "mfreiholz";
+-    owner = "linuxhw";
 -    repo = pname;
--    rev = "version-${version}";
--    sha256 = "1qf7q1sypwa800pgxa3bg6ngcpkf4dqgg6jqx8cnd6cb7ikbfldb";
+-    rev = version;
+-    sha256 = "sha256-8dLfk2k7xG2CXMHfMPrpgq43j3ttj5a0bgNPEahl2rQ=";
 -  };
--}
-diff --git a/pkgs/servers/roundcube/plugins/plugins.nix b/pkgs/servers/roundcube/plugins/plugins.nix
-deleted file mode 100644
-index 8e986f056f25..000000000000
---- a/pkgs/servers/roundcube/plugins/plugins.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ callPackage }:
 -
--{
--  inherit callPackage;
+-  makeFlags = [ "prefix=$(out)" ];
 -
--  roundcubePlugin = callPackage ./roundcube-plugin.nix { };
+-  nativeBuildInputs = [ makeWrapper ];
 -
--  carddav = callPackage ./carddav { };
--  contextmenu = callPackage ./contextmenu { };
--  custom_from = callPackage ./custom_from { };
--  persistent_login = callPackage ./persistent_login { };
--  thunderbird_labels = callPackage ./thunderbird_labels { };
--}
-diff --git a/pkgs/servers/roundcube/plugins/roundcube-plugin.nix b/pkgs/servers/roundcube/plugins/roundcube-plugin.nix
-deleted file mode 100644
-index e5e5ed150f54..000000000000
---- a/pkgs/servers/roundcube/plugins/roundcube-plugin.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ runCommand }:
--{
--  pname,
--  version,
--  src,
--}:
+-  buildInputs = [ perl ];
 -
--runCommand "roundcube-plugin-${pname}-${version}" { inherit pname version; } ''
--  mkdir -p $out/plugins/
--  cp -r ${src} $out/plugins/${pname}
--''
-diff --git a/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix b/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
-deleted file mode 100644
-index 38afc81c36b0..000000000000
---- a/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ roundcubePlugin, fetchzip }:
+-  makeWrapperArgs =
+-    let
+-      requiredPrograms = [
+-        hwinfo
+-        dmidecode
+-        smartmontools
+-        pciutils
+-        usbutils
+-        iproute2 # (ip)
+-        coreutils # (sort)
+-        gnugrep
+-        curl
+-        gnutar
+-        libv4l
+-        xz
+-        kmod # (lsmod)
+-      ];
+-      recommendedPrograms = [
+-        mcelog
+-        hdparm
+-        acpica-tools
+-        drm_info
+-        mesa-demos
+-        memtester
+-        sysstat # (iostat)
+-        util-linuxMinimal # (rfkill)
+-        xinput
+-        libva-utils # (vainfo)
+-        inxi
+-        vulkan-tools
+-        i2c-tools
+-        opensc
+-      ]
+-      # cpuid is only compatible with i686 and x86_64
+-      ++ lib.optional (lib.elem stdenv.hostPlatform.system cpuid.meta.platforms) cpuid;
+-      conditionallyRecommendedPrograms = lib.optional systemdSupport systemd; # (systemd-analyze)
+-      suggestedPrograms = [
+-        hplip # (hp-probe)
+-        sane-backends # (sane-find-scanner)
+-        # pnputils # (lspnp)
+-      ];
+-      programs =
+-        requiredPrograms
+-        ++ conditionallyRecommendedPrograms
+-        ++ lib.optionals withRecommended recommendedPrograms
+-        ++ lib.optionals withSuggested suggestedPrograms;
+-    in
+-    [
+-      "--set"
+-      "PERL5LIB"
+-      "${makePerlPath [
+-        LWP
+-        LWPProtocolHttps
+-        HTTPMessage
+-        URI
+-        HTTPDate
+-        TryTiny
+-      ]}"
+-      "--prefix"
+-      "PATH"
+-      ":"
+-      "${lib.makeBinPath programs}"
+-    ];
 -
--roundcubePlugin rec {
--  pname = "thunderbird_labels";
--  version = "1.6.2";
+-  postInstall = ''
+-    wrapProgram $out/bin/hw-probe \
+-      $makeWrapperArgs
+-  '';
 -
--  src = fetchzip {
--    url = "https://github.com/mike-kfed/roundcube-thunderbird_labels/archive/refs/tags/v${version}.tar.gz";
--    hash = "sha256-i06kfA9oxRX+tICTPWBobOyHedqbjBb4JLBmC9ruBmM=";
+-  meta = {
+-    description = "Probe for hardware, check operability and find drivers";
+-    homepage = "https://github.com/linuxhw/hw-probe";
+-    platforms = with lib.platforms; (linux ++ freebsd ++ netbsd ++ openbsd);
+-    license = with lib.licenses; [
+-      lgpl21
+-      bsdOriginal
+-    ];
+-    maintainers = with lib.maintainers; [ rehno-lindeque ];
+-    mainProgram = "hw-probe";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b989fde57bf..75e1af7701ad 100644
+index 75e1af7701ad..a023bd9ee746 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1636,9 +1636,7 @@ with pkgs;
-     rainloop-standard
-     ;
+@@ -2102,8 +2102,6 @@ with pkgs;
  
--  roundcube = callPackage ../servers/roundcube { };
+   humanfriendly = with python3Packages; toPythonApplication humanfriendly;
+ 
+-  hw-probe = perlPackages.callPackage ../tools/system/hw-probe { };
 -
--  roundcubePlugins = recurseIntoAttrs (callPackage ../servers/roundcube/plugins { });
-+  roundcubePlugins = recurseIntoAttrs (callPackage ../by-name/ro/roundcube/plugins { });
+   hyphen = callPackage ../development/libraries/hyphen { };
  
-   xmlsort = perlPackages.XMLFilterSort;
- 
+   hyphenDicts = recurseIntoAttrs (callPackages ../development/libraries/hyphen/dictionaries.nix { });
