@@ -1,53 +1,54 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libgda{5,6}: drop
-Date: Sun, 25 Oct 2026 16:14:11 +0000
-Message-ID: <578874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] planner: disable PostgreSQL database support
+Date: Sun, 25 Oct 2026 16:14:12 +0000
+Message-ID: <578874.patch.23a1795dfee5@nixpkgs.nixlore.dev>
+In-Reply-To: <578874@nixpkgs.nixlore.dev>
+References: <578874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578874/commits/23a1795dfee5fb60225a838ca3c003c666addf3d
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgda has been effectively [unmaintained upstream](https://gitlab.gnome.org/GNOME/libgda/-/commits/master?ref_type=HEADS) since December 2023, which I find problematic for a database client library.
+This is necessary to remove its dependency on libgda, which has been
+effectively unmaintained upstream since December 2023 [1], which I find
+problematic for a database client library.
 
-Verified basic functionality of `planner` and `gnomeExtensions.copyous`.
-
-cc @jtojnar
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux — `planner`, `gnomeExtensions.copyous`
-  - [x] aarch64-linux — `planner`, `gnomeExtensions.copyous`
-  - [x] aarch64-darwin — `planner`
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — `planner`
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://gitlab.gnome.org/GNOME/libgda/-/commits/master
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578874
-base-commit: 7e2190e1ea8b278fd477806897279a33aff93026
+ pkgs/by-name/pl/planner/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pl/planner/package.nix b/pkgs/by-name/pl/planner/package.nix
+index 7bc0b4887f43..b303e316b689 100644
+--- a/pkgs/by-name/pl/planner/package.nix
++++ b/pkgs/by-name/pl/planner/package.nix
+@@ -6,7 +6,6 @@
+   gsettings-desktop-schemas,
+   glib,
+   gtk3,
+-  libgda5,
+   libxml2,
+   libxslt,
+   makeWrapper,
+@@ -45,7 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    libgda5
+     libxml2
+     libxslt
+     glib
+@@ -53,6 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+   ];
+ 
++  mesonFlags = [
++    (lib.mesonEnable "database-gda" false)
++  ];
++
+   postInstall = ''
+     wrapProgram $out/bin/planner \
+       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/planner-${finalAttrs.version}"
