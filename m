@@ -1,55 +1,49 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ulauncher: 5.15.7 -> 5.16.2
-Date: Sun, 25 Oct 2026 16:00:29 +0000
-Message-ID: <578867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ulauncher: 5.15.7 -> 5.16.2
+Date: Sun, 25 Oct 2026 16:00:30 +0000
+Message-ID: <578867.patch.419c6738007d@nixpkgs.nixlore.dev>
+In-Reply-To: <578867@nixpkgs.nixlore.dev>
+References: <578867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578867/commits/419c6738007d45ae4306df54dac1177ba5d71965
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `ulauncher` to version 5.16.2.
-
-- Release notes / Changelog: https://github.com/Ulauncher/Ulauncher/releases/tag/5.16.2
-
-Key changes in package.nix
-- Updated version and tarball hash.
-- Removed `support-gir1.2-webkit2-4.1.patch` (via `fetchpatch`) as the fix is now integrated upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578867
-base-commit: 2ded6350607a7c6a7d013f4e898a13807b930071
+ pkgs/by-name/ul/ulauncher/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ul/ulauncher/package.nix b/pkgs/by-name/ul/ulauncher/package.nix
+index cdd35d440c44..a720960263b1 100644
+--- a/pkgs/by-name/ul/ulauncher/package.nix
++++ b/pkgs/by-name/ul/ulauncher/package.nix
+@@ -25,12 +25,12 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "ulauncher";
+-  version = "5.15.7";
++  version = "5.16.2";
+   pyproject = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${finalAttrs.version}/ulauncher_${finalAttrs.version}.tar.gz";
+-    hash = "sha256-YgOw3Gyy/o8qorWAnAlQrAZ2ZTnyP3PagLs2Qkdg788=";
++    hash = "sha256-WiKfURgMdW/aaNKtt2ThZT/vH0tfBa+gGzFjcl9q2qw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -81,11 +81,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   patches = [
+     ./fix-path.patch
+     ./fix-extensions.patch
+-    (fetchpatch {
+-      name = "support-gir1.2-webkit2-4.1.patch";
+-      url = "https://src.fedoraproject.org/rpms/ulauncher/raw/rawhide/f/support-gir1.2-webkit2-4.1.patch";
+-      hash = "sha256-w1c+Yf6SA3fyMrMn1LXzCXf5yuynRYpofkkUqZUKLS8=";
+-    })
+   ];
+ 
+   postPatch = ''
