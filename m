@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.25.902 -> 2.25.903
-Date: Sun, 25 Oct 2026 02:56:47 +0000
-Message-ID: <578562.c6392696195@nixpkgs.nixlore.dev>
-In-Reply-To: <578562@nixpkgs.nixlore.dev>
-References: <578562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mozillavpn: 2.39.0 -> 2.40.0
+Date: Sun, 25 Oct 2026 03:00:41 +0000
+Message-ID: <578608.c6392727201@nixpkgs.nixlore.dev>
+In-Reply-To: <578608@nixpkgs.nixlore.dev>
+References: <578608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578562#issuecomment-6392696195
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578608#issuecomment-6392727201
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 578562`
-Commit: `a1731ab59e801227ec6ef3a726c37d631b3b7ae6`
+Command: `nixpkgs-review pr 578608`
+Commit: `6127de65c630ba641bb999500a6f48728cdfe377`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 11 packages built:
+  ✅ 1 package built:
 
-- gtg
-- open-web-calendar
-- errands
-- calendar-cli
-- python314Packages.caldav
-- python314Packages.niquests
-- python314Packages.urllib3-future
-- python313Packages.urllib3-future
-- python313Packages.niquests
-- python313Packages.caldav
-- tests.home-assistant-components.caldav
+- mozillavpn
