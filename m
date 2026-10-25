@@ -1,65 +1,30 @@
-From: "patka" <patka@patka.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f1viewer: drop
-Date: Sun, 25 Oct 2026 10:12:11 +0000
-Message-ID: <578734.patch.e03d0a053fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <578734@nixpkgs.nixlore.dev>
-References: <578734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.199 -> 4.211
+Date: Sun, 25 Oct 2026 10:12:38 +0000
+Message-ID: <578660.c6396360892@nixpkgs.nixlore.dev>
+In-Reply-To: <578660@nixpkgs.nixlore.dev>
+References: <578660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578734/commits/e03d0a053fb88c274939469af443d7753ce5f1cd
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578660#issuecomment-6396360892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f1/f1viewer/package.nix | 27 ---------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/by-name/f1/f1viewer/package.nix
+@rycee wants to merge this PR.
 
-diff --git a/pkgs/by-name/f1/f1viewer/package.nix b/pkgs/by-name/f1/f1viewer/package.nix
-deleted file mode 100644
-index 8aaf0cda0a11..000000000000
---- a/pkgs/by-name/f1/f1viewer/package.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--}:
--
--buildGoModule (finalAttrs: {
--  pname = "f1viewer";
--  version = "2.7.0";
--
--  src = fetchFromGitHub {
--    owner = "SoMuchForSubtlety";
--    repo = "f1viewer";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-jXC2dENXuqicNQqTHyZKsjibDvjta/npQmf3+uivjX0=";
--  };
--
--  vendorHash = "sha256-UNeH3zxgssXxFpJws6nAL8EgXt0DRyAQfmlJWz/qyDg=";
--
--  meta = {
--    description = "TUI to view Formula 1 footage using VLC or another media player";
--    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ michzappa ];
--    mainProgram = "f1viewer";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a276b2f082eb..c5759402e01e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -853,6 +853,7 @@ mapAliases {
-   ex_doc = warnAlias "'ex_doc' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.ex_doc' instead." beamPackages.ex_doc; # added 2026-06-15
-   expidus = throw "'expidus' has been removed from nixpkgs due to it not being maintained"; # Added 2026-07-28
-   ext4fuse = throw "'ext4fuse' has been removed as it is unmaintained, and depends on the unmaintained fuse2 library"; # added 2026-08-12
-+  f1viewer = throw "'f1viewer' has been removed because it has been archived upstream on 2023-02-10"; # Added 2026-10-25
-   f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
-   Fabric = fabric; # Added 2026-06-29
-   fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rycee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: rycee is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
