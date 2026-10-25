@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_7: 3.7.2 -> 3.7.3
-Date: Sun, 25 Oct 2026 12:34:21 +0000
-Message-ID: <577613.merged.1792931661@nixpkgs.nixlore.dev>
-In-Reply-To: <577613@nixpkgs.nixlore.dev>
-References: <577613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libpng12: drop
+Date: Sun, 25 Oct 2026 12:55:21 +0000
+Message-ID: <577920.c6397906169@nixpkgs.nixlore.dev>
+In-Reply-To: <577920@nixpkgs.nixlore.dev>
+References: <577920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577613
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920#issuecomment-6397906169
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d97618745876ff5d0a25ef78e4ff759bf2890a0c.
+conflicted against https://github.com/NixOS/nixpkgs/pull/576884, rebased and fixed.
+also cc @iwanb who is listed maintainer for transcribe.
