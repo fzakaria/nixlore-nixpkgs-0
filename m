@@ -1,91 +1,45 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lightdm: add debug logging to the journal
-Date: Sun, 25 Oct 2026 18:54:19 +0000
-Message-ID: <578939.patch.8ec9f397e3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <578939@nixpkgs.nixlore.dev>
-References: <578939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.1.1 -> 2.1.4
+Date: Sun, 25 Oct 2026 18:55:45 +0000
+Message-ID: <578933.c6401772679@nixpkgs.nixlore.dev>
+In-Reply-To: <578933@nixpkgs.nixlore.dev>
+References: <578933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578939/commits/8ec9f397e3cc079f7bd11dd5537374bd9cdca3c0
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578933#issuecomment-6401772679
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose LightDM and Xorg startup diagnostics in the journal while
-retaining their own log files.
+## :x: `nixpkgs-review` result
 
-Related: https://github.com/NixOS/nixpkgs/issues/26172
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Assisted-by: Codex, GPT-6.1-Sol medium
+Command: `nixpkgs-review pr 578933`
+Commit: [`8117fff20097e840a7872c4c4e41a91fb3d81cf2`](https://github.com/NixOS/nixpkgs/commit/8117fff20097e840a7872c4c4e41a91fb3d81cf2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8117fff20097e840a7872c4c4e41a91fb3d81cf2..pull/578933/head))
+Merge: [`9f2437bd1dbc7d76d62ab9b42483960b28bf50a6`](https://github.com/NixOS/nixpkgs/commit/9f2437bd1dbc7d76d62ab9b42483960b28bf50a6)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/40222877983/attempts/1
+
 ---
- .../services/x11/display-managers/lightdm.nix   | 17 +++++++++++++++--
- nixos/tests/lightdm.nix                         |  7 ++++++-
- 2 files changed, 21 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index c5f881c9eb84..ee09c0089f30 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -31,7 +31,10 @@ let
-     else additionalArgs="-logfile /var/log/X.$display.log"
-     fi
- 
--    exec ${xcfg.displayManager.xserverBin} ${toString xcfg.displayManager.xserverArgs} $additionalArgs "$@"
-+    # LightDM redirects the X server's stderr to a file before running this wrapper.
-+    # Reconnect it to the journal when debugging.
-+    exec ${optionalString cfg.debug "${config.systemd.package}/bin/systemd-cat -t Xorg"} \
-+      ${xcfg.displayManager.xserverBin} ${toString xcfg.displayManager.xserverArgs} $additionalArgs "$@"
-   '';
- 
-   usersConf = writeText "users.conf" ''
-@@ -123,6 +126,16 @@ in
-         '';
-       };
- 
-+      debug = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable LightDM debug logging and send LightDM and X server
-+          output to the systemd journal. LightDM and Xorg also continue writing
-+          their own log files.
-+        '';
-+      };
-+
-       greeter = {
-         enable = mkOption {
-           type = types.bool;
-@@ -237,7 +250,7 @@ in
-     # lightdm relaunches itself via just `lightdm`, so needs to be on the PATH
-     services.displayManager.generic.execCmd = ''
-       export PATH=${lightdm}/sbin:$PATH
--      exec ${lightdm}/sbin/lightdm
-+      exec ${lightdm}/sbin/lightdm ${optionalString cfg.debug "--debug"}
-     '';
- 
-     # Pull in dependencies of services we replace.
-diff --git a/nixos/tests/lightdm.nix b/nixos/tests/lightdm.nix
-index f561f89df221..1e7ac8562bcd 100644
---- a/nixos/tests/lightdm.nix
-+++ b/nixos/tests/lightdm.nix
-@@ -10,7 +10,10 @@
-     {
-       imports = [ ./common/user-account.nix ];
-       services.xserver.enable = true;
--      services.xserver.displayManager.lightdm.enable = true;
-+      services.xserver.displayManager.lightdm = {
-+        enable = true;
-+        debug = true;
-+      };
-       services.displayManager.defaultSession = "none+icewm";
-       services.xserver.windowManager.icewm.enable = true;
-     };
-@@ -30,5 +33,7 @@
-       machine.wait_for_file("${user.home}/.Xauthority")
-       machine.succeed("xauth merge ${user.home}/.Xauthority")
-       machine.wait_for_window("^IceWM ")
-+      machine.succeed("journalctl -b -u display-manager.service --grep='DEBUG: Starting Light Display Manager'")
-+      machine.succeed("journalctl -b -t Xorg --grep='X.Org X Server'")
-     '';
- }
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
