@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: link nvvm/lib64 to lib before CUDA 13
-Date: Sat, 24 Oct 2026 23:57:01 +0000
-Message-ID: <574119.merged.1792886221@nixpkgs.nixlore.dev>
-In-Reply-To: <574119@nixpkgs.nixlore.dev>
-References: <574119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: fix build with glibc 2.44 and on darwin
+Date: Sun, 25 Oct 2026 00:01:10 +0000
+Message-ID: <574205.merged.1792886470@nixpkgs.nixlore.dev>
+In-Reply-To: <574205@nixpkgs.nixlore.dev>
+References: <574205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574119
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574205
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c990a6aadf4b2d4b12030d139af871ce51291041.
+Merged into master as e7fe03cce61eebcf570cd294f70cefe3ad76feed.
