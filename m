@@ -1,22 +1,15 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-proxy: use mcp_1
-Date: Sun, 25 Oct 2026 17:10:32 +0000
-Message-ID: <578877.rc4371645073@nixpkgs.nixlore.dev>
-In-Reply-To: <578877.rc4371514119@nixpkgs.nixlore.dev>
-References: <578877@nixpkgs.nixlore.dev> <578877.rc4371514119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.31.7 -> 1.31.8
+Date: Sun, 25 Oct 2026 17:12:19 +0000
+Message-ID: <578858.merged.1792948339@nixpkgs.nixlore.dev>
+In-Reply-To: <578858@nixpkgs.nixlore.dev>
+References: <578858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578877#discussion_r4371645073
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578858
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
-> @@ -15,11 +23,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      hash = "sha256-o2qQX1GnU6sxYCxhb0absGrgTq4fYRV4rFZExm/BwvU=";
->    };
->  
-> +  __structuredAttrs = true;
-
-Thanks, good to know
+Merged into master as c9887e2d3ce4b793de12c97a3ade301a8e8c9315.
