@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.siphashc: 2.8 -> 2.9.1
-Date: Sun, 25 Oct 2026 11:45:37 +0000
-Message-ID: <578763.patch.8d64d9c53477@nixpkgs.nixlore.dev>
-In-Reply-To: <578763@nixpkgs.nixlore.dev>
-References: <578763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jasp-desktop: fix module deps
+Date: Sun, 25 Oct 2026 11:45:54 +0000
+Message-ID: <578764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578763/commits/8d64d9c53477027c96e4ee4df6f754670cfbe2e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578764
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/siphashc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`mle_tools` will be removed in the next r-updates (https://github.com/NixOS/nixpkgs/pull/576371).
 
-diff --git a/pkgs/development/python-modules/siphashc/default.nix b/pkgs/development/python-modules/siphashc/default.nix
-index 55ef3e92672e..fdd96d5b732b 100644
---- a/pkgs/development/python-modules/siphashc/default.nix
-+++ b/pkgs/development/python-modules/siphashc/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "siphashc";
--  version = "2.8";
-+  version = "2.9.1";
-   pyproject = true;
-   build-system = [ setuptools ];
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "WeblateOrg";
-     repo = "siphashc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZlTBDsb8g04PJe7vQ5AJ0Ndp1CJsN+/R8kM6xA+EtFM=";
-+    hash = "sha256-z0tLAo1mcbC4A/hPBcN6SyvzTpHiigMeqHSaOhSjqbY=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+When I updated jasp-desktop last time, I only fixed the modules where new deps needed to be added, but didn't go through the rest of them.
+This time I went through all of them, and discovered some out of sync dep lists. (e.g. because a dep was already propagated, it didn't complain)
+
+One of the packages used to depend of `mle_tools`, but luckily, it no longer does.
+
+Also, it turns out I wrote the `assert` at the bottom of the file wrong originally: I meant to compare the two tables' keys, not one of the tables and the final attrset generated from it (which have the same keys).
+This lead to me discovering that `jaspTestModule` no longer needs to be in the deps table.
+
+After I did all that, I ended up just rewriting the module-info.json generation logic to also parse the R dependencies.
+
+The jasp-desktop derivation evals to the same path before and after the rewrite, so I'd say it's fine.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578764
+base-commit: a7ddf69987bb0c133b74a769f64df805e390b8de
