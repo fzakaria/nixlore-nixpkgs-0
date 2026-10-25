@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-09-25 -> 0-unstable-2026-10-24
-Date: Sun, 25 Oct 2026 15:54:11 +0000
-Message-ID: <573458.merged.1792943651@nixpkgs.nixlore.dev>
-In-Reply-To: <573458@nixpkgs.nixlore.dev>
-References: <573458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euro-office-desktopeditors: 9.3.1-dev.1 -> 9.3.5-2
+Date: Sun, 25 Oct 2026 18:16:17 +0000
+Message-ID: <573504.c6401343505@nixpkgs.nixlore.dev>
+In-Reply-To: <573504@nixpkgs.nixlore.dev>
+References: <573504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573458
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573504#issuecomment-6401343505
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0992051c76c84cd4428528c71bd5ec98b0e879cc.
+Would it be possible to backport to 26.04?
