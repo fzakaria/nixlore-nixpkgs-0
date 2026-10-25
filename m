@@ -1,26 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autoUpgrade: escape arguments passed to `nixos-upgrade`
-Date: Sun, 25 Oct 2026 20:15:41 +0000
-Message-ID: <578965.r5645024438@nixpkgs.nixlore.dev>
-In-Reply-To: <578965@nixpkgs.nixlore.dev>
-References: <578965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-cli: 1.0.13 -> 1.0.14
+Date: Sun, 25 Oct 2026 20:15:56 +0000
+Message-ID: <578949.c6402638414@nixpkgs.nixlore.dev>
+In-Reply-To: <578949@nixpkgs.nixlore.dev>
+References: <578949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578965#pullrequestreview-5645024438
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578949#issuecomment-6402638414
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 578949 --tests`
+Commit: `1e95698226776e67f0372cb33c83e468b7f7ac1c`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-cli
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-cli
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- stalwart-cli
