@@ -1,13 +1,13 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Sun, 25 Oct 2026 15:05:40 +0000
-Message-ID: <576743.rc4371280407@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 15:09:20 +0000
+Message-ID: <576743.rc4371290746@nixpkgs.nixlore.dev>
 In-Reply-To: <576743.rc4371095806@nixpkgs.nixlore.dev>
 References: <576743@nixpkgs.nixlore.dev> <576743.rc4371095806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4371280407
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4371290746
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  postBuild = ''
 > +    wrapProgram $out/bin/ms --set MITOS_RUNTIME "${grammarsRuntime}"
 
-I had this in my first tries however, mitos always checks `~/.config/mitos/runtime` first, and `MITOS_RUNTIME` only adds one more folder to search. The Nix grammars only live in the folder the wrapper points to, so with `--set-default` any `MITOS_RUNTIME` already set in your shell would quietly win, and mitos would lose its grammars. Im pretty sure this is why Helix uses `--set`. Or do you know a reason why we should add it anyways?
+> so with `--set-default` any `MITOS_RUNTIME` already set in your shell would quietly win
+
+Isnt that expected...
+
+I think it's better to allow user to overwrite the env var how they like it here. If this causes the user to lose syntax highlighting, it's user error so ehhh ¯\\\_(ツ)\_/¯.
