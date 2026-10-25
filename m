@@ -1,61 +1,119 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jasp-desktop: fix module deps
-Date: Sun, 25 Oct 2026 11:45:54 +0000
-Message-ID: <578764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jasp-desktop: fix module deps
+Date: Sun, 25 Oct 2026 11:45:55 +0000
+Message-ID: <578764.patch.4a1d1bdee62f@nixpkgs.nixlore.dev>
+In-Reply-To: <578764@nixpkgs.nixlore.dev>
+References: <578764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578764/commits/4a1d1bdee62f1db27fda4a3db8cc8ee13ff042d3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mle_tools` will be removed in the next r-updates (https://github.com/NixOS/nixpkgs/pull/576371).
-
-When I updated jasp-desktop last time, I only fixed the modules where new deps needed to be added, but didn't go through the rest of them.
-This time I went through all of them, and discovered some out of sync dep lists. (e.g. because a dep was already propagated, it didn't complain)
-
-One of the packages used to depend of `mle_tools`, but luckily, it no longer does.
-
-Also, it turns out I wrote the `assert` at the bottom of the file wrong originally: I meant to compare the two tables' keys, not one of the tables and the final attrset generated from it (which have the same keys).
-This lead to me discovering that `jaspTestModule` no longer needs to be in the deps table.
-
-After I did all that, I ended up just rewriting the module-info.json generation logic to also parse the R dependencies.
-
-The jasp-desktop derivation evals to the same path before and after the rewrite, so I'd say it's fine.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578764
-base-commit: a7ddf69987bb0c133b74a769f64df805e390b8de
+ pkgs/by-name/ja/jasp-desktop/modules.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jasp-desktop/modules.nix b/pkgs/by-name/ja/jasp-desktop/modules.nix
+index 1c422552d98f..c16594edcb20 100644
+--- a/pkgs/by-name/ja/jasp-desktop/modules.nix
++++ b/pkgs/by-name/ja/jasp-desktop/modules.nix
+@@ -332,7 +332,8 @@ let
+       jaspBase
+       jaspGraphs
+       jaspDescriptives
+-      jaspMetaAnalysis
++      metafor
++      metaBMA
+     ];
+     jaspDescriptives = [
+       ggplot2
+@@ -373,6 +374,7 @@ let
+       jaspGraphs
+       metaBMA
+       TOSTER
++      knitr
+       jaspTTests
+     ];
+     jaspEsci = [
+@@ -411,7 +413,6 @@ let
+       plyr
+       stringr
+       vcd
+-      vcdExtra
+     ];
+     jaspJags = [
+       coda
+@@ -456,6 +457,7 @@ let
+       igraph
+       HDInterval
+       metafor
++      psych
+     ];
+     jaspMachineLearning = [
+       kknn
+@@ -541,9 +543,10 @@ let
+     ];
+     jaspNetwork = [
+       bootnet
+-      easybgm
+       corpcor
+       dplyr
++      bgms
++      easybgm
+       foreach
+       ggplot2
+       gtools
+@@ -619,7 +622,7 @@ let
+       jaspBase
+       jaspDescriptives
+       jaspGraphs
+-      mle_tools
++      lubridate
+       psych
+       qcc
+       rsm
+@@ -720,10 +723,12 @@ let
+     ];
+     jaspSurvival = [
+       survival
++      ggplot2
+       ggsurvfit
+       flexsurv
+       jaspBase
+       jaspGraphs
++      scales
+     ];
+     jaspTTests = [
+       BayesFactor
+@@ -735,17 +740,12 @@ let
+       plotrix
+       plyr
+     ];
+-    jaspTestModule = [
+-      jaspBase
+-      jaspGraphs
+-      svglite
+-      stringi
+-    ];
+     jaspTimeSeries = [
+       jaspBase
+       jaspGraphs
+       jaspDescriptives
+       forecast
++      lubridate
+     ];
+     jaspVisualModeling = [
+       flexplot
+@@ -756,8 +756,7 @@ let
+   };
+ in
+ assert (
+-  lib.sort lib.lessThan (lib.attrNames jaspModules)
+-  == lib.sort lib.lessThan (lib.attrNames moduleInfo)
++  lib.sort lib.lessThan (lib.attrNames moduleDeps) == lib.sort lib.lessThan (lib.attrNames moduleInfo)
+ );
+ {
+   inherit customRPackages jaspModules;
