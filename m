@@ -1,16 +1,15 @@
-From: "khankul" <khankul@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
-Date: Sun, 25 Oct 2026 06:37:04 +0000
-Message-ID: <576986.c6394456100@nixpkgs.nixlore.dev>
-In-Reply-To: <576986@nixpkgs.nixlore.dev>
-References: <576986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop javaguirre
+Date: Sun, 25 Oct 2026 11:11:48 +0000
+Message-ID: <576968.merged.1792926708@nixpkgs.nixlore.dev>
+In-Reply-To: <576968@nixpkgs.nixlore.dev>
+References: <576968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6394456100
-X-GitHub-Login: khankul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576968
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Versions since 26.9.9 also introduced MASQUE support and some TUN improvements.
-https://github.com/XTLS/Xray-core/compare/v26.9.9...v26.10.21
+Merged into master as 7f61000be3364bbdc6455ef8218776288afad51b.
