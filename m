@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvz-portable-unwrapped: 0.2.5 -> 0.2.6
-Date: Sun, 25 Oct 2026 12:24:38 +0000
-Message-ID: <578780.patch.65c988a0a776@nixpkgs.nixlore.dev>
-In-Reply-To: <578780@nixpkgs.nixlore.dev>
-References: <578780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sampo: 0.22.0 -> 0.23.0
+Date: Sun, 25 Oct 2026 12:30:05 +0000
+Message-ID: <578781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578780/commits/65c988a0a776aeac60f16e0d94d3783edd4a056e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578781
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvz-portable-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[0.23.0](https://github.com/bruits/sampo/releases/tag/cargo-sampo-v0.23.0) ([diff](https://github.com/bruits/sampo/compare/cargo-sampo-v0.22.0...cargo-sampo-v0.23.0))
 
-diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-index c134c7bf1c01..696360f3c877 100644
---- a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-+++ b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pvz-portable-unwrapped";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "wszqkzqk";
-     repo = "PvZ-Portable";
-     tag = finalAttrs.version;
--    hash = "sha256-yHehSXBWjCddjNTCkTkH4a9XOpjBzHoxXJrilFZI0i0=";
-+    hash = "sha256-+awx9WZp60TBhpCnAxfn73ZFj/2whPvQcDse1zzB6w0=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578781
+base-commit: e41afe0285daffa39f5aa32fd215723d2a7b557b
