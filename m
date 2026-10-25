@@ -1,49 +1,61 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coredns: 1.14.7 -> 1.15.0
-Date: Sun, 25 Oct 2026 15:48:20 +0000
-Message-ID: <578859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coredns: 1.14.7 -> 1.15.0
+Date: Sun, 25 Oct 2026 15:48:21 +0000
+Message-ID: <578859.patch.a8a972685174@nixpkgs.nixlore.dev>
+In-Reply-To: <578859@nixpkgs.nixlore.dev>
+References: <578859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578859/commits/a8a972685174195743f297cb54b01138f5ff582c
 X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coredns/coredns/releases/tag/v1.15.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578859
-base-commit: 8e87351979ee0b72041974f2a6d8d70a77351ed7
+ nixos/tests/coredns.nix             | 2 +-
+ pkgs/by-name/co/coredns/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/coredns.nix b/nixos/tests/coredns.nix
+index fd9799a0f1a0..cf5341d4e421 100644
+--- a/nixos/tests/coredns.nix
++++ b/nixos/tests/coredns.nix
+@@ -28,7 +28,7 @@
+               position = "start-of-file";
+             }
+           ];
+-          vendorHash = "sha256-1NEpLW5giadKYzB0JAYZugXJ0aO+vRuJzFHMP2jDszc=";
++          vendorHash = "sha256-sLSe18aRvtQcKgC12jRXFQERDcJYnIXIXoQgmai2K1E=";
+         };
+       };
+     };
+diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+index f6844338a3ec..85beb3691f99 100644
+--- a/pkgs/by-name/co/coredns/package.nix
++++ b/pkgs/by-name/co/coredns/package.nix
+@@ -6,7 +6,7 @@
+   installShellFiles,
+   nixosTests,
+   externalPlugins ? [ ],
+-  vendorHash ? "sha256-UWj9jDecEBLhuERrfhQHhdYHfKeKdbGSFZqhQn/vm10=",
++  vendorHash ? "sha256-yApPucq++OXDxLBS5PFZ2eYI2icu5Wn8kOhshB+YEgM=",
+ }:
+ 
+ let
+@@ -14,13 +14,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "coredns";
+-  version = "1.14.7";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coredns";
+     repo = "coredns";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-83GPahSGGCckvb9uqz7aWzMDSDNfHfr69Tihvu/OSpY=";
++    hash = "sha256-/r0OBNg7VlsUZkojyGT1lwca3E1ZQZ5IroVwV8y4iME=";
+   };
+ 
+   inherit vendorHash;
