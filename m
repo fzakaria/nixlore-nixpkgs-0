@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecrawl-cli: 1.26.3 -> 1.30.0
-Date: Sun, 25 Oct 2026 10:04:52 +0000
-Message-ID: <577642.c6396285249@nixpkgs.nixlore.dev>
-In-Reply-To: <577642@nixpkgs.nixlore.dev>
-References: <577642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywfa: 0.5.1 -> 0.6.0
+Date: Sun, 25 Oct 2026 10:10:12 +0000
+Message-ID: <577630.c6396338882@nixpkgs.nixlore.dev>
+In-Reply-To: <577630@nixpkgs.nixlore.dev>
+References: <577630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577642#issuecomment-6396285249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577630#issuecomment-6396338882
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 577642`
-Commit: [`67aeef8304096d1aa2ca6db59ab505603c59d58a`](https://github.com/NixOS/nixpkgs/commit/67aeef8304096d1aa2ca6db59ab505603c59d58a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67aeef8304096d1aa2ca6db59ab505603c59d58a..pull/577642/head))
-Merge: [`9ef62baceaf312faff64922d1c22532c14dd8080`](https://github.com/NixOS/nixpkgs/commit/9ef62baceaf312faff64922d1c22532c14dd8080)
+Command: `nixpkgs-review pr 577630`
+Commit: [`7a3153f222611daf68a8335033b471190c928359`](https://github.com/NixOS/nixpkgs/commit/7a3153f222611daf68a8335033b471190c928359) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a3153f222611daf68a8335033b471190c928359..pull/577630/head))
+Merge: [`69bd4b21e490c4e3145bc0866ecd209886de7871`](https://github.com/NixOS/nixpkgs/commit/69bd4b21e490c4e3145bc0866ecd209886de7871)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40182950364/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40183368127/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/qq46vz3ddmr1g70jkk6zjpbp516yvm7k-firecrawl-cli-1.26.22-skills \
-  /nix/store/2lazskg1sp4hmfzwil4fwag4mxi6v7ja-firecrawl-cli-1.26.22
+  /nix/store/pj1w3smcli1jzgnn54n3am082p8gx12v-python3.13-pywfa-0.6.0-dist \
+  /nix/store/prx2gls4vwfx51h6glgdm8pkpml2jdyz-python3.14-pywfa-0.6.0-dist \
+  /nix/store/701z53sw8sq15ayn4an1cyyxkya031z3-python3.13-pywfa-0.6.0 \
+  /nix/store/1jpwd566ln9zplg7a5snbd7ffp1ckzjv-python3.14-pywfa-0.6.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w7mcnyr7k40rzlxq9x4igh4knf9g8bgf-firecrawl-cli-1.26.22-skills \
-  /nix/store/7aspmnrjh4hy87hrig53k2bp1nyk4kc0-firecrawl-cli-1.26.22
+  /nix/store/15xh2rykimn4mcqx7v2c8rmzzyz2glbi-python3.14-pywfa-0.6.0 \
+  /nix/store/7ykx93i3ikpdjpwmjw3i2qzm9xhvh0pf-python3.13-pywfa-0.6.0-dist \
+  /nix/store/pqv9bgd3mbqx3rjzxrdr9f2lmixdbah1-python3.14-pywfa-0.6.0-dist \
+  /nix/store/lxypzk3crj59cpcrp2rqxm005jf97aaa-python3.13-pywfa-0.6.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,26 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/q4hz3zygjnv7z12294cni0x9yy1z6fhw-firecrawl-cli-1.26.22-skills \
-  /nix/store/6sm4rnmzdygj2vhymxmg6agkccavglvw-firecrawl-cli-1.26.22
+  /nix/store/14vcriqmy9f2hsv21ayr9531230lalfi-python3.14-pywfa-0.6.0 \
+  /nix/store/qqamkycxf7xgj9jfr3g7rm365fvb6wyp-python3.14-pywfa-0.6.0-dist \
+  /nix/store/pvkc99cqhv78c9y9bazn5gi1qnayb6c9-python3.13-pywfa-0.6.0-dist \
+  /nix/store/rfsjiz8yzjifgy70pdh5xvk06gf94ygn-python3.13-pywfa-0.6.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- firecrawl-cli
+- python314Packages.pywfa
+- python313Packages.pywfa
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- firecrawl-cli
+- python314Packages.pywfa
+- python313Packages.pywfa
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- firecrawl-cli
+- python313Packages.pywfa
+- python314Packages.pywfa
