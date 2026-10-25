@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.55.1 -> 0.56.2
-Date: Sun, 25 Oct 2026 05:45:28 +0000
-Message-ID: <554968.c6394054233@nixpkgs.nixlore.dev>
-In-Reply-To: <554968@nixpkgs.nixlore.dev>
-References: <554968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 1.25.0 -> 1.46.0
+Date: Sun, 25 Oct 2026 08:47:44 +0000
+Message-ID: <554916.c6395575504@nixpkgs.nixlore.dev>
+In-Reply-To: <554916@nixpkgs.nixlore.dev>
+References: <554916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554968#issuecomment-6394054233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554916#issuecomment-6395575504
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 554968`
-Commit: [`4449737876aa32bb371b6f6dfe8b2bdd0741b10f`](https://github.com/NixOS/nixpkgs/commit/4449737876aa32bb371b6f6dfe8b2bdd0741b10f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4449737876aa32bb371b6f6dfe8b2bdd0741b10f..pull/554968/head))
-Merge: [`d9d2d42544de0a4d840e1d459fff708a44d34159`](https://github.com/NixOS/nixpkgs/commit/d9d2d42544de0a4d840e1d459fff708a44d34159)
+Command: `nixpkgs-review pr 554916`
+Commit: [`756e4e54a65371d17ec7a906c5c7b83f0f8379da`](https://github.com/NixOS/nixpkgs/commit/756e4e54a65371d17ec7a906c5c7b83f0f8379da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/756e4e54a65371d17ec7a906c5c7b83f0f8379da..pull/554916/head))
+Merge: [`783da7d809288dd04f0a3d2e0b610878f70bb4ac`](https://github.com/NixOS/nixpkgs/commit/783da7d809288dd04f0a3d2e0b610878f70bb4ac)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40165999065/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40177495523/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/pxj4mycij9q674sp154q3mql3y18vfxc-govc-0.56.1
+  /nix/store/1xzwdpil7bqc2s2kndzqc5f2ijm561dz-yandex-cloud-1.41.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5iymrc8apbvxq49pcq1vnaz5xjj53hq4-govc-0.56.1
+  /nix/store/0gbg38hyy933ifds96lyk81khxv74ch8-yandex-cloud-1.41.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bi9023d4jcrxbivi2lpxb8if8il3lcs5-govc-0.56.1
+  /nix/store/wm49m9mcn2r20g71sf44bqb28d1zzvln-yandex-cloud-1.41.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- govc
+- yandex-cloud
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- govc
+- yandex-cloud
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- govc
+- yandex-cloud
