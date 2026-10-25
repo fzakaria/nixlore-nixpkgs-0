@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snmpen: 1.1.4 -> 1.1.6
-Date: Sun, 25 Oct 2026 02:07:31 +0000
-Message-ID: <578600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snmpen: 1.1.4 -> 1.1.6
+Date: Sun, 25 Oct 2026 02:07:32 +0000
+Message-ID: <578600.patch.f87b652ddca6@nixpkgs.nixlore.dev>
+In-Reply-To: <578600@nixpkgs.nixlore.dev>
+References: <578600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578600/commits/f87b652ddca666dc0dcc6199951faff485cacf71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/affolter-engineering/snmpen/compare/1.1.4...1.1.6
 
 Changelog: https://github.com/affolter-engineering/snmpen/blob/refs/tags/1.1.6/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578600
-base-commit: 96daf2fbec9408c3eef1b9ac4cf4fb67f8358245
+ pkgs/by-name/sn/snmpen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snmpen/package.nix b/pkgs/by-name/sn/snmpen/package.nix
+index cc2f2f634b1f..d381c25dc940 100644
+--- a/pkgs/by-name/sn/snmpen/package.nix
++++ b/pkgs/by-name/sn/snmpen/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "snmpen";
+-  version = "1.1.4";
++  version = "1.1.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "affolter-engineering";
+     repo = "snmpen";
+     tag = finalAttrs.version;
+-    hash = "sha256-4/QLPq4td2o17lIhktl5aVKz5esWibVoVm8OdVIxWmM=";
++    hash = "sha256-VIHDvkXh3miZtcpa4cKBLk6brxszdKCjxJAirfu9tbA=";
+   };
+ 
+   build-system = with python3.pkgs; [ hatchling ];
