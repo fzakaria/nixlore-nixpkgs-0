@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gram: 3.4.0 -> 3.4.1
-Date: Sun, 25 Oct 2026 05:43:33 +0000
-Message-ID: <578634.patch.879e7ba8b436@nixpkgs.nixlore.dev>
-In-Reply-To: <578634@nixpkgs.nixlore.dev>
-References: <578634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.24.0 -> 2.24.1
+Date: Sun, 25 Oct 2026 05:44:28 +0000
+Message-ID: <578565.c6394046364@nixpkgs.nixlore.dev>
+In-Reply-To: <578565@nixpkgs.nixlore.dev>
+References: <578565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578634/commits/879e7ba8b436f9a9e9d38de9ecc265bf2bc88530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578565#issuecomment-6394046364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gram/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
-index 70bc6c335f93..151c26771139 100644
---- a/pkgs/by-name/gr/gram/package.nix
-+++ b/pkgs/by-name/gr/gram/package.nix
-@@ -30,7 +30,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gram";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   outputs = [
-     "out"
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "GramEditor";
-     repo = "gram";
-     tag = finalAttrs.version;
--    hash = "sha256-ri9dqB4FmLOcU2WLixb47HEqLhDQbIcDm5rkhfdHNYg=";
-+    hash = "sha256-+arejkex6DnnIVivt4ACuGUUNfePIXC0Y5WRGIBB9Hw=";
-   };
- 
--  cargoHash = "sha256-0pfY7H1K6+7BnAi/ewWQz65QkiR4eRfLeCo5U4wJQok=";
-+  cargoHash = "sha256-0sTtUSCtjvdJPkpzNgd4Rk0g7Fn3w8uttfuEtl53kbQ=";
- 
-   __structuredAttrs = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
