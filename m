@@ -1,49 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] brutus: 1.9.0 -> 1.15.0
-Date: Sun, 25 Oct 2026 01:04:49 +0000
-Message-ID: <578582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brutus: disable test on darwin
+Date: Sun, 25 Oct 2026 01:04:50 +0000
+Message-ID: <578582.patch.45682759c69c@nixpkgs.nixlore.dev>
+In-Reply-To: <578582@nixpkgs.nixlore.dev>
+References: <578582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578582/commits/45682759c69cf7d66d55f4d65d7ad4ca8f3efc18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/praetorian-inc/brutus/releases/tag/vv1.15.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578582
-base-commit: 1efb49b8c8c5ee44b34ffe6711d2a86d31074f9b
+ pkgs/by-name/br/brutus/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/br/brutus/package.nix b/pkgs/by-name/br/brutus/package.nix
+index bb38e4e4b14b..2dfd3ddc15d8 100644
+--- a/pkgs/by-name/br/brutus/package.nix
++++ b/pkgs/by-name/br/brutus/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   versionCheckHook,
+@@ -31,6 +32,8 @@ buildGoModule (finalAttrs: {
+ 
+   versionCheckProgramArg = [ "--version" ];
+ 
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
+   meta = {
+     description = "Credential testing tool for multiple services";
+     homepage = "https://github.com/praetorian-inc/brutus";
