@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 3.0.17 -> 3.0.21
-Date: Sun, 25 Oct 2026 08:49:22 +0000
-Message-ID: <575242.c6395590427@nixpkgs.nixlore.dev>
-In-Reply-To: <575242@nixpkgs.nixlore.dev>
-References: <575242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fonttools: init top-level package using `toPythonApplication`
+Date: Sun, 25 Oct 2026 08:54:57 +0000
+Message-ID: <575266.r5642351083@nixpkgs.nixlore.dev>
+In-Reply-To: <575266@nixpkgs.nixlore.dev>
+References: <575266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575242#issuecomment-6395590427
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575266#pullrequestreview-5642351083
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7848
+looks good
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
