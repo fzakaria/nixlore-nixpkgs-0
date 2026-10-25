@@ -1,15 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] noto-fonts, nixos/fontconfig: add fontconfig configuration files
-Date: Sun, 25 Oct 2026 00:27:57 +0000
-Message-ID: <578451.c6391414538@nixpkgs.nixlore.dev>
-In-Reply-To: <578451@nixpkgs.nixlore.dev>
-References: <578451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages_10 init
+Date: Sun, 25 Oct 2026 00:40:25 +0000
+Message-ID: <578136.c6391525276@nixpkgs.nixlore.dev>
+In-Reply-To: <578136@nixpkgs.nixlore.dev>
+References: <578136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578451#issuecomment-6391414538
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-6391525276
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like most of this is fontconfig files, I think these should be in a separate repo
+`/10` directory missed the hiprt changes on master. `git log --date-order --stat --patch -C -C` now shows only the 4 file changing and everything else being rename/moves.
