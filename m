@@ -1,33 +1,27 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxibooru: init at 0.9.0; nixos/oxibooru: init at 0.9.0
-Date: Sun, 25 Oct 2026 15:43:47 +0000
-Message-ID: <533760.c6399687372@nixpkgs.nixlore.dev>
-In-Reply-To: <533760@nixpkgs.nixlore.dev>
-References: <533760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] securo: init at 0.23.0, nixos/securo: init module, nixos/tests/securo: init tests
+Date: Sun, 25 Oct 2026 16:21:19 +0000
+Message-ID: <533641.rc4371498560@nixpkgs.nixlore.dev>
+In-Reply-To: <533641.rc4330488852@nixpkgs.nixlore.dev>
+References: <533641@nixpkgs.nixlore.dev> <533641.rc4330488852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533760#issuecomment-6399687372
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4371498560
+X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/securo/package.nix b/pkgs/by-name/se/securo/package.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +    cp -r mcp_server $out/${py.sitePackages}/mcp_server
+> +
+> +    mkdir -p $out/share/securo
+> +    cp alembic.ini $out/share/securo/
+> +    cp -r alembic $out/share/securo/
+> +  '';
+> +
+> +  pythonImportsCheck = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533760`
-Commit: `ef2bf8d9d65cd87ad04c657e3e59799ea16e3947`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- oxibooru.server
-- oxibooru.client
+Makes sense! Updated
