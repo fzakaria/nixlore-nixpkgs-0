@@ -1,10 +1,12 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legcord: 1.3.0 -> 1.3.1
-Date: Sun, 25 Oct 2026 02:37:48 +0000
-Message-ID: <578606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legcord: 1.3.0 -> 1.3.1
+Date: Sun, 25 Oct 2026 02:37:49 +0000
+Message-ID: <578606.patch.121b7749b90f@nixpkgs.nixlore.dev>
+In-Reply-To: <578606@nixpkgs.nixlore.dev>
+References: <578606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578606/commits/121b7749b90f209ebdcd116cefc6d3b126af0523
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,58 +15,50 @@ Content-Transfer-Encoding: 8bit
 Switch from electron_43 to electron_44.
 
 Changelog: https://github.com/Legcord/Legcord/releases/tag/v1.3.1
-
-Includes security fixes for CVE-2026-105294 & CVE-2026-105293.
-
-Fixes #570884
-Fixes #571251
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `121b7749b90f209ebdcd116cefc6d3b126af0523`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/le/legcord/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-  ✅ 1 package built:
-
-- legcord
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/578606
-base-commit: 41b8747244c337d0aa600bb27e41110a677bf879
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+index 801cd8babeb1..e6a1975437ff 100644
+--- a/pkgs/by-name/le/legcord/package.nix
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -6,7 +6,7 @@
+   pnpmConfigHook,
+   pnpm_10,
+   nodejs,
+-  electron_43,
++  electron_44,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -17,17 +17,17 @@
+   nix-update-script,
+ }:
+ let
+-  electron = electron_43;
++  electron = electron_44;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "legcord";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Legcord";
+     repo = "Legcord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Mjub2OFb5RN4yBwdUk8v6uo/dUeYZ5nELmpPzEFmx2c=";
++    hash = "sha256-6G/x4k6HYmjWyFo11iqAG7MWminaesIODjgjqgs0VpU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 4;
+-    hash = "sha256-xBW7D/3Nz/h7VqLqTiVL9dTjXLdNOqfdIlj66iYwuhM=";
++    hash = "sha256-o5Ycy2QHY7GefXDBxvg1J1h4if6yp2+DdGNa5yX4EQQ=";
+   };
+ 
+   preBuild = ''
