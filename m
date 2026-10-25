@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2rtc: 1.9.14 -> 1.9.15
-Date: Sun, 25 Oct 2026 14:26:44 +0000
-Message-ID: <578821.patch.79e2be3c3cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <578821@nixpkgs.nixlore.dev>
-References: <578821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jython: build from source
+Date: Sun, 25 Oct 2026 14:27:20 +0000
+Message-ID: <578816.c6398866586@nixpkgs.nixlore.dev>
+In-Reply-To: <578816@nixpkgs.nixlore.dev>
+References: <578816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578821/commits/79e2be3c3cbed09f1f3e719387b79639ca05b139
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578816#issuecomment-6398866586
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go2rtc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go2rtc/package.nix b/pkgs/by-name/go/go2rtc/package.nix
-index 1226ab9526c3..b00b1b521dcc 100644
---- a/pkgs/by-name/go/go2rtc/package.nix
-+++ b/pkgs/by-name/go/go2rtc/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go2rtc";
--  version = "1.9.14";
-+  version = "1.9.15";
- 
-   src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "go2rtc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LwMQeRUIIsbsxaX9EItmlGSab4ssidI2Eklw39hXEHQ=";
-+    hash = "sha256-UQCTCc1kP6qQHSqm1CocqTmTDWoVBdYeGtn4mjmPhfc=";
-   };
- 
--  vendorHash = "sha256-fbDHuLuajAMOQwqyvLdQJYglcygjo4EDqPEjeiSWz2Y=";
-+  vendorHash = "sha256-I8vtAQ7+NHdgghvxMrf+CGHGCtVPyP6FbGKvpbxEpgA=";
- 
-   env.CGO_ENABLED = 0;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 578816`
+Commit: [`514f28e5a205ec058b569057af297911dad6b94d`](https://github.com/NixOS/nixpkgs/commit/514f28e5a205ec058b569057af297911dad6b94d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/514f28e5a205ec058b569057af297911dad6b94d..pull/578816/head))
+Merge: [`597a23a18ec1c705e6dc05fb09bb26be59cfd19c`](https://github.com/NixOS/nixpkgs/commit/597a23a18ec1c705e6dc05fb09bb26be59cfd19c)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/40201727049/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jython
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jython
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jython
