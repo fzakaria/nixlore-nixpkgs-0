@@ -1,60 +1,51 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cramjam: fix system libs
-Date: Sun, 25 Oct 2026 15:05:35 +0000
-Message-ID: <578844.patch.5dc88bc74300@nixpkgs.nixlore.dev>
-In-Reply-To: <578844@nixpkgs.nixlore.dev>
-References: <578844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcfly: fix system libs
+Date: Sun, 25 Oct 2026 15:05:38 +0000
+Message-ID: <578845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578844/commits/5dc88bc743002408b7aaa2c9f64518181a6f88f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578845
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (gpt-6.1-sol)
----
- pkgs/development/python-modules/cramjam/default.nix | 5 +++++
- pkgs/top-level/python-packages.nix                  | 4 +++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+Add native `pkg-config` and host `sqlite` to fix staging’s missing `-lsqlite3` link input (#537108).
 
-diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
-index ee023f979a2a..67230b6a4821 100644
---- a/pkgs/development/python-modules/cramjam/default.nix
-+++ b/pkgs/development/python-modules/cramjam/default.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   pyprojectVersionPatchHook,
-   rustPlatform,
-+  pkg-config,
-+  zstd,
- 
-   # tests
-   hypothesis,
-@@ -33,8 +35,11 @@ buildPythonPackage (finalAttrs: {
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
-     pyprojectVersionPatchHook
-+    pkg-config
-   ];
- 
-+  buildInputs = [ zstd ];
-+
-   nativeCheckInputs = [
-     hypothesis
-     numpy
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 378a677b40eb..290b2678130d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3779,7 +3779,9 @@ self: super: with self; {
- 
-   cram = callPackage ../development/python-modules/cram { };
- 
--  cramjam = callPackage ../development/python-modules/cramjam { };
-+  cramjam = callPackage ../development/python-modules/cramjam {
-+    inherit (pkgs) zstd;
-+  };
- 
-   crashtest = callPackage ../development/python-modules/crashtest { };
- 
+Assisted-by: Pi (gpt-6.1-sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578845
+base-commit: 87546947acf7cf59bf9bdc775c784d1869e53db0
