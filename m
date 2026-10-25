@@ -1,19 +1,17 @@
-From: "timoteuszelle" <timoteuszelle@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] framework-led-matrix-monitor: init at 2.1.3
-Date: Thu, 22 Oct 2026 16:10:39 +0000
-Message-ID: <464268.c6345460350@nixpkgs.nixlore.dev>
-In-Reply-To: <464268@nixpkgs.nixlore.dev>
-References: <464268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cec: init at 0.2.8, cecdaemon: init at 1.0.0-unstable-2025-11-12
+Date: Sun, 25 Oct 2026 20:59:07 +0000
+Message-ID: <464399.c6403188890@nixpkgs.nixlore.dev>
+In-Reply-To: <464399@nixpkgs.nixlore.dev>
+References: <464399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464268#issuecomment-6345460350
-X-GitHub-Login: timoteuszelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464399#issuecomment-6403188890
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this PR from 1.1.1 to v2.1.3 and rebased it onto current master.
+Rebased, and fixed in light of the recently landed https://github.com/NixOS/nixpkgs/pull/570484.
 
-The package now follows the current `led_mon` layout, including the equalizer and weather dependencies. This also adds the NixOS module as `services.led-matrix-monitoring`.
-
-@fabaff could you take another look when you have a moment? The earlier suggestions are still in the expression (`tag` and `changelog`). Thanks!
+@SuperSandro2000, I believe I've addressed all your feedback. Mind taking another look?
