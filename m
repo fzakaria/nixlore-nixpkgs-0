@@ -1,30 +1,44 @@
-From: "Daylin Morgan" <me@dayl.in>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] promexplorer: mark broken
-Date: Sun, 25 Oct 2026 17:02:50 +0000
-Message-ID: <578899.patch.619db590783e@nixpkgs.nixlore.dev>
-In-Reply-To: <578899@nixpkgs.nixlore.dev>
-References: <578899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: exclude web UI
+Date: Sun, 25 Oct 2026 17:05:25 +0000
+Message-ID: <578838.c6400567592@nixpkgs.nixlore.dev>
+In-Reply-To: <578838@nixpkgs.nixlore.dev>
+References: <578838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578899/commits/619db590783e3bf92d1d51690a6de43b60bbd21f
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578838#issuecomment-6400567592
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/promexplorer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/promexplorer/package.nix b/pkgs/by-name/pr/promexplorer/package.nix
-index 697e6af95225..abf79b086c1c 100644
---- a/pkgs/by-name/pr/promexplorer/package.nix
-+++ b/pkgs/by-name/pr/promexplorer/package.nix
-@@ -16,6 +16,7 @@ buildNimPackage (finalAttrs: {
-   lockFile = ./lock.json;
- 
-   meta = {
-+    broken = true; # requires pcre support, but nim only supports pcre v1
-     description = "Simple tool to explore prometheus exporter metrics";
-     homepage = "https://github.com/marcusramberg/promexplorer";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578838`
+Commit: [`e493a4c5ffa223f6eab0ed489ca855b434ee7cb2`](https://github.com/NixOS/nixpkgs/commit/e493a4c5ffa223f6eab0ed489ca855b434ee7cb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e493a4c5ffa223f6eab0ed489ca855b434ee7cb2..pull/578838/head))
+Merge: [`084cbee3642c2a64fb0dd69fcc252fcf4c1233dd`](https://github.com/NixOS/nixpkgs/commit/084cbee3642c2a64fb0dd69fcc252fcf4c1233dd)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/40214385252/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
