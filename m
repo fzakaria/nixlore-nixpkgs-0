@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
-Date: Sun, 25 Oct 2026 15:09:10 +0000
-Message-ID: <578499.r5643795396@nixpkgs.nixlore.dev>
-In-Reply-To: <578499@nixpkgs.nixlore.dev>
-References: <578499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdamm: drop
+Date: Sun, 25 Oct 2026 15:11:33 +0000
+Message-ID: <578352.r5643809513@nixpkgs.nixlore.dev>
+In-Reply-To: <578352@nixpkgs.nixlore.dev>
+References: <578352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#pullrequestreview-5643795396
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578352#pullrequestreview-5643809513
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to link to the changelogs in the commit messages.
+Approved.
+
+- Diff LGTM
+- Verified that attempting to build `libgdamm` throws as expected
+- Verified that `nix-env -qaP -f . --show-trace` still passes (tested without the alias)
+
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
