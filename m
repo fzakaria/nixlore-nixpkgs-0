@@ -1,51 +1,39 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] librime-octagram: 0-unstable-2026-07-11 -> 0-unstable-2026-08-31; relicensed to bsd3
-Date: Sun, 25 Oct 2026 05:34:37 +0000
-Message-ID: <578633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librime-octagram: 0-unstable-2026-07-11 -> 0-unstable-2026-08-31
+Date: Sun, 25 Oct 2026 05:34:38 +0000
+Message-ID: <578633.patch.9cd142462808@nixpkgs.nixlore.dev>
+In-Reply-To: <578633@nixpkgs.nixlore.dev>
+References: <578633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578633/commits/9cd14246280832e4c8282864daf5463a9f00d279
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close https://github.com/NixOS/nixpkgs/pull/546385
-
-See also https://github.com/lotem/librime-octagram/commit/bfb168ca33d8b372596fdf2007933f3da1cf360e
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578633
-base-commit: 15b32664dd69b87e399dbb4225409ac623c3dcbc
+ pkgs/by-name/li/librime-octagram/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/librime-octagram/package.nix b/pkgs/by-name/li/librime-octagram/package.nix
+index 4df378a3f315..b805126f855a 100644
+--- a/pkgs/by-name/li/librime-octagram/package.nix
++++ b/pkgs/by-name/li/librime-octagram/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "librime-octagram";
+-  version = "0-unstable-2026-07-11";
++  version = "0-unstable-2026-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "lotem";
+     repo = "librime-octagram";
+-    rev = "c030e30e4df01a806841b64a438b55ec7b617b1f";
+-    hash = "sha256-kjUsG9Qm29nBYl/G/7FvHKirOq298scKFmaXtZfrcss=";
++    rev = "57d18b9f58e5284bd891d559f6bdd16cf60341e9";
++    hash = "sha256-nQA8u0iqioLBM2rA57NPd7TOS49aHQl+mHKfu0sRwhY=";
+   };
+ 
+   installPhase = ''
