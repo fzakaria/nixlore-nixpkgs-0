@@ -1,51 +1,47 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cfitsio: fix CVE-2026-115504
-Date: Sun, 25 Oct 2026 09:06:43 +0000
-Message-ID: <578692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfitsio: add patch to remediate CVE-2026-115504
+Date: Sun, 25 Oct 2026 09:06:44 +0000
+Message-ID: <578692.patch.9568de1138df@nixpkgs.nixlore.dev>
+In-Reply-To: <578692@nixpkgs.nixlore.dev>
+References: <578692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578692/commits/9568de1138df9735d5ee7e9f3e6e1ffe2d7b9202
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported the fix from their develop branch
-
 Fixes: #577792
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Fabián Heredia Montiel <fabianhjr@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578692
-base-commit: ec8add66ed7a10780dac73d64c179d61ac1c8298
+ pkgs/by-name/cf/cfitsio/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
+index 2499a2c4159c..2159a261404b 100644
+--- a/pkgs/by-name/cf/cfitsio/package.nix
++++ b/pkgs/by-name/cf/cfitsio/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   gitUpdater,
+   cmake,
+   bzip2,
+@@ -20,6 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-k05ylMYf+hsYur3BgNAweMeDc89rsBBtie+P7bd+7qg=";
+   };
+ 
++  patches = [
++    # fix for CVE-2026-115504 can be removed with next release
++    (fetchpatch {
++      url = "https://github.com/heasarc/cfitsio/commit/113781d8aa442cf8d3c27295d9084674b8b039f2.patch";
++      hash = "sha256-Je+z9a0ySQ93vfgGSr/PuqtxY3qPsmuOwVwsTQ3nfyY=";
++    })
++  ];
++
+   outputs = [
+     "bin"
+     "dev"
