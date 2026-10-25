@@ -1,92 +1,160 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] liblcf: modernize
-Date: Sun, 25 Oct 2026 22:11:05 +0000
-Message-ID: <578992.patch.9014f0f61525@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] easyrpg-player: modernize
+Date: Sun, 25 Oct 2026 22:11:06 +0000
+Message-ID: <578992.patch.1f5d78bc5bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <578992@nixpkgs.nixlore.dev>
 References: <578992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578992/commits/9014f0f61525c7f773c2453e183aa489170bb290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578992/commits/1f5d78bc5bdd57092ad72eb5e0b3207bf0efe1fa
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liblcf/package.nix | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/by-name/ea/easyrpg-player/package.nix | 69 +++++++++-------------
+ 1 file changed, 27 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/by-name/li/liblcf/package.nix b/pkgs/by-name/li/liblcf/package.nix
-index c4b53c507c69..3b524c109b73 100644
---- a/pkgs/by-name/li/liblcf/package.nix
-+++ b/pkgs/by-name/li/liblcf/package.nix
-@@ -2,28 +2,34 @@
+diff --git a/pkgs/by-name/ea/easyrpg-player/package.nix b/pkgs/by-name/ea/easyrpg-player/package.nix
+index cd3356fb90be..f55b744413fe 100644
+--- a/pkgs/by-name/ea/easyrpg-player/package.nix
++++ b/pkgs/by-name/ea/easyrpg-player/package.nix
+@@ -2,11 +2,10 @@
    lib,
    stdenv,
    fetchFromGitHub,
--  nix-update-script,
-   autoreconfHook,
++  _experimental-update-script-combinators,
++  alsa-lib,
+   asciidoctor,
+   cmake,
+-  doxygen,
 -  pkg-config,
-   expat,
--  icu74,
-+  icu,
-   inih,
+-  alsa-lib,
+   flac,
+   fluidsynth,
+   fmt,
+@@ -14,49 +13,43 @@
+   glib,
+   harfbuzz,
+   lhasa,
+-  libdecor,
+   liblcf,
+   libpng,
+   libsndfile,
+   libsysprof-capture,
+   libvorbis,
+-  libxcursor,
+-  libxext,
+-  libxi,
+-  libxinerama,
+   libxmp,
+-  libxrandr,
+-  libxscrnsaver,
+-  libxxf86vm,
+   mpg123,
++  nix-update-script,
+   nlohmann_json,
+   opusfile,
+   pcre2,
+   pixman,
 +  pkg-config,
-+  testers,
+   sdl3,
+   speexdsp,
++  versionCheckHook,
+   wildmidi,
+   zlib,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liblcf";
--  # When updating this package, you should probably also update
--  # easyrpg-player and libretro.easyrpg
-   version = "0.8.1";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "easyrpg-player";
+-  # liblcf needs to be updated before this.
+   version = "0.8.1.1";
  
-+  # nixpkgs-update: no auto update
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
    src = fetchFromGitHub {
      owner = "EasyRPG";
-     repo = "liblcf";
--    rev = finalAttrs.version;
+     repo = "Player";
+-    rev = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-jIk55+n8wSk3Z3FPR18SE7U3OuWwmp2zJgvSZQBB2l0=";
+     hash = "sha256-fYSpFhqETkQhRK1/Uws0fWWdCr35+1J4vCPX9ZiQ3ZA=";
    };
  
 -  strictDeps = true;
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
- 
+-
    nativeBuildInputs = [
-     autoreconfHook
-@@ -32,22 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   propagatedBuildInputs = [
-     expat
--    icu74
-+    icu
-     inih
+     asciidoctor
+     cmake
+-    doxygen
+     pkg-config
    ];
  
+@@ -84,48 +77,40 @@ stdenv.mkDerivation rec {
+     wildmidi
+     zlib
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-    libxcursor
+-    libxext
+-    libxi
+-    libxinerama
+-    libxrandr
+-    libxscrnsaver
+-    libxxf86vm
+-    libdecor
+-  ];
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+ 
+   cmakeFlags = [
+-    "-DPLAYER_ENABLE_TESTS=${lib.boolToString doCheck}"
++    (lib.cmakeBool "PLAYER_ENABLE_TESTS" finalAttrs.doCheck)
+     # TODO: remove the below once SDL3 becomes default next major release
+-    "-DPLAYER_TARGET_PLATFORM=SDL3"
+-  ];
+-
+-  makeFlags = [
+-    "all"
+-    "man"
++    (lib.cmakeFeature "PLAYER_TARGET_PLATFORM" "SDL3")
++    # Defaults to the build date, which is always 1980-01-01 in the sandbox
++    (lib.cmakeFeature "PLAYER_VERSION_APPEND" "")
+   ];
+ 
+-  buildFlags = lib.optionals doCheck [
+-    "test_runner_player"
+-  ];
 +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   enableParallelBuilding = true;
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir $out/bin
+     mv Package $out/Applications
+-    ln -s $out/{Applications/EasyRPG\ Player.app/Contents/MacOS,bin}/EasyRPG\ Player
++    ln -s "$out/Applications/EasyRPG Player.app/Contents/MacOS/EasyRPG Player" $out/bin/easyrpg-player
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
    enableParallelChecking = true;
--
 -  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--
--  passthru.updateScript = nix-update-script { };
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script { attrPath = "liblcf"; })
++    (nix-update-script { })
++  ];
  
    meta = {
-     description = "Library to handle RPG Maker 2000/2003 and EasyRPG projects";
-     homepage = "https://github.com/EasyRPG/liblcf";
-+    changelog = "https://github.com/EasyRPG/liblcf/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
+     description = "RPG Maker 2000/2003 and EasyRPG games interpreter";
+     homepage = "https://easyrpg.org/";
++    changelog = "https://github.com/EasyRPG/Player/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Plus;
      maintainers = with lib.maintainers; [ keenanweaver ];
      platforms = lib.platforms.all;
-+    pkgConfigModules = [ "liblcf" ];
+-    mainProgram = if stdenv.hostPlatform.isDarwin then "EasyRPG Player" else "easyrpg-player";
++    mainProgram = "easyrpg-player";
    };
- })
+-}
++})
