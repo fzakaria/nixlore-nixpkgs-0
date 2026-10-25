@@ -1,35 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.impersonation-notice: 1.2.5 -> 1.4.0
-Date: Sun, 25 Oct 2026 10:06:02 +0000
-Message-ID: <578732.patch.cd2a67b82a24@nixpkgs.nixlore.dev>
-In-Reply-To: <578732@nixpkgs.nixlore.dev>
-References: <578732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-overseerr: disable failing test
+Date: Sun, 25 Oct 2026 10:06:13 +0000
+Message-ID: <578723.c6396299243@nixpkgs.nixlore.dev>
+In-Reply-To: <578723@nixpkgs.nixlore.dev>
+References: <578723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578732/commits/cd2a67b82a2429b0a66e185a7152f6614f35f260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578723#issuecomment-6396299243
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..6a7c2b0eb95e 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -128,10 +128,10 @@ in
-   });
-   impersonation-notice = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-impersonation-notice";
--    version = "1.2.5";
-+    version = "1.4.0";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/impersonation-notice/${finalAttrs.version}";
--      hash = "sha256-BuE+51gOAMFAsfrRK8O+1SNJ2G/L1NQ9WBYZZq7tlko=";
-+      hash = "sha256-wUoZ3Pa7AvRYryaDqm+4jcty4cVf3e5xCJKW18tCGyY=";
-       extension = "zip";
-       stripRoot = false;
-     };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578723`
+Commit: [`801614e1cc8413d69bccd92315d07eb2df8f892c`](https://github.com/NixOS/nixpkgs/commit/801614e1cc8413d69bccd92315d07eb2df8f892c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/801614e1cc8413d69bccd92315d07eb2df8f892c..pull/578723/head))
+Merge: [`2e4a7e72da0043759a87c806d7914f97d82ede9c`](https://github.com/NixOS/nixpkgs/commit/2e4a7e72da0043759a87c806d7914f97d82ede9c)
+
+Triggered by @fabaff (116184)
+Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40183125247/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.python-overseerr
+- python313Packages.python-overseerr
+- tests.home-assistant-components.overseerr
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.python-overseerr
+- python313Packages.python-overseerr
+- tests.home-assistant-components.overseerr
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-overseerr
+- python314Packages.python-overseerr
