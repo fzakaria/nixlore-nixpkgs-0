@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop-cuda: 1.4.7 -> 1.4.8
-Date: Sun, 25 Oct 2026 15:23:09 +0000
-Message-ID: <578854.patch.ecb4930cae35@nixpkgs.nixlore.dev>
-In-Reply-To: <578854@nixpkgs.nixlore.dev>
-References: <578854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: fix vermin test dependency
+Date: Sun, 25 Oct 2026 15:25:06 +0000
+Message-ID: <578842.rc4371336837@nixpkgs.nixlore.dev>
+In-Reply-To: <578842.patch.d4928584882c@nixpkgs.nixlore.dev>
+References: <578842@nixpkgs.nixlore.dev> <578842.patch.d4928584882c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578854/commits/ecb4930cae354fb67eb3664120a6182d742a0186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578842#discussion_r4371336837
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
+> @@ -44,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+>    nativeCheckInputs = [
+>      pytest-mock
+>      pytestCheckHook
+> -    vermin
+> +    (toPythonModule (vermin.override { python3Packages = python.pkgs; }))
 
-diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
-index 1d52d0885475..6c849ce56144 100644
---- a/pkgs/by-name/bt/btop/package.nix
-+++ b/pkgs/by-name/bt/btop/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "btop";
--  version = "1.4.7";
-+  version = "1.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = "btop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3gECGBSWcGTYQkUlD4X2zrxZVvH2x2xfh5zdZ2jJbDQ=";
-+    hash = "sha256-NujxQ6d8K+cRlwPfcoJk9XC0GDeh6Omx8x+WkCbxTcs=";
-   };
- 
-   nativeBuildInputs = [
+Please add this to `python-packages.nix` instead.
