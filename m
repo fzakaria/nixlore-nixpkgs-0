@@ -1,76 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.21.0 -> 2.22.0
-Date: Sun, 25 Oct 2026 08:43:22 +0000
-Message-ID: <578355.c6395536282@nixpkgs.nixlore.dev>
-In-Reply-To: <578355@nixpkgs.nixlore.dev>
-References: <578355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: fix system libs
+Date: Sun, 25 Oct 2026 08:43:53 +0000
+Message-ID: <578522.c6395541034@nixpkgs.nixlore.dev>
+In-Reply-To: <578522@nixpkgs.nixlore.dev>
+References: <578522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578355#issuecomment-6395536282
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578522#issuecomment-6395541034
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
-
-Command: `nixpkgs-review pr 578355`
-Commit: [`00fc82f0908c18a5e7985e074a44070b23cc1a5f`](https://github.com/NixOS/nixpkgs/commit/00fc82f0908c18a5e7985e074a44070b23cc1a5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00fc82f0908c18a5e7985e074a44070b23cc1a5f..pull/578355/head))
-Merge: [`9d0a08f4f3631e6726cef135b1a558f3600794c0`](https://github.com/NixOS/nixpkgs/commit/9d0a08f4f3631e6726cef135b1a558f3600794c0)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40173511590/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5m890bmrnbqx3kvbzfx09l6p4ckk4p94-vscode-extension-databricks-databricks-2.22.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/gbgpdr9hprg4iyhpfpgl30796w713pfk-vscode-extension-databricks-databricks-2.22.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/g8bkaw5p3lx4h7zqdh1iynsdmh1mj4r7-vscode-extension-databricks-databricks-2.22.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.databricks.databricks
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.databricks.databricks
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.databricks.databricks
+Thank you @siraben! Yes, this is certainly an issue in staging at this time.
