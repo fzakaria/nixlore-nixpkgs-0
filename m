@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] moon-buggy: add starryreverie to maintainer list
-Date: Sun, 25 Oct 2026 01:45:34 +0000
-Message-ID: <578597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moon-buggy: add starryreverie to maintainer list
+Date: Sun, 25 Oct 2026 01:45:35 +0000
+Message-ID: <578597.patch.9b7c8d052141@nixpkgs.nixlore.dev>
+In-Reply-To: <578597@nixpkgs.nixlore.dev>
+References: <578597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578597/commits/9b7c8d052141e9c1a650df511bc5bae20680fa45
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577287.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d4d00e8b36125eecee7c9cdae15e824dcff1f6be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578597
-base-commit: 27d5de576cda182b5da9ad9313b039da50fec7e4
+ pkgs/by-name/mo/moon-buggy/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/moon-buggy/package.nix b/pkgs/by-name/mo/moon-buggy/package.nix
+index 714c969afb73..b670cf2ea5b8 100644
+--- a/pkgs/by-name/mo/moon-buggy/package.nix
++++ b/pkgs/by-name/mo/moon-buggy/package.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Simple character graphics game where you drive some kind of car across the moon's surface";
+     mainProgram = "moon-buggy";
+     license = lib.licenses.gpl2Only;
+-    maintainers = [ lib.maintainers.rybern ];
++    maintainers = [
++      lib.maintainers.rybern
++      lib.maintainers.starryreverie
++    ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     homepage = "https://www.seehuhn.de/pages/moon-buggy";
+   };
