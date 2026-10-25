@@ -1,49 +1,43 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sampo: 0.22.0 -> 0.23.0
-Date: Sun, 25 Oct 2026 12:30:05 +0000
-Message-ID: <578781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sampo: 0.22.0 -> 0.23.0
+Date: Sun, 25 Oct 2026 12:30:06 +0000
+Message-ID: <578781.patch.26fe077ceb95@nixpkgs.nixlore.dev>
+In-Reply-To: <578781@nixpkgs.nixlore.dev>
+References: <578781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578781/commits/26fe077ceb95cdfe5e7b6b4a0d5cbbec7419255b
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[0.23.0](https://github.com/bruits/sampo/releases/tag/cargo-sampo-v0.23.0) ([diff](https://github.com/bruits/sampo/compare/cargo-sampo-v0.22.0...cargo-sampo-v0.23.0))
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578781
-base-commit: e41afe0285daffa39f5aa32fd215723d2a7b557b
+ pkgs/by-name/sa/sampo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sampo/package.nix b/pkgs/by-name/sa/sampo/package.nix
+index 7765166a97d7..fa71ba730984 100644
+--- a/pkgs/by-name/sa/sampo/package.nix
++++ b/pkgs/by-name/sa/sampo/package.nix
+@@ -9,17 +9,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sampo";
+-  version = "0.22.0";
++  version = "0.23.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bruits";
+     repo = "sampo";
+     tag = "cargo-sampo-v${finalAttrs.version}";
+-    hash = "sha256-1JIrUUf1XraM6JblZk2OAjKsELboOMZF8Qv3PpMpsl4=";
++    hash = "sha256-LcmLEauBHwCAXGV7x8zfWe9FKNjjcsTXiMnIL9xqVHk=";
+   };
+ 
+-  cargoHash = "sha256-HEp93V3nz+uFaqRuj8E6GUqIQhtrQ56snS5hSoFwZQU=";
++  cargoHash = "sha256-VWCv4XCUlWwtRW2xpl+1fugFQ3AunkwJE2jBqmm9y7c=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
