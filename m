@@ -1,19 +1,27 @@
-From: "akrine346b" <akrine346b@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stcgal: init at 1.10
-Date: Sun, 25 Oct 2026 12:03:53 +0000
-Message-ID: <578677.c6397395328@nixpkgs.nixlore.dev>
-In-Reply-To: <578677@nixpkgs.nixlore.dev>
-References: <578677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apm-cli: 0.33.0 -> 0.35.0
+Date: Sun, 25 Oct 2026 12:04:59 +0000
+Message-ID: <578751.c6397406315@nixpkgs.nixlore.dev>
+In-Reply-To: <578751@nixpkgs.nixlore.dev>
+References: <578751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578677#issuecomment-6397395328
-X-GitHub-Login: akrine346b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578751#issuecomment-6397406315
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do not be so rude.
+## `nixpkgs-review` result
 
-Sorry it's my fault.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I Promise never do it in future.
+Command: `nixpkgs-review pr 578751`
+Commit: `f218caf169cd0a05fd8e2db36720b899165afac7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
