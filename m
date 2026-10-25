@@ -1,35 +1,24 @@
-From: "Katsumi Takeuchi" <contact@recutita.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: disable test-jinja-py on SYCL
-Date: Sun, 25 Oct 2026 08:26:02 +0000
-Message-ID: <578672.patch.1218c99dcb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <578672@nixpkgs.nixlore.dev>
-References: <578672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-153-unwrapped: 153.4.0esr -> 153.5.1esr
+Date: Sun, 25 Oct 2026 08:26:29 +0000
+Message-ID: <578673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578672/commits/1218c99dcb8bf64e55a0b4f4cc0c453f3bea036e
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Grok Build with Grok 4.7 high (xAI)
-Assisted-by: Grok Build with ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_XXS xhigh (selfhost)
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #578191.
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 99196b7a0d0c..8a8c332b6a64 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -262,6 +262,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     "test-arg-parser"
-     "test-thread-safety"
-     "test-llama-context-model"
-+  ]
-+  # icpx DAZ/FTZ makes nlohmann treat 5e-324 as 0 and pass 0.0 to Python.
-+  ++ optionals syclSupport [
-+    "test-jinja-py"
-   ];
- 
-   passthru.updateScript = ./update.sh;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578673
+base-commit: ba26c90ece3a71bf862ec76712d390c6105b6bde
