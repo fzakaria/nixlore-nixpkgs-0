@@ -1,42 +1,64 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_types_?= =?utf-8?q?on_32=E2=80=90bit_platforms?=
-Date: Sun, 25 Oct 2026 06:37:59 +0000
-Message-ID: <578642.patch.0010c2126932@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Revert "jq: disable failing time conversion test on 32 bit"
+Date: Sun, 25 Oct 2026 06:38:00 +0000
+Message-ID: <578642.patch.94dfb84f1405@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/0010c2126932128e4254f98619e5d7a1c749587c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/94dfb84f1405ea1246665a6f160d29750e8e3f93
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is going to be such a great commit message when it’s
-written. Seriously you’re hardly going to believe it. It’ll be
-like, wow, this is such a good idea that I’m hitting the merge
-button immediately. Retroactively, even. By the time you are reading
-the commit message you will have already merged it into Nixpkgs
-forever. It’ll be 2038 and everything will be great and it’ll
-all be thanks to you.
----
- pkgs/build-support/cc-wrapper/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This is no longer necessary now that we use 64-bit time.
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 0dacd8b93c53..2b759d31c882 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
-       + optionalString includeFortifyHeaders' ''
-         include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
-       ''
-+      # Hey, don’t merge this until Emily has written a really great
-+      # comment here. It would be so embarrassing. Seriously, do you
-+      # want this to end up in the Git log for all of eternity?
-+      + optionalString (targetPlatform.libc == "glibc" && targetPlatform.is32bit) ''
-+        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/libc-cflags
-+      ''
-     )
+This reverts commit c6c2299d94a49d9833d96b6804fce3f6d1cfe04b.
+---
+ .../jq/disable-end-of-epoch-conversion-test.patch | 15 ---------------
+ pkgs/by-name/jq/jq/package.nix                    |  9 ---------
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
+
+diff --git a/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch b/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
+deleted file mode 100644
+index 70917b5cfd29..000000000000
+--- a/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/tests/optional.test b/tests/optional.test
+-index 77354cc..6cc7c12 100644
+---- a/tests/optional.test
+-+++ b/tests/optional.test
+-@@ -1,10 +1,5 @@
+- # See tests/jq.test and the jq manual for more information.
+- 
+--# Regression test for #3276 (fails on mingw/WIN32)
+--fromdate
+--"2038-01-19T03:14:08Z"
+--2147483648
+--
+- # %e is not available on mingw/WIN32
+- strftime("%A, %B %e, %Y")
+- 1435677542.822351
+diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
+index 477079fbf954..7049cc605e6a 100644
+--- a/pkgs/by-name/jq/jq/package.nix
++++ b/pkgs/by-name/jq/jq/package.nix
+@@ -30,15 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+   ];
  
-     ##
+-  patches = lib.optionals stdenv.hostPlatform.is32bit [
+-    # needed because epoch conversion test here is right at the end of 32 bit integer space
+-    # See also: https://github.com/jqlang/jq/blob/859a8073ee8a21f2133154eea7c2bd5e0d60837f/tests/optional.test#L15-L18
+-    # "-D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64" would be preferable, but breaks with dynamic linking,
+-    # unless done globally in stdenv for all of 32 bit.
+-    # FIXME(time32)
+-    ./disable-end-of-epoch-conversion-test.patch
+-  ];
+-
+   # https://github.com/jqlang/jq/issues/2871
+   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+     substituteInPlace Makefile.am --replace-fail "tests/mantest" "" --replace-fail "tests/optionaltest" ""
