@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-compute-runtime-legacy1: fix dynamic loading for IGC
-Date: Sun, 25 Oct 2026 12:58:43 +0000
-Message-ID: <576944.closed.1792933123@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 12:58:46 +0000
+Message-ID: <576944.reopened.1792933126@nixpkgs.nixlore.dev>
 In-Reply-To: <576944@nixpkgs.nixlore.dev>
 References: <576944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
