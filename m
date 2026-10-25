@@ -1,27 +1,17 @@
-From: "merura" <merura@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] services.xray: add settingsExtension option for YAML and TOML config support
-Date: Wed, 09 Sep 2026 10:07:00 +0000
-Message-ID: <449561.rc3967126934@nixpkgs.nixlore.dev>
-In-Reply-To: <449561.rc3350033727@nixpkgs.nixlore.dev>
-References: <449561@nixpkgs.nixlore.dev> <449561.rc3350033727@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 11:17:13 +0000
+Message-ID: <449561.c6396953259@nixpkgs.nixlore.dev>
+In-Reply-To: <449561@nixpkgs.nixlore.dev>
+References: <449561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561#discussion_r3967126934
-X-GitHub-Login: merura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561#issuecomment-6396953259
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-> @@ -68,17 +82,10 @@ with lib;
-> [...]
-> -            name = "xray.json";
-> -            text = builtins.toJSON cfg.settings;
-> -            checkPhase = ''
-> -              ${cfg.package}/bin/xray -test -config $out
-> -            '';
-> -          };
-> +      extension = cfg.settingsExtension;
-> +      serializer = (pkgs.formats.${extension} { }).generate "xray.${extension}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Fixed
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7849
