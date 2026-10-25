@@ -1,49 +1,54 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apm-cli: 0.33.0 -> 0.35.0
-Date: Sun, 25 Oct 2026 11:09:24 +0000
-Message-ID: <578751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apm-cli: 0.33.0 -> 0.35.0
+Date: Sun, 25 Oct 2026 11:09:25 +0000
+Message-ID: <578751.patch.f218caf169cd@nixpkgs.nixlore.dev>
+In-Reply-To: <578751@nixpkgs.nixlore.dev>
+References: <578751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578751/commits/f218caf169cd0a05fd8e2db36720b899165afac7
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/microsoft/apm/releases/tag/v0.35.0
+The new pythonRelaxDeps avoids this build-time error:
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+    websockets<17,>=12 not satisfied by version 17.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578751
-base-commit: 882b867d9b885a6f5881f3c27607c1614166d2f3
+ pkgs/by-name/ap/apm-cli/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
+index 06c22e565b03..c5213617f6a6 100644
+--- a/pkgs/by-name/ap/apm-cli/package.nix
++++ b/pkgs/by-name/ap/apm-cli/package.nix
+@@ -7,7 +7,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "apm-cli";
+-  version = "0.33.0";
++  version = "0.35.0";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "microsoft";
+     repo = "apm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MTxk7lBEoL9DRSxRxBN6BvjYAK7NOpmDVVId/4Ix8FA=";
++    hash = "sha256-bMitX/+lDi1ba+TuorfYdN5eSJb0U/vrDuEGLelDwxw=";
+   };
+ 
+   postPatch = ''
+@@ -26,6 +26,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail 'repo_root = current_file.parent.parent.parent.parent  # Go up to repo root' 'repo_root = Path("${placeholder "out"}/share/apm-cli")'
+   '';
+ 
++  pythonRelaxDeps = [
++    "websockets"
++  ];
++
+   pythonRemoveDeps = [
+     # Not packaged in nixpkgs.
+     "llm-github-models"
