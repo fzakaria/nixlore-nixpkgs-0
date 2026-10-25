@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkit-stdin-agent: 0.3.3 -> 0.3.4
-Date: Sun, 25 Oct 2026 04:23:27 +0000
-Message-ID: <578623.patch.6e2e0bbe3c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <578623@nixpkgs.nixlore.dev>
-References: <578623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pyfa: 2.69.2 -> 2.69.3
+Date: Sun, 25 Oct 2026 04:31:26 +0000
+Message-ID: <578604.c6393462654@nixpkgs.nixlore.dev>
+In-Reply-To: <578604@nixpkgs.nixlore.dev>
+References: <578604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578623/commits/6e2e0bbe3c3ccefdfe35ca3b39f187fa1c32c518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578604#issuecomment-6393462654
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polkit-stdin-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/polkit-stdin-agent/package.nix b/pkgs/by-name/po/polkit-stdin-agent/package.nix
-index 22acb033b0e5..4aefb608d8c6 100644
---- a/pkgs/by-name/po/polkit-stdin-agent/package.nix
-+++ b/pkgs/by-name/po/polkit-stdin-agent/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polkit-stdin-agent";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromCodeberg {
-     owner = "r-vdp";
-     repo = "polkit-stdin-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FXs8es49fpRBDz3//ryZtFKsROa7rcJJwRIeuS5zBwo=";
-+    hash = "sha256-aZIKtIt/Z63o+81pW31iRmbVULx2ULz46UFfMaBQGVc=";
-   };
- 
--  cargoHash = "sha256-TbvJit+xbT7IIv7/uxXIKGjgEmVUwwdKfb4ptMQEztM=";
-+  cargoHash = "sha256-Vbs5GwT9oPf0tm8PfyOs8TpEfeStxElWh7ftmvgodCo=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578604`
+Commit: [`0265794e32925457523ec9c8f03c0284ce0cfc14`](https://github.com/NixOS/nixpkgs/commit/0265794e32925457523ec9c8f03c0284ce0cfc14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0265794e32925457523ec9c8f03c0284ce0cfc14..pull/578604/head))
+Merge: [`532fca2d17aede16e64877958eb236d8ca11071d`](https://github.com/NixOS/nixpkgs/commit/532fca2d17aede16e64877958eb236d8ca11071d)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/40161977023/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
