@@ -1,24 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
-Date: Sun, 25 Oct 2026 07:07:51 +0000
-Message-ID: <578642.rc4369982650@nixpkgs.nixlore.dev>
-In-Reply-To: <578642.rc4369980650@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev> <578642.rc4369980650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 3.15.0 -> 3.15.1
+Date: Sun, 25 Oct 2026 07:21:15 +0000
+Message-ID: <578622.r5642054941@nixpkgs.nixlore.dev>
+In-Reply-To: <578622@nixpkgs.nixlore.dev>
+References: <578622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#discussion_r4369982650
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578622#pullrequestreview-5642054941
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
->        + optionalString includeFortifyHeaders' ''
->          include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
->        ''
-> +      # Hey, don’t merge this until Emily has written a really great
-> +      # comment here. It would be so embarrassing. Seriously, do you
-> +      # want this to end up in the Git log for all of eternity?
+Approved.
 
-I know, it was just a rebase.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
