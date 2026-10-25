@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pdfium: 8066 -> 8110; devendorize more libraries
-Date: Sun, 25 Oct 2026 23:17:40 +0000
-Message-ID: <575442.merged.1792970260@nixpkgs.nixlore.dev>
-In-Reply-To: <575442@nixpkgs.nixlore.dev>
-References: <575442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: update for gnome 51
+Date: Sun, 25 Oct 2026 23:36:16 +0000
+Message-ID: <575552.c6404966037@nixpkgs.nixlore.dev>
+In-Reply-To: <575552@nixpkgs.nixlore.dev>
+References: <575552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575552#issuecomment-6404966037
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65d0981cb2b74cdb0e77e2ed0f7b881a84e1222e.
+I took the liberty to remove the aliases for now because there is no precedent for adding these for automatically packaged extensions and I'd like to make sure the `gnome48Extensions` drop makes [feature freeze](https://github.com/NixOS/nixpkgs/issues/567960). If you believe removing these aliases was a mistake, please let me know.
+
+I'm also going to open a follow-up PR to do another update run that removes the extensions for GNOME 48 from `extensions.json`.
