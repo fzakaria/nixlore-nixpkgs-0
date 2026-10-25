@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] zsh-vi-mode: add starryreverie to maintainer list, modernize
-Date: Sun, 25 Oct 2026 10:35:57 +0000
-Message-ID: <578595.c6396575725@nixpkgs.nixlore.dev>
-In-Reply-To: <578595@nixpkgs.nixlore.dev>
-References: <578595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: use cacert bundle instead of vendored CA bundle
+Date: Sun, 25 Oct 2026 10:36:02 +0000
+Message-ID: <578559.r5642765086@nixpkgs.nixlore.dev>
+In-Reply-To: <578559@nixpkgs.nixlore.dev>
+References: <578559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578595#issuecomment-6396575725
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578559#pullrequestreview-5642765086
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578595`
-Commit: `dd78a3705257a6494a8d3a26e3f40af58e9ea693`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zsh-vi-mode
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
