@@ -1,35 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.jitsi-meet: 1.0.1 -> 1.3.0
-Date: Sun, 25 Oct 2026 09:51:51 +0000
-Message-ID: <578724.patch.58fcafbe7755@nixpkgs.nixlore.dev>
-In-Reply-To: <578724@nixpkgs.nixlore.dev>
-References: <578724@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gost:_3.3.0_=E2=86=92_3.3.1?=
+Date: Sun, 25 Oct 2026 09:53:58 +0000
+Message-ID: <578719.c6396184387@nixpkgs.nixlore.dev>
+In-Reply-To: <578719@nixpkgs.nixlore.dev>
+References: <578719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578724/commits/58fcafbe775558f75db90d04fdd46eaace8e4c32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578719#issuecomment-6396184387
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..a5a2919467b4 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -144,10 +144,10 @@ in
-   });
-   jitsi-meet = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-jitsi-meet";
--    version = "1.0.1";
-+    version = "1.3.0";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/jitsi-meet/${finalAttrs.version}";
--      hash = "sha256-8HYA5Ihi3D9ia4RxxM/J3lfB1qxB3LDyVYx4TDTNSJo=";
-+      hash = "sha256-gNdsf0g5z7u99UnUaEy0/YQgCsgFP9tyFh5OybyH1m0=";
-       extension = "zip";
-       stripRoot = false;
-     };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578719`
+Commit: [`7a7f57a4b5c4b8ce4e962bb3a4367531a3edba56`](https://github.com/NixOS/nixpkgs/commit/7a7f57a4b5c4b8ce4e962bb3a4367531a3edba56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a7f57a4b5c4b8ce4e962bb3a4367531a3edba56..pull/578719/head))
+Merge: [`8eee53ab49325a1a38662943defb17de31942927`](https://github.com/NixOS/nixpkgs/commit/8eee53ab49325a1a38662943defb17de31942927)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/40181990372/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gost
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gost
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gost
