@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: 5.11.0 -> 5.12.0
-Date: Sun, 25 Oct 2026 00:13:55 +0000
-Message-ID: <578104.merged.1792887235@nixpkgs.nixlore.dev>
-In-Reply-To: <578104@nixpkgs.nixlore.dev>
-References: <578104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] noto-fonts, nixos/fontconfig: add fontconfig configuration files
+Date: Sun, 25 Oct 2026 00:27:57 +0000
+Message-ID: <578451.c6391414538@nixpkgs.nixlore.dev>
+In-Reply-To: <578451@nixpkgs.nixlore.dev>
+References: <578451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578104
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578451#issuecomment-6391414538
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c76c4c6d3b3d8a2cb3f218fa63b800b02d24bc6a.
+It seems like most of this is fontconfig files, I think these should be in a separate repo
