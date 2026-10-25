@@ -1,68 +1,67 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linuxPackages.nvidiaPackages.legacy_470: update patches
-Date: Sun, 25 Oct 2026 08:49:54 +0000
-Message-ID: <578687.patch.159c34882e31@nixpkgs.nixlore.dev>
-In-Reply-To: <578687@nixpkgs.nixlore.dev>
-References: <578687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] csound: 7.0.0-beta.10 -> 7.0.0, add withPlugins
+Date: Sun, 25 Oct 2026 08:53:13 +0000
+Message-ID: <578688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578687/commits/159c34882e31ce0d96ccd8668775a42065d88d9a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578688
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2fb1f8c6f126e6d395290f6cb4484117c9caed4a)
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+Update `csound` from 7.0.0-beta.10 to [7.0.0](https://github.com/csound/csound/releases/tag/7.0.0) and add plugin selection from [csound/plugins](https://github.com/csound/plugins):
+```nix
+csound.withPlugins (plugins: [ plugins.stk plugins.fluid ])
+```
+`csound-plugins` builds all supported groups (12 on Linux, 11 on Darwin). The pinned commit includes Csound 7 ports missing from the latest tag. Small patches fix API metadata, const types, and GMM headers; a workaround avoids a Clang 21 compiler crash. The wrapper preserves core plugins and caller-supplied plugin paths. This also restores Darwin support and drops unused Csound 6 dependencies.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 45624c90df71..ba2ce8e4a671 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -146,11 +146,12 @@ rec {
-   # Last one supporting Kepler architecture
-   legacy_470 =
-     let
--      # Source corresponding to https://aur.archlinux.org/packages/nvidia-470xx-dkms
--      aurPatches = fetchgit {
--        url = "https://aur.archlinux.org/nvidia-470xx-utils.git";
--        rev = "7abbeeb510742be09e1eb806c14bab2833a25783";
--        hash = "sha256-hRBws0o4DWI5fvZRn0OwitXRSR9HCkRkgnvnkiZI6Ko=";
-+      # Updated variant of AUR nvidia-470xx-dkms patches
-+      aurPatches = fetchFromGitHub {
-+        owner = "joanbm";
-+        repo = "nvidia-470xx-linux-mainline";
-+        rev = "b68e153b018bb0b5cd4cbd72cb66c84e3b7d18e9";
-+        hash = "sha256-iXq5+UO1+Kk2C6wzodXqVeSjKKYV0c4AGtc00UYfeik=";
-       };
-     in
-     generic {
-@@ -160,13 +161,13 @@ rec {
-       settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
-       persistencedSha256 = "sha256-iYoSib9VEdwjOPBP1+Hx5wCIMhW8q8cCHu9PULWfnyQ=";
- 
--      patches = map (patch: "${aurPatches}/${patch}") [
-+      patches = map (patch: "${aurPatches}/patches/${patch}") [
-         "0001-Fix-conftest-to-ignore-implicit-function-declaration.patch"
-         "0002-Fix-conftest-to-use-a-short-wchar_t.patch"
-         "0003-Fix-conftest-to-use-nv_drm_gem_vmap-which-has-the-se.patch"
--        "nvidia-470xx-fix-gcc-15.patch"
-         "kernel-6.10.patch"
-         "kernel-6.12.patch"
-+        "nvidia-470xx-fix-gcc-15.patch"
-         "nvidia-470xx-fix-linux-6.13.patch"
-         "nvidia-470xx-fix-linux-6.14.patch"
-         "nvidia-470xx-fix-linux-6.15.patch"
-@@ -174,6 +175,10 @@ rec {
-         "nvidia-470xx-fix-linux-6.19-part1.patch"
-         "nvidia-470xx-fix-linux-6.19-part2.patch"
-         "nvidia-470xx-fix-linux-7.0.patch"
-+        "nvidia-470xx-fix-linux-7.2-part1.patch"
-+        "nvidia-470xx-fix-linux-7.2-part2.patch"
-+        "nvidia-470xx-fix-linux-7.2-part3.patch"
-+        "nvidia-470xx-fix-linux-7.3.patch"
-       ];
-       patchFlags = [
-         "-p1"
+Validation:
+
+- Core builds on x86_64-linux and aarch64-darwin: 1,161 upstream CSD tests pass on each, with 9 upstream skips.
+- Both packages' `passthru.tests` pass on both platforms: version, plugin loading, STK/FluidSynth rendering, caller plugin paths, and Faust standard-library rendering. Plugin CTest suites pass too.
+- CsoundQt, Liquid War, and the `faust2csound` wrapper build on x86_64-linux. CsoundQt and Liquid War command-line smoke tests pass.
+- `treefmt`, CI parse checks (stable/latest Nix and Lix), and `nixpkgs-vet` pass. The CI checks used an isolated Nix config and a temporary XDG cache.
+- `nixpkgs-review` passes on x86_64-linux: 7 built, 0 failed (`csound`, `csound-plugins`, `csound-qt`, `faust2csound`, `liquidwar`, `nixpkgs-manual`, `solfege`).
+
+A generated `faust2csound` plugin still fails to compile against the Csound 7 API. The same test fails on the existing beta.10 package. The new Faust opcode plugin passes its render test.
+
+The legacy `nixpkgs-lint` script reports missing maintainers because it does not read the current maintainer metadata format; evaluation confirms `hlolli` on both packages. Its name, platform, license, description, and collision checks pass. ARM Linux evaluation passes, but its configured builder is unavailable.
+
+Codex (GPT-6) assisted with the code, tests, review, commit messages, and this PR text. This draft awaits author review under the automation/AI policy.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578688
+base-commit: 83b18b3abd74ef85367449b7e86250635adaeede
