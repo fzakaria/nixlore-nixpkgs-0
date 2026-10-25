@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.151.0 -> 0.152.0
-Date: Sun, 25 Oct 2026 15:11:45 +0000
-Message-ID: <578825.merged.1792941105@nixpkgs.nixlore.dev>
-In-Reply-To: <578825@nixpkgs.nixlore.dev>
-References: <578825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chatterino7: 7.5.5 -> 2.5.6
+Date: Sun, 25 Oct 2026 15:11:51 +0000
+Message-ID: <578826.r5643810563@nixpkgs.nixlore.dev>
+In-Reply-To: <578826@nixpkgs.nixlore.dev>
+References: <578826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578826#pullrequestreview-5643810563
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bc4bb406a9d1532d5d3f93b4d39dfc5a604c909.
+Approved.
+
+Reviewed-by: VlaDexa <VlaDexa@users.noreply.github.com>
