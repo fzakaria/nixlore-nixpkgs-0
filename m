@@ -1,73 +1,44 @@
 From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] bcftools: 1.22 -> 1.24
-Date: Sun, 25 Oct 2026 21:18:55 +0000
-Message-ID: <578983.patch.9b849534d4ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] perlPackages.BioDBHTS: fix tests with htslib 1.23
+Date: Sun, 25 Oct 2026 21:18:56 +0000
+Message-ID: <578983.patch.8fd67653ff47@nixpkgs.nixlore.dev>
 In-Reply-To: <578983@nixpkgs.nixlore.dev>
 References: <578983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578983/commits/9b849534d4ffd39b518ff640135da6be7165e389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578983/commits/8fd67653ff470965434006c72bf9cfca4e362bbe
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add nix-update-script passthru and a changelog, switch homepage to
-https and drop the /bin/bash substitution in preCheck.
+t/05vcf.t hardcodes packed GT values from before htslib 1.22, which sets
+the phase bit on the first allele of a phased genotype. Debian patch,
+forwarded upstream (Ensembl/Bio-DB-HTS#112).
 
-https://github.com/samtools/bcftools/releases/tag/1.24
-
-Co-authored-by: 2kybe3 <kybe@kybe.xyz>
+Co-authored-by: Andreas Tille <tille@debian.org>
 Assisted-by: opencode:qwen3.8-flash
 ---
- pkgs/by-name/bc/bcftools/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/bc/bcftools/package.nix b/pkgs/by-name/bc/bcftools/package.nix
-index 86124012879c..c6385aea7150 100644
---- a/pkgs/by-name/bc/bcftools/package.nix
-+++ b/pkgs/by-name/bc/bcftools/package.nix
-@@ -10,18 +10,18 @@
-   curl,
-   perl,
-   python3,
--  bash,
-+  nix-update-script,
- }:
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 524b4d052a07..7d3b5cd81f77 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2548,6 +2548,15 @@ with self;
+     propagatedBuildInputs = [ BioPerl ];
+     htslibStore = toString pkgs.htslib;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcftools";
--  version = "1.22";
-+  version = "1.24";
- 
-   src = fetchFromGitHub {
-     owner = "samtools";
-     repo = "bcftools";
-     tag = finalAttrs.version;
--    hash = "sha256-S+FuqjiOf38sAQKWYOixv/MlXGnuDmkx9z4Co/pk/eM=";
-+    hash = "sha256-ZwlrnfCUwrBpS1CfwPtw1To94ygbK4qoGeiuhkDPm2Q=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,17 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
-   preCheck = ''
-     patchShebangs misc/
-     patchShebangs test/
--    sed -i -e 's|/bin/bash|${bash}/bin/bash|' test/test.pl
-   '';
- 
-   enableParallelBuilding = true;
- 
-   doCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
++    patches = [
++      # t/05vcf.t hardcodes packed GT values predating htslib 1.22 prefixed
++      # phasing. Debian patch by Andreas Tille, Ensembl/Bio-DB-HTS#112.
++      (fetchpatch {
++        url = "https://salsa.debian.org/med-team/libbio-db-hts-perl/-/raw/8adcdbd08651ad5240169867b3727491ba611057/debian/patches/fix_vcf_gt_test.patch";
++        hash = "sha256-/hDFT1Md8uio1/AtI3j1AINxG9ux/L4k+ZN0NS9E7TA=";
++      })
++    ];
 +
-   meta = {
-     description = "Tools for manipulating BCF2/VCF/gVCF format, SNP and short indel sequence variants";
-     license = lib.licenses.mit;
--    homepage = "http://www.htslib.org/";
-+    homepage = "https://www.htslib.org/";
-+    changelog = "https://github.com/samtools/bcftools/releases/tag/${finalAttrs.src.tag}";
-     platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.mimame ];
-   };
+     preBuild = ''
+       export HTSLIB_DIR=${pkgs.htslib}
+     '';
