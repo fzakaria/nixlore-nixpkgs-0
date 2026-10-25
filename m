@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "werner291" <werner291@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_gost:_3.3.0_=E2=86=92_?= =?utf-8?q?3.3.1?=
-Date: Sun, 25 Oct 2026 15:21:29 +0000
-Message-ID: <578784.c6399444601@nixpkgs.nixlore.dev>
-In-Reply-To: <578784@nixpkgs.nixlore.dev>
-References: <578784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: give Prism stable java paths
+Date: Sun, 25 Oct 2026 15:26:42 +0000
+Message-ID: <578739.c6399503429@nixpkgs.nixlore.dev>
+In-Reply-To: <578739@nixpkgs.nixlore.dev>
+References: <578739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578784#issuecomment-6399444601
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578739#issuecomment-6399503429
+X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Hi! The use-case I have in mind is people running `nix run nixpkgs#prismlauncher`, in which case a NixOS module doesn't work. The annoying thing here that I'm working around is that Prism saves these paths to a file at all - I'm fighting one file write with another file write. It solves the user confusion at being stuck with expired nix store paths, but indeed it's somewhat inelegant.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Would you rather fix this in Prism, e.g. by not saving Javas from `PRISMLAUNCHER_JAVA_PATHS` as fixed paths? I'm happy to write that. Otherwise, would you take this as a stopgap?
