@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] rPackages: update CRAN and BioC, add license metadata
-Date: Sun, 25 Oct 2026 11:51:24 +0000
-Message-ID: <576371.c6397276543@nixpkgs.nixlore.dev>
-In-Reply-To: <576371@nixpkgs.nixlore.dev>
-References: <576371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goldfish: init at 18.11.51
+Date: Sun, 25 Oct 2026 12:04:43 +0000
+Message-ID: <576213.c6397403585@nixpkgs.nixlore.dev>
+In-Reply-To: <576213@nixpkgs.nixlore.dev>
+References: <576213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371#issuecomment-6397276543
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576213#issuecomment-6397403585
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/578764 should probably be merged before this one is merged so that jasp-desktop doesn't get transitively marked as broken.
+I found the patch isn't actually needed: the root cause is the failed feature detection, and `env.NIX_CFLAGS_COMPILE = "-Wno-overriding-option"` alone builds goldfish on aarch64-darwin, I verified this with both tbox 1.8.2 and current upstream `dev`. So I've dropped `darwin-arm64.patch` from this PR.
