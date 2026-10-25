@@ -1,58 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-overseerr: migrate to finalAttrs
-Date: Sun, 25 Oct 2026 09:49:32 +0000
-Message-ID: <578723.patch.e1fbcda142de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-overseerr: disable failing test
+Date: Sun, 25 Oct 2026 09:49:33 +0000
+Message-ID: <578723.patch.801614e1cc84@nixpkgs.nixlore.dev>
 In-Reply-To: <578723@nixpkgs.nixlore.dev>
 References: <578723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578723/commits/e1fbcda142de69b9f6de07ac3eb88067ebebf80d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578723/commits/801614e1cc8413d69bccd92315d07eb2df8f892c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-overseerr/default.nix      | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/python-overseerr/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
-index b9c44aae59f7..d5c7e443f463 100644
+index d5c7e443f463..8e602deb7f53 100644
 --- a/pkgs/development/python-modules/python-overseerr/default.nix
 +++ b/pkgs/development/python-modules/python-overseerr/default.nix
-@@ -15,7 +15,7 @@
-   yarl,
- }:
+@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-overseerr";
-   version = "0.9.0";
-   pyproject = true;
-@@ -23,13 +23,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-overseerr";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-9sJWglF1EqwXG0Cj1hOtNE2dYTmxIZoVWHYT5I4RQu0=";
-   };
+   pythonImportsCheck = [ "python_overseerr" ];
  
--  nativeBuildInputs = [
--    pyprojectVersionPatchHook
--  ];
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
- 
-   build-system = [ poetry-core ];
- 
-@@ -53,8 +51,8 @@ buildPythonPackage rec {
++  disabledTests = [
++    # Test requires network access to the Overseerr API
++    "test_search_with_encoded_spaces"
++  ];
++
    meta = {
      description = "Client for Overseerr";
      homepage = "https://github.com/joostlek/python-overseerr";
--    changelog = "https://github.com/joostlek/python-overseerr/releases/tag/${src.tag}";
-+    changelog = "https://github.com/joostlek/python-overseerr/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
