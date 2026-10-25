@@ -1,38 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] splayer-next: add missing system lib
-Date: Sun, 25 Oct 2026 04:01:45 +0000
-Message-ID: <578621.patch.fd8bcf234e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <578621@nixpkgs.nixlore.dev>
-References: <578621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 1.3.0 -> 1.3.1
+Date: Sun, 25 Oct 2026 04:08:58 +0000
+Message-ID: <578620.r5641444068@nixpkgs.nixlore.dev>
+In-Reply-To: <578620@nixpkgs.nixlore.dev>
+References: <578620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578621/commits/fd8bcf234e7ceb4a701199d28e8f21ec5f3c1e19
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578620#pullrequestreview-5641444068
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/splayer-next/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/sp/splayer-next/package.nix b/pkgs/by-name/sp/splayer-next/package.nix
-index b0003dc6f3b0..398786e68054 100644
---- a/pkgs/by-name/sp/splayer-next/package.nix
-+++ b/pkgs/by-name/sp/splayer-next/package.nix
-@@ -17,6 +17,7 @@
-   libpulseaudio,
-   pipewire,
-   dbus,
-+  aws-lc,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpulseaudio
-     pipewire
-     dbus
-+    aws-lc
-   ];
- 
-   env = {
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
