@@ -1,26 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tracecompass: 11.2.0 -> 12.1.0, fix GSettings schema lookup
-Date: Sun, 25 Oct 2026 17:08:19 +0000
-Message-ID: <578901.r5644266866@nixpkgs.nixlore.dev>
-In-Reply-To: <578901@nixpkgs.nixlore.dev>
-References: <578901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-proxy: use mcp_1
+Date: Sun, 25 Oct 2026 17:10:32 +0000
+Message-ID: <578877.rc4371645073@nixpkgs.nixlore.dev>
+In-Reply-To: <578877.rc4371514119@nixpkgs.nixlore.dev>
+References: <578877@nixpkgs.nixlore.dev> <578877.rc4371514119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578901#pullrequestreview-5644266866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578877#discussion_r4371645073
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
+> @@ -15,11 +23,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      hash = "sha256-o2qQX1GnU6sxYCxhb0absGrgTq4fYRV4rFZExm/BwvU=";
+>    };
+>  
+> +  __structuredAttrs = true;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Thanks, good to know
