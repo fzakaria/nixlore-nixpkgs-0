@@ -1,80 +1,42 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: use llvmPackages_23
-Date: Sun, 25 Oct 2026 21:52:38 +0000
-Message-ID: <578990.patch.aa0cf492b8fb@nixpkgs.nixlore.dev>
-In-Reply-To: <578990@nixpkgs.nixlore.dev>
-References: <578990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-linkedin: init at 26.09
+Date: Sun, 25 Oct 2026 21:57:33 +0000
+Message-ID: <578974.c6403892161@nixpkgs.nixlore.dev>
+In-Reply-To: <578974@nixpkgs.nixlore.dev>
+References: <578974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578990/commits/aa0cf492b8fbf63b2bfb5ad0fbe070c5a85ba1fb
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578974#issuecomment-6403892161
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See item number 2 at the top of the file, and
-https://github.com/rust-lang/rust/blob/1.99.1/.gitmodules#L28.
+## :white_check_mark: `nixpkgs-review` result
 
-Fixes cargo-binstall 1.26.1, which failed to compile its `adler32furious`
-dependency because of the following error (caused by the LLVM version mismatch):
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-```
-intrinsic signature mismatch for `llvm.x86.avx512.vpdpbusd.256`:
-expected signature `<8 x i32> (<8 x i32>, <8 x i32>, <8 x i32>)`,
-found `<8 x i32> (<8 x i32>, <32 x i8>, <32 x i8>)`
-```
+Command: `nixpkgs-review pr 578974`
+Commit: [`32cb9f768db02152048da58e69f6024efedecd50`](https://github.com/NixOS/nixpkgs/commit/32cb9f768db02152048da58e69f6024efedecd50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32cb9f768db02152048da58e69f6024efedecd50..pull/578974/head))
+Merge: [`a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77`](https://github.com/NixOS/nixpkgs/commit/a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/40237598254/attempts/1
+
 ---
- pkgs/development/compilers/rust/1_99.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
 
-diff --git a/pkgs/development/compilers/rust/1_99.nix b/pkgs/development/compilers/rust/1_99.nix
-index 175012dbdfe4..96c649e83907 100644
---- a/pkgs/development/compilers/rust/1_99.nix
-+++ b/pkgs/development/compilers/rust/1_99.nix
-@@ -25,7 +25,7 @@
-   pkgsTargetTarget,
-   makeRustPlatform,
-   wrapRustcWith,
--  llvmPackages,
-+  llvmPackages_23,
-   llvm,
-   cargo-auditable,
-   wrapCCWith,
-@@ -35,7 +35,7 @@
- let
-   llvmSharedFor =
-     pkgSet:
--    pkgSet.llvmPackages.libllvm.override (
-+    pkgSet.llvmPackages_23.libllvm.override (
-       {
-         enableSharedLibraries = true;
-       }
-@@ -43,7 +43,7 @@ let
-         # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-         stdenv = pkgSet.stdenv.override {
-           allowedRequisites = null;
--          cc = pkgSet.pkgsBuildHost.llvmPackages.clangUseLLVM;
-+          cc = pkgSet.pkgsBuildHost.llvmPackages_23.clangUseLLVM;
-         };
-       }
-     );
-@@ -56,8 +56,9 @@ import ./default.nix
-     llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-     llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-     llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-+    llvmPackages = llvmPackages_23;
- 
--    inherit llvmPackages cargo-auditable;
-+    inherit cargo-auditable;
- 
-     # For use at runtime
-     llvmShared = llvmSharedFor pkgsHostTarget;
-@@ -93,7 +94,7 @@ import ./default.nix
- 
-   (
-     removeAttrs args [
--      "llvmPackages"
-+      "llvmPackages_23"
-       "llvm"
-       "wrapCCWith"
-       "overrideCC"
+- mautrix-linkedin
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- mautrix-linkedin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- mautrix-linkedin
