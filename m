@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "RoseHobgoblin" <RoseHobgoblin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signaturepdf: 1.9.2 -> 1.11.0
-Date: Sun, 25 Oct 2026 06:00:19 +0000
-Message-ID: <577254.merged.1792908019@nixpkgs.nixlore.dev>
-In-Reply-To: <577254@nixpkgs.nixlore.dev>
-References: <577254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
+Date: Sun, 25 Oct 2026 06:51:05 +0000
+Message-ID: <577368.c6394569137@nixpkgs.nixlore.dev>
+In-Reply-To: <577368@nixpkgs.nixlore.dev>
+References: <577368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577254
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368#issuecomment-6394569137
+X-GitHub-Login: RoseHobgoblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 922f5432d702aaf638433eb01864813578c2eef8.
+Looks good. Or something.
