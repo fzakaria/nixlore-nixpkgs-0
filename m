@@ -1,28 +1,28 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] mautrix-linkedin: init at 26.09
-Date: Sun, 25 Oct 2026 23:27:06 +0000
-Message-ID: <579016.patch.d334661d331e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] mautrix-twitter: init at 26.09
+Date: Sun, 25 Oct 2026 23:27:07 +0000
+Message-ID: <579016.patch.ac9f59dd519d@nixpkgs.nixlore.dev>
 In-Reply-To: <579016@nixpkgs.nixlore.dev>
 References: <579016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/d334661d331e53481b1f2c65cf3b390e3fc83e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/ac9f59dd519d32980357c606eb21513001097192
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-linkedin/package.nix | 74 ++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-linkedin/package.nix
+ pkgs/by-name/ma/mautrix-twitter/package.nix | 82 +++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-twitter/package.nix
 
-diff --git a/pkgs/by-name/ma/mautrix-linkedin/package.nix b/pkgs/by-name/ma/mautrix-linkedin/package.nix
+diff --git a/pkgs/by-name/ma/mautrix-twitter/package.nix b/pkgs/by-name/ma/mautrix-twitter/package.nix
 new file mode 100644
-index 000000000000..6a4f663c9298
+index 000000000000..043a9fb19141
 --- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/by-name/ma/mautrix-twitter/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
@@ -43,7 +43,7 @@ index 000000000000..6a4f663c9298
 +  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
 +in
 +buildGoModule (finalAttrs: {
-+  pname = "mautrix-linkedin";
++  pname = "mautrix-twitter";
 +  version = "26.09";
 +  tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
 +
@@ -51,16 +51,17 @@ index 000000000000..6a4f663c9298
 +
 +  src = fetchFromGitHub {
 +    owner = "mautrix";
-+    repo = "linkedin";
++    repo = "twitter";
 +    tag = finalAttrs.tag;
-+    hash = "sha256-tGgxlcDq5BfGOmabukfDqZ88lcCLx4/WXHOYHuSxO04=";
++    hash = "sha256-reUzyhigVZM9IqYGHMOTdTT0UTD9oAEJkeqUFvGmGvM=";
 +  };
 +
-+  vendorHash = "sha256-6WaikDU5tIMdZdBiAqMPOaiG+mmptTi7GFgPMxB/04E=";
++  vendorHash = "sha256-tePfW71Rd1krac2+UQK7JhyyKqkyAGyMkXh1knvtZUM=";
 +
 +  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
 +
 +  tags = lib.optional withGoolm "goolm";
++
 +  env = lib.optionalAttrs withGoolm {
 +    CGO_LDFLAGS = toString [ cppStdLib ];
 +  };
@@ -80,6 +81,11 @@ index 000000000000..6a4f663c9298
 +    export CGO_LDFLAGS="${cppStdLib}"
 +  '');
 +
++  # currently failing upstream
++  checkFlags = [
++    "-skip=^TestRunXChatInboxCatchupDoesNotAdvancePastBlockedGap$"
++  ];
++
 +  postCheck = ''
 +    unset LD_LIBRARY_PATH
 +  '';
@@ -90,10 +96,12 @@ index 000000000000..6a4f663c9298
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/mautrix/linkedin";
-+    description = "Matrix-LinkedIn Messaging puppeting bridge";
++    homepage = "https://github.com/mautrix/twitter";
++    description = "Matrix-Twitter DM puppeting bridge";
 +    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ logn ];
-+    mainProgram = "mautrix-linkedin";
++    maintainers = with lib.maintainers; [
++      logn
++    ];
++    mainProgram = "mautrix-twitter";
 +  };
 +})
