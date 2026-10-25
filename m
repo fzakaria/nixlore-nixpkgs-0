@@ -1,38 +1,30 @@
-From: "xqtc" <tila@heroin.trade>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ziglint: 0.7.0 -> 0.7.1
-Date: Sun, 25 Oct 2026 21:05:25 +0000
-Message-ID: <578977.patch.4d5149c4f4be@nixpkgs.nixlore.dev>
-In-Reply-To: <578977@nixpkgs.nixlore.dev>
-References: <578977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.5.1 -> 3.5.2
+Date: Sun, 25 Oct 2026 21:06:25 +0000
+Message-ID: <578807.c6403279080@nixpkgs.nixlore.dev>
+In-Reply-To: <578807@nixpkgs.nixlore.dev>
+References: <578807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578977/commits/4d5149c4f4beec78d312f4403e121374a3fe109d
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578807#issuecomment-6403279080
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/ziglint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@paperdigits wants to merge this PR.
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-index f02d94d348d8..78dbda118c94 100644
---- a/pkgs/by-name/zi/ziglint/package.nix
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ziglint";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "rockorager";
-     repo = "ziglint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kPzTcEU0ip8zHDg6oa90O0jnLl315Qcm3jq5wvx7Zvk=";
-+    hash = "sha256-LuLiJSvqDfWp3UQxTO5qvoHSb8cjWVCQC6A2uRZ9vuI=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: paperdigits is a maintainer of all touched packages on the staging branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
