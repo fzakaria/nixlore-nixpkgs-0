@@ -1,69 +1,103 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] paraview: add withQt and mpiSupport options; add paraview-headless
-Date: Sun, 25 Oct 2026 16:30:49 +0000
-Message-ID: <578880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vtk: add headless EGL render test
+Date: Sun, 25 Oct 2026 16:30:50 +0000
+Message-ID: <578880.patch.6675a89e8be0@nixpkgs.nixlore.dev>
+In-Reply-To: <578880@nixpkgs.nixlore.dev>
+References: <578880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578880/commits/6675a89e8be030d03ba5baa2dc73727b9df426a5
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #578856 (the first two commits here, `vtk:`/`paraview: add headless EGL render test`, belong to that PR; review only the last two).
+Render offscreen through vtkEGLRenderWindow with Mesa's software
+rasterizer (mesa.llvmpipeHook) inside the build sandbox, asserting the
+window class to catch a silent fallback to X11 or OSMesa.
 
-Adds `withQt ? true` and `mpiSupport ? true` to `paraview`. Both pass through to the external VTK (`vtk-full.override { withQt6 = withQt; inherit mpiSupport; }`) and to `PARAVIEW_USE_QT`/`PARAVIEW_USE_MPI`, and Qt-only bits (wrapQtAppsHook, the Qt propagated inputs, the icon and the Darwin app symlink) are skipped without Qt.
-
-Without MPI, `VTK::FiltersParallelVerdict` is enabled explicitly on that VTK: ParaView requires it, but VTK only enables it as part of its MPI group, although the module does not use MPI. This is done inside `paraview` (not in `vtk/generic.nix`) so that `vtk` and `python3Packages.vtk` do not rebuild. As a result the headless VTK is its own derivation.
-
-`paraview` now sets `strictDeps` and `__structuredAttrs` and has the Python interpreter in `nativeBuildInputs`. CMake's `FindPython3` needs the interpreter on the build side; before, Python only reached the build through the propagated `vtk`, which fails under `strictDeps` ("Could NOT find Python3 (missing: Python3_EXECUTABLE)"). **This changes the `paraview` derivation, so `paraview` and its dependents rebuild once** (`vtk`, `vtk-full` and `python3Packages.vtk` are unchanged).
-
-Adds `paraview-headless = paraview.override { withQt = false; mpiSupport = false; }` (by-name) with `pname = "paraview-headless"`, so it does not collide with `paraview` in `nix-env`. `meta.mainProgram` is `pvpython`. For other combinations, use `paraview.override { withQt = ...; mpiSupport = ...; }` directly.
-
-Use case: server-side and batch rendering (`pvpython`/`pvbatch --force-offscreen-rendering` with EGL), for example rendering services and MCP tools running in sandboxes or containers. The Qt GUI, the Qt plugin/wrapper environment and MPI are not needed there, and they add a large closure and runtime environment requirements. `paraview-headless.tests.egl-render` (from #578856) checks this path with Mesa's software EGL.
-
-@guibert @qbisi: does a headless variant like this work for you as maintainers, or would you prefer a different shape (for example separate GUI/server outputs)?
-
-Disclosure: prepared with Claude Code (Claude Opus 5.5 and Claude Sonnet 5.5); see the `Assisted-by:` trailers.
-
-Verification on head 7c7a5802 (nixpkgs-vet and nixfmt pass locally; `nix-instantiate` evaluates `paraview`, `paraview-headless` and their tests; upstream CI checks pass). No package has been built for this head yet:
-- An earlier head failed to configure on Linux and aarch64-darwin with the missing `Python3_EXECUTABLE`, which the `strictDeps` change above addresses.
-- nixpkgs-review-gha runs for this head (x86_64-linux and aarch64-linux: https://github.com/caniko/nixpkgs-review-gha/actions/runs/41183942437, aarch64-darwin: https://github.com/caniko/nixpkgs-review-gha/actions/runs/41183944386) did not reach a result: the aarch64-darwin job failed building the review tooling, and the Linux jobs were cancelled at the hosted runner's 60-minute job limit while building. The paraview-headless VTK is a separate derivation and was not substituted from a cache, so it has to be built from source on the 2-core runners.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578880
-base-commit: 9c1b405a24b453c071934ec40470eb8ba5138886
+ pkgs/development/libraries/vtk/generic.nix    | 22 +++++++++++++
+ .../libraries/vtk/test-egl-render.py          | 32 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/libraries/vtk/test-egl-render.py
+
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 6266a60126d1..bf0e9fcef239 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -94,6 +94,8 @@
+ 
+   # passthru.tests
+   testers,
++  runCommand,
++  mesa,
+ }:
+ let
+   vtkPackages = lib.makeScope newScope (self: {
+@@ -340,6 +342,26 @@ stdenv.mkDerivation (finalAttrs: {
+           qt6.wrapQtAppsHook
+         ];
+       };
++    }
++    // lib.optionalAttrs (pythonSupport && stdenv.hostPlatform.isLinux) {
++      # Render offscreen through EGL with Mesa's software rasterizer: no GPU, no X.
++      egl-render =
++        runCommand "vtk-test-egl-render"
++          {
++            nativeBuildInputs = [
++              python3Packages.python
++              mesa.llvmpipeHook
++            ];
++            env = {
++              PYTHONPATH = "${finalAttrs.finalPackage}/${python3Packages.python.sitePackages}";
++              EGL_PLATFORM = "surfaceless";
++            };
++          }
++          ''
++            # Automatic window selection (no DISPLAY) must reach EGL.
++            mkdir $out
++            python3 ${./test-egl-render.py}
++          '';
+     };
+   };
+ 
+diff --git a/pkgs/development/libraries/vtk/test-egl-render.py b/pkgs/development/libraries/vtk/test-egl-render.py
+new file mode 100644
+index 000000000000..c6079ab79268
+--- /dev/null
++++ b/pkgs/development/libraries/vtk/test-egl-render.py
+@@ -0,0 +1,32 @@
++import vtkmodules.vtkRenderingOpenGL2  # noqa: F401 (registers the OpenGL render window factory)
++from vtkmodules.vtkFiltersSources import vtkSphereSource
++from vtkmodules.vtkRenderingCore import (
++    vtkActor,
++    vtkPolyDataMapper,
++    vtkRenderer,
++    vtkRenderWindow,
++    vtkWindowToImageFilter,
++)
++
++sphere = vtkSphereSource()  # keep a reference: the output port does not own its source
++mapper = vtkPolyDataMapper()
++mapper.SetInputConnection(sphere.GetOutputPort())
++actor = vtkActor()
++actor.SetMapper(mapper)
++renderer = vtkRenderer()
++renderer.AddActor(actor)
++
++window = vtkRenderWindow()
++window.SetOffScreenRendering(True)
++window.SetSize(64, 64)
++window.AddRenderer(renderer)
++window.Render()
++
++# Guard against a silent fallback to another window class (X11, OSMesa).
++assert window.GetClassName() == "vtkEGLRenderWindow", window.GetClassName()
++
++image = vtkWindowToImageFilter()
++image.SetInput(window)
++image.Update()
++low, high = image.GetOutput().GetPointData().GetScalars().GetRange()
++assert high > low, "rendered image is uniform"
