@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: 1.0.13 -> 1.0.14
-Date: Sun, 25 Oct 2026 20:19:53 +0000
-Message-ID: <578949.c6402689276@nixpkgs.nixlore.dev>
-In-Reply-To: <578949@nixpkgs.nixlore.dev>
-References: <578949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.mealie: migrate to systemd-nspawn
+Date: Sun, 25 Oct 2026 20:21:05 +0000
+Message-ID: <578948.rc4372254768@nixpkgs.nixlore.dev>
+In-Reply-To: <578948.rc4372244949@nixpkgs.nixlore.dev>
+References: <578948@nixpkgs.nixlore.dev> <578948.rc4372244949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578949#issuecomment-6402689276
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578948#discussion_r4372254768
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@debtquity wants to merge this PR.
+> diff --git a/nixos/tests/mealie.nix b/nixos/tests/mealie.nix
+> @@ -99,12 +99,10 @@
+>  
+>      postgres.start()
+>      test_mealie(postgres)
+> -    postgres.send_monitor_command("quit")
+> -    postgres.wait_for_shutdown()
+> +    postgres.shutdown()
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+you are right, I missed that.
+I removed it.
