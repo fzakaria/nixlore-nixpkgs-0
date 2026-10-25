@@ -1,35 +1,101 @@
 From: "Orion" <contact@oriondev.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add oriionn
-Date: Sun, 25 Oct 2026 22:25:22 +0000
-Message-ID: <579001.patch.7ba513b53a92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zedis: init at 0.15.0
+Date: Sun, 25 Oct 2026 22:25:23 +0000
+Message-ID: <579001.patch.ebdafe2ef9e3@nixpkgs.nixlore.dev>
 In-Reply-To: <579001@nixpkgs.nixlore.dev>
 References: <579001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001/commits/7ba513b53a92806eea4f5e0c5d8f55c58e9e2e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001/commits/ebdafe2ef9e3f2a7472b0e67bc9a2f346fe16688
 X-GitHub-Login: oriionn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ze/zedis/package.nix | 76 +++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zedis/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7142bbd53a20..0a13577a0bc4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22392,6 +22392,12 @@
-     githubId = 135209509;
-     name = "Oliver Richter";
-   };
-+  oriionn = {
-+    email = "contact@oriondev.fr";
-+    github = "oriionn";
-+    githubId = 38093786;
-+    name = "Orion";
+diff --git a/pkgs/by-name/ze/zedis/package.nix b/pkgs/by-name/ze/zedis/package.nix
+new file mode 100644
+index 000000000000..a9f89a026566
+--- /dev/null
++++ b/pkgs/by-name/ze/zedis/package.nix
+@@ -0,0 +1,76 @@
++{
++  pkg-config,
++  makeWrapper,
++
++  libxcb,
++  libxkbcommon,
++  wayland,
++  vulkan-loader,
++  fontconfig,
++  zstd,
++  openssl,
++
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zedis";
++  version = "0.15.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "vicanso";
++    repo = "zedis";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JGrrz3FTCZPuHMirTq2ifcT26GKuaHPO2YYenkC5els=";
 +  };
-   ornxka = {
-     email = "ornxka@littledevil.sh";
-     github = "warmdarksea";
++
++  cargoHash = "sha256-YpkUzEa/PBpLTPhJpgtfWnGSuWvpUWQcfgBqBLXzdCo=";
++
++  env.ZSTD_SYS_USE_PKG_CONFIG = true;
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++  buildInputs = [
++    zstd
++    libxkbcommon
++    libxcb
++    wayland
++    fontconfig
++    openssl
++  ];
++
++  postInstall = ''
++    install -Dm644 assets/zedis.desktop \
++      $out/share/applications/zedis.desktop
++    install -Dm644 assets/icon.png \
++      $out/share/icons/hicolor/256x256/apps/zedis.png
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/zedis \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          vulkan-loader
++          wayland
++          libxkbcommon
++        ]
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Blazing-fast, native Redis GUI built with Rust and GPUI";
++    homepage = "https://github.com/vicanso/zedis";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ oriionn ];
++    mainProgram = "zedis";
++    platforms = lib.platforms.linux;
++  };
++})
