@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: give Prism stable java paths
-Date: Sun, 25 Oct 2026 14:42:28 +0000
-Message-ID: <578739.r5643710371@nixpkgs.nixlore.dev>
-In-Reply-To: <578739@nixpkgs.nixlore.dev>
-References: <578739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino7: 7.5.5 -> 2.5.6
+Date: Sun, 25 Oct 2026 14:46:58 +0000
+Message-ID: <578779.c6399073494@nixpkgs.nixlore.dev>
+In-Reply-To: <578779@nixpkgs.nixlore.dev>
+References: <578779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578739#pullrequestreview-5643710371
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578779#issuecomment-6399073494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why use a script in the wrapper for this? I feel like this use case only really exists on NixOS anyway, so maybe this should just be a NixOS module that sets up a special path in `/etc` or even `/var/lib`.
+Successfully created backport PR for `release-26.05`:
+- #578826
