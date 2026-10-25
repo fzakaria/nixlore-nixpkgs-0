@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
-Date: Sun, 25 Oct 2026 16:06:24 +0000
-Message-ID: <578499.rc4371456672@nixpkgs.nixlore.dev>
-In-Reply-To: <578499.rc4371284884@nixpkgs.nixlore.dev>
-References: <578499@nixpkgs.nixlore.dev> <578499.rc4371284884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] noto-fonts, nixos/fontconfig: add fontconfig configuration files
+Date: Sun, 25 Oct 2026 16:10:08 +0000
+Message-ID: <578451.c6399970810@nixpkgs.nixlore.dev>
+In-Reply-To: <578451@nixpkgs.nixlore.dev>
+References: <578451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4371456672
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578451#issuecomment-6399970810
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
-> @@ -31,6 +31,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
->    nativeCheckInputs = with python3Packages; [
->      pytestCheckHook
-> +    pytest-asyncio
-> +  ];
-> +
-> +  disabledTests = [
-> +    "test_console_script_nonexistent_repository_exits_with_one_line_error"
-> +    "test_git_add_nonexistent_file_is_git_error"
-
-Fixed, hope it's OK
+Those fontconfig files are apparently copied from Fedora. Instead of doing that, we can simply take the Fedora package sources and do something like `echo '%{notobuild_fcconf}' | rpmspec --define "_sourcedir ." --define "autorelease 1" --shell | bash`, which will generate the config files in-place.
