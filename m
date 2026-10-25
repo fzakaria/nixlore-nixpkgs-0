@@ -1,49 +1,44 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [backport release-26.05] oniux: 0.10.0 -> 0.14.0
-Date: Sun, 25 Oct 2026 14:38:14 +0000
-Message-ID: <578823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oniux: 0.10.0 -> 0.12.0
+Date: Sun, 25 Oct 2026 14:38:15 +0000
+Message-ID: <578823.patch.38e26c4d93b3@nixpkgs.nixlore.dev>
+In-Reply-To: <578823@nixpkgs.nixlore.dev>
+References: <578823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578823/commits/38e26c4d93b3211be6a1124b544aba80a382b49e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of https://github.com/NixOS/nixpkgs/pull/525531, https://github.com/NixOS/nixpkgs/pull/564092, and https://github.com/NixOS/nixpkgs/pull/578717. the changes to /tmp in 0.11.0 could arguably be breaking, but they seem worth it for the rest of the update, and i doubt it's *too* breaking.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c32fa56fd8d71cfd9f8816b0c04db2eb3530a179)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578823
-base-commit: 3ea16152199721889ec1b3e9ab1503dbadc583ef
+ pkgs/by-name/on/oniux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
+index 7b024b54b4ea..fd1b16f1c5a7 100644
+--- a/pkgs/by-name/on/oniux/package.nix
++++ b/pkgs/by-name/on/oniux/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oniux";
+-  version = "0.10.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+     owner = "tpo/core";
+     repo = "oniux";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ys6RjLyfhoAIiIlf8pv971txPubobY627jhk84HZhsw=";
++    hash = "sha256-04JywbJ//qgA56/5C4DZOliryZCnO0K3/0lyevFz7hk=";
+   };
+ 
+-  cargoHash = "sha256-4sXCZ2P4HFsW3g/CSIB2gwBMSddNXzdIav1tSWWOO9A=";
++  cargoHash = "sha256-a0hV4q288IWFC1a1jTvgkXAVyKGm8OnsRHwShnQjywI=";
+ 
+   nativeBuildInputs = [
+     perl
