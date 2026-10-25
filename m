@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.SMTrackR: fix build
-Date: Sun, 25 Oct 2026 22:14:33 +0000
-Message-ID: <578973.merged.1792966473@nixpkgs.nixlore.dev>
-In-Reply-To: <578973@nixpkgs.nixlore.dev>
-References: <578973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tasansga_lldap: 0.4.4 -> 0.4.5
+Date: Sun, 25 Oct 2026 22:14:58 +0000
+Message-ID: <578989.merged.1792966498@nixpkgs.nixlore.dev>
+In-Reply-To: <578989@nixpkgs.nixlore.dev>
+References: <578989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578973
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578989
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 658d00e8b4d70af50bf3ff9fceb407447b8baed3.
+Merged into master as 2183ddb5560e4a3395d7679e15715f63ed5f31ec.
