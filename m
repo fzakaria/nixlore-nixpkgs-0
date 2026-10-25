@@ -1,28 +1,46 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyspray: use cacert bundle instead of vendored CA bundle
-Date: Sun, 25 Oct 2026 10:32:22 +0000
-Message-ID: <578581.rc4370519164@nixpkgs.nixlore.dev>
-In-Reply-To: <578581.rc4370154096@nixpkgs.nixlore.dev>
-References: <578581@nixpkgs.nixlore.dev> <578581.rc4370154096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: use cacert bundle instead of vendored CA bundle
+Date: Sun, 25 Oct 2026 10:33:46 +0000
+Message-ID: <578559.c6396555968@nixpkgs.nixlore.dev>
+In-Reply-To: <578559@nixpkgs.nixlore.dev>
+References: <578559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578581#discussion_r4370519164
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578559#issuecomment-6396555968
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flyspray/package.nix b/pkgs/by-name/fl/flyspray/package.nix
-> @@ -54,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
->      DIR="$out/share/php/flyspray"
->      mkdir -p "$DIR"
->      cp -Tr "$src" "$DIR"
-> +
-> +    chmod u+w "$DIR/vendor/guzzle/guzzle/src/Guzzle/Http/Resources"
+## :white_check_mark: `nixpkgs-review` result
 
-Nix makes `$out` read-only when the builder exits, so I thought it not necessary. FYI Resources/ only holds that one file.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-Quick example of the same pattern:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/bo/bookstack/package.nix#L28
+Command: `nixpkgs-review pr 578559`
+Commit: [`c9f88923dba1d86eed3f848751e8b8d7a2865c9a`](https://github.com/NixOS/nixpkgs/commit/c9f88923dba1d86eed3f848751e8b8d7a2865c9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9f88923dba1d86eed3f848751e8b8d7a2865c9a..pull/578559/head))
+Merge: [`e8fb75efa1ad6e206ca67b8cd6a4307207275420`](https://github.com/NixOS/nixpkgs/commit/e8fb75efa1ad6e206ca67b8cd6a4307207275420)
 
-Let me know if you'd like me to add it anyway :)
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/40184857513/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- n98-magerun2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- n98-magerun2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- n98-magerun2
