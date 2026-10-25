@@ -1,60 +1,32 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] losslesscut: 3.70.1 -> 3.70.2-unstable-2026-10-24 (bump Electron to 45)
-Date: Sun, 25 Oct 2026 17:37:32 +0000
-Message-ID: <578915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] losslesscut: add meta.changelog only when src.tag is not null
+Date: Sun, 25 Oct 2026 17:37:33 +0000
+Message-ID: <578915.patch.df696a8704d4@nixpkgs.nixlore.dev>
+In-Reply-To: <578915@nixpkgs.nixlore.dev>
+References: <578915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915/commits/df696a8704d4d355e8761a33d64c22ec70ca2edf
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was *not* LLM-assisted.
-
-Address the LosslessCut part of tracking issue #576496
-- Issue #576496
-
-This PR depends on:
-- PR #578801
-- [Upstream PR testing only, decoupled] ~PR #578830~
-- PR #578912
-- Upstream PR mifi/lossless-cut#3180
-
-(All depending PR merged. Feature branch rebased.)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578915
-base-commit: 91230cf4a7d7f0f6c5d98b1bc69396fd3981a5dd
+ pkgs/by-name/lo/losslesscut/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+index 34ba3c4d8a7f..ac6f1b7f0fef 100644
+--- a/pkgs/by-name/lo/losslesscut/package.nix
++++ b/pkgs/by-name/lo/losslesscut/package.nix
+@@ -226,7 +226,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Swiss army knife of lossless video/audio editing";
+     homepage = "https://losslesscut.app/";
+-    changelog = "https://github.com/mifi/lossless-cut/releases/tag/${finalAttrs.src.tag}";
++    ${if finalAttrs.src.tag != null then "changelog" else null} =
++      "https://github.com/mifi/lossless-cut/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Only;
+     # electron-builder needs `codesign` for ad-hoc signing on darwin
+     broken = stdenv.hostPlatform.isDarwin;
