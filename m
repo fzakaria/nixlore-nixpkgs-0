@@ -1,51 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rayburst: 4.0.1 -> 4.1.1
-Date: Sun, 25 Oct 2026 23:40:07 +0000
-Message-ID: <579018.patch.5d888c5fd8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <579018@nixpkgs.nixlore.dev>
-References: <579018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-vandelay: 1.0.12 -> 1.0.13
+Date: Sun, 25 Oct 2026 23:42:51 +0000
+Message-ID: <579019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579018/commits/5d888c5fd8a588eafc3a00e7d9631bf3635c435e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579019
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rayburst/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+* diff: https://github.com/stalwartlabs/vandelay/compare/v1.0.12...v1.0.13
+* changelog: https://github.com/stalwartlabs/vandelay/releases/tag/v1.0.13
 
-diff --git a/pkgs/by-name/ra/rayburst/package.nix b/pkgs/by-name/ra/rayburst/package.nix
-index 055347d67d55..36d72cb7d3a6 100644
---- a/pkgs/by-name/ra/rayburst/package.nix
-+++ b/pkgs/by-name/ra/rayburst/package.nix
-@@ -26,16 +26,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rayburst";
--  version = "4.0.1";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "AnInsomniacy";
-     repo = "rayburst";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ViMwZA3HsouYH7bV5BWPuNrOxT1ySfOruBRIyPrasgw=";
-+    hash = "sha256-dQGkY681vsPzeKK6a1bUY89Me6WLQqPs6vdlOrl9TMk=";
-   };
- 
--  cargoHash = "sha256-5OkOO9jnI9/CSGN7Bsmbe7S5MGfAPWBGYz1PPYzHWm0=";
-+  cargoHash = "sha256-2OwbO27u4faulirN6k/mzyoVhhTG3xZ8lbHjBLSXtpE=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       src
-       ;
-     inherit pnpm;
--    hash = "sha256-zFV87FMMtJQXcus3p0OQDUQ1yVgJ0RgN2EangBw6Y1s=";
-+    hash = "sha256-uSS4R3X8SsWoyJn87rcJ1dhDdG0r0Sebn3Q+95RabCE=";
-     fetcherVersion = 4;
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579019
+base-commit: 3c9d16b468945e0b4ef16b85c979f7ecea6f211f
