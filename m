@@ -1,59 +1,123 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "Werner Kroneman" <werner@wernerkroneman.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: give Prism stable java paths
-Date: Sun, 25 Oct 2026 10:30:25 +0000
-Message-ID: <578739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: give Prism stable java paths
+Date: Sun, 25 Oct 2026 10:30:26 +0000
+Message-ID: <578739.patch.2c7713c7ee83@nixpkgs.nixlore.dev>
+In-Reply-To: <578739@nixpkgs.nixlore.dev>
+References: <578739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578739/commits/2c7713c7ee837a6794988f786a2bb43b4d09a10d
 X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys, I ran into the issue from #562371: Prism saves the path of every Java it detects, and since those were store paths, my instances broke after a system update and a GC.
+Prism saves the absolute path of each Java it detects. Those were store
+paths, which stop existing once the system is updated and the old
+generation is garbage collected, leaving instances pointing at a missing
+java binary.
 
-This makes the wrapper keep a symlink per JDK in `~/.local/share/PrismLauncher/nix-jdks` (`openjdk-17` etc.), repoint it on each launch, and pass those to Prism instead. If that directory isn't writable it falls back to the store paths like before.
+The wrapper now keeps a symlink per JDK under
+$XDG_DATA_HOME/PrismLauncher/nix-jdks, repoints it on every launch, and
+passes those paths in PRISMLAUNCHER_JAVA_PATHS. If the directory is not
+writable it falls back to the store paths.
 
-A few things worth knowing:
-
-- Already-saved Java paths still point into the store, so you have to re-detect Java once.
-- Prism decides whether to re-check a Java by its path and mtime, and both stay the same when the link moves to a new minor release. The settings page can then show the old minor version. Hashing the resolved path in Prism would fix that, if you think that's worth doing upstream.
-- Native libraries (the other half of the issue) aren't covered here.
-
-I wrote this with Claude Code (Claude Opus 5.5), had it reviewed by Codex (GPT-6.1-sol), and reviewed and tested it myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Assisted-by: Codex CLI (GPT-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578739
-base-commit: a0e5e417566f03411e3fbe68d31783d63f10fb00
+ pkgs/by-name/pr/prismlauncher/package.nix | 45 ++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+index 3a4f6442374e..ba884846c778 100644
+--- a/pkgs/by-name/pr/prismlauncher/package.nix
++++ b/pkgs/by-name/pr/prismlauncher/package.nix
+@@ -1,6 +1,7 @@
+ {
+   addDriverRunpath,
+   alsa-lib,
++  coreutils,
+   flite,
+   gamemode,
+   glfw3-minecraft,
+@@ -21,6 +22,7 @@
+   libxkbcommon,
+   libxrandr,
+   libxxf86vm,
++  makeShellWrapper,
+   openal,
+   pciutils,
+   pipewire,
+@@ -57,8 +59,46 @@ assert lib.assertMsg (
+ 
+ let
+   prismlauncher' = prismlauncher-unwrapped.override { inherit msaClientID; };
++
++  # Prism saves the path of each Java it detects, so give it links that outlive
++  # the store paths they point to. They are repointed on every launch. Entries
++  # without a derivation version to name a link after are passed through as-is.
++  jdkLinkName =
++    jdk:
++    let
++      major = builtins.match "([0-9]+).*" (lib.getVersion jdk);
++    in
++    if lib.isDerivation jdk && major != null then "${lib.getName jdk}-${lib.head major}" else null;
++
++  linkJdks = ''
++    jdkDir="''${XDG_DATA_HOME:-$HOME/.local/share}/PrismLauncher/nix-jdks"
++    ${coreutils}/bin/mkdir -p "$jdkDir" 2>/dev/null || true
++  ''
++  + lib.concatMapStrings (
++    jdk:
++    let
++      name = jdkLinkName jdk;
++    in
++    ''
++      jdk=${lib.escapeShellArg (toString jdk)}
++    ''
++    + lib.optionalString (name != null) ''
++      ${coreutils}/bin/ln -sfT "$jdk" "$jdkDir/${name}" 2>/dev/null && jdk="$jdkDir/${name}"
++    ''
++    + ''
++      PRISMLAUNCHER_JAVA_PATHS="$jdk/bin/java''${PRISMLAUNCHER_JAVA_PATHS:+:$PRISMLAUNCHER_JAVA_PATHS}"
++    ''
++  ) (lib.reverseList jdks)
++  + ''
++    export PRISMLAUNCHER_JAVA_PATHS
++    unset jdkDir jdk
++  '';
+ in
+ 
++assert lib.assertMsg (lib.allUnique (
++  lib.remove null (map jdkLinkName jdks)
++)) "prismlauncher: each of jdks needs a distinct name and major version";
++
+ symlinkJoin {
+   pname = "prismlauncher";
+   inherit (prismlauncher') version;
+@@ -67,6 +107,7 @@ symlinkJoin {
+ 
+   nativeBuildInputs = [
+     kdePackages.wrapQtAppsHook
++    makeShellWrapper
+     wrapGAppsHook3
+   ];
+ 
+@@ -82,6 +123,9 @@ symlinkJoin {
+     gappsWrapperArgsHook
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+ 
++    # --run needs the shell wrapper, hence makeShellWrapper
++    qtWrapperArgs+=(--run ${lib.escapeShellArg linkJdks})
++
+     wrapQtAppsHook
+   '';
+ 
+@@ -128,7 +172,6 @@ symlinkJoin {
+     in
+     [
+       "--set NIX_LAUNCHER_WRAPPER ${placeholder "out"}/bin/prismlauncher"
+-      "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
