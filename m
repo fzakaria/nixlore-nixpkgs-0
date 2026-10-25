@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coffeescript: 2.7.0 -> 2.7.1
-Date: Sun, 25 Oct 2026 22:22:30 +0000
-Message-ID: <578999.patch.c31da07237de@nixpkgs.nixlore.dev>
-In-Reply-To: <578999@nixpkgs.nixlore.dev>
-References: <578999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Immich public proxy 4.1.1
+Date: Sun, 25 Oct 2026 22:22:46 +0000
+Message-ID: <578998.r5645652151@nixpkgs.nixlore.dev>
+In-Reply-To: <578998@nixpkgs.nixlore.dev>
+References: <578998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578999/commits/c31da07237de8e4aa5e7e391da7053e5314c7f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578998#pullrequestreview-5645652151
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coffeescript/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/co/coffeescript/package.nix b/pkgs/by-name/co/coffeescript/package.nix
-index 9cf6b39511d7..c87036aed5ac 100644
---- a/pkgs/by-name/co/coffeescript/package.nix
-+++ b/pkgs/by-name/co/coffeescript/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "coffeescript";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "jashkenas";
-     repo = "coffeescript";
-     tag = version;
--    hash = "sha256-vr46LKICX61rFPCkZ3G+8gJykg+MO43YRJnZGM3RoY0=";
-+    hash = "sha256-zcNSUDbieY3dhbSyw5SZCxvBp0o0qPJ/ISzKnZvlNwA=";
-   };
- 
--  npmDepsHash = "sha256-mCm31OwI3wjq8taKRQuEj4+IWVZO9Z5KuIDBf39lYoQ=";
-+  npmDepsHash = "sha256-qOsCR+/amR80c+6QlUXK645dDQHHc2LKrYEeFC+Yc48=";
- 
-   env = {
-     PUPPETEER_SKIP_DOWNLOAD = true;
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
