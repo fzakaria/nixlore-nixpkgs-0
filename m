@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.77 -> 3.24.79
-Date: Sun, 25 Oct 2026 08:56:01 +0000
-Message-ID: <578295.c6395648899@nixpkgs.nixlore.dev>
-In-Reply-To: <578295@nixpkgs.nixlore.dev>
-References: <578295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-09-13 -> 0-unstable-2026-10-20
+Date: Sun, 25 Oct 2026 09:00:11 +0000
+Message-ID: <578294.c6395685136@nixpkgs.nixlore.dev>
+In-Reply-To: <578294@nixpkgs.nixlore.dev>
+References: <578294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578295#issuecomment-6395648899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578294#issuecomment-6395685136
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 578295`
-Commit: [`34c379996190fc2de644eb6e35138eea9714efea`](https://github.com/NixOS/nixpkgs/commit/34c379996190fc2de644eb6e35138eea9714efea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34c379996190fc2de644eb6e35138eea9714efea..pull/578295/head))
-Merge: [`5c331cc81ab519fb766f4ce0e6d7723556c77de1`](https://github.com/NixOS/nixpkgs/commit/5c331cc81ab519fb766f4ce0e6d7723556c77de1)
+Command: `nixpkgs-review pr 578294`
+Commit: [`3159e309af75337ef453dc23b8a814dac441f372`](https://github.com/NixOS/nixpkgs/commit/3159e309af75337ef453dc23b8a814dac441f372) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3159e309af75337ef453dc23b8a814dac441f372..pull/578294/head))
+Merge: [`5615a20a72cddf104290bb478c2d4576b1244501`](https://github.com/NixOS/nixpkgs/commit/5615a20a72cddf104290bb478c2d4576b1244501)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40177814091/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40177862309/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/qr8igkajzv3ls71qx4zbxx8wwhn71vkf-vscode-extension-DanielSanMedium-dscodegpt-3.24.79
+  /nix/store/qg4by3glr4mnm18kmvcj3ykgmas24b0w-gokrazy-0-unstable-2026-10-20
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/sm1n1sgywg1p80q6fwz1j7b3lmm6dq37-vscode-extension-DanielSanMedium-dscodegpt-3.24.79
+  /nix/store/wrvbp29k5w0d02ijnh51msr0zvfn5yv6-gokrazy-0-unstable-2026-10-20
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3yrajic3d7rk6ykmphg9298d1aa3kky1-vscode-extension-DanielSanMedium-dscodegpt-3.24.79
+  /nix/store/xs3vvbscmx2pzb741xk2r1y87ppm5dic-gokrazy-0-unstable-2026-10-20
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.danielsanmedium.dscodegpt
+- gokrazy
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.danielsanmedium.dscodegpt
+- gokrazy
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.danielsanmedium.dscodegpt
+- gokrazy
