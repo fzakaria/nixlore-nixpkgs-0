@@ -1,27 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
-Date: Sun, 25 Oct 2026 15:19:13 +0000
-Message-ID: <578499.rc4371319296@nixpkgs.nixlore.dev>
-In-Reply-To: <578499.rc4371284884@nixpkgs.nixlore.dev>
-References: <578499@nixpkgs.nixlore.dev> <578499.rc4371284884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: do not skip packages with excluded transitive imports
+Date: Sun, 25 Oct 2026 15:19:35 +0000
+Message-ID: <578530.rc4371320300@nixpkgs.nixlore.dev>
+In-Reply-To: <578530.rc4371136826@nixpkgs.nixlore.dev>
+References: <578530@nixpkgs.nixlore.dev> <578530.rc4371136826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4371319296
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578530#discussion_r4371320300
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
-> @@ -31,6 +31,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
->    nativeCheckInputs = with python3Packages; [
->      pytestCheckHook
-> +    pytest-asyncio
-> +  ];
-> +
-> +  disabledTests = [
-> +    "test_console_script_nonexistent_repository_exits_with_one_line_error"
-> +    "test_git_add_nonexistent_file_is_git_error"
+> diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
+> @@ -18,13 +18,22 @@ buildGoModule (finalAttrs: {
+>  
+>    vendorHash = "sha256-1fngQuwYGKGJXValuOfpN6MGBYmc99ljrU4Zhd/xUD8=";
+>  
+> +  # `github.com/aquasecurity/trivy` 0.74 uses the Go 1.26 API of `encoding/json/v2`.
 
-Will do, as soon as I am back on my laptop!
+i deduped them and expanded on these in the comment now
