@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.5.1 -> 3.5.2
-Date: Sun, 25 Oct 2026 21:12:51 +0000
-Message-ID: <578807.merged.1792962771@nixpkgs.nixlore.dev>
-In-Reply-To: <578807@nixpkgs.nixlore.dev>
-References: <578807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adalanche: 2024.1.11 -> 1014
+Date: Sun, 25 Oct 2026 21:12:52 +0000
+Message-ID: <578919.c6403357689@nixpkgs.nixlore.dev>
+In-Reply-To: <578919@nixpkgs.nixlore.dev>
+References: <578919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578919#issuecomment-6403357689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 49411eae8be0b2d1be76320ed52e598627c99ead.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578919`
+Commit: `b895e54a0aa2153322fbb38e7911d95aca4c1b18`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- adalanche
