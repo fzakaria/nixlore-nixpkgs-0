@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon-buggy: add starryreverie to maintainer list
-Date: Sun, 25 Oct 2026 01:45:36 +0000
-Message-ID: <577287.c6392096848@nixpkgs.nixlore.dev>
-In-Reply-To: <577287@nixpkgs.nixlore.dev>
-References: <577287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
+Date: Sun, 25 Oct 2026 02:45:37 +0000
+Message-ID: <577368.closed.1792896337@nixpkgs.nixlore.dev>
+In-Reply-To: <577368@nixpkgs.nixlore.dev>
+References: <577368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577287#issuecomment-6392096848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #578597
+Closed without merging.
