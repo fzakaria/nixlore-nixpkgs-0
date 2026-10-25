@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lug-helper: 4.14 -> 4.17
-Date: Fri, 23 Oct 2026 13:28:10 +0000
-Message-ID: <549699.r5628897689@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 04:06:26 +0000
+Message-ID: <549699.c6393258790@nixpkgs.nixlore.dev>
 In-Reply-To: <549699@nixpkgs.nixlore.dev>
 References: <549699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549699#pullrequestreview-5628897689
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549699#issuecomment-6393258790
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
