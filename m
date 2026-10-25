@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: use cacert bundle instead of vendored CA bundle
-Date: Sun, 25 Oct 2026 04:33:41 +0000
-Message-ID: <578545.merged.1792902821@nixpkgs.nixlore.dev>
-In-Reply-To: <578545@nixpkgs.nixlore.dev>
-References: <578545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.5.14 -> 0.5.15
+Date: Sun, 25 Oct 2026 05:20:46 +0000
+Message-ID: <578426.c6393859827@nixpkgs.nixlore.dev>
+In-Reply-To: <578426@nixpkgs.nixlore.dev>
+References: <578426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578545
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578426#issuecomment-6393859827
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b985a1440536a2685edf8f777f97b018584d0f32.
+This is worth a merging ASAP since it addresses a security flaw at password authentication, see https://github.com/yggdrasil-network/yggdrasil-go/pull/1386
