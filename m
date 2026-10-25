@@ -1,53 +1,75 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "ooonea" <35407790+ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: patch script interpreters before userspace builds
-Date: Sun, 25 Oct 2026 09:27:25 +0000
-Message-ID: <578710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: patch script interpreters before userspace builds
+Date: Sun, 25 Oct 2026 09:27:26 +0000
+Message-ID: <578710.patch.464c449ffd37@nixpkgs.nixlore.dev>
+In-Reply-To: <578710@nixpkgs.nixlore.dev>
+References: <578710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578710/commits/464c449ffd37e04465fb291c5aaeeb0f073530ff
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS runs `scripts/zfs-tests.sh -c` during the userspace build to prepare the test command links. Its `/usr/bin/env bash` interpreter is not available in the build sandbox, so the command fails with exit 126, which Make ignores. Run `patchShebangs scripts` before the userspace build, as the kernel-module build already does.
+The scripts makefile invokes zfs-tests.sh to prepare its constrained command
+path during the build. Its /usr/bin/env shebang is unavailable in the build
+sandbox, and Make ignores the resulting error. Prepare script interpreters
+for userspace builds as already done for the kernel module.
 
-Built ZFS 2.4.4 on x86_64-linux before and after the change. Both generator invocations fail before the change and succeed afterwards; the package build and install checks pass. No ZFS source code changes are involved.
+Several of these scripts are also installed, including zfs_prepare_disk,
+which zpool runs. Patching them for the build platform would leave
+build-platform bash in cross-compiled outputs, and fixup does not re-patch
+interpreters that already point into the store. Re-patch the installed
+scripts for the host in postFixup, with bash available as a host input.
 
-Prepared with OpenAI Codex (GPT-6).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578710
-base-commit: f8cd2added4a9d8062c25639a9c6fbb838e4a462
+ pkgs/os-specific/linux/zfs/generic.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index f5ac85472a36..24bf03b6da0e 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -14,6 +14,7 @@ let
+       configFile ? "all",
+ 
+       # Userspace dependencies
++      bashNonInteractive,
+       zlib,
+       libuuid,
+       python3,
+@@ -111,6 +112,8 @@ let
+             --replace-fail '"/usr/bin/env", "mount"'  '"${util-linux}/bin/mount", "-n"'
+         ''
+         + optionalString buildUser ''
++          # zfs-tests.sh runs during the build; postFixup re-patches the installed copies for the host
++          patchShebangs --build scripts
+           substituteInPlace ./lib/libshare/os/linux/nfs.c --replace-fail "/usr/sbin/exportfs" "${
+             # We don't *need* python support, but we set it like this to minimize closure size:
+             # If it's disabled by default, no need to enable it, even if we have python enabled
+@@ -180,9 +183,10 @@ let
+           attr
+           libtirpc
+           pam
++          bashNonInteractive
++          openssl
++          curl
+         ]
+-        ++ optional buildUser openssl
+-        ++ optional buildUser curl
+         ++ optional (buildUser && enablePython) python3;
+ 
+       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
+@@ -290,6 +294,9 @@ let
+           for i in $out/libexec/zfs/zpool.d/*; do
+             sed -i '2i${path}' $i
+           done
++        ''
++        + optionalString buildUser ''
++          patchShebangs --update --host $out/share/zfs $out/libexec/zfs
+         '';
+ 
+       outputs = [
