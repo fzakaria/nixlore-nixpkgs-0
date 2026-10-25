@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.(dc|legacy)_580: 580.178.04 -> 580.196.07
-Date: Sun, 25 Oct 2026 08:54:05 +0000
-Message-ID: <577854.merged.1792918445@nixpkgs.nixlore.dev>
-In-Reply-To: <577854@nixpkgs.nixlore.dev>
-References: <577854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/test-driver: handle QEMU not connecting on initial startup better
+Date: Sun, 25 Oct 2026 08:59:10 +0000
+Message-ID: <577715.closed.1792918750@nixpkgs.nixlore.dev>
+In-Reply-To: <577715@nixpkgs.nixlore.dev>
+References: <577715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577854
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577715
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6138051f2cc409236b9b0d60e9d3d76b2b830ff.
+Closed without merging.
