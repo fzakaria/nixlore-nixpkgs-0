@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton-kernels: init at 3.8.0
-Date: Sun, 25 Oct 2026 11:20:38 +0000
-Message-ID: <577204.r5642898908@nixpkgs.nixlore.dev>
-In-Reply-To: <577204@nixpkgs.nixlore.dev>
-References: <577204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop lufia
+Date: Sun, 25 Oct 2026 11:26:47 +0000
+Message-ID: <577066.merged.1792927607@nixpkgs.nixlore.dev>
+In-Reply-To: <577066@nixpkgs.nixlore.dev>
+References: <577066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577204#pullrequestreview-5642898908
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577066
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 2037be194d1cf10409f8ffdf04c5728994ea42fd.
