@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium-hsts-preload-list: 157.0.8103.0 -> 158.0.8122.1
-Date: Sun, 25 Oct 2026 02:55:44 +0000
-Message-ID: <578609.patch.cf9225d3b233@nixpkgs.nixlore.dev>
-In-Reply-To: <578609@nixpkgs.nixlore.dev>
-References: <578609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfding: 1.14.0 -> 1.14.1
+Date: Sun, 25 Oct 2026 02:56:34 +0000
+Message-ID: <578610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578609/commits/cf9225d3b2336875ea5deec4e367f9ee4c8ed5d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578610
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chromium-hsts-preload-list/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://codeberg.org/mrmn/PdfDing/compare/v1.14.0...v1.14.1
+Changelog: https://codeberg.org/mrmn/PdfDing/releases/tag/v1.14.1
 
-diff --git a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-index 6227940c0447..725ab40e2b67 100644
---- a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-+++ b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "chromium-hsts-preload-list";
--  version = "157.0.8103.0";
-+  version = "158.0.8122.1";
- 
-   src = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${finalAttrs.version}/net/http/transport_security_state_static.json";
--    hash = "sha256-dAWXn+MIDXM9ouPIb+bLQqAAvW+pyg+WYXIb/1D93WI=";
-+    hash = "sha256-0TIQfK2Ocd8F45sEKiOEPqHrpkj4IG9Cq1ngcOLSSGw=";
-   };
- 
-   dontUnpack = true;
+1.14.0 is a huge breaking change which should not be backported. So this pr can't be backported to stable either.
+https://github.com/NixOS/nixpkgs/pull/559860
+https://codeberg.org/mrmn/PdfDing/releases/tag/v1.14.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578610
+base-commit: f0489e5fa048684154d3da923ae3776e4113a923
