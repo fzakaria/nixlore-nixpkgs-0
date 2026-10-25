@@ -1,22 +1,18 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terracotta: fix compatibility with EasyTier 2.7.0
+Subject: [PATCH 0/1] python3Packages.vl-convert-python: fix system libs
 Date: Sun, 25 Oct 2026 15:05:43 +0000
-Message-ID: <578847@nixpkgs.nixlore.dev>
+Message-ID: <578848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578847
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578848
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue (chinese): https://github.com/burningtnt/Terracotta/issues/141#issuecomment-6347211895
+Follow up on https://github.com/NixOS/nixpkgs/pull/537108 by supplying the system SQLite library required at link time.
 
-> Terracotta has a compatibility issue with EasyTier v2.7.0: launching EasyTier with CLI arguments causes dynamic port forwarding to be rejected due to its read-only configuration policy.
-> - Terracotta [launches EasyTier using only CLI arguments, then dynamically adds port forwarding rules via `port-forward add`](https://github.com/burningtnt/Terracotta/blob/295df0ef162363f1ed9c272cb0d0a0bbfe6267fa/src/easytier/executable_impl.rs).
-> - EasyTier registers CLI-only instances as [`STATIC_CONFIG`](https://github.com/EasyTier/EasyTier/blob/v2.7.0/easytier/src/core.rs#L1643), which includes the [`READ_ONLY`](https://github.com/EasyTier/EasyTier/blob/v2.7.0/easytier-core/src/instance/manager.rs#L150) permission.
-> - As a result, dynamic configuration changes are rejected with the error [`configuration file is read-only`](https://github.com/EasyTier/EasyTier/blob/v2.7.0/easytier-core/src/management/instance_rpc/mod.rs#L235).
-> I've tested a working local patch that generates a writable TOML configuration file for each session, launches EasyTier with `--config-file`, and removes the file on exit.
+Assisted-by: Pi (gpt-6.1-sol)
 
 ## Things done
 
@@ -51,5 +47,5 @@ Upstream issue (chinese): https://github.com/burningtnt/Terracotta/issues/141#is
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578847
-base-commit: 8e87351979ee0b72041974f2a6d8d70a77351ed7
+GitHub: https://github.com/NixOS/nixpkgs/pull/578848
+base-commit: a1090000120c39ae020cac96bc5bec42ef9459b0
