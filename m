@@ -1,29 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual-image: 0.14.1 -> 0.14.2
-Date: Sun, 25 Oct 2026 23:18:10 +0000
-Message-ID: <578757.c6404785566@nixpkgs.nixlore.dev>
-In-Reply-To: <578757@nixpkgs.nixlore.dev>
-References: <578757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hyprland-schema: 0.7.1 -> 0.7.2
+Date: Sun, 25 Oct 2026 23:35:06 +0000
+Message-ID: <578713.c6404954654@nixpkgs.nixlore.dev>
+In-Reply-To: <578713@nixpkgs.nixlore.dev>
+References: <578713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578757#issuecomment-6404785566
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578713#issuecomment-6404954654
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 578713`
+Commit: [`3ec76c5dc8354e8607b6817d2e108d4cff3c102e`](https://github.com/NixOS/nixpkgs/commit/3ec76c5dc8354e8607b6817d2e108d4cff3c102e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ec76c5dc8354e8607b6817d2e108d4cff3c102e..pull/578713/head))
+Merge: [`7a47c0a4c14992d9aa7ee9936c1e64f17bed0cd9`](https://github.com/NixOS/nixpkgs/commit/7a47c0a4c14992d9aa7ee9936c1e64f17bed0cd9)
+
+Triggered by @sophronesis (13190573)
+Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/40245184781/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- hyprmod
+- python313Packages.hyprland-schema
+- python313Packages.hyprland-state
+- python314Packages.hyprland-schema
+- python314Packages.hyprland-state
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- hyprmod
+- python313Packages.hyprland-schema
+- python313Packages.hyprland-state
+- python314Packages.hyprland-schema
+- python314Packages.hyprland-state
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
