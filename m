@@ -1,28 +1,28 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] mautrix-twitter: init at 26.09
-Date: Sun, 25 Oct 2026 23:27:07 +0000
-Message-ID: <579016.patch.ac9f59dd519d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] mautrix-zulip: init at 25.11
+Date: Sun, 25 Oct 2026 23:27:08 +0000
+Message-ID: <579016.patch.82b6662e729e@nixpkgs.nixlore.dev>
 In-Reply-To: <579016@nixpkgs.nixlore.dev>
 References: <579016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/ac9f59dd519d32980357c606eb21513001097192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/82b6662e729e75e627306dd17a026a67930543b7
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-twitter/package.nix | 82 +++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-twitter/package.nix
+ pkgs/by-name/ma/mautrix-zulip/package.nix | 83 +++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-zulip/package.nix
 
-diff --git a/pkgs/by-name/ma/mautrix-twitter/package.nix b/pkgs/by-name/ma/mautrix-twitter/package.nix
+diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
 new file mode 100644
-index 000000000000..043a9fb19141
+index 000000000000..c329db293317
 --- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-twitter/package.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
 +  stdenv,
@@ -43,20 +43,21 @@ index 000000000000..043a9fb19141
 +  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
 +in
 +buildGoModule (finalAttrs: {
-+  pname = "mautrix-twitter";
-+  version = "26.09";
++  pname = "mautrix-zulip";
++  version = "25.11";
 +  tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
 +
 +  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mautrix";
-+    repo = "twitter";
++    repo = "zulip";
 +    tag = finalAttrs.tag;
-+    hash = "sha256-reUzyhigVZM9IqYGHMOTdTT0UTD9oAEJkeqUFvGmGvM=";
++    hash = "sha256-+rfRjX3zyyJ9vaDvp7Q7VfYFBZCXwpaXHDxtsf68e50=";
 +  };
 +
-+  vendorHash = "sha256-tePfW71Rd1krac2+UQK7JhyyKqkyAGyMkXh1knvtZUM=";
++  vendorHash = "sha256-dovZPG4W3BSGpDPk8ni3M/HqwC1R7fpS/bjhxc8MpFs=";
 +
 +  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
 +
@@ -81,9 +82,9 @@ index 000000000000..043a9fb19141
 +    export CGO_LDFLAGS="${cppStdLib}"
 +  '');
 +
-+  # currently failing upstream
++  # fails without specific test data
 +  checkFlags = [
-+    "-skip=^TestRunXChatInboxCatchupDoesNotAdvancePastBlockedGap$"
++    "-skip=^TestGetEventsEventQueueResponse$"
 +  ];
 +
 +  postCheck = ''
@@ -96,12 +97,12 @@ index 000000000000..043a9fb19141
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/mautrix/twitter";
-+    description = "Matrix-Twitter DM puppeting bridge";
++    homepage = "https://github.com/mautrix/zulip";
++    description = "Matrix-Zulip Messaging DM puppeting bridge";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [
 +      logn
 +    ];
-+    mainProgram = "mautrix-twitter";
++    mainProgram = "mautrix-zulip";
 +  };
 +})
