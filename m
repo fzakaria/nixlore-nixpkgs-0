@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pybind11_3_0: init at 3.0.4
-Date: Sun, 25 Oct 2026 14:28:21 +0000
-Message-ID: <578385.c6398877252@nixpkgs.nixlore.dev>
-In-Reply-To: <578385@nixpkgs.nixlore.dev>
-References: <578385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: minor cleanup
+Date: Sun, 25 Oct 2026 14:33:38 +0000
+Message-ID: <578328.rc4371187411@nixpkgs.nixlore.dev>
+In-Reply-To: <578328.patch.0cc783d1c10c@nixpkgs.nixlore.dev>
+References: <578328@nixpkgs.nixlore.dev> <578328.patch.0cc783d1c10c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578385#issuecomment-6398877252
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578328#discussion_r4371187411
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, it asked for it to be a separate commit. It could have very well gone in to the same PR.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+
+If you remove the empty `patches = [];` you need to remove or modify this line, I think.
