@@ -1,27 +1,30 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
-Date: Sun, 25 Oct 2026 20:41:38 +0000
-Message-ID: <578539.rc4372324420@nixpkgs.nixlore.dev>
-In-Reply-To: <578539.patch.4029bcf93343@nixpkgs.nixlore.dev>
-References: <578539@nixpkgs.nixlore.dev> <578539.patch.4029bcf93343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: 3.6.0 -> 3.7.0
+Date: Sun, 25 Oct 2026 20:44:34 +0000
+Message-ID: <578399.c6403019014@nixpkgs.nixlore.dev>
+In-Reply-To: <578399@nixpkgs.nixlore.dev>
+References: <578399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4372324420
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578399#issuecomment-6403019014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
-> @@ -182,6 +174,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +    # These unqualified calls also find the other ipc::*::put overloads through
-> +    # the friend declarations on ipc::handle, which GCC rejects as ambiguous in
-> +    # C++20 mode, breaking any host code that includes <sycl/sycl.hpp>.
-> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_event.hpp \
-> +      --replace-fail 'return put(IpcHandle, Ctx);' 'return ipc::event::put(IpcHandle, Ctx);'
-> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_physical_memory.hpp \
-> +      --replace-fail 'return put(ipc_handle, Ctx);' 'return ipc::physical_memory::put(ipc_handle, Ctx);'
+@Compile-Time wants to merge this PR.
 
-This sounds like a bug upstream, is there an issue we could link here?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Compile-Time is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Compile-Time is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
