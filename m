@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gimagereader-qt: 3.4.3 -> 3.4.4
-Date: Sun, 25 Oct 2026 21:23:09 +0000
-Message-ID: <578985.patch.ac1e94e1d664@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gimagereader: fix build
+Date: Sun, 25 Oct 2026 21:23:10 +0000
+Message-ID: <578985.patch.67bf71f0ee06@nixpkgs.nixlore.dev>
 In-Reply-To: <578985@nixpkgs.nixlore.dev>
 References: <578985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578985/commits/ac1e94e1d664d1947c9cf872a546ac556021de54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578985/commits/67bf71f0ee068cf0cc72aa0839a0151f5b7b9faa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gimagereader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gimagereader/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gimagereader/package.nix b/pkgs/by-name/gi/gimagereader/package.nix
-index ecc2d0281bf2..8e4b916adfd6 100644
+index 8e4b916adfd6..ec3e460a515b 100644
 --- a/pkgs/by-name/gi/gimagereader/package.nix
 +++ b/pkgs/by-name/gi/gimagereader/package.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gimagereader";
--  version = "3.4.3";
-+  version = "3.4.4";
+@@ -9,7 +9,7 @@
+   podofo,
+   libjpeg,
+   djvulibre,
+-  libxmlxx3,
++  libxmlxx5,
+   libzip,
+   tesseract,
+   intltool,
+@@ -19,6 +19,7 @@
+   python3,
+   doxygen,
+   enchant,
++  writableTmpDirAsHomeHook,
  
-   src = fetchFromGitHub {
-     owner = "manisandro";
-     repo = "gImageReader";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-sNAQfTJYL5um65UmCyzIH/0qkF3lF7CnrVQ+dLfYf2Q=";
-+    sha256 = "sha256-wSw7Y+JVFmDfqqUYO+gR76958Ij5BpKJxToVhCbJkME=";
-   };
+   # Gtk deps
+   # upstream gImagereader supports Qt too
+@@ -58,11 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+     enchant
+     gobject-introspection
+     wrapGAppsHook3
++    writableTmpDirAsHomeHook
+   ]
+   ++ lib.optionals withQt6 [ qt6Packages.wrapQtAppsHook ];
  
-   nativeBuildInputs = [
+   buildInputs = [
+-    libxmlxx3
++    libxmlxx5
+     libzip
+     libuuid
+     sane-backends
