@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kodi: use cacert bundle instead of vendored CA bundle
-Date: Sun, 25 Oct 2026 11:52:56 +0000
-Message-ID: <578767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: use cacert bundle instead of vendored CA bundle
+Date: Sun, 25 Oct 2026 11:52:57 +0000
+Message-ID: <578767.patch.c8557c21ff16@nixpkgs.nixlore.dev>
+In-Reply-To: <578767@nixpkgs.nixlore.dev>
+References: <578767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578767/commits/c8557c21ff168aefeee3614b634eaace5665cd9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578592.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5) with patchix
+(cherry picked from commit 2b52806987c47837c0bd90ffba4a088d3d8b3d31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578767
-base-commit: 3ea16152199721889ec1b3e9ab1503dbadc583ef
+ pkgs/applications/video/kodi/unwrapped.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 7f21512e4bba..33a1c1cdb210 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -75,6 +75,7 @@
+   libcrossguid,
+   libmicrohttpd,
+   bluez,
++  cacert,
+   doxygen,
+   giflib,
+   glib,
+@@ -505,6 +506,9 @@ stdenv.mkDerivation (
+ 
+       substituteInPlace $out/share/xsessions/kodi.desktop \
+         --replace kodi-standalone $out/bin/kodi-standalone
++
++      rm $out/share/kodi/system/certs/cacert.pem
++      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/kodi/system/certs/cacert.pem
+     '';
+ 
+     doInstallCheck = true;
