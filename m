@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geos: enable strictDeps, enable structuredAttrs
-Date: Sun, 25 Oct 2026 17:20:55 +0000
-Message-ID: <572954.merged.1792948855@nixpkgs.nixlore.dev>
-In-Reply-To: <572954@nixpkgs.nixlore.dev>
-References: <572954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/affine-server: init
+Date: Sun, 25 Oct 2026 21:58:37 +0000
+Message-ID: <573013.r5645538677@nixpkgs.nixlore.dev>
+In-Reply-To: <573013@nixpkgs.nixlore.dev>
+References: <573013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572954
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573013#pullrequestreview-5645538677
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca9ffc4c51f52a9d35c9d5d941d91e06a7af5057.
+Approved.
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
