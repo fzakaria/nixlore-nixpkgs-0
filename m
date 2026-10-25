@@ -1,73 +1,51 @@
-From: "loner" <2788892716@qq.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ironbar: add module
-Date: Sun, 25 Oct 2026 16:45:21 +0000
-Message-ID: <578887.patch.aac46f29fb21@nixpkgs.nixlore.dev>
-In-Reply-To: <578887@nixpkgs.nixlore.dev>
-References: <578887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wassima: 2.1.4 -> 2.1.5
+Date: Sun, 25 Oct 2026 16:45:55 +0000
+Message-ID: <578888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578887/commits/aac46f29fb21f25c4ce913293891df46a73c6dc7
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578888
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/programs/wayland/ironbar.nix | 35 ++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 nixos/modules/programs/wayland/ironbar.nix
+Diff: https://github.com/jawah/wassima/compare/2.1.4...2.1.5
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b1210c44ce34..a3d700f9eb1f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -370,6 +370,7 @@
-   ./programs/wayland/gtklock.nix
-   ./programs/wayland/hyprland.nix
-   ./programs/wayland/hyprlock.nix
-+  ./programs/wayland/ironbar.nix
-   ./programs/wayland/kanshi.nix
-   ./programs/wayland/labwc.nix
-   ./programs/wayland/mango.nix
-diff --git a/nixos/modules/programs/wayland/ironbar.nix b/nixos/modules/programs/wayland/ironbar.nix
-new file mode 100644
-index 000000000000..a0e01b51af27
---- /dev/null
-+++ b/nixos/modules/programs/wayland/ironbar.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+let
-+  cfg = config.programs.ironbar;
-+in
-+{
-+  options.programs.ironbar = {
-+    enable = lib.mkEnableOption "ironbar, a customizable gtk-layer-shell wlroots/sway bar written in Rust";
-+
-+    package = lib.mkPackageOption pkgs "ironbar" { };
-+
-+    systemd.target = lib.mkOption {
-+      type = lib.types.str;
-+      description = ''
-+        The systemd target that will automatically start the Ironbar service.
-+      '';
-+      default = "graphical-session.target";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd = {
-+      packages = [ cfg.package ];
-+      user.services.ironbar.wantedBy = [ cfg.systemd.target ];
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ lonerOrz ];
-+}
+Changelog: https://github.com/jawah/wassima/blob/2.1.5/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578888
+base-commit: aef263e05a8548ad549eef05763380a616a849f4
