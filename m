@@ -1,52 +1,96 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-linkedin: init at 26.09
-Date: Sun, 25 Oct 2026 20:52:54 +0000
-Message-ID: <578974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-linkedin: init at 26.09
+Date: Sun, 25 Oct 2026 20:52:55 +0000
+Message-ID: <578974.patch.32cb9f768db0@nixpkgs.nixlore.dev>
+In-Reply-To: <578974@nixpkgs.nixlore.dev>
+References: <578974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578974/commits/32cb9f768db02152048da58e69f6024efedecd50
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mautrix-linkedin is a Matrix-LinkedIn Messaging bridge. It is one of the many Matrix bridges in the [mautrix](https://docs.mau.fi/bridges/) project.
-[GitHub](https://github.com/mautrix/linkedin)
-
-Implementation based on `pkgs.mautrix-signal`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578974
-base-commit: b3073a95137e0ac37427854ac99322f4da0a74ec
+ pkgs/by-name/ma/mautrix-linkedin/package.nix | 71 ++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-linkedin/package.nix
+
+diff --git a/pkgs/by-name/ma/mautrix-linkedin/package.nix b/pkgs/by-name/ma/mautrix-linkedin/package.nix
+new file mode 100644
+index 000000000000..a5a55ed3f1a0
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-linkedin/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  olm,
++  versionCheckHook,
++  # This option enables the use of an experimental pure-Go implementation of
++  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
++  # is not recommended by the mautrix developers, but they are interested in
++  # people trying it out in non-production-critical environments and reporting
++  # any issues they run into.
++  withGoolm ? false,
++}:
++
++let
++  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
++in
++buildGoModule (finalAttrs: {
++  pname = "mautrix-linkedin";
++  version = "26.09";
++  tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "linkedin";
++    tag = finalAttrs.tag;
++    hash = "sha256-tGgxlcDq5BfGOmabukfDqZ88lcCLx4/WXHOYHuSxO04=";
++  };
++
++  vendorHash = "sha256-6WaikDU5tIMdZdBiAqMPOaiG+mmptTi7GFgPMxB/04E=";
++
++  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
++
++  tags = lib.optional withGoolm "goolm";
++  env = lib.optionalAttrs withGoolm {
++    CGO_LDFLAGS = toString [ cppStdLib ];
++  };
++
++  ldflags = [
++    "-X"
++    "main.Tag=${finalAttrs.tag}"
++  ];
++
++  doCheck = true;
++  preCheck = ''
++    # Needed by the tests to be able to find libstdc++
++    export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
++  ''
++  + (lib.optionalString (!withGoolm) ''
++    # When using libolm, the tests need explicit linking to libstdc++
++    export CGO_LDFLAGS="${cppStdLib}"
++  '');
++
++  postCheck = ''
++    unset LD_LIBRARY_PATH
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/mautrix/linkedin";
++    description = "Matrix-LinkedIn Messaging puppeting bridge";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ logn ];
++    mainProgram = "mautrix-linkedin";
++  };
++})
