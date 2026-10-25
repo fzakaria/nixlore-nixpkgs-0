@@ -1,32 +1,16 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich-public-proxy: 3.4.0 -> 4.1.2
-Date: Sun, 25 Oct 2026 23:54:33 +0000
-Message-ID: <579003.c6405145923@nixpkgs.nixlore.dev>
-In-Reply-To: <579003@nixpkgs.nixlore.dev>
-References: <579003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blogr-cli: init at 0.5.1
+Date: Sun, 25 Oct 2026 23:54:36 +0000
+Message-ID: <579017.r5646029018@nixpkgs.nixlore.dev>
+In-Reply-To: <579017@nixpkgs.nixlore.dev>
+References: <579017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579003#issuecomment-6405145923
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579017#pullrequestreview-5646029018
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579003`
-Commit: `43cec18649a3de917f7312cb290ff7d861ba4add`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- immich-public-proxy
+Thank you for contributing to Nixpkgs!
+Please rename your PR to `package-name: init at [version]`, to match the other PRs we have around here, and address the CI failures.
