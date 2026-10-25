@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 2.1.8 -> 2.1.9
-Date: Sun, 25 Oct 2026 05:08:00 +0000
-Message-ID: <578629.patch.4e1d74d149a5@nixpkgs.nixlore.dev>
-In-Reply-To: <578629@nixpkgs.nixlore.dev>
-References: <578629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.14.3 -> 1.14.4
+Date: Sun, 25 Oct 2026 05:08:58 +0000
+Message-ID: <578589.c6393762763@nixpkgs.nixlore.dev>
+In-Reply-To: <578589@nixpkgs.nixlore.dev>
+References: <578589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578629/commits/4e1d74d149a5ae36ebe4dea5fd32fdd871855e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578589#issuecomment-6393762763
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fw/fwupd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index d01fa77188f5..5055113cdc78 100644
---- a/pkgs/by-name/fw/fwupd/package.nix
-+++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -122,7 +122,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "2.1.8";
-+  version = "2.1.9";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     tag = finalAttrs.version;
--    hash = "sha256-96YywlleFv3JRNQ/qy14qJC2ryQZDTHT3kNchtyB0cE=";
-+    hash = "sha256-q1fAAb8uwPBd2kunXX271uTo5vkKeRlaMzKN3kGnCy8=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
