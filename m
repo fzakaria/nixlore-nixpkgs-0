@@ -1,19 +1,31 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccal: drop
-Date: Sun, 25 Oct 2026 19:37:05 +0000
-Message-ID: <578950.r5644903645@nixpkgs.nixlore.dev>
-In-Reply-To: <578950@nixpkgs.nixlore.dev>
-References: <578950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] headscale: 0.29.3 -> 0.29.6
+Date: Sun, 25 Oct 2026 19:37:13 +0000
+Message-ID: <578921.c6402227686@nixpkgs.nixlore.dev>
+In-Reply-To: <578921@nixpkgs.nixlore.dev>
+References: <578921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578950#pullrequestreview-5644903645
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578921#issuecomment-6402227686
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Hasn't seen any upstream activity since 2012, so it's time to go. See: https://web.archive.org/web/20210428031919/http://ccal.chinesebay.com/ccal/ccal.htm.html
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Command: `nixpkgs-review pr 578921 --tests`
+Commit: `ff3d01c89d30c9167e1a07fb95642c67fb23a983`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- headscale.tests.headscale
+
+  ✅ 1 package built:
+
+- headscale
