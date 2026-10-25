@@ -1,15 +1,15 @@
-From: "severen" <severen@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop SShrike
-Date: Sun, 25 Oct 2026 03:11:55 +0000
-Message-ID: <577119.c6392822006@nixpkgs.nixlore.dev>
-In-Reply-To: <577119@nixpkgs.nixlore.dev>
-References: <577119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gedit: 50.0 -> 51.0, enter-tex: 3.49.0 -> 3.51.0
+Date: Sun, 25 Oct 2026 03:18:30 +0000
+Message-ID: <577486.merged.1792898310@nixpkgs.nixlore.dev>
+In-Reply-To: <577486@nixpkgs.nixlore.dev>
+References: <577486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577119#issuecomment-6392822006
-X-GitHub-Login: severen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577486
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I am OK for you to go ahead with this as I unfortunately no longer use Nix nor NixOS.
+Merged into master as d5d38d1ea58e8799a79b01dc1eee2777ba08fb1d.
