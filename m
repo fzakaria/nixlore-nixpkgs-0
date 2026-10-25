@@ -1,15 +1,16 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: 1.2.11 -> 1.2.26
-Date: Fri, 23 Oct 2026 23:20:32 +0000
-Message-ID: <566709.merged.1792797632@nixpkgs.nixlore.dev>
-In-Reply-To: <566709@nixpkgs.nixlore.dev>
-References: <566709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Sun, 25 Oct 2026 13:30:04 +0000
+Message-ID: <566996.c6398258686@nixpkgs.nixlore.dev>
+In-Reply-To: <566996@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566709
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6398258686
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57d679755c794e85148a88f853f6ef86762e2100.
+It seems that installing an application like Battle.net will result in a lot of dependencies errors:
+https://github.com/user-attachments/assets/31463338-2276-4541-894e-b8378b8881ff
