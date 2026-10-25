@@ -1,22 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Novuchuu" <Novuchuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apostrophe: 3.4 -> 3.5
-Date: Sun, 25 Oct 2026 17:34:14 +0000
-Message-ID: <576276.rc4371727792@nixpkgs.nixlore.dev>
-In-Reply-To: <576276.rc4371667912@nixpkgs.nixlore.dev>
-References: <576276@nixpkgs.nixlore.dev> <576276.rc4371667912@nixpkgs.nixlore.dev>
+Subject: Re: samba: enable mDNS by default
+Date: Sun, 25 Oct 2026 18:06:17 +0000
+Message-ID: <576372.c6401231063@nixpkgs.nixlore.dev>
+In-Reply-To: <576372@nixpkgs.nixlore.dev>
+References: <576372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576276#discussion_r4371727792
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576372#issuecomment-6401231063
+X-GitHub-Login: Novuchuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
-> @@ -57,7 +57,7 @@ python312Packages.buildPythonApplication {
->    # Use mathjax from nixpkgs to avoid loading from CDN
->    + ''
->      substituteInPlace apostrophe/preview_converter.py \
-> -      --replace-fail "--mathjax" "--mathjax=file://${mathjax}/lib/node_modules/mathjax/tex-chtml-full.js"
+Not a fix for the default, but in case it’s useful in the meantime you can get mDNS by a small override ^-^
 
-Does it include mathjax from a CDN or…?
+`pkgs.samba.override { enableMDNS = true; }`
+
+I haven’t tested discovery from another machine. Note that i think youd still need services.avahi.enable = true on the host.
