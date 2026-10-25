@@ -1,17 +1,21 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] river-channel: 0.4.1 -> 0.5.2
-Date: Sun, 25 Oct 2026 06:22:07 +0000
-Message-ID: <578344.r5641831909@nixpkgs.nixlore.dev>
-In-Reply-To: <578344@nixpkgs.nixlore.dev>
-References: <578344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.3.1 -> 2.3.2
+Date: Sun, 25 Oct 2026 06:24:47 +0000
+Message-ID: <578529.r5641841350@nixpkgs.nixlore.dev>
+In-Reply-To: <578529@nixpkgs.nixlore.dev>
+References: <578529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578344#pullrequestreview-5641831909
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578529#pullrequestreview-5641841350
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks good, nice zig substitution. The only thing I'd like to see is keeping the wayland-scanner comment. @Atemu requested we insert this to signal that this is a slightly nonstandard build.
+I generally prefer to wait on the update bot, because then I can merge it myself. It tends to be relatively fast in my experience.
+
+But thanks for the update nonetheless!
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
