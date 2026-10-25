@@ -1,50 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtabmap: 0.23.8 -> 0.24.2
-Date: Sun, 25 Oct 2026 20:30:14 +0000
-Message-ID: <578971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtabmap: 0.23.8 -> 0.24.2
+Date: Sun, 25 Oct 2026 20:30:15 +0000
+Message-ID: <578971.patch.162ca9034ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <578971@nixpkgs.nixlore.dev>
+References: <578971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578971/commits/162ca9034ef0d239f507b5460eb0aa40ef12c48e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/introlab/rtabmap/compare/0.23.8...0.24.2
+
 Changelog: https://github.com/introlab/rtabmap/releases/tag/0.24.2
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578971
-base-commit: 8163446e5442fba59e9ba445e626a21e9b32c82a
+ pkgs/by-name/rt/rtabmap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rt/rtabmap/package.nix b/pkgs/by-name/rt/rtabmap/package.nix
+index 53c7095e9208..bf9becb6e105 100644
+--- a/pkgs/by-name/rt/rtabmap/package.nix
++++ b/pkgs/by-name/rt/rtabmap/package.nix
+@@ -41,7 +41,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rtabmap";
+-  version = "0.23.8";
++  version = "0.24.2";
+ 
+   outputs = [
+     "out"
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "introlab";
+     repo = "rtabmap";
+     tag = finalAttrs.version;
+-    hash = "sha256-bVy/C6ZQdY7LmMW3vxxM5PCEtY/hBqrNsIdGcEulagU=";
++    hash = "sha256-ZpW3Dyr0CRsSpX+uW0HPFeh6DNKfkWvaDgzvqa+13iY=";
+   };
+ 
+   postPatch =
