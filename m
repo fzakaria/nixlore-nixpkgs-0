@@ -1,61 +1,24 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-vi-mode: modernize and use stdenvNoCC
-Date: Sun, 25 Oct 2026 01:44:41 +0000
-Message-ID: <578595.patch.dd78a3705257@nixpkgs.nixlore.dev>
-In-Reply-To: <578595@nixpkgs.nixlore.dev>
-References: <578595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] swaylock-effects: add starryreverie to maintainer list, modernize
+Date: Sun, 25 Oct 2026 01:45:19 +0000
+Message-ID: <578596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578595/commits/dd78a3705257a6494a8d3a26e3f40af58e9ea693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578596
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ca7dff4299e16c9140e6594070496833df94482)
----
- pkgs/by-name/zs/zsh-vi-mode/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #577293.
 
-diff --git a/pkgs/by-name/zs/zsh-vi-mode/package.nix b/pkgs/by-name/zs/zsh-vi-mode/package.nix
-index 37575a88b1bc..fd97462ac115 100644
---- a/pkgs/by-name/zs/zsh-vi-mode/package.nix
-+++ b/pkgs/by-name/zs/zsh-vi-mode/package.nix
-@@ -1,20 +1,21 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-vi-mode";
-   version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeffreytse";
-     repo = "zsh-vi-mode";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=";
-   };
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
-   dontBuild = true;
- 
-@@ -24,9 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
-+    description = "Better and friendly vi(vim) mode plugin for ZSH";
-     homepage = "https://github.com/jeffreytse/zsh-vi-mode";
-+    changelog = "https://github.com/jeffreytse/zsh-vi-mode/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    description = "Better and friendly vi(vim) mode plugin for ZSH";
-     maintainers = with lib.maintainers; [
-       kyleondy
-       starryreverie
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578596
+base-commit: 27d5de576cda182b5da9ad9313b039da50fec7e4
