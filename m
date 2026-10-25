@@ -1,33 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.fusepy: fix fuse3 library name
-Date: Sun, 25 Oct 2026 14:53:29 +0000
-Message-ID: <578828.patch.6e9963290cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] nak: migrate to fuse3
+Date: Sun, 25 Oct 2026 14:53:30 +0000
+Message-ID: <578828.patch.a32a822914a1@nixpkgs.nixlore.dev>
 In-Reply-To: <578828@nixpkgs.nixlore.dev>
 References: <578828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578828/commits/6e9963290cecacae345d2f613f305f736807cdc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578828/commits/a32a822914a107d3fd4da00148cccca679b02d1b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fusepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/na/nak/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fusepy/default.nix b/pkgs/development/python-modules/fusepy/default.nix
-index 51691711da24..188ac9a75fff 100644
---- a/pkgs/development/python-modules/fusepy/default.nix
-+++ b/pkgs/development/python-modules/fusepy/default.nix
-@@ -20,8 +20,8 @@ buildPythonPackage (finalAttrs: {
-   # On macOS, users are expected to install macFUSE. This means fusepy should
-   # be able to find libfuse in /usr/local/lib.
-   patchPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    substituteInPlace fuse.py --replace \
--      "find_library('fuse')" "'${lib.getLib pkgs.fuse}/lib/libfuse.so'"
-+    substituteInPlace fuse.py --replace-fail \
-+      "find_library('fuse')" "'${lib.getLib pkgs.fuse3}/lib/libfuse3.so'"
-   '';
+diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
+index b31ef1252a48..3203c6c926f0 100644
+--- a/pkgs/by-name/na/nak/package.nix
++++ b/pkgs/by-name/na/nak/package.nix
+@@ -3,7 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   pkg-config,
+-  fuse,
++  fuse3,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -32,9 +32,12 @@ buildGoModule (finalAttrs: {
+   ];
  
-   build-system = [ setuptools ];
+   buildInputs = [
+-    fuse
++    fuse3
+   ];
+ 
++  tags = [ "fuse3" ];
++  env.CGO_CFLAGS = "-I${lib.getDev fuse3}/include/fuse3";
++
+   # Integration tests fail (requires connection to relays)
+   doCheck = false;
+ 
