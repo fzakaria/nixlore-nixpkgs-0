@@ -1,64 +1,30 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: 1.3.0 -> 1.3.1
-Date: Sun, 25 Oct 2026 02:37:49 +0000
-Message-ID: <578606.patch.121b7749b90f@nixpkgs.nixlore.dev>
-In-Reply-To: <578606@nixpkgs.nixlore.dev>
-References: <578606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: 2.39.0 -> 2.40.0
+Date: Sun, 25 Oct 2026 02:43:46 +0000
+Message-ID: <578601.c6392589957@nixpkgs.nixlore.dev>
+In-Reply-To: <578601@nixpkgs.nixlore.dev>
+References: <578601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578606/commits/121b7749b90f209ebdcd116cefc6d3b126af0523
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578601#issuecomment-6392589957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch from electron_43 to electron_44.
+@andersk wants to merge this PR.
 
-Changelog: https://github.com/Legcord/Legcord/releases/tag/v1.3.1
----
- pkgs/by-name/le/legcord/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: andersk is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 801cd8babeb1..e6a1975437ff 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -6,7 +6,7 @@
-   pnpmConfigHook,
-   pnpm_10,
-   nodejs,
--  electron_43,
-+  electron_44,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -17,17 +17,17 @@
-   nix-update-script,
- }:
- let
--  electron = electron_43;
-+  electron = electron_44;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "legcord";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mjub2OFb5RN4yBwdUk8v6uo/dUeYZ5nELmpPzEFmx2c=";
-+    hash = "sha256-6G/x4k6HYmjWyFo11iqAG7MWminaesIODjgjqgs0VpU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 4;
--    hash = "sha256-xBW7D/3Nz/h7VqLqTiVL9dTjXLdNOqfdIlj66iYwuhM=";
-+    hash = "sha256-o5Ycy2QHY7GefXDBxvg1J1h4if6yp2+DdGNa5yX4EQQ=";
-   };
- 
-   preBuild = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
