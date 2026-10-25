@@ -1,50 +1,46 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cynthion: fix build on aarch64-darwin
-Date: Sun, 25 Oct 2026 03:58:45 +0000
-Message-ID: <578501.c6393197356@nixpkgs.nixlore.dev>
-In-Reply-To: <578501@nixpkgs.nixlore.dev>
-References: <578501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] river-channel: 0.4.1 -> 0.5.2
+Date: Sun, 25 Oct 2026 04:03:33 +0000
+Message-ID: <578344.c6393235277@nixpkgs.nixlore.dev>
+In-Reply-To: <578344@nixpkgs.nixlore.dev>
+References: <578344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578501#issuecomment-6393197356
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578344#issuecomment-6393235277
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Command: `nixpkgs-review pr 578501`
-Commit: [`e4c815eb85bcc29149e4d47da72b45d5f362f8bf`](https://github.com/NixOS/nixpkgs/commit/e4c815eb85bcc29149e4d47da72b45d5f362f8bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4c815eb85bcc29149e4d47da72b45d5f362f8bf..pull/578501/head))
-Merge: [`e8652d114b0af13b59cadf98c32a5e78a78172c3`](https://github.com/NixOS/nixpkgs/commit/e8652d114b0af13b59cadf98c32a5e78a78172c3)
+Command: `nixpkgs-review pr 578344`
+Commit: [`3a903e6e527e0cb258261e66f64f76614581b038`](https://github.com/NixOS/nixpkgs/commit/3a903e6e527e0cb258261e66f64f76614581b038) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a903e6e527e0cb258261e66f64f76614581b038..pull/578344/head))
+Merge: [`2bf4bf73abf0ae1a987317da56a9c96b9a1cafe5`](https://github.com/NixOS/nixpkgs/commit/2bf4bf73abf0ae1a987317da56a9c96b9a1cafe5)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40156988828/attempts/1
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/40159949820/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  :white_check_mark: 3 packages built:
-
-- cynthion
-- python313Packages.cynthion
-- python314Packages.cynthion
+- river-channel
+- rhine
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 2 packages built:
 
-  :white_check_mark: 3 packages built:
-
-- cynthion
-- python313Packages.cynthion
-- python314Packages.cynthion
+- river-channel
+- rhine
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 3 packages built:
-
-- cynthion
-- python313Packages.cynthion
-- python314Packages.cynthion
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
