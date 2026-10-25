@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.151.0 -> 0.152.0
-Date: Sun, 25 Oct 2026 15:06:00 +0000
-Message-ID: <578825.c6399279048@nixpkgs.nixlore.dev>
-In-Reply-To: <578825@nixpkgs.nixlore.dev>
-References: <578825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: fix Darwin build
+Date: Sun, 25 Oct 2026 15:09:19 +0000
+Message-ID: <578830.c6399314964@nixpkgs.nixlore.dev>
+In-Reply-To: <578830@nixpkgs.nixlore.dev>
+References: <578830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578825#issuecomment-6399279048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578830#issuecomment-6399314964
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@6543 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 6543 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: 6543 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 578830`
+Commit: [`e0ef076eb3beaf09b3adfcf00550509e8ddf32c5`](https://github.com/NixOS/nixpkgs/commit/e0ef076eb3beaf09b3adfcf00550509e8ddf32c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0ef076eb3beaf09b3adfcf00550509e8ddf32c5..pull/578830/head))
+Merge: [`f561074d12da361b6077d9f440adcdb8bf63f2d2`](https://github.com/NixOS/nixpkgs/commit/f561074d12da361b6077d9f440adcdb8bf63f2d2)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/40205235819/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- losslesscut
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- losslesscut
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- losslesscut
