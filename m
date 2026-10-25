@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: 2.1.0 -> 2.1.1
-Date: Sun, 25 Oct 2026 13:00:03 +0000
-Message-ID: <578474.merged.1792933203@nixpkgs.nixlore.dev>
-In-Reply-To: <578474@nixpkgs.nixlore.dev>
-References: <578474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: set meta.mainProgram
+Date: Sun, 25 Oct 2026 13:04:20 +0000
+Message-ID: <578548.merged.1792933460@nixpkgs.nixlore.dev>
+In-Reply-To: <578548@nixpkgs.nixlore.dev>
+References: <578548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578474
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01a4873dfe535c3f9190eaabe187d57b81035042.
+Merged into master as 7d762b66d458453fa5673ba05fbdba2cc172c6e3.
