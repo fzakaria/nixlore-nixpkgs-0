@@ -1,72 +1,54 @@
-From: =?utf-8?q?Linnea_Gr=C3=A4f?= <nea@nea.moe>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-{desktop,unwrapped}: 4.12.7 -> 4.12.8
-Date: Sun, 25 Oct 2026 14:48:34 +0000
-Message-ID: <578827.patch.d6b5babc156b@nixpkgs.nixlore.dev>
-In-Reply-To: <578827@nixpkgs.nixlore.dev>
-References: <578827@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] fuse2: drop
+Date: Sun, 25 Oct 2026 14:53:20 +0000
+Message-ID: <578828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578827/commits/d6b5babc156b45e74f0fcf164573f22eaf48ac97
-X-GitHub-Login: lineargraph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- cinny: 4.12.7 -> [4.12.8](https://github.com/cinnyapp/cinny/releases/tag/v4.12.8) (security update in transitive dependency)
-- cinny-desktop: 4.12.7 -> [4.12.8](https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.12.8) (security update in transitive dependency)
----
- pkgs/by-name/ci/cinny-desktop/package.nix   | 6 +++---
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+The package is considered end of life and was last maintainted in 2019.
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index bcc36379dcb2..5422ee58ccb2 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -20,18 +20,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
--  version = "4.12.7";
-+  version = "4.12.8";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mGlenx9Dl4YZyg+noNVC+5PYe87Dfi0MGYBpdPjLFH0=";
-+    hash = "sha256-vP5csQPRmfAuXY0enLVZJoY4uOSPm6OOJNKdRKuErDQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-14PevMGb0nI89uma0dK7JScn8xkefv2VDb/Sh1rt/qI=";
-+  cargoHash = "sha256-1Ja4u+KZLrJBlUsTFaUTrZ3OOLb/ZdhpeXXQgZnw6nw=";
- 
-   postPatch =
-     let
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 86c85ad3c06b..86d120e71e8f 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -7,17 +7,17 @@
- buildNpmPackage (finalAttrs: {
-   pname = "cinny-unwrapped";
-   # Remember to update cinny-desktop when bumping this version.
--  version = "4.12.7";
-+  version = "4.12.8";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H4a7HgadpuINie5NGQcHtLHW/MHc9Cc01GO4VPPMDr4=";
-+    hash = "sha256-lDb4j8u9OheobXNjA1Q/75r6JITn+wLgtgEX+aKl9nk=";
-   };
- 
--  npmDepsHash = "sha256-L4QlQE6lzNSbRWgYyVV4Xy85KfSv6jDSnkiTQrxzIaQ=";
-+  npmDepsHash = "sha256-QnsU22wjiayk6cBmlk9NChmSET7t4xkBLeGxgFIJArs=";
- 
-   # Skip rebuilding native modules since they're not needed for the web app
-   npmRebuildFlags = [
+We spent the 26.11 cycle working on removing our reliance on it and this
+is the final stretch.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/526161
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578828
+base-commit: 3c9d16b468945e0b4ef16b85c979f7ecea6f211f
