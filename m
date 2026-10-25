@@ -1,59 +1,62 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unified-memory-framework: fix check phase
-Date: Sun, 25 Oct 2026 17:20:45 +0000
-Message-ID: <578908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unified-memory-framework: fix IPC tests failing with exec format error
+Date: Sun, 25 Oct 2026 17:20:46 +0000
+Message-ID: <578908.patch.9512695b328c@nixpkgs.nixlore.dev>
+In-Reply-To: <578908@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908/commits/9512695b328cbc23e20e10474c1b859a8474521c
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`unified-memory-framework` fails its check phase on Hydra since its last two builds ([350308360](https://hydra.nixos.org/build/350308360), [349619746](https://hydra.nixos.org/build/349619746)): five IPC tests are reported as `BAD_COMMAND` with `exec format error`.
-
-The IPC test scripts (`test/ipc_*.sh`) put `#!/bin/bash` after the license header, so it is not a shebang and ctest's direct exec fails with `ENOEXEC`. This applies the upstream fix that moves the shebangs to the top (oneapi-src/unified-memory-framework#1618, not yet released) and runs `patchShebangs --build test`, since `/bin/bash` does not exist in the sandbox.
-
-The second commit, from @Skyb0rg007, fixes an intermittent failure: several file provider tests share a backing file name in the same working directory and race when ctest runs them in parallel.
-
-This unblocks `intel-llvm`, which depends on it. The `intel-llvm` Sphinx warnings fix that was here before is dropped in favour of #578539, which carries the same change.
-
-Drafted with the help of an LLM (Claude Code), disclosed per the automation/AI policy.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+The IPC test scripts put `#!/bin/bash` after the license header, so ctest
+cannot execute them and five tests fail as BAD_COMMAND (Hydra build
+350308360). Apply the upstream fix that moves the shebangs to the top and
+patch them for the sandbox.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578908
-base-commit: c47d55c217666bd493f4f76892fd8721050bcc8c
+ .../un/unified-memory-framework/package.nix       | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+index b1ac7501e56c..3acaa9a1508b 100644
+--- a/pkgs/by-name/un/unified-memory-framework/package.nix
++++ b/pkgs/by-name/un/unified-memory-framework/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   lib,
+   cmake,
+   ninja,
+@@ -66,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
++  patches = [
++    # The IPC test scripts put `#!/bin/bash` after the license header, so
++    # ctest cannot execute them (exec format error).
++    # https://github.com/oneapi-src/unified-memory-framework/pull/1618
++    (fetchpatch {
++      name = "move-shebangs-to-the-top.patch";
++      url = "https://github.com/oneapi-src/unified-memory-framework/commit/3ab0bc195f72060555f154475ec3abe01d2ba742.patch";
++      hash = "sha256-0+dgOFNmGrxXPWxtsc1mvzj0V8+eJhH2HkGooDcNdhs=";
++    })
++  ];
++
+   postPatch = ''
+     # The CMake tries to find out the version via git.
+     # Since we're not in a clone, git describe won't work.
+@@ -84,6 +96,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail \
+         'set(UMF_LIBS umf_utils umf_ba umf_coarse $<BUILD_INTERFACE:''${UMF_HWLOC_NAME}>)' \
+         'set(UMF_LIBS umf_utils umf_ba umf_coarse ''${UMF_HWLOC_NAME})'
++
++    # ctest runs the IPC test scripts directly
++    patchShebangs --build test
+   '';
+ 
+   # If included, jemalloc needs to be vendored, as they don't support using a pre-built version
