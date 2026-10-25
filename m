@@ -1,12 +1,12 @@
 From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] securo: init at 0.23.0, nixos/securo: init module, nixos/tests/securo: init tests
-Date: Sun, 25 Oct 2026 16:22:45 +0000
-Message-ID: <533641.rc4371502540@nixpkgs.nixlore.dev>
-In-Reply-To: <533641.rc4330516919@nixpkgs.nixlore.dev>
-References: <533641@nixpkgs.nixlore.dev> <533641.rc4330516919@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 16:23:41 +0000
+Message-ID: <533641.rc4371505085@nixpkgs.nixlore.dev>
+In-Reply-To: <533641.rc4330669922@nixpkgs.nixlore.dev>
+References: <533641@nixpkgs.nixlore.dev> <533641.rc4330669922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4371502540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4371505085
 X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/se/securo/package.nix b/pkgs/by-name/se/securo/package.nix
 > @@ -0,0 +1,176 @@
 > [...]
-> +      };
-> +    };
 > +  };
-> +in
-> +py.pkgs.buildPythonPackage {
-> +  pname = "securo-backend";
-> +  inherit src version;
 > +
+> +  # TODO: drop these overrides once fastapi-users and
+> +  # fastapi-users-db-sqlalchemy land in nixpkgs.
+> +  # https://github.com/NixOS/nixpkgs/pull/487106
+> +  py = python3.override {
+> +    packageOverrides = self: super: {
+> +      fastapi-users = self.buildPythonPackage rec {
 
-Updated as well. Thank you for the extensive review 🙏
+Updated.
