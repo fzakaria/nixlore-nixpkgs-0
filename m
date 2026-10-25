@@ -1,47 +1,34 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql_19: 19beta4 -> 19rc1
-Date: Sun, 25 Oct 2026 06:11:00 +0000
-Message-ID: <578639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresql_19: 19beta4 -> 19rc1
+Date: Sun, 25 Oct 2026 06:11:01 +0000
+Message-ID: <578639.patch.1390f0e44d09@nixpkgs.nixlore.dev>
+In-Reply-To: <578639@nixpkgs.nixlore.dev>
+References: <578639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578639/commits/1390f0e44d0976f422bc82d5c64cab542d851a2c
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578639
-base-commit: ea99fbef475b961e7cd50c2a1078578e4b075985
+ pkgs/servers/sql/postgresql/19.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/19.nix b/pkgs/servers/sql/postgresql/19.nix
+index c02973c2f764..d75d3aad6f3a 100644
+--- a/pkgs/servers/sql/postgresql/19.nix
++++ b/pkgs/servers/sql/postgresql/19.nix
+@@ -1,7 +1,7 @@
+ {
+-  version = "19beta4";
+-  rev = "refs/tags/REL_19_BETA4";
+-  hash = "sha256-D9Oxe7I9JyAaByRY/z8jYlIlydykJF2YvUZ2ScSD9i4=";
++  version = "19rc1";
++  rev = "refs/tags/REL_19_RC1";
++  hash = "sha256-MAe7E++6Wt9N9XDJ+4ALqJ7lJLQXbDvS7ygd//b7q7Q=";
+   muslPatches = {
+     dont-use-locale-a = {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
