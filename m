@@ -1,42 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "oriionn" <oriionn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-linkedin: init at 26.09
-Date: Sun, 25 Oct 2026 22:24:19 +0000
-Message-ID: <578974.c6404224889@nixpkgs.nixlore.dev>
-In-Reply-To: <578974@nixpkgs.nixlore.dev>
-References: <578974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zedis: init at 0.15.0
+Date: Sun, 25 Oct 2026 22:25:21 +0000
+Message-ID: <579001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578974#issuecomment-6404224889
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001
+X-GitHub-Login: oriionn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This is packaging [zedis](https://github.com/vicanso/zedis), a Redis client written in Rust with the GPUI library (Zed's UI library).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 578974`
-Commit: [`32cb9f768db02152048da58e69f6024efedecd50`](https://github.com/NixOS/nixpkgs/commit/32cb9f768db02152048da58e69f6024efedecd50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32cb9f768db02152048da58e69f6024efedecd50..pull/578974/head))
-Merge: [`a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77`](https://github.com/NixOS/nixpkgs/commit/a5bccb7a950cf8bcace8bbb220f5cf9f9450fd77)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/40239621383/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mautrix-linkedin
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mautrix-linkedin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mautrix-linkedin
+GitHub: https://github.com/NixOS/nixpkgs/pull/579001
+base-commit: 2ddfb91fe69e9a0c6cc1f5a4c6df6004548cb0d1
