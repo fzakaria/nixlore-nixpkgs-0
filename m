@@ -1,41 +1,27 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mango: import wayland-session.nix
-Date: Sat, 24 Oct 2026 23:36:32 +0000
-Message-ID: <572987.c6390952117@nixpkgs.nixlore.dev>
-In-Reply-To: <572987@nixpkgs.nixlore.dev>
-References: <572987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildPythonPackage: add pythonEnv passthru test
+Date: Sun, 25 Oct 2026 01:47:43 +0000
+Message-ID: <572557.rc4369273114@nixpkgs.nixlore.dev>
+In-Reply-To: <572557.rc4302892555@nixpkgs.nixlore.dev>
+References: <572557@nixpkgs.nixlore.dev> <572557.rc4302892555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987#issuecomment-6390952117
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572557#discussion_r4369273114
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try posting here
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -434,7 +434,22 @@ lib.extendMkDerivation {
+> [...]
+> -      // attrs.passthru or { };
+> +      // attrs.passthru or { }
+> +      // {
+> +        tests =
+> +          let
+> +            tests = attrs.passthru.tests or { };
+> +          in
+> +          lib.warnIf (isPythonModule finalAttrs.passthru && lib.isDerivation tests)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617
-
-On Sat, Oct 24, 2026 at 6:06 PM oliwia ***@***.***> wrote:
-
-> *kkanden* left a comment (NixOS/nixpkgs#572987)
-> <https://github.com/NixOS/nixpkgs/pull/572987#issuecomment-6390681225>
->
-> how can we get this merged? this has been sitting approved for some time
-> now
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/572987?email_source=notifications&email_token=A3QHV6NVMR73KY3THDXPHP35VUYYVA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZGA3DQMJSGI22M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#issuecomment-6390681225>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6NOSR473XG4KBWWSQL5VUYYVAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GU4DANJXGI4TGNJYUF3AE>
-> .
-> Triage notifications, keep track of coding agent tasks and review pull
-> requests on the go with GitHub Mobile for iOS
-> <https://github.com/notifications/mobile/ios/A3QHV6LQRKFZOJ2AECTARKD5VUYYVA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZGA3DQMJSGI22M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJKTGN5XXIZLSL5UW64Y>
-> and Android
-> <https://github.com/notifications/mobile/android/A3QHV6JKFBYMQ4F2T4RJBPD5VUYYVA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZGA3DQMJSGI22M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJLTGN5XXIZLSL5QW4ZDSN5UWI>.
-> Download it today!
-> You are receiving this because you commented.Message ID:
-> ***@***.***>
->
+I guess?.. I wonder if it's really impactful though.
