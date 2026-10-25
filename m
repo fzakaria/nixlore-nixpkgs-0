@@ -1,15 +1,17 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Sun, 25 Oct 2026 09:59:32 +0000
-Message-ID: <573809.c6396234495@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages.nvtx: build from source; python3Packages.nvtx: init at 0.2.16; cudaPackages.rmm: use nvtx
+Date: Sun, 25 Oct 2026 10:06:27 +0000
+Message-ID: <573836.r5642670620@nixpkgs.nixlore.dev>
+In-Reply-To: <573836@nixpkgs.nixlore.dev>
+References: <573836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-6396234495
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836#pullrequestreview-5642670620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tangency-labs/solidcraft/releases/tag/v0.22.0 is out
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
