@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbhydra2: 8.9.0 -> 9.1.1
-Date: Sat, 24 Oct 2026 23:22:21 +0000
-Message-ID: <574030.merged.1792884141@nixpkgs.nixlore.dev>
-In-Reply-To: <574030@nixpkgs.nixlore.dev>
-References: <574030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf-bin: init at 3.11.0
+Date: Sun, 25 Oct 2026 00:09:33 +0000
+Message-ID: <573842.c6391244876@nixpkgs.nixlore.dev>
+In-Reply-To: <573842@nixpkgs.nixlore.dev>
+References: <573842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573842#issuecomment-6391244876
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9492871c780e54c2aa25218f9ffe3d955f0d623c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7843
