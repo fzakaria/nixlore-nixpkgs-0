@@ -1,19 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_*: update kernel patches
-Date: Sun, 25 Oct 2026 10:01:29 +0000
-Message-ID: <578687.c6396253265@nixpkgs.nixlore.dev>
-In-Reply-To: <578687@nixpkgs.nixlore.dev>
-References: <578687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rembg: 2.0.85 -> 2.0.86
+Date: Sun, 25 Oct 2026 10:01:49 +0000
+Message-ID: <578657.merged.1792922509@nixpkgs.nixlore.dev>
+In-Reply-To: <578657@nixpkgs.nixlore.dev>
+References: <578657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578687#issuecomment-6396253265
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578657
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't have commit access to fix this backport, but looking at the errors there are two issues:
-- Some of the patches removed in the first commit are still in use on stable, example is `kernel_6_19_patch`
-- formatting is screwed up somewhere
-
-@niklaskorz @NickCao
+Merged into master as 45184bbfc994b4c4d80d42eb011f8ac39becb26d.
