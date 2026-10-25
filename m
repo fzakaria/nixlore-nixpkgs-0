@@ -1,49 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.32.0 -> 1.33.0
-Date: Sun, 25 Oct 2026 09:27:37 +0000
-Message-ID: <578705.c6395944075@nixpkgs.nixlore.dev>
-In-Reply-To: <578705@nixpkgs.nixlore.dev>
-References: <578705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgp: 2.7 -> 2.7.1
+Date: Sun, 25 Oct 2026 09:27:40 +0000
+Message-ID: <578711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578705#issuecomment-6395944075
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578711
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/GPUOpen-Tools/radeon_gpu_profiler/blob/115ba4d07cad09fcb655e009d1af8bdc7e916023/RELEASE_NOTES.txt#L4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 578705`
-Commit: [`65834f13691ff233c9ad7b214d4387541a65af6f`](https://github.com/NixOS/nixpkgs/commit/65834f13691ff233c9ad7b214d4387541a65af6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65834f13691ff233c9ad7b214d4387541a65af6f..pull/578705/head))
-Merge: [`bb221d09ac865b1c3af3db0fc35f6948368292ec`](https://github.com/NixOS/nixpkgs/commit/bb221d09ac865b1c3af3db0fc35f6948368292ec)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40180424568/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.alexapy
-- python313Packages.alexapy
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.alexapy
-- python313Packages.alexapy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.alexapy
-- python314Packages.alexapy
+GitHub: https://github.com/NixOS/nixpkgs/pull/578711
+base-commit: 63e62b4a5d4dfd1a5c4024478908f15da9643018
