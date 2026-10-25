@@ -1,19 +1,59 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mistral-vibe
-Date: Sun, 25 Oct 2026 18:12:01 +0000
-Message-ID: <567218.c6401295343@nixpkgs.nixlore.dev>
-In-Reply-To: <567218@nixpkgs.nixlore.dev>
-References: <567218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 13.0.6 -> 13.0.7
+Date: Sun, 25 Oct 2026 23:10:09 +0000
+Message-ID: <567346.c6404704871@nixpkgs.nixlore.dev>
+In-Reply-To: <567346@nixpkgs.nixlore.dev>
+References: <567346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567218#issuecomment-6401295343
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567346#issuecomment-6404704871
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of the failures in this log share one signature: httpx rejecting `RefreshAwareOAuthClientProvider` with `TypeError: Invalid "auth" argument` in `tests/core/auth/test_mcp_oauth.py`. That is the mcp 2.x incompatibility introduced by the mcp 1.29 -> 2.2 bump (#575004): vibe is written against mcp 1.x, and httpx no longer accepts its OAuth provider type (the `not enough values to unpack (expected 3, got 2)` in the unwrap test is a knock-on of the same flow change).
+## :white_check_mark: `nixpkgs-review` result
 
-This was fixed on master today in #578726 (merge commit eb1cd8633, merged 2026-10-25 15:14 UTC), which builds mistral-vibe against `mcp_1` (1.29.0); the same 12 tests were failing there and the maintainer reports the full suite passing on x86_64-linux with the pin.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`188f101`](https://github.com/Defelo/nixpkgs-review-gha/commit/188f101b7b9390c21142c4e0dca1894707391690))
 
-Your config imports `inputs.nixpkgs-unstable`, which had not yet propagated the fix when you built (channel/branch updates lag master by hours to days). Updating the pin past eb1cd8633 — or rebuilding once the next `nixpkgs-unstable` update lands — should clear all of these failures. If any remain after that, please attach a fresh log.
+Command: `nixpkgs-review pr 567346`
+Commit: [`11dd9038e417ada4a142640e8dfbe035e0592f8d`](https://github.com/NixOS/nixpkgs/commit/11dd9038e417ada4a142640e8dfbe035e0592f8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11dd9038e417ada4a142640e8dfbe035e0592f8d..pull/567346/head))
+Merge: [`506aff4c8584f5e152500cb94ac7687b90aea522`](https://github.com/NixOS/nixpkgs/commit/506aff4c8584f5e152500cb94ac7687b90aea522)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40243220207/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/7jdi7w4xb7cpvb4fxmdlpm929akv5i7d-prosody-13.0.7
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/4jss88cc8gqji6f9kn0819m4wp27rwc3-prosody-13.0.7
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prosody
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prosody
