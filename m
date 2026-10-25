@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fwup
-Date: Sat, 24 Oct 2026 22:35:28 +0000
-Message-ID: <563040.closed.1792881328@nixpkgs.nixlore.dev>
-In-Reply-To: <563040@nixpkgs.nixlore.dev>
-References: <563040@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sun, 25 Oct 2026 00:25:59 +0000
+Message-ID: <562905.c6391397296@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563040
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6391397296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/40146591897).
