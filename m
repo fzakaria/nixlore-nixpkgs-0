@@ -1,19 +1,30 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "lineargraph" <lineargraph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x32edit,m32edit: fix launch when /lib and /lib64 don't exist on the host
-Date: Sun, 25 Oct 2026 15:29:18 +0000
-Message-ID: <578810.r5643866967@nixpkgs.nixlore.dev>
-In-Reply-To: <578810@nixpkgs.nixlore.dev>
-References: <578810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-{desktop,unwrapped}: 4.12.7 -> 4.12.8
+Date: Sun, 25 Oct 2026 15:29:43 +0000
+Message-ID: <578827.c6399535846@nixpkgs.nixlore.dev>
+In-Reply-To: <578827@nixpkgs.nixlore.dev>
+References: <578827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578810#pullrequestreview-5643866967
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578827#issuecomment-6399535846
+X-GitHub-Login: lineargraph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested this both in the browser and as a desktop app, not much has changed, it is after all just a small bug fix.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+## `nixpkgs-review` result
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `d6b5babc156b45e74f0fcf164573f22eaf48ac97`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
