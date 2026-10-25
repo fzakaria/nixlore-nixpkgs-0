@@ -1,49 +1,102 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] mautrix-bluesky: init at 25.10, mautrix-gvoice: init at 26.11, mautrix-irc: init at 0-unstable-2026-11-16, mautrix-linkedin: init at 26.11, mautrix-twitter: init at 26.09, mautrix-zulip: init at 25.11
-Date: Sun, 25 Oct 2026 23:27:02 +0000
-Message-ID: <579016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] mautrix-bluesky: init at 25.10
+Date: Sun, 25 Oct 2026 23:27:03 +0000
+Message-ID: <579016.patch.cf87889f9ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <579016@nixpkgs.nixlore.dev>
+References: <579016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016/commits/cf87889f9ca228916434e1abfcd70a24d0a646a2
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds packages for the following [Mautrix bridges](https://docs.mau.fi/bridges/): [bluesky](https://github.com/mautrix/bluesky), [gvoice](https://github.com/mautrix/gvoice), [irc](https://github.com/mautrix/irc), [linkedin](https://github.com/mautrix/linkedin), [twitter](https://github.com/mautrix/twitter), [zulip](https://github.com/mautrix/zulip)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579016
-base-commit: a9770bb003d9e774691dedbe8a5473ee5663712e
+ pkgs/by-name/ma/mautrix-bluesky/package.nix | 77 +++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-bluesky/package.nix
+
+diff --git a/pkgs/by-name/ma/mautrix-bluesky/package.nix b/pkgs/by-name/ma/mautrix-bluesky/package.nix
+new file mode 100644
+index 000000000000..f014b02e9236
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-bluesky/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  olm,
++  versionCheckHook,
++  # This option enables the use of an experimental pure-Go implementation of
++  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
++  # is not recommended by the mautrix developers, but they are interested in
++  # people trying it out in non-production-critical environments and reporting
++  # any issues they run into.
++  withGoolm ? false,
++  nix-update-script,
++}:
++
++let
++  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
++in
++buildGoModule (finalAttrs: {
++  pname = "mautrix-bluesky";
++  version = "25.10";
++  tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "bluesky";
++    tag = finalAttrs.tag;
++    hash = "sha256-tADkD2WSATOubXiLX76qoqFp5aOst62qx40TjhLN2os=";
++  };
++
++  vendorHash = "sha256-4vX9KV2+TMxKkO7OGTazhDF9jx5/HNbenSUIN8qajLs=";
++
++  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
++
++  tags = lib.optional withGoolm "goolm";
++
++  env = lib.optionalAttrs withGoolm {
++    CGO_LDFLAGS = toString [ cppStdLib ];
++  };
++
++  ldflags = [
++    "-X"
++    "main.Tag=${finalAttrs.tag}"
++  ];
++
++  doCheck = true;
++  preCheck = ''
++    # Needed by the tests to be able to find libstdc++
++    export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
++  ''
++  + (lib.optionalString (!withGoolm) ''
++    # When using libolm, the tests need explicit linking to libstdc++
++    export CGO_LDFLAGS="${cppStdLib}"
++  '');
++
++  postCheck = ''
++    unset LD_LIBRARY_PATH
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/mautrix/bluesky";
++    description = "Matrix-Bluesky DM puppeting bridge";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      logn
++    ];
++    mainProgram = "mautrix-bluesky";
++  };
++})
