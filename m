@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-mock: 3.15.1 -> 3.17.0
-Date: Sun, 25 Oct 2026 17:19:25 +0000
-Message-ID: <578907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-mock: 3.15.1 -> 3.17.0
+Date: Sun, 25 Oct 2026 17:19:26 +0000
+Message-ID: <578907.patch.2dc69778512c@nixpkgs.nixlore.dev>
+In-Reply-To: <578907@nixpkgs.nixlore.dev>
+References: <578907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578907/commits/2dc69778512cc4b5510b9ef975e27134d4bcc39e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pytest-dev/pytest-mock/compare/v3.15.1...v3.17.0
 
 Changelog: https://github.com/pytest-dev/pytest-mock/blob/v3.17.0/CHANGELOG.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578907
-base-commit: 1bc866df05e757525d7566ddc4e43919752bd9aa
+ .../python-modules/pytest-mock/default.nix          | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
+index f6a89f265a05..00e5835f8b6a 100644
+--- a/pkgs/development/python-modules/pytest-mock/default.nix
++++ b/pkgs/development/python-modules/pytest-mock/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   pytest,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -12,24 +11,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-mock";
+-  version = "3.15.1";
++  version = "3.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pytest-mock";
+     tag = "v${version}";
+-    hash = "sha256-9h5/cssWs4F0LKnFLjWDsEjB2AYczLvnSjiUdsaEcBQ=";
++    hash = "sha256-scJGIydFhvg9R6BPjlWkrpAaYvSuQMj7yQm3gwvRGCQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "pytest-9.1-compat.patch";
+-      url = "https://github.com/pytest-dev/pytest-mock/commit/1d42981a1577207db5919852f30ef08c97208496.patch";
+-      hash = "sha256-9/vQi/VvZRrIUSq1e90MvLB0idkc+tT4R6q1Ut4HKnY=";
+-    })
+-  ];
+-
+   build-system = [
+     setuptools
+     setuptools-scm
