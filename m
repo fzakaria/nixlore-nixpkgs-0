@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cevdetch" <cevdetch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.tibber_local: 2026.10.4 -> 2026.10.7
-Date: Sun, 25 Oct 2026 11:57:26 +0000
-Message-ID: <578769.patch.cdc119164b68@nixpkgs.nixlore.dev>
-In-Reply-To: <578769@nixpkgs.nixlore.dev>
-References: <578769@nixpkgs.nixlore.dev>
+Subject: [RFC] Standardizing 'x11Support' / 'waylandSupport' flags in leaf desktop packages
+Date: Sun, 25 Oct 2026 11:58:38 +0000
+Message-ID: <578770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578769/commits/cdc119164b68050777996485b84234ed88282214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578770
+X-GitHub-Login: cevdetch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/tibber_local/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Context
+In pure Wayland desktop environments, many leaf packages (media players, status bars, notification daemons, terminals) pull in extensive X11 closures because build flags for X11 are hardcoded or enabled without conditional overrides.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-index 8ede2000ab22..dfe791d649c4 100644
---- a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "marq24";
-   domain = "tibber_local";
--  version = "2026.10.4";
-+  version = "2026.10.7";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-tibber-pulse-local";
-     tag = version;
--    hash = "sha256-YEbW6Mp1c3jjcoSsPmIr4vByEzSynGW6lzR9yiQFeKc=";
-+    hash = "sha256-567BnqukC/1co2RdpT3kzu6c7uV9QhfbFnDZ0PzzxBA=";
-   };
- 
-   dependencies = [
+### Proposal
+Standardize and introduce `x11Support ? true` and `waylandSupport ? true` arguments in `nixpkgs` starting from leaf packages:
+- Keep defaults enabled (`x11Support = true`) so Hydra binary caches are unaffected.
+- Pass upstream build flags (e.g. `-Dx11=enabled/disabled` in Meson) conditioned on these arguments.
+- Allows users and pure-Wayland NixOS modules to cleanly strip X11 libraries from desktop closures via package overrides.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/578770
