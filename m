@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gguf: init from library
-Date: Sun, 25 Oct 2026 10:00:31 +0000
-Message-ID: <578628.merged.1792922431@nixpkgs.nixlore.dev>
-In-Reply-To: <578628@nixpkgs.nixlore.dev>
-References: <578628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-app-engine-go-sdk: use cacert bundle instead of vendored CA bundles
+Date: Sun, 25 Oct 2026 10:18:33 +0000
+Message-ID: <578583.c6396416216@nixpkgs.nixlore.dev>
+In-Reply-To: <578583@nixpkgs.nixlore.dev>
+References: <578583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578628
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578583#issuecomment-6396416216
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07ce65a47d912b0902c56b4846b92f9caa344c0d.
+I see the drop is merged now. Sounds good, thanks!
