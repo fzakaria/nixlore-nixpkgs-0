@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unstructured-client: 0.46.2 -> 0.46.4
-Date: Sun, 25 Oct 2026 18:15:47 +0000
-Message-ID: <578931.patch.5cc96f81875d@nixpkgs.nixlore.dev>
-In-Reply-To: <578931@nixpkgs.nixlore.dev>
-References: <578931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: disable FUSE before upstream bumps to FUSE 3
+Date: Sun, 25 Oct 2026 18:16:12 +0000
+Message-ID: <578924.c6401342543@nixpkgs.nixlore.dev>
+In-Reply-To: <578924@nixpkgs.nixlore.dev>
+References: <578924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578931/commits/5cc96f81875d50882552e47151dfd6c45ed01abd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578924#issuecomment-6401342543
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unstructured-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
-index 83d200513acf..5f0b11f347e1 100644
---- a/pkgs/development/python-modules/unstructured-client/default.nix
-+++ b/pkgs/development/python-modules/unstructured-client/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "unstructured-client";
--  version = "0.46.2";
-+  version = "0.46.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Unstructured-IO";
-     repo = "unstructured-python-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rR9bykzH6/Ckbg3aEFd4IdnYU4s2rCWeqC+Lp1yRLo8=";
-+    hash = "sha256-qcC6J0fpSOWZz9uH99qFpF2TdnOonnKvPx7zeSt//vo=";
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 578924 -pxrootd -ppython313Packages.xrootd -ppython314Packages.xrootd -axrootd.tests`
+Commit: [`b708df7d667e3ae28d7564357bd134a96ca04bb1`](https://github.com/NixOS/nixpkgs/commit/b708df7d667e3ae28d7564357bd134a96ca04bb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b708df7d667e3ae28d7564357bd134a96ca04bb1..pull/578924/head))
+Merge: [`c839f06cc87be5000509d643d06d54e92a6e05f3`](https://github.com/NixOS/nixpkgs/commit/c839f06cc87be5000509d643d06d54e92a6e05f3)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/40219954155/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.xrootd
+- python314Packages.xrootd
+- xrootd
+- xrootd.tests.test-xrdcp
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.xrootd
+- python314Packages.xrootd
+- xrootd
+- xrootd.tests.test-xrdcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- python313Packages.xrootd
+- python314Packages.xrootd
+- xrootd
+- xrootd.tests.test-xrdcp
