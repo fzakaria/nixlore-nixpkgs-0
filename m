@@ -1,15 +1,26 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Fri, 23 Oct 2026 17:16:11 +0000
-Message-ID: <513841.c6370571387@nixpkgs.nixlore.dev>
-In-Reply-To: <513841@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/keycloak: Add option for configuring a vault
+Date: Sun, 25 Oct 2026 07:16:43 +0000
+Message-ID: <513785.r5642043403@nixpkgs.nixlore.dev>
+In-Reply-To: <513785@nixpkgs.nixlore.dev>
+References: <513785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-6370571387
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513785#pullrequestreview-5642043403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I attempted to fix up this PR for a bit and eventually ran into more fastflowlm updates moving to radically different dependencies and requiring cmake patches. I decided it's probably better done out-of-tree so I'm using https://github.com/noamsto/nix-amd-ai now instead.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
