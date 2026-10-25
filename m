@@ -1,59 +1,34 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plistwatch: exclude `plait`
-Date: Sun, 25 Oct 2026 14:59:02 +0000
-Message-ID: <578839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plistwatch: exclude `plait`
+Date: Sun, 25 Oct 2026 14:59:03 +0000
+Message-ID: <578839.patch.9fd8983055fa@nixpkgs.nixlore.dev>
+In-Reply-To: <578839@nixpkgs.nixlore.dev>
+References: <578839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578839/commits/9fd8983055faf0aee9dc6cb197432a4475ce39ad
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `plait` package imports `syscall/js`, which is for `GOOS=js` only. On Darwin `buildGoModule` skips the package and does not show an error.
-
-This PR excludes the package. The output does not change.
-
-Testing: `plistwatch` evaluates for aarch64-darwin. I did not build it.
-
-https://github.com/NixOS/nixpkgs/pull/578530 makes `buildGoModule` fail if a transitive import has no Go files for the host platform. Merge this PR before it, or the build of `plistwatch` fails.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 Assisted-by: Claude:claude-opus-5-5
-
-https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
-
+Claude-Session: https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578839
-base-commit: cf84dfb019c0bbf9dde65d1a500d92c8ad1d0d00
+ pkgs/by-name/pl/plistwatch/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/pl/plistwatch/package.nix b/pkgs/by-name/pl/plistwatch/package.nix
+index cf378643524e..884ad939d842 100644
+--- a/pkgs/by-name/pl/plistwatch/package.nix
++++ b/pkgs/by-name/pl/plistwatch/package.nix
+@@ -17,6 +17,9 @@ buildGoModule {
+ 
+   vendorHash = "sha256-Layg1axFN86OFgxEyNFtIlm6Jtx317jZb/KH6IjJ8e4=";
+ 
++  # `plait` is for `GOOS=js` only.
++  excludedPackages = [ "plait" ];
++
+   #add missing dependencies and hashes
+   patches = [ ./go-modules.patch ];
+ 
