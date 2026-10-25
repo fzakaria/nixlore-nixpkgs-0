@@ -1,80 +1,53 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arnis: 3.1.0 -> 3.3.0
-Date: Sun, 25 Oct 2026 11:43:42 +0000
-Message-ID: <578760.patch.810cb5bc7331@nixpkgs.nixlore.dev>
-In-Reply-To: <578760@nixpkgs.nixlore.dev>
-References: <578760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ghidra: 12.1.4 -> 12.2
+Date: Sun, 25 Oct 2026 11:44:54 +0000
+Message-ID: <578761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578760/commits/810cb5bc733106ddb1afd7b823655d5ec850d9e5
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578761
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arnis/package.nix | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Updates ghidra to 12.2, the latest version. Required a couple minor fixes to the patches so they apply cleanly.
 
-diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
-index 3abde9f40c02..07569b5b386c 100644
---- a/pkgs/by-name/ar/arnis/package.nix
-+++ b/pkgs/by-name/ar/arnis/package.nix
-@@ -4,6 +4,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   cargo-tauri,
-+  cacert,
-   wrapGAppsHook4,
-   webkitgtk_4_1,
-   pkg-config,
-@@ -12,16 +13,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arnis";
--  version = "3.1.0";
-+  version = "3.3.0";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "louis-e";
-     repo = "arnis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BS+kzgVE3DnFrV1V5FQuKG0cytbFhcLZdJbXNPAvcmc=";
-+    hash = "sha256-fn2YGDJVb8ICfVOxVCUzPR+T+aYJr83e95O7YXxh+AE=";
-   };
- 
--  cargoHash = "sha256-h8dy4ZdQFY8tYS9fuV4p6FM0IrFFWgJrhM5Dd8L96Yc=";
-+  cargoHash = "sha256-tPOHSiX7md/ga0+0ROB0Ar4/ZRW/Vifl/4XlxULOzbU=";
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
-@@ -36,9 +38,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
-+  nativeCheckInputs = [ cacert ];
-+
-   checkFlags = [
--    # Fail to run in sandbox environment
-+    # Fetches OSM data from Overpass, which the build sandbox does not allow
-     "--skip=map_transformation::translate::translator::tests::test_translate_by_vector"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+    # Passes on x86_64, but overflows the test-thread stack on aarch64
-+    "--skip=world_editor::bedrock::leveldb_options_tests::bedrock_db_survives_heavy_compaction"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--skip=mapillary::fetch::tests::the_run_counts_what_it_asked_of_the_network"
-   ];
- 
-   nativeInstallCheckInputs = [
-@@ -57,6 +68,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "${placeholder "out"}/${binSubdirectory}/arnis";
-   doInstallCheck = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Changelog: https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/Ghidra/Configurations/Public_Release/src/global/docs/ChangeHistory.md#ghidra-122-change-history-october-2026
+
+The MR also adds an updateScript so nix-update works properly.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578761
+base-commit: e934af86dd5aa920b3fd4285a70815dec923692c
