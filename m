@@ -1,75 +1,49 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: patch script interpreters before userspace builds
-Date: Sun, 25 Oct 2026 09:27:26 +0000
-Message-ID: <578710.patch.464c449ffd37@nixpkgs.nixlore.dev>
-In-Reply-To: <578710@nixpkgs.nixlore.dev>
-References: <578710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.32.0 -> 1.33.0
+Date: Sun, 25 Oct 2026 09:27:37 +0000
+Message-ID: <578705.c6395944075@nixpkgs.nixlore.dev>
+In-Reply-To: <578705@nixpkgs.nixlore.dev>
+References: <578705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578710/commits/464c449ffd37e04465fb291c5aaeeb0f073530ff
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578705#issuecomment-6395944075
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The scripts makefile invokes zfs-tests.sh to prepare its constrained command
-path during the build. Its /usr/bin/env shebang is unavailable in the build
-sandbox, and Make ignores the resulting error. Prepare script interpreters
-for userspace builds as already done for the kernel module.
+## :white_check_mark: `nixpkgs-review` result
 
-Several of these scripts are also installed, including zfs_prepare_disk,
-which zpool runs. Patching them for the build platform would leave
-build-platform bash in cross-compiled outputs, and fixup does not re-patch
-interpreters that already point into the store. Re-patch the installed
-scripts for the host in postFixup, with bash available as a host input.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Assisted-by: OpenAI Codex (GPT-6)
-Assisted-by: Claude Code (claude-opus-5-5)
+Command: `nixpkgs-review pr 578705`
+Commit: [`65834f13691ff233c9ad7b214d4387541a65af6f`](https://github.com/NixOS/nixpkgs/commit/65834f13691ff233c9ad7b214d4387541a65af6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65834f13691ff233c9ad7b214d4387541a65af6f..pull/578705/head))
+Merge: [`bb221d09ac865b1c3af3db0fc35f6948368292ec`](https://github.com/NixOS/nixpkgs/commit/bb221d09ac865b1c3af3db0fc35f6948368292ec)
+
+Triggered by @fabaff (116184)
+Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40180424568/attempts/1
+
 ---
- pkgs/os-specific/linux/zfs/generic.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index f5ac85472a36..24bf03b6da0e 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -14,6 +14,7 @@ let
-       configFile ? "all",
- 
-       # Userspace dependencies
-+      bashNonInteractive,
-       zlib,
-       libuuid,
-       python3,
-@@ -111,6 +112,8 @@ let
-             --replace-fail '"/usr/bin/env", "mount"'  '"${util-linux}/bin/mount", "-n"'
-         ''
-         + optionalString buildUser ''
-+          # zfs-tests.sh runs during the build; postFixup re-patches the installed copies for the host
-+          patchShebangs --build scripts
-           substituteInPlace ./lib/libshare/os/linux/nfs.c --replace-fail "/usr/sbin/exportfs" "${
-             # We don't *need* python support, but we set it like this to minimize closure size:
-             # If it's disabled by default, no need to enable it, even if we have python enabled
-@@ -180,9 +183,10 @@ let
-           attr
-           libtirpc
-           pam
-+          bashNonInteractive
-+          openssl
-+          curl
-         ]
--        ++ optional buildUser openssl
--        ++ optional buildUser curl
-         ++ optional (buildUser && enablePython) python3;
- 
-       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
-@@ -290,6 +294,9 @@ let
-           for i in $out/libexec/zfs/zpool.d/*; do
-             sed -i '2i${path}' $i
-           done
-+        ''
-+        + optionalString buildUser ''
-+          patchShebangs --update --host $out/share/zfs $out/libexec/zfs
-         '';
- 
-       outputs = [
+- python314Packages.alexapy
+- python313Packages.alexapy
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.alexapy
+- python313Packages.alexapy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.alexapy
+- python314Packages.alexapy
