@@ -1,52 +1,51 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyp: fix tests with Python 3.14
-Date: Sun, 25 Oct 2026 09:14:28 +0000
-Message-ID: <578697.patch.d4396ed417b5@nixpkgs.nixlore.dev>
-In-Reply-To: <578697@nixpkgs.nixlore.dev>
-References: <578697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qingping-ble: 1.2.0 -> 1.3.0
+Date: Sun, 25 Oct 2026 09:14:57 +0000
+Message-ID: <578698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578697/commits/d4396ed417b54a58ef638b41277cdc577e371b50
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.14 adds __annotate__ and __conditional_annotations__ to the
-exec locals, which test_find_names didn't expect. Apply the upstream
-fix.
+Diff: https://github.com/bluetooth-devices/qingping-ble/compare/v1.2.0...v1.3.0
 
-https://hydra.nixos.org/build/349715503
+Changelog: https://github.com/Bluetooth-Devices/qingping-ble/blob/v1.3.0/CHANGELOG.md
 
-Assisted-by: claude-opus-5-5
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/py/pyp/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/py/pyp/package.nix b/pkgs/by-name/py/pyp/package.nix
-index 46ce80a0b503..2a389fec6e21 100644
---- a/pkgs/by-name/py/pyp/package.nix
-+++ b/pkgs/by-name/py/pyp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # tests
-   addBinToPathHook,
-@@ -23,6 +24,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-u9yxjYNQrtYtFtUh5tTJ1mGmGB+Ry+FRupli8RzRu3c=";
-   };
- 
-+  patches = [
-+    # Fix test_find_names on Python 3.14
-+    (fetchpatch {
-+      url = "https://github.com/hauntsaninja/pyp/commit/536464aad4752aac3d43d253139c7761bda076d3.patch";
-+      hash = "sha256-TUXTkpBTrlns/ItLxTQvkssTEtbCwaAQMh5NfIjrTeE=";
-+    })
-+  ];
-+
-   build-system = with python3Packages; [
-     flit-core
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/578698
+base-commit: fa22697e79c72f24bc196240d237db412072e4dd
