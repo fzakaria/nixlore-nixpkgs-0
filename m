@@ -1,29 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pydaikin: 2.20.0 -> 2.21.0
-Date: Sun, 25 Oct 2026 09:24:39 +0000
-Message-ID: <578699.c6395915775@nixpkgs.nixlore.dev>
-In-Reply-To: <578699@nixpkgs.nixlore.dev>
-References: <578699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nixos,}/doc/rl: hijack release note to promote pro-channel agenda
+Date: Sun, 25 Oct 2026 09:24:50 +0000
+Message-ID: <578709.r5642463690@nixpkgs.nixlore.dev>
+In-Reply-To: <578709@nixpkgs.nixlore.dev>
+References: <578709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578699#issuecomment-6395915775
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578709#pullrequestreview-5642463690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 578699`
-Commit: `f3e8bfbff2d58de335a08e3e9ab0c62165436ed3`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.pydaikin
-- python313Packages.pydaikin
-- tests.home-assistant-components.daikin
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
