@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libloot: 0.25.5 -> 0.29.6; limo: unbreak with newer libloot
-Date: Sun, 25 Oct 2026 21:12:48 +0000
-Message-ID: <575387.c6403356931@nixpkgs.nixlore.dev>
-In-Reply-To: <575387@nixpkgs.nixlore.dev>
-References: <575387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.7.1 -> 3.7.2
+Date: Sun, 25 Oct 2026 23:01:31 +0000
+Message-ID: <575355.c6404616235@nixpkgs.nixlore.dev>
+In-Reply-To: <575355@nixpkgs.nixlore.dev>
+References: <575355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575387#issuecomment-6403356931
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575355#issuecomment-6404616235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened followup PR: https://github.com/NixOS/nixpkgs/pull/578979
+already on master
