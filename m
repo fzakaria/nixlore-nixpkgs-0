@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ingress: 1.3.2 -> 1.4.0
-Date: Sun, 25 Oct 2026 19:42:48 +0000
-Message-ID: <578339.merged.1792957368@nixpkgs.nixlore.dev>
-In-Reply-To: <578339@nixpkgs.nixlore.dev>
-References: <578339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rom: init at 0.3.1
+Date: Sun, 25 Oct 2026 19:42:57 +0000
+Message-ID: <578391.r5644924268@nixpkgs.nixlore.dev>
+In-Reply-To: <578391@nixpkgs.nixlore.dev>
+References: <578391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578339
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578391#pullrequestreview-5644924268
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b277972a593eb0757e43407321b08e3fa90653.
+Approved.
+
+Reviewed-by: amaanq <amaanq@users.noreply.github.com>
