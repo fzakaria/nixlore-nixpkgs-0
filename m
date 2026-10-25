@@ -1,16 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libpng12: drop
-Date: Sun, 25 Oct 2026 12:55:21 +0000
-Message-ID: <577920.c6397906169@nixpkgs.nixlore.dev>
-In-Reply-To: <577920@nixpkgs.nixlore.dev>
-References: <577920@nixpkgs.nixlore.dev>
+Subject: Re: nixos/linux-kernel: resuming from suspend triggers shutdown/poweroff
+Date: Sun, 25 Oct 2026 14:21:58 +0000
+Message-ID: <577729.c6398809383@nixpkgs.nixlore.dev>
+In-Reply-To: <577729@nixpkgs.nixlore.dev>
+References: <577729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920#issuecomment-6397906169
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577729#issuecomment-6398809383
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-conflicted against https://github.com/NixOS/nixpkgs/pull/576884, rebased and fixed.
-also cc @iwanb who is listed maintainer for transcribe.
+I noticed a potentially related problem where pressing the power button, which usually suspends my machine, triggers a shutdown. The [fix](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=ab06eb9204010c61e754bf4e71ee6f554584714d) for that is queued for 6.18.
