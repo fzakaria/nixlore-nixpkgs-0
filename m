@@ -1,31 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauno-monitor: 0.3.9 -> .0.3.9
-Date: Sun, 25 Oct 2026 08:59:02 +0000
-Message-ID: <578691.patch.62118a1afea1@nixpkgs.nixlore.dev>
-In-Reply-To: <578691@nixpkgs.nixlore.dev>
-References: <578691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bentopdf: 2.8.8 -> 2.8.10
+Date: Sun, 25 Oct 2026 09:00:13 +0000
+Message-ID: <578682.c6395685322@nixpkgs.nixlore.dev>
+In-Reply-To: <578682@nixpkgs.nixlore.dev>
+References: <578682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578691/commits/62118a1afea12c1072e77328d9b0941c13f57075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578682#issuecomment-6395685322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tauno-monitor/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@charludo wants to merge this PR.
 
-diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
-index 4bcf3b71e299..f3ec90daf100 100644
---- a/pkgs/by-name/ta/tauno-monitor/package.nix
-+++ b/pkgs/by-name/ta/tauno-monitor/package.nix
-@@ -14,7 +14,7 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tauno-monitor";
--  version = "0.3.9";
-+  version = ".0.3.9";
-   pyproject = false;
- 
-   __structuredAttrs = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: charludo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: charludo is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
