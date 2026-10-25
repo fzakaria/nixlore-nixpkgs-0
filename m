@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crow before 1.3.4 Denial of Service via Deeply Nested JSON in crow::json::load()
-Date: Sun, 25 Oct 2026 08:25:44 +0000
-Message-ID: <578669@nixpkgs.nixlore.dev>
+Subject: MongoDB Compass trusts certificates issued by recoverable eMudhra intermediate CAs
+Date: Sun, 25 Oct 2026 08:25:51 +0000
+Message-ID: <578670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578670
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3171)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3172)
 
-## [CVE-2026-116011](https://tracker.security.nixos.org/suggestions/by-id/60902) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-116011))
+## [CVE-2026-115929](https://tracker.security.nixos.org/suggestions/by-id/60911) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115929))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**7.6 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Crow before 1.3.4 Denial of Service via Deeply Nested JSON in crow::json::load()**
-Crow before 1.3.4 contains an uncontrolled recursion vulnerability in crow::json::load() that allows remote unauthenticated attackers to crash the server by sending deeply nested JSON. Attackers can send a request body with thousands of nested objects to exhaust the worker thread stack, terminating the process and dropping all connections.
+**MongoDB Compass trusts certificates issued by recoverable eMudhra intermediate CAs**
+MongoDB Compass relies on Electron, a third-party runtime that carries its own TLS root certificate store. This root certificate store has the recoverable eMudhra intermediate CA certificates. Issue is resolved by updating to Compass 1.53.1, which includes Electron 44.9.1.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-7x84-xhp8-6cqj)](https://github.com/CrowCpp/Crow/security/advisories/GHSA-7x84-xhp8-6cqj) (`vendor-advisory`)
-- https://github.com/CrowCpp/Crow/commit/6956b7ca93c5df22f5aaccd670e5aa000c0d882b (`patch`)
-- [Crow v1.3.4 Release Notes](https://github.com/CrowCpp/Crow/releases/tag/v1.3.4) (`release-notes`)
-- https://github.com/CrowCpp/Crow/blob/v1.3.3/include/crow/json.h#L878 (`technical-description`)
-- [VulnCheck Advisory: Crow before 1.3.4 Denial of Service via Deeply Nested JSON in crow::json::load()](https://www.vulncheck.com/advisories/crow-before-1.3.4-denial-of-service-via-deeply-nested-json-in-crow-json-load) (`third-party-advisory`)
+- https://github.com/mongodb-js/compass/releases/tag/v1.53.1
+- https://releases.electronjs.org/release/v44.9.1
+- https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/
 
 ## Affected packages
 
-- `crow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crow+in%3Atitle+-%3E+in%3Atitle))
-  - 1.3.2@master
-  - 1.3.0.0@release-26.05
+- `mongodb-compass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mongodb-compass+in%3Atitle+-%3E+in%3Atitle))
+  - 1.53.0@master
+  - 1.49.12@release-26.05
 
 ## Affected package maintainers
 
-@fliiiix
+@friedow, @iamanaws
 
 # Next steps
 
@@ -76,4 +74,4 @@ Crow before 1.3.4 contains an uncontrolled recursion vulnerability in crow::json
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/578669
+GitHub: https://github.com/NixOS/nixpkgs/issues/578670
