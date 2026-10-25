@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emacs: bump elisp packages
-Date: Sun, 25 Oct 2026 23:05:02 +0000
-Message-ID: <578661.merged.1792969502@nixpkgs.nixlore.dev>
-In-Reply-To: <578661@nixpkgs.nixlore.dev>
-References: <578661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-image: 0.14.1 -> 0.14.2
+Date: Sun, 25 Oct 2026 23:14:44 +0000
+Message-ID: <578757.c6404751256@nixpkgs.nixlore.dev>
+In-Reply-To: <578757@nixpkgs.nixlore.dev>
+References: <578757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578661
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578757#issuecomment-6404751256
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c59f451666172b2448b7f5ff2cf69dcc761acf5.
+@NixOS/nixpkgs-merge-bot merge
