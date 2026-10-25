@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: 0.19.2 -> 0.20.0
-Date: Sun, 25 Oct 2026 11:09:21 +0000
-Message-ID: <575943.c6396880479@nixpkgs.nixlore.dev>
-In-Reply-To: <575943@nixpkgs.nixlore.dev>
-References: <575943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.63.0 -> 0.64.0
+Date: Sun, 25 Oct 2026 11:12:49 +0000
+Message-ID: <575941.c6396912900@nixpkgs.nixlore.dev>
+In-Reply-To: <575941@nixpkgs.nixlore.dev>
+References: <575941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575943#issuecomment-6396880479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575941#issuecomment-6396912900
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 575943`
-Commit: [`3c51cbda3509233e5a52b0489868f230ff7b3cd1`](https://github.com/NixOS/nixpkgs/commit/3c51cbda3509233e5a52b0489868f230ff7b3cd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c51cbda3509233e5a52b0489868f230ff7b3cd1..pull/575943/head))
-Merge: [`d8ac00c395e16e1ccdb12a938deaaa407354e731`](https://github.com/NixOS/nixpkgs/commit/d8ac00c395e16e1ccdb12a938deaaa407354e731)
+Command: `nixpkgs-review pr 575941`
+Commit: [`827a374aa4e97c51908da544061dd5b6de9b6a4c`](https://github.com/NixOS/nixpkgs/commit/827a374aa4e97c51908da544061dd5b6de9b6a4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/827a374aa4e97c51908da544061dd5b6de9b6a4c..pull/575941/head))
+Merge: [`6aeed146e98b7418c1d0ca590e9a37cc1f210f04`](https://github.com/NixOS/nixpkgs/commit/6aeed146e98b7418c1d0ca590e9a37cc1f210f04)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40186721435/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40186799634/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dgmrjk663jqra5dfqiwjr3xagwqzss50-multi-scrobbler-0.20.0
+  /nix/store/jdjfzbhw87czjw6arnwpmcrkyq7l91kk-gemini-cli-bin-0.64.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/pbp2s51iqfcb5mxq37lk5k6x0l61v08b-multi-scrobbler-0.20.0
+  /nix/store/2vw6wlvklrs5d1ym8zvvpgi1z0mvfrpz-gemini-cli-bin-0.64.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zb8jc4i9pzaflbbw7135bawxhzddpgqx-multi-scrobbler-0.20.0
+  /nix/store/7sp6w6q5akzrz1vwkmqw67d5l19796fh-gemini-cli-bin-0.64.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- multi-scrobbler
+- gemini-cli-bin
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- multi-scrobbler
+- gemini-cli-bin
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- multi-scrobbler
+- gemini-cli-bin
