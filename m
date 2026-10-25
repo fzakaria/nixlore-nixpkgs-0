@@ -1,49 +1,75 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svtplay-dl: 4.199 -> 4.211
-Date: Sun, 25 Oct 2026 08:18:41 +0000
-Message-ID: <578660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svtplay-dl: 4.199 -> 4.211
+Date: Sun, 25 Oct 2026 08:18:42 +0000
+Message-ID: <578660.patch.31418fa92cde@nixpkgs.nixlore.dev>
+In-Reply-To: <578660@nixpkgs.nixlore.dev>
+References: <578660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578660/commits/31418fa92cde113aa868e84ae55c443f1e4806ea
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update svtplay-dl and also start using version check hook.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also start using version check hook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578660
-base-commit: 465869aef9b4fb5b5bc87b4dcd562834104b120c
+ pkgs/by-name/sv/svtplay-dl/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
+index 8aa29940ec19..8f4e5bd5222a 100644
+--- a/pkgs/by-name/sv/svtplay-dl/package.nix
++++ b/pkgs/by-name/sv/svtplay-dl/package.nix
+@@ -6,6 +6,7 @@
+   python3Packages,
+   perl,
+   ffmpeg,
++  versionCheckHook,
+ }:
+ 
+ let
+@@ -22,7 +23,7 @@ let
+     requests-mock
+     ;
+ 
+-  version = "4.199";
++  version = "4.211";
+ 
+ in
+ 
+@@ -35,7 +36,7 @@ buildPythonApplication {
+     owner = "spaam";
+     repo = "svtplay-dl";
+     tag = version;
+-    hash = "sha256-anPYRC/BDJnLtuVBaGHmU4K6e4xw/ZvDeUMXes508Kg=";
++    hash = "sha256-6doZQN4hXlK/TLSY0VekGwNrZ9WVFOrEYxjxbnariXc=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -54,11 +55,13 @@ buildPythonApplication {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     mock
++    pytestCheckHook
+     requests-mock
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   pytestFlags = [
+     "--doctest-modules"
+   ];
+@@ -76,10 +79,6 @@ buildPythonApplication {
+     makeWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}")
+   '';
+ 
+-  postInstallCheck = ''
+-    $out/bin/svtplay-dl --help > /dev/null
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
