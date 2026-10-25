@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain-bittorrent: 2.4.3 -> 2.4.4
-Date: Sun, 25 Oct 2026 14:02:07 +0000
-Message-ID: <578809.patch.5cfcd1232a29@nixpkgs.nixlore.dev>
-In-Reply-To: <578809@nixpkgs.nixlore.dev>
-References: <578809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x32edit,m32edit: fix launch when /lib and /lib64 don't exist on the host
+Date: Sun, 25 Oct 2026 14:04:03 +0000
+Message-ID: <578810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578809/commits/5cfcd1232a29fe5c95b8a6b31fe43dc0926b99f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578810
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rain-bittorrent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes #578570
 
-diff --git a/pkgs/by-name/ra/rain-bittorrent/package.nix b/pkgs/by-name/ra/rain-bittorrent/package.nix
-index 23994004123e..2850301fa770 100644
---- a/pkgs/by-name/ra/rain-bittorrent/package.nix
-+++ b/pkgs/by-name/ra/rain-bittorrent/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rain";
--  version = "2.4.3";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "cenkalti";
-     repo = "rain";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ePfJzHIADWdA6615VDNfzeI3yZ8MlX4ng7/xBKLCCi0=";
-+    hash = "sha256-+SiyqzEgdLYwgNCouprEFlv9eVW3H16p9K6cv8Oj4PQ=";
-   };
- 
--  vendorHash = "sha256-mPx6krthOC5HdR3B7E+WmtZepewwPdNCGPCS4MWhty4=";
-+  vendorHash = "sha256-6w3q6MZ0IdENKl7WpRdgAYIlOvmpbExURocpKPmwsDI=";
- 
-   meta = {
-     description = "BitTorrent client and library in Go";
+The wrapper used `bwrap --dev-bind / /` and then bound the Debian libraries onto `/lib` and `/lib64`. Because the host root is the mount base, bwrap has to create those mountpoints on the real root filesystem. Unprivileged users can't do that on systems where `/lib` and `/lib64` don't exist (the NixOS default):
+
+    bwrap: Can't create file /lib: Permission denied
+
+Running once as root "fixes" it because it permanently creates `/lib` on the host, which matches the report in the issue. It works on systems where something (e.g. `programs.nix-ld`) already provides `/lib64`.
+
+Instead, let bwrap build its own tmpfs root and bind every top-level host entry except `/lib`, `/lib64` and `/usr` into it, so the mountpoints are created in the sandbox only. Top-level symlinks are recreated with `--symlink`. `/usr` is still hidden behind a tmpfs as before.
+
+The wrapper is now written with a quoted heredoc plus `substituteInPlace`, and forwards its arguments to the wrapped binary.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Launched `x32-edit` on a system without `/lib` and `/lib64`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+cc @owobred
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578810
+base-commit: a7ddf69987bb0c133b74a769f64df805e390b8de
