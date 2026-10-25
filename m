@@ -1,19 +1,32 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Sun, 25 Oct 2026 12:56:35 +0000
-Message-ID: <577286.r5643284104@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.30.2 -> 1.31.0
+Date: Sun, 25 Oct 2026 14:05:44 +0000
+Message-ID: <577082.c6398636001@nixpkgs.nixlore.dev>
+In-Reply-To: <577082@nixpkgs.nixlore.dev>
+References: <577082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#pullrequestreview-5643284104
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#issuecomment-6398636001
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> r-ryantm already handles this via the GitHub releases fallback. see all the changes on the file.
 
-seems good. `__darwinAllowLocalNetworking` was needed for old sable, but it's fine here without. Btw if you want, feel free to add me as a package maintainer on -next as well, can't hurt.
+huh I thought r-ryantm was using `nix-shell maintainers/scripts/update.nix --argstr package freshrss`, still that maintainers script requires a passthru.updateScript defined so I think it's a reasonable thing to add.
 
-Reviewed-by: fugidev <fugidev@users.noreply.github.com>
+```
+❯ nix-shell maintainers/scripts/update.nix --argstr package freshrss
+error:
+       … while evaluating an expression to select 'drvPath' on it
+         at «internal»:1:551:
+       … while evaluating strict
+         at «internal»:1:551:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: Package with an attribute name `freshrss` does not have a `passthru.updateScript` attribute defined.
+
+       note: trace involved the following derivations:
+       derivation 'nixpkgs-update-script'
+```
