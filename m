@@ -1,19 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykoplenti: 1.5.0 -> 1.5.1
-Date: Sun, 25 Oct 2026 16:13:47 +0000
-Message-ID: <578851.r5644084729@nixpkgs.nixlore.dev>
-In-Reply-To: <578851@nixpkgs.nixlore.dev>
-References: <578851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] libgda{5,6}: drop
+Date: Sun, 25 Oct 2026 16:14:11 +0000
+Message-ID: <578874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578851#pullrequestreview-5644084729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578874
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+libgda has been effectively [unmaintained upstream](https://gitlab.gnome.org/GNOME/libgda/-/commits/master?ref_type=HEADS) since December 2023, which I find problematic for a database client library.
 
-Change looks good to me.
+Verified basic functionality of `planner` and `gnomeExtensions.copyous`.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+cc @jtojnar
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `planner`, `gnomeExtensions.copyous`
+  - [x] aarch64-linux — `planner`, `gnomeExtensions.copyous`
+  - [x] aarch64-darwin — `planner`
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — `planner`
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578874
+base-commit: 7e2190e1ea8b278fd477806897279a33aff93026
