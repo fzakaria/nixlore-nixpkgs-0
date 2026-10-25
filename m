@@ -1,8 +1,8 @@
 From: "akrine346b" <akrine346b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Stcgal: init at 1.10
-Date: Sun, 25 Oct 2026 08:01:53 +0000
-Message-ID: <578655.closed.1792915313@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 08:02:17 +0000
+Message-ID: <578655.reopened.1792915337@nixpkgs.nixlore.dev>
 In-Reply-To: <578655@nixpkgs.nixlore.dev>
 References: <578655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
