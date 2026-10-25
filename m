@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Fri, 23 Oct 2026 21:43:53 +0000
-Message-ID: <531657.r5634775249@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: Darwin app bundle fails from /Applications/Nix Apps due to copied ghidraRun symlink
+Date: Sun, 25 Oct 2026 20:12:30 +0000
+Message-ID: <531872.c6402602339@nixpkgs.nixlore.dev>
+In-Reply-To: <531872@nixpkgs.nixlore.dev>
+References: <531872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#pullrequestreview-5634775249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531872#issuecomment-6402602339
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+fwiw: does not appear to be an issue anymore. May have been temporary issue with `nix-darwin`? I am using `nix-darwin@57abbd54db8e267474f9154d80bad195462fa081` (~4 days ago, 2026-10-21)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I did try with the `12.2` change request I created -- https://github.com/NixOS/nixpkgs/pull/578183, but I didn't modify anything in the store bundle.
