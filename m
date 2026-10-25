@@ -1,26 +1,44 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages.nvtx: build from source; python3Packages.nvtx: init at 0.2.16; cudaPackages.rmm: use nvtx
-Date: Sun, 25 Oct 2026 21:00:46 +0000
-Message-ID: <573836.rc4372398074@nixpkgs.nixlore.dev>
-In-Reply-To: <573836.rc4370362447@nixpkgs.nixlore.dev>
-References: <573836@nixpkgs.nixlore.dev> <573836.rc4370362447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Sun, 25 Oct 2026 21:12:18 +0000
+Message-ID: <573809.c6403350769@nixpkgs.nixlore.dev>
+In-Reply-To: <573809@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836#discussion_r4372398074
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-6403350769
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12410,6 +12412,12 @@ self: super: with self; {
->  
->    nvmath-python = callPackage ../development/python-modules/nvmath-python { };
->  
-> +  nvtx = callPackage ../development/python-modules/nvtx {
-> +    # Only for its source and versions. Every CUDA package set from 12.9 on has the same source build, while earlier
-> +    # ones (possibly the default cudaPackages) use the redistributable.
-> +    nvtx = pkgs.cudaPackages_13.nvtx;
+## :x: `nixpkgs-review` result
 
-That’s correct. Generally when people override default versions they’re just changing the alias. They should also always use final instead of prev.
-This should actually have been just cudaPackages instead of a versioned one so it breaks appropriately, I wasn’t thinking when I changed this one (my bad).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfc8b68`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfc8b68b8d5385e0d2a5c41c2cb91a9a6cb08a5a))
+
+Command: `nixpkgs-review pr 573809`
+Commit: [`bad35f19b9af3537baf11953a3ee3158ff0d3afa`](https://github.com/NixOS/nixpkgs/commit/bad35f19b9af3537baf11953a3ee3158ff0d3afa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bad35f19b9af3537baf11953a3ee3158ff0d3afa..pull/573809/head))
+Merge: [`a08c191efab33db1bcbc20e4a9146adfaa890268`](https://github.com/NixOS/nixpkgs/commit/a08c191efab33db1bcbc20e4a9146adfaa890268)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/40230981362/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidcraft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidcraft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- solidcraft
