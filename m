@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] huggingface-cli: init, fix darwin sandbox build
-Date: Sun, 25 Oct 2026 09:56:29 +0000
-Message-ID: <578533.r5642616277@nixpkgs.nixlore.dev>
-In-Reply-To: <578533@nixpkgs.nixlore.dev>
-References: <578533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_2: 2.4.1 -> 2.5.0
+Date: Sun, 25 Oct 2026 10:01:25 +0000
+Message-ID: <578387.c6396252628@nixpkgs.nixlore.dev>
+In-Reply-To: <578387@nixpkgs.nixlore.dev>
+References: <578387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578533#pullrequestreview-5642616277
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578387#issuecomment-6396252628
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks Ethan!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@yzhou216 Thanks, "fixed" the darwin failure. :sweat_smile:
