@@ -1,38 +1,15 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.SingleR: fix build
-Date: Sun, 25 Oct 2026 20:31:23 +0000
-Message-ID: <578972.patch.d02dfb37509a@nixpkgs.nixlore.dev>
-In-Reply-To: <578972@nixpkgs.nixlore.dev>
-References: <578972@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Window is empty
+Date: Sun, 25 Oct 2026 20:35:03 +0000
+Message-ID: <578970.c6402897031@nixpkgs.nixlore.dev>
+In-Reply-To: <578970@nixpkgs.nixlore.dev>
+References: <578970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578972/commits/d02dfb37509ac045370609764347836964770627
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578970#issuecomment-6402897031
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ef79798d7f005cdeace7e7c70e6350eb0e32c390.
----
- pkgs/development/r-modules/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7a23f7e7c917..c8d150455aaa 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2440,12 +2440,8 @@ let
-       };
-     });
- 
--    SingleR = old.SingleR.overrideAttrs (attrs: {
--      postPatch = ''
--        substituteInPlace src/find_classic_markers.cpp --replace-fail \
--          "Rcpp::IntegerVector val(de_n);" \
--          "Rcpp::IntegerVector val(static_cast<int>(de_n));"
--      '';
-+    SpliceWiz = old.SpliceWiz.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-     });
- 
-     SynExtend = old.SynExtend.overrideAttrs (attrs: {
+Can't reproduce this on my system, ran using `NIXPKGS_ALLOW_UNFREE=1 nix run nixpkgs#obsidian --impure`. I'm on the same NixOS unstable revision as you, on Niri. Can you share more information on your system configuration, such as whether you're using Wayland/X11, and what DE you're using?
