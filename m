@@ -1,40 +1,26 @@
-From: "willow | laptop" <no@no>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxst: Bumped version to 0.5.4
-Date: Sun, 25 Oct 2026 22:42:58 +0000
-Message-ID: <579006.patch.db96de7e2a56@nixpkgs.nixlore.dev>
-In-Reply-To: <579006@nixpkgs.nixlore.dev>
-References: <579006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop: 2.15 -> 2.16.1
+Date: Sun, 25 Oct 2026 22:49:35 +0000
+Message-ID: <578968.c6404497147@nixpkgs.nixlore.dev>
+In-Reply-To: <578968@nixpkgs.nixlore.dev>
+References: <578968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579006/commits/db96de7e2a561ca4622d34652ec405cf442ce750
-X-GitHub-Login: welololol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578968#issuecomment-6404497147
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lxst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It failed for me.
+> 
+> ```
+> powertop> building '/nix/store/cp58vb8sf2llzhiq58sy875120pcczrf-powertop-2.16.1.drv'
+> powertop> Running phase: unpackPhase
+> powertop> unpacking source archive /nix/store/5b8fhlc134pblmyc53401bpr1iflp1h9-source
+> powertop> source root is source
+> powertop> Running phase: patchPhase
+> powertop> substituteStream() in derivation powertop-2.16.1: ERROR: pattern /usr/share/hwdata/pci.ids doesn't match anything in file 'src/lib.cpp'
+> ```
 
-diff --git a/pkgs/development/python-modules/lxst/default.nix b/pkgs/development/python-modules/lxst/default.nix
-index f9c1d22427c8..2e2ed0d77d50 100644
---- a/pkgs/development/python-modules/lxst/default.nix
-+++ b/pkgs/development/python-modules/lxst/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lxst";
--  version = "0.5.0";
-+  version = "0.5.4";
-   format = "wheel";
-   __structuredAttrs = true;
- 
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
-     format = "wheel";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-k1HiWv/5iIuSjaeIIDyELX+1FHI3k15IJwxUwUutpM0=";
-+    hash = "sha256-/q3rJE0SN4wnw12+SKJR/02wP688j1W3afnXZW0K3rc=";
-   };
- 
-   # We can't use a postPatch here to do the substitution because the wheel is
+Ah I see, I was mistakingly reviewing the master branch and not the tagged branch. Upstream hasn't yet added the pci.ids file resolution in this tag, so I'll remove that for now.
