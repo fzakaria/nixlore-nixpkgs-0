@@ -1,35 +1,47 @@
-From: "Anish Pallati" <i@anish.land>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pitchfork: add anish to maintainers
-Date: Sun, 25 Oct 2026 08:55:46 +0000
-Message-ID: <578689.patch.009e3966fd02@nixpkgs.nixlore.dev>
-In-Reply-To: <578689@nixpkgs.nixlore.dev>
-References: <578689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.prefect: 3.8.6 -> 3.9.0
+Date: Sun, 25 Oct 2026 08:57:12 +0000
+Message-ID: <578690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578689/commits/009e3966fd020815a3b251c3f45e1bc74019d7b3
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578690
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/pi/pitchfork/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/pi/pitchfork/package.nix b/pkgs/by-name/pi/pitchfork/package.nix
-index 5debdc9717c8..75df121dd3e6 100644
---- a/pkgs/by-name/pi/pitchfork/package.nix
-+++ b/pkgs/by-name/pi/pitchfork/package.nix
-@@ -99,7 +99,10 @@ rustPlatform.buildRustPackage (
-       changelog = "https://github.com/jdx/pitchfork/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-       license = lib.licenses.mit;
-       mainProgram = "pitchfork";
--      maintainers = with lib.maintainers; [ esteve ];
-+      maintainers = with lib.maintainers; [
-+        esteve
-+        anish
-+      ];
-     };
-   }
- )
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578690
+base-commit: c4c044fb240dfdab7fe4ddfe0cac00923dc9aadb
