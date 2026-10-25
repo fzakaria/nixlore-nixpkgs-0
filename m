@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-markdown-inline: 0.5.3 -> 0.5.4
-Date: Sun, 25 Oct 2026 09:07:47 +0000
-Message-ID: <578281.c6395756849@nixpkgs.nixlore.dev>
-In-Reply-To: <578281@nixpkgs.nixlore.dev>
-References: <578281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-markdown: 0.5.3 -> 0.5.4
+Date: Sun, 25 Oct 2026 09:08:59 +0000
+Message-ID: <578282.c6395767674@nixpkgs.nixlore.dev>
+In-Reply-To: <578282@nixpkgs.nixlore.dev>
+References: <578282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578281#issuecomment-6395756849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578282#issuecomment-6395767674
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 578281`
-Commit: [`56aed46fdaf510aa047da031e408804dedf239dd`](https://github.com/NixOS/nixpkgs/commit/56aed46fdaf510aa047da031e408804dedf239dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56aed46fdaf510aa047da031e408804dedf239dd..pull/578281/head))
-Merge: [`ca66af9f9f5dca0b39b8da04bcfa84af724a52e6`](https://github.com/NixOS/nixpkgs/commit/ca66af9f9f5dca0b39b8da04bcfa84af724a52e6)
+Command: `nixpkgs-review pr 578282`
+Commit: [`e978ff3ca30cddfce035e58ae749f1c265d39047`](https://github.com/NixOS/nixpkgs/commit/e978ff3ca30cddfce035e58ae749f1c265d39047) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e978ff3ca30cddfce035e58ae749f1c265d39047..pull/578282/head))
+Merge: [`05fed7f9ba23b05e2331cac9bcbd10244c67a787`](https://github.com/NixOS/nixpkgs/commit/05fed7f9ba23b05e2331cac9bcbd10244c67a787)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40178059226/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40177980984/attempts/1
 
 Download packages from cache:
 
@@ -32,14 +32,14 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/qz5460vmqafv6cyjzcrx9624xw8rfb06-evil-helix-20250915 \
-  /nix/store/awrqwjkf8kpcm5gkrw98mws2bq4i8i6c-helix-25.07.1 \
-  /nix/store/yak0qs0df12cjik8q4yyy6dsd0yw4yyk-python3.14-tree-sitter-markdown-inline-0.5.4-dist \
-  /nix/store/xn23lavy6ai6764x7zzykg5660bww4yy-steelix-0-unstable-2026-10-18 \
-  /nix/store/wgr8k63zgqwzj0kbic4j58xi33cb309i-tree-sitter-markdown_inline-0.5.4 \
-  /nix/store/rxhvp9p7y2fwl0sw15q48a92k1znymk6-python3.14-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/gcc47hx35l7863ph9azw934xbczg7skx-python3.13-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/ca05bycv8lzh9gp8mfjwcxxli7xxfmk5-python3.13-tree-sitter-markdown-inline-0.5.4-dist
+  /nix/store/lpjhwrbfb7hxq6xsx2bpsc7asmhk96m2-evil-helix-20250915 \
+  /nix/store/1ss23cm3lsskzqr68a0m0hag101j3m4l-python3.14-tree-sitter-markdown-0.5.4-dist \
+  /nix/store/45hwpq35yyv3yxmsdm3xpj455qlz9k12-helix-25.07.1 \
+  /nix/store/652b45dliffigh6is99h17pahvij9g2w-python3.13-tree-sitter-markdown-0.5.4-dist \
+  /nix/store/q5mxlc8qhsmdllkx0xrhvaqd0d65lq6i-python3.13-tree-sitter-markdown-0.5.4 \
+  /nix/store/1cdmbwz7d79iq8adpal8p80a12if5fh3-steelix-0-unstable-2026-10-18 \
+  /nix/store/iv2jmh1pppbf4pacsxr1i3il8dwvaq0c-python3.14-tree-sitter-markdown-0.5.4 \
+  /nix/store/65cc8cl8yvq5yidp3z9l0m09cj3xy8f8-tree-sitter-markdown-0.5.4
 ```
 - `aarch64-linux`
 ```shell
@@ -49,20 +49,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y00qihimslwqcjvd20b813j837d6ypzs-tree-sitter-markdown-0.5.3 \
-  /nix/store/ii4iz2i0bzmdnrq0lpirzg0sikhgk4j0-python3.13-tree-sitter-markdown-inline-0.5.4-dist \
-  /nix/store/zxvzyicdqwyx9jpr8c617mphq8wflmy1-python3.14-tree-sitter-markdown-inline-0.5.4-dist \
-  /nix/store/pdva6hvzrpwcpvkmckf0pi4x51vvfjx7-python3.14-tree-sitter-markdown-0.5.3-dist \
-  /nix/store/iniwc53jbqxk08qb2x3ndl38kz16hp4h-python3.14-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/qlii0s53812p4qb1042fhhp0qrbfkx8p-tree-sitter-markdown_inline-0.5.4 \
-  /nix/store/bznpa3skqmrim0m67g98dyvg9769f3m2-python3.14-tree-sitter-markdown-0.5.3 \
-  /nix/store/j8rmxw6d39xad7jgb53c2fj8f7kaqajh-steelix-0-unstable-2026-10-18 \
-  /nix/store/lqn0gdc2x3kr5amgqkimbaxjq0y845hp-diffsitter-0.8.4 \
-  /nix/store/hgw8m013igg42d0933gjn541c84k4cz0-evil-helix-20250915 \
-  /nix/store/3ab4xrmayx34zwfgyhp1q9y73pbkcsw8-python3.13-tree-sitter-markdown-0.5.3 \
-  /nix/store/7jbjv572i74lyndgrpm4h2g8lgsvhmw8-helix-25.07.1 \
-  /nix/store/9j3671dar67s9qcjciknv14pzhhn150n-python3.13-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/fpr3y32my04b70kcx44l26692i42ky4h-python3.13-tree-sitter-markdown-0.5.3-dist
+  /nix/store/rjcgsxd98h5ljaa5w61jqnpxkjpbb1z9-tree-sitter-markdown-0.5.4 \
+  /nix/store/vq7w74chzhg56k940x24yn3g088kv54d-python3.13-tree-sitter-markdown-inline-0.5.3-dist \
+  /nix/store/lblp72jxz3imdqrpg5r7sdn8nqw4paiw-python3.14-tree-sitter-markdown-inline-0.5.3-dist \
+  /nix/store/lg39p8n9hy00h4sgp43af77cppisnqh3-python3.14-tree-sitter-markdown-0.5.4-dist \
+  /nix/store/442bh8rip8qr16pjhj1v3in9q1l28i83-python3.14-tree-sitter-markdown-inline-0.5.3 \
+  /nix/store/vl6ijcg7pzv0ld2yg51i0mill0m3gxza-tree-sitter-markdown_inline-0.5.3 \
+  /nix/store/s7857aic9a69niqrgrycp92szrxlmvh5-python3.14-tree-sitter-markdown-0.5.4 \
+  /nix/store/q4lby4lf8dbm76cx5xr65qsqi8s6yl2l-steelix-0-unstable-2026-10-18 \
+  /nix/store/c46la5c3wxvjdpajv14d1xvz524pswlx-diffsitter-0.8.4 \
+  /nix/store/qib4ii4xrrlg42f59pavvyb9dh4nrjjc-evil-helix-20250915 \
+  /nix/store/60imlfqvm6sw5nx6gyr7zaglhnkmlgkw-python3.13-tree-sitter-markdown-0.5.4 \
+  /nix/store/cbwgcvcbgcnd139rs2jvysrmxv34zyf9-helix-25.07.1 \
+  /nix/store/zp6s1vc87bghdcdmfhc3pk1as2219k72-python3.13-tree-sitter-markdown-inline-0.5.3 \
+  /nix/store/rxj8i8cv8gz37ckkwbzq2vsmzidyslz3-python3.13-tree-sitter-markdown-0.5.4-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -72,20 +72,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jqmg7pgif02k2wgb7ysd4yyw3332dl6a-python3.13-tree-sitter-markdown-0.5.3 \
-  /nix/store/xpvi0jxb7yzcjl058gwfpgw1fyqwn8li-tree-sitter-markdown_inline-0.5.4 \
-  /nix/store/a8hrd9xzr3wkdqv4kzh61smjxfiydyfa-helix-25.07.1 \
-  /nix/store/7687dvm9jl0grb1xq2nnpahnkv5d2ds6-steelix-0-unstable-2026-10-18 \
-  /nix/store/470l4dvam01y3xj7g7l741y9jqpgbjhg-evil-helix-20250915 \
-  /nix/store/f0a4bh6naa9ijgqahs2x8s28fgmwcpq2-python3.14-tree-sitter-markdown-inline-0.5.4-dist \
-  /nix/store/jip07kkv7hibc986cgvrsha7r106h24s-diffsitter-0.8.4 \
-  /nix/store/lb5z3d5cmpywpmmv3lklf24fg4k3khar-python3.14-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/qick7jba7bzjxfb4qcqm27ip2id1s43w-python3.13-tree-sitter-markdown-0.5.3-dist \
-  /nix/store/sc8sas6mbhndh280nhnncs1saaiik7cc-python3.14-tree-sitter-markdown-0.5.3 \
-  /nix/store/c91w03zc54v7z4ad758q49rxqn8gk8pz-python3.13-tree-sitter-markdown-inline-0.5.4 \
-  /nix/store/9gw46m3g6rqlvqbmdjppmvzvv30pha76-python3.13-tree-sitter-markdown-inline-0.5.4-dist \
-  /nix/store/8d8mxdbw33qbdf6jaq34bgwa7rrkv9js-python3.14-tree-sitter-markdown-0.5.3-dist \
-  /nix/store/bvvc7b9nzqr2x8i8pzdqx6ky6pq8nvbg-tree-sitter-markdown-0.5.3
+  /nix/store/4gywyfp8ijk26driainaq4fdc0lnsjwi-python3.13-tree-sitter-markdown-0.5.4 \
+  /nix/store/xpg2bxcrszrr6n74zk80k3045j45kfz5-tree-sitter-markdown_inline-0.5.3 \
+  /nix/store/vm3saih3jalkalrp1ajm92hbpvmlp2xg-helix-25.07.1 \
+  /nix/store/gpw1nli0p2vc615cwcdbpys6va3wh3l0-steelix-0-unstable-2026-10-18 \
+  /nix/store/7rp2cdqnwql741b3m7a5gfd03z8v3bni-evil-helix-20250915 \
+  /nix/store/m75mqnfd59lfh5p5lap0jyk1s8dimykl-python3.14-tree-sitter-markdown-inline-0.5.3-dist \
+  /nix/store/9fqmhq8irzvamfpi0p7iryvgpvzsq2w0-diffsitter-0.8.4 \
+  /nix/store/paw582yr5xs2jzbyxm05d6yvdx721cs5-python3.14-tree-sitter-markdown-inline-0.5.3 \
+  /nix/store/2xznmd174gjn3x0s16nkqsbmv8wv907v-python3.13-tree-sitter-markdown-0.5.4-dist \
+  /nix/store/1i8sl55b5qlnx0fgndq1rlms4n0qcfyn-python3.14-tree-sitter-markdown-0.5.4 \
+  /nix/store/qza5906wclrycjdcpdcd6xqgkn8m463r-python3.13-tree-sitter-markdown-inline-0.5.3 \
+  /nix/store/frkwyrib9zwag4s64yzy5ll5sm2sxxfd-python3.13-tree-sitter-markdown-inline-0.5.3-dist \
+  /nix/store/wq30vzm44g9b69dha4gifdcrmzsbyczm-python3.14-tree-sitter-markdown-0.5.4-dist \
+  /nix/store/afcknvflxnxz020ab7k3cxjp3cw6qwqj-tree-sitter-markdown-0.5.4
 ```
 ---
 ### `x86_64-linux`
@@ -93,17 +93,17 @@ nix-store -r \
   :x: 4 packages failed to build:
 
 - diffsitter
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown
+- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
+- tree-sitter-grammars.tree-sitter-markdown-inline
+- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
 
   :white_check_mark: 6 packages built:
 
 - evil-helix
 - helix
-- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
-- tree-sitter-grammars.tree-sitter-markdown-inline
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
+- python314Packages.tree-sitter-grammars.tree-sitter-markdown
+- python313Packages.tree-sitter-grammars.tree-sitter-markdown
+- tree-sitter-grammars.tree-sitter-markdown
 - steelix
 
 ---
@@ -111,11 +111,11 @@ nix-store -r \
 
   :white_check_mark: 10 packages built:
 
-- diffsitter
 - helix
 - evil-helix
-- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
+- diffsitter
 - python313Packages.tree-sitter-grammars.tree-sitter-markdown
+- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
 - python314Packages.tree-sitter-grammars.tree-sitter-markdown
 - tree-sitter-grammars.tree-sitter-markdown
 - tree-sitter-grammars.tree-sitter-markdown-inline
