@@ -1,17 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyspray: use cacert bundle instead of vendored CA bundle
-Date: Sun, 25 Oct 2026 16:54:52 +0000
-Message-ID: <578581.r5644218727@nixpkgs.nixlore.dev>
-In-Reply-To: <578581@nixpkgs.nixlore.dev>
-References: <578581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tealdeer: 1.9.0 -> 1.9.1
+Date: Sun, 25 Oct 2026 16:57:06 +0000
+Message-ID: <578591.r5644225592@nixpkgs.nixlore.dev>
+In-Reply-To: <578591@nixpkgs.nixlore.dev>
+References: <578591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578581#pullrequestreview-5644218727
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578591#pullrequestreview-5644225592
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Reviewed-by: newAM <newAM@users.noreply.github.com>
