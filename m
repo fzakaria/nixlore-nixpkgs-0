@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mscerts: 2026.7.1 -> 2026.8.28
-Date: Sat, 24 Oct 2026 21:19:33 +0000
-Message-ID: <557424.merged.1792876773@nixpkgs.nixlore.dev>
-In-Reply-To: <557424@nixpkgs.nixlore.dev>
-References: <557424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: 2.1.0 -> 2.1.6.2
+Date: Sun, 25 Oct 2026 07:27:44 +0000
+Message-ID: <557448.r5642069671@nixpkgs.nixlore.dev>
+In-Reply-To: <557448@nixpkgs.nixlore.dev>
+References: <557448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557424
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557448#pullrequestreview-5642069671
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe7410c7b9ddbac3854e2f1f9cb497a9bfacabd.
+Approved.
+
+LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
