@@ -1,56 +1,61 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] losslesscut: 3.69.0 -> 3.70.1; fix update script; use dynamic patching
-Date: Sun, 25 Oct 2026 22:14:22 +0000
-Message-ID: <578801.rc4372693316@nixpkgs.nixlore.dev>
-In-Reply-To: <578801.rc4372478393@nixpkgs.nixlore.dev>
-References: <578801@nixpkgs.nixlore.dev> <578801.rc4372478393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-image: 0.14.1 -> 0.14.2
+Date: Sun, 25 Oct 2026 22:22:39 +0000
+Message-ID: <578757.c6404204110@nixpkgs.nixlore.dev>
+In-Reply-To: <578757@nixpkgs.nixlore.dev>
+References: <578757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578801#discussion_r4372693316
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578757#issuecomment-6404204110
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-> @@ -19,35 +19,16 @@ let
-> [...]
-> -    '';
-> +    hash = "sha256-GT1oXlgg0uUdf171NRSXM5uZjetj7bRr3LgZQ8eLXK4=";
->    };
-> 
->    patches = [
-> -    # fixes a few things that try to guess whether it's a dev build
-> -    ./undev.patch
-> -    ./disable-update-check.patch
+## :x: `nixpkgs-review` result
 
-> this removes a change to the settings dialog that makes it clear that "check for updates" doesn't work. I'd like to keep that.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Do you mean this one
-```diff
-diff --git i/src/main/configStore.ts w/src/main/configStore.ts
-index 3a80d2aa..b95546a9 100644
---- i/src/main/configStore.ts
-+++ w/src/main/configStore.ts
-@@ -154,7 +154,6 @@ const defaults: Config = {
-   captureFrameQuality: 0.95,
-   captureFrameFileNameFormat: 'timestamp',
-   enableNativeHevc: true,
--  enableUpdateCheck: true,
-   cleanupChoices: {
-     trashTmpFiles: true, askForCleanup: true, closeFile: true, cleanupAfterExport: false,
-   },
-```
-or this one?
-```diff
-@@ -204,7 +204,7 @@ function Settings({
-           <Row>
-             <KeyCell>{t('Check for updates on startup?')}</KeyCell>
-             <td>
--              <Switch checked={enableUpdateCheck} onCheckedChange={setEnableUpdateCheck} />
-+              (always disabled in nixpkgs build)
-             </td>
-           </Row>
-         )}
-```
-I'll re-implement both in `postPatch`.
+Command: `nixpkgs-review pr 578757`
+Commit: [`64a4499e583d925a84b1ceeaabc59a9582aebd0f`](https://github.com/NixOS/nixpkgs/commit/64a4499e583d925a84b1ceeaabc59a9582aebd0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64a4499e583d925a84b1ceeaabc59a9582aebd0f..pull/578757/head))
+Merge: [`e90a246b81f0dae8e50bb78cac5f1aeaf9be52ef`](https://github.com/NixOS/nixpkgs/commit/e90a246b81f0dae8e50bb78cac5f1aeaf9be52ef)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/40230026058/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
+
+- python313Packages.textual-image
+- jiratui
+- python314Packages.textual-image
+- python313Packages.sendspin
+- python314Packages.sendspin
+- rclip
+
+---
+### `aarch64-linux`
+:white_check_mark: 6 packages built:
+
+- python313Packages.textual-image
+- jiratui
+- python314Packages.textual-image
+- python314Packages.sendspin
+- python313Packages.sendspin
+- rclip
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- rclip
+:white_check_mark: 3 packages built:
+
+- jiratui
+- python313Packages.textual-image
+- python314Packages.textual-image
