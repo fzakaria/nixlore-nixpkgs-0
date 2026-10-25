@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] dnglab: 0.7.2 -> 0.8.0
-Date: Sun, 25 Oct 2026 14:57:28 +0000
-Message-ID: <578829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add VlaDexa
+Date: Sun, 25 Oct 2026 14:57:29 +0000
+Message-ID: <578829.patch.244c38dc4feb@nixpkgs.nixlore.dev>
+In-Reply-To: <578829@nixpkgs.nixlore.dev>
+References: <578829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578829/commits/244c38dc4feb92e4d45ee03072ed752cddf25f05
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #575808.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5d6eee7f3671235a44aa83566c365dafcca565f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578829
-base-commit: 3ea16152199721889ec1b3e9ab1503dbadc583ef
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 07de65127130..90789314b31a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29280,6 +29280,14 @@
+     githubId = 1771332;
+     name = "László Vaskó";
+   };
++  VlaDexa = {
++    name = "Vladislav Grechannik";
++    email = "nixpkgs@vladexa.xyz";
++    keys = [ { fingerprint = "1E21 85DA D156 B08C 2740  D301 D58B FE42 A558 7A72"; } ];
++    github = "VlaDexa";
++    githubId = 52157081;
++    matrix = "@vladexa:vladexa.xyz";
++  };
+   vlinkz = {
+     email = "vmfuentes64@gmail.com";
+     github = "vlinkz";
