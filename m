@@ -1,141 +1,64 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] losslesscut: fix Darwin build
-Date: Sun, 25 Oct 2026 14:58:27 +0000
-Message-ID: <578830.patch.5010039c948d@nixpkgs.nixlore.dev>
-In-Reply-To: <578830@nixpkgs.nixlore.dev>
-References: <578830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vuls: build with `GOEXPERIMENT=jsonv2`
+Date: Sun, 25 Oct 2026 14:58:40 +0000
+Message-ID: <578831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578830/commits/5010039c948d10bd006977a9ec439c100d07683c
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578831
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specify Darwin-specific
-* resourcesDir
-* electron-builder flags
-* installPhase
+`vuls` in the binary cache contains only `bin/trivy-to-vuls`. `cmd/vuls` imports the vendored `github.com/aquasecurity/trivy` 0.74, which imports `encoding/json/v2`. Go 1.26 has this package only with `GOEXPERIMENT=jsonv2`. Without it, `buildGoModule` skips `cmd/vuls` and does not show an error.
 
-Turn off electron-builder's built-in macOS signing step.
-Use darwin.autoSignDarwinBinariesHook for binary signing.
+Changes:
 
-Assisted-by: claude-code: claude-opus-5.5
+- Set `GOEXPERIMENT=jsonv2`. Upstream also builds with this setting.
+- Build with `buildGo126Module`, because trivy 0.74 uses the Go 1.26 API of `encoding/json/v2`.
+- Exclude `cmd/scanner`. It imports trivy, thus it builds only with `GOEXPERIMENT`. Upstream builds it with the `scanner` build tag as `vuls-scanner`.
+- Skip `TestAnalyzeLibrary_PomOnline`, because it needs network access. The `scanner` package imports trivy, thus its tests run only with `GOEXPERIMENT`.
+
+Testing on x86_64-linux: `vuls` builds, `bin` contains `trivy-to-vuls` and `vuls`, and `vuls help` shows the subcommands.
+
+https://github.com/NixOS/nixpkgs/pull/578530 makes `buildGoModule` fail if a transitive import has no Go files for the host platform. Merge this PR before it, or the build of `vuls` fails.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assisted-by: Claude:claude-opus-5-5
+
+https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
+
 ---
- pkgs/by-name/lo/losslesscut/package.nix | 49 +++++++++++++++++++------
- 1 file changed, 38 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-index 89284c0148c9..c327f2bef7dd 100644
---- a/pkgs/by-name/lo/losslesscut/package.nix
-+++ b/pkgs/by-name/lo/losslesscut/package.nix
-@@ -11,11 +11,17 @@
-   copyDesktopItems,
-   makeDesktopItem,
-   imagemagick,
-+  darwin,
- }:
- let
-   yarn-berry = yarn-berry_4;
-   nodejs = nodejs_24;
-   electron = electron_45;
-+  resourcesDir =
-+    if stdenv.hostPlatform.isDarwin then
-+      "Applications/LosslessCut.app/Contents/Resources"
-+    else
-+      "share/losslesscut";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "losslesscut";
-@@ -98,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Hard-code resources path
-     for f in src/main/ffmpeg.ts src/main/i18nCommon.ts; do
-       substituteInPlace "$f" \
--        --replace-fail process.resourcesPath "'$out/share/losslesscut/'"
-+        --replace-fail process.resourcesPath "'$out/${resourcesDir}/'"
-     done
-     catchUnreplacedFiles process.resourcesPath --include="*.ts" --include="*.tsx" src
-   '';
-@@ -118,9 +124,12 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     copyDesktopItems
-     imagemagick
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-   ];
- 
--  desktopItems = [
-+  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-     (makeDesktopItem {
-       name = "losslesscut";
-       desktopName = "LosslessCut";
-@@ -193,7 +202,8 @@ stdenv.mkDerivation (finalAttrs: {
-     yarn electron-builder \
-       --dir \
-       -c.electronDist=electron-dist \
--      -c.electronVersion=${electron.version}
-+      -c.electronVersion=${electron.version} \
-+      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
- 
-     runHook postBuild
-   '';
-@@ -201,24 +211,43 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/bin $out/share/applications
-+    mkdir -p $out/bin
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    mkdir -p $out/share/applications
- 
--    cp -a dist/*-unpacked/resources $out/share/losslesscut
--
--    ln -s -t $out/share/losslesscut/ ${lib.getExe' ffmpeg-headless "ffmpeg"} ${lib.getExe' ffmpeg-headless "ffprobe"}
-+    cp -a dist/*-unpacked/resources $out/${resourcesDir}
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
- 
-+    mv dist/mac*/LosslessCut.app $out/Applications/
-+  ''
-+  + ''
-+    ln -s -t $out/${resourcesDir}/ ${lib.getExe' ffmpeg-headless "ffmpeg"} ${lib.getExe' ffmpeg-headless "ffprobe"}
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-     makeWrapper ${lib.getExe electron} $out/bin/losslesscut \
--      --add-flags $out/share/losslesscut/app.asar \
-+      --add-flags $out/${resourcesDir}/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
- 
-     for size in 16 24 32 48 64 128 256 512; do
-       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-       magick src/renderer/src/icon.svg -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/losslesscut.png
-     done
--
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    makeWrapper $out/Applications/LosslessCut.app/Contents/MacOS/LosslessCut $out/bin/losslesscut
-+  ''
-+  + ''
-     runHook postInstall
-   '';
- 
-+  # Stripping the Electron frameworks breaks them
-+  stripDebugList = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "Applications/LosslessCut.app/Contents/MacOS"
-+  ];
-+
-   __structuredAttrs = true;
- 
-   passthru.updateScript = ./update.sh;
-@@ -229,8 +258,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ${if finalAttrs.src.tag != null then "changelog" else null} =
-       "https://github.com/mifi/lossless-cut/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
--    # electron-builder needs `codesign` for ad-hoc signing on darwin
--    broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [
-       shelvacu
-       ShamrockLee
+GitHub: https://github.com/NixOS/nixpkgs/pull/578831
+base-commit: cf84dfb019c0bbf9dde65d1a500d92c8ad1d0d00
