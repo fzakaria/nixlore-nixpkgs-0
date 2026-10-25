@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcribe: 9.70.1 -> 9.70.3
-Date: Sun, 25 Oct 2026 09:40:12 +0000
-Message-ID: <576884.merged.1792921212@nixpkgs.nixlore.dev>
-In-Reply-To: <576884@nixpkgs.nixlore.dev>
-References: <576884@nixpkgs.nixlore.dev>
+Subject: Re: google-app-engine-go-sdk: upstream package has been deleted
+Date: Sun, 25 Oct 2026 09:46:06 +0000
+Message-ID: <576930.closed.1792921566@nixpkgs.nixlore.dev>
+In-Reply-To: <576930@nixpkgs.nixlore.dev>
+References: <576930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576884
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576930
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9b87ea1f5422f39b9522ddc43f33113aaf29ec.
+Closed.
