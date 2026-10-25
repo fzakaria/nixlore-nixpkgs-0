@@ -1,12 +1,12 @@
 From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] securo: init at 0.23.0, nixos/securo: init module, nixos/tests/securo: init tests
-Date: Sun, 25 Oct 2026 16:22:26 +0000
-Message-ID: <533641.rc4371501680@nixpkgs.nixlore.dev>
-In-Reply-To: <533641.rc4330498956@nixpkgs.nixlore.dev>
-References: <533641@nixpkgs.nixlore.dev> <533641.rc4330498956@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 16:22:45 +0000
+Message-ID: <533641.rc4371502540@nixpkgs.nixlore.dev>
+In-Reply-To: <533641.rc4330516919@nixpkgs.nixlore.dev>
+References: <533641@nixpkgs.nixlore.dev> <533641.rc4330516919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4371501680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#discussion_r4371502540
 X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/se/securo/package.nix b/pkgs/by-name/se/securo/package.nix
 > @@ -0,0 +1,176 @@
 > [...]
-> +    cryptography
-> +    fastapi
-> +    fastapi-users
-> +    fastapi-users-db-sqlalchemy
-> +    fastembed
-> +    httpx
-> +    ofxparse
-> +    passlib
+> +      };
+> +    };
+> +  };
+> +in
+> +py.pkgs.buildPythonPackage {
+> +  pname = "securo-backend";
+> +  inherit src version;
+> +
 
-Thank you, that was an oversight. Updated
+Updated as well. Thank you for the extensive review 🙏
