@@ -1,57 +1,59 @@
-From: "tylerstyle" <tylerstyle@users.noreply.github.com>
+From: "tylerstyle" <tylerstyle.de@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iamb: install bundled themes
-Date: Sun, 25 Oct 2026 14:24:50 +0000
-Message-ID: <578820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iamb: install bundled themes
+Date: Sun, 25 Oct 2026 14:24:51 +0000
+Message-ID: <578820.patch.b35c4db5c483@nixpkgs.nixlore.dev>
+In-Reply-To: <578820@nixpkgs.nixlore.dev>
+References: <578820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820/commits/b35c4db5c483e324f3d7a5cdcfe8b6b7ecfb62da
 X-GitHub-Login: tylerstyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iamb v0.0.13 added bundled themes (`:theme` command and `theme` config option, ulyssa/iamb#796). iamb looks them up in `$XDG_DATA_DIRS/iamb/themes`, so this installs `themes/*.toml` to `$out/share/iamb/themes`, as listed in upstream's [PACKAGING.md](https://github.com/ulyssa/iamb/blob/v0.13.1/PACKAGING.md).
+Since v0.0.13, iamb ships themes that it looks up in
+$XDG_DATA_DIRS/iamb/themes. Install them as listed in upstream's
+PACKAGING.md so that `:theme` and the `theme` option can use them.
 
-Nothing puts `$out/share` on `XDG_DATA_DIRS` otherwise: not nix-shell, not macOS (usually unset there), and not NixOS profiles (`share/iamb` isn't in `environment.pathsToLink`). So the package wraps `iamb` to append it, like `kibi` does for its syntax files. Without the wrapper, `:theme` only offers `default`.
+Nothing puts $out/share on XDG_DATA_DIRS in nix-shell, on macOS or in
+NixOS profiles (share/iamb is not in environment.pathsToLink), so the
+wrapper appends it.
 
-The version bump this PR started with landed in #579015, so it's rebased onto master.
-
-AI disclosure: the commits and this description were prepared with Claude Code (Claude Opus 5.5), see the `Assisted-by:` trailers.
-
-cc @meain
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578820
-base-commit: 87996c5bd0e782e44f804a1989705250184bd317
+ pkgs/by-name/ia/iamb/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
+index ff3697e1f7c1..280f235aaec0 100644
+--- a/pkgs/by-name/ia/iamb/package.nix
++++ b/pkgs/by-name/ia/iamb/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   installShellFiles,
++  makeWrapper,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     installShellFiles
++    makeWrapper
+   ];
+ 
+   postInstall = ''
+@@ -31,6 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -D $src/docs/iamb.svg -t $out/share/icons/hicolor/scalable/apps
+     install -D $src/docs/iamb.metainfo.xml $out/share/appdata/chat.iamb.iamb.appdata.xml
+     install -D $src/iamb.desktop -t $out/share/applications
++    install -Dm644 $src/themes/*.toml -t $out/share/iamb/themes
++
++    # iamb finds its themes only in $XDG_DATA_DIRS/iamb/themes, and neither nix-shell,
++    # macOS nor NixOS profiles (share/iamb is not in pathsToLink) put them there
++    wrapProgram $out/bin/iamb --suffix XDG_DATA_DIRS : $out/share
+   '';
+ 
+   nativeInstallCheckInputs = [
