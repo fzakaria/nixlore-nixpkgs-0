@@ -1,30 +1,17 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multios-usb: init at 0.14.2
-Date: Sat, 24 Oct 2026 23:43:03 +0000
-Message-ID: <563389.r5640337143@nixpkgs.nixlore.dev>
-In-Reply-To: <563389@nixpkgs.nixlore.dev>
-References: <563389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Sun, 25 Oct 2026 05:12:48 +0000
+Message-ID: <563157.c6393795116@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563389#pullrequestreview-5640337143
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6393795116
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-can confirm I needed this config to boot a NixOS iso:
-
-```nix
-boot.initrd = {
-  systemd.enable = false;
-  availableKernelModules = [ "exfat" ];
-  kernelModules = [ "exfat" ];
-  supportedFilesystems = [ "exfat" ];
-};
-```
-
-Reviewed-by: phlip9 <phlip9@users.noreply.github.com>
+Relevant LLVM clang fix:
+- https://github.com/NixOS/nixpkgs/pull/575055 
+https://nixpkgs-tracker.ocfox.me/?pr=575055
