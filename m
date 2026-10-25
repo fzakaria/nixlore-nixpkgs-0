@@ -1,101 +1,38 @@
 From: "Orion" <contact@oriondev.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zedis: init at 0.15.0
-Date: Sun, 25 Oct 2026 22:25:23 +0000
-Message-ID: <579001.patch.ebdafe2ef9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zedis: adjust wayland and libxkbcommon linking
+Date: Sun, 25 Oct 2026 22:25:24 +0000
+Message-ID: <579001.patch.9a01c9a2cd8e@nixpkgs.nixlore.dev>
 In-Reply-To: <579001@nixpkgs.nixlore.dev>
 References: <579001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001/commits/ebdafe2ef9e3f2a7472b0e67bc9a2f346fe16688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001/commits/9a01c9a2cd8e4f21db14781b9a516532c13a4f7f
 X-GitHub-Login: oriionn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zedis/package.nix | 76 +++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/ze/zedis/package.nix
+ pkgs/by-name/ze/zedis/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/ze/zedis/package.nix b/pkgs/by-name/ze/zedis/package.nix
-new file mode 100644
-index 000000000000..a9f89a026566
---- /dev/null
+index a9f89a026566..4e2de61616c2 100644
+--- a/pkgs/by-name/ze/zedis/package.nix
 +++ b/pkgs/by-name/ze/zedis/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  pkg-config,
-+  makeWrapper,
-+
-+  libxcb,
-+  libxkbcommon,
-+  wayland,
-+  vulkan-loader,
-+  fontconfig,
-+  zstd,
-+  openssl,
-+
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zedis";
-+  version = "0.15.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "vicanso";
-+    repo = "zedis";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JGrrz3FTCZPuHMirTq2ifcT26GKuaHPO2YYenkC5els=";
-+  };
-+
-+  cargoHash = "sha256-YpkUzEa/PBpLTPhJpgtfWnGSuWvpUWQcfgBqBLXzdCo=";
-+
-+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    zstd
-+    libxkbcommon
-+    libxcb
-+    wayland
-+    fontconfig
-+    openssl
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/zedis.desktop \
-+      $out/share/applications/zedis.desktop
-+    install -Dm644 assets/icon.png \
-+      $out/share/icons/hicolor/256x256/apps/zedis.png
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/zedis \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          vulkan-loader
-+          wayland
-+          libxkbcommon
-+        ]
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Blazing-fast, native Redis GUI built with Rust and GPUI";
-+    homepage = "https://github.com/vicanso/zedis";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ oriionn ];
-+    mainProgram = "zedis";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@@ -40,7 +40,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zstd
+     libxkbcommon
+     libxcb
+-    wayland
+     fontconfig
+     openssl
+   ];
+@@ -58,7 +57,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         lib.makeLibraryPath [
+           vulkan-loader
+           wayland
+-          libxkbcommon
+         ]
+       }
+   '';
