@@ -1,48 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] romm: 5.2.0 -> 5.4.1
-Date: Mon, 26 Oct 2026 19:01:52 +0000
-Message-ID: <579349.patch.38f37e0a5c41@nixpkgs.nixlore.dev>
-In-Reply-To: <579349@nixpkgs.nixlore.dev>
-References: <579349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
+Date: Mon, 26 Oct 2026 19:03:14 +0000
+Message-ID: <579344.c6424844272@nixpkgs.nixlore.dev>
+In-Reply-To: <579344@nixpkgs.nixlore.dev>
+References: <579344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579349/commits/38f37e0a5c41d1aad26224f00b8b379e8ccaffdf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#issuecomment-6424844272
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b43310fab7f5691ec11ddbed3adabc3abaa37372)
----
- pkgs/by-name/ro/romm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
-index b877fa38cacd..61ad5bc813a6 100644
---- a/pkgs/by-name/ro/romm/package.nix
-+++ b/pkgs/by-name/ro/romm/package.nix
-@@ -18,13 +18,13 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "romm";
--    version = "5.2.0";
-+    version = "5.4.1";
- 
-     src = fetchFromGitHub {
-       owner = "rommapp";
-       repo = "romm";
-       tag = finalAttrs.version;
--      hash = "sha256-ixRgaDnyHzHWJjvC5yB6pD88aUgwtnkF6H7snAFODrE=";
-+      hash = "sha256-9go8Y4rmcrM2wTx8JwiIiR+WKltl1IlaKIVnZ6zzbYM=";
-     };
- 
-     __structuredAttrs = true;
-@@ -155,7 +155,7 @@ stdenvNoCC.mkDerivation (
-         inherit (finalAttrs) version;
-         src = "${finalAttrs.src}/frontend";
- 
--        npmDepsHash = "sha256-k3MYizMevOfYJGRlu650bx1ERUkMBYdvg/JctmdwATo=";
-+        npmDepsHash = "sha256-VvFiIZZo2yeWkP3Sa9zvvaoikCnLb9iLti76JBXg9aU=";
-         npmFlags = [ "--ignore-scripts" ];
-         makeCacheWritable = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6a91201`](https://github.com/Defelo/nixpkgs-review-gha/commit/6a9120172f87fa919d544ecb8eec92d7ba667bf1))
+
+Command: `nixpkgs-review pr 579344`
+Commit: [`e3a4c29f756d0a926b97413d2ef321170bf8fc4d`](https://github.com/NixOS/nixpkgs/commit/e3a4c29f756d0a926b97413d2ef321170bf8fc4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3a4c29f756d0a926b97413d2ef321170bf8fc4d..pull/579344/head))
+Merge: [`3432ad00f977a713a2b29cb16d5b4123fa03d1b7`](https://github.com/NixOS/nixpkgs/commit/3432ad00f977a713a2b29cb16d5b4123fa03d1b7)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/40380621608/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- miniserve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miniserve
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- miniserve
