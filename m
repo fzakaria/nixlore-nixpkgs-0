@@ -1,15 +1,15 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mat2
-Date: Sat, 24 Oct 2026 01:46:37 +0000
-Message-ID: <546115.closed.1792806397@nixpkgs.nixlore.dev>
-In-Reply-To: <546115@nixpkgs.nixlore.dev>
-References: <546115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime-octagram: 0-unstable-2026-07-11 -> 0-unstable-2026-08-31
+Date: Mon, 26 Oct 2026 19:29:54 +0000
+Message-ID: <546385.closed.1793042994@nixpkgs.nixlore.dev>
+In-Reply-To: <546385@nixpkgs.nixlore.dev>
+References: <546385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546115
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546385
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
