@@ -1,15 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.fastmcp: 3.4.7 -> 4.0.10
-Date: Sun, 25 Oct 2026 12:02:34 +0000
-Message-ID: <563493.c6397382334@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Mon, 26 Oct 2026 05:14:22 +0000
+Message-ID: <563157.c6408770817@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#issuecomment-6397382334
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6408770817
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By now fastmcp 4.1.3 has been released. @GaetanLepage do you want to bump it so we can avoid follow-up churn?
+As a note: In general I refer to the work (change set) in the scout branch https://github.com/NixOS/nixpkgs/compare/master...anund:nixpkgs:rocm10-scout.
