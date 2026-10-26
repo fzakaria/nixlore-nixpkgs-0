@@ -1,49 +1,51 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] dulwich: 1.2.17 -> 1.2.21
-Date: Mon, 26 Oct 2026 18:37:22 +0000
-Message-ID: <579339.patch.c63363d93951@nixpkgs.nixlore.dev>
-In-Reply-To: <579339@nixpkgs.nixlore.dev>
-References: <579339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-compass: 1.53.0 -> 1.53.1
+Date: Mon, 26 Oct 2026 18:37:56 +0000
+Message-ID: <579340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579339/commits/c63363d9395161c26c2cd3fa34d53ecf3165f740
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579340
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-12299
+Bump https://github.com/mongodb-js/compass/releases/tag/v1.53.1
+Fix https://tracker.security.nixos.org/suggestions/by-id/60911
+Close https://github.com/NixOS/nixpkgs/issues/578670
 
-(cherry picked from commit 50f27d201904b1549e16bf91482e2241a223b251)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/dulwich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index bd4f109e98e7..70048890d1b2 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dulwich";
--  version = "1.2.17";
-+  version = "1.2.21";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -34,12 +34,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "jelmer";
-     repo = "dulwich";
-     tag = "dulwich-${finalAttrs.version}";
--    hash = "sha256-C7OXh5ahZUm59yBy82YIViHe57NRpdwqxSItvKiT63Q=";
-+    hash = "sha256-JijCxPx0nPW2pXsT90YzB3X8aQ9jD/vGzIST0fMY7yM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-1Vnx7mMuZ36zkrevltIKINued9IKJGJq3nbtYqhfkE4=";
-+    hash = "sha256-OXZY37Gg8saT8aZWAvhcP+kT3zkrXRg4vwCqg9YbxXE=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/579340
+base-commit: 1ad5f5f8294a72582be4dc56c9f507b91aec51ae
