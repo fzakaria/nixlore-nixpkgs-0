@@ -1,55 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bacpypes3: init at 0.0.108
-Date: Mon, 26 Oct 2026 21:22:32 +0000
-Message-ID: <579379.c6427637402@nixpkgs.nixlore.dev>
-In-Reply-To: <579379@nixpkgs.nixlore.dev>
-References: <579379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: unquote makeWrapperArgs values
+Date: Mon, 26 Oct 2026 21:22:33 +0000
+Message-ID: <579359.c6427637605@nixpkgs.nixlore.dev>
+In-Reply-To: <579359@nixpkgs.nixlore.dev>
+References: <579359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579379#issuecomment-6427637402
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579359#issuecomment-6427637605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@karlbeecken wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: karlbeecken is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: karlbeecken is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 579379`
-Commit: [`a66eb538942a71fc8f9f2fd96293b20da260472f`](https://github.com/NixOS/nixpkgs/commit/a66eb538942a71fc8f9f2fd96293b20da260472f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a66eb538942a71fc8f9f2fd96293b20da260472f..pull/579379/head))
-Merge: [`0f2c1348398bb46fc82b8307b729118ae84b8105`](https://github.com/NixOS/nixpkgs/commit/0f2c1348398bb46fc82b8307b729118ae84b8105)
-
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40401791824/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.python-libpcap
-- python314Packages.python-libpcap
-- python313Packages.bacpypes3
-- python314Packages.bacpypes3
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.python-libpcap
-- python314Packages.python-libpcap
-- python313Packages.bacpypes3
-- python314Packages.bacpypes3
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.bacpypes3
-- python313Packages.python-libpcap
-- python314Packages.bacpypes3
-- python314Packages.python-libpcap
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
