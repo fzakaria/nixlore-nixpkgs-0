@@ -1,63 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chipsec: 1.13.20 -> 2.0.9
-Date: Mon, 26 Oct 2026 22:06:18 +0000
-Message-ID: <579402.c6428452594@nixpkgs.nixlore.dev>
-In-Reply-To: <579402@nixpkgs.nixlore.dev>
-References: <579402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pmd: 6.55.0 -> 7.28.0
+Date: Mon, 26 Oct 2026 22:09:41 +0000
+Message-ID: <579407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579402#issuecomment-6428452594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579407
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+update "PMD" to 7.28.0, followed  the PMD 7 migration guide (https://docs.pmd-code.org/latest/pmd_userdocs_migrating_to_pmd7.html) for breaking changes.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579402`
-Commit: `78f2b695f152133c5a9c9e06835460d53170639d`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ❌ 4 packages failed to build:
-
-- linuxPackages_xanmod_stable.chipsec (linuxKernel.packages.linux_xanmod_latest.chipsec, linuxPackages_xanmod_latest.chipsec)
-- linuxPackages_latest.chipsec (linuxKernel.packages.linux_7_3.chipsec)
-- linuxPackages_zen.chipsec (linuxKernel.packages.linux_zen.chipsec)
-- linuxKernel.packages.linux_7_2.chipsec
-
-  ✅ 6 packages built:
-
-- chipsec
-- linuxKernel.packages.linux_6_6.chipsec
-- linuxKernel.packages.linux_6_1.chipsec
-- linuxKernel.packages.linux_6_12.chipsec
-- linuxPackages_xanmod.chipsec (linuxKernel.packages.linux_xanmod.chipsec)
-- linuxPackages.chipsec (linuxKernel.packages.linux_6_18.chipsec)
-
----
-
-linuxPackages_xanmod_stable.chipsec
-<pre>  File &quot;/nix/store/d13f804szzqg28s2i8rbqwlcz2wg63w9-python3.14-setuptools-83.0.0/lib/python3.14/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/d13f804szzqg28s2i8rbqwlcz2wg63w9-python3.14-setuptools-83.0.0/lib/python3.14/site-packages/setuptools/_distutils/dist.py&quot;, line 1020, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 132, in run
-  File &quot;&lt;string&gt;&quot;, line 89, in _build_linux_driver
-  File &quot;/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/lib/python3.14/subprocess.py&quot;, line 473, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-               **kwargs).stdout
-               ^^^^^^^^^
-  File &quot;/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/lib/python3.14/subprocess.py&quot;, line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command &#x27;[&#x27;make&#x27;, &#x27;-C&#x27;, &#x27;/build/source/build/lib.linux-x86_64-cpython-314/drivers/linux&#x27;]&#x27; returned non-zero exit status 2.
-
-TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/579407
+base-commit: b19dce1d9d0f3c55d9fefceda6e82a10e5245b28
