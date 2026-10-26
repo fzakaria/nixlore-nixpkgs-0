@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamdeck-ui: 4.1.4 -> 4.1.5
-Date: Mon, 26 Oct 2026 03:53:15 +0000
-Message-ID: <579074.patch.d74f88548ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <579074@nixpkgs.nixlore.dev>
-References: <579074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyrate-limiter: disable more timing-sensitive tests
+Date: Mon, 26 Oct 2026 03:58:01 +0000
+Message-ID: <579075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579074/commits/d74f88548ea089ae2c8da8d3384100afa52d9702
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579075
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/streamdeck-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow-up to #454074.  These tests fail under load, as kybe236 reported in https://github.com/NixOS/nixpkgs/pull/454074#issuecomment-6385629316.
 
-diff --git a/pkgs/by-name/st/streamdeck-ui/package.nix b/pkgs/by-name/st/streamdeck-ui/package.nix
-index 2a4af3a104c0..1234949f3105 100644
---- a/pkgs/by-name/st/streamdeck-ui/package.nix
-+++ b/pkgs/by-name/st/streamdeck-ui/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "streamdeck-ui";
--  version = "4.1.4";
-+  version = "4.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "streamdeck-linux-gui";
-     owner = "streamdeck-linux-gui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XRtIkDyLick9Pq55Br7lQb6FoygMs4DZEJoAD2/o+pQ=";
-+    hash = "sha256-SaK5PNtS0Z5QYPIGLg80nvAQgX5ubULluc4dbCpiMpo=";
-   };
- 
-   pythonRelaxDeps = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579075
+base-commit: b95002873b2e7729af12c4f0e5b5ada35a5e3d9d
