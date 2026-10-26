@@ -1,51 +1,24 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replaceDirectDependencies: try rewriting with more effort
-Date: Mon, 26 Oct 2026 22:18:10 +0000
-Message-ID: <579409.patch.51be81134501@nixpkgs.nixlore.dev>
-In-Reply-To: <579409@nixpkgs.nixlore.dev>
-References: <579409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libaom: 3.15.1 -> 3.15.2
+Date: Mon, 26 Oct 2026 22:20:45 +0000
+Message-ID: <579410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579409/commits/51be811345018fe57c0a36e364fd401033f74613
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../replace-direct-dependencies.nix             | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #578083.
 
-diff --git a/pkgs/build-support/replace-direct-dependencies.nix b/pkgs/build-support/replace-direct-dependencies.nix
-index 3a51763282e5..f0deb5e222b1 100644
---- a/pkgs/build-support/replace-direct-dependencies.nix
-+++ b/pkgs/build-support/replace-direct-dependencies.nix
-@@ -61,6 +61,16 @@ else
-                 exit 1
-             fi
-             echo "s|$oldBasename|$newBasename|g" >> rewrite.sed
-+            # If the name parts agree, we can also rewrite the old hash by the new.
-+            # Binaries sometimes contain the full string ("hash-name") only in
-+            # garbled form, but at least with the hash intact. For instance
-+            # this happens when compilers optimize string operations into
-+            # vector stores.
-+            if [ "''${oldBasename:32}" = "''${newBasename:32}" ]; then
-+                echo "s|''${oldBasename:0:32}|''${newBasename:0:32}|g" >> rewrite.sed
-+            else
-+                echo "''${oldBasename:0:32} $oldBasename" >> name-changing
-+            fi
-         done
-     }
-     createRewriteScript ${
-@@ -79,4 +89,11 @@ else
-       )
-     }
-     nix-store --dump ${drv} | sed -f rewrite.sed | nix-store --restore $out
-+    if [ -e name-changing ]; then
-+        while read -r oldHash oldBasename; do
-+            if nix-store --dump $out | grep -aqF "$oldHash"; then
-+                echo "warning: $out still contains the hash of $oldBasename" >&2
-+            fi
-+        done < name-changing
-+    fi
-   ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579410
+base-commit: 25d19422f15aa7fc82392ccfcba868c28fc43b64
