@@ -1,61 +1,85 @@
-From: "reo101" <reo101@users.noreply.github.com>
+From: "reo101" <pavel.atanasov2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] waytator: 1.4.0 -> 1.5.1
-Date: Mon, 26 Oct 2026 11:54:52 +0000
-Message-ID: <579192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] waytator: 1.4.0 -> 1.5.1
+Date: Mon, 26 Oct 2026 11:54:53 +0000
+Message-ID: <579192.patch.d0a12757be2c@nixpkgs.nixlore.dev>
+In-Reply-To: <579192@nixpkgs.nixlore.dev>
+References: <579192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579192/commits/d0a12757be2c0daab22a3bfdc93b04481ef94a01
 X-GitHub-Login: reo101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/faetalize/waytator/releases/tag/v1.5.0
+Adds screen recording and a video editor.
+New build inputs: ffmpeg, libdrm, pipewire, rubberband, libgbm, libGL.
+New runtime input: gifski, for GIF export.
+
 https://github.com/faetalize/waytator/releases/tag/v1.5.1
-
-## Things done
-
-Mostly guided by what upstream did to their `nix/package.nix` <https://github.com/faetalize/waytator/compare/v1.4.0...v1.5.1>, but done in steps to validate that we're only adding that is needed.
-
-I've added the new library dependencies in the order of the `pkg-config` errors asking for each one, not sure if that's preferred over just sorting them in some way (they didn't seem sorted beforehand, so yeah).
-
-I've left the new `enableOcr` true by default (I see that most packages with such an argument tend to leave it `false` by default, but we already had this hardcoded, so it's better not to "break" the default, right?).
-When `tesseract` is not installed (i.e. `enableOcr = false`), clicking the OCR button in the GUI leads to a window popping up, saying:
-```
-Tesseract is required for OCR. Install the `tesseract` binary to use this tool.
-```
-If we decide that defaulting to `false` is fine (smaller derivation and such), then would it be wise to also patch this message to remind the users that that (installing the `tesseract` binary) is achievable by doing a `pkgs.waytator.override { enableOcr = true; }`?
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579192
-base-commit: 0ff9ca514c3012b3d552a956d59e6ad1e6610d5e
+ pkgs/by-name/wa/waytator/package.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
+index b38c6a8dba0d..88f99bb79496 100644
+--- a/pkgs/by-name/wa/waytator/package.nix
++++ b/pkgs/by-name/wa/waytator/package.nix
+@@ -13,10 +13,17 @@
+   gtk4-layer-shell,
+   wayland-protocols,
+   wayland-scanner,
++  ffmpeg,
++  libdrm,
++  pipewire,
++  rubberband,
++  libgbm,
++  libGL,
++  gifski,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waytator";
+-  version = "1.4.0";
++  version = "1.5.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -25,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "faetalize";
+     repo = "waytator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OnEUDSxKJCZsN0v2BV/QQ8ceI4BSaY9LH+QucziY1EA=";
++    hash = "sha256-yzHS4Xy6FgVEqx4zDkr1OXQRz6xht7ILkjKUnsaXm/E=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+@@ -43,6 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
+     libadwaita
+     gtk4-layer-shell
+     wayland-protocols
++    ffmpeg
++    libdrm
++    pipewire
++    rubberband
++    libgbm
++    libGL
+   ];
+ 
+   postFixup = ''
+@@ -51,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+         lib.makeBinPath [
+           tesseract
+           wl-clipboard
++          gifski
+         ]
+       }
+   '';
+@@ -59,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://github.com/faetalize/waytator";
+-    description = "Screenshot annotator and lightweight image editor";
++    description = "Screenshot annotator and lightweight image and video editor";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "waytator";
+     maintainers = with lib.maintainers; [
