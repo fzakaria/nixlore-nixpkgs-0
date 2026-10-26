@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-nixos-26.05] kernel updates for 2026-10-26
-Date: Mon, 26 Oct 2026 22:39:31 +0000
-Message-ID: <579418.merged.1793054371@nixpkgs.nixlore.dev>
-In-Reply-To: <579418@nixpkgs.nixlore.dev>
-References: <579418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixl: 1.5.0 -> 1.5.1
+Date: Mon, 26 Oct 2026 22:40:59 +0000
+Message-ID: <579308.r5660075151@nixpkgs.nixlore.dev>
+In-Reply-To: <579308@nixpkgs.nixlore.dev>
+References: <579308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579418
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579308#pullrequestreview-5660075151
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos-26.05 as 63f32ffb70a5c10e0aaa040cd1a64f2f1c6b94a6.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
