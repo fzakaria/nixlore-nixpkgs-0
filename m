@@ -1,69 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: 8.2608.0 -> 8.2610.0
-Date: Mon, 26 Oct 2026 11:28:24 +0000
-Message-ID: <579184.patch.03b136561c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <579184@nixpkgs.nixlore.dev>
-References: <579184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pyrefly: 1.3.2 -> 1.4.1
+Date: Mon, 26 Oct 2026 11:37:25 +0000
+Message-ID: <579185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579184/commits/03b136561c2b46d153ded0ce6caa2a078d869f09
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579185
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://raw.githubusercontent.com/rsyslog/rsyslog/v8.2610.0/ChangeLog
-(cherry picked from commit affa0b4bf626510ae066f70c612a7d017c96f239)
----
- pkgs/by-name/rs/rsyslog/package.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+Update pyrefly the python lsp
 
-diff --git a/pkgs/by-name/rs/rsyslog/package.nix b/pkgs/by-name/rs/rsyslog/package.nix
-index b827dc882941..6bdd6e604909 100644
---- a/pkgs/by-name/rs/rsyslog/package.nix
-+++ b/pkgs/by-name/rs/rsyslog/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   pkg-config,
-   autoreconfHook,
-   autoconf-archive,
-@@ -66,22 +65,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsyslog";
--  version = "8.2608.0";
-+  version = "8.2610.0";
- 
-   src = fetchurl {
-     url = "https://www.rsyslog.com/files/download/rsyslog/rsyslog-${finalAttrs.version}.tar.gz";
--    hash = "sha256-49YMg0BSaMQi+V/ux0BFWhzEuRHQC9hCTV0ScrxQmxo=";
-+    hash = "sha256-e9+V6B6mwO5dWGNC1X0qbjlbCJ+zxnMYoNxVWBbeQEs=";
-   };
- 
--  patches = [
--    # Remove with the first rsyslog release containing this fix.
--    (fetchpatch {
--      name = "CVE-2026-78002.patch";
--      url = "https://github.com/rsyslog/rsyslog/commit/667e3f61aec5ee02c5c2ee6f0f8accf6fe4301a9.patch";
--      hash = "sha256-QsxOJCvr6VBbLbXzednwgvCfisSvNm6zfxPaMFxXVT0=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
-@@ -206,10 +196,10 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://www.rsyslog.com/";
-     description = "Enhanced syslog implementation";
--    mainProgram = "rsyslogd";
-     changelog = "https://raw.githubusercontent.com/rsyslog/rsyslog/v${finalAttrs.version}/ChangeLog";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.linux;
-     maintainers = [ ];
-+    mainProgram = "rsyslogd";
-   };
- })
+Assisted by: fix shebang and disabling certain tests was done by codex
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579185
+base-commit: 5127e1b7a3ec89590fa59066e6327475ba604882
