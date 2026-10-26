@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotonoha: 0.2.3 -> 0.3.1
-Date: Mon, 26 Oct 2026 18:40:35 +0000
-Message-ID: <579341.patch.4e0ce48a0268@nixpkgs.nixlore.dev>
-In-Reply-To: <579341@nixpkgs.nixlore.dev>
-References: <579341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libraw: enable strictDeps, enable structuredAttrs
+Date: Mon, 26 Oct 2026 18:41:14 +0000
+Message-ID: <579342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579341/commits/4e0ce48a026891450af11e2779c1eb1a3e09d65d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579342
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotonoha/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No change in the CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/ko/kotonoha/package.nix b/pkgs/by-name/ko/kotonoha/package.nix
-index a7f79bf5a000..347f58f0bdec 100644
---- a/pkgs/by-name/ko/kotonoha/package.nix
-+++ b/pkgs/by-name/ko/kotonoha/package.nix
-@@ -14,7 +14,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "kotonoha";
--  version = "0.2.3";
-+  version = "0.3.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "locez";
-     repo = "kotonoha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-17NDzRpLFV1P31Uk0DouhV5i9HdMoCQhsH4vD3MZJYc=";
-+    hash = "sha256-4S1ervaJ1RJPN+on4RqEYAffkVVQng/cxCRWc+QRuDo=";
-   };
- 
-   build-system = [ python3Packages.scikit-build-core ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579342
+base-commit: 2d268b11f23729ef39aa49895632103d9d071ea3
