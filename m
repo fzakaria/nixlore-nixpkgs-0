@@ -1,35 +1,50 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] virtualbox: add variant suffixes to package names
-Date: Mon, 26 Oct 2026 13:10:39 +0000
-Message-ID: <579213.patch.57f0fcc5d8a4@nixpkgs.nixlore.dev>
-In-Reply-To: <579213@nixpkgs.nixlore.dev>
-References: <579213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylance: 13.0.0 -> 14.0.0
+Date: Mon, 26 Oct 2026 13:13:15 +0000
+Message-ID: <579214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213/commits/57f0fcc5d8a4d14bb59c51d0f44c9886a8ba3a80
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579214
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virtualbox/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index cffc26f1bcc4..166805ed2306 100644
---- a/pkgs/by-name/vi/virtualbox/package.nix
-+++ b/pkgs/by-name/vi/virtualbox/package.nix
-@@ -109,7 +109,11 @@ let
-     wrapQtAppsHook
-     ;
-   base = stdenv_32bit.mkDerivation (finalAttrs: {
--    pname = "virtualbox";
-+    pname =
-+      "virtualbox"
-+      + optionalString enableKvm "-kvm"
-+      + optionalString headless "-headless"
-+      + optionalString enableHardening "-hardened";
-     version = "${finalAttrs.virtualboxVersion}${finalAttrs.virtualboxSubVersion}";
- 
-     inherit
+Diff: https://github.com/lance-format/lance/compare/v13.0.0...v14.0.0
+Changelog: https://github.com/lance-format/lance/releases/tag/v14.0.0
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579214
+base-commit: 3e2b01f95ec14f8a0ea776aec35cd6ecd5446a0c
