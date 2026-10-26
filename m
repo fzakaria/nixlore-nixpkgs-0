@@ -1,26 +1,53 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: run tests in parallel
-Date: Mon, 26 Oct 2026 13:09:24 +0000
-Message-ID: <579076.rc4377550854@nixpkgs.nixlore.dev>
-In-Reply-To: <579076.rc4377288661@nixpkgs.nixlore.dev>
-References: <579076@nixpkgs.nixlore.dev> <579076.rc4377288661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] virtualbox: avoid rebuilding for extpack; fix VBoxVolInfo and VBoxDxVk
+Date: Mon, 26 Oct 2026 13:10:35 +0000
+Message-ID: <579213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579076#discussion_r4377550854
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -267,8 +276,11 @@ let
->        enableParallelBuilding = true;
->  
->        doCheck = true;
-> +      checkFlags = [ "VERBOSE_FAILURE_PROGRESS=1" ];
-> +      checkTarget = "test"; # avoids setup.sh setting VERBOSE=y
->        preCheck = ''
->          patchShebangs util
-> +        export HARNESS_JOBS=$NIX_BUILD_CORES
+Supersedes #488807 and #547293. Both previous attempts focused on `VBoxExtPackHelperApp`'s path validation; the missing piece was that `VBoxSVC`'s `ExtPackManagerImpl` still used the path compiled into the base build. This version makes both agree on `VBOX_NIX_APP_SHARE_DIR`. This time, I completed it with the help of AI.
 
-it's my understanding that we generally only bother to respect this for the common builders. i don't *mind* doing it; if you feel strongly i'm happy to add it. but searching through references to `$NIX_BUILD_CORES` in nixpkgs, i really only see conditionals on `enableParallelChecking` in setup hooks and similar mechanisms, and it seems that low parallelism is a job for `--cores 1`. thoughts?
+- Split `virtualbox` into `base` + `symlinkJoin`; enabling the extension pack no longer rebuilds the base package.
+- The extension pack location is shared by `ExtPackManagerImpl` and `VBoxExtPackHelperApp` via `VBOX_NIX_APP_SHARE_DIR`.
+- Hardening: `VBoxVolInfo` now launches through `/run/wrappers/bin` and can load `libdevmapper`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579213
+base-commit: 99f76be95300f80312f917bda993d0df8bcd3bc3
