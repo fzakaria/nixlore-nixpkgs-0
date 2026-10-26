@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: 3.77.0 -> 3.77.1
-Date: Mon, 26 Oct 2026 19:03:46 +0000
-Message-ID: <578649.r5657507749@nixpkgs.nixlore.dev>
-In-Reply-To: <578649@nixpkgs.nixlore.dev>
-References: <578649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: A75 -> A76
+Date: Mon, 26 Oct 2026 19:04:20 +0000
+Message-ID: <578650.r5657514183@nixpkgs.nixlore.dev>
+In-Reply-To: <578650@nixpkgs.nixlore.dev>
+References: <578650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578649#pullrequestreview-5657507749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578650#pullrequestreview-5657514183
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
