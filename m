@@ -1,19 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ki: fix build
-Date: Mon, 26 Oct 2026 05:18:13 +0000
-Message-ID: <578994.r5647691520@nixpkgs.nixlore.dev>
-In-Reply-To: <578994@nixpkgs.nixlore.dev>
-References: <578994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.canvasapi: init at 3.6.0
+Date: Mon, 26 Oct 2026 05:44:13 +0000
+Message-ID: <578802.rc4374282853@nixpkgs.nixlore.dev>
+In-Reply-To: <578802@nixpkgs.nixlore.dev>
+References: <578802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578994#pullrequestreview-5647691520
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578802#discussion_r4374282853
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/canvasapi/default.nix b/pkgs/development/python-modules/canvasapi/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  requests,
+> +
+> +  # tests
+> +  pytestCheckHook,
+> +  requests-mock,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-I'm on board if we want to merge and fix this now, but it may be better to merge https://github.com/NixOS/nixpkgs/pull/575506, instead, which also includes this fix.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
