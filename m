@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.10.0 -> 0.10.1
-Date: Mon, 26 Oct 2026 20:08:13 +0000
-Message-ID: <578811.r5658286718@nixpkgs.nixlore.dev>
-In-Reply-To: <578811@nixpkgs.nixlore.dev>
-References: <578811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.7.1 -> 1.7.2
+Date: Mon, 26 Oct 2026 20:08:54 +0000
+Message-ID: <578812.r5658294756@nixpkgs.nixlore.dev>
+In-Reply-To: <578812@nixpkgs.nixlore.dev>
+References: <578812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578811#pullrequestreview-5658286718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578812#pullrequestreview-5658294756
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
