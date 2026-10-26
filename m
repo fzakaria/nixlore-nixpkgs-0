@@ -1,44 +1,49 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
-Date: Mon, 26 Oct 2026 19:03:14 +0000
-Message-ID: <579344.c6424844272@nixpkgs.nixlore.dev>
-In-Reply-To: <579344@nixpkgs.nixlore.dev>
-References: <579344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paseo-hub: 0.10.0 -> 0.11.0
+Date: Mon, 26 Oct 2026 19:03:37 +0000
+Message-ID: <579350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#issuecomment-6424844272
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579350
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changelog: https://github.com/getpaseo/hub/blob/refs/tags/v0.11.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6a91201`](https://github.com/Defelo/nixpkgs-review-gha/commit/6a9120172f87fa919d544ecb8eec92d7ba667bf1))
+## Things done
 
-Command: `nixpkgs-review pr 579344`
-Commit: [`e3a4c29f756d0a926b97413d2ef321170bf8fc4d`](https://github.com/NixOS/nixpkgs/commit/e3a4c29f756d0a926b97413d2ef321170bf8fc4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3a4c29f756d0a926b97413d2ef321170bf8fc4d..pull/579344/head))
-Merge: [`3432ad00f977a713a2b29cb16d5b4123fa03d1b7`](https://github.com/NixOS/nixpkgs/commit/3432ad00f977a713a2b29cb16d5b4123fa03d1b7)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/40380621608/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- miniserve
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- miniserve
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- miniserve
+GitHub: https://github.com/NixOS/nixpkgs/pull/579350
+base-commit: 47e8f3cc3bd2f1845b7e0ae55c25e632c9ee216e
