@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: pin to Electron 44
-Date: Mon, 26 Oct 2026 22:29:18 +0000
-Message-ID: <579212.c6428851371@nixpkgs.nixlore.dev>
-In-Reply-To: <579212@nixpkgs.nixlore.dev>
-References: <579212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.27.0 -> 2.27.1
+Date: Mon, 26 Oct 2026 22:31:50 +0000
+Message-ID: <579164.r5659992680@nixpkgs.nixlore.dev>
+In-Reply-To: <579164@nixpkgs.nixlore.dev>
+References: <579164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579212#issuecomment-6428851371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579164#pullrequestreview-5659992680
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #579421
+Approved.
+
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
