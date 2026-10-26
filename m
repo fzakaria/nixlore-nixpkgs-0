@@ -1,15 +1,27 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nu-lint: 1.3.0 -> 1.9.1
-Date: Mon, 26 Oct 2026 20:58:45 +0000
-Message-ID: <578923.c6427174214@nixpkgs.nixlore.dev>
-In-Reply-To: <578923@nixpkgs.nixlore.dev>
-References: <578923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
+Date: Mon, 26 Oct 2026 21:39:19 +0000
+Message-ID: <578908.rc4382808018@nixpkgs.nixlore.dev>
+In-Reply-To: <578908.rc4372132398@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev> <578908.rc4372132398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578923#issuecomment-6427174214
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#discussion_r4382808018
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kpbaks  I notice some ci checks need approval. Is that something you snhould allow?
+> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+> @@ -66,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # The IPC test scripts put `#!/bin/bash` after the license header, so
+> +    # ctest cannot execute them (exec format error).
+> +    # https://github.com/oneapi-src/unified-memory-framework/pull/1618
+> +    (fetchpatch {
+> +      name = "move-shebangs-to-the-top.patch";
+> +      url = "https://github.com/oneapi-src/unified-memory-framework/commit/3ab0bc195f72060555f154475ec3abe01d2ba742.patch";
+> +      hash = "sha256-0+dgOFNmGrxXPWxtsc1mvzj0V8+eJhH2HkGooDcNdhs=";
+> +    })
+
+Ah okok I thought it was a squash, makes sense 👍
