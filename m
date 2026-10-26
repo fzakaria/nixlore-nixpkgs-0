@@ -1,46 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sreedevk" <sreedevk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.vst-ora: init at 1.2.1
-Date: Mon, 26 Oct 2026 18:49:24 +0000
-Message-ID: <579337.c6424566417@nixpkgs.nixlore.dev>
-In-Reply-To: <579337@nixpkgs.nixlore.dev>
-References: <579337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 3.4.1 -> 3.4.2
+Date: Mon, 26 Oct 2026 18:51:07 +0000
+Message-ID: <579346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579337#issuecomment-6424566417
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579346
+X-GitHub-Login: sreedevk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This PR updates the tmuxinator package from version 3.4.1 to 3.4.2. [Here's](https://github.com/tmuxinator/tmuxinator/compare/v3.4.1...v3.4.2) the link to the changelog between those versions. None of the dependencies for tmuxinator defined in the package definition require a version update.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 579337`
-Commit: [`3085cb9a8bce96be58bbde2cb8be49fbd27d82a0`](https://github.com/NixOS/nixpkgs/commit/3085cb9a8bce96be58bbde2cb8be49fbd27d82a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3085cb9a8bce96be58bbde2cb8be49fbd27d82a0..pull/579337/head))
-Merge: [`035b173b73d631033622a2e3df26b32d00555c02`](https://github.com/NixOS/nixpkgs/commit/035b173b73d631033622a2e3df26b32d00555c02)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @remix7531 (131352678)
-Logs: https://github.com/remix7531/nixpkgs-review-gha/actions/runs/40378638009/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rocqPackages.vst-ora
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rocqPackages.vst-ora
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- rocqPackages.vst-ora
+GitHub: https://github.com/NixOS/nixpkgs/pull/579346
+base-commit: d60ac8c7d52c9d05ba7f1e6571762356a98bee86
