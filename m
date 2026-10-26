@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: don't make machine-learning require postgresql
-Date: Mon, 26 Oct 2026 15:28:43 +0000
-Message-ID: <579091.r5654570666@nixpkgs.nixlore.dev>
-In-Reply-To: <579091@nixpkgs.nixlore.dev>
-References: <579091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 3.0.1 -> 3.0.2
+Date: Mon, 26 Oct 2026 15:30:04 +0000
+Message-ID: <579216.merged.1793028604@nixpkgs.nixlore.dev>
+In-Reply-To: <579216@nixpkgs.nixlore.dev>
+References: <579216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579091#pullrequestreview-5654570666
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579216
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 7226a4214fe28af64fb43a3ac73030de3939399f.
