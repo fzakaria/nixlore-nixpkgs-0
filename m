@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: 3.15.1 -> 3.15.2
-Date: Mon, 26 Oct 2026 22:20:46 +0000
-Message-ID: <578083.c6428702731@nixpkgs.nixlore.dev>
-In-Reply-To: <578083@nixpkgs.nixlore.dev>
-References: <578083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
+Date: Mon, 26 Oct 2026 23:09:55 +0000
+Message-ID: <578499.rc4383484559@nixpkgs.nixlore.dev>
+In-Reply-To: <578499.rc4371284884@nixpkgs.nixlore.dev>
+References: <578499@nixpkgs.nixlore.dev> <578499.rc4371284884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578083#issuecomment-6428702731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4383484559
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #579410
+> diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
+> @@ -31,6 +31,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>    nativeCheckInputs = with python3Packages; [
+>      pytestCheckHook
+> +    pytest-asyncio
+> +  ];
+> +
+> +  disabledTests = [
+> +    "test_console_script_nonexistent_repository_exits_with_one_line_error"
+> +    "test_git_add_nonexistent_file_is_git_error"
+
+I didn't look into why these tests fail.
