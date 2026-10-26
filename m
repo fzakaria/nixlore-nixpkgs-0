@@ -1,27 +1,17 @@
 From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nu-lint: 1.3.0 -> 1.9.1
-Date: Mon, 26 Oct 2026 14:23:02 +0000
-Message-ID: <578923.c6418415644@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 14:23:08 +0000
+Message-ID: <578923.r5653509045@nixpkgs.nixlore.dev>
 In-Reply-To: <578923@nixpkgs.nixlore.dev>
 References: <578923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578923#issuecomment-6418415644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578923#pullrequestreview-5653509045
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578923`
-Commit: `06560707ad83cdc64d94e420f322da52020dfe07`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nu-lint
+Reviewed-by: kpbaks <kpbaks@users.noreply.github.com>
