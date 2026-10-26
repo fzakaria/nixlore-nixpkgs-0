@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LangGraph CLI prints the registry push token in `langgraph deploy --verbose` output
-Date: Mon, 26 Oct 2026 17:27:51 +0000
-Message-ID: <579128.closed.1793035671@nixpkgs.nixlore.dev>
-In-Reply-To: <579128@nixpkgs.nixlore.dev>
-References: <579128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: prepare Perl packages for strictDeps / structuredAttrs
+Date: Mon, 26 Oct 2026 17:30:03 +0000
+Message-ID: <579193.c6422902520@nixpkgs.nixlore.dev>
+In-Reply-To: <579193@nixpkgs.nixlore.dev>
+References: <579193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579128
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193#issuecomment-6422902520
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks, this looks great.
