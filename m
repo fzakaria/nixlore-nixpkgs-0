@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.48.1 -> 0.49.0
+Subject: Re: [PATCH 0/1] rPackages.trajeR: fix da build
 Date: Mon, 26 Oct 2026 10:43:01 +0000
-Message-ID: <578525.merged.1793011381@nixpkgs.nixlore.dev>
-In-Reply-To: <578525@nixpkgs.nixlore.dev>
-References: <578525@nixpkgs.nixlore.dev>
+Message-ID: <578538.merged.1793011381@nixpkgs.nixlore.dev>
+In-Reply-To: <578538@nixpkgs.nixlore.dev>
+References: <578538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578525
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578538
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcd715cfcb58542041ad7601add77b178f7f90e9.
+Merged into master as 6f665e81f0806da091748201d96abdfb1daf1421.
