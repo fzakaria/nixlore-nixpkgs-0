@@ -1,51 +1,35 @@
-From: "tfausak" <tfausak@users.noreply.github.com>
+From: "Taylor Fausak" <taylor@fausak.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cabal-gild: add top-level attribute, add tfausak as maintainer
-Date: Mon, 26 Oct 2026 14:56:22 +0000
-Message-ID: <579257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cabal-gild: add top-level attribute
+Date: Mon, 26 Oct 2026 14:56:23 +0000
+Message-ID: <579257.patch.41622452ccff@nixpkgs.nixlore.dev>
+In-Reply-To: <579257@nixpkgs.nixlore.dev>
+References: <579257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257/commits/41622452ccffd89f3f44a565f36bad526032e147
 X-GitHub-Login: tfausak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm the author of Cabal Gild. This PR adds me as a maintainer alongside @turion (from #299962) and adds `cabal-gild` as a top-level attribute.
-
-Assisted-by: Claude Code (Claude Opus 5.5) was used to research how Haskell packages are exposed in nixpkgs and draft the commits. I reviewed all changes and built cabal-gild locally on aarch64-darwin.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579257
-base-commit: 00bcfaab69994a5436b916ffcd30392332e3f919
+ pkgs/top-level/all-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b8d3cc3c9dd..56d6d60e62c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3549,6 +3549,11 @@ with pkgs;
+ 
+   hscolour = haskell.lib.compose.justStaticExecutables haskellPackages.hscolour;
+ 
++  cabal-gild = (haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild).overrideAttrs {
++    strictDeps = true;
++    __structuredAttrs = true;
++  };
++
+   cabal-install = haskell.lib.compose.justStaticExecutables haskellPackages.cabal-install;
+ 
+   stack =
