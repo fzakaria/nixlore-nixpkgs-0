@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich-public-proxy: 3.4.0 -> 4.1.2
-Date: Mon, 26 Oct 2026 07:43:01 +0000
-Message-ID: <579003.merged.1793000581@nixpkgs.nixlore.dev>
-In-Reply-To: <579003@nixpkgs.nixlore.dev>
-References: <579003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nu-lint: 1.3.0 -> 1.9.1
+Date: Mon, 26 Oct 2026 07:47:15 +0000
+Message-ID: <578923.c6410886071@nixpkgs.nixlore.dev>
+In-Reply-To: <578923@nixpkgs.nixlore.dev>
+References: <578923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579003
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578923#issuecomment-6410886071
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a188d2a650e18b88f636e14231e61ccb12d2ea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578923`
+Commit: `baa487f77856d02ceed3d68603fe22f41f1f2942`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nu-lint
