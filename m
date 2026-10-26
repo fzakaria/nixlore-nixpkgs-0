@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.drblury.protobuf-vsc: 1.6.15 -> 1.6.19
-Date: Mon, 26 Oct 2026 07:36:12 +0000
-Message-ID: <579115.patch.5012c87c65ff@nixpkgs.nixlore.dev>
-In-Reply-To: <579115@nixpkgs.nixlore.dev>
-References: <579115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdmfec: drop
+Date: Mon, 26 Oct 2026 07:43:46 +0000
+Message-ID: <579112.r5648801415@nixpkgs.nixlore.dev>
+In-Reply-To: <579112@nixpkgs.nixlore.dev>
+References: <579112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579115/commits/5012c87c65ffb34893ee4b3bf74e0f5e99ad57f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579112#pullrequestreview-5648801415
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ed366e2dda11..8e5f7c5798bf 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1475,8 +1475,8 @@ let
-         mktplcRef = {
-           name = "protobuf-vsc";
-           publisher = "DrBlury";
--          version = "1.6.15";
--          hash = "sha256-KWWjDiINAJljQnKzwqyJMZc6ZCOx4/Wq+4fNAn0v2CI=";
-+          version = "1.6.19";
-+          hash = "sha256-5+kJGIFJuvgL03UCfK0Bh9R/CB6ZzMgT939khSiBi/w=";
-         };
-         meta = {
-           description = "Comprehensive Protocol Buffers support with syntax highlighting, IntelliSense, diagnostics and formatting";
+Latest snapshot i can find on archive.org is https://web.archive.org/web/20251004171419/https://members.tripod.com/professor_tom/archives/index.html from 2025-10-04, but its been dead since and no search engine seems to find a new homepage for those projects. Sounds fine to drop.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
