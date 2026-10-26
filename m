@@ -1,30 +1,32 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyrefly: add maintainer evanwporter
-Date: Mon, 26 Oct 2026 11:37:27 +0000
-Message-ID: <579185.patch.cbc7123713db@nixpkgs.nixlore.dev>
-In-Reply-To: <579185@nixpkgs.nixlore.dev>
-References: <579185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klayout: fix build with Qt 6.12
+Date: Mon, 26 Oct 2026 11:38:27 +0000
+Message-ID: <579186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579185/commits/cbc7123713db8088f7ae4361e9ac4de67c835429
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+This fixes klayout. I maintain/package EDA tools (OpenROAD, etc.) for nixpkgs. klayout came up as a transitive dependency of librelane, which I was rebuilding while reviewing an unrelated OpenROAD update — klayout's build was broken independently of anything I was actually working on, so I tracked it down and fixed it here.
+This is the OpenROAD PR: https://github.com/NixOS/nixpkgs/pull/551828
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 5c9fa100933b..8c252fd2983d 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       cybardev
-       QuiNzX
-+      evanwporter
-     ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+---
+*Drafted with AI assistance (Claude Code, Claude Sonnet 5); reviewed by me before posting.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579186
+base-commit: d60ac8c7d52c9d05ba7f1e6571762356a98bee86
