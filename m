@@ -1,38 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: use `gitMinimal` in place of `git`, reorganise attributes
-Date: Mon, 26 Oct 2026 21:11:31 +0000
-Message-ID: <579367.c6427425493@nixpkgs.nixlore.dev>
-In-Reply-To: <579367@nixpkgs.nixlore.dev>
-References: <579367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beekeeper-studio: fix `runtimeDependencies.tests` eval
+Date: Mon, 26 Oct 2026 21:11:59 +0000
+Message-ID: <579394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579367#issuecomment-6427425493
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579394
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Without the chnage the eval fails on `master` as:
+```
+$ NIXPKGS_ALLOW_INSECURE=1 nix build --no-link -f. beekeeper-studio.runtimeDependencies.tests
+error:
+       … while evaluating the attribute 'systemd-nspawn-configfile'
+         at pkgs/os-specific/linux/systemd/default.nix:849:11:
+          848|           systemd-nspawn
+          849|           systemd-nspawn-configfile
+             |           ^
+          850|           systemd-oomd
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+       error: attribute 'systemd-nspawn-configfile' missing
+       at pkgs/os-specific/linux/systemd/default.nix:849:11:
+          848|           systemd-nspawn
+          849|           systemd-nspawn-configfile
+             |           ^
+          850|           systemd-oomd
+```
+## Things done
 
-Command: `nixpkgs-review pr 579367`
-Commit: [`53e64ab8a896e7df7dd89902a6adbf36e2256c68`](https://github.com/NixOS/nixpkgs/commit/53e64ab8a896e7df7dd89902a6adbf36e2256c68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53e64ab8a896e7df7dd89902a6adbf36e2256c68..pull/579367/head))
-Merge: [`90e560f6488481ba3ace7b0a6f40c17d804333cc`](https://github.com/NixOS/nixpkgs/commit/90e560f6488481ba3ace7b0a6f40c17d804333cc)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @drupol (252042)
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/40390685311/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gram
+GitHub: https://github.com/NixOS/nixpkgs/pull/579394
+base-commit: 8c098ca6d736f4cc71ee447ab032690f8869ba59
