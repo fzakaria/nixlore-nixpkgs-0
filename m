@@ -1,34 +1,53 @@
-From: "brendanerofeev" <brendanerofeev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.10.1 -> 2026.10.3
-Date: Mon, 26 Oct 2026 23:29:59 +0000
-Message-ID: <579392.c6429801898@nixpkgs.nixlore.dev>
-In-Reply-To: <579392@nixpkgs.nixlore.dev>
-References: <579392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.stable-baselines3: 2.9.0 -> 2.9.2
+Date: Mon, 26 Oct 2026 23:31:13 +0000
+Message-ID: <579433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579392#issuecomment-6429801898
-X-GitHub-Login: brendanerofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579433
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Native aarch64-linux verification passed for exact PR head 39b30f3cbddfbc0b3dbe1e1e4923637730317b1b.
 
-Tested on a clean disposable AWS t4g.large running NixOS 26.05, using Nix 2.34.8 (native ARM64, not emulation).
+Diff: https://github.com/DLR-RM/stable-baselines3/compare/v2.9.0...v2.9.2
+Changelog: https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.9.2
 
-- Built cloudflared from source with the standard package checkPhase enabled; packaged Go tests passed, including quic and quic/v3.
-- cloudflared.tests.version passed.
-- cloudflared.tests.refuses-to-autoupdate passed.
-- Built executable reports cloudflared version 2026.10.3 (built unknown).
+cc @DerDennisOP
 
-Commands:
-```sh
-nix --extra-experimental-features "nix-command flakes" build github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared --no-link --print-out-paths -L --option max-jobs 1 --option cores 2
-nix --extra-experimental-features "nix-command flakes" build github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared.tests.version github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared.tests.refuses-to-autoupdate --no-link --print-out-paths -L --option max-jobs 1 --option cores 2
-```
+## Things done
 
-Package output: /nix/store/x756a0fmy5vkcyhya1gniys0vyx1gvn6-cloudflared-2026.10.3
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-This was direct nix build, not nixpkgs-review. No authenticated/live tunnel integration test was performed. Temporary test infrastructure has been removed.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-AI-assisted testing and report; results are from the actual build and test logs.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579433
+base-commit: 1c16c3730f3f374043835876ee134264ce31f9ff
