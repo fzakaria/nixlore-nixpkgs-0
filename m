@@ -1,27 +1,23 @@
 From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
-Date: Mon, 26 Oct 2026 20:54:24 +0000
-Message-ID: <578908.rc4382355919@nixpkgs.nixlore.dev>
-In-Reply-To: <578908.rc4372132398@nixpkgs.nixlore.dev>
-References: <578908@nixpkgs.nixlore.dev> <578908.rc4372132398@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 20:54:26 +0000
+Message-ID: <578908.rc4382356333@nixpkgs.nixlore.dev>
+In-Reply-To: <578908.rc4372133674@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev> <578908.rc4372133674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#discussion_r4382355919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#discussion_r4382356333
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
-> @@ -66,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # The IPC test scripts put `#!/bin/bash` after the license header, so
-> +    # ctest cannot execute them (exec format error).
-> +    # https://github.com/oneapi-src/unified-memory-framework/pull/1618
-> +    (fetchpatch {
-> +      name = "move-shebangs-to-the-top.patch";
-> +      url = "https://github.com/oneapi-src/unified-memory-framework/commit/3ab0bc195f72060555f154475ec3abe01d2ba742.patch";
-> +      hash = "sha256-0+dgOFNmGrxXPWxtsc1mvzj0V8+eJhH2HkGooDcNdhs=";
-> +    })
+> @@ -84,6 +96,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        --replace-fail \
+>          'set(UMF_LIBS umf_utils umf_ba umf_coarse $<BUILD_INTERFACE:''${UMF_HWLOC_NAME}>)' \
+>          'set(UMF_LIBS umf_utils umf_ba umf_coarse ''${UMF_HWLOC_NAME})'
+> +
+> +    # ctest runs the IPC test scripts directly
 
-3ab0bc19 landed on main with #1618, so this URL is stable now. I kept the commit itself rather than the merge commit.
+With the upstream fix merged I'd rather keep the fetchpatch, so it's easy to drop at the next release.
