@@ -1,27 +1,42 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
-Date: Mon, 26 Oct 2026 18:59:29 +0000
-Message-ID: <579344.rc4381280185@nixpkgs.nixlore.dev>
-In-Reply-To: <579344.patch.e14603d0076b@nixpkgs.nixlore.dev>
-References: <579344@nixpkgs.nixlore.dev> <579344.patch.e14603d0076b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 10.6.0 -> 10.6.5
+Date: Mon, 26 Oct 2026 19:00:13 +0000
+Message-ID: <579345.c6424782055@nixpkgs.nixlore.dev>
+In-Reply-To: <579345@nixpkgs.nixlore.dev>
+References: <579345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#discussion_r4381280185
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579345#issuecomment-6424782055
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miniserve/package.nix b/pkgs/by-name/mi/miniserve/package.nix
-> @@ -25,6 +26,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  # Also fix information leakage via symlinks in ZIP archives (#1568).
-> +  # https://github.com/svenstaro/miniserve/pull/1573
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/svenstaro/miniserve/pull/1573.patch";
-> +      hash = "sha256-gRrYpVyWb8PWGxKEPcdw+PyZ3A/WJgiuC9NGUrIXb5A=";
-> +    })
-> +  ];
+## :white_check_mark: `nixpkgs-review` result
 
-since this patch is not merged, this patch needs to be vendored or else it will break as soon as someone pushes the PR
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 579345`
+Commit: [`98c241008ac3b33b3f5d8426ae9445b221c0b770`](https://github.com/NixOS/nixpkgs/commit/98c241008ac3b33b3f5d8426ae9445b221c0b770) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98c241008ac3b33b3f5d8426ae9445b221c0b770..pull/579345/head))
+Merge: [`13bd7681a11765a8ce5a482381a431b9740579e1`](https://github.com/NixOS/nixpkgs/commit/13bd7681a11765a8ce5a482381a431b9740579e1)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/40381219289/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rqlite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rqlite
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rqlite
