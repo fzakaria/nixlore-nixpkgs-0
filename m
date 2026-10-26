@@ -1,19 +1,15 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codegraph: fix node segfault
-Date: Mon, 26 Oct 2026 01:34:26 +0000
-Message-ID: <576488.r5646461357@nixpkgs.nixlore.dev>
-In-Reply-To: <576488@nixpkgs.nixlore.dev>
-References: <576488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.6.6 -> 0.6.3
+Date: Mon, 26 Oct 2026 01:51:49 +0000
+Message-ID: <576178.r5646577012@nixpkgs.nixlore.dev>
+In-Reply-To: <576178@nixpkgs.nixlore.dev>
+References: <576178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576488#pullrequestreview-5646461357
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576178#pullrequestreview-5646577012
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: gbr-ufs <gbr-ufs@users.noreply.github.com>
+Since pywizlight isn't used anywhere else, let's revert the update instead.
