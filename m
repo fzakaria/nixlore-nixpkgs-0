@@ -1,48 +1,24 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] material-maker: fix patchelf order to prevent startup crash
-Date: Mon, 26 Oct 2026 23:42:23 +0000
-Message-ID: <579438.patch.6dff80a84b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <579438@nixpkgs.nixlore.dev>
-References: <579438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] deploy-rs: 0-unstable-2026-10-07 -> 1.0.0
+Date: Mon, 26 Oct 2026 23:42:28 +0000
+Message-ID: <579439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579438/commits/6dff80a84b5af6d7031426449a8e2ccf644daf7c
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Material Maker 1.7 segfaults in the dynamic loader on NixOS after
-the interpreter and RPATH are patched in the current order.
+Bot-based backport to `release-26.05`, triggered by a label in #576310.
 
-Reproduced with patchelf 0.19.2: setting the interpreter before the
-RPATH causes the loader to segfault, while setting the RPATH first
-and the interpreter afterward allows the executable to run.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Apply the RPATH update first to avoid the crash.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ma/material-maker/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-index 557f54970743..8a8084196f84 100644
---- a/pkgs/by-name/ma/material-maker/package.nix
-+++ b/pkgs/by-name/ma/material-maker/package.nix
-@@ -90,11 +90,16 @@ stdenv.mkDerivation (finalAttrs: {
-   fixupPhase = ''
-     runHook preFixup
- 
-+    # Keep the RPATH update before the interpreter update. Reversing this
-+    # order causes the dynamic loader to segfault on the resulting binary.
-     patchelf \
--      --set-interpreter '${stdenv.cc.bintools.dynamicLinker}' \
-       --set-rpath ${lib.makeLibraryPath finalAttrs.buildInputs} \
-       $out/share/material-maker/material-maker
- 
-+    patchelf \
-+      --set-interpreter '${stdenv.cc.bintools.dynamicLinker}' \
-+      $out/share/material-maker/material-maker
-+
-     runHook postFixup
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/579439
+base-commit: 46d1334742b1d53d3190cb7b083800bbcc464dfa
