@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hindsight-api-slim: init at 1.1.0
-Date: Sun, 25 Oct 2026 19:40:46 +0000
-Message-ID: <570629.merged.1792957246@nixpkgs.nixlore.dev>
-In-Reply-To: <570629@nixpkgs.nixlore.dev>
-References: <570629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mozc: replace UT merger and update dictionaries
+Date: Mon, 26 Oct 2026 08:51:20 +0000
+Message-ID: <570751.c6411985050@nixpkgs.nixlore.dev>
+In-Reply-To: <570751@nixpkgs.nixlore.dev>
+References: <570751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570751#issuecomment-6411985050
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ab576d69e805893f1f8abd833e79911cb43c38.
+I replaced the packaging to use the upstream script with a patch to use the local pinned dictionary data. This should solve the licensing issue.
+The previous implementation used the merge-ut-dictionaries package to produce a dictionary text file, but now it is just a script and is run in the mozc package.
