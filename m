@@ -1,25 +1,15 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: fix build with Qt 6.12
-Date: Mon, 26 Oct 2026 11:53:03 +0000
-Message-ID: <579186.rc4376900129@nixpkgs.nixlore.dev>
-In-Reply-To: <579186.patch.1b9313791ea4@nixpkgs.nixlore.dev>
-References: <579186@nixpkgs.nixlore.dev> <579186.patch.1b9313791ea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kmock: 0.7 -> 0.8
+Date: Mon, 26 Oct 2026 11:54:42 +0000
+Message-ID: <579173.merged.1793015682@nixpkgs.nixlore.dev>
+In-Reply-To: <579173@nixpkgs.nixlore.dev>
+References: <579173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186#discussion_r4376900129
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579173
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
-> @@ -28,6 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-ZNljSRX7zAS8owzc6qxwsU2CBjS7j1IFzKeNh1DOlBU=";
->    };
->  
-> +  # Qt 6.12 made QXmlStreamEntityResolver::resolveEntity final, which this
-> +  # generated binding still overrode: https://github.com/KLayout/klayout/issues/2515
-> +  # Not merged upstream yet (reported in that issue); points at the fix
-> +  # commit on a fork pending maintainer review.
-
-Could you submit a PR upstream to fix this, and then mention the PR link in the comments here?
+Merged into master as c5cde08aca9605ae7028ae5449d4d591dad6ffe9.
