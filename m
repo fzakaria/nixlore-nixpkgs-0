@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: A75 -> A76
-Date: Mon, 26 Oct 2026 19:04:20 +0000
-Message-ID: <578650.r5657514183@nixpkgs.nixlore.dev>
-In-Reply-To: <578650@nixpkgs.nixlore.dev>
-References: <578650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lark-oapi: 1.7.3 -> 1.7.5
+Date: Mon, 26 Oct 2026 19:04:59 +0000
+Message-ID: <578653.r5657521820@nixpkgs.nixlore.dev>
+In-Reply-To: <578653@nixpkgs.nixlore.dev>
+References: <578653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578650#pullrequestreview-5657514183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578653#pullrequestreview-5657521820
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
