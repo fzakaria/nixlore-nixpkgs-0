@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvitop: 1.7.1 -> 1.7.2
-Date: Mon, 26 Oct 2026 15:48:12 +0000
-Message-ID: <579203.merged.1793029692@nixpkgs.nixlore.dev>
-In-Reply-To: <579203@nixpkgs.nixlore.dev>
-References: <579203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
+Date: Mon, 26 Oct 2026 16:00:09 +0000
+Message-ID: <579176.r5655043098@nixpkgs.nixlore.dev>
+In-Reply-To: <579176@nixpkgs.nixlore.dev>
+References: <579176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579203
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579176#pullrequestreview-5655043098
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9efb001ca77459072832ddf26b31e36ea7c6fe46.
+Approved.
+
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
