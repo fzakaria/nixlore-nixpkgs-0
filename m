@@ -1,49 +1,66 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octomon: init at 0.11.7
-Date: Mon, 26 Oct 2026 09:45:35 +0000
-Message-ID: <579161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octomon: init at 0.11.7
+Date: Mon, 26 Oct 2026 09:45:36 +0000
+Message-ID: <579161.patch.e02467466138@nixpkgs.nixlore.dev>
+In-Reply-To: <579161@nixpkgs.nixlore.dev>
+References: <579161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579161/commits/e024674661381f6b81a2d1e679e838a334216e97
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initi octomon "A btop-style terminal dashboard for network performance: latency, bandwidth, per-process usage, and Wi-Fi signal " at 0.11.7
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579161
-base-commit: d5c6aee4767609a5a8b03025b5fbaff52f0eafbb
+ pkgs/by-name/oc/octomon/package.nix | 41 +++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/oc/octomon/package.nix
+
+diff --git a/pkgs/by-name/oc/octomon/package.nix b/pkgs/by-name/oc/octomon/package.nix
+new file mode 100644
+index 000000000000..4f35a0b02e58
+--- /dev/null
++++ b/pkgs/by-name/oc/octomon/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "octomon";
++  version = "0.11.7";
++
++  src = fetchFromGitHub {
++    owner = "securitypedant";
++    repo = "octomon";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0VEUQecd3l808NCez2fAkXAUCRkqU/EBOt00alTxh4c=";
++  };
++
++  cargoHash = "sha256-HHD2wn55TR/1nOaI64oEXnxWeZuVVnPoIvmGlON861Q=";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Btop-style terminal network monitor: latency, bandwidth, and Wi-Fi signal";
++    homepage = "https://github.com/securitypedant/octomon";
++    changelog = "https://github.com/securitypedant/octomon/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [ tbutter ];
++    mainProgram = "octomon";
++  };
++})
