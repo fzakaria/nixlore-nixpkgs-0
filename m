@@ -1,44 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 3.1.0 -> 3.2.2
-Date: Mon, 26 Oct 2026 10:28:00 +0000
-Message-ID: <577438.c6413786231@nixpkgs.nixlore.dev>
-In-Reply-To: <577438@nixpkgs.nixlore.dev>
-References: <577438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecs-agent: 1.108.0 -> 1.108.1
+Date: Mon, 26 Oct 2026 10:48:25 +0000
+Message-ID: <577495.c6414162241@nixpkgs.nixlore.dev>
+In-Reply-To: <577495@nixpkgs.nixlore.dev>
+References: <577495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577438#issuecomment-6413786231
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577495#issuecomment-6414162241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@RumBugen wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2354ed1`](https://github.com/Defelo/nixpkgs-review-gha/commit/2354ed12d51ef9093a24090c8dc4952740412734))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: RumBugen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: RumBugen is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 577438`
-Commit: [`c809f63e658217137606bca07609398b4d95182c`](https://github.com/NixOS/nixpkgs/commit/c809f63e658217137606bca07609398b4d95182c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c809f63e658217137606bca07609398b4d95182c..pull/577438/head))
-Merge: [`a23f926ef746a9397cfbf7242a1f75f22b762a3e`](https://github.com/NixOS/nixpkgs/commit/a23f926ef746a9397cfbf7242a1f75f22b762a3e)
-
-Triggered by @staticdev (1446633)
-Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/40305576634/attempts/1
-
----
-### `x86_64-linux`
-:x: 3 packages failed to build:
-
-- stirling-pdf-desktop
-- stirling-pdf
-- stirling-pdf-free
-
----
-### `aarch64-linux`
-:x: 3 packages failed to build:
-
-- stirling-pdf-desktop
-- stirling-pdf
-- stirling-pdf-free
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
