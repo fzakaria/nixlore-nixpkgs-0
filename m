@@ -1,43 +1,39 @@
-From: "nuclearcanopy" <nuclearcanopy@users.noreply.github.com>
+From: "nuclearcanopy" <git_l7a153rj3z@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bemenu: fix license to reflect upstream dual-licensing
-Date: Mon, 26 Oct 2026 22:26:01 +0000
-Message-ID: <579414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bemenu: fix license to reflect upstream dual-licensing
+Date: Mon, 26 Oct 2026 22:26:02 +0000
+Message-ID: <579414.patch.6e1feae9b8d9@nixpkgs.nixlore.dev>
+In-Reply-To: <579414@nixpkgs.nixlore.dev>
+References: <579414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579414/commits/6e1feae9b8d9b30430799045fa33f3be5dc43ded
 X-GitHub-Login: nuclearcanopy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream ships LICENSE-CLIENT (GPLv3-or-later, client binaries) and LICENSE-LIB (LGPLv3-or-later, libbemenu and bindings) separately, confirmed against the upstream README's license section. meta.license only listed gpl3Plus.
+Upstream ships LICENSE-CLIENT (GPLv3+, client binaries) and LICENSE-LIB
+(LGPLv3+, libbemenu and bindings) separately; meta.license only listed
+gpl3Plus.
 
-> [!NOTE]
-> **AI disclosure:** this patch and this description were written with Claude Code (Claude Sonnet 5, `claude-sonnet-5`). I reviewed the diff in full, understand it, and take full responsibility for its correctness.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code, claude-sonnet-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579414
-base-commit: 95d9e90bc9ed2de72ba9cad2f0652bb8431acfcd
+ pkgs/by-name/be/bemenu/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/be/bemenu/package.nix b/pkgs/by-name/be/bemenu/package.nix
+index 37d749a086a7..10aa5626edb4 100644
+--- a/pkgs/by-name/be/bemenu/package.nix
++++ b/pkgs/by-name/be/bemenu/package.nix
+@@ -89,7 +89,10 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/Cloudef/bemenu";
+     description = "Dynamic menu library and client program inspired by dmenu";
+-    license = lib.licenses.gpl3Plus;
++    license = with lib.licenses; [
++      gpl3Plus # client program(s) and other sources
++      lgpl3Plus # libbemenu and bindings
++    ];
+     maintainers = with lib.maintainers; [ crertel ];
+     mainProgram = "bemenu";
+     platforms = with lib.platforms; linux ++ darwin;
