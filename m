@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtraceevent: 1.9.0 -> 1.9.1
-Date: Mon, 26 Oct 2026 06:48:21 +0000
-Message-ID: <578584.c6410014314@nixpkgs.nixlore.dev>
-In-Reply-To: <578584@nixpkgs.nixlore.dev>
-References: <578584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.26 -> 0.4.27
+Date: Mon, 26 Oct 2026 06:49:32 +0000
+Message-ID: <578613.rc4374622834@nixpkgs.nixlore.dev>
+In-Reply-To: <578613.rc4374582724@nixpkgs.nixlore.dev>
+References: <578613@nixpkgs.nixlore.dev> <578613.rc4374582724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578584#issuecomment-6410014314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578613#discussion_r4374622834
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wentasah wants to merge this PR.
+> diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
+> @@ -166,9 +169,14 @@ buildNpmPackage (finalAttrs: {
+> [...]
+> +    writableTmpDirAsHomeHook
+> +    xvfb-run
+> +  ];
+> +
+>    # chromium package not available for darwin
+>    doCheck = stdenv.hostPlatform.isLinux;
+> -  checkPhase = lib.optionalString (stdenv.hostPlatform.isLinux) /* sh */ ''
+> +  ${if stdenv.hostPlatform.isLinux then "checkPhase" else null} = /* sh */ ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: wentasah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: wentasah is a maintainer of all touched packages on the master branch.
+Not a required change, I am just removing `checkPhase` attribute from the darwin derivation fully instead of keeping it as an empty string. I saw it in https://github.com/NixOS/nixpkgs/pull/578407/changes#diff-3ec59089d5fa70d6f8e4cd64155100d2d818deda53cc228cf199714e2c62f4e4R33-R34
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I think it is more accurate.
