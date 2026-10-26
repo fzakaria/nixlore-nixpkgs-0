@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-nixos-26.05] kernel updates for 2026-10-26
-Date: Mon, 26 Oct 2026 22:27:30 +0000
-Message-ID: <579418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_7_2: 7.2.12 -> 7.2.13
+Date: Mon, 26 Oct 2026 22:27:31 +0000
+Message-ID: <579418.patch.310f027e306e@nixpkgs.nixlore.dev>
+In-Reply-To: <579418@nixpkgs.nixlore.dev>
+References: <579418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579418/commits/310f027e306ea83a21842ff8d8c237c511cc49da
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #579404.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f755ed4576fbf4ae7d7350d94ea4740efbb67554)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579418
-base-commit: 1f9f165eb9b2d07556c43443624323427439fe66
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index a5a539bc453e..0795e235c400 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.2": {
+-        "version": "7.2.12",
+-        "hash": "sha256:0krdl05l7y8nigrvgdjnxqzxmdppagklcr5a1jh8m5y8in54c65v",
++        "version": "7.2.13",
++        "hash": "sha256:0v7accir5bx5l7bsqmmcj29ri64sb1g4n9ysfbwp26fxyb2b1rq8",
+         "lts": false
+     },
+     "7.3": {
