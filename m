@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.usernamehw.errorlens: 3.29.0 -> 3.30.0
-Date: Mon, 26 Oct 2026 18:26:15 +0000
-Message-ID: <578143.r5657027064@nixpkgs.nixlore.dev>
-In-Reply-To: <578143@nixpkgs.nixlore.dev>
-References: <578143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brotlicffi: 1.2.0.1 -> 1.2.1.0
+Date: Mon, 26 Oct 2026 18:28:57 +0000
+Message-ID: <578543.merged.1793039337@nixpkgs.nixlore.dev>
+In-Reply-To: <578543@nixpkgs.nixlore.dev>
+References: <578543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578143#pullrequestreview-5657027064
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578543
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into staging as a7bd3ba7aab9d5bc4cabdea6c07761779368ec53.
