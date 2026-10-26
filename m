@@ -1,50 +1,57 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-npu-driver: fix validation driver discovery
-Date: Mon, 26 Oct 2026 19:32:58 +0000
-Message-ID: <579299.rc4381600600@nixpkgs.nixlore.dev>
-In-Reply-To: <579299.rc4380062361@nixpkgs.nixlore.dev>
-References: <579299@nixpkgs.nixlore.dev> <579299.rc4380062361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundcraft: 0.12.1 -> 0.18.0
+Date: Mon, 26 Oct 2026 19:33:25 +0000
+Message-ID: <579358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579299#discussion_r4381600600
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579358
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-> @@ -73,6 +75,12 @@ stdenv.mkDerivation rec {
->      cmake --install . --component fw-npu
->    '';
->  
-> +  postFixup = ''
-> +    for binary in "$validation"/bin/*; do
-> +      wrapProgram "$binary" --prefix LD_LIBRARY_PATH : "$out/lib"
+## Things done
 
-> libze_loader.so picks the one from /run/opengl-driver/lib by default.
+- https://github.com/storytold/soundcraft/releases/tag/v0.18.0
+- https://github.com/storytold/soundcraft/releases/tag/v0.17.1
+- https://github.com/storytold/soundcraft/releases/tag/v0.17.0
+- https://github.com/storytold/soundcraft/releases/tag/v0.16.0
+- https://github.com/storytold/soundcraft/releases/tag/v0.15.0
+- https://github.com/storytold/soundcraft/releases/tag/v0.14.0
+- https://github.com/storytold/soundcraft/releases/tag/v0.13.1
+- Install the upstream `.desktop` and `mime.xml` from `packaging/linux/` instead of
+  using `makeDesktopItem`
 
-Are you sure? This isn't true for me
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```console
-$ strace -o log.txt ./result-validation/bin/npu-umd-test --config none
-Test version npu-linux-driver-dev-1.38.0.dev-0 on NixOS 26.11 (Zokor) (7.3.0)
-[==========] Running 342 tests from 57 test suites.
-[----------] Global test environment set-up.
-/build/source/validation/umd-test/testenv.hpp:104: Failure
-Expected equality of these values:
-  zeInitDrivers(&drvCount, nullptr, &initDriverDesc)
-    Which is: ZE_RESULT_ERROR_UNINITIALIZED (0x78000001)
-  ZE_RESULT_SUCCESS
-    Which is: ZE_RESULT_SUCCESS (0x0)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-$ rg '/run/opengl-driver/lib' log.txt 
-69:openat(AT_FDCWD, "/run/opengl-driver/lib/glibc-hwcaps/x86-64-v3/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-70:newfstatat(AT_FDCWD, "/run/opengl-driver/lib/glibc-hwcaps/x86-64-v3/", 0x7fff94a1b800, 0) = -1 ENOENT (No such file or directory)
-71:openat(AT_FDCWD, "/run/opengl-driver/lib/glibc-hwcaps/x86-64-v2/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-72:newfstatat(AT_FDCWD, "/run/opengl-driver/lib/glibc-hwcaps/x86-64-v2/", 0x7fff94a1b800, 0) = -1 ENOENT (No such file or directory)
-73:openat(AT_FDCWD, "/run/opengl-driver/lib/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-74:newfstatat(AT_FDCWD, "/run/opengl-driver/lib/", {st_mode=S_IFDIR|0555, st_size=4096, ...}, 0) = 0
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-$ ls /run/opengl-driver/lib/libze_intel_npu.so
-/run/opengl-driver/lib/libze_intel_npu.so
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579358
+base-commit: 24ca9cdf87deab06ecadcc6c4361cf326dd6ff7d
