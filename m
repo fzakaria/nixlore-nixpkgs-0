@@ -1,49 +1,85 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.vst-ora: init at 1.2.1
-Date: Mon, 26 Oct 2026 18:30:40 +0000
-Message-ID: <579337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.vst-ora: init at 1.2.1
+Date: Mon, 26 Oct 2026 18:30:41 +0000
+Message-ID: <579337.patch.d1cb059056ed@nixpkgs.nixlore.dev>
+In-Reply-To: <579337@nixpkgs.nixlore.dev>
+References: <579337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579337/commits/d1cb059056ed7ff9d1f05ef2ba03fbf2fd5ba3a8
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds vst-ora (Ordered Resource Algebras for Iris). A dependency of VST3 / VST-on-Iris.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579337
-base-commit: ef5dd4f6aae6d9cd3dd776b7880b77c1a04881b9
+ .../rocq-modules/vst-ora/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ pkgs/top-level/rocq-packages.nix              |  1 +
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/rocq-modules/vst-ora/default.nix
+
+diff --git a/pkgs/development/rocq-modules/vst-ora/default.nix b/pkgs/development/rocq-modules/vst-ora/default.nix
+new file mode 100644
+index 000000000000..f46cc79935d9
+--- /dev/null
++++ b/pkgs/development/rocq-modules/vst-ora/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  mkRocqDerivation,
++  iris,
++  version ? null,
++}:
++
++mkRocqDerivation {
++  pname = "vst-ora";
++  owner = "mansky1";
++  repo = "ora";
++  inherit version;
++  defaultVersion =
++    let
++      case = case: out: { inherit case out; };
++    in
++    with lib.versions;
++    lib.switch iris.version [
++      (case (isEq "4.5.0") "1.2.1")
++    ] null;
++  release."1.2.1".hash = "sha256-o6+BnqYe3JA0VVWRNw9yhYKsoPm1Xjjx71pNdLQ1U6M=";
++  releaseRev = v: "v${v}";
++
++  propagatedBuildInputs = [ iris ];
++
++  meta = {
++    description = "Ordered Resource Algebras for Iris, as used by VST";
++    longDescription = ''
++      The Ordered Resource Algebra (ORA) logic is a variant of the Iris base logic that allows use of both linear and affine resources.
++    '';
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ remix7531 ];
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index d0e9e2f4db52..d647b6416b89 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -286,6 +286,7 @@ let
+           };
+         })
+       );
++      vst-ora = callPackage ../development/rocq-modules/vst-ora { };
+       wasmcert = callPackage ../development/rocq-modules/wasmcert { };
+       waterproof = callPackage ../development/rocq-modules/waterproof { };
+       zorns-lemma = callPackage ../development/rocq-modules/zorns-lemma { };
+diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
+index 77b5ee3354f1..420e0d827d51 100644
+--- a/pkgs/top-level/rocq-packages.nix
++++ b/pkgs/top-level/rocq-packages.nix
+@@ -284,6 +284,7 @@ let
+           };
+         })
+       );
++      vst-ora = callPackage ../development/rocq-modules/vst-ora { };
+       wasmcert = callPackage ../development/rocq-modules/wasmcert { };
+       waterproof = callPackage ../development/rocq-modules/waterproof { };
+       zorns-lemma = callPackage ../development/rocq-modules/zorns-lemma { };
