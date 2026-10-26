@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erigon: 3.7.1 -> 3.8.1
-Date: Mon, 26 Oct 2026 17:34:56 +0000
-Message-ID: <579306.c6423009166@nixpkgs.nixlore.dev>
-In-Reply-To: <579306@nixpkgs.nixlore.dev>
-References: <579306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-npu-driver: fix validation driver discovery
+Date: Mon, 26 Oct 2026 17:35:05 +0000
+Message-ID: <579299.rc4380446511@nixpkgs.nixlore.dev>
+In-Reply-To: <579299.rc4380062361@nixpkgs.nixlore.dev>
+References: <579299@nixpkgs.nixlore.dev> <579299.rc4380062361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579306#issuecomment-6423009166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579299#discussion_r4380446511
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philipmw wants to merge this PR.
+> diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
+> @@ -73,6 +75,12 @@ stdenv.mkDerivation rec {
+>      cmake --install . --component fw-npu
+>    '';
+>  
+> +  postFixup = ''
+> +    for binary in "$validation"/bin/*; do
+> +      wrapProgram "$binary" --prefix LD_LIBRARY_PATH : "$out/lib"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
+I guess when user have multiple npu drivers installed, they have to specify the LD_LIBRARY_PATH for their binaries.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+libze_loader.so picks the one from /run/opengl-driver/lib by default.
