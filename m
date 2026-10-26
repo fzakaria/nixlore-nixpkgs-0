@@ -1,15 +1,17 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable-bin: 1.17.0+20261012git02eb136ad -> 1.17.0+20261026git04cafbb29
-Date: Mon, 26 Oct 2026 20:57:55 +0000
-Message-ID: <579388.c6427158298@nixpkgs.nixlore.dev>
-In-Reply-To: <579388@nixpkgs.nixlore.dev>
-References: <579388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docuum: 0.27.1 -> 0.27.3
+Date: Mon, 26 Oct 2026 20:58:33 +0000
+Message-ID: <579331.r5658901410@nixpkgs.nixlore.dev>
+In-Reply-To: <579331@nixpkgs.nixlore.dev>
+References: <579331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579388#issuecomment-6427158298
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579331#pullrequestreview-5658901410
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
