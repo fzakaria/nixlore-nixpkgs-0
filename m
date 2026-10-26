@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-codspeed: 5.0.3 -> 6.1.0
-Date: Mon, 26 Oct 2026 09:39:19 +0000
-Message-ID: <579157.patch.d6eb2d6c3427@nixpkgs.nixlore.dev>
-In-Reply-To: <579157@nixpkgs.nixlore.dev>
-References: <579157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-csp-collector: 0.0.23 -> 0.0.24
+Date: Mon, 26 Oct 2026 09:41:59 +0000
+Message-ID: <579158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579157/commits/d6eb2d6c3427fdf10cdcd87d9545904fd3ac7ade
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579158
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/jacobbednarz/go-csp-collector/compare/v0.0.23...v0.0.24
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index 2ed1be99f5af..ced9b54f6ed7 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-codspeed";
--  version = "5.0.3";
-+  version = "6.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M2dqibNz7tiiEu2ioiOIyOgNfoS8xlZy11vqUU2pKRU=";
-+    hash = "sha256-usvpvrmz/+kKov9o48yuUQKg1V0T5t1BSYU3kJpWvaI=";
-   };
- 
--  cargoHash = "sha256-NLu5je+8JDEy+jMg8FotuQu6THVH49Sb1Xd4488FmAo=";
-+  cargoHash = "sha256-+3tc9E3BsuilejBSpOmcTiXKfNfRNwafNxnhpO0VLiI=";
- 
-   nativeBuildInputs = [
-     curl
+Changelog: https://github.com/jacobbednarz/go-csp-collector/blob/v0.0.24/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579158
+base-commit: 2bc4e101cadcd66a4a044c6dc404527b863b5172
