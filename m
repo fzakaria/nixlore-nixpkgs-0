@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuma-cp: 2.14.5 -> 3.0.1
-Date: Mon, 26 Oct 2026 04:36:31 +0000
-Message-ID: <573750.c6408335641@nixpkgs.nixlore.dev>
-In-Reply-To: <573750@nixpkgs.nixlore.dev>
-References: <573750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuma-dp: 2.14.5 -> 3.0.1
+Date: Mon, 26 Oct 2026 04:45:27 +0000
+Message-ID: <573756.c6408439866@nixpkgs.nixlore.dev>
+In-Reply-To: <573756@nixpkgs.nixlore.dev>
+References: <573756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573750#issuecomment-6408335641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573756#issuecomment-6408439866
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 573750`
-Commit: [`1359901c50da43e5c3efc230c942b76ad539da02`](https://github.com/NixOS/nixpkgs/commit/1359901c50da43e5c3efc230c942b76ad539da02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1359901c50da43e5c3efc230c942b76ad539da02..pull/573750/head))
-Merge: [`7036690bcd38d9b1d5906d884dad6f142dc8e37c`](https://github.com/NixOS/nixpkgs/commit/7036690bcd38d9b1d5906d884dad6f142dc8e37c)
+Command: `nixpkgs-review pr 573756`
+Commit: [`d5ca23fb4e1544a8f29438cd5b01cd20d71c8079`](https://github.com/NixOS/nixpkgs/commit/d5ca23fb4e1544a8f29438cd5b01cd20d71c8079) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5ca23fb4e1544a8f29438cd5b01cd20d71c8079..pull/573756/head))
+Merge: [`9a640b4e2bfc4054f8fc9dde5c2b548ea6cad515`](https://github.com/NixOS/nixpkgs/commit/9a640b4e2bfc4054f8fc9dde5c2b548ea6cad515)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40268278018/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40268626839/attempts/1
 
 Download packages from cache:
 
@@ -76,10 +76,10 @@ nix-store -r \
 
   :white_check_mark: 4 packages built:
 
+- kuma-dp
+- kuma-cp (kumactl)
 - kuma
 - kuma-experimental
-- kumactl (kuma-cp)
-- kuma-dp
 
 ---
 ### `aarch64-darwin` (sandbox = true)
