@@ -1,50 +1,62 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo-hub: 0.10.0 -> 0.11.0
-Date: Mon, 26 Oct 2026 19:03:38 +0000
-Message-ID: <579350.patch.8e7e0c1e6728@nixpkgs.nixlore.dev>
-In-Reply-To: <579350@nixpkgs.nixlore.dev>
-References: <579350@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nextcloud34Packages.apps.recognize_12.0.0_?= =?utf-8?q?=E2=86=92_12.0.2?=
+Date: Mon, 26 Oct 2026 19:06:36 +0000
+Message-ID: <579351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579350/commits/8e7e0c1e672898de6bd05c2142d9bc589ee5fb5a
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579351
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getpaseo/hub/blob/refs/tags/v0.11.0/CHANGELOG.md
----
- pkgs/by-name/pa/paseo-hub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/paseo-hub/package.nix b/pkgs/by-name/pa/paseo-hub/package.nix
-index ba91c1b9a174..81610207ce24 100644
---- a/pkgs/by-name/pa/paseo-hub/package.nix
-+++ b/pkgs/by-name/pa/paseo-hub/package.nix
-@@ -8,7 +8,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo-hub";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -17,7 +17,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3OToY+Ncm2mS54BN2ZMKz/gLnBgENIG6ig2SSB8a+rE=";
-+    hash = "sha256-tsNlfJ62YktCzkzAcQMhEOozrNQlpEiZe7iwwqAooGo=";
-   };
- 
-   # upstream has an invalid dep https://github.com/getpaseo/hub/pull/149
-@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
-   '';
- 
-   nodejs = nodejs_22;
--  npmDepsHash = "sha256-lBePEjJFJ2we9Yx8/KK3lYw6G1S46mIFrBZRAbvWw+c=";
-+  npmDepsHash = "sha256-PwY5yyviELORn6N3Benr5vi7F7UtfocFnrMGZBd9/Vw=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Unstable (26.11)
+
+### Package name
+
+nextcloud34Packages.apps.recognize
+
+### Upstream version
+
+13.1.0
+
+### Nixpkgs version
+
+12.0.0
+
+### Changelog
+
+https://github.com/nextcloud/recognize/releases
+
+### Additional context
+
+https://apps.nextcloud.com/apps/recognize
+From the table it is visible that the version 12.0.2 of Recognize is the latest for Nextcloud 34.
+
+### Notify maintainers
+
+@beardhatcode
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/579351
