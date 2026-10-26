@@ -1,15 +1,29 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Mon, 26 Oct 2026 21:13:41 +0000
-Message-ID: <571418.c6427466596@nixpkgs.nixlore.dev>
-In-Reply-To: <571418@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 22:07:54 +0000
+Message-ID: <571418.rc4383055983@nixpkgs.nixlore.dev>
+In-Reply-To: <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev> <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#issuecomment-6427466596
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4383055983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix shell "git+https://github.com/NixOS/nixpkgs?ref=refs/pull/571418/head#photocraft"` and then `photocraft` to launch it now
+> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
+> @@ -0,0 +1,171 @@
+> [...]
+> +  ];
+> +in
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "photocraft";
+> +  version = "0.16.0";
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+
+```suggestion
+```
+That's on by default
