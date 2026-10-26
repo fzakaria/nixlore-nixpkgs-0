@@ -1,23 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-music-emu: enable strictDeps, enable structuredAttrs
-Date: Mon, 26 Oct 2026 10:55:31 +0000
-Message-ID: <577064.rc4376446002@nixpkgs.nixlore.dev>
-In-Reply-To: <577064.rc4373830304@nixpkgs.nixlore.dev>
-References: <577064@nixpkgs.nixlore.dev> <577064.rc4373830304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clickhouse-sqlalchemy: 0.3.2-unstable-2025-11-24 -> 0.3.2
+Date: Mon, 26 Oct 2026 10:57:39 +0000
+Message-ID: <577147.c6414332234@nixpkgs.nixlore.dev>
+In-Reply-To: <577147@nixpkgs.nixlore.dev>
+References: <577147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577064#discussion_r4376446002
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577147#issuecomment-6414332234
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
-> @@ -31,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
->      remove-references-to -t ${stdenv.cc.cc} "$(readlink -f $out/lib/libgme.so)"
->    '';
->  
-> +  __structuredAttrs = true;
-
-Good catch, thanks!
-Actually it should be moved into `outputChecks`: https://nix.dev/manual/nix/2.34/language/advanced-attributes.html#adv-attr-outputChecks , so I've done that.
+The wrong update script is being used. Fixed in #579175.
