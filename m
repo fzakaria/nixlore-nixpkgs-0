@@ -1,44 +1,47 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 26.1016.61520 -> 26.1021.22027
-Date: Mon, 26 Oct 2026 01:52:55 +0000
-Message-ID: <579042.c6406472018@nixpkgs.nixlore.dev>
-In-Reply-To: <579042@nixpkgs.nixlore.dev>
-References: <579042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alcom: enable darwin build
+Date: Mon, 26 Oct 2026 01:58:21 +0000
+Message-ID: <579048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579042#issuecomment-6406472018
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579048
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`364d0a6`](https://github.com/Defelo/nixpkgs-review-gha/commit/364d0a6a528d34638925010d8a139a7d018de5e8))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixrOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 579042 --tests`
-Commit: [`d6d163492970d3c6bbe5df0f6925a3c0e45554e4`](https://github.com/NixOS/nixpkgs/commit/d6d163492970d3c6bbe5df0f6925a3c0e45554e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6d163492970d3c6bbe5df0f6925a3c0e45554e4..pull/579042/head))
-Merge: [`ade5eae8490747723c4f36bd7ea3b66b6133902a`](https://github.com/NixOS/nixpkgs/commit/ade5eae8490747723c4f36bd7ea3b66b6133902a)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/40255695246/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chatgpt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chatgpt
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chatgpt
+GitHub: https://github.com/NixOS/nixpkgs/pull/579048
+base-commit: e1a43c3847e77691aa57a83b6e1f9a914b66b643
