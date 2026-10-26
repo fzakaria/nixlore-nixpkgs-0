@@ -1,49 +1,36 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shader-slang: drop redundant glslang header patch
-Date: Mon, 26 Oct 2026 22:25:21 +0000
-Message-ID: <579412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shader-slang: drop redundant glslang header patch
+Date: Mon, 26 Oct 2026 22:25:22 +0000
+Message-ID: <579412.patch.c06777ae8166@nixpkgs.nixlore.dev>
+In-Reply-To: <579412@nixpkgs.nixlore.dev>
+References: <579412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579412/commits/c06777ae8166bab91301457cc3a41cd3b871e555
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made redundant by shader-slang/slang#13293, brought into Nixpkgs by #579034.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:opus-5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579412
-base-commit: b19dce1d9d0f3c55d9fefceda6e82a10e5245b28
+ pkgs/by-name/sh/shader-slang/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
+index d3d991b6c2ec..715b007093fc 100644
+--- a/pkgs/by-name/sh/shader-slang/package.nix
++++ b/pkgs/by-name/sh/shader-slang/package.nix
+@@ -31,12 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
+-  postPatch = ''
+-    # Header location has moved in glslang 15+
+-    substituteInPlace source/slang-glslang/slang-glslang.cpp \
+-      --replace-fail '"SPIRV/GlslangToSpv.h"' '"glslang/SPIRV/GlslangToSpv.h"'
+-  '';
+-
+   outputs = [
+     "out"
+     "dev"
