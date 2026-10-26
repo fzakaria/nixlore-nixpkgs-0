@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: add jeyemwey; python3Packages.pysim: update; python3Packages.{pyosmocom,smpp-twisted3,cmd2_3}: init
-Date: Mon, 26 Oct 2026 14:45:31 +0000
-Message-ID: <579111.rc4378614204@nixpkgs.nixlore.dev>
-In-Reply-To: <579111.patch.a4f7678f4a8c@nixpkgs.nixlore.dev>
-References: <579111@nixpkgs.nixlore.dev> <579111.patch.a4f7678f4a8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nominatim-api: 5.3.2 -> 5.3.3
+Date: Mon, 26 Oct 2026 14:48:31 +0000
+Message-ID: <579202.r5653925157@nixpkgs.nixlore.dev>
+In-Reply-To: <579202@nixpkgs.nixlore.dev>
+References: <579202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579111#discussion_r4378614204
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579202#pullrequestreview-5653925157
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
-> @@ -1,57 +1,69 @@
-> [...]
-> +  smpplib,
-> +  termcolor,
->  }:
->  
->  buildPythonPackage {
->    pname = "pysim";
-> -  version = "unstable-2023-08-13";
-> +  version = "unstable-2026-10-09";
+Approved.
 
-```nix
-  version = "1.0-unstable-2026-10-09";
-```
-
-See https://github.com/osmocom/pysim/blob/master/setup.py#L5
+Reviewed-by: imincik <imincik@users.noreply.github.com>
