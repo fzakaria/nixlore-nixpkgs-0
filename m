@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: add git-remote-entire helper
-Date: Mon, 26 Oct 2026 19:07:44 +0000
-Message-ID: <577185.c6424934338@nixpkgs.nixlore.dev>
-In-Reply-To: <577185@nixpkgs.nixlore.dev>
-References: <577185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] riptide: init at 0.7.0
+Date: Mon, 26 Oct 2026 19:18:42 +0000
+Message-ID: <577470.c6425165950@nixpkgs.nixlore.dev>
+In-Reply-To: <577470@nixpkgs.nixlore.dev>
+References: <577470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577185#issuecomment-6424934338
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470#issuecomment-6425165950
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! I don’t have a Darwin machine at hand, but this looks like a sandbox networking issue. adding `__darwinAllowLocalNetworking = true;` should fix it
+Iirc, and to add onto what @RossSmyth said. but programs that package web browsers need to have at least one committer as a maintainer.
