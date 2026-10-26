@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.motionblindsble: 0.1.3 -> 0.1.4
+Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
 Date: Mon, 26 Oct 2026 14:55:03 +0000
-Message-ID: <579235.merged.1793026503@nixpkgs.nixlore.dev>
-In-Reply-To: <579235@nixpkgs.nixlore.dev>
-References: <579235@nixpkgs.nixlore.dev>
+Message-ID: <579247.c6419155079@nixpkgs.nixlore.dev>
+In-Reply-To: <579247@nixpkgs.nixlore.dev>
+References: <579247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#issuecomment-6419155079
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48ab75988c6bac8a6c76ea9d4acf40196a7e6a3b.
+This seems like a good idea, but I'm currently testing #579239, which could go straight into master, and has the upstream fix for the vendored brotli.
