@@ -1,88 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-libpcap: init at 0.5.4
-Date: Mon, 26 Oct 2026 20:20:48 +0000
-Message-ID: <579379.patch.6594f80552c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bacpypes3: init at 0.0.108
+Date: Mon, 26 Oct 2026 20:20:49 +0000
+Message-ID: <579379.patch.a66eb538942a@nixpkgs.nixlore.dev>
 In-Reply-To: <579379@nixpkgs.nixlore.dev>
 References: <579379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579379/commits/6594f80552c0ca6a206e81e82e0940858254cbfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579379/commits/a66eb538942a71fc8f9f2fd96293b20da260472f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cython libpcap
+BACnet communications library
 
-https://github.com/caizhengxin/python-libpcap
+https://github.com/JoelBender/bacpypes3
 ---
- .../python-modules/python-libpcap/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-libpcap/default.nix
+ .../python-modules/bacpypes3/default.nix      | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bacpypes3/default.nix
 
-diff --git a/pkgs/development/python-modules/python-libpcap/default.nix b/pkgs/development/python-modules/python-libpcap/default.nix
+diff --git a/pkgs/development/python-modules/bacpypes3/default.nix b/pkgs/development/python-modules/bacpypes3/default.nix
 new file mode 100644
-index 000000000000..b8d5d4562f85
+index 000000000000..ae5f9cf4fdab
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-libpcap/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/bacpypes3/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cython,
 +  fetchFromGitHub,
-+  libpcap,
++  hatchling,
++  ifaddr,
++  mcp,
 +  nix-update-script,
-+  setuptools,
++  pydantic,
++  pyprojectVersionPatchHook,
++  pytest-asyncio,
++  pytestCheckHook,
++  python-libpcap,
++  pyyaml,
++  rdflib,
++  websockets,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "python-libpcap";
-+  version = "0.5.4";
++  pname = "bacpypes3";
++  version = "0.0.108";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "caizhengxin";
-+    repo = "python-libpcap";
++    owner = "JoelBender";
++    repo = "bacpypes3";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Bml9BYr3VfbKAaHN7OZYLNCNwn+ldE+jrKNzjvdYtMA=";
++    hash = "sha256-tl4lbIW2ADYtDcYLOocy0nmW5t04JKAfmbHyESPZiW0=";
 +  };
 +
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
++  build-system = [ hatchling ];
 +
-+  buildInputs = [ libpcap ];
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-+  pythonImportsCheck = [ "pylibpcap" ];
++  optional-dependencies = {
++    ifaddr = [ ifaddr ];
++    mcp = [
++      mcp
++      pydantic
++    ];
++    pylibpcap = [ python-libpcap ];
++    rdflib = [ rdflib ];
++    websockets = [ websockets ];
++    yaml = [ pyyaml ];
++  };
 +
-+  # Tests require network access
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  pythonImportsCheck = [ "bacpypes3" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Cython libpcap";
-+    homepage = "https://github.com/caizhengxin/python-libpcap";
-+    changelog = "https://github.com/caizhengxin/python-libpcap/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
++    description = "BACnet communications library";
++    homepage = "https://github.com/JoelBender/bacpypes3";
++    changelog = "https://github.com/JoelBender/bacpypes3/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fd6a3c9376c..02626b8aac5d 100644
+index 02626b8aac5d..07ecade9a4e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17151,6 +17151,10 @@ self: super: with self; {
+@@ -2193,6 +2193,8 @@ self: super: with self; {
  
-   python-libnmap = callPackage ../development/python-modules/python-libnmap { };
+   bacpypes = callPackage ../development/python-modules/bacpypes { };
  
-+  python-libpcap = callPackage ../development/python-modules/python-libpcap {
-+    inherit (pkgs) libpcap;
-+  };
++  bacpypes3 = callPackage ../development/python-modules/bacpypes3 { };
 +
-   python-linkplay = callPackage ../development/python-modules/python-linkplay { };
+   badauth = callPackage ../development/python-modules/badauth { };
  
-   python-linux-procfs = callPackage ../development/python-modules/python-linux-procfs { };
+   badges = callPackage ../development/python-modules/badges { };
