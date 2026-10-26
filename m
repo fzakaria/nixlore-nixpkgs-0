@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.motionblinds: 0.6.30 -> 0.6.31
-Date: Mon, 26 Oct 2026 14:00:57 +0000
-Message-ID: <579236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.motionblinds: 0.6.30 -> 0.6.31
+Date: Mon, 26 Oct 2026 14:00:58 +0000
+Message-ID: <579236.patch.0e70d7ba4c06@nixpkgs.nixlore.dev>
+In-Reply-To: <579236@nixpkgs.nixlore.dev>
+References: <579236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579236/commits/0e70d7ba4c06d561a159c5dc949b5057d0b4ffab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/starkillerOG/motion-blinds/compare/0.6.30...0.6.31
 
 Changelog: https://github.com/starkillerOG/motion-blinds/releases/tag/0.6.31
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579236
-base-commit: a8e753600fb48f8f0dd882cc5ad284438241f85a
+ pkgs/development/python-modules/motionblinds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/motionblinds/default.nix b/pkgs/development/python-modules/motionblinds/default.nix
+index 378f761a17df..e4782e18ba8a 100644
+--- a/pkgs/development/python-modules/motionblinds/default.nix
++++ b/pkgs/development/python-modules/motionblinds/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "motionblinds";
+-  version = "0.6.30";
++  version = "0.6.31";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "starkillerOG";
+     repo = "motion-blinds";
+     tag = version;
+-    hash = "sha256-xV9od7xTKBBE4f4Mqg57Mp0MXO8/lG+bBKzG+jv6gf4=";
++    hash = "sha256-gYyPHdOFGWMlXsB0+vBYnAqmEzeHRSKcVtNpedmo0xE=";
+   };
+ 
+   build-system = [ setuptools ];
