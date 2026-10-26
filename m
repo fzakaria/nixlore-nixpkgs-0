@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gale: 1.23.1 -> 1.23.2
-Date: Mon, 26 Oct 2026 18:21:27 +0000
-Message-ID: <578199.r5656961851@nixpkgs.nixlore.dev>
-In-Reply-To: <578199@nixpkgs.nixlore.dev>
-References: <578199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.3.24_=E2=86=92_3.3.25?=
+Date: Mon, 26 Oct 2026 18:22:24 +0000
+Message-ID: <578218.r5656974415@nixpkgs.nixlore.dev>
+In-Reply-To: <578218@nixpkgs.nixlore.dev>
+References: <578218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578199#pullrequestreview-5656961851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578218#pullrequestreview-5656974415
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
