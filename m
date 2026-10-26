@@ -1,15 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ceres-solver: 2.1.0 -> 2.2.0, python3Packages.opensfm: update, cleanup
-Date: Sun, 20 Sep 2026 21:18:27 +0000
-Message-ID: <489592.closed.1789939107@nixpkgs.nixlore.dev>
-In-Reply-To: <489592@nixpkgs.nixlore.dev>
-References: <489592@nixpkgs.nixlore.dev>
+Subject: Re: Podman 6.0: BoltDB removal and SQLite migration plan
+Date: Mon, 26 Oct 2026 15:48:46 +0000
+Message-ID: <489717.c6420422635@nixpkgs.nixlore.dev>
+In-Reply-To: <489717@nixpkgs.nixlore.dev>
+References: <489717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489592
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489717#issuecomment-6420422635
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we close this one?
+I don't think there's anything left to do since we have Podman 6 now
