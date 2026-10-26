@@ -1,57 +1,69 @@
-From: "jackboykin" <jackboykin@users.noreply.github.com>
+From: "Jack Boykin" <jtboykin.jb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssimulacra2: build against current libhwy
-Date: Mon, 26 Oct 2026 20:49:28 +0000
-Message-ID: <579387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssimulacra2: build against current libhwy
+Date: Mon, 26 Oct 2026 20:49:29 +0000
+Message-ID: <579387.patch.807defb82a25@nixpkgs.nixlore.dev>
+In-Reply-To: <579387@nixpkgs.nixlore.dev>
+References: <579387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579387/commits/807defb82a259266cea8aa4e29913b9eca21e56d
 X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix ssimulacra2 not building by dropping stale libhwy pin
-
-```
 The libhwy pin hid a version detection bug: without pkg-config, FindHWY
 reads the version from hwy/highway.h, which hwy 1.x no longer has. Add
 pkg-config, drop the pin and the aarch64 broken flag.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579387
-base-commit: c47d55c217666bd493f4f76892fd8721050bcc8c
+ pkgs/by-name/ss/ssimulacra2/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ss/ssimulacra2/package.nix b/pkgs/by-name/ss/ssimulacra2/package.nix
+index f8c575bb2194..aa8beb023661 100644
+--- a/pkgs/by-name/ss/ssimulacra2/package.nix
++++ b/pkgs/by-name/ss/ssimulacra2/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   ninja,
+   cmake,
++  pkg-config,
+   libpng,
+   libhwy,
+   lcms2,
+@@ -24,24 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     ninja
+     cmake
++    pkg-config
+   ];
+ 
+   buildInputs = [
+     libpng
+-    (libhwy.overrideAttrs rec {
+-      version = "0.15.0";
+-      src = fetchFromGitHub {
+-        owner = "google";
+-        repo = "highway";
+-        rev = version;
+-        hash = "sha256-v2HyyHtBydr7QiI83DW1yRv2kWjUOGxFT6mmdrN9XPo=";
+-      };
+-      outputs = [ "out" ];
+-      patches = [ ];
+-      postPatch = ''
+-        substituteInPlace CMakeLists.txt --replace-fail "set(CMAKE_CXX_STANDARD 11)" "set(CMAKE_CXX_STANDARD 17)"
+-      '';
+-    })
++    libhwy
+     lcms2
+     giflib
+   ];
+@@ -59,6 +48,5 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ lib.maintainers.viraptor ];
+     license = lib.licenses.bsd3;
+     description = "Perceptual image comparison tool";
+-    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+   };
+ })
