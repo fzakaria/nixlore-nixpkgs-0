@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.napari-console: 0.1.4 -> 0.1.5
-Date: Mon, 26 Oct 2026 19:17:44 +0000
-Message-ID: <578602.merged.1793042264@nixpkgs.nixlore.dev>
-In-Reply-To: <578602@nixpkgs.nixlore.dev>
-References: <578602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kando: 3.0.0 -> 3.0.1
+Date: Mon, 26 Oct 2026 19:18:22 +0000
+Message-ID: <578638.r5657700837@nixpkgs.nixlore.dev>
+In-Reply-To: <578638@nixpkgs.nixlore.dev>
+References: <578638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578638#pullrequestreview-5657700837
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73e693e46ec5b70bb36992258a1050626d55bea7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
