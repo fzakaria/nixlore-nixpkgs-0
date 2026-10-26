@@ -1,39 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.arelle: use sitePackages for python install path
-Date: Mon, 26 Oct 2026 15:23:24 +0000
-Message-ID: <579272.patch.18f00c017a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] spade: use python helper variables instead of hardcoding paths
+Date: Mon, 26 Oct 2026 15:23:25 +0000
+Message-ID: <579272.patch.2d8dfa4660e6@nixpkgs.nixlore.dev>
 In-Reply-To: <579272@nixpkgs.nixlore.dev>
 References: <579272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579272/commits/18f00c017a9941e688ff405e8f04317d1aef9afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579272/commits/2d8dfa4660e62d124ebeb30c3069b5bea5fb18cd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/arelle/test-cli.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spade/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/arelle/test-cli.nix b/pkgs/development/python-modules/arelle/test-cli.nix
-index 90b1572015a7..2b8c0187ecc5 100644
---- a/pkgs/development/python-modules/arelle/test-cli.nix
-+++ b/pkgs/development/python-modules/arelle/test-cli.nix
-@@ -7,6 +7,7 @@
-   lib,
-   runCommand,
-   arelle,
-+  python,
- }:
+diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+index f788ab848ecb..1c5a5cd67404 100644
+--- a/pkgs/by-name/sp/spade/package.nix
++++ b/pkgs/by-name/sp/spade/package.nix
+@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage rec {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     python314
+   ];
+-  env.NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isDarwin "-L${python314}/lib/python3.14/config-3.14-darwin -lpython3.14";
++  env.NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isDarwin "-L${python314}/lib/${python314.libPrefix}/config-${python314.pythonVersion}-darwin -lpython${python314.pythonVersion}";
  
- runCommand "arelle-test-cli${lib.optionalString (!arelle.hasGUI) "-headless"}"
-@@ -78,7 +79,7 @@ runCommand "arelle-test-cli${lib.optionalString (!arelle.hasGUI) "-headless"}"
- 
-     # Test with the built-in empty instance from arelle config
-     arelleCmdLine \
--      --file "${arelle}/lib/python3.13/site-packages/arelle/config/empty-instance.xml" \
-+      --file "${arelle}/${python.sitePackages}/arelle/config/empty-instance.xml" \
-       --validate \
-       --disablePersistentConfig \
-       --internetConnectivity=offline \
+   cargoBuildFlags = [
+     "--workspace"
