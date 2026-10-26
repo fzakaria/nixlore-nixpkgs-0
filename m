@@ -1,29 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.26 -> 0.4.27
-Date: Mon, 26 Oct 2026 06:49:32 +0000
-Message-ID: <578613.rc4374622834@nixpkgs.nixlore.dev>
-In-Reply-To: <578613.rc4374582724@nixpkgs.nixlore.dev>
-References: <578613@nixpkgs.nixlore.dev> <578613.rc4374582724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtraceevent: 1.9.0 -> 1.9.1
+Date: Mon, 26 Oct 2026 06:54:11 +0000
+Message-ID: <578584.merged.1792997651@nixpkgs.nixlore.dev>
+In-Reply-To: <578584@nixpkgs.nixlore.dev>
+References: <578584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578613#discussion_r4374622834
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-> @@ -166,9 +169,14 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> +    writableTmpDirAsHomeHook
-> +    xvfb-run
-> +  ];
-> +
->    # chromium package not available for darwin
->    doCheck = stdenv.hostPlatform.isLinux;
-> -  checkPhase = lib.optionalString (stdenv.hostPlatform.isLinux) /* sh */ ''
-> +  ${if stdenv.hostPlatform.isLinux then "checkPhase" else null} = /* sh */ ''
-
-Not a required change, I am just removing `checkPhase` attribute from the darwin derivation fully instead of keeping it as an empty string. I saw it in https://github.com/NixOS/nixpkgs/pull/578407/changes#diff-3ec59089d5fa70d6f8e4cd64155100d2d818deda53cc228cf199714e2c62f4e4R33-R34
-
-I think it is more accurate.
+Merged into master as cdc78168782bd688756039cc6eeb79868ce8e80b.
