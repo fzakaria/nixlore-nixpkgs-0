@@ -1,17 +1,15 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pan-os-python: fix build
-Date: Mon, 26 Oct 2026 10:27:30 +0000
-Message-ID: <578696.r5650591087@nixpkgs.nixlore.dev>
-In-Reply-To: <578696@nixpkgs.nixlore.dev>
-References: <578696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-rs: 0.3.1 -> 0.3.2
+Date: Mon, 26 Oct 2026 10:51:16 +0000
+Message-ID: <578782.c6414216953@nixpkgs.nixlore.dev>
+In-Reply-To: <578782@nixpkgs.nixlore.dev>
+References: <578782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578696#pullrequestreview-5650591087
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578782#issuecomment-6414216953
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jherland <jherland@users.noreply.github.com>
+Indeed I can no long test this. If somebody wants to take over as maintainer, feel free to do so.
