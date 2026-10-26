@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.4.27 -> 1.4.30
-Date: Mon, 26 Oct 2026 15:10:24 +0000
-Message-ID: <579088.c6419533764@nixpkgs.nixlore.dev>
-In-Reply-To: <579088@nixpkgs.nixlore.dev>
-References: <579088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvtx: fix nvtx arg
+Date: Mon, 26 Oct 2026 15:11:00 +0000
+Message-ID: <579148.r5654300592@nixpkgs.nixlore.dev>
+In-Reply-To: <579148@nixpkgs.nixlore.dev>
+References: <579148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579088#issuecomment-6419533764
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579148#pullrequestreview-5654300592
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #579263
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
