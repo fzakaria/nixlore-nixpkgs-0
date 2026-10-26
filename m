@@ -1,19 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add graphicalTerminal.enable option
-Date: Mon, 26 Oct 2026 13:20:58 +0000
-Message-ID: <578331.r5652612630@nixpkgs.nixlore.dev>
-In-Reply-To: <578331@nixpkgs.nixlore.dev>
-References: <578331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
+Date: Mon, 26 Oct 2026 13:22:20 +0000
+Message-ID: <578539.rc4377672628@nixpkgs.nixlore.dev>
+In-Reply-To: <578539.rc4372324420@nixpkgs.nixlore.dev>
+References: <578539@nixpkgs.nixlore.dev> <578539.rc4372324420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578331#pullrequestreview-5652612630
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4377672628
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
+> @@ -182,6 +174,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +    # These unqualified calls also find the other ipc::*::put overloads through
+> +    # the friend declarations on ipc::handle, which GCC rejects as ambiguous in
+> +    # C++20 mode, breaking any host code that includes <sycl/sycl.hpp>.
+> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_event.hpp \
+> +      --replace-fail 'return put(IpcHandle, Ctx);' 'return ipc::event::put(IpcHandle, Ctx);'
+> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_physical_memory.hpp \
+> +      --replace-fail 'return put(ipc_handle, Ctx);' 'return ipc::physical_memory::put(ipc_handle, Ctx);'
 
-diff LGTM!
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+No, though I should probably make an upstream issue/PR for this.
