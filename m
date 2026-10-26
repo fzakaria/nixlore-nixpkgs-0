@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.26 -> 0.4.27
-Date: Mon, 26 Oct 2026 15:39:09 +0000
-Message-ID: <578613.c6420198944@nixpkgs.nixlore.dev>
-In-Reply-To: <578613@nixpkgs.nixlore.dev>
-References: <578613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.liger-kernel: 0.8.4 -> 0.8.5
+Date: Mon, 26 Oct 2026 19:09:19 +0000
+Message-ID: <578643.merged.1793041759@nixpkgs.nixlore.dev>
+In-Reply-To: <578643@nixpkgs.nixlore.dev>
+References: <578643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578613#issuecomment-6420198944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578643
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #579280
+Merged into master as cbbcd4e6c7219bc9fea4a99fb1eda76859fe980f.
