@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.77 -> 3.24.79
-Date: Mon, 26 Oct 2026 18:17:15 +0000
-Message-ID: <578295.r5656908103@nixpkgs.nixlore.dev>
-In-Reply-To: <578295@nixpkgs.nixlore.dev>
-References: <578295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin: drop
+Date: Mon, 26 Oct 2026 18:18:05 +0000
+Message-ID: <578315.merged.1793038685@nixpkgs.nixlore.dev>
+In-Reply-To: <578315@nixpkgs.nixlore.dev>
+References: <578315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578295#pullrequestreview-5656908103
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578315
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ad5fdf1ef219fca7331dc488728d2f57840c04be.
