@@ -1,47 +1,143 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simpleitk: move to pkgs/by-name/
-Date: Mon, 26 Oct 2026 00:22:22 +0000
-Message-ID: <579030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simpleitk: move to pkgs/by-name/
+Date: Mon, 26 Oct 2026 00:22:23 +0000
+Message-ID: <579030.patch.2ef0643b7ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <579030@nixpkgs.nixlore.dev>
+References: <579030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579030/commits/2ef0643b7ce7cbe81576fea66a5141f21abb3f2e
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579030
-base-commit: cb6a5a149f30c2337b8183565693ccec65b6ecf0
+ pkgs/by-name/si/simpleitk/package.nix         | 48 +++++++++++++++++++
+ .../libraries/simpleitk/default.nix           | 48 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/si/simpleitk/package.nix
+ delete mode 100644 pkgs/development/libraries/simpleitk/default.nix
+
+diff --git a/pkgs/by-name/si/simpleitk/package.nix b/pkgs/by-name/si/simpleitk/package.nix
+new file mode 100644
+index 000000000000..dd75e63fd2fd
+--- /dev/null
++++ b/pkgs/by-name/si/simpleitk/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  swig,
++  lua5_4,
++  elastix,
++  itk,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "simpleitk";
++  version = "2.5.6";
++
++  src = fetchFromGitHub {
++    owner = "SimpleITK";
++    repo = "SimpleITK";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yqlD1ymxCuGYWP79TidZL5+qLrNZ3ng2b8Cr2l8dV/g=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    swig
++  ];
++  buildInputs = [
++    elastix
++    lua5_4
++    itk
++  ];
++
++  # 2.0.0: linker error building examples
++  cmakeFlags = [
++    "-DBUILD_EXAMPLES=OFF"
++    "-DBUILD_SHARED_LIBS=OFF"
++    "-DSimpleITK_USE_ELASTIX=ON"
++  ];
++
++  meta = {
++    homepage = "https://www.simpleitk.org";
++    description = "Simplified interface to ITK";
++    changelog = "https://github.com/SimpleITK/SimpleITK/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ bcdarwin ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.asl20;
++  };
++})
+diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
+deleted file mode 100644
+index db343fb5ed7b..000000000000
+--- a/pkgs/development/libraries/simpleitk/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  swig,
+-  lua,
+-  elastix,
+-  itk,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "simpleitk";
+-  version = "2.5.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "SimpleITK";
+-    repo = "SimpleITK";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-yqlD1ymxCuGYWP79TidZL5+qLrNZ3ng2b8Cr2l8dV/g=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    swig
+-  ];
+-  buildInputs = [
+-    elastix
+-    lua
+-    itk
+-  ];
+-
+-  # 2.0.0: linker error building examples
+-  cmakeFlags = [
+-    "-DBUILD_EXAMPLES=OFF"
+-    "-DBUILD_SHARED_LIBS=OFF"
+-    "-DSimpleITK_USE_ELASTIX=ON"
+-  ];
+-
+-  meta = {
+-    homepage = "https://www.simpleitk.org";
+-    description = "Simplified interface to ITK";
+-    changelog = "https://github.com/SimpleITK/SimpleITK/releases/tag/v${finalAttrs.version}";
+-    maintainers = with lib.maintainers; [ bcdarwin ];
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.asl20;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 722363939733..a268b74c0507 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6360,8 +6360,6 @@ with pkgs;
+     avrlibc = pkgsCross.avr.libc;
+   };
+ 
+-  simpleitk = callPackage ../development/libraries/simpleitk { lua = lua5_4; };
+-
+   skawarePackages = recurseIntoAttrs (callPackage ../development/skaware-packages { });
+ 
+   inherit (skawarePackages)
