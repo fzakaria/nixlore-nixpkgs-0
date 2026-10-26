@@ -1,30 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: retain the runtime state file
-Date: Mon, 26 Oct 2026 20:57:49 +0000
-Message-ID: <575772.rc4382391680@nixpkgs.nixlore.dev>
-In-Reply-To: <575772.patch.39b2cccebdbb@nixpkgs.nixlore.dev>
-References: <575772@nixpkgs.nixlore.dev> <575772.patch.39b2cccebdbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frigate: request only main process to terminate
+Date: Mon, 26 Oct 2026 21:03:31 +0000
+Message-ID: <575771.c6427267251@nixpkgs.nixlore.dev>
+In-Reply-To: <575771@nixpkgs.nixlore.dev>
+References: <575771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575772#discussion_r4382391680
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575771#issuecomment-6427267251
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -733,7 +733,10 @@ in
->          "multi-user.target"
->        ];
->        environment = {
-> -        CONFIG_FILE = "/run/frigate/frigate.yml";
-> +        # Frigate keeps some of its persistent runtime state in a file next to the configuration,
-> +        # so the config must also live in persistent storage (even though we overwrite it on every
-> +        # startup.)
-> +        CONFIG_FILE = lib.mkDefault "/var/lib/frigate/frigate.yml";
-
-```suggestion
-        CONFIG_FILE = "/var/lib/frigate/frigate.yml";
-```
-
-People can very well use `lib.mkForce` here if they want to customize this.
+@mweinelt this should be a slam dunk by my estimation. Just need you to press the merge button.
