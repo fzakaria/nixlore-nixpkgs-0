@@ -1,19 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sreedevk" <sreedevk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.12.0 -> 0.12.2
-Date: Mon, 26 Oct 2026 19:00:27 +0000
-Message-ID: <579275.r5657466052@nixpkgs.nixlore.dev>
-In-Reply-To: <579275@nixpkgs.nixlore.dev>
-References: <579275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxinator: 3.4.1 -> 3.4.2
+Date: Mon, 26 Oct 2026 19:00:50 +0000
+Message-ID: <579346.c6424794489@nixpkgs.nixlore.dev>
+In-Reply-To: <579346@nixpkgs.nixlore.dev>
+References: <579346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579275#pullrequestreview-5657466052
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579346#issuecomment-6424794489
+X-GitHub-Login: sreedevk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically on behalf of @iamanaws (78835633) following the successful run of `nixpkgs-review` ([Logs](https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/40381602040/attempts/1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Command: `nixpkgs-review pr 579346`
+Commit: `da20fc52b1c346963f4a202abfa129193cd251b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tmuxinator
