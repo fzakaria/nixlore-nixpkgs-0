@@ -1,44 +1,48 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] inter-nerdfont: fix meta
-Date: Mon, 26 Oct 2026 05:59:39 +0000
-Message-ID: <579096.patch.6db37468705f@nixpkgs.nixlore.dev>
-In-Reply-To: <579096@nixpkgs.nixlore.dev>
-References: <579096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfram-engine: update to 15.0.0
+Date: Mon, 26 Oct 2026 06:01:21 +0000
+Message-ID: <579097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579096/commits/6db37468705f6d346cd12507b9f1d35b9f386420
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579097
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inter-nerdfont/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/inter-nerdfont/package.nix b/pkgs/by-name/in/inter-nerdfont/package.nix
-index c708a745691a..72be34051823 100644
---- a/pkgs/by-name/in/inter-nerdfont/package.nix
-+++ b/pkgs/by-name/in/inter-nerdfont/package.nix
-@@ -27,10 +27,19 @@ stdenvNoCC.mkDerivation {
-   '';
- 
-   meta = {
--    homepage = "https://gitlab.com/mid_os/inter-nerdfont";
-+    homepage = "https://rsms.me/inter/";
-     description = "NerdFont patch of the Inter font";
--    license = lib.licenses.ofl;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        ofl
-+        mit
-+        asl20
-+        cc-by-40
-+        unlicense
-+      ];
-     platforms = lib.platforms.all;
-     maintainers = [ lib.maintainers.midischwarz12 ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-   };
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579097
+base-commit: 7bdd9c4f9ebfaee2e1bc86bc902ab998c9075199
