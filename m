@@ -1,17 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
-Date: Mon, 26 Oct 2026 07:25:42 +0000
-Message-ID: <578499.c6410566855@nixpkgs.nixlore.dev>
-In-Reply-To: <578499@nixpkgs.nixlore.dev>
-References: <578499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.trajeR: fix da build
+Date: Mon, 26 Oct 2026 07:32:54 +0000
+Message-ID: <578538.r5648713468@nixpkgs.nixlore.dev>
+In-Reply-To: <578538@nixpkgs.nixlore.dev>
+References: <578538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#issuecomment-6410566855
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578538#pullrequestreview-5648713468
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-linux` and `aarch64-darwin` are building fine, `x86_64-linux` is timing out, I guess too many rebuilds.
-
-e.g.: https://github.com/drupol/nixpkgs-review-gha/actions/runs/40210251807
+The PR's base branch is set to `r-updates`, but 4657 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `r-updates` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/r-updates HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 394454a342b3a2ad9bd2be2a78fb425c17e430f3 cdc78168782bd688756039cc6eeb79868ce8e80b
+  git push --force-with-lease
+  ```
