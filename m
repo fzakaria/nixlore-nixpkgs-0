@@ -1,63 +1,49 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] beamPackages: inject cacert trust stores for deps that bundle root CA stores
-Date: Mon, 26 Oct 2026 03:00:52 +0000
-Message-ID: <579058.c6407243851@nixpkgs.nixlore.dev>
-In-Reply-To: <579058@nixpkgs.nixlore.dev>
-References: <579058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] outline: 1.11.0 -> 1.12.0
+Date: Mon, 26 Oct 2026 03:03:15 +0000
+Message-ID: <579063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579058#issuecomment-6407243851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579063
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/outline/outline/releases/v1.12.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 579058`
-Commit: `bfee74d6267700908e4271d2d111668580122b88`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ⏩ 4 packages marked as broken and skipped:
-
-- firezone-server-domain
-- firezone-server
-- firezone-server-web
-- firezone-server-api
-
-  ✅ 30 packages built:
-
-- beamMinimal27Packages.hex
-- beamMinimal28Packages.hex
-- akkoma
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal27Packages.livebook
-- beamMinimal29Packages.hex
-- beamMinimal28Packages.expert
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.ex_doc
-- beamMinimal28Packages.ex_doc
-- beamMinimal29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beam27Packages.hex
-- beam29Packages.hex
-- beam28Packages.hex
-- beam28Packages.ex_doc
-- ex_doc (beam27Packages.ex_doc)
-- beam28Packages.expert
-- beam28Packages.livebook
-- protoc-gen-elixir
-- pinchflat
-- beam27Packages.livebook
-- beam27Packages.expert
-- beam29Packages.livebook
-- beam29Packages.expert
-- beam29Packages.ex_doc
-- plausible
-- pleroma
-- mobilizon
+GitHub: https://github.com/NixOS/nixpkgs/pull/579063
+base-commit: 3624aba25b1b1f45ba351f4b231368a1c9120929
