@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: 2.8 -> 2.8.1
-Date: Mon, 26 Oct 2026 14:29:47 +0000
-Message-ID: <578579.merged.1793024987@nixpkgs.nixlore.dev>
-In-Reply-To: <578579@nixpkgs.nixlore.dev>
-References: <578579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli: 0.49.1 -> 0.50.0
+Date: Mon, 26 Oct 2026 14:38:23 +0000
+Message-ID: <578616.merged.1793025503@nixpkgs.nixlore.dev>
+In-Reply-To: <578616@nixpkgs.nixlore.dev>
+References: <578616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578579
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578616
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c9b055f0745ae671a514761bd69bdbef83dc0882.
+Merged into master as fcec59d69411cc956257ceada1d836ce744d9c38.
