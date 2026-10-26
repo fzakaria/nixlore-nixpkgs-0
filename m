@@ -1,15 +1,15 @@
-From: "m1m3-50" <m1m3-50@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.13.3 -> 0.14.1
-Date: Mon, 26 Oct 2026 10:42:16 +0000
-Message-ID: <577758.closed.1793011336@nixpkgs.nixlore.dev>
-In-Reply-To: <577758@nixpkgs.nixlore.dev>
-References: <577758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl5Packages.TermSizePerl: make reproducible
+Date: Mon, 26 Oct 2026 10:51:59 +0000
+Message-ID: <577888.merged.1793011919@nixpkgs.nixlore.dev>
+In-Reply-To: <577888@nixpkgs.nixlore.dev>
+References: <577888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577758
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577888
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 90ef7d9e31404d810fd881f6df92acc5487039c1.
