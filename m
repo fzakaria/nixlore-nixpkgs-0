@@ -1,30 +1,17 @@
-From: "Lovis Rentsch" <gpg@lovirent.eu>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxpaint: fix tuxpaint-import shebang
-Date: Mon, 26 Oct 2026 18:17:10 +0000
-Message-ID: <579325.patch.5391b72917cb@nixpkgs.nixlore.dev>
-In-Reply-To: <579325@nixpkgs.nixlore.dev>
-References: <579325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-10-26
+Date: Mon, 26 Oct 2026 18:17:17 +0000
+Message-ID: <579307.c6423900747@nixpkgs.nixlore.dev>
+In-Reply-To: <579307@nixpkgs.nixlore.dev>
+References: <579307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579325/commits/5391b72917cb8992f35aeaf87a46155bf669c165
-X-GitHub-Login: BaerLKR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579307#issuecomment-6423900747
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuxpaint/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+should linux_xanmod_latest be 7.3?
 
-diff --git a/pkgs/by-name/tu/tuxpaint/package.nix b/pkgs/by-name/tu/tuxpaint/package.nix
-index 5e81c3583ef4..690b231e5f48 100644
---- a/pkgs/by-name/tu/tuxpaint/package.nix
-+++ b/pkgs/by-name/tu/tuxpaint/package.nix
-@@ -113,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rm -r $out/share/pixmaps
- 
-     # Requirements for tuxpaint-import
-+    patchShebangs --build $out/bin/tuxpaint-import
-     wrapProgram $out/bin/tuxpaint-import \
-       --prefix PATH : ${lib.makeBinPath [ netpbm ]}
-   '';
+https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.0-xanmod1.gz
