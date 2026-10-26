@@ -1,27 +1,17 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "YPares" <YPares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beansprout: init at 1.1.1
-Date: Mon, 26 Oct 2026 21:20:11 +0000
-Message-ID: <574533.c6427592148@nixpkgs.nixlore.dev>
-In-Reply-To: <574533@nixpkgs.nixlore.dev>
-References: <574533@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/virtualisation/podman: `virtualisation.podman.defaultNetwork.settings` written to a path podman no longer reads
+Date: Mon, 26 Oct 2026 22:54:45 +0000
+Message-ID: <574549.c6429259275@nixpkgs.nixlore.dev>
+In-Reply-To: <574549@nixpkgs.nixlore.dev>
+References: <574549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574533#issuecomment-6427592148
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574549#issuecomment-6429259275
+X-GitHub-Login: YPares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@NyCodeGHG Are you on NixOS 26.05 ? I updated to latest nixpkgs for this channel and the problem is still present.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574533`
-Commit: `f833c593fbfd4ccb8bd14858843a2ace186a4810`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- beansprout
+`podman network inspect podman | grep dns_enabled` still shows `false`.
