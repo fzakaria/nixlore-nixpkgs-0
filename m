@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: tolerate read-only store in rich output doctests
-Date: Mon, 26 Oct 2026 13:01:10 +0000
-Message-ID: <577424.merged.1793019670@nixpkgs.nixlore.dev>
-In-Reply-To: <577424@nixpkgs.nixlore.dev>
-References: <577424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmvs: support CUDA
+Date: Mon, 26 Oct 2026 13:04:15 +0000
+Message-ID: <577422.rc4377503495@nixpkgs.nixlore.dev>
+In-Reply-To: <577422.patch.179530b6118a@nixpkgs.nixlore.dev>
+References: <577422@nixpkgs.nixlore.dev> <577422.patch.179530b6118a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577424
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577422#discussion_r4377503495
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e2b01f95ec14f8a0ea776aec35cd6ecd5446a0c.
+> diff --git a/pkgs/by-name/op/openmvs/package.nix b/pkgs/by-name/op/openmvs/package.nix
+> @@ -41,14 +46,38 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ''
+> +  # pyOpenMVS hardcodes CUDA architectures (including ones CUDA 13 no longer supports) instead of
+> +  # using CMAKE_CUDA_ARCHITECTURES. Removed upstream in
+> +  # https://github.com/cdcseacave/openMVS/commit/b2f21a032376 (after v2.4.0).
+> +  + lib.optionalString cudaSupport ''
+> +    substituteInPlace libs/MVS/CMakeLists.txt \
+> +      --replace-fail \
+> +        'SET_TARGET_PROPERTIES(pyOpenMVS PROPERTIES CUDA_ARCHITECTURES "50;72;75")' \
+
+you can use `cudaPackages.flags.cmakeCudaArchitecturesString`
