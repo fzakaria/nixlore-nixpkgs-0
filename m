@@ -1,32 +1,50 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/41] perl5Packages.Gtk3SimpleList: enable strictDeps, enable structuredAttrs
-Date: Mon, 26 Oct 2026 11:59:01 +0000
-Message-ID: <579193.patch.9e1c1b7c406a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/41] perl5Packages.Imager: enable strictDeps, enable structuredAttrs
+Date: Mon, 26 Oct 2026 11:59:02 +0000
+Message-ID: <579193.patch.d94bd8ec8bca@nixpkgs.nixlore.dev>
 In-Reply-To: <579193@nixpkgs.nixlore.dev>
 References: <579193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/9e1c1b7c406a40cb208a4c6b1d82f56becfe476b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/d94bd8ec8bca82643a9191118fc2669ba5829306
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/perl-packages.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 66bd2eaabce8..21100c6f4471 100644
+index 21100c6f4471..681b1d1b4dfb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15780,6 +15780,9 @@ with self;
-       hash = "sha256-HURlEAvzvAR0opRppAb9AzVituNzYYgSEAA3KrKtqIQ=";
+@@ -17422,18 +17422,24 @@ with self;
      };
-     propagatedBuildInputs = [ Gtk3 ];
-+    nativeCheckInputs = [ Gtk3 ];
+     buildInputs = [
+       pkgs.freetype
+-      pkgs.fontconfig
+       pkgs.libjpeg
+       pkgs.libpng
+     ];
++    nativeCheckInputs = [
++      pkgs.fontconfig
++    ];
 +    strictDeps = true;
+     makeMakerFlags = [
+-      "--incpath ${pkgs.libjpeg.dev}/include"
+-      "--libpath ${pkgs.libjpeg.out}/lib"
++      "--incpath"
++      "${pkgs.libjpeg.dev}/include"
++      "--libpath"
++      "${pkgs.libjpeg.out}/lib"
+       "--incpath"
+       "${pkgs.libpng.dev}/include"
+       "--libpath"
+       "${pkgs.libpng.out}/lib"
+     ];
 +    __structuredAttrs = true;
      meta = {
-       description = "Simple interface to Gtk3's complex MVC list widget";
-       homepage = "https://github.com/soig/Gtk3-SimpleList";
+       changelog = "https://metacpan.org/release/TONYC/Imager-${version}/source/Changes";
+       description = "Perl extension for Generating 24 bit Images";
