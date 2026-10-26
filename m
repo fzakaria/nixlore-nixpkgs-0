@@ -1,93 +1,76 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsidplayfp: 3.1.1 -> 3.1.2
-Date: Mon, 26 Oct 2026 14:36:49 +0000
-Message-ID: <579251.patch.fc919c97c81c@nixpkgs.nixlore.dev>
-In-Reply-To: <579251@nixpkgs.nixlore.dev>
-References: <579251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: disable tests
+Date: Mon, 26 Oct 2026 14:38:28 +0000
+Message-ID: <579229.c6418762290@nixpkgs.nixlore.dev>
+In-Reply-To: <579229@nixpkgs.nixlore.dev>
+References: <579229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579251/commits/fc919c97c81c278cf9e1c569ecb80f1cd25ea6ea
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579229#issuecomment-6418762290
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsidplayfp/package.nix | 25 ++++--------------------
- 1 file changed, 4 insertions(+), 21 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
-index 181296f30061..9f3e0695f73e 100644
---- a/pkgs/by-name/li/libsidplayfp/package.nix
-+++ b/pkgs/by-name/li/libsidplayfp/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   makeFontsConf,
-   gitUpdater,
-   testers,
-@@ -15,19 +14,20 @@
-   libusb1,
-   perl,
-   pkg-config,
-+  writableTmpDirAsHomeHook,
-   xa,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsidplayfp";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libsidplayfp";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-c2LzjFwPdk/Di9Eh6E5sBwup+DD5IPXRJYjlnSBBNJU=";
-+    hash = "sha256-j5Cm/tBjzcN/NiRuh02xLcwjbO3ER8Rvd4leQA8xIEI=";
-   };
- 
-   outputs = [
-@@ -39,19 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  patches = [
--    (fetchpatch {
--      name = "0001-libsidplayfp-CVE-2026-111148.patch";
--      url = "https://github.com/libsidplayfp/libsidplayfp/commit/20413d5df77bf74bbeed50b10fce19826c9d4b00.patch";
--      # Was fixed after v5 SID support was added, which can have a non-zero trailer length. For SIDs before that, always zero.
--      postFetch = ''
--        substituteInPlace $out \
--          --replace-fail '(m_fileOffset + m_trailerLen)' 'm_fileOffset'
--      '';
--      hash = "sha256-dJ3Umk1Lvrd97Ra+iak7ReRZSdRHO4iGC69B8J50IMc=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs .
-   '';
-@@ -65,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals docSupport [
-     doxygen
-     graphviz
-+    writableTmpDirAsHomeHook
-   ];
- 
-   buildInputs = [
-@@ -81,11 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  preBuild = ''
--    # Reduce noise from fontconfig during doc building
--    export XDG_CACHE_HOME=$TMPDIR
--  '';
--
-   buildFlags = [ "all" ] ++ lib.optionals docSupport [ "doc" ];
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`188f101`](https://github.com/Defelo/nixpkgs-review-gha/commit/188f101b7b9390c21142c4e0dca1894707391690))
+
+Command: `nixpkgs-review pr 579229`
+Commit: [`2799f22a54439bbbe97e3e2f33eba6cef7a4e780`](https://github.com/NixOS/nixpkgs/commit/2799f22a54439bbbe97e3e2f33eba6cef7a4e780) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2799f22a54439bbbe97e3e2f33eba6cef7a4e780..pull/579229/head))
+Merge: [`e6a47fb9f6c5ea73dc1f487fe4d632db81c7b387`](https://github.com/NixOS/nixpkgs/commit/e6a47fb9f6c5ea73dc1f487fe4d632db81c7b387)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40337294000/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/adv3sjh700jxsp03516rmj514097x8qx-vault-2.0.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/kba5hanq0xgfmfhw564z1ihk5g9pa669-vault-2.0.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/ics301xpj1mx8ccvk593jfcvi0cx7qq7-vault-2.0.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vault
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vault
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vault
