@@ -1,44 +1,69 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mactop: 2.1.5 -> 2.1.6
-Date: Mon, 26 Oct 2026 15:41:17 +0000
-Message-ID: <579282.patch.580fce1e315d@nixpkgs.nixlore.dev>
-In-Reply-To: <579282@nixpkgs.nixlore.dev>
-References: <579282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libguestfs: build without fuse
+Date: Mon, 26 Oct 2026 15:42:40 +0000
+Message-ID: <579283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579282/commits/580fce1e315d521ff9a5d47bb3f6d1735fcc1eee
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579283
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/metaspartan/mactop/releases/tag/v2.1.6
+Build without optional fuse until fuse3 is supported by libguestfs.
 
-Upstream did not change go.mod or go.sum in this release, so vendorHash
-stays the same.
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579283 --additional-package libguestfs-with-appliance --additional-package guestfs-tools`
+Commit: `f590271d50da090ef5fa08393ef4ea68f0ef8d8d`
+
 ---
- pkgs/by-name/ma/mactop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ma/mactop/package.nix b/pkgs/by-name/ma/mactop/package.nix
-index 8886e48b5d87..aed7e83bf08d 100644
---- a/pkgs/by-name/ma/mactop/package.nix
-+++ b/pkgs/by-name/ma/mactop/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "mactop";
--  version = "2.1.5";
-+  version = "2.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "metaspartan";
-     repo = "mactop";
-     tag = "v${version}";
--    hash = "sha256-uIHqnHkqdQGZceruvHdXacS5vD2tgN1KPY4v6k7s5Vc=";
-+    hash = "sha256-hFceT6ZHv8Iyhe3jqp1qTQRPPGeQmpGXN4cE6bs4P5E=";
-   };
- 
-   vendorHash = "sha256-TF66wg8nyAb/kZ80XLaD7H39EehZQ896DS6Ce3+P8Lk=";
+  ✅ 7 packages built:
+
+- guestfs-tools
+- libguestfs-with-appliance
+- libguestfs (python314Packages.guestfs)
+- python313Packages.guestfs
+- vagrant
+- virt-v2v
+- diffoscope
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579283
+base-commit: e0aee4f7c1fcf5fc707c4670ba407cb8a590af38
