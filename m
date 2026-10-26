@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmd: 6.55.0 -> 7.28.0
-Date: Mon, 26 Oct 2026 22:10:24 +0000
-Message-ID: <579407.r5659788922@nixpkgs.nixlore.dev>
-In-Reply-To: <579407@nixpkgs.nixlore.dev>
-References: <579407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.10.1 -> 2026.10.3
+Date: Mon, 26 Oct 2026 22:13:41 +0000
+Message-ID: <579392.c6428579296@nixpkgs.nixlore.dev>
+In-Reply-To: <579392@nixpkgs.nixlore.dev>
+References: <579392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579407#pullrequestreview-5659788922
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579392#issuecomment-6428579296
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 579392`
+Commit: `39b30f3cbddfbc0b3dbe1e1e4923637730317b1b`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cloudflared
