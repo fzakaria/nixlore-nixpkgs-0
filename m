@@ -1,43 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiver-launcher{,-unwrapped}: init at 3.5.1
-Date: Mon, 26 Oct 2026 03:26:20 +0000
-Message-ID: <579055.c6407539918@nixpkgs.nixlore.dev>
-In-Reply-To: <579055@nixpkgs.nixlore.dev>
-References: <579055@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nix: Easy to make nix daemon unable to build with features
+Date: Mon, 26 Oct 2026 03:29:45 +0000
+Message-ID: <579022.c6407577773@nixpkgs.nixlore.dev>
+In-Reply-To: <579022@nixpkgs.nixlore.dev>
+References: <579022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055#issuecomment-6407539918
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579022#issuecomment-6407577773
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+How do we reasonably go about adding eval errors for documented compatibility problems? There would be drift between how Nix evals and what Nix expects. Say in the future `cgroups` becomes a default and thus doesn't need to be enabled for `auto-allocate-uids`. Who keeps up with that and who then removes it from evaluation? What about if someone wants to use an older version of Nix where that's not default. Do we add an assertion to check the version of the derivation before firing the assertion?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 579055`
-Commit: [`05efbf97863ac84060e156d489ac06a7539c9308`](https://github.com/NixOS/nixpkgs/commit/05efbf97863ac84060e156d489ac06a7539c9308) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05efbf97863ac84060e156d489ac06a7539c9308..pull/579055/head))
-Merge: [`a0ba2e7ae4db4c1e4c068c73c7ef193b25b02095`](https://github.com/NixOS/nixpkgs/commit/a0ba2e7ae4db4c1e4c068c73c7ef193b25b02095)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/40263461530/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- quiver-launcher-unwrapped
-- quiver-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- quiver-launcher (quiver-launcher-unwrapped)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- quiver-launcher (quiver-launcher-unwrapped)
+I think it's not reasonable to add this. Maybe if Nix had an automatic way to check configuration errors through some CLI, like `nix --check`, which could be ran during the `checkPhase` of the build. Otherwise, it would just be manual hackery.
