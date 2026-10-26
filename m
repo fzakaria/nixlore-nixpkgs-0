@@ -1,42 +1,59 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/41] convos: enable structuredAttrs, use tag/hash
-Date: Mon, 26 Oct 2026 11:58:38 +0000
-Message-ID: <579193.patch.0a47095e5968@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/41] rex: enable strictDeps
+Date: Mon, 26 Oct 2026 11:58:39 +0000
+Message-ID: <579193.patch.61cb24952737@nixpkgs.nixlore.dev>
 In-Reply-To: <579193@nixpkgs.nixlore.dev>
 References: <579193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/0a47095e596836e8815ff8953b49ebb6dc78a221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/61cb24952737a0170c7af7eb335e504b0afcc4ac
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/convos/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/rex/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/co/convos/package.nix b/pkgs/by-name/co/convos/package.nix
-index 56a0ada73275..c440cfaa6e21 100644
---- a/pkgs/by-name/co/convos/package.nix
-+++ b/pkgs/by-name/co/convos/package.nix
-@@ -16,8 +16,8 @@ perlPackages.buildPerlPackage rec {
-   src = fetchFromGitHub {
-     owner = "convos-chat";
-     repo = "convos";
--    rev = "v${version}";
--    sha256 = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
-+    tag = "v${version}";
-+    hash = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
+diff --git a/pkgs/by-name/re/rex/package.nix b/pkgs/by-name/re/rex/package.nix
+index 7179869edec2..f8deebd39437 100644
+--- a/pkgs/by-name/re/rex/package.nix
++++ b/pkgs/by-name/re/rex/package.nix
+@@ -16,7 +16,10 @@ perlPackages.buildPerlPackage rec {
+     hash = "sha256-An0wQu+UC2dZDlmJ6W8irh5nunRIlcXdPbVpwFE3Alw=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
-@@ -116,6 +116,8 @@ perlPackages.buildPerlPackage rec {
+-  buildInputs = with perlPackages; [
++  buildInputs = [
++    rsync
++  ]
++  ++ (with perlPackages; [
+     FileShareDirInstall
+     ParallelForkManager
+     StringEscape
+@@ -26,10 +29,7 @@ perlPackages.buildPerlPackage rec {
+     TestUseAllModules
+     TestException
+     SubOverride
+-
+-    rsync
+-    which
+-  ];
++  ]);
  
-   passthru.tests = nixosTests.convos;
+   # These are part of a greater effort to add better support upstream:
+   # https://github.com/RexOps/Rex/compare/master...nixos
+@@ -83,6 +83,12 @@ perlPackages.buildPerlPackage rec {
+     YAML
+   ];
  
-+  __structuredAttrs = true;
++  nativeCheckInputs = [
++    which
++  ];
 +
-   meta = {
-     homepage = "https://convos.chat";
-     description = "IRC browser client";
++  strictDeps = true;
++
+   outputs = [ "out" ];
+ 
+   postPatch = ''
