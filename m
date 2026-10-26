@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.knx-telegram-store: 0.15.1 -> 0.15.2
-Date: Mon, 26 Oct 2026 16:33:31 +0000
-Message-ID: <579296.patch.6425b3648826@nixpkgs.nixlore.dev>
-In-Reply-To: <579296@nixpkgs.nixlore.dev>
-References: <579296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumed: 2.10.1 -> 2.10.2
+Date: Mon, 26 Oct 2026 16:38:03 +0000
+Message-ID: <579291.merged.1793032683@nixpkgs.nixlore.dev>
+In-Reply-To: <579291@nixpkgs.nixlore.dev>
+References: <579291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579296/commits/6425b3648826440e9dd510d10bc6c971512b65ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/knx-telegram-store/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/knx-telegram-store/default.nix b/pkgs/development/python-modules/knx-telegram-store/default.nix
-index 4734fe17d8e0..989f974d2128 100644
---- a/pkgs/development/python-modules/knx-telegram-store/default.nix
-+++ b/pkgs/development/python-modules/knx-telegram-store/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "knx-telegram-store";
--  version = "0.15.1";
-+  version = "0.15.2";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "XKNX";
-     repo = "knx-telegram-store";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dxghfUDTCVr46K+G+2wzX+RMxcMej3bZNoRVfUibp1E=";
-+    hash = "sha256-hkDKTwUqoSvEmmKdZpn9jtkURRy3Riw3p88x8iyHPjs=";
-   };
- 
-   patches = [
+Merged into master as c64e743c7261f06b03e564b86dc763dca9c3da0f.
