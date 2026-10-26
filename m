@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
-Date: Mon, 26 Oct 2026 14:55:03 +0000
-Message-ID: <579247.c6419155079@nixpkgs.nixlore.dev>
-In-Reply-To: <579247@nixpkgs.nixlore.dev>
-References: <579247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] peertube: 8.3.1 -> 8.3.2
+Date: Mon, 26 Oct 2026 14:55:30 +0000
+Message-ID: <579256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#issuecomment-6419155079
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a good idea, but I'm currently testing #579239, which could go straight into master, and has the upstream fix for the vendored brotli.
+Bot-based backport to `release-26.05`, triggered by a label in #579224.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579256
+base-commit: c42e81a67bfa5045bf1a73244e4a31a010dcf6f2
