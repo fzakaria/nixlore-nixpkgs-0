@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pcre: drop
-Date: Mon, 26 Oct 2026 00:12:27 +0000
-Message-ID: <578893.c6405336340@nixpkgs.nixlore.dev>
-In-Reply-To: <578893@nixpkgs.nixlore.dev>
-References: <578893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-proxy: use mcp_1
+Date: Mon, 26 Oct 2026 00:14:46 +0000
+Message-ID: <578877.merged.1792973686@nixpkgs.nixlore.dev>
+In-Reply-To: <578877@nixpkgs.nixlore.dev>
+References: <578877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578893#issuecomment-6405336340
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578877
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think this PR has nothing to with the breakage. Our script is just broken on master.
-
-Another candidate is #554512 which at least also broke the script for lix.
-
-The workaround for now is to just run `regenerate-hackage-packages.sh --fast` that or rather just drop the change to the transitive-broken list.
+Merged into master as c4c66d67f0ed92269b75270fac0eff88437bfc1c.
