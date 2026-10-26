@@ -1,51 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sidplayfp: 3.2.2 -> 3.2.3
-Date: Mon, 26 Oct 2026 15:12:44 +0000
-Message-ID: <579266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sidplayfp: 3.2.2 -> 3.2.3
+Date: Mon, 26 Oct 2026 15:12:45 +0000
+Message-ID: <579266.patch.88734ac34516@nixpkgs.nixlore.dev>
+In-Reply-To: <579266@nixpkgs.nixlore.dev>
+References: <579266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579266/commits/88734ac34516b7e4a774f179f8bd32df718a1e82
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsidplayfp/sidplayfp/releases/tag/v3.2.3
-https://github.com/libsidplayfp/sidplayfp/compare/v3.2.2...v3.2.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579266
-base-commit: 4fa54c5e05d948ba772a0683b5e69e8e2cc3c887
+ pkgs/by-name/si/sidplayfp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
+index 6b74cee23bc1..ffeb4ea8eb84 100644
+--- a/pkgs/by-name/si/sidplayfp/package.nix
++++ b/pkgs/by-name/si/sidplayfp/package.nix
+@@ -38,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sidplayfp";
+-  version = "3.2.2";
++  version = "3.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "libsidplayfp";
+     repo = "sidplayfp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rQMrKzKMO8ak89HTw2bwPPGINAk7/FBtTA55IC1hhng=";
++    hash = "sha256-DYTg5Ycg/bVrpHDUwVIO4WKALXcuEcBSC6uBKI0r7H0=";
+   };
+ 
+   postPatch = ''
