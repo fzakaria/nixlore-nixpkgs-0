@@ -1,53 +1,34 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyspray: remove directories with generated content
-Date: Mon, 26 Oct 2026 20:28:25 +0000
-Message-ID: <579383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyspray: remove directories with generated content
+Date: Mon, 26 Oct 2026 20:28:26 +0000
+Message-ID: <579383.patch.fe1d7f5566da@nixpkgs.nixlore.dev>
+In-Reply-To: <579383@nixpkgs.nixlore.dev>
+References: <579383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579383/commits/fe1d7f5566dad46488cabf64097a485a706f2228
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minor fixup building on #578581
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579383
-base-commit: 4fb9745c6741f973e2ad3c021bba980025570232
+ pkgs/by-name/fl/flyspray/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/flyspray/package.nix b/pkgs/by-name/fl/flyspray/package.nix
+index bf0a497a5090..ddd6e88c963e 100644
+--- a/pkgs/by-name/fl/flyspray/package.nix
++++ b/pkgs/by-name/fl/flyspray/package.nix
+@@ -56,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p "$DIR"
+     cp -Tr "$src" "$DIR"
+ 
+-    chmod u+w "$DIR/vendor/guzzle/guzzle/src/Guzzle/Http/Resources"
++    chmod -R u+w "$DIR"
++    # rm directories where content is generated at runtime
++    rm -rf "$DIR/cache" "$DIR/attachments" "$DIR/avatars"
++    # replace bundled cacerts
+     rm "$DIR/vendor/guzzle/guzzle/src/Guzzle/Http/Resources/cacert.pem"
+     ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt \
+       "$DIR/vendor/guzzle/guzzle/src/Guzzle/Http/Resources/cacert.pem"
