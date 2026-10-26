@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8761b-firmware: rtk1395 -> 162105963
-Date: Sat, 24 Oct 2026 10:24:55 +0000
-Message-ID: <486340.c6383076456@nixpkgs.nixlore.dev>
-In-Reply-To: <486340@nixpkgs.nixlore.dev>
-References: <486340@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: intel-npu-driver
+Date: Mon, 26 Oct 2026 15:46:29 +0000
+Message-ID: <486459.c6420367969@nixpkgs.nixlore.dev>
+In-Reply-To: <486459@nixpkgs.nixlore.dev>
+References: <486459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486340#issuecomment-6383076456
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486459#issuecomment-6420367969
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3437
+now the module is imported generally.
