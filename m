@@ -1,49 +1,40 @@
-From: "adibhanna" <adibhanna@users.noreply.github.com>
+From: "Adib Hanna" <adibhanna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zennotes-desktop: 2.74.0 -> 2.81.1
-Date: Mon, 26 Oct 2026 22:29:14 +0000
-Message-ID: <579420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zennotes-desktop: 2.74.0 -> 2.81.1
+Date: Mon, 26 Oct 2026 22:29:15 +0000
+Message-ID: <579420.patch.903e776d3ea2@nixpkgs.nixlore.dev>
+In-Reply-To: <579420@nixpkgs.nixlore.dev>
+References: <579420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579420/commits/903e776d3ea26f8c9203d8a544f0e8b03e7a81e2
 X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `zennotes-desktop` from 2.74.0 to v2.81.1. The diff changes only the version, npm dependency hash, and source hash; the managed-install substitution and build phases are untouched.
-
-Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.81.1
-
-Verification:
-
-- The source hash is the `fetchFromGitHub` tag tarball's: `nix store prefetch-file --unpack https://github.com/ZenNotes/zennotes/archive/refs/tags/v2.81.1.tar.gz`. The same command reproduces this package's current 2.74.0 hash for the v2.74.0 tag.
-- The npm dependency hash was computed by `prefetch-npm-deps` in the upstream [Nix update workflow](https://github.com/ZenNotes/zennotes/actions/runs/41490805804).
-- The upstream desktop Nix package [rebuilt on main](https://github.com/ZenNotes/zennotes/actions/runs/41491811627) at `d5417c81`, including package layout, linked-library validation, and the headless smoke-launch step.
-- The exact nixpkgs derivation was not built locally. This PR relies on nixpkgs CI for that final source build.
-
-- Built on platform (exact nixpkgs derivation):
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
-- [x] Upstream desktop package build-verified on x86_64-linux.
-
-[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579420
-base-commit: 1e8d9abcdcfa3e99630590209920653cc165a5dc
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+index 8560d568ae82..2cdd933df633 100644
+--- a/pkgs/by-name/ze/zennotes-desktop/package.nix
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -13,14 +13,14 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "zennotes-desktop";
+-  version = "2.74.0";
+-  npmDepsHash = "sha256-UV2cqRcEFf+K8YJYub7ARi5cMbjGZqHVXfCoIKiBdvg=";
++  version = "2.81.1";
++  npmDepsHash = "sha256-MQ3Ahnm6pnbzMI1B3oH94Xth0ExUkXrHOuooVqD7A60=";
+ 
+   src = fetchFromGitHub {
+     owner = "ZenNotes";
+     repo = "zennotes";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hZfUyifP5GdmsM4dhjjsAUA9N3lkI6+95iqTmJN8vag=";
++    hash = "sha256-ENqJbMGnfAUzWpxBOM3YL47diKnu+J03sIpWhObXMrA=";
+   };
+ 
+   npmWorkspace = "apps/desktop";
