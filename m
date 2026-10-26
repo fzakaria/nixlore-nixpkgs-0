@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixl: 1.5.0 -> 1.5.1
-Date: Mon, 26 Oct 2026 22:47:12 +0000
-Message-ID: <579308.merged.1793054832@nixpkgs.nixlore.dev>
-In-Reply-To: <579308@nixpkgs.nixlore.dev>
-References: <579308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: fix i686 build
+Date: Mon, 26 Oct 2026 22:52:51 +0000
+Message-ID: <579334.c6429229539@nixpkgs.nixlore.dev>
+In-Reply-To: <579334@nixpkgs.nixlore.dev>
+References: <579334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579308
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579334#issuecomment-6429229539
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55f0d07cf963ef08263467a2b86a224f94bd296e.
+Fix looks good, any chance that you can run a nixpkgs-review on this PR ?
