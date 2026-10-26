@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prathik" <prathik94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source2viewer-cli: 20.0 -> 20.1
-Date: Mon, 26 Oct 2026 18:20:59 +0000
-Message-ID: <579328.patch.421b9d73a7c5@nixpkgs.nixlore.dev>
-In-Reply-To: <579328@nixpkgs.nixlore.dev>
-References: <579328@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add withinboredom
+Date: Mon, 26 Oct 2026 18:21:00 +0000
+Message-ID: <579327.patch.eda2ab702af8@nixpkgs.nixlore.dev>
+In-Reply-To: <579327@nixpkgs.nixlore.dev>
+References: <579327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579328/commits/421b9d73a7c5a2784f2df37bdf949609d7f34f38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579327/commits/eda2ab702af8ead53512e777c8e86d9d62c62458
+X-GitHub-Login: pk82869
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/source2viewer-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
-index 60324ebc4a07..5009462b904b 100644
---- a/pkgs/by-name/so/source2viewer-cli/package.nix
-+++ b/pkgs/by-name/so/source2viewer-cli/package.nix
-@@ -12,13 +12,13 @@ buildDotnetModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "source2viewer-cli";
--  version = "20.0";
-+  version = "20.1";
- 
-   src = fetchFromGitHub {
-     owner = "ValveResourceFormat";
-     repo = "ValveResourceFormat";
-     tag = finalAttrs.version;
--    hash = "sha256-GgDRWrZKqAaWL145r6sAqPA31B8KmqW9XlxG75vzESM=";
-+    hash = "sha256-CMcWWf06lBNLGvFbalEn+LsbeOV3NmUtneDa8tKrfhQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0ddd72dbbb19..2dca2c1496a9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -31917,6 +31917,12 @@
+     githubId = 36118348;
+     keys = [ { fingerprint = "69C9 876B 5797 1B2E 11C5  7C39 80A1 F76F C9F9 54AE"; } ];
    };
- 
-   projectFile = "CLI/CLI.csproj";
++  withinboredom = {
++    name = "Rob Landers";
++    email = "landers.robert@gmail.com";
++    github = "withinboredom";
++    githubId = 1883296;
++  };
+   WitteShadovv = {
+     name = "WitteShadovv";
+     email = "contact@witteshadovv.dev";
