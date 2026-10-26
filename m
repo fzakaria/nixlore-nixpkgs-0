@@ -1,42 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.29.0 -> 1.30.0
-Date: Mon, 26 Oct 2026 21:17:24 +0000
-Message-ID: <578486.r5659163746@nixpkgs.nixlore.dev>
-In-Reply-To: <578486@nixpkgs.nixlore.dev>
-References: <578486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-10-10 -> 1.2.12-unstable-2026-10-17
+Date: Mon, 26 Oct 2026 21:22:47 +0000
+Message-ID: <578521.c6427642454@nixpkgs.nixlore.dev>
+In-Reply-To: <578521@nixpkgs.nixlore.dev>
+References: <578521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578486#pullrequestreview-5659163746
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578521#issuecomment-6427642454
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> apparently, but i can't seem to find what umidi even is. We don't have any package providing `umidi.h`, and google only finds https://github.com/thefork/uMIDI (which is a hardware project, not a header-only library). Searching github, i find a midi library developed by Grame Research Laboratory 1996-2012, but that too isn't header-only. I am very confused what that dependency is even supposed to be. Searching some names of types on github comes back entirely empty. If you can tell me, that would be helpful...
 
-Looks fine, `opentelemetry-cpp.tests` also succeeds.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578486`
-Commit: `578eab91111d261b72ffedef3fa66bbbe440b301`
-
----
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- opentelemetry-cpp
-- azure-sdk-for-cpp.core-tracing-opentelemetry
-- python313Packages.pytango
-- python313Packages.pluto
-- python313Packages.quango
-- python314Packages.pytango
-- tango-cpp
-- python314Packages.quango
-- python314Packages.pluto
-- tango-database
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Looks like https://github.com/mikrosk/umidi
