@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: 0.8.0 -> 0.17.0
-Date: Mon, 26 Oct 2026 00:08:00 +0000
-Message-ID: <578942.c6405284177@nixpkgs.nixlore.dev>
-In-Reply-To: <578942@nixpkgs.nixlore.dev>
-References: <578942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 157.0.1 -> 158.0.1
+Date: Mon, 26 Oct 2026 00:12:17 +0000
+Message-ID: <579028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578942#issuecomment-6405284177
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #578571.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 578942`
-Commit: [`4540a8bf8b2588ae914cd7239d89fef32b9c81b9`](https://github.com/NixOS/nixpkgs/commit/4540a8bf8b2588ae914cd7239d89fef32b9c81b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4540a8bf8b2588ae914cd7239d89fef32b9c81b9..pull/578942/head))
-Merge: [`214e23befaaa193cc956647230b875650e5c996c`](https://github.com/NixOS/nixpkgs/commit/214e23befaaa193cc956647230b875650e5c996c)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @sophronesis (13190573)
-Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/40245170936/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gridcraft
+GitHub: https://github.com/NixOS/nixpkgs/pull/579028
+base-commit: 1e67485f1727d2f653b370efaaac93434ba2899b
