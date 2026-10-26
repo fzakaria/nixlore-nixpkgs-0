@@ -1,56 +1,531 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quiver-launcher{,-unwrapped}: init at 3.5.1
-Date: Mon, 26 Oct 2026 02:31:52 +0000
-Message-ID: <579055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quiver-launcher{,-unwrapped}: init at 3.5.1
+Date: Mon, 26 Oct 2026 02:31:53 +0000
+Message-ID: <579055.patch.bfcc807513ff@nixpkgs.nixlore.dev>
+In-Reply-To: <579055@nixpkgs.nixlore.dev>
+References: <579055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055/commits/bfcc807513ff0ee5b4c596e77eef922d467acfd5
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Init [quiver-launcher](https://quiverlauncher.com/)
-
-Some notes:
-- Based on the Heroic setup
-- I've tested native and Wine/Proton games and everything seems to work. That said, Quiver is kinda funky and doesn't use the Steam Linux Runtime, so we have to add libraries to the extraLibraries. It won't be flawless and I think upstream needs to add umu support so it all works out of the box. YMMV with Proton, Wine seems normal.
-- Darwin is untested
-
-I haven't tested absolutely all functionality, but I haven't encountered anything particularly broken.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579055
-base-commit: 7bfa68885cb5dacc3fe3f28cd4352d47612f8536
+ .../qu/quiver-launcher-unwrapped/deps.json    | 302 ++++++++++++++++++
+ .../qu/quiver-launcher-unwrapped/package.nix  | 135 ++++++++
+ pkgs/by-name/qu/quiver-launcher/package.nix   |  53 +++
+ 3 files changed, 490 insertions(+)
+ create mode 100644 pkgs/by-name/qu/quiver-launcher-unwrapped/deps.json
+ create mode 100644 pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/qu/quiver-launcher/package.nix
+
+diff --git a/pkgs/by-name/qu/quiver-launcher-unwrapped/deps.json b/pkgs/by-name/qu/quiver-launcher-unwrapped/deps.json
+new file mode 100644
+index 000000000000..88d01d0aa317
+--- /dev/null
++++ b/pkgs/by-name/qu/quiver-launcher-unwrapped/deps.json
+@@ -0,0 +1,302 @@
++[
++  {
++    "pname": "AsyncImageLoader.Avalonia",
++    "version": "3.8.0",
++    "hash": "sha256-sfIxMXp9DA502O8XrYIuUe/H6UE7ma25cs6C/73XvT8="
++  },
++  {
++    "pname": "Avalonia",
++    "version": "12.0.0",
++    "hash": "sha256-pBn3o40TTYAPtjcfvaVK6wMFNSY7AHEE5wU4zDUj4FA="
++  },
++  {
++    "pname": "Avalonia",
++    "version": "12.1.1",
++    "hash": "sha256-GTv2rouQKTrLcryoodYujka0YKSFJ/Xx8Y9ikHPZ130="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.27548.20260419",
++    "hash": "sha256-dtZ5AQl+kXPRVe/EwrfSyOMSLywuBBUCjrDIhHijhvk="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "11.3.2",
++    "hash": "sha256-6wx06tjSKWQOlX2czdp6Wh0nuwVapx5qf/s8Qj5we40="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "12.1.1",
++    "hash": "sha256-b7yunwfT7+hBPzW3hh+PX6s8sYpVfIpum7QxPiUNQAA="
++  },
++  {
++    "pname": "Avalonia.Fonts.Inter",
++    "version": "12.1.1",
++    "hash": "sha256-mt0zAlHoW5t+oTpu5wi43IQvZWAYsBPztYSinvfOF9k="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "12.1.1",
++    "hash": "sha256-w61F1fA/RZdT25xtJWRes2SEYS1ixc797cUOfRu4tmM="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop.AtSpi",
++    "version": "12.1.1",
++    "hash": "sha256-c+B2eV5v/gZgBZqj4Z1QeJbHgyPJEenyFCutiQBUwRU="
++  },
++  {
++    "pname": "Avalonia.HarfBuzz",
++    "version": "12.1.1",
++    "hash": "sha256-7lChqcimsELWLlx3J1VhHJq3V0AoZ5iSHstZrT7ItBA="
++  },
++  {
++    "pname": "Avalonia.Headless",
++    "version": "12.1.1",
++    "hash": "sha256-KbuU968K5xFXVIRu2VYKdFinuOTD9r4//u6sBqvIYu8="
++  },
++  {
++    "pname": "Avalonia.Headless.XUnit",
++    "version": "12.1.1",
++    "hash": "sha256-+lz8w5/FxT4SZff8+Xq7tPm43ejL96k2yw1S1pFQxoQ="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "12.1.1",
++    "hash": "sha256-1VfWF3vFifgBiuM1LV6v6s6Dbh0uUQ+CHL3PxmtWlVI="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "12.1.1",
++    "hash": "sha256-Ewx9x7XsVrmv3Z2TkqVzTASxloSijLftrkYB9YK5MBE="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "12.1.1",
++    "hash": "sha256-9oPb5fXc395iy4vuDMdeO5vsldn5JHlso2J72ov6TyU="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "12.1.1",
++    "hash": "sha256-YnRV5nn276iYP7PfbX+u9K3xpD3RX4jN80K3rvHEbbQ="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "12.1.1",
++    "hash": "sha256-4jzrk/5p3/WF6/ZyaI07TL4O4HM8NnjaHk71H7H6GUw="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "12.1.1",
++    "hash": "sha256-/D2+LG3fiOeKprFV82EMzNoKfxSXfh3pDvb+MzNl4Kg="
++  },
++  {
++    "pname": "coverlet.collector",
++    "version": "10.0.1",
++    "hash": "sha256-6nZ5qWvy1SPYM9SfYbZEdGGrErdnOPluZXgJJ/hiarw="
++  },
++  {
++    "pname": "FluentAssertions",
++    "version": "8.10.0",
++    "hash": "sha256-402BFKkp+vFPQX+UbYYYUy1/94/t2pUZxmt65BZOSWU="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.1.3",
++    "hash": "sha256-/+ZEhjpOs8B4tMPw3vDyuQqGGZHJEWvy3WaKMaDwmrU="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "8.3.1.3",
++    "hash": "sha256-feWOna/8ncvmrq7CxnDczv1facV2poZV5R+OyCtocpU="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "8.3.1.3",
++    "hash": "sha256-6WKsJ/jF9pHnaWcQvaezc5AV6flu3XsOxQs7i4BGYJs="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "8.3.1.3",
++    "hash": "sha256-arBiI82fXPjAqftqnG7Wc3BRzZ6+vKd7b58vQSWJVk0="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "8.3.1.3",
++    "hash": "sha256-WNUQmLWVFSwBKT9x7UdhSz9T2FA7wibvwjuPew/3yUM="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.6",
++    "hash": "sha256-RTr200R3sZuyxi0XQ25ox2p1kVt5R1CbH/YBs21+eNg="
++  },
++  {
++    "pname": "Microsoft.ApplicationInsights",
++    "version": "2.23.0",
++    "hash": "sha256-5sf3bg7CZZjHseK+F3foOchEhmVeioePxMZVvS6Rjb0="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "6.0.0",
++    "hash": "sha256-49+H/iFwp+AfCICvWcqo9us4CzxApPKC37Q5Eqrw+JU="
++  },
++  {
++    "pname": "Microsoft.CodeCoverage",
++    "version": "17.12.0",
++    "hash": "sha256-lGjifppD0OBMBp28pjUfPipaeXg739n8cPhtHWoo5RE="
++  },
++  {
++    "pname": "Microsoft.NET.Test.Sdk",
++    "version": "17.12.0",
++    "hash": "sha256-DKFEbhh2wPzahNeHdEoFig8tZh/LEVrFc5+zpT43Btg="
++  },
++  {
++    "pname": "Microsoft.Testing.Extensions.Telemetry",
++    "version": "1.9.1",
++    "hash": "sha256-IlzmkqDCsiJlsbg2OQ/cTgs72dzUHYdAWv9jAbhTZWw="
++  },
++  {
++    "pname": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
++    "version": "1.9.1",
++    "hash": "sha256-4nIRA7gBhjcYZqAPK06EM2OzlhBrCzVWmszCyEp0Eso="
++  },
++  {
++    "pname": "Microsoft.Testing.Platform",
++    "version": "1.9.1",
++    "hash": "sha256-3MemlXgL8sDuTwbzDPCroYRbxHafo2R4rEuHV59Xm3Y="
++  },
++  {
++    "pname": "Microsoft.Testing.Platform.MSBuild",
++    "version": "1.9.1",
++    "hash": "sha256-5lZwc0bDtmHey1dPJ5cT7A5G2E5Molk6EoVHm+7vxWc="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.ObjectModel",
++    "version": "17.12.0",
++    "hash": "sha256-3XBHBSuCxggAIlHXmKNQNlPqMqwFlM952Av6RrLw1/w="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.TestHost",
++    "version": "17.12.0",
++    "hash": "sha256-rf8Sh0fQq44Sneuvs64unkkIHg8kOjDGWE35j9iLx5I="
++  },
++  {
++    "pname": "Microsoft.Win32.Registry",
++    "version": "5.0.0",
++    "hash": "sha256-9kylPGfKZc58yFqNKa77stomcoNnMeERXozWJzDcUIA="
++  },
++  {
++    "pname": "Microsoft.Win32.SystemEvents",
++    "version": "10.0.3",
++    "hash": "sha256-yJ1uPiwzwCh+9cXLfYqwUrx+C4ZULeeuRqZhUQpZnVU="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.1",
++    "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
++  },
++  {
++    "pname": "ppy.SDL3-CS",
++    "version": "2026.1002.1",
++    "hash": "sha256-xUUBUf+2q/R52c9tNvMx/1OuP71MYzX0yobm4QSWNWg="
++  },
++  {
++    "pname": "SharpCompress",
++    "version": "0.50.1",
++    "hash": "sha256-ANjMgwZEExdGQYamVGVfMoaLAEXj5sL4G/LDnfgK0PM="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.119.4",
++    "hash": "sha256-4ypEnTGUXAudFp61vGduHj9YmqtpiI5J1wP9wcOEwXY="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "3.119.4",
++    "hash": "sha256-+uBVQFmxEH73iI5GwgvftUhAHvenpvc5GtT63HQy1Qo="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.119.4",
++    "hash": "sha256-9/L1Oc5bujN6pKjW6sJcr1jL3RLt8/Mt3MmClOcwzyw="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "3.119.4",
++    "hash": "sha256-xLfsWBsFFpv5Qg79GIMi+5CM6YDfcg//oywNlB5Y3J0="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.119.4",
++    "hash": "sha256-WlaYsbTh/cn/6YaN9odNtfpp8hpN52unGgGlQum0M5E="
++  },
++  {
++    "pname": "System.Drawing.Common",
++    "version": "10.0.3",
++    "hash": "sha256-VBa9OED1frmgKN0RwWWOaSzWtxQsOSwJrbGsU34biOQ="
++  },
++  {
++    "pname": "System.Text.Json",
++    "version": "10.0.3",
++    "hash": "sha256-E1gPHMAuk2tR4cyScCfsSlDDerhlLAQCUZZMiByIk18="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.94.1",
++    "hash": "sha256-T3HQasQOcl/7zxt5hT3ZMhhpWoTyPTb6/IX0d6TJWA8="
++  },
++  {
++    "pname": "Velopack",
++    "version": "1.2.0",
++    "hash": "sha256-uXoogUk4tY5KNMR+9uhLqj5Daw/JsfQXCJ8oyL5SIZM="
++  },
++  {
++    "pname": "xunit.analyzers",
++    "version": "1.27.0",
++    "hash": "sha256-RjwU14pgJI+Rp2vMYx/2BgniZ5rNCzow8495Re5hkU4="
++  },
++  {
++    "pname": "xunit.runner.visualstudio",
++    "version": "3.1.5",
++    "hash": "sha256-O5657884QGldszsEWQFCDRTXViFBmZ4GGC+4iU+usSQ="
++  },
++  {
++    "pname": "xunit.v3",
++    "version": "3.2.2",
++    "hash": "sha256-R6I/IJjyimqmLxVNng52Gn5if/Ccd3iiLjdU1fIBRUM="
++  },
++  {
++    "pname": "xunit.v3.assert",
++    "version": "3.2.2",
++    "hash": "sha256-w3darI8cwsPEoKIQW5exkNygGSTimog7i5nCIPt4e8Y="
++  },
++  {
++    "pname": "xunit.v3.common",
++    "version": "3.2.2",
++    "hash": "sha256-kOWWD94aUCCDozO+db8Fyw3hGwNHFDXDGsSK07xfEpA="
++  },
++  {
++    "pname": "xunit.v3.core.mtp-v1",
++    "version": "3.2.2",
++    "hash": "sha256-gX+ThEy/3ZI6HLQX+w7TAgCIEfSl/cYH2hyaGJWoYIM="
++  },
++  {
++    "pname": "xunit.v3.extensibility.core",
++    "version": "3.2.2",
++    "hash": "sha256-IoW/eGhwHJfi4KD9+J+XdhodSc46wz0c6L/oauVO61E="
++  },
++  {
++    "pname": "xunit.v3.mtp-v1",
++    "version": "3.2.2",
++    "hash": "sha256-xLTSJlR2Odqmac3DRTz7lQW6bAQyzuif/mmCHDN73CM="
++  },
++  {
++    "pname": "xunit.v3.runner.common",
++    "version": "3.2.2",
++    "hash": "sha256-mNTM8ubegG11egY55d/27oGDsPUwSxkyczjRbJ1Aweg="
++  },
++  {
++    "pname": "xunit.v3.runner.inproc.console",
++    "version": "3.2.2",
++    "hash": "sha256-G+3n7N4LU+5x/kpC+q7bZ+K1bGp4aLfj0/IEpB3zqJw="
++  }
++]
+diff --git a/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix b/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
+new file mode 100644
+index 000000000000..f7c58a34e5bf
+--- /dev/null
++++ b/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
+@@ -0,0 +1,135 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildDotnetModule,
++  desktopToDarwinBundle,
++  dotnetCorePackages,
++  flatpak,
++  glib,
++  libGL,
++  libxext,
++  libxi,
++  libxrandr,
++  nix-update-script,
++  procps,
++  sdl3,
++  util-linux,
++  versionCheckHook,
++  which,
++  writableTmpDirAsHomeHook,
++  withFlatpak ? stdenv.hostPlatform.isLinux,
++}:
++
++buildDotnetModule (finalAttrs: {
++  pname = "quiver-launcher-unwrapped";
++  version = "3.5.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "tgeorgiadis";
++    repo = "quiver-launcher";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Nk/lVJyps2az8yLOqihZd0I44Hkrdl70+FSfSGTQSYI=";
++  };
++
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  projectFile = "QuiverLauncher.Desktop/QuiverLauncher.Desktop.csproj";
++  testProjectFile = "QuiverLauncher.Tests/QuiverLauncher.Tests.csproj";
++  nugetDeps = ./deps.json;
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
++
++  doCheck = stdenv.hostPlatform.isLinux;
++  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    # For test: HostGameSessionTests.Host_session_waits_for_remaining_children_and_preserves_literal_arguments
++    procps
++    util-linux
++  ];
++
++  disabledTests = [
++    # reads the .csproj files
++    "QuiverLauncher.Tests.ReleasePackagingTests.Project_references_velopack_and_does_not_copy_apps_json"
++    # runs dotnet publish on the desktop .csproj
++    "QuiverLauncher.Tests.ReleasePackagingTests.Publish_output_does_not_include_apps_json"
++    # reads upstream .github/workflows/dotnet-desktop.yml file
++    "QuiverLauncher.Tests.ReleasePackagingTests.Release_workflow_does_not_bundle_apps_json_in_platform_archives"
++    # copies /bin/sh to run a script
++    "QuiverLauncher.Tests.LinuxLauncherScriptTests.Linux_launch_and_shortcuts_use_saved_wrapper_natively"
++  ];
++
++  runtimeDeps =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      glib # needed by Linux_desktop_launcher_runs_the_game_with_literal_arguments_and_working_directory
++      libGL
++      libxext
++      libxi
++      libxrandr
++      sdl3
++    ]
++    ++ lib.optional withFlatpak flatpak;
++
++  executables = [ "QuiverLauncher" ];
++
++  makeWrapperArgs = [
++    "--set"
++    "QuiverLauncher_SKIP_UPDATES"
++    "1"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      procps
++      util-linux
++      which
++    ])
++  ];
++
++  postInstall = ''
++    ln -sf ${lib.getLib sdl3}/lib/libSDL3${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/${finalAttrs.pname}
++
++    install -Dm644 packaging/flatpak/io.github.tgeorgiadis.QuiverLauncher.desktop -t $out/share/applications
++    install -Dm644 packaging/flatpak/io.github.tgeorgiadis.QuiverLauncher.metainfo.xml -t $out/share/metainfo
++    install -Dm644 Assets/quiver-icon.png $out/share/icons/hicolor/256x256/apps/io.github.tgeorgiadis.QuiverLauncher.png
++
++    substituteInPlace $out/share/applications/io.github.tgeorgiadis.QuiverLauncher.desktop \
++      --replace-fail "Exec=quiver-launcher" "Exec=QuiverLauncher"
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  versionCheckProgramArg = "--help";
++  versionCheckKeepEnvironment = [ "HOME" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Launcher for downloading, installing, and running apps from GitHub and GitLab releases";
++    longDescription = ''
++      Quiver Launcher downloads, installs, and updates apps and game ports
++      from GitHub and GitLab releases. It keeps a personal library with tag
++      filters, browses the quiverlauncher.com catalog, manages mods from
++      Thunderstore and GameBanana, and runs Windows-only releases on Linux
++      through Wine, Proton, or a custom command.
++
++      On Linux, use the `quiver-launcher` package. AppImages
++      cannot mount themselves inside it, so on NixOS enable
++      `programs.appimage.binfmt = true;` to run them through appimage-run.
++    '';
++    homepage = "https://quiverlauncher.com";
++    changelog = "https://github.com/tgeorgiadis/quiver-launcher/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.unix;
++    mainProgram = "QuiverLauncher";
++  };
++})
+diff --git a/pkgs/by-name/qu/quiver-launcher/package.nix b/pkgs/by-name/qu/quiver-launcher/package.nix
+new file mode 100644
+index 000000000000..60e6b74c5f52
+--- /dev/null
++++ b/pkgs/by-name/qu/quiver-launcher/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  steam,
++  quiver-launcher-unwrapped,
++  extraPkgs ? pkgs: [ ],
++  extraLibraries ? pkgs: [ ],
++  extraProfile ? "",
++  extraEnv ? { },
++}:
++
++# steam.buildRuntimeEnv needs the i686 package set
++if stdenv.hostPlatform.system != "x86_64-linux" then
++  quiver-launcher-unwrapped
++else
++  steam.buildRuntimeEnv {
++    pname = "quiver-launcher";
++    inherit (quiver-launcher-unwrapped) version meta;
++
++    inherit extraPkgs;
++    # Quiver runs Proton outside the Steam runtime
++    extraLibraries =
++      pkgs:
++      with pkgs;
++      [
++        alsa-lib
++        fontconfig
++        freetype
++        libgcrypt
++        libpulseaudio
++        libusb1
++        libxcomposite
++        libxcursor
++        libxi
++        libxinerama
++        libxrandr
++        libxrender
++        libxxf86vm
++        pipewire
++        SDL2
++      ]
++      ++ extraLibraries pkgs;
++    inherit extraProfile extraEnv;
++
++    executableName = quiver-launcher-unwrapped.meta.mainProgram;
++    runScript = lib.getExe quiver-launcher-unwrapped;
++
++    extraInstallCommands = ''
++      ln -s ${quiver-launcher-unwrapped}/share $out/share
++    '';
++
++    privateTmp = false;
++  }
