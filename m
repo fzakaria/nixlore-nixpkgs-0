@@ -1,29 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.canvasapi: init at 3.6.0
-Date: Mon, 26 Oct 2026 05:47:22 +0000
-Message-ID: <578802.rc4374300805@nixpkgs.nixlore.dev>
-In-Reply-To: <578802@nixpkgs.nixlore.dev>
-References: <578802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rapidfuzz: 3.14.5 -> 3.14.6
+Date: Mon, 26 Oct 2026 05:49:44 +0000
+Message-ID: <578903.merged.1792993784@nixpkgs.nixlore.dev>
+In-Reply-To: <578903@nixpkgs.nixlore.dev>
+References: <578903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578802#discussion_r4374300805
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578903
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/canvasapi/default.nix b/pkgs/development/python-modules/canvasapi/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  meta = {
-> +    description = "Python API wrapper for Instructure's Canvas LMS";
-> +    homepage = "https://github.com/ucfopen/canvasapi";
-> +    changelog = "https://github.com/ucfopen/canvasapi/blob/${src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ TMLoew ];
-> +  };
-> +}
-
-```suggestion
-})
-```
+Merged into master as 59a63b7bd957c077832c74764ea43451cebf7075.
