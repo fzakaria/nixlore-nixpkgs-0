@@ -1,25 +1,51 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: fix build with Qt 6.12
-Date: Mon, 26 Oct 2026 11:58:19 +0000
-Message-ID: <579186.rc4376944251@nixpkgs.nixlore.dev>
-In-Reply-To: <579186.rc4376900129@nixpkgs.nixlore.dev>
-References: <579186@nixpkgs.nixlore.dev> <579186.rc4376900129@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] treewide: prepare Perl packages for strictDeps / structuredAttrs
+Date: Mon, 26 Oct 2026 11:58:36 +0000
+Message-ID: <579193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186#discussion_r4376944251
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
-> @@ -28,6 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-ZNljSRX7zAS8owzc6qxwsU2CBjS7j1IFzKeNh1DOlBU=";
->    };
->  
-> +  # Qt 6.12 made QXmlStreamEntityResolver::resolveEntity final, which this
-> +  # generated binding still overrode: https://github.com/KLayout/klayout/issues/2515
-> +  # Not merged upstream yet (reported in that issue); points at the fix
-> +  # commit on a fork pending maintainer review.
+Aggregate of all PRs linked from https://github.com/NixOS/nixpkgs/pull/577260 but not yet merged, as requested in https://github.com/NixOS/nixpkgs/pull/578247#issuecomment-6386821836
 
-Filing a PR for klayout is restricted to collaborators, I wasn't able to open one. I'm waiting on an answer in the issue.
+@marcusramberg
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579193
+base-commit: eaad74a98fa0306471dc64c6a1db41221703fd0a
