@@ -1,51 +1,93 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsidplayfp: 3.1.1 -> 3.1.2
-Date: Mon, 26 Oct 2026 14:36:48 +0000
-Message-ID: <579251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsidplayfp: 3.1.1 -> 3.1.2
+Date: Mon, 26 Oct 2026 14:36:49 +0000
+Message-ID: <579251.patch.fc919c97c81c@nixpkgs.nixlore.dev>
+In-Reply-To: <579251@nixpkgs.nixlore.dev>
+References: <579251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579251/commits/fc919c97c81c278cf9e1c569ecb80f1cd25ea6ea
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsidplayfp/libsidplayfp/releases/tag/v3.1.2
-https://github.com/libsidplayfp/libsidplayfp/compare/v3.1.1...v3.1.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579251
-base-commit: e52e33264ec2147d80b0b8a47315fc89e0576238
+ pkgs/by-name/li/libsidplayfp/package.nix | 25 ++++--------------------
+ 1 file changed, 4 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
+index 181296f30061..9f3e0695f73e 100644
+--- a/pkgs/by-name/li/libsidplayfp/package.nix
++++ b/pkgs/by-name/li/libsidplayfp/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   makeFontsConf,
+   gitUpdater,
+   testers,
+@@ -15,19 +14,20 @@
+   libusb1,
+   perl,
+   pkg-config,
++  writableTmpDirAsHomeHook,
+   xa,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsidplayfp";
+-  version = "3.1.1";
++  version = "3.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "libsidplayfp";
+     repo = "libsidplayfp";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-c2LzjFwPdk/Di9Eh6E5sBwup+DD5IPXRJYjlnSBBNJU=";
++    hash = "sha256-j5Cm/tBjzcN/NiRuh02xLcwjbO3ER8Rvd4leQA8xIEI=";
+   };
+ 
+   outputs = [
+@@ -39,19 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "0001-libsidplayfp-CVE-2026-111148.patch";
+-      url = "https://github.com/libsidplayfp/libsidplayfp/commit/20413d5df77bf74bbeed50b10fce19826c9d4b00.patch";
+-      # Was fixed after v5 SID support was added, which can have a non-zero trailer length. For SIDs before that, always zero.
+-      postFetch = ''
+-        substituteInPlace $out \
+-          --replace-fail '(m_fileOffset + m_trailerLen)' 'm_fileOffset'
+-      '';
+-      hash = "sha256-dJ3Umk1Lvrd97Ra+iak7ReRZSdRHO4iGC69B8J50IMc=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs .
+   '';
+@@ -65,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals docSupport [
+     doxygen
+     graphviz
++    writableTmpDirAsHomeHook
+   ];
+ 
+   buildInputs = [
+@@ -81,11 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  preBuild = ''
+-    # Reduce noise from fontconfig during doc building
+-    export XDG_CACHE_HOME=$TMPDIR
+-  '';
+-
+   buildFlags = [ "all" ] ++ lib.optionals docSupport [ "doc" ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
