@@ -1,27 +1,37 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
-Date: Mon, 26 Oct 2026 21:39:19 +0000
-Message-ID: <578908.rc4382808018@nixpkgs.nixlore.dev>
-In-Reply-To: <578908.rc4372132398@nixpkgs.nixlore.dev>
-References: <578908@nixpkgs.nixlore.dev> <578908.rc4372132398@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 22:14:00 +0000
+Message-ID: <578908.c6428584719@nixpkgs.nixlore.dev>
+In-Reply-To: <578908@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#discussion_r4382808018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#issuecomment-6428584719
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
-> @@ -66,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # The IPC test scripts put `#!/bin/bash` after the license header, so
-> +    # ctest cannot execute them (exec format error).
-> +    # https://github.com/oneapi-src/unified-memory-framework/pull/1618
-> +    (fetchpatch {
-> +      name = "move-shebangs-to-the-top.patch";
-> +      url = "https://github.com/oneapi-src/unified-memory-framework/commit/3ab0bc195f72060555f154475ec3abe01d2ba742.patch";
-> +      hash = "sha256-0+dgOFNmGrxXPWxtsc1mvzj0V8+eJhH2HkGooDcNdhs=";
-> +    })
+## `nixpkgs-review` result
 
-Ah okok I thought it was a squash, makes sense 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578908 --additional-package pkgsRocm.unified-memory-framework --additional-package pkgsCuda.unified-memory-framework`
+Commit: `04bcf623a00a231631b125e6ff31d7285edff47b`
+
+---
+### `x86_64-linux`
+
+  ❌ 6 packages failed to build:
+
+- onedpl
+- oneMath
+- generic-sycl-components
+- intelLlvmStdenv
+- intel-llvm
+- blender-oneapi
+
+  ✅ 2 packages built:
+
+- unified-memory-framework (pkgsRocm.unified-memory-framework)
+- pkgsCuda.unified-memory-framework
