@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 3.0.1 -> 3.0.2
-Date: Mon, 26 Oct 2026 15:19:23 +0000
-Message-ID: <579216.c6419744269@nixpkgs.nixlore.dev>
-In-Reply-To: <579216@nixpkgs.nixlore.dev>
-References: <579216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 2.2.0 -> 2.2.1
+Date: Mon, 26 Oct 2026 15:23:06 +0000
+Message-ID: <579200.c6419829602@nixpkgs.nixlore.dev>
+In-Reply-To: <579200@nixpkgs.nixlore.dev>
+References: <579200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579216#issuecomment-6419744269
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579200#issuecomment-6419829602
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579216`
-Commit: `19781084e1ba6788b79231794e45cc605b402dd2`
+Command: `nixpkgs-review pr 579200`
+Commit: `7fce102551c1aa46c7be7e087caa1b15361d6ff7`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- mistral-vibe
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- mistral-vibe
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- mistral-vibe
+- lrcget
