@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2026-10-14 -> 0-unstable-2026-10-26
-Date: Mon, 26 Oct 2026 18:56:32 +0000
-Message-ID: <579348.patch.92559931cd40@nixpkgs.nixlore.dev>
-In-Reply-To: <579348@nixpkgs.nixlore.dev>
-References: <579348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
+Date: Mon, 26 Oct 2026 18:59:29 +0000
+Message-ID: <579344.rc4381280185@nixpkgs.nixlore.dev>
+In-Reply-To: <579344.patch.e14603d0076b@nixpkgs.nixlore.dev>
+References: <579344@nixpkgs.nixlore.dev> <579344.patch.e14603d0076b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579348/commits/92559931cd40ee9f04581266ab130a629caadf41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#discussion_r4381280185
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mi/miniserve/package.nix b/pkgs/by-name/mi/miniserve/package.nix
+> @@ -25,6 +26,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # Also fix information leakage via symlinks in ZIP archives (#1568).
+> +  # https://github.com/svenstaro/miniserve/pull/1573
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/svenstaro/miniserve/pull/1573.patch";
+> +      hash = "sha256-gRrYpVyWb8PWGxKEPcdw+PyZ3A/WJgiuC9NGUrIXb5A=";
+> +    })
+> +  ];
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix b/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix
-index 944f8885fa30..25bbba3e01d6 100644
---- a/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2026-10-14";
-+  version = "0-unstable-2026-10-26";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "4c2bb3563002390ae077f476e17a6b9959512a73";
--    hash = "sha256-iHgYHt6t66d9CP9nXMGDVu/J0DSq4JaFDZYnNMCdZfU=";
-+    rev = "e77f0e46b8f0c1e0da99297728d7c940efa3b5f6";
-+    hash = "sha256-lIJy/nboFrl9VApPQrPsIHfRzxSW0Pv8JtP1Q2qGBek=";
-     fetchSubmodules = true;
-   };
- 
+since this patch is not merged, this patch needs to be vendored or else it will break as soon as someone pushes the PR
