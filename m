@@ -1,55 +1,66 @@
 From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Legcord: validate electrion version matches upstream
-Date: Mon, 26 Oct 2026 13:43:41 +0000
-Message-ID: <579221.patch.5566669b19ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] legcord: 1.3.0 -> 1.3.1
+Date: Mon, 26 Oct 2026 13:43:42 +0000
+Message-ID: <579221.patch.811e21d639d3@nixpkgs.nixlore.dev>
 In-Reply-To: <579221@nixpkgs.nixlore.dev>
 References: <579221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579221/commits/5566669b19ea023c9d73d373788a939fe636277e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579221/commits/811e21d639d34f3889fd9c443665a5172c3b0bb4
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c805359055b961cc09ed4a1de0c720bda192087d)
+Switch from electron_43 to electron_44.
+
+Changelog: https://github.com/Legcord/Legcord/releases/tag/v1.3.1
+
+(cherry picked from commit 121b7749b90f209ebdcd116cefc6d3b126af0523)
 ---
- pkgs/by-name/le/legcord/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/le/legcord/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 1932fac921bf..edad0b83b200 100644
+index edad0b83b200..e1d400bb78f5 100644
 --- a/pkgs/by-name/le/legcord/package.nix
 +++ b/pkgs/by-name/le/legcord/package.nix
-@@ -13,6 +13,7 @@
-   autoPatchelfHook,
-   pipewire,
-   libpulseaudio,
-+  jq,
+@@ -6,7 +6,7 @@
+   pnpmConfigHook,
+   pnpm_10_latest,
+   nodejs,
+-  electron_43,
++  electron_44,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -17,17 +17,17 @@
    nix-update-script,
  }:
  let
-@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # legcord uses venmic, which is a shipped as a prebuilt node module
-     # and needs to be patched
-     autoPatchelfHook
-+    jq
-   ];
+-  electron = electron_43;
++  electron = electron_44;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "legcord";
+-  version = "1.3.0";
++  version = "1.3.1";
  
-   buildInputs = [
-@@ -56,6 +58,15 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "Legcord";
+     repo = "Legcord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Mjub2OFb5RN4yBwdUk8v6uo/dUeYZ5nELmpPzEFmx2c=";
++    hash = "sha256-6G/x4k6HYmjWyFo11iqAG7MWminaesIODjgjqgs0VpU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10_latest;
+     fetcherVersion = 4;
+-    hash = "sha256-xBW7D/3Nz/h7VqLqTiVL9dTjXLdNOqfdIlj66iYwuhM=";
++    hash = "sha256-o5Ycy2QHY7GefXDBxvg1J1h4if6yp2+DdGNa5yX4EQQ=";
    };
  
    preBuild = ''
-+    # Validate electron version matches upstream package.json
-+    expectedMajor="$(jq -r '.devDependencies.electron | ltrimstr("^") | split(".") | .[0]' < package.json)"
-+    actualMajor="${lib.versions.major electron.version}"
-+    if [ "$actualMajor" != "$expectedMajor" ] 2>/dev/null; then
-+      echo "ERROR: electron version mismatch between package.json (major $expectedMajor) and nixpkgs (major $actualMajor)"
-+      exit 1
-+    fi
-+
-+    # electron builds must be writable
-     cp -r ${electron.dist} electron-dist
-     chmod -R u+w electron-dist
-   '';
