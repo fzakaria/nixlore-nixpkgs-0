@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.25.0 -> 2.27.0
-Date: Mon, 26 Oct 2026 00:07:04 +0000
-Message-ID: <578130.merged.1792973224@nixpkgs.nixlore.dev>
-In-Reply-To: <578130@nixpkgs.nixlore.dev>
-References: <578130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cuda-pathfinder: 1.8.3 -> 1.8.4
+Date: Mon, 26 Oct 2026 00:08:52 +0000
+Message-ID: <578059.merged.1792973332@nixpkgs.nixlore.dev>
+In-Reply-To: <578059@nixpkgs.nixlore.dev>
+References: <578059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578130
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578059
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ee5f7e95ab6ef4849180a755abe13c49271b86c.
+Merged into master as 3e5a4924e6b37b0767b5118defc555b034aad3a3.
