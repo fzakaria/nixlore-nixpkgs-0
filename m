@@ -1,64 +1,57 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2026.10.1 -> 2026.10.3
-Date: Mon, 26 Oct 2026 21:04:18 +0000
-Message-ID: <579392.patch.39b30f3cbddf@nixpkgs.nixlore.dev>
-In-Reply-To: <579392@nixpkgs.nixlore.dev>
-References: <579392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: unquote makeWrapperArgs values
+Date: Mon, 26 Oct 2026 21:04:45 +0000
+Message-ID: <579359.c6427291268@nixpkgs.nixlore.dev>
+In-Reply-To: <579359@nixpkgs.nixlore.dev>
+References: <579359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579392/commits/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579359#issuecomment-6427291268
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ed958b166ece07c2ef51894610b876cbcda6a93)
+## `nixpkgs-review` result
 
-Assisted-by: pi 1.40 (gpt-6-luna)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 579359`
+Commit: [`da1ab33aa94e3ff4aca1ccae2d54bb19a4accb19`](https://github.com/NixOS/nixpkgs/commit/da1ab33aa94e3ff4aca1ccae2d54bb19a4accb19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da1ab33aa94e3ff4aca1ccae2d54bb19a4accb19..pull/579359/head))
+Merge: [`600c21e97626af576d923cacdb6f9b5efde92439`](https://github.com/NixOS/nixpkgs/commit/600c21e97626af576d923cacdb6f9b5efde92439)
+
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/40398949407
+
 ---
- pkgs/by-name/cl/cloudflared/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
-index 421ddd40ae67..443272de9f84 100644
---- a/pkgs/by-name/cl/cloudflared/package.nix
-+++ b/pkgs/by-name/cl/cloudflared/package.nix
-@@ -1,24 +1,24 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   callPackage,
-   gitUpdater,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "cloudflared";
--  version = "2026.5.2";
-+  version = "2026.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     tag = finalAttrs.version;
--    hash = "sha256-3rMA+DsyC1/ycscL4VfSCS8fZcJzMdDUw8zgmmUhRyQ=";
-+    hash = "sha256-k1OMkHHItOT5VHhQqgC8ODm/RCJEtwtZi0Lxyf/esLg=";
-   };
- 
--  vendorHash = null;
-+  vendorHash = "sha256-KqTLXEm0jxJ1TsyYzxAwYMe8niIgJxBHQPz/aZKmS40=";
- 
-   ldflags = [
-     "-s"
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
- 
-     # Workaround for: protocol_test.go:11:
-     #   lookup protocol-v2.argotunnel.com on [::1]:53: read udp [::1]:51876->[::1]:53: read: connection refused
--    substituteInPlace "edgediscovery/protocol_test.go" \
-+    substituteInPlace "connection/protocol_test.go" \
-       --replace-warn "TestProtocolPercentage" "SkipProtocolPercentage"
- 
-     # Workaround for: origin_icmp_proxy_test.go:46:
+  :white_check_mark: 4 packages built:
+
+- esphome
+- esphome-device-builder
+- esphome-device-builder.dist
+- esphome.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- esphome
+- esphome-device-builder
+- esphome-device-builder.dist
+- esphome.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- esphome
+- esphome-device-builder
+- esphome-device-builder.dist
+- esphome.dist
