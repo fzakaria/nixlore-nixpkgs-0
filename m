@@ -1,33 +1,27 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Mon, 26 Oct 2026 14:41:52 +0000
-Message-ID: <573809.c6418842267@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf-bin: init at 3.11.0
+Date: Mon, 26 Oct 2026 14:52:08 +0000
+Message-ID: <573842.rc4378687897@nixpkgs.nixlore.dev>
+In-Reply-To: <573842.rc4377952578@nixpkgs.nixlore.dev>
+References: <573842@nixpkgs.nixlore.dev> <573842.rc4377952578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-6418842267
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573842#discussion_r4378687897
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## ❌ `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha?rgh-link-date=2026-10-25T21%3A12%3A18Z) ([`dfc8b68`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfc8b68b8d5385e0d2a5c41c2cb91a9a6cb08a5a))
-> 
-> Command: `nixpkgs-review pr 573809` Commit: [`bad35f19b9af3537baf11953a3ee3158ff0d3afa`](https://github.com/NixOS/nixpkgs/commit/bad35f19b9af3537baf11953a3ee3158ff0d3afa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bad35f19b9af3537baf11953a3ee3158ff0d3afa..pull/573809/head)) Merge: [`a08c191efab33db1bcbc20e4a9146adfaa890268`](https://github.com/NixOS/nixpkgs/commit/a08c191efab33db1bcbc20e4a9146adfaa890268)
-> 
-> Logs: [Cleboost/nixpkgs-review-gha/actions/runs/40230981362/attempts/1](https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/40230981362/attempts/1)
-> ### `x86_64-linux`
-> ✅ 1 package built:
-> 
-> 
-> ### `aarch64-linux`
-> ✅ 1 package built:
-> 
-> 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 1 package failed to build:
+> diff --git a/pkgs/by-name/we/werf-bin/package.nix b/pkgs/by-name/we/werf-bin/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    longDescription = ''
+> +      werf is a CNCF Sandbox CLI tool to implement full-cycle CI/CD to
+> +      Kubernetes easily. werf integrates into your CI system and leverages
+> +      familiar and reliable technologies, such as Git, Dockerfile, Helm, and
+> +      Buildah.
+> +    '';
+> +    homepage = "https://werf.io";
+> +    changelog = "https://github.com/werf/werf/releases/tag/v${finalAttrs.version}";
 
-should be fixed now
+Yeah, but then you hit #367739.
