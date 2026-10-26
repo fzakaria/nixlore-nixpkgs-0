@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miraclecast: 1.0-unstable-2024-07-13 -> 1.0-unstable-2026-03-10
-Date: Mon, 26 Oct 2026 17:58:18 +0000
-Message-ID: <574434.merged.1793037498@nixpkgs.nixlore.dev>
-In-Reply-To: <574434@nixpkgs.nixlore.dev>
-References: <574434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle-components.isabelle-linter: bring isabelle-linter in-sync with nixpkgs' isabelle and add tests
+Date: Mon, 26 Oct 2026 18:37:25 +0000
+Message-ID: <574437.c6424318388@nixpkgs.nixlore.dev>
+In-Reply-To: <574437@nixpkgs.nixlore.dev>
+References: <574437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574434
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574437#issuecomment-6424318388
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64c348fe967a42ca2c4ed5e30b4faa4944787975.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574437`
+Commit: `99ef60efece5363d3cf72e69cd879c34819f3802`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- isabelle-components.isabelle-linter
