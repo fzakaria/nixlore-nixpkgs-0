@@ -1,40 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openttd-ttf: enable strictDeps, enable structuredAttrs
-Date: Mon, 26 Oct 2026 15:30:19 +0000
-Message-ID: <579274.patch.29060aad4aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openttd-ttf: 0.8 -> 0.9.1
+Date: Mon, 26 Oct 2026 15:30:20 +0000
+Message-ID: <579274.patch.5d6eca884438@nixpkgs.nixlore.dev>
 In-Reply-To: <579274@nixpkgs.nixlore.dev>
 References: <579274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579274/commits/29060aad4aea87f67903c537645fb6ea368ce663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579274/commits/5d6eca884438922f3077b40b5b515c3e37e21ec4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/OpenTTD/OpenTTD-TTF/releases/tag/0.9.1
 ---
- pkgs/by-name/op/openttd-ttf/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/op/openttd-ttf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/openttd-ttf/package.nix b/pkgs/by-name/op/openttd-ttf/package.nix
-index dc0dfb581177..a60c8c13e045 100644
+index a60c8c13e045..df9529f42963 100644
 --- a/pkgs/by-name/op/openttd-ttf/package.nix
 +++ b/pkgs/by-name/op/openttd-ttf/package.nix
-@@ -35,6 +35,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     ))
-   ];
+@@ -10,13 +10,13 @@
  
-+  strictDeps = true;
-+
-   buildPhase = ''
-     runHook preBuild
-     # The font files already exist, force a rebuild
-@@ -57,6 +59,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openttd-ttf";
+-  version = "0.8";
++  version = "0.9.1";
  
-   passthru.tests.withCheck = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
+   src = fetchFromGitHub {
+     owner = "OpenTTD";
+     repo = "openttd-ttf";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZV74ZQ4Z4jw2tjG3kXj4Vo1J+W3BF0SJIFIae9DWLAc=";
++    hash = "sha256-B3tQkZeG7rQelr0xGTw/BoTSTzdvBG0SLlOB+9mzEFo=";
+   };
  
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/OpenTTD/OpenTTD-TTF";
-     changelog = "https://github.com/OpenTTD/OpenTTD-TTF/releases/tag/${finalAttrs.version}";
+   nativeBuildInputs = [
