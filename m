@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper-{flash,firmware}: migrate to by-name
-Date: Mon, 26 Oct 2026 19:52:06 +0000
-Message-ID: <578496.c6425831332@nixpkgs.nixlore.dev>
-In-Reply-To: <578496@nixpkgs.nixlore.dev>
-References: <578496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-10-10 -> 1.2.12-unstable-2026-10-17
+Date: Mon, 26 Oct 2026 21:16:23 +0000
+Message-ID: <578521.c6427519290@nixpkgs.nixlore.dev>
+In-Reply-To: <578521@nixpkgs.nixlore.dev>
+References: <578521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578496#issuecomment-6425831332
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578521#issuecomment-6427519290
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @guylamar2006! Could you confirm whether the body of your PR uses AI, and edit it to disclose if so? I really appreciate your efforts with by-name and related migrations, and I would be sad to see another situation like last time. :)
+apparently, but i can't seem to find what umidi even is. We don't have any package providing `umidi.h`, and google only finds https://github.com/thefork/uMIDI (which is a hardware project, not a header-only library). Searching github, i find a midi library developed by Grame Research Laboratory 1996-2012, but that too isn't header-only. I am very confused what that dependency is even supposed to be. Searching some names of types on github comes back entirely empty. If you can tell me, that would be helpful...
