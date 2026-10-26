@@ -1,17 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] openssh: default withLdns to false
-Date: Mon, 26 Oct 2026 11:03:51 +0000
-Message-ID: <578329.c6414443836@nixpkgs.nixlore.dev>
-In-Reply-To: <578329@nixpkgs.nixlore.dev>
-References: <578329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport 568057 to release 26.05
+Date: Mon, 26 Oct 2026 12:28:11 +0000
+Message-ID: <578325.r5651913734@nixpkgs.nixlore.dev>
+In-Reply-To: <578325@nixpkgs.nixlore.dev>
+References: <578325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578329#issuecomment-6414443836
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578325#pullrequestreview-5651913734
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Before we merge this, is this technically a breaking change?
+Approved.
 
-I really don't think so, but check with @SuperSandro2000 first. Supposedly he had to make a config change when I merged the original PR.
+Reviewed-by: cjshearer <cjshearer@users.noreply.github.com>
