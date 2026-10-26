@@ -1,17 +1,33 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] (ghidra|ghidra-bin): 12.1.4 -> 12.2; ghidra-extensions.ghidra-firmware-utils: 2026.01.14 -> 2026.08.31; ghidra-extensions.kaiju: 260309 -> 261023; ghidra-extensions.findcrypt: 3.1.10 -> 3.1.11
-Date: Mon, 26 Oct 2026 09:53:53 +0000
-Message-ID: <578183.r5650135789@nixpkgs.nixlore.dev>
-In-Reply-To: <578183@nixpkgs.nixlore.dev>
-References: <578183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] discourse: 2026.9.0 -> 2026.9.1
+Date: Mon, 26 Oct 2026 10:07:30 +0000
+Message-ID: <578519.c6413393348@nixpkgs.nixlore.dev>
+In-Reply-To: <578519@nixpkgs.nixlore.dev>
+References: <578519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578183#pullrequestreview-5650135789
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578519#issuecomment-6413393348
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: vringar <vringar@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578519 --tests`
+Commit: `dc19f58df48a59d8cc889f793152c82d144807b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- discourse.tests.discourse (discourseAllPlugins.tests.discourse)
+- discourse.tests.discourseAllPlugins (discourseAllPlugins.tests.discourseAllPlugins)
+
+  ✅ 2 packages built:
+
+- discourse
+- discourseAllPlugins
