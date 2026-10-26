@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicr: 0.27.0 -> 0.28.0
-Date: Mon, 26 Oct 2026 10:55:51 +0000
-Message-ID: <579162.merged.1793012151@nixpkgs.nixlore.dev>
-In-Reply-To: <579162@nixpkgs.nixlore.dev>
-References: <579162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
+Date: Mon, 26 Oct 2026 10:56:17 +0000
+Message-ID: <579176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579162
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21d44475b40b19b4bd3d26492c38b8cd880d0ab9.
+Bot-based backport to `release-26.05`, triggered by a label in #575873.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579176
+base-commit: a26fb134558a87916c1e294fb6387ebb920a458a
