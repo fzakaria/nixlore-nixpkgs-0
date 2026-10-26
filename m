@@ -1,45 +1,39 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klayout: fix build with Qt 6.12
-Date: Mon, 26 Oct 2026 11:38:28 +0000
-Message-ID: <579186.patch.1b9313791ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <579186@nixpkgs.nixlore.dev>
-References: <579186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rsyslog: 8.2608.0 -> 8.2610.0
+Date: Mon, 26 Oct 2026 11:39:20 +0000
+Message-ID: <579184.r5651370386@nixpkgs.nixlore.dev>
+In-Reply-To: <579184@nixpkgs.nixlore.dev>
+References: <579184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186/commits/1b9313791ea4cb2839c649ac2b9419743f480d90
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579184#pullrequestreview-5651370386
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QXmlStreamEntityResolver::resolveEntity became final in Qt 6.12, so
-klayout's generated binding adaptor can no longer override it, which
-fails the build: https://github.com/KLayout/klayout/issues/2515
+Approved.
 
-Build with -without-qtbinding instead of patching: it skips building
-the generated GSI reflection layer for Qt classes (src/gsiqt) that the
-adaptor lives in, so the incompatibility never gets compiled. The
-native Qt GUI is unaffected; only RBA::Qt/pya.Qt (building custom Qt
-dialogs from Ruby/Python macros) is no longer available.
+Looks good.
 
-Assisted-by: Claude Code (Claude Sonnet 5, claude-sonnet-5)
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579184 --tests`
+Commit: `03b136561c2b46d153ded0ce6caa2a078d869f09`
+
 ---
- pkgs/by-name/kl/klayout/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
-index d206ff9488da..6721ab365362 100644
---- a/pkgs/by-name/kl/klayout/package.nix
-+++ b/pkgs/by-name/kl/klayout/package.nix
-@@ -76,7 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
-       -rpath $out/lib \
-       -libpng \
-       -libcurl \
--      -libexpat
-+      -libexpat \
-+      -without-qtbinding # avoids https://github.com/KLayout/klayout/issues/2515 (Qt 6.12)
- 
-     runHook postBuild
-   '';
+  ✅ 2 tests built:
+
+- rsyslog.tests.nixos-rsyslogd.test1 (rsyslog-light.tests.nixos-rsyslogd.test1)
+- rsyslog.tests.nixos-rsyslogd.test2 (rsyslog-light.tests.nixos-rsyslogd.test2)
+
+  ✅ 2 packages built:
+
+- rsyslog-light
+- rsyslog
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
