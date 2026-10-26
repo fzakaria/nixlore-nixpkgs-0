@@ -1,173 +1,49 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lx-music-desktop: update electron to 44
-Date: Mon, 26 Oct 2026 22:28:52 +0000
-Message-ID: <579419.patch.ba57710d0a65@nixpkgs.nixlore.dev>
-In-Reply-To: <579419@nixpkgs.nixlore.dev>
-References: <579419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.74.0 -> 2.81.1
+Date: Mon, 26 Oct 2026 22:29:14 +0000
+Message-ID: <579420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579419/commits/ba57710d0a65e2bd085ff4e9f28cf1e1a811a534
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579420
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 32ea67648a3c75dd1c2c99051fcdb7e370aeb1ff)
----
- .../electron-44-clipboard.patch               | 64 +++++++++++++++++++
- .../lx-music-desktop/electron-version.patch   | 35 ++++++++++
- pkgs/by-name/lx/lx-music-desktop/package.nix  | 10 ++-
- 3 files changed, 106 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/lx/lx-music-desktop/electron-44-clipboard.patch
- create mode 100644 pkgs/by-name/lx/lx-music-desktop/electron-version.patch
+Update `zennotes-desktop` from 2.74.0 to v2.81.1. The diff changes only the version, npm dependency hash, and source hash; the managed-install substitution and build phases are untouched.
 
-diff --git a/pkgs/by-name/lx/lx-music-desktop/electron-44-clipboard.patch b/pkgs/by-name/lx/lx-music-desktop/electron-44-clipboard.patch
-new file mode 100644
-index 000000000000..8540af1790e6
---- /dev/null
-+++ b/pkgs/by-name/lx/lx-music-desktop/electron-44-clipboard.patch
-@@ -0,0 +1,64 @@
-+--- a/src/common/utils/electron.ts
-++++ b/src/common/utils/electron.ts
-+@@ -24,15 +24,15 @@
-+  * 复制文本到剪贴板
-+  * @param str
-+  */
-+-export const clipboardWriteText = (str: string) => {
-+-  clipboard.writeText(str)
-++export const clipboardWriteText = (str: string) => {
-++  void clipboard.writeText(str)
-+ }
-+ 
-+ /**
-+  * 从剪贴板读取文本
-+  * @returns
-+  */
-+-export const clipboardReadText = (): string => {
-++export const clipboardReadText = async (): Promise<string> => {
-+   return clipboard.readText()
-+ }
-+ 
-+--- a/src/renderer/views/List/MusicList/components/SearchList.vue
-++++ b/src/renderer/views/List/MusicList/components/SearchList.vue
-+@@ -196,8 +196,8 @@
-+       } else return
-+       this.$refs.dom_scrollContainer.scrollTo(0, top)
-+     },
-+-    handleContextMenu() {
-+-      let str = clipboardReadText()
-++    async handleContextMenu() {
-++      let str = await clipboardReadText()
-+       str = str.trim()
-+       str = str.replace(/\t|\r\n|\n|\r/g, ' ')
-+       str = str.replace(/\s+/g, ' ')
-+--- a/src/renderer/components/material/SearchInput.vue
-++++ b/src/renderer/components/material/SearchInput.vue
-+@@ -179,8 +179,8 @@
-+         this.selectIndex = -1
-+       }
-+     },
-+-    handleContextMenu() {
-+-      let str = clipboardReadText()
-++    async handleContextMenu() {
-++      let str = await clipboardReadText()
-+       str = str.trim()
-+       str = str.replace(/\t|\r\n|\n|\r/g, ' ')
-+       str = str.replace(/\s+/g, ' ')
-+--- a/src/renderer/components/base/Input.vue
-++++ b/src/renderer/components/base/Input.vue
-+@@ -65,12 +65,12 @@
-+     focus() {
-+       this.$refs.dom_input.focus()
-+     },
-+-    handleContextMenu(event) {
-++    async handleContextMenu(event) {
-+       if (this.stopContentEventPropagation) event.stopPropagation()
-+       if (!this.autoPaste) return
-+       let dom_input = this.$refs.dom_input
-+       if (dom_input.selectionStart === null) return
-+-      let str = clipboardReadText()
-++      let str = await clipboardReadText()
-+       str = str.trim()
-+       str = str.replace(/\t|\r\n|\n|\r/g, ' ')
-+       str = str.replace(/\s+/g, ' ')
-diff --git a/pkgs/by-name/lx/lx-music-desktop/electron-version.patch b/pkgs/by-name/lx/lx-music-desktop/electron-version.patch
-new file mode 100644
-index 000000000000..b30004dd7810
---- /dev/null
-+++ b/pkgs/by-name/lx/lx-music-desktop/electron-version.patch
-@@ -0,0 +1,35 @@
-+--- a/package.json
-++++ b/package.json
-+@@ -123,7 +123,7 @@
-+     "css-loader": "^7.1.5",
-+     "css-minimizer-webpack-plugin": "^8.0.0",
-+     "del": "^6.1.1",
-+-    "electron": "42.11.6",
-++    "electron": "44.9.1",
-+     "electron-builder": "^26.15.7",
-+     "electron-debug": "^3.2.0",
-+     "electron-devtools-installer": "github:lyswhut/electron-devtools-installer#64596d615c1fc891eefd8aef1dfcb2c87aaadf03",
-+--- a/package-lock.json
-++++ b/package-lock.json
-+@@ -50,7 +50,7 @@
-+         "css-loader": "^7.1.5",
-+         "css-minimizer-webpack-plugin": "^8.0.0",
-+         "del": "^6.1.1",
-+-        "electron": "42.11.6",
-++        "electron": "44.9.1",
-+         "electron-builder": "^26.15.7",
-+         "electron-debug": "^3.2.0",
-+         "electron-devtools-installer": "github:lyswhut/electron-devtools-installer#64596d615c1fc891eefd8aef1dfcb2c87aaadf03",
-+@@ -5396,9 +5396,9 @@
-+       }
-+     },
-+     "node_modules/electron": {
-+-      "version": "42.11.6",
-+-      "resolved": "https://registry.npmjs.org/electron/-/electron-42.11.6.tgz",
-+-      "integrity": "sha512-IgDsjQp+CYLnArfQbzzS2VmkRgHmSU1G9nGVOtSnFpkUYR8rkeAUSDO77qtqAPX1jgAGly1kgisUmwB9CbUHXw==",
-++      "version": "44.9.1",
-++      "resolved": "https://registry.npmjs.org/electron/-/electron-44.9.1.tgz",
-++      "integrity": "sha512-x/tECFFDa2OFNjMObFH0EGKWrCnFZPOR1wP2iMIVt0STecGl8FmDXdaiaryY0kf8mtw9kSLP2yK8dfdaWkfDmw==",
-+       "dev": true,
-+       "license": "MIT",
-+       "dependencies": {
-diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
-index 83c6a3db021f..227b632489ee 100644
---- a/pkgs/by-name/lx/lx-music-desktop/package.nix
-+++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
-@@ -10,12 +10,12 @@
-   makeWrapper,
-   makeDesktopItem,
- 
--  electron_42,
-+  electron_44,
-   commandLineArgs ? "",
- }:
- 
- let
--  electron = electron_42;
-+  electron = electron_44;
- in
- buildNpmPackage (finalAttrs: {
-   pname = "lx-music-desktop";
-@@ -51,6 +51,10 @@ buildNpmPackage (finalAttrs: {
-   ];
- 
-   patches = [
-+    # the upstream use an EOL electron version
-+    ./electron-version.patch
-+    # clipboard APIs are async since electron 44
-+    ./electron-44-clipboard.patch
-     # set electron version and dist dir
-     # disable before-pack: it would copy prebuilt libraries
-     (replaceVars ./electron-builder.patch {
-@@ -63,7 +67,7 @@ buildNpmPackage (finalAttrs: {
-     copyDesktopItems
-   ];
- 
--  npmDepsHash = "sha256-bBgewJxBSzyL1V9U9qm0TbWCZMjheCUK6DvvoE3T67M=";
-+  npmDepsHash = "sha256-LF/E7JJZQQzEHTEQeFiYa1eMeV+OrqK+8ktwhTmRY30=";
- 
-   makeCacheWritable = true;
- 
+Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.81.1
+
+Verification:
+
+- The source hash is the `fetchFromGitHub` tag tarball's: `nix store prefetch-file --unpack https://github.com/ZenNotes/zennotes/archive/refs/tags/v2.81.1.tar.gz`. The same command reproduces this package's current 2.74.0 hash for the v2.74.0 tag.
+- The npm dependency hash was computed by `prefetch-npm-deps` in the upstream [Nix update workflow](https://github.com/ZenNotes/zennotes/actions/runs/41490805804).
+- The upstream desktop Nix package [rebuilt on main](https://github.com/ZenNotes/zennotes/actions/runs/41491811627) at `d5417c81`, including package layout, linked-library validation, and the headless smoke-launch step.
+- The exact nixpkgs derivation was not built locally. This PR relies on nixpkgs CI for that final source build.
+
+- Built on platform (exact nixpkgs derivation):
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
+- [x] Upstream desktop package build-verified on x86_64-linux.
+
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579420
+base-commit: 1e8d9abcdcfa3e99630590209920653cc165a5dc
