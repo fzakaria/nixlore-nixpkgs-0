@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.154.0 -> 1.154.1
-Date: Mon, 26 Oct 2026 23:32:47 +0000
-Message-ID: <579389.merged.1793057567@nixpkgs.nixlore.dev>
-In-Reply-To: <579389@nixpkgs.nixlore.dev>
-References: <579389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fla-core: init at 0.6.0
+Date: Mon, 26 Oct 2026 23:33:30 +0000
+Message-ID: <579386.c6429855395@nixpkgs.nixlore.dev>
+In-Reply-To: <579386@nixpkgs.nixlore.dev>
+References: <579386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579389
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579386#issuecomment-6429855395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8a92b4c4a2480f8d7fcec45d5151e47756cc196f.
+> Sorry but whats the reason for splitting this up? Does some other codebase only import the core module?
+
+It's to reflect how it is distributed over Pypi. There is now an [fla-core](https://pypi.org/project/fla-core/0.6.0/) package on Pypi.
