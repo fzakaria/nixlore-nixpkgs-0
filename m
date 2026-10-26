@@ -1,15 +1,24 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.27 -> 1.4.30
-Date: Mon, 26 Oct 2026 15:13:52 +0000
-Message-ID: <579263.c6419615267@nixpkgs.nixlore.dev>
-In-Reply-To: <579263@nixpkgs.nixlore.dev>
-References: <579263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mariadb_114: 11.4.12 -> 11.4.13
+Date: Mon, 26 Oct 2026 15:14:00 +0000
+Message-ID: <579267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579263#issuecomment-6419615267
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #577451.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579267
+base-commit: c42e81a67bfa5045bf1a73244e4a31a010dcf6f2
