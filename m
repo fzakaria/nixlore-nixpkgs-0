@@ -1,19 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] various: migrate to by-name
-Date: Mon, 26 Oct 2026 12:43:46 +0000
-Message-ID: <578599.r5652122497@nixpkgs.nixlore.dev>
-In-Reply-To: <578599@nixpkgs.nixlore.dev>
-References: <578599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipp-usb: migrate avahi options
+Date: Mon, 26 Oct 2026 14:01:38 +0000
+Message-ID: <578625.c6417909881@nixpkgs.nixlore.dev>
+In-Reply-To: <578625@nixpkgs.nixlore.dev>
+References: <578625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578599#pullrequestreview-5652122497
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578625#issuecomment-6417909881
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't see anything weird; LGTM.
-
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+Duplicate of #577437.
