@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2026.19 -> 2026.20
-Date: Mon, 26 Oct 2026 14:32:32 +0000
-Message-ID: <579034.c6418625933@nixpkgs.nixlore.dev>
-In-Reply-To: <579034@nixpkgs.nixlore.dev>
-References: <579034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: use llvmPackages_23
+Date: Mon, 26 Oct 2026 14:38:01 +0000
+Message-ID: <578990.c6418752015@nixpkgs.nixlore.dev>
+In-Reply-To: <578990@nixpkgs.nixlore.dev>
+References: <578990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579034#issuecomment-6418625933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578990#issuecomment-6418752015
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samestep wants to merge this PR.
+in principle this seems fine; if we need it to unblock failures, i'd rather we go into 26.11 with a good state rather than a slightly broken rustc. tis a shame we couldn't globally adopt llvm 23, but oh well. consider this a +½ from us.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: samestep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: samestep is a maintainer of all touched packages on the master branch.
+main thing we'd want before a full +1 is some broader testing. we've kicked some test builds of mostly-rust tools on x86_64-linux, and they seems completely fine. some darwin would be good as always, though. we'd also like for *someone* to get through a firefox build + a little bit of runtime testing before stamping this, as that involves heavy mixing of rustc and clang and we want to make sure there are no perverse interactions there. we'll throw our laptop at it, though since we can only do that at night it may be a day or three to get through that closure.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+(edit: oh woops, i'm seeing now that firefox explicitly selects the llvm from rustc, so we shouldn't expect anything from mismatched llvm versions here. still going to run tests, though; that's a fairly important to get right and is a good test.)
+
+we mostly brought up the concern about unifying the LLVMs because we recalled alyssa mentioning it on matrix at some point, but we do not have enough context nor the memory to recall details, so if someone who has the context can't come by and leave thoughts, we think this is fine.
+
+(though building more than one llvm in typical staging builds for rustc and clang will be sad, plus adding an llvm that's outside of darwin stdenv. oh well, we do what we must.)
+
+also cc @NixOS/llvm in case anyone over there has thoughts, though this is mostly a rust thing
