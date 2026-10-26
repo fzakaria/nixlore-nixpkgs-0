@@ -1,36 +1,49 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
-Date: Mon, 26 Oct 2026 09:45:27 +0000
-Message-ID: <579160.patch.e7339f127cdf@nixpkgs.nixlore.dev>
-In-Reply-To: <579160@nixpkgs.nixlore.dev>
-References: <579160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octomon: init at 0.11.7
+Date: Mon, 26 Oct 2026 09:45:35 +0000
+Message-ID: <579161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579160/commits/e7339f127cdfec4afdb7365f0ffbc453fd85fe20
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579161
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4708e43402eaf988c3dca5fdb40b06faacce4666)
----
- ci/github-script/prepare.ts | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Initi octomon "A btop-style terminal dashboard for network performance: latency, bandwidth, per-process usage, and Wi-Fi signal " at 0.11.7
 
-diff --git a/ci/github-script/prepare.ts b/ci/github-script/prepare.ts
-index be08c09ee525..3425744d4853 100644
---- a/ci/github-script/prepare.ts
-+++ b/ci/github-script/prepare.ts
-@@ -57,11 +57,10 @@ export default async ({
- 
-     if (baseClassification.type.includes('channel')) {
-       const { stable, version } = baseClassification
--      const correctBranch = stable ? `release-${version}` : 'master'
-       const body = [
-         'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
-         '',
--        `Please target \`${correctBranch}\` instead.`,
-+        `Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably \`release-${stable ? version : '*'}\` or \`master\`) instead.`,
-       ].join('\n')
- 
-       await postReview({ github, context, core, dry, body, reviewKey })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579161
+base-commit: d5c6aee4767609a5a8b03025b5fbaff52f0eafbb
