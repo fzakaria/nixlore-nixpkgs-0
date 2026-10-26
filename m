@@ -1,27 +1,19 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 2.11.0 -> 2.12.0
-Date: Mon, 26 Oct 2026 20:36:12 +0000
-Message-ID: <579382.c6426726300@nixpkgs.nixlore.dev>
-In-Reply-To: <579382@nixpkgs.nixlore.dev>
-References: <579382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
+Date: Mon, 26 Oct 2026 20:36:43 +0000
+Message-ID: <579344.r5658621321@nixpkgs.nixlore.dev>
+In-Reply-To: <579344@nixpkgs.nixlore.dev>
+References: <579344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579382#issuecomment-6426726300
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#pullrequestreview-5658621321
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+successfully built on btrfs. thank you!
 
-Command: `nixpkgs-review pr 579382`
-Commit: `17385a898ccc06860b457ba8c032ca944025f0d2`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- maestro
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
