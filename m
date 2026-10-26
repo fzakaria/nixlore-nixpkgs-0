@@ -1,15 +1,15 @@
-From: "lineargraph" <lineargraph@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 19.1.0 -> 19.3.1
-Date: Mon, 26 Oct 2026 18:35:27 +0000
-Message-ID: <579336.closed.1793039727@nixpkgs.nixlore.dev>
-In-Reply-To: <579336@nixpkgs.nixlore.dev>
-References: <579336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libreoffice: check writeable dir for dbus address fallback
+Date: Mon, 26 Oct 2026 18:36:01 +0000
+Message-ID: <579324.merged.1793039761@nixpkgs.nixlore.dev>
+In-Reply-To: <579324@nixpkgs.nixlore.dev>
+References: <579324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579336
-X-GitHub-Login: lineargraph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579324
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 7c34fae242c2579d20d810ab6f7d187a360605e1.
