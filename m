@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: prepare Perl packages for strictDeps / structuredAttrs
-Date: Mon, 26 Oct 2026 14:07:02 +0000
-Message-ID: <579193.c6418034041@nixpkgs.nixlore.dev>
-In-Reply-To: <579193@nixpkgs.nixlore.dev>
-References: <579193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: use real directories in the fastCross
+Date: Mon, 26 Oct 2026 14:14:43 +0000
+Message-ID: <579217.c6418213020@nixpkgs.nixlore.dev>
+In-Reply-To: <579217@nixpkgs.nixlore.dev>
+References: <579217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193#issuecomment-6418034041
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579217#issuecomment-6418213020
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,92 +16,76 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579193`
-Commit: `3562434d0ed86c6595c2d130f5303fd741b3535a`
+Command: `nixpkgs-review pr 579217`
+Commit: `729547e814d5d9c72a71ebd3604cf2c7aa4103e7`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 81 packages built:
+  :x: 2 packages failed to build:
 
-- biber
-- convmv
-- convos
-- cope
-- biber-ms
-- biber-for-tectonic
-- awstats
-- feedgnuplot
-- gcstar
-- gscan2pdf
-- bluespec
-- auto-multiple-choice
-- ocsinventory-agent
-- percona-toolkit
-- perlPackages.AlienGMP (perl5Packages.AlienGMP)
-- perlPackages.Alienm4 (perl5Packages.Alienm4)
-- perlPackages.AppClusterSSH (perl5Packages.AppClusterSSH)
-- perlPackages.AppMusicChordPro (perl5Packages.AppMusicChordPro)
-- perlPackages.AuthenKrb5 (perl5Packages.AuthenKrb5)
-- perlPackages.AuthenKrb5Admin (perl5Packages.AuthenKrb5Admin)
-- perlPackages.ClassMethodMaker (perl5Packages.ClassMethodMaker)
-- perlPackages.CryptOpenSSLAES (perl5Packages.CryptOpenSSLAES)
-- perlPackages.CryptRandom (perl5Packages.CryptRandom)
-- perlPackages.EncodeHanExtra (perl5Packages.EncodeHanExtra)
-- perlPackages.ExtUtilsF77 (perl5Packages.ExtUtilsF77)
-- perlPackages.ForksSuper (perl5Packages.ForksSuper)
-- perlPackages.GnuPGInterface (perl5Packages.GnuPGInterface)
-- perlPackages.GoferTransporthttp (perl5Packages.GoferTransporthttp)
-- perlPackages.GraphViz2 (perl5Packages.GraphViz2)
-- perlPackages.Gtk3ImageView (perl5Packages.Gtk3ImageView)
-- perlPackages.Gtk3SimpleList (perl5Packages.Gtk3SimpleList)
-- perlPackages.Imager (perl5Packages.Imager)
-- perlPackages.ImagerQRCode (perl5Packages.ImagerQRCode)
-- perlPackages.InlineJava (perl5Packages.InlineJava)
-- perlPackages.MP3Tag (perl5Packages.MP3Tag)
-- perlPackages.MathGMP (perl5Packages.MathGMP)
-- perlPackages.MathPari (perl5Packages.MathPari)
-- perlPackages.ModuleVersions (perl5Packages.ModuleVersions)
-- perlPackages.MojoSAML (perl5Packages.MojoSAML)
-- perlPackages.NetAmazonS3 (perl5Packages.NetAmazonS3)
-- perlPackages.NetCUPS (perl5Packages.NetCUPS)
-- perlPackages.NetSSHPerl (perl5Packages.NetSSHPerl)
-- perlPackages.OpenOfficeOODoc (perl5Packages.OpenOfficeOODoc)
-- perlPackages.PDL (perl5Packages.PDL)
-- perlPackages.PerconaToolkit (perl5Packages.PerconaToolkit)
-- perlPackages.TermProgressBar (perl5Packages.TermProgressBar)
-- perlPackages.TermProgressBarQuiet (perl5Packages.TermProgressBarQuiet)
-- perlPackages.TermProgressBarSimple (perl5Packages.TermProgressBarSimple)
-- perlPackages.Wx (perl5Packages.Wx)
-- perlPackages.WxGLCanvas (perl5Packages.WxGLCanvas)
-- perlPackages.X11ProtocolOther (perl5Packages.X11ProtocolOther)
-- perlPackages.XMLCanonicalizeXML (perl5Packages.XMLCanonicalizeXML)
-- perlPackages.Xapian (perl5Packages.Xapian)
-- perlPackages.libapreq2 (perl5Packages.libapreq2)
-- perlPackages.mod_perl2 (perl5Packages.mod_perl2)
-- perlPackages.pacup (perl5Packages.pacup)
-- public-inbox
-- rex
-- rt
-- evolution
-- evolution-ews
-- spamassassin
-- haskellPackages.reanimate
-- tectonic
-- tests.texlive.allLanguages.etex
-- tests.texlive.allLanguages.latex
-- tests.texlive.allLanguages.luatex
-- tests.texlive.binaries
-- evolutionWithPlugins
-- tests.texlive.hyphen-base
-- sympa
-- texliveBookPub
-- almanah
-- timelapse-deflicker
-- tests.texlive.shebangs
-- hydra
-- signing-party
-- shutter
-- texliveFullWithDocs
-- texliveFull
-- yosys-bluespec
+- lixStatic
+- rcp
+
+  :white_check_mark: 16 packages built:
+
+- cynthion
+- extism-js
+- immich
+- me3
+- nnd
+- python313Packages.cynthion
+- python314Packages.cynthion
+- rosecFull
+- scuba
+- zellijPlugins.autolock
+- zellijPlugins.cb
+- zellijPlugins.jbz
+- zellijPlugins.vim-zellij-navigator
+- zellijPlugins.workspace
+- zellijPlugins.zjframes
+- zellijPlugins.zjstatus
+
+---
+
+lixStatic
+<pre>Program capnp found: YES (/nix/store/5n9k89vrzf55c83kkhgrbaafifqhx5wz-capnproto-1.5.0/bin/capnp)
+Configuring capnpc_wrapper.configured using configuration
+Program hexdump found: YES (/nix/store/3yr53grpp9cfny1ybqsbwd9qgsl9yvlc-util-linux-minimal-2.42.4-bin/bin/hexdump)
+Configuring config.h using configuration
+Run-time dependency rnix-0.12-rs found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency rnix-0.12-rs
+
+Executing subproject rnix-0.12-rs method cargo for machine: host
+
+lix/lix-doc/meson.build:1: WARNING: Cargo subproject is an experimental feature and has no backwards compatibility guarantees.
+
+lix/lix-doc/meson.build:1:7: ERROR: Unknown compiler(s): [[&#x27;rustc&#x27;]]
+The following exception(s) were encountered:
+Using `rustc` failed: Unable to detect linker for compiler `clang -Wl,--version`
+stdout:
+stderr: clang: error: unable to execute command: posix_spawn failed: No such file or directory
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+A full log can be found at /build/source/build/meson-logs/meson-log.txt</pre>
+
+rcp
+<pre>test walk_driver::tests::max_files_in_flight_tests::stale_directory_hint_closes_admits_and_reclassifies ... ok
+test walk_driver::tests::max_files_in_flight_tests::successful_leaf_holds_admission_through_visitor ... ok
+test walk_driver::tests::task_scope_waits_for_an_unpolled_child_to_finish_dropping ... ok
+test walk_driver::tests::task_scope_waits_for_an_unpolled_spawn_to_be_cancelled ... ok
+
+failures:
+
+---- safedir::tests::make_dir_creates_and_returns_usable_dir stdout ----
+
+thread &#x27;safedir::tests::make_dir_creates_and_returns_usable_dir&#x27; (53754) panicked at common/src/safedir.rs:4209:9:
+child.txt not found in []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    safedir::tests::make_dir_creates_and_returns_usable_dir
+
+test result: FAILED. 718 passed; 1 failed; 18 ignored; 0 measured; 0 filtered out; finished in 162.25s
+
+error: test failed, to rerun pass `-p rcp-tools-common --lib`</pre>
