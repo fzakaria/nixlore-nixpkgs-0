@@ -1,40 +1,76 @@
-From: "backuitist" <backuitist@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 1.7.29
-Date: Sun, 25 Oct 2026 19:13:37 +0000
-Message-ID: <569544.c6401972460@nixpkgs.nixlore.dev>
-In-Reply-To: <569544@nixpkgs.nixlore.dev>
-References: <569544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.teabyii.ayu: 1.1.12 -> 1.6.0
+Date: Mon, 26 Oct 2026 04:19:57 +0000
+Message-ID: <569378.c6408142171@nixpkgs.nixlore.dev>
+In-Reply-To: <569378@nixpkgs.nixlore.dev>
+References: <569378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569544#issuecomment-6401972460
-X-GitHub-Login: backuitist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569378#issuecomment-6408142171
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, I just thought others might be interested. I'm of course
-perfectly happy that you spend your free time rewriting it in your own
-special way.
+## :white_check_mark: `nixpkgs-review` result
 
-On Sun, Oct 25, 2026, 17:05 Yureka ***@***.***> wrote:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-> *yuyuyureka* left a comment (NixOS/nixpkgs#569544)
-> <https://github.com/NixOS/nixpkgs/pull/569544#issuecomment-6399912728>
->
-> not gonna spend my free time reading this generated stuff
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/569544?email_source=notifications&email_token=AAHYNQMATFWIK7L7NVXXY2T5VYJCPA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZHE4TCMRXGI4KM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#issuecomment-6399912728>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAHYNQO7VUXXOOCP66XVWZD5VYJCPAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GU3DQMJZGE3DMNZWUF3AE>
-> .
-> Triage notifications, keep track of coding agent tasks and review pull
-> requests on the go with GitHub Mobile for iOS
-> <https://github.com/notifications/mobile/ios/AAHYNQLTK7JRNAJIYCNXWN35VYJCPA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZHE4TCMRXGI4KM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KUZTPN52GK4S7NFXXG>
-> and Android
-> <https://github.com/notifications/mobile/android/AAHYNQIIMC2SI3IXK5LU6ET5VYJCPA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZZHE4TCMRXGI4KM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2K4ZTPN52GK4S7MFXGI4TPNFSA>.
-> Download it today!
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+Command: `nixpkgs-review pr 569378`
+Commit: [`052659f9f836aba131caa3a953d885bdfa312e25`](https://github.com/NixOS/nixpkgs/commit/052659f9f836aba131caa3a953d885bdfa312e25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/052659f9f836aba131caa3a953d885bdfa312e25..pull/569378/head))
+Merge: [`a6339204587994136e2137df3443c3e154720c2e`](https://github.com/NixOS/nixpkgs/commit/a6339204587994136e2137df3443c3e154720c2e)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40267991722/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cp0dzf012rg7m3n6fil0p9w05k0sgql9-vscode-extension-teabyii-ayu-1.5.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/b01zzx52b80vrry1p7bnlq3vwz76qnfs-vscode-extension-teabyii-ayu-1.5.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zsa9cx8q25plza8qfb3h7kgqdz5f45m7-vscode-extension-teabyii-ayu-1.5.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.teabyii.ayu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.teabyii.ayu
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.teabyii.ayu
