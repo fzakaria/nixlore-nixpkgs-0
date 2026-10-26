@@ -1,20 +1,17 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
-Date: Mon, 26 Oct 2026 06:36:50 +0000
-Message-ID: <576945.c6409853953@nixpkgs.nixlore.dev>
-In-Reply-To: <576945@nixpkgs.nixlore.dev>
-References: <576945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
+Date: Mon, 26 Oct 2026 15:09:32 +0000
+Message-ID: <576986.c6419513034@nixpkgs.nixlore.dev>
+In-Reply-To: <576986@nixpkgs.nixlore.dev>
+References: <576986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6409853953
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6419513034
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: 
-https://github.com/manga-download/hakuneko/releases/tag/v6.1.7
-https://github.com/manga-download/haruneko
-
-hakuneko remained inactively maintained, consider drop
-but the electron-based prototype haruneko is still in beta version
+It seems that not using the system CA is the default behavior and is intentional.
+https://github.com/XTLS/Xray-core/pull/7212#issuecomment-6316056360
+https://xtls.github.io/en/config/transports/tls.html
