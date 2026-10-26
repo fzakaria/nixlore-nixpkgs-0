@@ -1,55 +1,64 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versitygw: 1.9.0 -> 1.10.0
-Date: Mon, 26 Oct 2026 03:11:54 +0000
-Message-ID: <579066.patch.5fca211175e4@nixpkgs.nixlore.dev>
-In-Reply-To: <579066@nixpkgs.nixlore.dev>
-References: <579066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.hex: 2.5.4 -> 2.6.0
+Date: Mon, 26 Oct 2026 03:12:04 +0000
+Message-ID: <579060.c6407371637@nixpkgs.nixlore.dev>
+In-Reply-To: <579060@nixpkgs.nixlore.dev>
+References: <579060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579066/commits/5fca211175e4fbadf40312edb6ab6b1917a57640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579060#issuecomment-6407371637
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/versity/versitygw/releases/tag/v1.10.0
----
- pkgs/by-name/ve/versitygw/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index e82a3263b017..c861e85fe638 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "versitygw";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "versity";
-     repo = "versitygw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ike6iFIRAb8ENjNp+jl8joP0bnei7AEaNvZFlosB3n0=";
-+    hash = "sha256-DNfVHuwL7zdLl+geGBX77Tfm6B9uYYsbrKyKtm28Qbo=";
-   };
- 
--  vendorHash = "sha256-/dGRcQr/XgZV2h8Eju2/Reo3W6cBuYS2gDv/FddQ8ow=";
-+  vendorHash = "sha256-koXJU3e0zDyUqR413//zVQt4r77BXf7g9iQGw0t51qs=";
- 
-   excludedPackages = [
-     # depends on cgo/cuda
-@@ -51,6 +51,11 @@ buildGoModule (finalAttrs: {
-         "^TestFsyncFailureFailsThePut$"
-         "^TestListObjectsV2ContinuationTokenEcho$"
-         "^TestObjectLockModeNoneRejectsConditionalWrites$"
-+        "^TestListObjectsExcludeDirsFileNotSkipped$"
-+        "^TestListObjectsNestedMetaTmpDir$"
-+        "^TestExcludeDirsCaseAgrees$"
-+        "^TestExcludedDirKeysReserved$"
-+        "^TestExcludeDirsEmptyKeysAllowed$"
-         "/xattr$"
-       ];
-     in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579060`
+Commit: `203de0c3ec348983a539d6b0e26fdc3b36659303`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- pinchflat
+
+  ✅ 34 packages built:
+
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.expert
+- akkoma
+- beamMinimal28Packages.hex
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- beamMinimal28Packages.expert
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.expert
+- beamMinimal28Packages.ex_doc
+- beam27Packages.hex
+- beam29Packages.hex
+- beam28Packages.hex
+- beam29Packages.livebook
+- beam29Packages.expert
+- beam28Packages.ex_doc
+- protoc-gen-elixir
+- paseo-relay
+- beam27Packages.ex_doc
+- beam27Packages.livebook
+- beam27Packages.expert
+- firezone-server-web
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- beam28Packages.expert
+- plausible
+- pinchflat-ngx
+- pleroma
+- mobilizon
