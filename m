@@ -1,21 +1,27 @@
 From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qstopmotion: fix build
-Date: Mon, 26 Oct 2026 22:48:18 +0000
-Message-ID: <579009.r5660136876@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 22:48:48 +0000
+Message-ID: <579009.c6429167243@nixpkgs.nixlore.dev>
 In-Reply-To: <579009@nixpkgs.nixlore.dev>
 References: <579009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579009#pullrequestreview-5660136876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579009#issuecomment-6429167243
 X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-builds and basic ui seems to work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-lgtm
+Command: `nixpkgs-review pr 579009`
+Commit: `dc70884cc4767b105c7eaa14299e9b89b1d82c6a`
 
-Reviewed-by: 71rd <71rd@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- qstopmotion
