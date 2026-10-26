@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd-efi: 1.8 -> 1.9
-Date: Mon, 26 Oct 2026 14:56:25 +0000
-Message-ID: <579258.patch.ec3ae18a3839@nixpkgs.nixlore.dev>
-In-Reply-To: <579258@nixpkgs.nixlore.dev>
-References: <579258@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cabal-gild: Remove overrideAttrs
+Date: Mon, 26 Oct 2026 14:56:26 +0000
+Message-ID: <579257.patch.a60ec641bfd8@nixpkgs.nixlore.dev>
+In-Reply-To: <579257@nixpkgs.nixlore.dev>
+References: <579257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579258/commits/ec3ae18a38392f787a94485f11ec19a874822aa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257/commits/a60ec641bfd8c788085ab9ecc17d7640eaa6f3d0
+X-GitHub-Login: tfausak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fw/fwupd-efi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fw/fwupd-efi/package.nix b/pkgs/by-name/fw/fwupd-efi/package.nix
-index dbabf33c6b7e..2ab2225ab738 100644
---- a/pkgs/by-name/fw/fwupd-efi/package.nix
-+++ b/pkgs/by-name/fw/fwupd-efi/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56d6d60e62c1..94a3a47e0420 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3549,10 +3549,7 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd-efi";
--  version = "1.8";
-+  version = "1.9";
+   hscolour = haskell.lib.compose.justStaticExecutables haskellPackages.hscolour;
  
-   src = fetchFromGitHub {
-     owner = "fwupd";
-     repo = "fwupd-efi";
-     rev = "${finalAttrs.version}";
--    hash = "sha256-resmgi+t1YahXWxt1ZPgAXW3L0ejBclwcA8W8AS31is=";
-+    hash = "sha256-yjNlai7NhHYCACdIiCvWEBfweN6U86g/kGHNNji/vnE=";
-   };
+-  cabal-gild = (haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild).overrideAttrs {
+-    strictDeps = true;
+-    __structuredAttrs = true;
+-  };
++  cabal-gild = haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild;
  
-   nativeBuildInputs = [
+   cabal-install = haskell.lib.compose.justStaticExecutables haskellPackages.cabal-install;
+ 
