@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bend2: 2.0.37 -> 2.0.40
-Date: Mon, 26 Oct 2026 15:22:12 +0000
-Message-ID: <579271.patch.86fcb59718b0@nixpkgs.nixlore.dev>
-In-Reply-To: <579271@nixpkgs.nixlore.dev>
-References: <579271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.27 -> 1.4.30
+Date: Mon, 26 Oct 2026 15:22:50 +0000
+Message-ID: <579263.merged.1793028170@nixpkgs.nixlore.dev>
+In-Reply-To: <579263@nixpkgs.nixlore.dev>
+References: <579263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579271/commits/86fcb59718b09d5c7bab917789af34d47231a3db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579263
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/bend2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/be/bend2/package.nix b/pkgs/by-name/be/bend2/package.nix
-index 4e943dca35aa..4cd52ea3b107 100644
---- a/pkgs/by-name/be/bend2/package.nix
-+++ b/pkgs/by-name/be/bend2/package.nix
-@@ -29,13 +29,13 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "bend2";
--  version = "2.0.37";
-+  version = "2.0.40";
- 
-   src = fetchFromGitHub {
-     owner = "bendlang";
-     repo = "bend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BtOznD2a757sWIqHU57fRJdjEGDOcYnwHO3dp9YxBIY=";
-+    hash = "sha256-hGPyUjz5FcapGK/XsXmGzGCuKeNH+Ng6SwJb5qm45Vs=";
-   };
- 
-   __structuredAttrs = true;
+Merged into release-26.05 as d37beed9bd89a32ad8edcb1b2e650ee209776ed0.
