@@ -1,15 +1,17 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.2.0 -> 4.3.0
-Date: Mon, 26 Oct 2026 17:18:00 +0000
-Message-ID: <576726.c6422642903@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 17:19:21 +0000
+Message-ID: <576726.r5656157931@nixpkgs.nixlore.dev>
 In-Reply-To: <576726@nixpkgs.nixlore.dev>
 References: <576726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576726#issuecomment-6422642903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576726#pullrequestreview-5656157931
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 thanks for the help. Please set `sandbox=false` when testing Darwin as that's what Hydra does when building.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
