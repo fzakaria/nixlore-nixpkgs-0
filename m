@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
-Date: Mon, 26 Oct 2026 10:56:17 +0000
-Message-ID: <579176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] reaction: 2.5.1 -> 2.6.0
+Date: Mon, 26 Oct 2026 10:56:18 +0000
+Message-ID: <579176.patch.c1f0cdd1d5bf@nixpkgs.nixlore.dev>
+In-Reply-To: <579176@nixpkgs.nixlore.dev>
+References: <579176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579176/commits/c1f0cdd1d5bff15966baafd90304b95320738315
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #575873.
+reaction-plugins.reaction-plugin-httpban: init
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 08d8ddd5b8111214ae39d7eb9cd543c34263ed8b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579176
-base-commit: a26fb134558a87916c1e294fb6387ebb920a458a
+ pkgs/by-name/re/reaction/package.nix                      | 6 +++---
+ .../re/reaction/plugins/reaction-plugin-httpban.nix       | 8 ++++++++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index 2ac26aeb3a47..cd07c205f522 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -13,17 +13,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "ppom";
+     repo = "reaction";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a1ioQ+1CvC22tUeyVG8A7hciP+bXvX/UcRi0++To5Ik=";
++    hash = "sha256-8AAebeVbonWipmdwwdHp5W+uDBa9ueMZ50eYWfqGKV0=";
+   };
+ 
+-  cargoHash = "sha256-qbhNswQW6ExkMQ+KiAr50EOLiDScwm9hILiiN9GxGWU=";
++  cargoHash = "sha256-SOMYAdaMY3GGJotZRRY62rV9L0p86OJodC291oc76YQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+new file mode 100644
+index 000000000000..eecd54876b96
+--- /dev/null
++++ b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+@@ -0,0 +1,8 @@
++{
++  reaction,
++  cmake,
++  ...
++}:
++reaction.mkReactionPlugin "reaction-plugin-httpban" {
++  nativeBuildInputs = [ cmake ];
++}
