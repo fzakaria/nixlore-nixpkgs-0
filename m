@@ -1,50 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speakeasy-cli: 1.802.0 -> 1.803.2
-Date: Mon, 26 Oct 2026 18:37:11 +0000
-Message-ID: <579338.patch.d369aa789f36@nixpkgs.nixlore.dev>
-In-Reply-To: <579338@nixpkgs.nixlore.dev>
-References: <579338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [backport release-26.05] python3Packages.dulwich: 1.2.15 -> 1.2.21
+Date: Mon, 26 Oct 2026 18:37:16 +0000
+Message-ID: <579339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579338/commits/d369aa789f3676b361cccbfb05d88d499bbd3157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579339
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/speakeasy-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Fixes CVE-2026-114097 (#578667) and Fixes CVE-2026-12299 (#583732)
 
-diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
-index 204c75cd154d..bc00ed70fe6f 100644
---- a/pkgs/by-name/sp/speakeasy-cli/package.nix
-+++ b/pkgs/by-name/sp/speakeasy-cli/package.nix
-@@ -11,7 +11,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "speakeasy-cli";
--  version = "1.802.0";
-+  version = "1.803.2";
- 
-   sourceRoot = ".";
-   src =
-@@ -33,15 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_amd64.zip";
--        hash = "sha256-U6Cxas9OxE2aKybaPBC0vF7MSHxf3nOvUFOagUTmWt8=";
-+        hash = "sha256-uOzbbV0c0WkBwTn7tYJwwWCQLZ5ISP5unpowPktrP1I=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_darwin_arm64.zip";
--        hash = "sha256-wxCqjKm0TtrtP2rnJrDU+ohS8Bbu3UaoqN6RVT9Hb8Q=";
-+        hash = "sha256-dcizCH4nINA2ZOnRury6HO3011MsxA2sURXDARNfCBM=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_arm64.zip";
--        hash = "sha256-q6zoesHV4JZKd+bX89Ahz72toaeSoJtmtprl4j9rNRE=";
-+        hash = "sha256-41r3gQkeqQodWkhY9udpNHRf22Lxy5Oyc4BMAtQhOME=";
-       };
-     };
-     updateScript = writeShellScript "update-speakeasy" ''
+(cherry-picked from 1f3f82d3ffa301d4822586b8c218f414067518f8)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579339
+base-commit: 57f1c8965649ce5bcac5118a0d2e41f1fbdc56e5
