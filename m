@@ -1,19 +1,38 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.5.11 -> 2.5.12
-Date: Mon, 26 Oct 2026 01:38:44 +0000
-Message-ID: <578257.r5646489989@nixpkgs.nixlore.dev>
-In-Reply-To: <578257@nixpkgs.nixlore.dev>
-References: <578257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Isabelle: Fix Darwin build without Rosetta and cleanup
+Date: Mon, 26 Oct 2026 01:50:03 +0000
+Message-ID: <578078.c6406440156@nixpkgs.nixlore.dev>
+In-Reply-To: <578078@nixpkgs.nixlore.dev>
+References: <578078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578257#pullrequestreview-5646489989
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578078#issuecomment-6406440156
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Works on `x86_64-linux`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Command: `nixpkgs-review pr 578078`
+Commit: `c795c2172b5e4db29af2fae452d51f89a62b2e9f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- isabelle
+- tlaps
+- isabelle-components.isabelle-linter
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- isabelle
+- tlaps
+- isabelle-components.isabelle-linter
