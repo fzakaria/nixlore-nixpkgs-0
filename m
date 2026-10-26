@@ -1,51 +1,42 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb-compass: 1.53.0 -> 1.53.1
-Date: Mon, 26 Oct 2026 18:37:56 +0000
-Message-ID: <579340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb-compass: 1.53.0 -> 1.53.1
+Date: Mon, 26 Oct 2026 18:37:57 +0000
+Message-ID: <579340.patch.5a69fd4f3472@nixpkgs.nixlore.dev>
+In-Reply-To: <579340@nixpkgs.nixlore.dev>
+References: <579340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579340/commits/5a69fd4f3472d486861d0334d1a926b15ffd16cb
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump https://github.com/mongodb-js/compass/releases/tag/v1.53.1
-Fix https://tracker.security.nixos.org/suggestions/by-id/60911
-Close https://github.com/NixOS/nixpkgs/issues/578670
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579340
-base-commit: 1ad5f5f8294a72582be4dc56c9f507b91aec51ae
+ pkgs/by-name/mo/mongodb-compass/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
+index c1ce13e158c3..b83fed5daadd 100644
+--- a/pkgs/by-name/mo/mongodb-compass/package.nix
++++ b/pkgs/by-name/mo/mongodb-compass/package.nix
+@@ -52,7 +52,7 @@
+ 
+ let
+   pname = "mongodb-compass";
+-  version = "1.53.0";
++  version = "1.53.1";
+ 
+   selectSystem =
+     attrs:
+@@ -66,8 +66,8 @@ let
+       }
+     }";
+     hash = selectSystem {
+-      x86_64-linux = "sha256-w2YMHylbLJS2+Bhr/fy3hoHUibS62zt44YwfI35d6c0=";
+-      aarch64-darwin = "sha256-RydHsh7RDDGc3lU0G2Wgomz/zre4Z2F9bMGsnNEO888=";
++      x86_64-linux = "sha256-oPjZTbqr3oA9s0wJFEmcOqYykYxf8/02WyA/W134JSU=";
++      aarch64-darwin = "sha256-Aqvu1XiCMtBHPnfUmBLKUwwhrEg5KLjlChyK0wkEShs=";
+     };
+   };
+ 
