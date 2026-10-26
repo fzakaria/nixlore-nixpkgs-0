@@ -1,63 +1,69 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: regenerate package set, keep lua on lua5_4
-Date: Mon, 26 Oct 2026 11:26:56 +0000
-Message-ID: <579182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: regenerate package set, keep lua on lua5_4
+Date: Mon, 26 Oct 2026 11:26:57 +0000
+Message-ID: <579182.patch.d9860dce9e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <579182@nixpkgs.nixlore.dev>
+References: <579182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579182/commits/d9860dce9e8b96f9f65e839eaaf378b7b2d88afe
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix packageset regeneration.
-
-Since a3c536668c0d made `lua` an alias, regeneration emits `lua = null`, which breaks haskellPackages.lua and with it hslua and pandoc.
+Since a3c536668c0d made `lua` an alias, regeneration emits `lua = null`,
+which breaks haskellPackages.lua and with it hslua and pandoc.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
------
-
-> Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases. Depend on an explicit version instead, e.g. `lua5_4` or `lua54Packages`.
-
-- https://github.com/NixOS/nixpkgs/pull/569839
-
------
-
-- Merges into https://github.com/NixOS/nixpkgs/pull/521260
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579182
-base-commit: eccd13a4f6e7d66e972f6c5943cdbc1c54832f35
+ pkgs/development/haskell-modules/configuration-nix.nix | 4 ++++
+ pkgs/development/haskell-modules/hackage-packages.nix  | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index d50488e682f6..f459a4a33cfd 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -388,6 +388,10 @@ builtins.intersectAttrs super {
+   # Foreign dependency name clashes with another Haskell package.
+   libarchive-conduit = super.libarchive-conduit.override { archive = pkgs.libarchive; };
+ 
++  # 2026-10-26: `lua` is an alias, which hackage2nix does not see, so
++  # cabal2nix's substitution of lua5_4 for it does not apply.
++  lua = super.lua.override { lua = pkgs.lua5_4; };
++
+   # Heist's test suite requires system pandoc
+   heist = addTestToolDepend pkgs.pandoc super.heist;
+ 
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index d0e491381d09..ae3ac26047c1 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -450923,7 +450923,7 @@ self: {
+     {
+       mkDerivation,
+       base,
+-      lua5_4,
++      lua,
+       tasty,
+       tasty-hunit,
+     }:
+@@ -450936,7 +450936,7 @@ self: {
+         "-f-use-pkgconfig"
+       ];
+       libraryHaskellDepends = [ base ];
+-      librarySystemDepends = [ lua5_4 ];
++      librarySystemDepends = [ lua ];
+       testHaskellDepends = [
+         base
+         tasty
+@@ -450945,7 +450945,7 @@ self: {
+       description = "Lua, an embeddable scripting language";
+       license = lib.meta.getLicenseFromSpdxId "MIT";
+     }
+-  ) { inherit (pkgs) lua5_4; };
++  ) { lua = null; };
+ 
+   lua-arbitrary = callPackage (
+     {
