@@ -1,37 +1,57 @@
 From: "TheSast" <27977196+TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add TheSast
-Date: Mon, 26 Oct 2026 09:30:13 +0000
-Message-ID: <579154.patch.09a78a635655@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uclanr: init at 2.1.0
+Date: Mon, 26 Oct 2026 09:30:14 +0000
+Message-ID: <579154.patch.ae363b1108cf@nixpkgs.nixlore.dev>
 In-Reply-To: <579154@nixpkgs.nixlore.dev>
 References: <579154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579154/commits/09a78a6356551bad0af41bf674ff7c6de07c0ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579154/commits/ae363b1108cfae896d077052351f1025516a4cdd
 X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/uc/uclanr/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/uc/uclanr/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 53fc6e34051a..f7590a0f84fe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29536,6 +29536,14 @@
-     githubId = 91203390;
-     name = "Felix Kimmel";
-   };
-+  TheSast = {
-+    name = "TheSast";
-+    email = "thesast@proton.me";
-+    github = "TheSast";
-+    githubId = 27977196;
-+    keys = [ { fingerprint = "DZvfhwo/xBZDj5cBKn5Dxruq4kbuum0nldjr7R8+9lQ"; } ];
-+    matrix = "@thesast:matrix.org";
+diff --git a/pkgs/by-name/uc/uclanr/package.nix b/pkgs/by-name/uc/uclanr/package.nix
+new file mode 100644
+index 000000000000..e6a4ffe9c583
+--- /dev/null
++++ b/pkgs/by-name/uc/uclanr/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "uclanr";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "axlefublr";
++    repo = "uclanr";
++    tag = finalAttrs.version;
++    hash = "sha256-hnExkzsrdr+e7Y15IlP6JcC9dXN9We3r64IhFHWz8/U=";
 +  };
-   thesn = {
-     github = "thesn10";
-     githubId = 38666407;
++
++  cargoHash = "sha256-jOBIJAdkKxYy3NqQgbRAPN3OKPXJtQWs/W73g13CBQ8=";
++
++  meta = {
++    description = "A random word picker that gives you actually useful words";
++    homepage = "https://github.com/Axlefublr/uclanr";
++    changelog = "https://github.com/Axlefublr/uclanr/releases/tag/${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++    ];
++    maintainers = with lib.maintainers; [
++      TheSast
++    ];
++    mainProgram = "uclanr";
++    platforms = lib.platforms.all;
++  };
++})
