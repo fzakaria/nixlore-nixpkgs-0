@@ -1,32 +1,47 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.40 -> 8.12.42
-Date: Sun, 25 Oct 2026 21:10:41 +0000
-Message-ID: <576689.c6403331077@nixpkgs.nixlore.dev>
-In-Reply-To: <576689@nixpkgs.nixlore.dev>
-References: <576689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnscrypt-proxy: 2.1.18 -> 2.1.20, add maintainer, enable checkPhase
+Date: Mon, 26 Oct 2026 00:36:41 +0000
+Message-ID: <576681.c6405621551@nixpkgs.nixlore.dev>
+In-Reply-To: <576681@nixpkgs.nixlore.dev>
+References: <576681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576689#issuecomment-6403331077
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576681#issuecomment-6405621551
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this update, 1Password crashes with SIGTRAP at launch on NixOS (x86_64-linux).
+## :white_check_mark: `nixpkgs-review` result
 
-The cause is `share/1password/chrome_crashpad_handler`. The package sets the interpreter and RPATH for `1password`, `1Password-BrowserSupport`, `1Password-LastPass-Exporter`, `op-ssh-sign` and the `.so` files, but not for the handler, so the handler fails to start with `libglib-2.0.so.0: cannot open shared object file`. 8.12.40 has the same unpatched handler but doesn't start it at launch. 8.12.42 starts it right after launch, and the app aborts when it fails.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-As a temporary fix, I patch the handler the same way as the main binary:
+Command: `nixpkgs-review pr 576681`
+Commit: [`559c51a7083761d07252a85d23d8a3fb3294abab`](https://github.com/NixOS/nixpkgs/commit/559c51a7083761d07252a85d23d8a3fb3294abab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/559c51a7083761d07252a85d23d8a3fb3294abab..pull/576681/head))
+Merge: [`a54d9400311e69e20c2a50582b6ad7ad3dfaa741`](https://github.com/NixOS/nixpkgs/commit/a54d9400311e69e20c2a50582b6ad7ad3dfaa741)
 
-```nix
-programs._1password-gui.package = pkgs._1password-gui.overrideAttrs (old: {
-  postFixup = (old.postFixup or "") + ''
-    patchelf \
-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-      --set-rpath "$(patchelf --print-rpath $out/share/1password/1password)" \
-      $out/share/1password/chrome_crashpad_handler
-  '';
-});
-```
+Triggered by @magicquark (198001825)
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/40249820024/attempts/1
 
-With this, 8.12.42 starts normally. The proper fix is probably to add `chrome_crashpad_handler` to the two `patchelf` lines in `linux.nix`.
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+:white_check_mark: 3 packages built:
+
+- dnscrypt-proxy
+- ivpn-service
+- ivpn-ui
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+:white_check_mark: 2 packages built:
+
+- dnscrypt-proxy
+- ivpn-service
