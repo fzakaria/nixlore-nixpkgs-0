@@ -1,17 +1,15 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qutip: 5.2.3.post1 -> 5.3.1
-Date: Mon, 26 Oct 2026 04:48:16 +0000
-Message-ID: <526927.r5647527299@nixpkgs.nixlore.dev>
-In-Reply-To: <526927@nixpkgs.nixlore.dev>
-References: <526927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcd_3_7: init at 3.7.2, etcd: update to 3.7
+Date: Mon, 26 Oct 2026 11:56:39 +0000
+Message-ID: <526917.c6415405401@nixpkgs.nixlore.dev>
+In-Reply-To: <526917@nixpkgs.nixlore.dev>
+References: <526917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526927#pullrequestreview-5647527299
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526917#issuecomment-6415405401
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: joe-saronic <joe-saronic@users.noreply.github.com>
+@dtomvan Any particular reason why etcdctl isn't packaged and added to `pasthru.deps` anymore?
