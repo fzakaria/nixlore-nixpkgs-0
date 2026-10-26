@@ -1,53 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fire: Drop OPNA2608 from meta.maintainers
-Date: Mon, 26 Oct 2026 14:31:30 +0000
-Message-ID: <579248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fire: Drop OPNA2608 from meta.maintainers
+Date: Mon, 26 Oct 2026 14:31:31 +0000
+Message-ID: <579248.patch.daf8dc9aa2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <579248@nixpkgs.nixlore.dev>
+References: <579248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579248/commits/daf8dc9aa2b5f8d21f779bd8668138ceadb2d76c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version has GenAI assets. Blergh.
-
-https://github.com/jerryuhoo/Fire/commit/ec152930abc2250f40e846d3a20810637d62158b
-https://github.com/jerryuhoo/Fire/commit/f97400484be3200099b1a0deb95ed20e5fbed99f
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579248
-base-commit: e52e33264ec2147d80b0b8a47315fc89e0576238
+ pkgs/by-name/fi/fire/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/fire/package.nix b/pkgs/by-name/fi/fire/package.nix
+index 8891d587c8f7..b6d6dba9aeb5 100644
+--- a/pkgs/by-name/fi/fire/package.nix
++++ b/pkgs/by-name/fi/fire/package.nix
+@@ -178,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.bluewingsmusic.com/Fire";
+     license = lib.licenses.agpl3Only; # Not clarified if Only or Plus
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ OPNA2608 ];
++    maintainers = [ ];
+   }
+   // lib.optionalAttrs withStandalone {
+     mainProgram = "Fire";
