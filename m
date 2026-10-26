@@ -1,20 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleitk: move to pkgs/by-name/
-Date: Mon, 26 Oct 2026 00:30:34 +0000
-Message-ID: <579030.c6405552841@nixpkgs.nixlore.dev>
-In-Reply-To: <579030@nixpkgs.nixlore.dev>
-References: <579030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.106.2 -> 1.106.4
+Date: Mon, 26 Oct 2026 00:30:42 +0000
+Message-ID: <578991.c6405554590@nixpkgs.nixlore.dev>
+In-Reply-To: <578991@nixpkgs.nixlore.dev>
+References: <578991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579030#issuecomment-6405552841
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578991#issuecomment-6405554590
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579030`
-Commit: `2ef0643b7ce7cbe81576fea66a5141f21abb3f2e`
+(probably can't backport this because mcp2 is breaking + several new packages were added)
