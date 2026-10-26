@@ -1,23 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove obsolete x86_64-darwin code
-Date: Mon, 26 Oct 2026 13:36:09 +0000
-Message-ID: <572291.rc4377805856@nixpkgs.nixlore.dev>
-In-Reply-To: <572291.patch.ad4ea73728dc@nixpkgs.nixlore.dev>
-References: <572291@nixpkgs.nixlore.dev> <572291.patch.ad4ea73728dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
+Date: Mon, 26 Oct 2026 13:50:18 +0000
+Message-ID: <572064.rc4377949055@nixpkgs.nixlore.dev>
+In-Reply-To: <572064.patch.a65e70c1a929@nixpkgs.nixlore.dev>
+References: <572064@nixpkgs.nixlore.dev> <572064.patch.a65e70c1a929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572291#discussion_r4377805856
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064#discussion_r4377949055
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xh/xhyve/package.nix b/pkgs/by-name/xh/xhyve/package.nix
-> @@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
->      license = lib.licenses.bsd2;
->      platforms = lib.platforms.darwin;
->      # never built on aarch64-darwin since first introduction in nixpkgs
-> -    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
-> +    broken = stdenv.hostPlatform.isDarwin;
+> diff --git a/pkgs/by-name/un/uniffi-bindgen/package.nix b/pkgs/by-name/un/uniffi-bindgen/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Multi-language bindings generator for Rust";
+> +    homepage = "https://mozilla.github.io/uniffi-rs";
+> +    changelog = "https://github.com/mozilla/uniffi-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
 
-xhyve doesn’t support aarch64-darwin and appears to be unmaintained upstream. This package should probably just be dropped.
+```suggestion
+    changelog = "https://github.com/mozilla/uniffi-rs/releases/tag/${finalAttrs.src.tag}";
+```
+
+The `v` prefix stays in `src.tag`. Do not add another prefix before `${finalAttrs.src.tag}`.
+
+Both expressions produce the same URL for the current source. However, using `finalAttrs.src`.tag ties the changelog directly to the tag used to fetch that source. If upstream changes its tag format, updating `src.tag` will also update the changelog URL, keeping both references consistent.
