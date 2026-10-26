@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.zaaack.markdown-editor: 0.1.21 -> 0.1.22
-Date: Mon, 26 Oct 2026 20:36:35 +0000
-Message-ID: <579183.merged.1793046995@nixpkgs.nixlore.dev>
-In-Reply-To: <579183@nixpkgs.nixlore.dev>
-References: <579183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-vault: 1.3.6 -> 1.3.9
+Date: Mon, 26 Oct 2026 20:38:34 +0000
+Message-ID: <579113.r5658642608@nixpkgs.nixlore.dev>
+In-Reply-To: <579113@nixpkgs.nixlore.dev>
+References: <579113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579113#pullrequestreview-5658642608
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc9144251ca9ae87d862fb983349088a93fb695.
+Changes requested.
+
+Does this really depend on openssl?
