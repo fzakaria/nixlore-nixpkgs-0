@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "x45iq" <x45iq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_podman_5.8.9_=E2=86=92_6.1.4?=
-Date: Mon, 26 Oct 2026 15:41:40 +0000
-Message-ID: <571094.closed.1793029300@nixpkgs.nixlore.dev>
-In-Reply-To: <571094@nixpkgs.nixlore.dev>
-References: <571094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
+Date: Mon, 26 Oct 2026 20:11:36 +0000
+Message-ID: <571418.c6426222818@nixpkgs.nixlore.dev>
+In-Reply-To: <571418@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571094
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#issuecomment-6426222818
+X-GitHub-Login: x45iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why hasn’t this PR been merged yet? I would like to use photocraft in my system
