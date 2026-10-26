@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plumed: 2.10.1 -> 2.10.2
-Date: Mon, 26 Oct 2026 16:12:20 +0000
-Message-ID: <579291.patch.0b3ec530c739@nixpkgs.nixlore.dev>
-In-Reply-To: <579291@nixpkgs.nixlore.dev>
-References: <579291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: october 2026 releases
+Date: Mon, 26 Oct 2026 16:15:10 +0000
+Message-ID: <579239.c6421034539@nixpkgs.nixlore.dev>
+In-Reply-To: <579239@nixpkgs.nixlore.dev>
+References: <579239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579291/commits/0b3ec530c7398bb8e80d7edc37b19d4ef632a1b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579239#issuecomment-6421034539
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plumed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error : Process terminated. Access Violation: Attempted to read or write protected memory. This is often an indication that other memory is corrupt. The application will be terminated since this platform does not support throwing an AccessViolationException. [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at System.RuntimeExceptionHelpers.FailFast(String, Exception, String, RhFailFastReason, IntPtr, IntPtr) + 0x12d [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at System.RuntimeExceptionHelpers.GetRuntimeException(ExceptionIDs) + 0x145 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at System.Runtime.EH.GetClasslibException(ExceptionIDs, IntPtr) + 0x34 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Sorting.Implementation.MergeSortCore`5.Merge(T[], TDataStructure, Int32, Int32, Int32, TComparer) + 0x10f [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Sorting.Implementation.MergeSortCore`5.MergeSortHelper(TDataStructure, Int32, Int32, TComparer, T[]) + 0xec [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Sorting.Implementation.MergeSortCore`5.ParallelSortApi(TDataStructure, TComparer) + 0xec [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.ReadyToRunCodegenCompilation.ComputeDependencyNodeDependencies(List`1) + 0x1e2 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.DependencyAnalysisFramework.DependencyAnalyzer`2.ComputeMarkedNodes() + 0x9f [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.ReadyToRunCodegenCompilation.Compile(String) + 0x29 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Program.RunSingleCompilation(Dictionary`2, InstructionSetSupport, String, Dictionary`2, HashSet`1, ReadyToRunCompilerContext, Logger) + 0x1b08 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Program.Run() + 0xdc9 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Crossgen2RootCommand.<>c__DisplayClass208_0.<.ctor>b__0(ParseResult) + 0x3a3 [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult) + 0xcb [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
+  /build/dotnet-10.0.114/src/sdk/src/Layout/redist/targets/Crossgen.targets(180,5): error :    at ILCompiler.Program.Main(String[] args) + 0x10c [/build/dotnet-10.0.114/src/sdk/src/Layout/redist/redist.csproj]
 
-diff --git a/pkgs/by-name/pl/plumed/package.nix b/pkgs/by-name/pl/plumed/package.nix
-index a8cdeed578a2..1f8026425e87 100644
---- a/pkgs/by-name/pl/plumed/package.nix
-+++ b/pkgs/by-name/pl/plumed/package.nix
-@@ -13,7 +13,7 @@ assert !blas.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plumed";
--  version = "2.10.1";
-+  version = "2.10.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "plumed";
-     repo = "plumed2";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-K22IE4bMk6b96Ac2yA2+dfGqy4BeoRuymYBk5hwrVok=";
-+    hash = "sha256-IHmELGzF4LjpNNPuojT+QJ2rKt2d5zPhGixFDYbwTg0=";
-   };
- 
-   postPatch = ''
+  Build FAILED.
+
+```
+edit: looks like this might be an intermittent stability problem on one of my builders :fearful:
