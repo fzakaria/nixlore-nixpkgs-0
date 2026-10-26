@@ -1,15 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-10-26
-Date: Mon, 26 Oct 2026 18:32:30 +0000
-Message-ID: <579307.c6424213042@nixpkgs.nixlore.dev>
-In-Reply-To: <579307@nixpkgs.nixlore.dev>
-References: <579307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fire: Drop OPNA2608 from meta.maintainers
+Date: Mon, 26 Oct 2026 18:32:51 +0000
+Message-ID: <579248.merged.1793039571@nixpkgs.nixlore.dev>
+In-Reply-To: <579248@nixpkgs.nixlore.dev>
+References: <579248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579307#issuecomment-6424213042
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579248
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right. No worries then :) thanks for maintaining
+Merged into master as 2b29af11de92428b5ed10e8c5d998efe5b95577f.
