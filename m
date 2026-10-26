@@ -1,42 +1,48 @@
-From: =?utf-8?q?Estev=C3=A3o?= <estevao.biondi@mzgroup.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs_24: 24.21.0 -> 24.22.1
-Date: Mon, 26 Oct 2026 13:53:24 +0000
-Message-ID: <579225.patch.0266106881bd@nixpkgs.nixlore.dev>
-In-Reply-To: <579225@nixpkgs.nixlore.dev>
-References: <579225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xss-lock: switch upstream, unstable-2018-05-31 -> 0.4.0
+Date: Mon, 26 Oct 2026 13:55:08 +0000
+Message-ID: <579226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579225/commits/0266106881bdce3bc028aa6e80c9608edd63fa88
-X-GitHub-Login: tevass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579226
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the October security release, matching the version already
-merged into upstream staging. Verify the source archive checksum against
-the signed release manifest using the keyring pinned by update.nix.
+The [current upstream](https://github.com/xdbob/xss-lock) hasn't been updated in eight years, but [this fork](https://github.com/wavexx/xss-lock) has received a few updates in that time.  This is the upstream used for the [Arch package](https://archlinux.org/packages/extra/x86_64/xss-lock/), and I would personally find patches like [this one](https://github.com/wavexx/xss-lock/commit/2e2b8095ff883b83aec3e3eb8b94a68d9c30c615) pretty useful.
+## Things done
 
-https://nodejs.org/en/blog/release/v24.22.1
-https://nodejs.org/en/blog/vulnerability/october-2026-security-releases
-https://github.com/NixOS/nixpkgs/pull/576777
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Codex (GPT-6)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 5fee25ab2f17..95f3a192e357 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -29,8 +29,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.21.0";
--  sha256 = "a6f54defb6fd7c84f41dba13d61e78e9b4e0961712cf61f29715c05f5ced94fc";
-+  version = "24.22.1";
-+  sha256 = "4f5379796280cdaeb0c2f358fd04b6a16cc4fb7dfa83b5a8c91a9d963b435231";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+GitHub: https://github.com/NixOS/nixpkgs/pull/579226
+base-commit: 9db6b388db7a612dc00e3c8d03e492ec4d4a14b2
