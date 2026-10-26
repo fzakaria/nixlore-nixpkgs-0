@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] stellar-core: 27.0.0 -> 30.0.0
-Date: Mon, 26 Oct 2026 18:51:08 +0000
-Message-ID: <576501.c6424601793@nixpkgs.nixlore.dev>
-In-Reply-To: <576501@nixpkgs.nixlore.dev>
-References: <576501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
+Date: Mon, 26 Oct 2026 19:04:54 +0000
+Message-ID: <576479.c6424877273@nixpkgs.nixlore.dev>
+In-Reply-To: <576479@nixpkgs.nixlore.dev>
+References: <576479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576501#issuecomment-6424601793
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6424877273
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7853
+Built electron_42, electron_43, electron_44 with success on aarch64-linux.
