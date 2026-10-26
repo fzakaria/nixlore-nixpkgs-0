@@ -1,15 +1,27 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware.nvidia: add options for 4th gen NVSwitch config
-Date: Mon, 26 Oct 2026 13:33:47 +0000
-Message-ID: <570795.c6417303181@nixpkgs.nixlore.dev>
-In-Reply-To: <570795@nixpkgs.nixlore.dev>
-References: <570795@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 16:11:39 +0000
+Message-ID: <570795.rc4379579819@nixpkgs.nixlore.dev>
+In-Reply-To: <570795.rc4209310113@nixpkgs.nixlore.dev>
+References: <570795@nixpkgs.nixlore.dev> <570795.rc4209310113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570795#issuecomment-6417303181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570795#discussion_r4379579819
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, we have a maintenance window. I should be able to test at 2026-11-12 and then can report back :)
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -85,6 +88,88 @@ in
+> [...]
+> +          package set whose NSCQ/NVSDM version matches your driver:
+> +
+> +          - `pkgs.cudaPackages_13_1` for DC 590 drivers (NSCQ/NVSDM 590.x)
+> +          - `pkgs.cudaPackages_13_0` for DC 580 drivers (NSCQ/NVSDM 580.x)
+> +          - `pkgs.cudaPackages_12_9` for DC 575 drivers (NSCQ/NVSDM 575.x)
+> +
+> +          If left at the default (`pkgs.cudaPackages`, currently CUDA 12.9),
+> +          ensure it matches your driver, or override it explicitly.
+
+Removed the example combinations so that they don't age badly.
