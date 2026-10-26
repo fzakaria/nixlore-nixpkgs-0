@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: 1.4.27 -> 1.4.30
-Date: Mon, 26 Oct 2026 15:10:23 +0000
-Message-ID: <579263.patch.4cf562bed7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <579263@nixpkgs.nixlore.dev>
-References: <579263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unsloth-desktop: 0.1.808-beta -> 0.1.916-beta, build from source
+Date: Mon, 26 Oct 2026 15:10:26 +0000
+Message-ID: <579264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579263/commits/4cf562bed7d01f5e182f7e09f3c5500c57a28f7d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579264
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7792d331252122320f35334b49f0418dec6d1819)
----
- pkgs/by-name/bu/buildbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build the Tauri app and frontend using cargo-tauri.hook.
 
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-index a7775cc8be70..5a25586a29a4 100644
---- a/pkgs/by-name/bu/buildbox/package.nix
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildbox";
--  version = "1.4.27";
-+  version = "1.4.30";
- 
-   src = fetchFromGitLab {
-     owner = "BuildGrid";
-     repo = "buildbox/buildbox";
-     tag = finalAttrs.version;
--    hash = "sha256-RXCn6xJEWEK/4cPXobIh8Ll5m1nyY+zIVxIGQMOMhnU=";
-+    hash = "sha256-pga8gzFNS3b9nYTqqLxiK7QBJbtwq5dufZTsP74NsNE=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579264
+base-commit: a2c3e688a93c7a080cf46615093940efcacc3b1d
