@@ -1,43 +1,63 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy-sh: 2.31.0 -> 2.34.0
-Date: Mon, 26 Oct 2026 02:59:11 +0000
-Message-ID: <579062.patch.7215a41754e4@nixpkgs.nixlore.dev>
-In-Reply-To: <579062@nixpkgs.nixlore.dev>
-References: <579062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] beamPackages: inject cacert trust stores for deps that bundle root CA stores
+Date: Mon, 26 Oct 2026 03:00:52 +0000
+Message-ID: <579058.c6407243851@nixpkgs.nixlore.dev>
+In-Reply-To: <579058@nixpkgs.nixlore.dev>
+References: <579058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579062/commits/7215a41754e405989e48204f2c375df9a11d3270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579058#issuecomment-6407243851
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/binwiederhier/ntfy/releases/tag/v2.34.0
----
- pkgs/by-name/nt/ntfy-sh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
-index 445bd9860a83..12036c49a5fa 100644
---- a/pkgs/by-name/nt/ntfy-sh/package.nix
-+++ b/pkgs/by-name/nt/ntfy-sh/package.nix
-@@ -38,16 +38,16 @@ buildGoModule (
-   in
-   {
-     pname = "ntfy-sh";
--    version = "2.31.0";
-+    version = "2.34.0";
- 
-     src = fetchFromGitHub {
-       owner = "binwiederhier";
-       repo = "ntfy";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-U2yjUtwQdnr531oH2rPblEc7IJsc58kqs2TVIkB/v/w=";
-+      hash = "sha256-vmeZA9kTUYJ0yarxpKHfJWkXUvaH69/PJhKFmiQmnOo=";
-     };
- 
--    vendorHash = "sha256-/F/rRKyg0rZUGNlAzefLjEcO47rCif4ZW51lBbFbjA8=";
-+    vendorHash = "sha256-5aY4uI6rVaOqJyOUqFTkOJKHpxoHKeI0VOy1fB1xwXY=";
- 
-     doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579058`
+Commit: `bfee74d6267700908e4271d2d111668580122b88`
+
+---
+### `x86_64-linux`
+
+  ⏩ 4 packages marked as broken and skipped:
+
+- firezone-server-domain
+- firezone-server
+- firezone-server-web
+- firezone-server-api
+
+  ✅ 30 packages built:
+
+- beamMinimal27Packages.hex
+- beamMinimal28Packages.hex
+- akkoma
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal27Packages.livebook
+- beamMinimal29Packages.hex
+- beamMinimal28Packages.expert
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.ex_doc
+- beamMinimal28Packages.ex_doc
+- beamMinimal29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beam27Packages.hex
+- beam29Packages.hex
+- beam28Packages.hex
+- beam28Packages.ex_doc
+- ex_doc (beam27Packages.ex_doc)
+- beam28Packages.expert
+- beam28Packages.livebook
+- protoc-gen-elixir
+- pinchflat
+- beam27Packages.livebook
+- beam27Packages.expert
+- beam29Packages.livebook
+- beam29Packages.expert
+- beam29Packages.ex_doc
+- plausible
+- pleroma
+- mobilizon
