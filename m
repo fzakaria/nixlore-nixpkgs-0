@@ -1,44 +1,47 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pybind11: fix cross compilation when using find_package(Python3)
-Date: Mon, 26 Oct 2026 14:07:25 +0000
-Message-ID: <579238.patch.fc99a008abdf@nixpkgs.nixlore.dev>
-In-Reply-To: <579238@nixpkgs.nixlore.dev>
-References: <579238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] dotnet: october 2026 releases
+Date: Mon, 26 Oct 2026 14:08:23 +0000
+Message-ID: <579239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579238/commits/fc99a008abdfd8747d1f9b776b5e13d175a0dc49
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579239
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pybind11/setup-hook.sh     | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pybind11/setup-hook.sh b/pkgs/development/python-modules/pybind11/setup-hook.sh
-index a86eed36f1ec..f0d4375146c4 100644
---- a/pkgs/development/python-modules/pybind11/setup-hook.sh
-+++ b/pkgs/development/python-modules/pybind11/setup-hook.sh
-@@ -1,12 +1,11 @@
- # Tell the pybind11 CMake module where to find host platform Python. This is
- # required when cross-compiling.
--pybind11CMakeFlags () {
--  cmakeFlagsArray+=(
--    '-DPYBIND11_PYTHONLIBS_OVERWRITE=OFF'
--    '-DPYTHON_EXECUTABLE=@pythonInterpreter@'
--    '-DPYTHON_INCLUDE_DIR=@pythonIncludeDir@'
--    '-DPYTHON_SITE_PACKAGES=@pythonSitePackages@'
--  )
--}
--
--preConfigureHooks+=(pybind11CMakeFlags)
-+prependToVar cmakeFlags \
-+  '-DPYBIND11_PYTHONLIBS_OVERWRITE=OFF' \
-+  '-DPYTHON_EXECUTABLE=@pythonInterpreter@' \
-+  '-DPYTHON_INCLUDE_DIR=@pythonIncludeDir@' \
-+  '-DPYTHON_SITE_PACKAGES=@pythonSitePackages@' \
-+  '-DPython_INCLUDE_DIR=@pythonIncludeDir@' \
-+  '-DPython3_INCLUDE_DIR=@pythonIncludeDir@' \
-+  '-DPython_EXECUTABLE=@pythonInterpreter@' \
-+  '-DPython3_EXECUTABLE=@pythonInterpreter@'
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579239
+base-commit: a8e753600fb48f8f0dd882cc5ad284438241f85a
