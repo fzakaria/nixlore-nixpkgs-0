@@ -1,45 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authoscope: 0.8.1 -> 0.9.0
-Date: Mon, 26 Oct 2026 13:59:39 +0000
-Message-ID: <579231.patch.36811ae02113@nixpkgs.nixlore.dev>
-In-Reply-To: <579231@nixpkgs.nixlore.dev>
-References: <579231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reuse: fix build
+Date: Mon, 26 Oct 2026 13:59:47 +0000
+Message-ID: <579232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579231/commits/36811ae0211314db8aa946d2d7d83a226e548039
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579232
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kpcyrd/authoscope/compare/v0.8.1...v0.9.0
+## Things done
 
-Changelog: https://github.com/kpcyrd/authoscope/releases/tag/v0.9.0
+Closes https://github.com/NixOS/nixpkgs/issues/576624
+
+Thanks to the secret fix in https://github.com/MuntasirSZN/dotfiles/commit/76923ba8a0f4dfb2c6e4ae8e448c00a30d840c41
+
+Looks like the whole sphinx hook is broken now. Maybe someone else will fix it.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/au/authoscope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/au/authoscope/package.nix b/pkgs/by-name/au/authoscope/package.nix
-index a03421e2278a..30a1ad2b0b58 100644
---- a/pkgs/by-name/au/authoscope/package.nix
-+++ b/pkgs/by-name/au/authoscope/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "authoscope";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = "authoscope";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SKgb/N249s0+Rb59moBT/MeFb4zAAElCMQJto0diyUk=";
-+    hash = "sha256-fLK5AmRuFpj/5pKA451aV0R0TC4zUQqrNPOiFS/CCTk=";
-   };
- 
--  cargoHash = "sha256-TagEeT6EgvFgdEc/M7dVn9vC1TmAA2zou5ZoWX46fOI=";
-+  cargoHash = "sha256-uS1ALPYsv+YEY0z24GDwQe0foQMBl8e29ExarTnRQps=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+GitHub: https://github.com/NixOS/nixpkgs/pull/579232
+base-commit: 785fcb3b947b72a76200c04f69fd7c5909b9bc6c
