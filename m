@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: duckdb, aarch64 on hydra: log limit exceeded
-Date: Mon, 26 Oct 2026 12:04:03 +0000
-Message-ID: <570642.c6415540798@nixpkgs.nixlore.dev>
-In-Reply-To: <570642@nixpkgs.nixlore.dev>
-References: <570642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.nvidia: add options for 4th gen NVSwitch config
+Date: Mon, 26 Oct 2026 13:33:47 +0000
+Message-ID: <570795.c6417303181@nixpkgs.nixlore.dev>
+In-Reply-To: <570795@nixpkgs.nixlore.dev>
+References: <570795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570642#issuecomment-6415540798
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570795#issuecomment-6417303181
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you're right, looks like there's still an issue. unfortunate, i have no idea what's causing it now.
+Alright, we have a maintenance window. I should be able to test at 2026-11-12 and then can report back :)
