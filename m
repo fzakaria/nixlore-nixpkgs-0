@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyprland-schema: 0.7.1 -> 0.7.2
-Date: Mon, 26 Oct 2026 20:21:25 +0000
-Message-ID: <578713.merged.1793046085@nixpkgs.nixlore.dev>
-In-Reply-To: <578713@nixpkgs.nixlore.dev>
-References: <578713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sampo: 0.22.0 -> 0.23.0
+Date: Mon, 26 Oct 2026 20:21:46 +0000
+Message-ID: <578781.r5658451496@nixpkgs.nixlore.dev>
+In-Reply-To: <578781@nixpkgs.nixlore.dev>
+References: <578781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578781#pullrequestreview-5658451496
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168b8a1b8ad13327b7fb05b2afa228b141a19bef.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
