@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.5.0 -> 0.5.1
-Date: Mon, 26 Oct 2026 20:29:31 +0000
-Message-ID: <579372.merged.1793046571@nixpkgs.nixlore.dev>
-In-Reply-To: <579372@nixpkgs.nixlore.dev>
-References: <579372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.14.1 -> 0.14.2
+Date: Mon, 26 Oct 2026 20:30:44 +0000
+Message-ID: <579246.c6426618284@nixpkgs.nixlore.dev>
+In-Reply-To: <579246@nixpkgs.nixlore.dev>
+References: <579246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579372
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579246#issuecomment-6426618284
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c71ea60483a4b3ec96c790ea316bbee544506f17.
+Just a heads-up: for simple version bumps it's usually better to let the update bot handle it, since maintainers can merge the bot's automated PR themselves using the merge-bot.
+
+You can check it here: https://nixkeeper.com/?pkg=spotifast Under update failures, it shows the estimated next retry date: Oct 29, 2026 (in 3 days)
+
+That means if this PR is still open by then, the bot will skip the package. Logs are here: https://nixpkgs-update-logs.nixos.org/spotifast/
+
+I'd recommend waiting for the bot instead of blocking it with a manual PR if it's just a straightforward version bump. If manual changes are required, then it makes sense to open a PR instead of waiting.
