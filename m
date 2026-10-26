@@ -2,11 +2,11 @@ From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rapidraw: 1.6.6 -> 1.6.7, use system `aws-lc` and `oniguruma`
 Date: Mon, 26 Oct 2026 13:56:11 +0000
-Message-ID: <578754.r5653083508@nixpkgs.nixlore.dev>
+Message-ID: <578754.r5653083531@nixpkgs.nixlore.dev>
 In-Reply-To: <578754@nixpkgs.nixlore.dev>
 References: <578754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578754#pullrequestreview-5653083508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578754#pullrequestreview-5653083531
 X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
