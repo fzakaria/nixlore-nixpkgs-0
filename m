@@ -1,51 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.selectolax: 1.0.0 -> 1.0.2
-Date: Mon, 26 Oct 2026 19:45:38 +0000
-Message-ID: <579332.c6425703182@nixpkgs.nixlore.dev>
-In-Reply-To: <579332@nixpkgs.nixlore.dev>
-References: <579332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-laptop-kmod: install module certificate during module installation
+Date: Mon, 26 Oct 2026 19:51:10 +0000
+Message-ID: <579326.c6425812327@nixpkgs.nixlore.dev>
+In-Reply-To: <579326@nixpkgs.nixlore.dev>
+References: <579326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579332#issuecomment-6425703182
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579326#issuecomment-6425812327
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+hi! this is already fixed on latest master. it was fixed by #575818, with the switch to the generic `modules_install` machinery which handles this correctly.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 579332`
-Commit: [`159e7345cbabbb4fb0411e4af396fa924772ef7b`](https://github.com/NixOS/nixpkgs/commit/159e7345cbabbb4fb0411e4af396fa924772ef7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/159e7345cbabbb4fb0411e4af396fa924772ef7b..pull/579332/head))
-Merge: [`79ad1dfa52350475adc58281f16cb16872b35b95`](https://github.com/NixOS/nixpkgs/commit/79ad1dfa52350475adc58281f16cb16872b35b95)
-
-Triggered by @drupol (252042)
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/40388770204/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.selectolax
-- python314Packages.selectolax
-- python314Packages.mkdocs-glightbox
-- python313Packages.mkdocs-glightbox
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.selectolax
-- python314Packages.selectolax
-- python313Packages.mkdocs-glightbox
-- python314Packages.mkdocs-glightbox
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.mkdocs-glightbox
-- python313Packages.selectolax
-- python314Packages.mkdocs-glightbox
-- python314Packages.selectolax
+```console
+$ nix-build -A linuxPackages_latest.framework-laptop-kmod.all
+/nix/store/nmpzbm30rc9h5bznwbw00d23gs9scwk0-framework-laptop-kmod-0-unstable-2024-09-15
+$ tree /nix/store/nmpzbm30rc9h5bznwbw00d23gs9scwk0-framework-laptop-kmod-0-unstable-2024-09-15
+/nix/store/nmpzbm30rc9h5bznwbw00d23gs9scwk0-framework-laptop-kmod-0-unstable-2024-09-15
+└── lib
+    └── modules
+        └── 7.3.0
+            └── extra
+                ├── framework_laptop.ko.cer
+                └── framework_laptop.ko.xz
+````
