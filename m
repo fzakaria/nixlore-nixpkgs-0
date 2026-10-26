@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
-Date: Mon, 26 Oct 2026 16:40:27 +0000
-Message-ID: <578539.rc4379900318@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 17:00:29 +0000
+Message-ID: <578539.rc4380112345@nixpkgs.nixlore.dev>
 In-Reply-To: <578539.rc4372324420@nixpkgs.nixlore.dev>
 References: <578539@nixpkgs.nixlore.dev> <578539.rc4372324420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4379900318
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4380112345
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_physical_memory.hpp \
 > +      --replace-fail 'return put(ipc_handle, Ctx);' 'return ipc::physical_memory::put(ipc_handle, Ctx);'
 
-https://github.com/intel/llvm/pull/23628
+Thanks! Could you please include a comment with that link?
