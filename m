@@ -1,38 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Isabelle: Fix Darwin build without Rosetta and cleanup
-Date: Mon, 26 Oct 2026 01:50:03 +0000
-Message-ID: <578078.c6406440156@nixpkgs.nixlore.dev>
-In-Reply-To: <578078@nixpkgs.nixlore.dev>
-References: <578078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.23.4b
+Date: Mon, 26 Oct 2026 02:56:47 +0000
+Message-ID: <578360.c6407198257@nixpkgs.nixlore.dev>
+In-Reply-To: <578360@nixpkgs.nixlore.dev>
+References: <578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578078#issuecomment-6406440156
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360#issuecomment-6407198257
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578078`
-Commit: `c795c2172b5e4db29af2fae452d51f89a62b2e9f`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- isabelle
-- tlaps
-- isabelle-components.isabelle-linter
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- isabelle
-- tlaps
-- isabelle-components.isabelle-linter
+@81reap if I'm not mistaken, you are not a nixpkgs comitter?
