@@ -1,51 +1,94 @@
-From: "jonasfa" <jonasfa@users.noreply.github.com>
+From: "Jonas de Faria Alves" <jonasfa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-cli: add passthru.updateScript
-Date: Mon, 26 Oct 2026 20:11:18 +0000
-Message-ID: <579374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-cli: add passthru.updateScript
+Date: Mon, 26 Oct 2026 20:11:19 +0000
+Message-ID: <579374.patch.5cb726f7aecb@nixpkgs.nixlore.dev>
+In-Reply-To: <579374@nixpkgs.nixlore.dev>
+References: <579374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579374/commits/5cb726f7aecb367cbe4b4eb7c32c9d2ce977c189
 X-GitHub-Login: jonasfa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`android-cli` is currently 5 months and 9 releases outdated. This PR adds an update script so that new releases are picked up automatically.
-
-Tested on macOS with: `nix-shell maintainers/scripts/update.nix --argstr package android-cli`.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579374
-base-commit: 632ca403361419ef1244012531f8d2608f29850b
+ pkgs/by-name/an/android-cli/package.nix | 34 +++++++++++++++----------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/an/android-cli/package.nix b/pkgs/by-name/an/android-cli/package.nix
+index 95dd81c5cea8..985e14224784 100644
+--- a/pkgs/by-name/an/android-cli/package.nix
++++ b/pkgs/by-name/an/android-cli/package.nix
+@@ -5,38 +5,33 @@
+   autoPatchelfHook,
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
++  writeScript,
+ }:
+ 
+ let
+   version = "1.0.15498356";
+   platformData = {
+-    x86_64-linux = {
++    x86_64-linux = fetchurl {
+       url = "https://dl.google.com/android/cli/${version}/linux_x86_64/android-cli";
+       hash = "sha256-TmwLwLKqnMCxWwtX8m50KflmisfeG3PjZsBs7z9vccU=";
+     };
+-    aarch64-darwin = {
++    aarch64-darwin = fetchurl {
+       url = "https://dl.google.com/android/cli/${version}/darwin_arm64/android-cli";
+       hash = "sha256-E3PC0Ivf6MoYRQu56dSD/49LI8DJZhXL27/o6daH0Sg=";
+     };
+   };
+ 
+-  systemData =
+-    platformData.${stdenv.hostPlatform.system}
+-      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "android-cli";
+   inherit version;
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  src = fetchurl {
+-    name = "android-cli";
+-    url = systemData.url;
+-    hash = systemData.hash;
+-  };
++  src =
++    platformData.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   dontUnpack = true;
+ 
+@@ -62,6 +57,19 @@ stdenv.mkDerivation {
+ 
+   versionCheckKeepEnvironment = [ "HOME" ];
+ 
++  passthru = {
++    inherit platformData;
++    updateScript = writeScript "updater" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl gnugrep coreutils common-updater-scripts
++      set -eu -o pipefail
++      latestVersion="$(curl -sS https://developer.android.com/tools/agents/android-cli/release-notes.md.txt | grep -E "^## Version" | head -n1 | cut -d' ' -f3 | cut -d- -f3-)"
++      for platform in ${toString finalAttrs.meta.platforms}; do
++        update-source-version android-cli "$latestVersion" --ignore-same-version --source-key=passthru.platformData.$platform
++      done
++    '';
++  };
++
+   meta = with lib; {
+     description = "Android Command-Line Tool (CLI) by Google";
+     homepage = "https://developer.android.com/tools/agents/android-cli";
+@@ -75,4 +83,4 @@ stdenv.mkDerivation {
+     ];
+     mainProgram = "android";
+   };
+-}
++})
