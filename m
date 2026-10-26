@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-graph: 0.1.2 -> 0.1.3
-Date: Mon, 26 Oct 2026 21:01:17 +0000
-Message-ID: <579369.merged.1793048477@nixpkgs.nixlore.dev>
-In-Reply-To: <579369@nixpkgs.nixlore.dev>
-References: <579369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gram: use `gitMinimal` in place of `git`, reorganise attributes
+Date: Mon, 26 Oct 2026 21:02:04 +0000
+Message-ID: <579367.rc4382434286@nixpkgs.nixlore.dev>
+In-Reply-To: <579367.rc4382226193@nixpkgs.nixlore.dev>
+References: <579367@nixpkgs.nixlore.dev> <579367.rc4382226193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579369
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579367#discussion_r4382434286
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4329302913a777f091ae31a8e3136f00edccd077.
+> diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
+> @@ -128,7 +127,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>      mkdir -p $out/Applications $out/bin
+>      # Gram expects git next to its own binary
+> -    ln -s ${lib.getExe git} $app_path/Contents/MacOS/git
+> +    ln -s ${lib.getExe gitMinimal} $app_path/Contents/MacOS/git
+
+Leave it open for now, I'll have a closer look tomorrow how the keychain mechanism actually works 🤔
