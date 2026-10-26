@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awacs: 2.6.0 -> 2.6.1
-Date: Mon, 26 Oct 2026 19:36:29 +0000
-Message-ID: <578552.merged.1793043389@nixpkgs.nixlore.dev>
-In-Reply-To: <578552@nixpkgs.nixlore.dev>
-References: <578552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.6 -> 2.11.7
+Date: Mon, 26 Oct 2026 19:38:38 +0000
+Message-ID: <578482.merged.1793043518@nixpkgs.nixlore.dev>
+In-Reply-To: <578482@nixpkgs.nixlore.dev>
+References: <578482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578482
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a3568c863420a23cb6b8816a0282ba96333b714.
+Merged into master as fe7f3d05688df151839a898c2ae2fcc5956d0f14.
