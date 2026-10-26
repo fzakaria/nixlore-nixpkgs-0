@@ -1,40 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/41] feedgnuplot: enable strictDeps
-Date: Mon, 26 Oct 2026 11:58:45 +0000
-Message-ID: <579193.patch.8130a585af0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/41] feedgnuplot: add versionCheckHook
+Date: Mon, 26 Oct 2026 11:58:46 +0000
+Message-ID: <579193.patch.352a576bb04c@nixpkgs.nixlore.dev>
 In-Reply-To: <579193@nixpkgs.nixlore.dev>
 References: <579193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/8130a585af0ad80da2dc425a4cc18d1434fadfd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579193/commits/352a576bb04ca727dc29f5da540f0c09558f16bf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/feedgnuplot/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/fe/feedgnuplot/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/fe/feedgnuplot/package.nix b/pkgs/by-name/fe/feedgnuplot/package.nix
-index 416a4fd61fd7..890c41098d9c 100644
+index 890c41098d9c..4d7ed06a7500 100644
 --- a/pkgs/by-name/fe/feedgnuplot/package.nix
 +++ b/pkgs/by-name/fe/feedgnuplot/package.nix
-@@ -45,6 +45,8 @@ perlPackages.buildPerlPackage rec {
-     StringShellQuote
-   ]);
+@@ -9,6 +9,7 @@
+   perlPackages,
+   stdenv,
+   installShellFiles,
++  versionCheckHook,
+ }:
  
-+  strictDeps = true;
+ let
+@@ -66,6 +67,9 @@ perlPackages.buildPerlPackage rec {
+     installShellCompletion --zsh completions/zsh/_feedgnuplot
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-   # Fontconfig error: Cannot load default config file
-   env.FONTCONFIG_FILE = fontsConf;
- 
-@@ -57,7 +59,7 @@ perlPackages.buildPerlPackage rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/feedgnuplot \
--        --prefix "PATH" ":" "$PATH" \
-+        --prefix "PATH" ":" "$HOST_PATH" \
-         --prefix "PERL5LIB" ":" "$PERL5LIB"
- 
-     installShellCompletion --bash --name feedgnuplot.bash completions/bash/feedgnuplot
+   meta = {
+     description = "General purpose pipe-oriented plotting tool";
+     homepage = "https://github.com/dkogan/feedgnuplot/";
