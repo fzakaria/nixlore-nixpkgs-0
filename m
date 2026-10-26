@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart_0_16.spam-filter: 3.0.2 -> 3.0.3
-Date: Mon, 26 Oct 2026 17:55:00 +0000
-Message-ID: <579317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart_0_16.spam-filter: 3.0.2 -> 3.0.3
+Date: Mon, 26 Oct 2026 17:55:01 +0000
+Message-ID: <579317.patch.8669ec20a80d@nixpkgs.nixlore.dev>
+In-Reply-To: <579317@nixpkgs.nixlore.dev>
+References: <579317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579317/commits/8669ec20a80d4ed4de6d67bbf3c0ce940c7f7f16
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 * diff: https://github.com/stalwartlabs/spam-filter/compare/v3.0.2...v3.0.3
 * changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.3
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579317
-base-commit: 4e1edb9d763e69037315c6e17b52b61d5b9d4a91
+ pkgs/by-name/st/stalwart_0_16/spam-filter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stalwart_0_16/spam-filter.nix b/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
+index dd0ac516bde7..371720e0c9d2 100644
+--- a/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
++++ b/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "spam-filter";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "stalwartlabs";
+     repo = "spam-filter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dMHfVzSTP/J+ohBIOIXZ3eKPVK+gnLZ0ifq5/u2EBFE=";
++    hash = "sha256-guNyl8SpdCT2gM+kA0vqN/JIUCqD7T1yPtbzUh6n37w=";
+   };
+ 
+   __structuredAttrs = true;
