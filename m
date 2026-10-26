@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: October 2026 SDK channel updates (8.0, 9.0, 10.0, 11.0)
-Date: Mon, 26 Oct 2026 18:44:14 +0000
-Message-ID: <574338.c6424459629@nixpkgs.nixlore.dev>
-In-Reply-To: <574338@nixpkgs.nixlore.dev>
-References: <574338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
+Date: Mon, 26 Oct 2026 19:49:50 +0000
+Message-ID: <574538.c6425786470@nixpkgs.nixlore.dev>
+In-Reply-To: <574538@nixpkgs.nixlore.dev>
+References: <574538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574338#issuecomment-6424459629
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574538#issuecomment-6425786470
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a new PR with the latest updates, and I'm running nixpkgs-review on it: #579239.  I'm happy to go with either one.
+Forgejo 17.0.1 has just been released with the fix for this! 
+
+https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.1
