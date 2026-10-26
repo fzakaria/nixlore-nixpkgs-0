@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnote: 0.16.0 -> 0.17.0
-Date: Mon, 26 Oct 2026 19:12:28 +0000
-Message-ID: <578617.r5657617701@nixpkgs.nixlore.dev>
-In-Reply-To: <578617@nixpkgs.nixlore.dev>
-References: <578617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.54.1 -> 1.55.0
+Date: Mon, 26 Oct 2026 19:13:23 +0000
+Message-ID: <578618.r5657633317@nixpkgs.nixlore.dev>
+In-Reply-To: <578618@nixpkgs.nixlore.dev>
+References: <578618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578617#pullrequestreview-5657617701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578618#pullrequestreview-5657633317
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
