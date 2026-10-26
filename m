@@ -1,17 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.datadog_trace: 1.26.0 -> 1.26.2
-Date: Mon, 26 Oct 2026 09:36:36 +0000
-Message-ID: <579114.r5649950431@nixpkgs.nixlore.dev>
-In-Reply-To: <579114@nixpkgs.nixlore.dev>
-References: <579114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxguitar: 2.0.1 -> 2.1.1
+Date: Mon, 26 Oct 2026 09:36:38 +0000
+Message-ID: <579150.c6412808033@nixpkgs.nixlore.dev>
+In-Reply-To: <579150@nixpkgs.nixlore.dev>
+References: <579150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579114#pullrequestreview-5649950431
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579150#issuecomment-6412808033
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579150`
+Commit: `ab79e161252a677ef7fd402d8e57c8185b1be493`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tuxguitar
