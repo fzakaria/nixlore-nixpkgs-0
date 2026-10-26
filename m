@@ -1,45 +1,76 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvc5: make the JDK conditional on javaBindings
-Date: Mon, 26 Oct 2026 00:28:58 +0000
-Message-ID: <579032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cvc5: make the JDK conditional on javaBindings
+Date: Mon, 26 Oct 2026 00:28:59 +0000
+Message-ID: <579032.patch.8a4ceb0f1aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <579032@nixpkgs.nixlore.dev>
+References: <579032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579032/commits/8a4ceb0f1aaf6f9f8927b2f3f0f41dbe4aff9c1b
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cvc5 had `jdk` in `buildInputs` unconditionally, but only uses it when `BUILD_BINDINGS_JAVA` is on. That option defaults to off and nixpkgs never set it, so every cvc5 build depended on a JDK it didn't use.
+cvc5 uses a JDK only when its BUILD_BINDINGS_JAVA option is on, and that
+option is off by default. The unconditional jdk input therefore added a
+JDK to every cvc5 build without building any Java bindings. Without it,
+the x86_64-linux build closure of cvc5 shrinks from 1728 to 894
+derivations, and cvc5 itself no longer rebuilds when the JDK changes.
 
-This adds `javaBindings ? false` and puts the JDK in `nativeBuildInputs` only when it is set. `jdk` stays a plain argument: `callPackage` always supplies it, and Nix does not evaluate it unless `javaBindings` is set, so it needs no `null` default or assert. `javac` and `java` run at build time. The JDK's setup hook also exports `JAVA_HOME` from whichever input list holds it, so the JDK has to be one the build machine can run. The bindings keep cvc5's install layout, with the jar in `share/java` and `libcvc5jni.so` in `lib`, because the installed `cvc5JavaTargets.cmake` finds the jar by a relative path.
+Add a javaBindings argument (default false). jdk stays an ordinary
+argument: callPackage always supplies it, and it is only evaluated when
+javaBindings is set. When it is set, jdk goes into nativeBuildInputs.
+javac, jar and java run on the build platform, and the JDK's setup hook
+exports JAVA_HOME, which CMake's FindJava uses as a search hint, so it
+must name a JDK that the build machine can run. A JDK in buildInputs
+would set JAVA_HOME as well, to a host JDK when cross-compiling.
+libcvc5jni only includes the JNI headers and links no JDK library.
 
-Tested on x86_64-linux:
-- Default: `make check` passes 4349 of 4349, and the derivation and output reference no JDK. The build closure goes from 1728 derivations to 894.
-- `javaBindings = true`: 4356 of 4356 pass; the extra 7 are the Java API tests.
-- Dependents: `isabelle.cvc5`, `sbv`, `crackNum`, `grisette`, `linearEqSolver` and `key` all build.
-- `isabelle` fails the same way on master: its bundled z3 segfaults in `HOL-SMT_Examples`. That is unrelated to this PR.
+The bindings install in cvc5's own layout: the jar in share/java and
+libcvc5jni in lib, next to the CMake export that refers to the jar by a
+relative path.
 
-Rebuilds: 9 Linux packages. aarch64 and Darwin were evaluated but not built. Static Java bindings are untested. #567785 touches the same file.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Follows the [automation/AI policy].
-- [ ] Fits [CONTRIBUTING.md].
-
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-
-Prepared with Claude Code (Claude Opus 5.5).
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579032
-base-commit: 45a8004dff5c9d8f2fd761f719187fc07c4e7913
+ pkgs/by-name/cv/cvc5/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
+index 5004a64f731b..8c3ad6b6c444 100644
+--- a/pkgs/by-name/cv/cvc5/package.nix
++++ b/pkgs/by-name/cv/cvc5/package.nix
+@@ -14,6 +14,8 @@
+   boost,
+   jdk,
+   libpoly,
++
++  javaBindings ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,14 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
+         tomli
+       ]
+     ))
+-  ];
++  ]
++  ++ lib.optionals javaBindings [ jdk ];
+   buildInputs = [
+     cadical'.dev
+     symfpu
+     gmp
+     gtest
+     boost
+-    jdk
+     libpoly
+   ];
+ 
+@@ -60,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=1"
+     "-DUSE_POLY=ON"
++    (lib.cmakeBool "BUILD_BINDINGS_JAVA" javaBindings)
+   ];
+ 
+   doCheck = true;
