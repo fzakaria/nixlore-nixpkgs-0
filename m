@@ -1,51 +1,43 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustc: use real directories in the fastCross
-Date: Mon, 26 Oct 2026 13:30:33 +0000
-Message-ID: <579217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustc: use real directories in the fastCross
+Date: Mon, 26 Oct 2026 13:30:34 +0000
+Message-ID: <579217.patch.66bd9d7d77b0@nixpkgs.nixlore.dev>
+In-Reply-To: <579217@nixpkgs.nixlore.dev>
+References: <579217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579217/commits/66bd9d7d77b0e55a5af50555d96be5cca0e1ec8f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to : https://github.com/NixOS/nixpkgs/pull/562139
-
-You can validate with : `nix build --impure --expr '(import ./. {}).pkgsCross.riscv64.rustc' -o rustc-rv -L`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579217
-base-commit: ef3a50441b423a7fe10bcd2fb195fab67c69b964
+ pkgs/development/compilers/rust/rustc.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 9bfca82c9eee..3a4f9ba1f06c 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -315,8 +315,18 @@ stdenv.mkDerivation (finalAttrs: {
+         mkdir -v $doc $man
+         ln -s ${rustc.unwrapped}/{bin,libexec} $out
+         rm -rf -v $out/lib/rustlib/{manifest-rust-std-,}${stdenv.hostPlatform.rust.rustcTargetSpec}
+-        ln -s ${rustc.unwrapped}/lib/rustlib/{manifest-rust-std-,}${stdenv.hostPlatform.rust.rustcTargetSpec} $out/lib/rustlib/
+-        ln -s ${rustc.unwrapped}/lib/rustlib/etc $out/lib/rustlib/
++        ln -s ${rustc.unwrapped}/lib/rustlib/manifest-rust-std-${stdenv.hostPlatform.rust.rustcTargetSpec} $out/lib/rustlib/
++        # Only the manifest files, not whole dirs: used as stage0, the rustc-dev
++        # crates would clash, and bootstrap can't copy directory symlinks.
++        grep -h '^file:${rustc.unwrapped}/lib/rustlib/${stdenv.hostPlatform.rust.rustcTargetSpec}/' \
++          ${rustc.unwrapped}/lib/rustlib/manifest-{rustc,rust-std-${stdenv.hostPlatform.rust.rustcTargetSpec}} \
++          | while read -r f; do
++              f=''${f#file:${rustc.unwrapped}/}
++              mkdir -p $out/$(dirname $f)
++              ln -s ${rustc.unwrapped}/$f $out/$f
++            done
++        mkdir -p $out/lib/rustlib/etc
++        lndir ${rustc.unwrapped}/lib/rustlib/etc $out/lib/rustlib/etc
+         echo rust-std-${stdenv.hostPlatform.rust.rustcTargetSpec} >> $out/lib/rustlib/components
+         lndir ${rustc.doc} $doc
+         lndir ${rustc.man} $man
