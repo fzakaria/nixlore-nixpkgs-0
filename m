@@ -1,17 +1,34 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
-Date: Mon, 26 Oct 2026 13:16:26 +0000
-Message-ID: <578908.c6416939996@nixpkgs.nixlore.dev>
-In-Reply-To: <578908@nixpkgs.nixlore.dev>
-References: <578908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-clean-all: 0.6.5 -> 0.6.6
+Date: Mon, 26 Oct 2026 13:41:31 +0000
+Message-ID: <578852.c6417468049@nixpkgs.nixlore.dev>
+In-Reply-To: <578852@nixpkgs.nixlore.dev>
+References: <578852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#issuecomment-6416939996
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578852#issuecomment-6417468049
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up making a similar fix when getting intel-llvm working (#578539), but another required fix ended up being this: https://github.com/Skyb0rg007/nixpkgs/commit/ab8f1077efcf2bf5a2cf003707dc450bbb13274b
+## `nixpkgs-review` result
 
-Turns out the tests all write to the same file, so running them in parallel is a race condition. Probably should be fixed upstream but my linked commit is at least a workaround for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578852`
+Commit: `9304b48b84fcc6273a14a90c8b4e8a2fee8674a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-clean-all
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-clean-all
