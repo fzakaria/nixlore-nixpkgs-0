@@ -1,17 +1,15 @@
-From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noxdir: 1.2.2 -> 1.2.3
-Date: Mon, 26 Oct 2026 18:40:01 +0000
-Message-ID: <579051.r5657213585@nixpkgs.nixlore.dev>
-In-Reply-To: <579051@nixpkgs.nixlore.dev>
-References: <579051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.multipart: 2.0.0 -> 2.0.1
+Date: Mon, 26 Oct 2026 18:44:24 +0000
+Message-ID: <578914.merged.1793040264@nixpkgs.nixlore.dev>
+In-Reply-To: <578914@nixpkgs.nixlore.dev>
+References: <578914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579051#pullrequestreview-5657213585
-X-GitHub-Login: ruiiiijiiiiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578914
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ruiiiijiiiiang <ruiiiijiiiiang@users.noreply.github.com>
+Merged into staging as 6786c3d993671f50b338f14dad9270dd9d771b99.
