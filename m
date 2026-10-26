@@ -1,27 +1,24 @@
-From: "sreedevk" <sreedevk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxinator: 3.4.1 -> 3.4.2
-Date: Mon, 26 Oct 2026 19:00:50 +0000
-Message-ID: <579346.c6424794489@nixpkgs.nixlore.dev>
-In-Reply-To: <579346@nixpkgs.nixlore.dev>
-References: <579346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] romm: 5.2.0 -> 5.4.1
+Date: Mon, 26 Oct 2026 19:01:51 +0000
+Message-ID: <579349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579346#issuecomment-6424794489
-X-GitHub-Login: sreedevk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #572931.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 579346`
-Commit: `da20fc52b1c346963f4a202abfa129193cd251b8`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tmuxinator
+GitHub: https://github.com/NixOS/nixpkgs/pull/579349
+base-commit: 7c34fae242c2579d20d810ab6f7d187a360605e1
