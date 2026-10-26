@@ -1,19 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
-Date: Mon, 26 Oct 2026 18:15:27 +0000
-Message-ID: <575985.r5656830425@nixpkgs.nixlore.dev>
-In-Reply-To: <575985@nixpkgs.nixlore.dev>
-References: <575985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: fix name
+Date: Mon, 26 Oct 2026 18:29:31 +0000
+Message-ID: <575686.c6424151869@nixpkgs.nixlore.dev>
+In-Reply-To: <575686@nixpkgs.nixlore.dev>
+References: <575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#pullrequestreview-5656830425
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575686#issuecomment-6424151869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some nits, I think we're pretty close though!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
---edit--
-
-Also there's merge conflict!
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3447
