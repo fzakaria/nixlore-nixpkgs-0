@@ -1,33 +1,19 @@
 From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mhabit: fix missing libicui18n.so from native_natural_sort
-Date: Mon, 26 Oct 2026 18:36:33 +0000
-Message-ID: <558471.rc4381057443@nixpkgs.nixlore.dev>
-In-Reply-To: <558471.patch.1e86aea18462@nixpkgs.nixlore.dev>
-References: <558471@nixpkgs.nixlore.dev> <558471.patch.1e86aea18462@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 19:00:22 +0000
+Message-ID: <558471.r5657091267@nixpkgs.nixlore.dev>
+In-Reply-To: <558471@nixpkgs.nixlore.dev>
+References: <558471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558471#discussion_r4381057443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558471#pullrequestreview-5657091267
 X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/native_natural_sort/default.nix b/pkgs/development/compilers/dart/package-source-builders/native_natural_sort/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    }
-> +
-> +    preFixupHooks+=(nativeNaturalSortIcuHook)
-> +  '';
-> +
-> +  postPatch = ''
-> +    substituteInPlace lib/src/linux/collation_ffi.dart \
-> +      --replace-fail '@icuLib@' '${lib.getLib icu}/lib'
+Changes requested.
 
-You can simplify the patch with something like this:
+Thank you for fixing this!
 
-```suggestion
-    substituteInPlace lib/src/linux/collation_ffi.dart \
-      --replace-fail "'/app/lib', // Flatpak runtime layout" "'/app/lib', '${icu}/lib',"
-```
-This way you do the replacement in one step without a separate patch file.
+Just some details: could you rename the commit message to something like `dart.native_natural_sort: init`? The PR adds a builder that every Flutter app which uses this package picks up, not only mhabit. That matches the commit messages of other builders (4349f1b9a90c3f37f46f27494bec4f2988b24c6e or f65562809dc0e9dee74d45404a0317b359f5213c).
