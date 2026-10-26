@@ -1,26 +1,49 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "grindhold" <grindhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-npu-driver: fix validation driver discovery
+Subject: [PATCH 0/3] limesurvey: 6.15.14+250924 -> 7.7.0+261020
 Date: Mon, 26 Oct 2026 17:35:05 +0000
-Message-ID: <579299.rc4380446511@nixpkgs.nixlore.dev>
-In-Reply-To: <579299.rc4380062361@nixpkgs.nixlore.dev>
-References: <579299@nixpkgs.nixlore.dev> <579299.rc4380062361@nixpkgs.nixlore.dev>
+Message-ID: <579310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579299#discussion_r4380446511
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579310
+X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-> @@ -73,6 +75,12 @@ stdenv.mkDerivation rec {
->      cmake --install . --component fw-npu
->    '';
->  
-> +  postFixup = ''
-> +    for binary in "$validation"/bin/*; do
-> +      wrapProgram "$binary" --prefix LD_LIBRARY_PATH : "$out/lib"
+Updated Limesurvey to latest tagged release,
+Testinstalled on x86_64 and confirmed the module is still able to run the software without errors on a fresh install.
 
-I guess when user have multiple npu drivers installed, they have to specify the LD_LIBRARY_PATH for their binaries.
 
-libze_loader.so picks the one from /run/opengl-driver/lib by default.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579310
+base-commit: b9dca90ef10c643257e003adbb377d588039ac1e
