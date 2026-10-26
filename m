@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [26.05] opentelemetry-cpp: fix cross
-Date: Mon, 26 Oct 2026 16:17:25 +0000
-Message-ID: <579292.closed.1793031445@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 16:17:27 +0000
+Message-ID: <579292.reopened.1793031447@nixpkgs.nixlore.dev>
 In-Reply-To: <579292@nixpkgs.nixlore.dev>
 References: <579292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
