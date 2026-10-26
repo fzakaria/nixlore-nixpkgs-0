@@ -1,17 +1,17 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "dcunited001" <dcunited001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
-Date: Mon, 26 Oct 2026 15:59:24 +0000
-Message-ID: <575873.c6420673581@nixpkgs.nixlore.dev>
-In-Reply-To: <575873@nixpkgs.nixlore.dev>
-References: <575873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hiprt: fix build failure
+Date: Mon, 26 Oct 2026 16:02:16 +0000
+Message-ID: <576039.c6420739739@nixpkgs.nixlore.dev>
+In-Reply-To: <576039@nixpkgs.nixlore.dev>
+References: <576039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575873#issuecomment-6420673581
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576039#issuecomment-6420739739
+X-GitHub-Login: dcunited001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree on backporting this PR!
+> You can also have a look at have a look at https://github.com/NixOS/nixpkgs/issues/563157. I noticed the hiprt failure doing work there.
 
-Given that v2.7.0 has breaking changes, and that the 27.11 is soon, I'm not that confiant on backporting 2.7.0 though.
+Thanks, I'll take a look
