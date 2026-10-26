@@ -1,27 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deploy-rs: 0-unstable-2026-10-07 -> 1.0.0
-Date: Mon, 26 Oct 2026 14:25:07 +0000
-Message-ID: <576310.c6418464261@nixpkgs.nixlore.dev>
-In-Reply-To: <576310@nixpkgs.nixlore.dev>
-References: <576310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nco: move env variable into env
+Date: Mon, 26 Oct 2026 14:36:37 +0000
+Message-ID: <576315.r5653732972@nixpkgs.nixlore.dev>
+In-Reply-To: <576315@nixpkgs.nixlore.dev>
+References: <576315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576310#issuecomment-6418464261
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576315#pullrequestreview-5653732972
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This shouldn't change anything AFAIK.  The (Nix) output hash is the same either way, and so are the resulting executables.
 
-Command: `nixpkgs-review pr 576310`
-Commit: `d3b1e49693679a75533d402f4e07e6aa4e22420f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deploy-rs
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
