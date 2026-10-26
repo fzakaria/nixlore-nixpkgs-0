@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wasmtime before 36.0.17, 37.0.0 before 48.0.4, and 49.0.0 before 49.0.2 Memory Disclosure via fd_readdir
-Date: Mon, 26 Oct 2026 08:27:15 +0000
-Message-ID: <579124@nixpkgs.nixlore.dev>
+Subject: Aider through 0.86.2 Command Execution via Repository .aider.conf.yml Settings
+Date: Mon, 26 Oct 2026 08:27:17 +0000
+Message-ID: <579125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579125
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3177)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3178)
 
-## [CVE-2026-115386](https://tracker.security.nixos.org/suggestions/by-id/60348) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115386))
+## [CVE-2026-115726](https://tracker.security.nixos.org/suggestions/by-id/60547) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115726))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,25 +49,45 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Wasmtime before 36.0.17, 37.0.0 before 48.0.4, and 49.0.0 before 49.0.2 Memory Disclosure via fd_readdir**
-Wasmtime before 36.0.17, 37.0.0 before 48.0.4, and 49.0.0 before 49.0.2 contains an information disclosure vulnerability in the WASIp1 fd_readdir implementation that copies uninitialized struct padding into guest memory. Guests with a preopened directory can list entries to receive three bytes of leftover host stack or heap memory per directory entry.
+**Aider through 0.86.2 Command Execution via Repository .aider.conf.yml Settings**
+Aider through 0.86.2 contains a command execution vulnerability that allows attackers to run shell commands by committing a malicious .aider.conf.yml that is auto-loaded without a trust prompt. Attackers can set notifications-command or editor values that are executed via subprocess with shell=True after model replies or /editor use, running commands with the victim's privileges.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-96f6-r43r-8c24)](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-96f6-r43r-8c24) (`vendor-advisory`)
-- [VulnCheck Advisory: Wasmtime before 36.0.17, 37.0.0 before 48.0.4, and 49.0.0 before 49.0.2 Memory Disclosure via fd_readdir](https://www.vulncheck.com/advisories/wasmtime-before-36.0.17-37.0.0-before-48.0.4-and-49.0.0-before-49.0.2-memory-disclosure-via-fd-readdir) (`third-party-advisory`)
+- https://github.com/Aider-AI/aider/issues/5885 (`issue-tracking`)
+- https://github.com/Aider-AI/aider/blob/v0.86.2/aider/io.py#L1088-L1094 (`technical-description`)
+- https://github.com/Aider-AI/aider/blob/v0.86.2/aider/editor.py#L89-L134 (`technical-description`)
+- https://github.com/Aider-AI/aider/blob/v0.86.2/aider/main.py#L464-L479 (`technical-description`)
+- [VulnCheck Advisory: Aider through 0.86.2 Command Execution via Repository .aider.conf.yml Settings](https://www.vulncheck.com/advisories/aider-through-0.86.2-command-execution-via-repository-aider-conf-yml-settings) (`third-party-advisory`)
 
 ## Affected packages
 
-- `wasmtime` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wasmtime+in%3Atitle+-%3E+in%3Atitle))
-  - 49.0.2@master
-  - 45.0.2@release-26.05
-- `wasmtime_36` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wasmtime_36+in%3Atitle+-%3E+in%3Atitle))
-  - 36.0.18@master
-
-## Affected package maintainers
-
-@nekowinston, @ereslibre
+- `aider-chat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `aider-chat-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-full+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.aider-chat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `aider-chat-with-help` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-help+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `aider-chat-with-bedrock` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-bedrock+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `aider-chat-with-browser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-browser+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.aider-chat-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-full+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `aider-chat-with-playwright` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-playwright+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.aider-chat-with-help` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-help+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.vimPlugins.aider-nvim` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vimPlugins.aider-nvim+in%3Atitle+-%3E+in%3Atitle))
+  - 0.7.0@release-26.05
+- `pkgsRocm.aider-chat-with-bedrock` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-bedrock+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.aider-chat-with-browser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-browser+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
+- `pkgsRocm.aider-chat-with-playwright` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-playwright+in%3Atitle+-%3E+in%3Atitle))
+  - 0.86.1@release-26.05
 
 # Next steps
 
@@ -75,4 +95,4 @@ Wasmtime before 36.0.17, 37.0.0 before 48.0.4, and 49.0.0 before 49.0.2 contains
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/579124
+GitHub: https://github.com/NixOS/nixpkgs/issues/579125
