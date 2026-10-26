@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocm-cli: 0.52.0 -> 0.53.0
-Date: Mon, 26 Oct 2026 00:07:36 +0000
-Message-ID: <579027.patch.e30a657acc55@nixpkgs.nixlore.dev>
-In-Reply-To: <579027@nixpkgs.nixlore.dev>
-References: <579027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcraft: 0.8.0 -> 0.17.0
+Date: Mon, 26 Oct 2026 00:08:00 +0000
+Message-ID: <578942.c6405284177@nixpkgs.nixlore.dev>
+In-Reply-To: <578942@nixpkgs.nixlore.dev>
+References: <578942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579027/commits/e30a657acc558db232fdd0ee36c21643046ee6ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578942#issuecomment-6405284177
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocm-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/ocm-cli/package.nix b/pkgs/by-name/oc/ocm-cli/package.nix
-index 5d30ae6941d4..d41bd5d9e4f0 100644
---- a/pkgs/by-name/oc/ocm-cli/package.nix
-+++ b/pkgs/by-name/oc/ocm-cli/package.nix
-@@ -10,16 +10,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "ocm-cli";
--  version = "0.52.0";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-component-model";
-     repo = "ocm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cZxRMYXa40I5yS3dPdY10PoQeWSbnEpJgTGNG1mUBRE=";
-+    hash = "sha256-BJ1tbAM/+78sx/ihJ4T8C8eNEQBtm53uZ6TTYxMcJD4=";
-   };
- 
--  vendorHash = "sha256-uomRE3RQ5wf2HxfGihTvt6RWzQD9/UTyuE0Jhj+o2MQ=";
-+  vendorHash = "sha256-+rAOvHUq/E8d38iSce/9yW8esKD4Q/4EZ33+3JW9YcM=";
- 
-   subPackages = [
-     "cmds/ocm"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 578942`
+Commit: [`4540a8bf8b2588ae914cd7239d89fef32b9c81b9`](https://github.com/NixOS/nixpkgs/commit/4540a8bf8b2588ae914cd7239d89fef32b9c81b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4540a8bf8b2588ae914cd7239d89fef32b9c81b9..pull/578942/head))
+Merge: [`214e23befaaa193cc956647230b875650e5c996c`](https://github.com/NixOS/nixpkgs/commit/214e23befaaa193cc956647230b875650e5c996c)
+
+Triggered by @sophronesis (13190573)
+Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/40245170936/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gridcraft
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gridcraft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gridcraft
