@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifsicle: 1.96 -> 1.98
-Date: Sun, 25 Oct 2026 20:56:13 +0000
-Message-ID: <573432.merged.1792961773@nixpkgs.nixlore.dev>
-In-Reply-To: <573432@nixpkgs.nixlore.dev>
-References: <573432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: preserve permissions of unpacked ASAR files
+Date: Mon, 26 Oct 2026 01:30:25 +0000
+Message-ID: <573515.rc4373297919@nixpkgs.nixlore.dev>
+In-Reply-To: <573515.rc4360282674@nixpkgs.nixlore.dev>
+References: <573515@nixpkgs.nixlore.dev> <573515.rc4360282674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573432
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573515#discussion_r4373297919
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1cb8f034d16b1bdc4eca2a3c1e6ee932f9b0fb.
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -414,6 +414,11 @@ stdenv.mkDerivation (
+>            packed="resources/app/node_modules.asar"
+>            unpacked="resources/app/node_modules"
+>            asar extract "$packed" "$unpacked"
+> +          # ASAR extraction does not preserve executable permissions for unpacked files.
+
+Applied this in new pushed commit.
