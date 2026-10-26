@@ -1,63 +1,42 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "Ross Carter" <rcarter@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-paramiko: 5.0.0.20261006 -> 5.0.0.20261021
+Subject: [PATCH 1/1] cudnn: fix cross compilation
 Date: Mon, 26 Oct 2026 19:40:10 +0000
-Message-ID: <579329.c6425592875@nixpkgs.nixlore.dev>
-In-Reply-To: <579329@nixpkgs.nixlore.dev>
-References: <579329@nixpkgs.nixlore.dev>
+Message-ID: <579360.patch.9033bb558569@nixpkgs.nixlore.dev>
+In-Reply-To: <579360@nixpkgs.nixlore.dev>
+References: <579360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579329#issuecomment-6425592875
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579360/commits/9033bb5585693940778657c04e273a18e74fea62
+X-GitHub-Login: rosscarter154
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5ff9ad1`](https://github.com/Defelo/nixpkgs-review-gha/commit/5ff9ad16ab96dd60e452838a45a20acb6cbfa768))
-
-Command: `nixpkgs-review pr 579329`
-Commit: [`ba1fe50f3b196e1c8127e910783de40426f17175`](https://github.com/NixOS/nixpkgs/commit/ba1fe50f3b196e1c8127e910783de40426f17175) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba1fe50f3b196e1c8127e910783de40426f17175..pull/579329/head))
-Merge: [`454003daa6447e7be081b9443c53a75910ea24be`](https://github.com/NixOS/nixpkgs/commit/454003daa6447e7be081b9443c53a75910ea24be)
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/40387680790/attempts/1
-
 ---
-### `x86_64-linux`
+ pkgs/development/cuda-modules/packages/cudnn.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 6 packages built:
-
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- pyinfra
-- python313Packages.pyinfra
-- skypilot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- python313Packages.pyinfra
-- pyinfra
-- skypilot
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- pyinfra
-- python313Packages.pyinfra
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- skypilot
+diff --git a/pkgs/development/cuda-modules/packages/cudnn.nix b/pkgs/development/cuda-modules/packages/cudnn.nix
+index f7a68876382a..011ae4b367ba 100644
+--- a/pkgs/development/cuda-modules/packages/cudnn.nix
++++ b/pkgs/development/cuda-modules/packages/cudnn.nix
+@@ -5,7 +5,7 @@
+   lib,
+   libcublas,
+   cuda_nvrtc,
+-  patchelf,
++  buildPackages,
+   zlib,
+ }:
+ buildRedist (
+@@ -39,8 +39,8 @@ buildRedist (
+     # exist in CuDNN 8.
+     # NOTE: Versions from CUDNN releases have four components.
+     postFixup = lib.optionalString (cudnnAtLeast "8" && cudnnOlder "9") ''
+-      ${lib.getExe patchelf} ''${!outputLib:?}/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
+-      ${lib.getExe patchelf} ''${!outputLib:?}/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
++      ${lib.getExe buildPackages.patchelf} ''${!outputLib:?}/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
++      ${lib.getExe buildPackages.patchelf} ''${!outputLib:?}/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
+     '';
+ 
+     # From 9.27.0, libcudnn_engines_runtime_compiled links directly against the driver library, which is provided at
