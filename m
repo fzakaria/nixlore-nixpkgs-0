@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_1: init at 4.1.0-preview2
-Date: Sun, 25 Oct 2026 21:47:07 +0000
-Message-ID: <576805.c6403765887@nixpkgs.nixlore.dev>
-In-Reply-To: <576805@nixpkgs.nixlore.dev>
-References: <576805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanata-config-aekeynox: init at 0.4.0, replacing arsenik
+Date: Mon, 26 Oct 2026 08:37:46 +0000
+Message-ID: <575397.r5649308203@nixpkgs.nixlore.dev>
+In-Reply-To: <575397@nixpkgs.nixlore.dev>
+References: <575397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576805#issuecomment-6403765887
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575397#pullrequestreview-5649308203
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can wait, we have been merging preview releases in the past, for ruby they are fairly official releases for people to prepare support https://www.ruby-lang.org/en/news/2026/10/12/ruby-4-1-0-preview1-released/
+Approved.
+
+Thanks a lot !
+
+This PR looks good to me, and I tried it with success on my laptop (ergol, vim, hrm, numrow)
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
