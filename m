@@ -1,22 +1,44 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-music-emu: enable strictDeps, enable structuredAttrs
-Date: Mon, 26 Oct 2026 12:26:14 +0000
-Message-ID: <577064.rc4377174312@nixpkgs.nixlore.dev>
-In-Reply-To: <577064.rc4373830304@nixpkgs.nixlore.dev>
-References: <577064@nixpkgs.nixlore.dev> <577064.rc4373830304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 3.1.0 -> 3.2.2
+Date: Mon, 26 Oct 2026 12:39:41 +0000
+Message-ID: <577438.c6416212792@nixpkgs.nixlore.dev>
+In-Reply-To: <577438@nixpkgs.nixlore.dev>
+References: <577438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577064#discussion_r4377174312
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577438#issuecomment-6416212792
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
-> @@ -31,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
->      remove-references-to -t ${stdenv.cc.cc} "$(readlink -f $out/lib/libgme.so)"
->    '';
->  
-> +  __structuredAttrs = true;
+## :x: `nixpkgs-review` result
 
-Actually, the old situation would've worked as well because [stdenv takes care of it](https://github.com/NixOS/nixpkgs/blob/eaad74a98fa0306471dc64c6a1db41221703fd0a/pkgs/stdenv/generic/make-derivation.nix#L886-L890), but it's still nicer to explicitly use the new way.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2354ed1`](https://github.com/Defelo/nixpkgs-review-gha/commit/2354ed12d51ef9093a24090c8dc4952740412734))
+
+Command: `nixpkgs-review pr 577438 --eval local --extra-nixpkgs-config '{ allowUnfree = true; }'`
+Commit: [`c809f63e658217137606bca07609398b4d95182c`](https://github.com/NixOS/nixpkgs/commit/c809f63e658217137606bca07609398b4d95182c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c809f63e658217137606bca07609398b4d95182c..pull/577438/head))
+Merge: [`a23f926ef746a9397cfbf7242a1f75f22b762a3e`](https://github.com/NixOS/nixpkgs/commit/a23f926ef746a9397cfbf7242a1f75f22b762a3e)
+
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/40321627258/attempts/1
+
+---
+### `x86_64-linux`
+:x: 3 packages failed to build:
+
+- stirling-pdf-desktop
+- stirling-pdf-free
+- stirling-pdf
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- stirling-pdf-desktop
+- stirling-pdf
+- stirling-pdf-free
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
