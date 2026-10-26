@@ -1,44 +1,24 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencadstudio,opencadstudio-web: init 2026.46
-Date: Mon, 26 Oct 2026 00:06:06 +0000
-Message-ID: <574732.c6405263089@nixpkgs.nixlore.dev>
-In-Reply-To: <574732@nixpkgs.nixlore.dev>
-References: <574732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
+Date: Mon, 26 Oct 2026 00:39:48 +0000
+Message-ID: <574874.rc4373137064@nixpkgs.nixlore.dev>
+In-Reply-To: <574874.rc4319313840@nixpkgs.nixlore.dev>
+References: <574874@nixpkgs.nixlore.dev> <574874.rc4319313840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574732#issuecomment-6405263089
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4373137064
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+> @@ -162,6 +168,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    '';
+>  
+>    postInstall = ''
+> +    # Pass OAuth callback URLs and opened files to the application.
+> +    substituteInPlace "$out/share/applications/readest.desktop" \
+> +      --replace-fail $'Exec=readest\n' $'Exec=readest %U\n'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574732`
-Commit: `c8c0e21e3a4668e858da7fc29121c286d3455ace`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- opencadstudio-web
-- opencadstudio
+Added the link, along with a note to remove the workaround once cargo-tauri includes the fix.
