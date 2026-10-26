@@ -1,19 +1,23 @@
-From: "ShellWen" <ShellWen@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-color-emoji: add the new 3D emoji fonts?
-Date: Mon, 26 Oct 2026 04:55:33 +0000
-Message-ID: <578611.c6408554177@nixpkgs.nixlore.dev>
-In-Reply-To: <578611@nixpkgs.nixlore.dev>
-References: <578611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtraceevent: 1.9.0 -> 1.9.1
+Date: Mon, 26 Oct 2026 06:05:55 +0000
+Message-ID: <578584.r5647996246@nixpkgs.nixlore.dev>
+In-Reply-To: <578584@nixpkgs.nixlore.dev>
+References: <578584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578611#issuecomment-6408554177
-X-GitHub-Login: ShellWen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578584#pullrequestreview-5647996246
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. well https://github.com/googlefonts/noto-emoji/blob/main/3D/fonts/Noto-3D-128.ttf is 141 MB. still large compared to 10 MB but more in line with what I'd expect. it's true though that they don't seem to have updated the scripts to generate the 3D, there are the pngs and the fonts but not the pipeline between them.
+Approved.
 
-I seem to have gotten the file size wrong, but oh well, that doesn't really matter. I'd like to know whether it's acceptable to package TTF/OTF binaries directly, or if Nix requires fonts to be built from source.
+Mostly bugfix release. See the [changes](https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git/tag/?h=libtraceevent-1.9.1).
 
-AI disclosure: translated by ChatGPT, written by me
+Tested with simple trace-cmd commands.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
