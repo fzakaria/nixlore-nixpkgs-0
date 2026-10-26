@@ -1,17 +1,27 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
-Date: Mon, 26 Oct 2026 19:49:50 +0000
-Message-ID: <574538.c6425786470@nixpkgs.nixlore.dev>
-In-Reply-To: <574538@nixpkgs.nixlore.dev>
-References: <574538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beansprout: init at 1.1.1
+Date: Mon, 26 Oct 2026 20:51:47 +0000
+Message-ID: <574533.rc4382326842@nixpkgs.nixlore.dev>
+In-Reply-To: <574533.rc4369459097@nixpkgs.nixlore.dev>
+References: <574533@nixpkgs.nixlore.dev> <574533.rc4369459097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574538#issuecomment-6425786470
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574533#discussion_r4382326842
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgejo 17.0.1 has just been released with the fix for this! 
+> diff --git a/pkgs/by-name/be/beansprout/package.nix b/pkgs/by-name/be/beansprout/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  zig,
+> +
+> +  withManpages ? true,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "beansprout";
+> +  version = "1.2.0-unstable-2026-10-21";
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.1
+Good point. I changed the version to the latest tag ([1.1.1](https://codeberg.org/beansprout/beansprout/releases/tag/v1.1.1)) instead, I think that's more reasonable than packaging the latest rev. Anyone who wants a newer rev can just use `overrideAttrs`.
