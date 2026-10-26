@@ -1,51 +1,47 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [backport release-26.05] python3Packages.dulwich: 1.2.15 -> 1.2.21
-Date: Mon, 26 Oct 2026 18:37:16 +0000
-Message-ID: <579339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.dulwich: 1.2.6 -> 1.2.10
+Date: Mon, 26 Oct 2026 18:37:17 +0000
+Message-ID: <579339.patch.68fe2d8e3f43@nixpkgs.nixlore.dev>
+In-Reply-To: <579339@nixpkgs.nixlore.dev>
+References: <579339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579339/commits/68fe2d8e3f43d40c0ddb963f211091a8cca77c36
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-114097 (#578667) and Fixes CVE-2026-12299 (#583732)
-
-(cherry-picked from 1f3f82d3ffa301d4822586b8c218f414067518f8)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/jelmer/dulwich/blob/dulwich-dulwich-1.2.10/NEWS
+(cherry picked from commit e8a32a1aa0d13e39adee91a6378c088292c0f32c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579339
-base-commit: 57f1c8965649ce5bcac5118a0d2e41f1fbdc56e5
+ pkgs/development/python-modules/dulwich/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 734517b5f0bd..03e1df752080 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -25,19 +25,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "dulwich";
+-  version = "1.2.6";
++  version = "1.2.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jelmer";
+     repo = "dulwich";
+     tag = "dulwich-${finalAttrs.version}";
+-    hash = "sha256-nj20g5OmlcqWDaKv3NoKWZS5/e4HOMCf7DHeS7xDzjQ=";
++    hash = "sha256-ogYR4xK4sYbh7zOozpiZ+bubA6/kDx1iFkbIAjYLkIs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-wifh/beg3VVQpAXg/P/tq6qiUwCqXxhWPoRvX2HcFOc=";
++    hash = "sha256-Shu80kj4rir3JvrgXmO82/Z6ZROaACl43zQBzjlDFYc=";
+   };
+ 
+   nativeBuildInputs = [
