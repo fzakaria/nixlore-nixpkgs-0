@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
-Date: Mon, 26 Oct 2026 19:04:54 +0000
-Message-ID: <576479.c6424877273@nixpkgs.nixlore.dev>
-In-Reply-To: <576479@nixpkgs.nixlore.dev>
-References: <576479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ccache: 4.14.1 -> 4.14.2
+Date: Mon, 26 Oct 2026 19:21:17 +0000
+Message-ID: <576177.c6425217342@nixpkgs.nixlore.dev>
+In-Reply-To: <576177@nixpkgs.nixlore.dev>
+References: <576177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6424877273
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576177#issuecomment-6425217342
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built electron_42, electron_43, electron_44 with success on aarch64-linux.
+@r-burns Do you still have a mac to try out a fix on? It's been a while, but I remember that was the original reason I included you as a maintainer: https://github.com/NixOS/nixpkgs/pull/104425#issuecomment-731474464 (wow has it really been 6 years since then :melting_face:)
