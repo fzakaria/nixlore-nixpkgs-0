@@ -1,70 +1,44 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: split makeWrapperArgs properly in node apps
-Date: Mon, 26 Oct 2026 19:57:25 +0000
-Message-ID: <579368.patch.7ddcb4e71e55@nixpkgs.nixlore.dev>
-In-Reply-To: <579368@nixpkgs.nixlore.dev>
-References: <579368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: fix tar and ZIP symlink issues
+Date: Mon, 26 Oct 2026 19:59:51 +0000
+Message-ID: <579344.c6425986014@nixpkgs.nixlore.dev>
+In-Reply-To: <579344@nixpkgs.nixlore.dev>
+References: <579344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579368/commits/7ddcb4e71e558c56b42dc3271465303bea405c5d
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579344#issuecomment-6425986014
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librechat/package.nix      | 4 +++-
- pkgs/by-name/no/node-gyp/package.nix       | 6 +++++-
- pkgs/by-name/ta/task-master-ai/package.nix | 7 ++++++-
- 3 files changed, 14 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
-index 57fec319c37b..b6a09851ba06 100644
---- a/pkgs/by-name/li/librechat/package.nix
-+++ b/pkgs/by-name/li/librechat/package.nix
-@@ -52,7 +52,9 @@ buildNpmPackage (finalAttrs: {
-     # Upstream defaults to the immutable package directory.
-     # As a functioning default, we set this to the current working directory (through a relative logs path),
-     # but make it easy for the module to override.
--    "--set-default LIBRECHAT_LOG_DIR ./logs"
-+    "--set-default"
-+    "LIBRECHAT_LOG_DIR"
-+    "./logs"
-   ];
- 
-   # npmConfigHook only patches the root node_modules
-diff --git a/pkgs/by-name/no/node-gyp/package.nix b/pkgs/by-name/no/node-gyp/package.nix
-index 1e1242359e62..5bcf579ae841 100644
---- a/pkgs/by-name/no/node-gyp/package.nix
-+++ b/pkgs/by-name/no/node-gyp/package.nix
-@@ -31,7 +31,11 @@ buildNpmPackage rec {
- 
-   # Teach node-gyp to use nodejs headers locally rather that download them form https://nodejs.org.
-   # This is important when build nodejs packages in sandbox.
--  makeWrapperArgs = [ "--set npm_config_nodedir ${nodejs}" ];
-+  makeWrapperArgs = [
-+    "--set"
-+    "npm_config_nodedir"
-+    nodejs
-+  ];
- 
-   passthru.updateScript = ./update.sh;
- 
-diff --git a/pkgs/by-name/ta/task-master-ai/package.nix b/pkgs/by-name/ta/task-master-ai/package.nix
-index 4f9f46fa8bc9..27ab7785d212 100644
---- a/pkgs/by-name/ta/task-master-ai/package.nix
-+++ b/pkgs/by-name/ta/task-master-ai/package.nix
-@@ -24,7 +24,12 @@ buildNpmPackage (finalAttrs: {
- 
-   npmFlags = [ "--ignore-scripts" ];
- 
--  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ nodejs ]}" ];
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ nodejs ])
-+  ];
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6a91201`](https://github.com/Defelo/nixpkgs-review-gha/commit/6a9120172f87fa919d544ecb8eec92d7ba667bf1))
+
+Command: `nixpkgs-review pr 579344`
+Commit: [`e14603d0076bd4d0f332110e48f5f1317f0d9c07`](https://github.com/NixOS/nixpkgs/commit/e14603d0076bd4d0f332110e48f5f1317f0d9c07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e14603d0076bd4d0f332110e48f5f1317f0d9c07..pull/579344/head))
+Merge: [`943408f8022dcabcf3978beb7e985d6322c195d7`](https://github.com/NixOS/nixpkgs/commit/943408f8022dcabcf3978beb7e985d6322c195d7)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/40388227988/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miniserve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miniserve
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- miniserve
