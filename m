@@ -1,49 +1,38 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] artalk: 2.10.0 -> 2.10.1
-Date: Mon, 26 Oct 2026 04:29:10 +0000
-Message-ID: <579078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] artalk: 2.10.0 -> 2.10.1
+Date: Mon, 26 Oct 2026 04:29:11 +0000
+Message-ID: <579078.patch.c6a8af0356ba@nixpkgs.nixlore.dev>
+In-Reply-To: <579078@nixpkgs.nixlore.dev>
+References: <579078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579078/commits/c6a8af0356ba41b0a298c160fd2c0f4ac526ca9c
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ArtalkJS/Artalk/releases/tag/v2.10.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579078
-base-commit: d4a742eb5a9ef214913f5a90a8ed1ce48d86e668
+ pkgs/by-name/ar/artalk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/artalk/package.nix b/pkgs/by-name/ar/artalk/package.nix
+index faed451e3bc2..e9002751d97a 100644
+--- a/pkgs/by-name/ar/artalk/package.nix
++++ b/pkgs/by-name/ar/artalk/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "artalk";
+-  version = "2.10.0";
++  version = "2.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ArtalkJS";
+     repo = "artalk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gtWnXRDGFjpw9W1ze6fBn/WXMQStqeyQpQHTr3wu5AU=";
++    hash = "sha256-4usppJGMfKRChSfDcXgouXtHiwaO+xNwyt9aIvpRjN4=";
+   };
+ 
+   vendorHash = "sha256-xSIkJKlWGbdBlez7jPaoeHuYbyO+2237sZ/yxjUcHf8=";
