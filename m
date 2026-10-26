@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-proxy: use mcp_1
-Date: Mon, 26 Oct 2026 00:14:46 +0000
-Message-ID: <578877.merged.1792973686@nixpkgs.nixlore.dev>
-In-Reply-To: <578877@nixpkgs.nixlore.dev>
-References: <578877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Switch to autoPatchelfHook
+Date: Mon, 26 Oct 2026 00:15:45 +0000
+Message-ID: <579025.r5646123885@nixpkgs.nixlore.dev>
+In-Reply-To: <579025@nixpkgs.nixlore.dev>
+References: <579025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578877
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579025#pullrequestreview-5646123885
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c66d67f0ed92269b75270fac0eff88437bfc1c.
+Approved.
+
+LGTM :)
+
+Reviewed-by: iniw <iniw@users.noreply.github.com>
