@@ -1,37 +1,33 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] garage_2: 2.4.1 -> 2.5.0
-Date: Mon, 26 Oct 2026 15:00:19 +0000
-Message-ID: <579260.patch.9bfcbd12baa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] garage: mark package as linux only
+Date: Mon, 26 Oct 2026 15:00:20 +0000
+Message-ID: <579260.patch.e848df58cbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <579260@nixpkgs.nixlore.dev>
 References: <579260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579260/commits/9bfcbd12baa792d74f7a91d24bf0981576477b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579260/commits/e848df58cbcba9f61a183cd3fac373908215c475
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.5.0
-(cherry picked from commit c2eef0e0ea8870e956484f1a64708f1c79debbea)
+Neither on 26.05 nor unstable it seems to build for darwin. Mark it accordingly.
+
+(cherry picked from commit 2bb87b7c2361265e5e04b635e3d1436cbafbae87)
 ---
- pkgs/tools/filesystems/garage/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/garage/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 83247dab10ca..3f424754a547 100644
+index 3f424754a547..de6f2bc51364 100644
 --- a/pkgs/tools/filesystems/garage/default.nix
 +++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -123,9 +123,9 @@ rec {
-   };
- 
-   garage_2 = generic {
--    version = "2.4.1";
--    hash = "sha256-+3w4R0IGxc7GCVW3t7Izt6Y5PVUjxHsdLrr74ckR9Mg=";
--    cargoHash = "sha256-G928EsavtEgxugLzpBGSbo2RMHLzu9PZf9r3GqU5J3E=";
-+    version = "2.5.0";
-+    hash = "sha256-5jWgH+hi0Ouqszapw00KOBHFjxlV/y4T7IB22IRaEHE=";
-+    cargoHash = "sha256-xk1lMNnGp4qWK7BvgdUKIvc+cR5HDw0GFfV6q64yMso=";
-   };
- 
-   garage = garage_1;
+@@ -112,6 +112,7 @@ let
+         knownVulnerabilities = (lib.optional eol "Garage version ${version} is EOL");
+         inherit broken;
+         mainProgram = "garage";
++        platforms = lib.platforms.linux;
+       };
+     };
+ in
