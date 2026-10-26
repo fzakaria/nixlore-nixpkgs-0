@@ -1,53 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.stable-baselines3: 2.9.0 -> 2.9.2
-Date: Mon, 26 Oct 2026 23:31:13 +0000
-Message-ID: <579433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stable-baselines3: 2.9.0 -> 2.9.2
+Date: Mon, 26 Oct 2026 23:31:14 +0000
+Message-ID: <579433.patch.024c9ba7fb0e@nixpkgs.nixlore.dev>
+In-Reply-To: <579433@nixpkgs.nixlore.dev>
+References: <579433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579433/commits/024c9ba7fb0ee998c79db6c366076e0b0c8d02d7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/DLR-RM/stable-baselines3/compare/v2.9.0...v2.9.2
+
 Changelog: https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.9.2
-
-cc @DerDennisOP
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579433
-base-commit: 1c16c3730f3f374043835876ee134264ce31f9ff
+ pkgs/development/python-modules/stable-baselines3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
+index b75d6a126581..ebb23c7229bb 100644
+--- a/pkgs/development/python-modules/stable-baselines3/default.nix
++++ b/pkgs/development/python-modules/stable-baselines3/default.nix
+@@ -24,7 +24,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "stable-baselines3";
+-  version = "2.9.0";
++  version = "2.9.2";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "DLR-RM";
+     repo = "stable-baselines3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vKbILFjQuD2gAkl3J3RA/vEo5UYqWttJ99kZdlEsqkY=";
++    hash = "sha256-OCJiWsnUeaQ7yz0R+DmmYR76tOuzEQYHn3dSDpVRMBk=";
+   };
+ 
+   build-system = [ setuptools ];
