@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] python3Packages.unittestCheckHook: add some structural flag support
-Date: Mon, 26 Oct 2026 17:27:18 +0000
-Message-ID: <525430.rc4380369592@nixpkgs.nixlore.dev>
-In-Reply-To: <525430.patch.4729df9dc99e@nixpkgs.nixlore.dev>
-References: <525430@nixpkgs.nixlore.dev> <525430.patch.4729df9dc99e@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 22:44:17 +0000
+Message-ID: <525430.rc4383316322@nixpkgs.nixlore.dev>
+In-Reply-To: <525430.rc4380369592@nixpkgs.nixlore.dev>
+References: <525430@nixpkgs.nixlore.dev> <525430.rc4380369592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#discussion_r4380369592
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#discussion_r4383316322
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,69 +24,23 @@ Content-Transfer-Encoding: 8bit
 > +              ];
 > +            };
 
-When running this passthru test, it reports running 22 tests, just as `test-khanaa` 🤔 
+That's alarming. Thank you for the detailed test results.
 
-When trying a basic test file:
-```py
-import unittest
+We should have our own test samples as well.
+Thank you for providing a way to write them.
 
+In addition, i discovered from the [Python `unittest` documentation](https://docs.python.org/3/library/unittest.html) that `python3 -m unittest` takes `-k` whether the `dicover` sub-command is present or not.
 
-class TestSelection(unittest.TestCase):
-    def test_good(self):
-        pass
+> while referencing the test method name only dont do anything!
 
-    def test_bad(self):
-        self.fail("ohno")
+Going through Python `unittest` documentation again,  I found that the patterns accepted by [`-k`](https://docs.python.org/3/library/unittest.html#cmdoption-unittest-k) flags are only for qualifier matching.
 
-    def test_2_bad(self):
-        self.fail("ohno 2")
+Do you think we should rename the attributes, or simply document `enabledTests` and `disabledTests` correctly?
 
-```
+Update:
 
-with 
-```py
-  disabledTests = [
-    "test_bad"
-    "test_2_bad"
-  ];
-```
+Going through the documentation yet again, it does promise that
 
-it also fails, running the 3 tests (where it should be only 1!):
-```
-Executing unittestCheckPhase
-unittest flags: discover -k\[\!\(test_bad\|test_2_bad\)\]
-FF.
-======================================================================
-FAIL: test_2_bad (test_selection.TestSelection.test_2_bad)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/test/test_selection.py", line 11, in test_2_bad
-    self.fail("ohno 2")
-    ~~~~~~~~~^^^^^^^^^^
-AssertionError: ohno 2
+- For example, `-k foo` matches `foo_tests.SomeTest.test_something`, `bar_tests.SomeTest.test_foo`, but not `bar_tests.FooTest.test_something`
 
-======================================================================
-FAIL: test_bad (test_selection.TestSelection.test_bad)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/test/test_selection.py", line 8, in test_bad
-    self.fail("ohno")
-    ~~~~~~~~~^^^^^^^^
-AssertionError: ohno
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.000s
-```
-
-## 
-
-Looking at `clize` test suite, removing the `disabledTests` cause 4 failures, but 3 of the filters are not effective, only `test_help.ElementsFromAutodetectedDocstringTests.test_sphinx_has_sphinx_error_in_free_text` is.
-
-I tested with my small package and theses 2 form filter properly
-```nix
-  disabledTests = [
-    "test_selection.TestSelection.test_bad"
-    "TestSelection.test_2_bad"
-  ];
-```
-while referencing the test method name only dont do anything!
+which contradicts your experience.
