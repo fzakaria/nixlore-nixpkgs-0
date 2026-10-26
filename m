@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chess-tui: 2.7.1 -> 2.8.0
-Date: Mon, 26 Oct 2026 10:44:58 +0000
-Message-ID: <579171.patch.c73aaebd034f@nixpkgs.nixlore.dev>
-In-Reply-To: <579171@nixpkgs.nixlore.dev>
-References: <579171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaction: 2.6.0 -> 2.7.0
+Date: Mon, 26 Oct 2026 10:45:59 +0000
+Message-ID: <579172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579171/commits/c73aaebd034f6c1da27d4322aef958f2e4229c96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579172
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chess-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a big breaking change and shouldn't be backported to stable.
 
-diff --git a/pkgs/by-name/ch/chess-tui/package.nix b/pkgs/by-name/ch/chess-tui/package.nix
-index 57e30c965d4b..32f361b20d57 100644
---- a/pkgs/by-name/ch/chess-tui/package.nix
-+++ b/pkgs/by-name/ch/chess-tui/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chess-tui";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "thomas-mauran";
-     repo = "chess-tui";
-     tag = finalAttrs.version;
--    hash = "sha256-B6CpUha5e2W82HnWOxV2arHAiqJCyL5bwkhELYQPxMg=";
-+    hash = "sha256-KHFWg51m6duUGx4eo28OST5+s16WHI7y0Fbw++nOwVE=";
-   };
- 
--  cargoHash = "sha256-Vik4FceQSYnziDpAqz7r7gpabUp2JL5u40iT0r8fnAw=";
-+  cargoHash = "sha256-xAOYxfk8SrTIKtc2l7sLINfOOg4P2vsrp2x0Fh7rqCg=";
- 
-   checkFlags = [
-     # assertion failed: result.is_ok()
+Changelog: https://framagit.org/ppom/reaction/-/releases/v2.7.0
+Diff: https://framagit.org/ppom/reaction/-/compare/v2.6.0...v2.7.0
+closes https://github.com/ngi-nix/projects/issues/2377
+prev update https://github.com/NixOS/nixpkgs/pull/575873
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579172
+base-commit: 9db6b388db7a612dc00e3c8d03e492ec4d4a14b2
