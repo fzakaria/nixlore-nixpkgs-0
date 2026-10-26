@@ -1,49 +1,31 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: recommend channel tarballs in x86_64 darwin deprecation notice
-Date: Mon, 26 Oct 2026 21:17:38 +0000
-Message-ID: <579397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: recommend channel tarballs in x86_64 darwin deprecation notice
+Date: Mon, 26 Oct 2026 21:17:39 +0000
+Message-ID: <579397.patch.60a2444b05d0@nixpkgs.nixlore.dev>
+In-Reply-To: <579397@nixpkgs.nixlore.dev>
+References: <579397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579397/commits/60a2444b05d0a9fef53213a6b1db1f4cd719a10c
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might think that this is pointless, and... maybe you have a point. But I presume some people will still be trying to upgrade and get hit with this notice, and I will waste no opportunity to encourage the better model.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579397
-base-commit: a6b9a77b263e28e29f5206c23e8f78fd004ac5a0
+ pkgs/top-level/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index c00efe313abd..9889fb17d6f6 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -96,7 +96,7 @@ let
+     If you use flakes, switch your flake input:
+ 
+         inputs.nixpkgs = {
+-          url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
++          url = "https://channels.nixos.org/nixpkgs-26.05-darwin/nixexprs.tar.zst";
+         };
+ 
+     See the release notes for more information and alternatives:
