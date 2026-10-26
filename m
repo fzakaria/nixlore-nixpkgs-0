@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nominatim-api: 5.3.2 -> 5.3.3
-Date: Mon, 26 Oct 2026 14:55:03 +0000
-Message-ID: <579202.merged.1793026503@nixpkgs.nixlore.dev>
-In-Reply-To: <579202@nixpkgs.nixlore.dev>
-References: <579202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin: 12.2 -> 12.4
+Date: Mon, 26 Oct 2026 14:59:09 +0000
+Message-ID: <579211.c6419257103@nixpkgs.nixlore.dev>
+In-Reply-To: <579211@nixpkgs.nixlore.dev>
+References: <579211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579202
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579211#issuecomment-6419257103
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ac62bf19a6caf007440a60882acce4154b11c7a.
+@nyanloutre my bad, forgot to update the default title from the first commit. I think the title should probably just mentioned the update.
