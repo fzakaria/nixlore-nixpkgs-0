@@ -1,40 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton-bin: fix CUDA library directory fallback
-Date: Mon, 26 Oct 2026 23:51:34 +0000
-Message-ID: <579427.c6430114233@nixpkgs.nixlore.dev>
-In-Reply-To: <579427@nixpkgs.nixlore.dev>
-References: <579427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-maker: fix patchelf order to prevent startup crash
+Date: Mon, 26 Oct 2026 23:51:46 +0000
+Message-ID: <579438.c6430117047@nixpkgs.nixlore.dev>
+In-Reply-To: <579438@nixpkgs.nixlore.dev>
+References: <579438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579427#issuecomment-6430114233
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579438#issuecomment-6430117047
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 579427`
-Commit: `231bae80cf2a4e310629ecddc1a3945da68fc953`
+Command: `nixpkgs-review pr 579438`
+Commit: [`6dff80a84b5af6d7031426449a8e2ccf644daf7c`](https://github.com/NixOS/nixpkgs/commit/6dff80a84b5af6d7031426449a8e2ccf644daf7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6dff80a84b5af6d7031426449a8e2ccf644daf7c..pull/579438/head))
+Merge: [`5452441748fd82d1ec25394d4adf28734b2c6058`](https://github.com/NixOS/nixpkgs/commit/5452441748fd82d1ec25394d4adf28734b2c6058)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/40422217627/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ✅ 6 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.triton-bin
-- python313Packages.triton-bin
-- python314Packages.torchvision-bin
-- python313Packages.torchvision-bin
-- python314Packages.torchaudio-bin
-- python313Packages.torchaudio-bin
+- material-maker
 
 ---
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.triton-bin
-- python314Packages.triton-bin
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
