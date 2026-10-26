@@ -1,15 +1,32 @@
-From: "Half-Shot" <Half-Shot@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{desktop,web-unwrapped}: 1.12.30 -> 1.12.33, use electron 44
-Date: Mon, 26 Oct 2026 07:36:05 +0000
-Message-ID: <576521.c6410720752@nixpkgs.nixlore.dev>
-In-Reply-To: <576521@nixpkgs.nixlore.dev>
-References: <576521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
+Date: Mon, 26 Oct 2026 08:50:39 +0000
+Message-ID: <576379.rc4375426914@nixpkgs.nixlore.dev>
+In-Reply-To: <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
+References: <576379@nixpkgs.nixlore.dev> <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576521#issuecomment-6410720752
-X-GitHub-Login: Half-Shot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4375426914
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, with my Element hat on: Use approach 2 for now. There will be an npm package in the future but not immediately so you should seek to build `@element-hq/element-call-component` separately.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -469,12 +470,81 @@ lib.extendMkDerivation {
+> [...]
+> +                  [
+> +                    "enabledTestMark"
+> +                    "enabledTestPath"
+> +                    "enabledTests"
+> +                  ]
+> +              + ''
+> +                Defining these attributes as empty lists is ambiguous.
+> +                To opt out whitelisting, omit them, or set them to `null` when overriding.
+
+"To opt out whitelisting" doesn't quite make sense. We could say:
+- To opt out from whitelisting,
+- To opt out of whitelisting,
+- To prevent whitelisting,
+- To disable whitelisting,
+- Instead,
