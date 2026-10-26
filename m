@@ -1,49 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml:_5.5.1_=E2=86=92_5.5.2?=
-Date: Mon, 26 Oct 2026 09:22:19 +0000
-Message-ID: <579153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml:_5.5.1_=E2=86=92_5.5.2?=
+Date: Mon, 26 Oct 2026 09:22:20 +0000
+Message-ID: <579153.patch.2b2bf40de26b@nixpkgs.nixlore.dev>
+In-Reply-To: <579153@nixpkgs.nixlore.dev>
+References: <579153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579153/commits/2b2bf40de26b229db832339f0025c68ab4e1b7ad
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discuss.ocaml.org/t/ocaml-5-5-2-released/18638
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579153
-base-commit: 0f1c0d08019937f59fbb652900c51b4d219e0cf8
+ pkgs/development/compilers/ocaml/5.5.nix    | 4 ++--
+ pkgs/development/tools/ocaml/merlin/4.x.nix | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/5.5.nix b/pkgs/development/compilers/ocaml/5.5.nix
+index 704a00a50cfa..6534b6810e3e 100644
+--- a/pkgs/development/compilers/ocaml/5.5.nix
++++ b/pkgs/development/compilers/ocaml/5.5.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+   major_version = "5";
+   minor_version = "5";
+-  patch_version = "1";
+-  sha256 = "sha256-zQqXvb/JnwD1P07khJGWTHNievsJ7Y5N4jC6RIij1rk=";
++  patch_version = "2";
++  sha256 = "sha256-VQPhuq2LYl2jXx/nHUdVgBT6NiU65fGiLMOhj6sEHg0=";
+ }
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index b8b250bcb330..947c7a99aa5f 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -36,6 +36,7 @@
+       "5.4.1" = "5.7.1-504";
+       "5.5.0" = "5.8-505";
+       "5.5.1" = "5.8-505";
++      "5.5.2" = "5.8-505";
+     }
+     ."${ocaml.version}",
+ }:
