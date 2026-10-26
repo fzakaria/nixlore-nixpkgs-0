@@ -1,15 +1,17 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-09-13 -> 0-unstable-2026-10-20
-Date: Mon, 26 Oct 2026 17:59:35 +0000
-Message-ID: <578294.c6423527923@nixpkgs.nixlore.dev>
-In-Reply-To: <578294@nixpkgs.nixlore.dev>
-References: <578294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oca-port: 0.22 -> 0.24
+Date: Mon, 26 Oct 2026 18:08:46 +0000
+Message-ID: <578317.r5656787732@nixpkgs.nixlore.dev>
+In-Reply-To: <578317@nixpkgs.nixlore.dev>
+References: <578317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578294#issuecomment-6423527923
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578317#pullrequestreview-5656787732
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
