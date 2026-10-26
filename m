@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 9 - 2026-10-16
-Date: Mon, 26 Oct 2026 04:52:19 +0000
-Message-ID: <575490.c6408516948@nixpkgs.nixlore.dev>
-In-Reply-To: <575490@nixpkgs.nixlore.dev>
-References: <575490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caldav: 3.4.0 -> 3.6.0
+Date: Mon, 26 Oct 2026 05:50:46 +0000
+Message-ID: <575096.merged.1792993846@nixpkgs.nixlore.dev>
+In-Reply-To: <575096@nixpkgs.nixlore.dev>
+References: <575096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490#issuecomment-6408516948
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575096
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `python3Packages.astropy` fails a test, repeatedly
-  https://hydra.nixos.org/build/350599711/step/2/log/tail
-  Maintainers: @KentJames @doronbehar
+Merged into master as 8a87637ccbe193e32c666ca25e528e4da872a014.
