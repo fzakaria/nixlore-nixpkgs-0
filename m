@@ -1,48 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] deploy-rs: 0-unstable-2026-10-07 -> 1.0.0
-Date: Mon, 26 Oct 2026 23:55:51 +0000
-Message-ID: <579439.c6430172627@nixpkgs.nixlore.dev>
-In-Reply-To: <579439@nixpkgs.nixlore.dev>
-References: <579439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flax: 0.12.10 -> 0.12.12
+Date: Mon, 26 Oct 2026 23:55:53 +0000
+Message-ID: <579442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579439#issuecomment-6430172627
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579442
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+Diff: https://github.com/google/flax/compare/v0.12.10...v0.12.12
+Changelog: https://github.com/google/flax/releases/tag/v0.12.12
 
-Command: `nixpkgs-review pr 579439`
-Commit: [`d08c184bfb6ebd55d07bbaf9ffb9742da2700cdc`](https://github.com/NixOS/nixpkgs/commit/d08c184bfb6ebd55d07bbaf9ffb9742da2700cdc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d08c184bfb6ebd55d07bbaf9ffb9742da2700cdc..pull/579439/head))
-Merge: [`86426113ee69720e80383ccc5fb947231eb765c6`](https://github.com/NixOS/nixpkgs/commit/86426113ee69720e80383ccc5fb947231eb765c6)
+cc @ndl
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/40422229901/attempts/1
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- deploy-rs
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- deploy-rs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- deploy-rs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- deploy-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/579442
+base-commit: 55227b7b48c48274cd6c167f2196b2d9a8da632f
