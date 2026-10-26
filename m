@@ -1,177 +1,52 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.rebar3: 3.27.3 -> 3.28.0
-Date: Mon, 26 Oct 2026 03:26:40 +0000
-Message-ID: <579064.c6407543644@nixpkgs.nixlore.dev>
-In-Reply-To: <579064@nixpkgs.nixlore.dev>
-References: <579064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rayburst: 4.0.1 -> 4.1.1
+Date: Mon, 26 Oct 2026 03:31:13 +0000
+Message-ID: <579071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579064#issuecomment-6407543644
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579071
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release note: https://github.com/AnInsomniacy/rayburst/releases/tag/v4.1.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/AnInsomniacy/rayburst/compare/v4.0.1...v4.1.1
 
-Command: `nixpkgs-review pr 579064`
-Commit: `4c443fc2ac7be811202ae402528331cc43e679e9`
+Supersedes #579018.
+## Things done
 
----
-### `x86_64-linux`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  ⏩ 1 package marked as broken and skipped:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- pinchflat
-
-  ❌ 36 packages failed to build:
-
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.expert
-- beam28Packages.livebook
-- beam28Packages.ex_doc
-- beam29Packages.rebar3
-- beam29Packages.ex_doc
-- beam27Packages.rebar3
-- beam27Packages.livebook
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.livebook
-- beam27Packages.expert
-- beamMinimal28Packages.rebar3
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.ex_doc
-- beam27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal28Packages.expert
-- beamMinimal29Packages.rebar3
-- firezone-server (firezone-server-domain)
-- firezone-server-web
-- firezone-server-api
-- cl
-- beamMinimal29Packages.livebook
-- wings
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- pinchflat-ngx
-- plausible
-- paseo-relay
-- protoc-gen-elixir
-- mobilizon
-- infer
-- pleroma
-
-  ✅ 38 packages built:
-
-- akkoma
-- beam27Packages.pc
-- erlfmt (beam28Packages.erlfmt)
-- beam27Packages.erlfmt
-- beam29Packages.erlfmt
-- beam27Packages.rebar3-proper
-- beam27Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam29Packages.pc
-- beam29Packages.rebar3-proper
-- beam28Packages.pc
-- beamMinimal27Packages.erlfmt
-- beam28Packages.rebar3-nix
-- beam29Packages.rebar3-nix
-- beamMinimal27Packages.pc
-- beam27Packages.elvis-erlang
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.rebar3-nix
-- elvis-erlang (beam28Packages.elvis-erlang)
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.erlfmt
-- beam29Packages.elvis-erlang
-- beamMinimal29Packages.pc
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal28Packages.lfe
-- beam29Packages.lfe
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- beam27Packages.lfe
-- beamMinimal29Packages.lfe
-- beamMinimal27Packages.lfe
-- beamMinimal28Packages.pc
-- beam28Packages.lfe
-- beamMinimal28Packages.elvis-erlang
-- ejabberd
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-rebar3
-<pre>%%% rebar_utils_SUITE ==&gt; {function_clause,
-    [{pubkey_os_cacerts,conv_error_reason,
-         [no_cacerts_found],
-         [{file,&quot;pubkey_os_cacerts.erl&quot;},{line,301}]},
-     {pubkey_os_cacerts,get,0,[{file,&quot;pubkey_os_cacerts.erl&quot;},{line,56}]},
-     {rebar_utils_SUITE,ssl_opts_custom_cacerts_path,1,
-         [{file,&quot;/build/source/apps/rebar/test/rebar_utils_SUITE.erl&quot;},
-          {line,409}]},
-     {test_server,ts_tc,3,[{file,&quot;test_server.erl&quot;},{line,1796}]},
-     {test_server,run_test_case_eval1,6,
-         [{file,&quot;test_server.erl&quot;},{line,1305}]},
-     {test_server,run_test_case_eval,9,
-         [{file,&quot;test_server.erl&quot;},{line,1237}]}]}
-
-%%% rebar_xref_SUITE: .....
-EXPERIMENTAL: Writing retry specification at /build/source/_build/test/logs/retry.spec
-              call rebar3 ct with &#x27;--retry&#x27; to re-run failing cases.
-Failed 3 tests. Skipped 3 (3, 0) tests. Passed 659 tests.
-Results written to &quot;/build/source/_build/test/logs/index.html&quot;.
-Failures occurred running tests: 3</pre>
-
-beam29Packages.rebar3
-<pre>%%% rebar_utils_SUITE ==&gt; ssl_opts_custom_cacerts_path: FAILED
-%%% rebar_utils_SUITE ==&gt; {{failed_load_cacerts,no_cacerts_found},
- [{pubkey_os_cacerts,get,0,
-                     [{file,&quot;pubkey_os_cacerts.erl&quot;},
-                      {line,55},
-                      {error_info,#{cause =&gt; no_cacerts_found,
-                                    module =&gt; pubkey_os_cacerts}}]},
-  {rebar_utils_SUITE,ssl_opts_custom_cacerts_path,1,
-                     [{file,&quot;/build/source/apps/rebar/test/rebar_utils_SUITE.erl&quot;},
-                      {line,409}]},
-  {test_server,ts_tc,3,[{file,&quot;test_server.erl&quot;},{line,1799}]},
-  {test_server,run_test_case_eval1,6,[{file,&quot;test_server.erl&quot;},{line,1308}]},
-  {test_server,run_test_case_eval,9,[{file,&quot;test_server.erl&quot;},{line,1240}]}]}
-
-%%% rebar_xref_SUITE: ....
-EXPERIMENTAL: Writing retry specification at /build/source/_build/test/logs/retry.spec
-              call rebar3 ct with &#x27;--retry&#x27; to re-run failing cases.
-Failed 3 tests. Skipped 3 (3, 0) tests. Passed 658 tests.
-Results written to &quot;/build/source/_build/test/logs/index.html&quot;.
-Failures occurred running tests: 3</pre>
-
-beam27Packages.rebar3
-<pre>%%% rebar_utils_SUITE ==&gt; {function_clause,
-    [{pubkey_os_cacerts,conv_error_reason,
-         [no_cacerts_found],
-         [{file,&quot;pubkey_os_cacerts.erl&quot;},{line,291}]},
-     {pubkey_os_cacerts,get,0,[{file,&quot;pubkey_os_cacerts.erl&quot;},{line,54}]},
-     {rebar_utils_SUITE,ssl_opts_custom_cacerts_path,1,
-         [{file,&quot;/build/source/apps/rebar/test/rebar_utils_SUITE.erl&quot;},
-          {line,409}]},
-     {test_server,ts_tc,3,[{file,&quot;test_server.erl&quot;},{line,1794}]},
-     {test_server,run_test_case_eval1,6,
-         [{file,&quot;test_server.erl&quot;},{line,1303}]},
-     {test_server,run_test_case_eval,9,
-         [{file,&quot;test_server.erl&quot;},{line,1235}]}]}
-
-%%% rebar_xref_SUITE: .....
-EXPERIMENTAL: Writing retry specification at /build/source/_build/test/logs/retry.spec
-              call rebar3 ct with &#x27;--retry&#x27; to re-run failing cases.
-Failed 3 tests. Skipped 3 (3, 0) tests. Passed 659 tests.
-Results written to &quot;/build/source/_build/test/logs/index.html&quot;.
-Failures occurred running tests: 3</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/579071
+base-commit: a652b12e0656dcb3b4a2f20910f6ecf45f9fcf9e
