@@ -1,21 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
-Date: Mon, 26 Oct 2026 08:59:10 +0000
-Message-ID: <576379.r5649461541@nixpkgs.nixlore.dev>
-In-Reply-To: <576379@nixpkgs.nixlore.dev>
-References: <576379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
+Date: Mon, 26 Oct 2026 09:54:39 +0000
+Message-ID: <576479.c6413148412@nixpkgs.nixlore.dev>
+In-Reply-To: <576479@nixpkgs.nixlore.dev>
+References: <576479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#pullrequestreview-5649461541
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6413148412
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Re-reviewed to ensure @llakala's earlier blocking feedback is addressed. It is, so I'll dismiss the blocking review (a followup review would still be great, of course!)
-
-While looking, I spotted a couple minor non-blocking nits, (unrelated):
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Building on aarch64-linux...
