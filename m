@@ -1,27 +1,30 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] repath-studio: 0.4.26 -> 0.4.27
-Date: Mon, 26 Oct 2026 07:31:04 +0000
-Message-ID: <578613.rc4374866782@nixpkgs.nixlore.dev>
-In-Reply-To: <578613.rc4374582724@nixpkgs.nixlore.dev>
-References: <578613@nixpkgs.nixlore.dev> <578613.rc4374582724@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 07:46:37 +0000
+Message-ID: <578613.c6410876517@nixpkgs.nixlore.dev>
+In-Reply-To: <578613@nixpkgs.nixlore.dev>
+References: <578613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578613#discussion_r4374866782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578613#issuecomment-6410876517
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-> @@ -166,9 +169,14 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> +    writableTmpDirAsHomeHook
-> +    xvfb-run
-> +  ];
-> +
->    # chromium package not available for darwin
->    doCheck = stdenv.hostPlatform.isLinux;
-> -  checkPhase = lib.optionalString (stdenv.hostPlatform.isLinux) /* sh */ ''
-> +  ${if stdenv.hostPlatform.isLinux then "checkPhase" else null} = /* sh */ ''
+## `nixpkgs-review` result
 
-It seems I can't use the `finalAttrs.doCheck` to compare in the keys, so I dropped this change.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 578613`
+Commit: [`c5aae3e0712470063c0ac70585e31ac7d4777ca8`](https://github.com/NixOS/nixpkgs/commit/c5aae3e0712470063c0ac70585e31ac7d4777ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5aae3e0712470063c0ac70585e31ac7d4777ca8..pull/578613/head))
+Merge: [`0319e1db298b0b91f0e74eddba3d35151760b505`](https://github.com/NixOS/nixpkgs/commit/0319e1db298b0b91f0e74eddba3d35151760b505)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40286824700/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
