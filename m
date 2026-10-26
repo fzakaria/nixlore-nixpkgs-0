@@ -1,43 +1,34 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "brendanerofeev" <brendanerofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harlequin: 2.16.2 -> 2.17.0
-Date: Mon, 26 Oct 2026 23:28:43 +0000
-Message-ID: <579432.patch.05f3bc5cedad@nixpkgs.nixlore.dev>
-In-Reply-To: <579432@nixpkgs.nixlore.dev>
-References: <579432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.10.1 -> 2026.10.3
+Date: Mon, 26 Oct 2026 23:29:59 +0000
+Message-ID: <579392.c6429801898@nixpkgs.nixlore.dev>
+In-Reply-To: <579392@nixpkgs.nixlore.dev>
+References: <579392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579432/commits/05f3bc5cedadb8f635d008630c452e107f0f77e0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579392#issuecomment-6429801898
+X-GitHub-Login: brendanerofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/harlequin/compare/v2.16.2...v2.17.0
+Native aarch64-linux verification passed for exact PR head 39b30f3cbddfbc0b3dbe1e1e4923637730317b1b.
 
-Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.17.0
----
- pkgs/by-name/ha/harlequin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested on a clean disposable AWS t4g.large running NixOS 26.05, using Nix 2.34.8 (native ARM64, not emulation).
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index b803924ee6ef..9351f6291540 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -13,7 +13,7 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "harlequin";
--  version = "2.16.2";
-+  version = "2.17.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "tconbeer";
-     repo = "harlequin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y6cIKzq7zl+k2m/3FFkM5C9l19vzXglBmPvYOx2nXZM=";
-+    hash = "sha256-NfjYY+wdFuPjq9I9c6735ENRWPqRSa+UtAKMvfr0OYk=";
-   };
- 
-   postPatch =
+- Built cloudflared from source with the standard package checkPhase enabled; packaged Go tests passed, including quic and quic/v3.
+- cloudflared.tests.version passed.
+- cloudflared.tests.refuses-to-autoupdate passed.
+- Built executable reports cloudflared version 2026.10.3 (built unknown).
+
+Commands:
+```sh
+nix --extra-experimental-features "nix-command flakes" build github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared --no-link --print-out-paths -L --option max-jobs 1 --option cores 2
+nix --extra-experimental-features "nix-command flakes" build github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared.tests.version github:NixOS/nixpkgs/39b30f3cbddfbc0b3dbe1e1e4923637730317b1b#cloudflared.tests.refuses-to-autoupdate --no-link --print-out-paths -L --option max-jobs 1 --option cores 2
+```
+
+Package output: /nix/store/x756a0fmy5vkcyhya1gniys0vyx1gvn6-cloudflared-2026.10.3
+
+This was direct nix build, not nixpkgs-review. No authenticated/live tunnel integration test was performed. Temporary test infrastructure has been removed.
+
+AI-assisted testing and report; results are from the actual build and test logs.
