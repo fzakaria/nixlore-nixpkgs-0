@@ -1,32 +1,45 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klayout: fix build with Qt 6.12
-Date: Mon, 26 Oct 2026 11:38:27 +0000
-Message-ID: <579186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klayout: fix build with Qt 6.12
+Date: Mon, 26 Oct 2026 11:38:28 +0000
+Message-ID: <579186.patch.1b9313791ea4@nixpkgs.nixlore.dev>
+In-Reply-To: <579186@nixpkgs.nixlore.dev>
+References: <579186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579186/commits/1b9313791ea4cb2839c649ac2b9419743f480d90
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes klayout. I maintain/package EDA tools (OpenROAD, etc.) for nixpkgs. klayout came up as a transitive dependency of librelane, which I was rebuilding while reviewing an unrelated OpenROAD update — klayout's build was broken independently of anything I was actually working on, so I tracked it down and fixed it here.
-This is the OpenROAD PR: https://github.com/NixOS/nixpkgs/pull/551828
+QXmlStreamEntityResolver::resolveEntity became final in Qt 6.12, so
+klayout's generated binding adaptor can no longer override it, which
+fails the build: https://github.com/KLayout/klayout/issues/2515
 
-## Things done
+Build with -without-qtbinding instead of patching: it skips building
+the generated GSI reflection layer for Qt classes (src/gsiqt) that the
+adaptor lives in, so the incompatibility never gets compiled. The
+native Qt GUI is unaffected; only RBA::Qt/pya.Qt (building custom Qt
+dialogs from Ruby/Python macros) is no longer available.
 
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
+Assisted-by: Claude Code (Claude Sonnet 5, claude-sonnet-5)
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-*Drafted with AI assistance (Claude Code, Claude Sonnet 5); reviewed by me before posting.*
+ pkgs/by-name/kl/klayout/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579186
-base-commit: d60ac8c7d52c9d05ba7f1e6571762356a98bee86
+diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
+index d206ff9488da..6721ab365362 100644
+--- a/pkgs/by-name/kl/klayout/package.nix
++++ b/pkgs/by-name/kl/klayout/package.nix
+@@ -76,7 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
+       -rpath $out/lib \
+       -libpng \
+       -libcurl \
+-      -libexpat
++      -libexpat \
++      -without-qtbinding # avoids https://github.com/KLayout/klayout/issues/2515 (Qt 6.12)
+ 
+     runHook postBuild
+   '';
