@@ -1,47 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] staging-nixos merge for 2026-10-26
-Date: Mon, 26 Oct 2026 22:02:20 +0000
-Message-ID: <579405@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] nixosTests.nspawn-interactive: fix ty check failure
+Date: Mon, 26 Oct 2026 22:02:21 +0000
+Message-ID: <579405.patch.15a7f80ac0ea@nixpkgs.nixlore.dev>
+In-Reply-To: <579405@nixpkgs.nixlore.dev>
+References: <579405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579405/commits/15a7f80ac0eab49517cdb1a77ab591249681e68c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+New ty complains:
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Annotating the return type as `-> Iterator[Foo]` with `@contextmanager`
+is deprecated. Use `-> Generator[Foo]` instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579405
-base-commit: b19dce1d9d0f3c55d9fefceda6e82a10e5245b28
+ nixos/tests/nixos-test-driver/nspawn-interactive.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+index 0fa23b36ec64..2d412e8ee18b 100644
+--- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -26,7 +26,7 @@ in
+     import datetime as dt
+     import os
+     import subprocess
+-    from collections.abc import Iterator
++    from collections.abc import Generator
+     from contextlib import contextmanager
+ 
+     from test_driver.driver import Driver, load_driver_configuration
+@@ -75,7 +75,7 @@ in
+         xdotool("key", "Return")
+ 
+     @contextmanager
+-    def test_display() -> Iterator[None]:
++    def test_display() -> Generator[None]:
+         # Keep the viewer visible while debugging the outer test interactively.
+         if driver.interactive and os.environ.get("DISPLAY"):
+             yield
