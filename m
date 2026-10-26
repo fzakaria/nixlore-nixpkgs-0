@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable-bin: 1.17.0+20261012git02eb136ad -> 1.17.0+20261026git04cafbb29
-Date: Mon, 26 Oct 2026 20:53:27 +0000
-Message-ID: <579388.patch.fd286dafa785@nixpkgs.nixlore.dev>
-In-Reply-To: <579388@nixpkgs.nixlore.dev>
-References: <579388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.154.0 -> 1.154.1
+Date: Mon, 26 Oct 2026 20:53:40 +0000
+Message-ID: <579389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579388/commits/fd286dafa785ac97ffadc60f91e9e1815fb1f5bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #579065.
 
-diff --git a/pkgs/by-name/re/renode-unstable-bin/package.nix b/pkgs/by-name/re/renode-unstable-bin/package.nix
-index 7bfaec759779..9c89bf9da81e 100644
---- a/pkgs/by-name/re/renode-unstable-bin/package.nix
-+++ b/pkgs/by-name/re/renode-unstable-bin/package.nix
-@@ -6,11 +6,11 @@
- renode-bin.overrideAttrs (
-   finalAttrs: _: {
-     pname = "renode-unstable";
--    version = "1.17.0+20261012git02eb136ad";
-+    version = "1.17.0+20261026git04cafbb29";
- 
-     src = fetchurl {
-       url = "https://builds.renode.io/renode-${finalAttrs.version}.linux.tar.gz";
--      hash = "sha256-6rcZKdb+CVnNV8ItIRKXx6hy2qdMz8tERbTU1I83QEk=";
-+      hash = "sha256-phgMaYgn/MIcxS3cH5L47NsLmb/vWoSBKo6D/U3pdXA=";
-     };
- 
-     passthru.updateScript = ./update.sh;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579389
+base-commit: 89844ad35df40e876cb6d0a3a319fbf65ea4b984
