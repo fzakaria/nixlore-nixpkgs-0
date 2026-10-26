@@ -1,18 +1,17 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cataclysm-dda-git: Either remove or update
-Date: Mon, 26 Oct 2026 15:05:44 +0000
-Message-ID: <579261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
+Date: Mon, 26 Oct 2026 15:06:42 +0000
+Message-ID: <579247.c6419445247@nixpkgs.nixlore.dev>
+In-Reply-To: <579247@nixpkgs.nixlore.dev>
+References: <579247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579261
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#issuecomment-6419445247
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ``cataclysm-dda-git`` package hasn't had its source updated since 2024. I think if the intention is for it to remain it should get regularly updated to the latest commits as a package that follows unstable, but I imagine the simpler thing to do is just to remove it. Alternatively, if the goal is just to provide a simpler way to override the git version for people that want to manually update it, I think that should either be documented in the package description or moved to an override of the base package, since otherwise its an unclear package.
+Hey, thanks for the quick reply, and glad to see a version bump PR draft.
 
-@mnacamura @DeeUnderscore @philocalyst
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/579261
+Correct me if I'm wrong – upstream still vendors brotli, thus https://github.com/NixOS/nixpkgs/pull/579239 does not help close out https://github.com/NixOS/nixpkgs/issues/578375. From my understanding, both this PR and https://github.com/NixOS/nixpkgs/pull/579239 cause the same amount of rebuilds and can both go into master.
