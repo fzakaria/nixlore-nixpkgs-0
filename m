@@ -1,17 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mautrix-bluesky: init at 25.10, mautrix-gvoice: init at 26.11, mautrix-irc: init at 0-unstable-2026-11-16, mautrix-linkedin: init at 26.11, mautrix-twitter: init at 26.09, mautrix-zulip: init at 25.11
-Date: Mon, 26 Oct 2026 00:35:27 +0000
-Message-ID: <579016.c6405607678@nixpkgs.nixlore.dev>
-In-Reply-To: <579016@nixpkgs.nixlore.dev>
-References: <579016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Switch to autoPatchelfHook
+Date: Mon, 26 Oct 2026 00:35:33 +0000
+Message-ID: <579025.merged.1792974933@nixpkgs.nixlore.dev>
+In-Reply-To: <579025@nixpkgs.nixlore.dev>
+References: <579025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016#issuecomment-6405607678
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579025
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not for me. Whatever i try, if i do not specifically tell nixpkgs-review to build one of the packages it fails. 
-
-But they build individually
+Merged into master as 7214edcd0a8550cbbd117293cff06726b2fbca63.
