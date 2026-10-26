@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-lfs: 3.8.0 -> 3.8.1
-Date: Mon, 26 Oct 2026 09:21:59 +0000
-Message-ID: <579152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-lfs: 3.8.0 -> 3.8.1
+Date: Mon, 26 Oct 2026 09:22:00 +0000
+Message-ID: <579152.patch.b5c49274a9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <579152@nixpkgs.nixlore.dev>
+References: <579152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579152/commits/b5c49274a9fa13185aab596e52ac00423a209a49
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,99 +15,32 @@ Content-Transfer-Encoding: 8bit
 https://github.com/git-lfs/git-lfs/releases/tag/v3.8.1
 
 Fixes CVE-2026-69260, CVE-2026-69261, CVE-2026-105802, and CVE-2026-105803.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579152`
-Commit: `b5c49274a9fa13185aab596e52ac00423a209a49`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/gi/git-lfs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ⏩ 1 package marked as broken and skipped:
-
-- pulsar
-
-  ✅ 43 packages built:
-
-- bundix
-- git-lfs
-- crate2nix
-- dub-to-nix
-- github-backup
-- crystal2nix
-- git-xet
-- haskellPackages.cli-nix
-- git-unroll
-- github-desktop
-- haskellPackages.update-nix-fetchgit
-- haskellPackages.nvfetcher
-- haskellPackages.nix-thunk
-- lixPackageSets.latest.nix-update (lixPackageSets.stable.nix-update, lixPackageSets.lix_2_95.nix-update)
-- lixPackageSets.lix_2_96.nix-update
-- lon
-- lixPackageSets.git.nix-update
-- nim_lk
-- nix-prefetch-git
-- luarocks-packages-updater
-- nix-update
-- mdbook-graphviz
-- nix-prefetch-scripts
-- nix-update-source
-- nvfetcher
-- prefetch-swiftpm-deps (swiftPackages.prefetch-swiftpm-deps)
-- prefetch-yarn-deps
-- npins
-- cabal2nix
-- python314Packages.nixpkgs-updaters-library
-- nixtamal
-- python313Packages.nixpkgs-updaters-library
-- tests.fetchFromHuggingFace.rootDir
-- tests.fetchFromHuggingFace.simple
-- tests.fetchgit.cached-prefetch-avoids-fetch
-- tests.fetchgit.prefetch-git-no-add-path
-- update-nix-fetchgit
-- update-python-libraries
-- prowlarr
-- radarr
-- vimPluginsUpdater
-- lidarr
-- sonarr
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579152
-base-commit: 886f47f64208f9f3153198480448e36829201074
+diff --git a/pkgs/by-name/gi/git-lfs/package.nix b/pkgs/by-name/gi/git-lfs/package.nix
+index fd618b0b93c5..77084339c959 100644
+--- a/pkgs/by-name/gi/git-lfs/package.nix
++++ b/pkgs/by-name/gi/git-lfs/package.nix
+@@ -12,17 +12,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "git-lfs";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "git-lfs";
+     repo = "git-lfs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0EmIP0h1te5opicGAWJalPCxz2q42M5a0oHHt0QafDA=";
++    hash = "sha256-HqAzgnct0myRef8K95qdCNY9v8tDn0tHw1VbCpHuzjs=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-5N2ygwzxbSiTuwusCF9/wpcZsrNzPalbrEOLTs2ywII=";
++  vendorHash = "sha256-M8wYdEMYUrmEXPUCnSa4zL9/G4w/+CL+jXwmZDDNOrw=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
