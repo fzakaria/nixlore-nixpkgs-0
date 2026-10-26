@@ -1,17 +1,21 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/virtualisation/podman: `virtualisation.podman.defaultNetwork.settings` written to a path podman no longer reads
-Date: Mon, 26 Oct 2026 22:54:45 +0000
-Message-ID: <574549.c6429259275@nixpkgs.nixlore.dev>
-In-Reply-To: <574549@nixpkgs.nixlore.dev>
-References: <574549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libcublas: use standalone cuBLAS releases
+Date: Mon, 26 Oct 2026 23:08:32 +0000
+Message-ID: <574103.r5660293491@nixpkgs.nixlore.dev>
+In-Reply-To: <574103@nixpkgs.nixlore.dev>
+References: <574103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574549#issuecomment-6429259275
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574103#pullrequestreview-5660293491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NyCodeGHG Are you on NixOS 26.05 ? I updated to latest nixpkgs for this channel and the problem is still present.
+Approved.
 
-`podman network inspect podman | grep dns_enabled` still shows `false`.
+The `stubs` and `pkg-config file` hack is very unsatisfying, but I'm not sure we have the choice.
+
+LGTM. Feel free to merge if you are confident.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
