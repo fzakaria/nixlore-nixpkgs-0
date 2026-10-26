@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BenZuckier" <ben.zuckier@anterior.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libreoffice: check writeable dir for dbus address fallback
-Date: Mon, 26 Oct 2026 18:13:22 +0000
-Message-ID: <579324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: check writeable dir for dbus address fallback
+Date: Mon, 26 Oct 2026 18:13:23 +0000
+Message-ID: <579324.patch.ce91dba115ae@nixpkgs.nixlore.dev>
+In-Reply-To: <579324@nixpkgs.nixlore.dev>
+References: <579324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579324/commits/ce91dba115ae3411661204ce0b014b9092ef3542
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #572140.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c0ebe772c494c9063eeb06af6d975d5afae22c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579324
-base-commit: ee180b281f162be987386c8b1e94947d5aec783c
+ pkgs/applications/office/libreoffice/wrapper.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
+index 165482e3bf16..447e86780597 100644
+--- a/pkgs/applications/office/libreoffice/wrapper.nix
++++ b/pkgs/applications/office/libreoffice/wrapper.nix
+@@ -100,7 +100,12 @@ let
+       (lib.escapeShellArg ''
+         if ! ( test -n "$DBUS_SESSION_BUS_ADDRESS" ); then
+             dbus_tmp_dir="/run/user/$(id -u)/libreoffice-dbus"
+-            if ! test -d "$dbus_tmp_dir" && test -d "/run"; then
++            # Sometimes /run exists but is not writeable, (like when running in
++            # a linux builder on darwin) giving
++            # `mkdir: cannot create directory '/run/user': Permission denied`
++            # instead of going to the next fallback.  Ensure we test with `-w`
++            # and not `-d`.
++            if ! test -d "$dbus_tmp_dir" && test -w "/run"; then
+                     mkdir -p "$dbus_tmp_dir"
+             fi
+             if ! test -d "$dbus_tmp_dir"; then
