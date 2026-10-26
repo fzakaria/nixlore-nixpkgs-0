@@ -1,19 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
-Date: Mon, 26 Oct 2026 21:40:59 +0000
-Message-ID: <576986.r5659484490@nixpkgs.nixlore.dev>
-In-Reply-To: <576986@nixpkgs.nixlore.dev>
-References: <576986@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Mon, 26 Oct 2026 23:54:06 +0000
+Message-ID: <576945.c6430148408@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#pullrequestreview-5659484490
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6430148408
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for creating this list. I’ll pick up a handful of packages tomorrow.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Off topic:
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+It’s probably been mentioned in the past. But, would be cool if this can show up as part of evaluating nix configuration.
+
+Print list of packages/derivations that have no maintainer, or at risk of becoming orphan.
+
+Obvious benefit here is reaching a wider audience. Of course, should be able to silence the message if one does not care or running in automated fashion (ie, CI).
