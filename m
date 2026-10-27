@@ -1,15 +1,15 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.61.0 -> 3.0.0
-Date: Tue, 27 Oct 2026 01:16:19 +0000
-Message-ID: <577836.c6431291446@nixpkgs.nixlore.dev>
-In-Reply-To: <577836@nixpkgs.nixlore.dev>
-References: <577836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfyui: 0.39.2 -> 0.42.5
+Date: Tue, 27 Oct 2026 01:43:31 +0000
+Message-ID: <577667.c6431648789@nixpkgs.nixlore.dev>
+In-Reply-To: <577667@nixpkgs.nixlore.dev>
+References: <577667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577836#issuecomment-6431291446
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577667#issuecomment-6431648789
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of ~~https://github.com/NixOS/nixpkgs/pull/577836~~ https://github.com/NixOS/nixpkgs/pull/576614?
+@SuperSandro2000 think this one's ready to go — worth merging when you get a chance?
