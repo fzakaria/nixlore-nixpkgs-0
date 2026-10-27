@@ -1,61 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.3.2 -> 1.4.1
-Date: Tue, 27 Oct 2026 15:22:00 +0000
-Message-ID: <579185.c6445942737@nixpkgs.nixlore.dev>
-In-Reply-To: <579185@nixpkgs.nixlore.dev>
-References: <579185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 8.7.3 -> 8.8.0
+Date: Tue, 27 Oct 2026 15:27:34 +0000
+Message-ID: <579103.c6446075425@nixpkgs.nixlore.dev>
+In-Reply-To: <579103@nixpkgs.nixlore.dev>
+References: <579103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579185#issuecomment-6445942737
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579103#issuecomment-6446075425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@josephst wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: josephst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: josephst is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 579185`
-Commit: [`ffa9441a2d5dd6f7014b674d65df7f3ef91cd98c`](https://github.com/NixOS/nixpkgs/commit/ffa9441a2d5dd6f7014b674d65df7f3ef91cd98c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffa9441a2d5dd6f7014b674d65df7f3ef91cd98c..pull/579185/head))
-Merge: [`c7b7ab55559b7ebdfda015d762e250f83185c13e`](https://github.com/NixOS/nixpkgs/commit/c7b7ab55559b7ebdfda015d762e250f83185c13e)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/40519873623/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- pyrefly
-- python313Packages.shacl2code
-- python314Packages.shacl2code
-- python313Packages.spdx-python-model
-- python314Packages.spdx-python-model
-- sbom-cve-check
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- pyrefly
-- python314Packages.shacl2code
-- python314Packages.spdx-python-model
-- sbom-cve-check
-- python313Packages.shacl2code
-- python313Packages.spdx-python-model
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 6 packages built:
-
-- pyrefly
-- python313Packages.shacl2code
-- python313Packages.spdx-python-model
-- python314Packages.shacl2code
-- python314Packages.spdx-python-model
-- sbom-cve-check
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
