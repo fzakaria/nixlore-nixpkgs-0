@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_dislocker:_0.7.3-unstable-2026-08-31_=E2=86=92_?= =?utf-8?q?0.7.4,_unbreak_on_Darwin?=
-Date: Mon, 26 Oct 2026 22:57:30 +0000
-Message-ID: <577186.c6429301946@nixpkgs.nixlore.dev>
-In-Reply-To: <577186@nixpkgs.nixlore.dev>
-References: <577186@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: patchelf failures caused by 0.19.2
+Date: Tue, 27 Oct 2026 02:22:21 +0000
+Message-ID: <577387.c6432162079@nixpkgs.nixlore.dev>
+In-Reply-To: <577387@nixpkgs.nixlore.dev>
+References: <577387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186#issuecomment-6429301946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387#issuecomment-6432162079
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+https://github.com/NixOS/patchelf/pull/672 is merged
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-577186-to-release-26.05 origin/release-26.05
-cd .worktree/backport-577186-to-release-26.05
-git switch --create backport-577186-to-release-26.05
-git cherry-pick -x 3143826d3bdac82c61d0a35b653959029cbf0d00 f28f0780fc71f8c0444c8e0ab53c3617d9ee3bfa 3baf808366b4810c42351c29e384e1922173b9aa
-```
+also, another Node reproduction to add:
+
+With nixpkgs `31f3e225826b`, patchelf 0.19.2 corrupted the official prebuilt Node 24.22.1 binary during `autoPatchelfHook` processing. Applying the source changes from upstream commit `59acc3d98b4961cfddf02090d9426ac735603218` fixed it on both `x86_64-linux` and `aarch64-linux`. The Node archives and checksums were unchanged.
+
+https://github.com/NixOS/nixpkgs/issues/579143 reports similar symptoms with Cursor’s bundled Node.
