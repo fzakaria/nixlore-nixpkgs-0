@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nss_latest: 3.131.1 -> 3.132
-Date: Tue, 27 Oct 2026 09:45:31 +0000
-Message-ID: <578958.merged.1793094331@nixpkgs.nixlore.dev>
-In-Reply-To: <578958@nixpkgs.nixlore.dev>
-References: <578958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: correct `meta` for overridden extensions
+Date: Tue, 27 Oct 2026 10:40:51 +0000
+Message-ID: <579029.r5665731593@nixpkgs.nixlore.dev>
+In-Reply-To: <579029@nixpkgs.nixlore.dev>
+References: <579029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578958
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579029#pullrequestreview-5665731593
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fb27740a4a326adcd374614ae194c4898cfd5cb4.
+Approved.
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>
