@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: 2.16.2 -> 2.17.0
-Date: Tue, 27 Oct 2026 09:52:12 +0000
-Message-ID: <579432.c6438727016@nixpkgs.nixlore.dev>
-In-Reply-To: <579432@nixpkgs.nixlore.dev>
-References: <579432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-mcp: 0.9.2 -> 0.10.0
+Date: Tue, 27 Oct 2026 09:53:23 +0000
+Message-ID: <579532.merged.1793094803@nixpkgs.nixlore.dev>
+In-Reply-To: <579532@nixpkgs.nixlore.dev>
+References: <579532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579432#issuecomment-6438727016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579432`
-Commit: `05f3bc5cedadb8f635d008630c452e107f0f77e0`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- harlequin
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- harlequin
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- harlequin
+Merged into master as 05598c0388bf3004f829315044f297b1ccce9125.
