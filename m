@@ -1,23 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
-Date: Tue, 27 Oct 2026 19:24:48 +0000
-Message-ID: <579247.c6451465422@nixpkgs.nixlore.dev>
-In-Reply-To: <579247@nixpkgs.nixlore.dev>
-References: <579247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-form: 1.15.0 -> 1.16.0
+Date: Tue, 27 Oct 2026 19:25:53 +0000
+Message-ID: <579451.merged.1793129153@nixpkgs.nixlore.dev>
+In-Reply-To: <579451@nixpkgs.nixlore.dev>
+References: <579451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#issuecomment-6451465422
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579451
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We might want to just get it over with and do 'all'.
-> 
-> Agree, done – fixed up into the first commit.
-
-If we're going to keep the 'all', I think we need all the other dependencies.  It's currently failing to build because it's missing `rapidjson`.
-
-I'm not against saving that for another PR if it's going to turn into a big project.
-
-Also maybe we want to consider doing some of this for 10+ only, since that's where they added `--with-system-libs`?
+Merged into master as dd284a1fedcd01a825ee80d918a2a70f22ee9340.
