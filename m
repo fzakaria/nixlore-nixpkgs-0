@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb-mcp-server: 0.2.0 -> 0.3.0
-Date: Tue, 27 Oct 2026 09:56:10 +0000
-Message-ID: <579445.merged.1793094970@nixpkgs.nixlore.dev>
-In-Reply-To: <579445@nixpkgs.nixlore.dev>
-References: <579445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: fix i686 build
+Date: Tue, 27 Oct 2026 10:02:16 +0000
+Message-ID: <579334.c6438911512@nixpkgs.nixlore.dev>
+In-Reply-To: <579334@nixpkgs.nixlore.dev>
+References: <579334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579445
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579334#issuecomment-6438911512
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40047b633acdfe6a0ed1c5be67b06b379abc1628.
+OK at least we tried, this has zero rebuilds on the nix infra so just merging this
