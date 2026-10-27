@@ -1,182 +1,50 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] slsk-batchdl: use runtime packages from nixpkg
-Date: Tue, 27 Oct 2026 13:47:06 +0000
-Message-ID: <579658.patch.391e503101b1@nixpkgs.nixlore.dev>
-In-Reply-To: <579658@nixpkgs.nixlore.dev>
-References: <579658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-test-driver: Use monotonic time
+Date: Tue, 27 Oct 2026 13:50:54 +0000
+Message-ID: <579659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579658/commits/391e503101b1ead66b5645f634461f2ed20e8a80
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579659
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slsk-batchdl/deps.json   | 115 -----------------------
- pkgs/by-name/sl/slsk-batchdl/package.nix |  14 ++-
- 2 files changed, 13 insertions(+), 116 deletions(-)
+## Things done
+Update instances of `time.time()` in the NixOS test driver to use `time.monotonic()`.
 
-diff --git a/pkgs/by-name/sl/slsk-batchdl/deps.json b/pkgs/by-name/sl/slsk-batchdl/deps.json
-index ac04a5fced0a..e540e206db66 100644
---- a/pkgs/by-name/sl/slsk-batchdl/deps.json
-+++ b/pkgs/by-name/sl/slsk-batchdl/deps.json
-@@ -39,91 +39,6 @@
-     "version": "1.11.72",
-     "hash": "sha256-MRt7yj6+/ORmr2WBERpQ+1gMRzIaPFKddHoB4zZmv2k="
-   },
--  {
--    "pname": "Microsoft.AspNetCore.App.Ref",
--    "version": "8.0.23",
--    "hash": "sha256-MhWoomc6BwUta7PxbnGC3Fno+GQx3aUEtg/LBDAEi38="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-tG2pcAzeiDBouBrMVaYrCD2M2jCXJ4wk2sNOF2KQILk="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
--    "version": "8.0.23",
--    "hash": "sha256-PGtAymoWt5+PBLjt+krej6KruhWy+D+dUE4PgVZSx88="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-fZQKWvYkS/fXUK8BIWD4dSOo1jltO0fDSy0TT+U3H9c="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.osx-x64",
--    "version": "8.0.23",
--    "hash": "sha256-HsEhlsBgaDkIDgVz3oPkFe3dRcYFqrHEnikKaTqqWpo="
--  },
--  {
--    "pname": "Microsoft.Bcl.AsyncInterfaces",
--    "version": "9.0.1",
--    "hash": "sha256-A3W2Hvhlf1ODx1NYWHwUyziZOGMaDPvXHZ/ubgNLYJA="
--  },
--  {
--    "pname": "Microsoft.CSharp",
--    "version": "4.7.0",
--    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
--  },
--  {
--    "pname": "Microsoft.NET.ILLink.Tasks",
--    "version": "8.0.23",
--    "hash": "sha256-CZRiTLcHzhuitBOdeGnLZbVrzh6qwwhTbd7ET4yxVJU="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-C7fkJ6CSrORo8ST27oN1bvApyFD/3P5G40LEJHan8dQ="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.linux-x64",
--    "version": "8.0.23",
--    "hash": "sha256-QSyUAyYwlDbFdWXKMD+Gm+2gkwjEZu+JyxpTIuIHl5w="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.osx-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-7ztl28l8zPNREGKvR9IcrVDm13/Fi2xSqD8fjxE6yLM="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.osx-x64",
--    "version": "8.0.23",
--    "hash": "sha256-/eDywkBIggw2lt65yf1HFs8wSc1IgrTpEg/aKIz1y7g="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Ref",
--    "version": "8.0.23",
--    "hash": "sha256-Vevn8gsO4gCnGo0ns6B7i0MedAnEq3nBgnqx/E7aI44="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-DyEbaM692s4YBvufr3ebhFH9j2miUAisTIXT5E3fCYg="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
--    "version": "8.0.23",
--    "hash": "sha256-s5iFeWfR2RebcBVPJcxxs2ceDdyol6ut2+g2kRCGIJs="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.osx-arm64",
--    "version": "8.0.23",
--    "hash": "sha256-IN/OdsXuwiuJG7gu/Gh7nVoL8rgUyMlK+LOkrHoyo+s="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.osx-x64",
--    "version": "8.0.23",
--    "hash": "sha256-86dZZBxKLtaQH17UBBIu1nO8CNfxT64ZBL+HRf1kd4A="
--  },
-   {
-     "pname": "Newtonsoft.Json",
-     "version": "13.0.3",
-@@ -154,41 +69,11 @@
-     "version": "7.0.0",
-     "hash": "sha256-7IPt39cY+0j0ZcRr/J45xPtEjnSXdUJ/5ai3ebaYQiE="
-   },
--  {
--    "pname": "System.IO.Pipelines",
--    "version": "9.0.1",
--    "hash": "sha256-CnmDanknCGbNnoDjgZw62M/Grg8IMTJDa8x3P07UR2A="
--  },
-   {
-     "pname": "System.Management",
-     "version": "7.0.2",
-     "hash": "sha256-bJ21ILQfbHb8mX2wnVh7WP/Ip7gdVPIw+BamQuifTVY="
-   },
--  {
--    "pname": "System.Memory",
--    "version": "4.6.0",
--    "hash": "sha256-OhAEKzUM6eEaH99DcGaMz2pFLG/q/N4KVWqqiBYUOFo="
--  },
--  {
--    "pname": "System.Text.Encodings.Web",
--    "version": "9.0.1",
--    "hash": "sha256-iuAVcTiiZQLCZjDfDqdLLPHqZdZqvFabwLFHiVYdRJo="
--  },
--  {
--    "pname": "System.Text.Json",
--    "version": "9.0.1",
--    "hash": "sha256-2dqE+Mx5eJZ8db74ofUiUXHOSxDCmXw5n9VC9w4fUr0="
--  },
--  {
--    "pname": "System.Threading.Tasks.Extensions",
--    "version": "4.6.0",
--    "hash": "sha256-OwIB0dpcdnyfvTUUj6gQfKW2XF2pWsQhykwM1HNCHqY="
--  },
--  {
--    "pname": "System.ValueTuple",
--    "version": "4.5.0",
--    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
--  },
-   {
-     "pname": "TagLibSharp",
-     "version": "2.3.0",
-diff --git a/pkgs/by-name/sl/slsk-batchdl/package.nix b/pkgs/by-name/sl/slsk-batchdl/package.nix
-index fc1daf3ebb62..db12fabf934e 100644
---- a/pkgs/by-name/sl/slsk-batchdl/package.nix
-+++ b/pkgs/by-name/sl/slsk-batchdl/package.nix
-@@ -31,7 +31,19 @@ buildDotnetModule (finalAttrs: {
-   # See: https://github.com/fiso64/sockseek/issues/111
-   # testProjectFile = "slsk-batchdl.Tests/slsk-batchdl.Tests.csproj";
- 
--  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-sdk =
-+    with dotnetCorePackages;
-+    sdk_10_0
-+    // {
-+      inherit
-+        (combinePackages [
-+          sdk_10_0
-+          sdk_8_0
-+        ])
-+        packages
-+        targetPackages
-+        ;
-+    };
-   nugetDeps = ./deps.json;
-   executables = [ "sldl" ];
- 
+Assisted-by: Codex (GPT-6)
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579659
+base-commit: 727de28a5d3b8dc33bd16bf4b88c3c0533128934
