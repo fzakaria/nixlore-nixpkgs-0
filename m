@@ -1,37 +1,33 @@
 From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] aws-ofi-nccl: only update to stable releases
-Date: Tue, 27 Oct 2026 21:51:13 +0000
-Message-ID: <579809.patch.f286d6ead08b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] aws-ofi-nccl: limit platforms to Linux
+Date: Tue, 27 Oct 2026 21:51:14 +0000
+Message-ID: <579809.patch.e420ef450add@nixpkgs.nixlore.dev>
 In-Reply-To: <579809@nixpkgs.nixlore.dev>
 References: <579809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809/commits/f286d6ead08b132b9650aae6aa9fb2dc88a94314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809/commits/e420ef450add0a19679c7e28a3988609c1e4a241
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The plugin needs CUDA and libfabric's rdma-core providers, which nixpkgs only has on Linux.
+
 Assisted-by: Claude Opus 5.5
 ---
- pkgs/by-name/aw/aws-ofi-nccl/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/aw/aws-ofi-nccl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/aw/aws-ofi-nccl/package.nix b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
-index edb4d71f832c..9d7c26abf405 100644
+index 9d7c26abf405..e7fc9d28c66d 100644
 --- a/pkgs/by-name/aw/aws-ofi-nccl/package.nix
 +++ b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
-@@ -51,7 +51,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v(\\d+\\.\\d+\\.\\d+)$"
-+    ];
-+  };
- 
-   meta = {
-     description = "This is a plugin which lets EC2 developers use libfabric as network provider while running NCCL applications";
+@@ -64,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/aws/aws-ofi-nccl/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jlesquembre ];
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux;
+   };
+ })
