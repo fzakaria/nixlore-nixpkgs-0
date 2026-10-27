@@ -1,84 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "caldetas" <caldetas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flap-alerted: 4.5.0 -> 4.6.0
-Date: Tue, 27 Oct 2026 14:59:44 +0000
-Message-ID: <579680.c6445373422@nixpkgs.nixlore.dev>
-In-Reply-To: <579680@nixpkgs.nixlore.dev>
-References: <579680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradient: expose frontend package for build triggering
+Date: Tue, 27 Oct 2026 15:03:10 +0000
+Message-ID: <579682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579680#issuecomment-6445373422
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579682
+X-GitHub-Login: caldetas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This PR updates exposes the frontend as a top-level gradient-frontend package.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6212f83`](https://github.com/Defelo/nixpkgs-review-gha/commit/6212f835e1fb85f049f2002315356c5bc33fc756))
+The frontend remains available through gradient.frontend passthru for the existing NixOS module, while the top-level package allows it to be built and checked independently.
 
-Command: `nixpkgs-review pr 579680 --tests`
-Commit: [`d9d7e8d1e83dc57ae24e9ce76b36980300ae5f51`](https://github.com/NixOS/nixpkgs/commit/d9d7e8d1e83dc57ae24e9ce76b36980300ae5f51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9d7e8d1e83dc57ae24e9ce76b36980300ae5f51..pull/579680/head))
-Merge: [`913c6c8e670bab0169c206726f806d251356fc5b`](https://github.com/NixOS/nixpkgs/commit/913c6c8e670bab0169c206726f806d251356fc5b)
+The hash that changed was caused by building an old frontend version, it does not have to be changed.
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/40525523885/attempts/1
+## Things done
 
-Download packages from cache:
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/855fgdlzj19qkh4gklqj3233lr45vmyq-vm-test-run-flap-alerted \
-  /nix/store/l2bhyg7mhnqawlnn48dwyfzcp8wq9lxk-flap-alerted-4.6.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/sds319p6xcv5fzj75cppqnx9fqyy5qcs-flap-alerted-4.6.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bpk2ci0zag9m1hpvazy3ipwlh0dr6gvm-flap-alerted-4.6.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- flap-alerted.tests.flap-alerted
-:white_check_mark: 1 package built:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- flap-alerted
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- flap-alerted
-:grey_question: 1 package not supported on this runner:
-
-- flap-alerted.tests.flap-alerted
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- flap-alerted
-:grey_question: 1 package not supported on this runner:
-
-- flap-alerted.tests.flap-alerted
+GitHub: https://github.com/NixOS/nixpkgs/pull/579682
+base-commit: e82e6e6c470d1076617f2b1e47b5b111ca401c9d
