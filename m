@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RELEASE-26.05] uv: use only the system CA store
-Date: Tue, 27 Oct 2026 11:06:13 +0000
-Message-ID: <576587.closed.1793099173@nixpkgs.nixlore.dev>
-In-Reply-To: <576587@nixpkgs.nixlore.dev>
-References: <576587@nixpkgs.nixlore.dev>
+Subject: Re: _1password-gui: chrome_crashpad_handler can't load libglib-2.0; 8.12.42 aborts at startup (SIGTRAP)
+Date: Tue, 27 Oct 2026 14:55:00 +0000
+Message-ID: <576668.c6445258096@nixpkgs.nixlore.dev>
+In-Reply-To: <576668@nixpkgs.nixlore.dev>
+References: <576668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576587
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576668#issuecomment-6445258096
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be fixed in https://github.com/NixOS/nixpkgs/pull/579025
