@@ -1,17 +1,19 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-26.05]_dislocker:_0.7.3-unsta?= =?utf-8?q?ble-2026-08-31_=E2=86=92_0.7.4,_unbreak_on_Darwin?=
-Date: Tue, 27 Oct 2026 14:10:16 +0000
-Message-ID: <579490.r5668414417@nixpkgs.nixlore.dev>
-In-Reply-To: <579490@nixpkgs.nixlore.dev>
-References: <579490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: update ffmpeg in accordance with upstream
+Date: Tue, 27 Oct 2026 14:11:41 +0000
+Message-ID: <579228.r5668437606@nixpkgs.nixlore.dev>
+In-Reply-To: <579228@nixpkgs.nixlore.dev>
+References: <579228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579490#pullrequestreview-5668414417
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579228#pullrequestreview-5668437606
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yuannan <yuannan@users.noreply.github.com>
+VLC is already on 3.0.24 going to ffmpeg8 is fine, there are some other things I had on my radar to do with this package and this was one. The security implications are however weaker than you have made it out to be, I see some random leaf packages are broke not related to this though.
+
+Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
