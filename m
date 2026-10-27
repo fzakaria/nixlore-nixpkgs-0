@@ -1,17 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: patchelf failures caused by 0.19.2
-Date: Tue, 27 Oct 2026 15:39:46 +0000
-Message-ID: <577387.c6446363952@nixpkgs.nixlore.dev>
-In-Reply-To: <577387@nixpkgs.nixlore.dev>
-References: <577387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-desktop: use electron_43
+Date: Tue, 27 Oct 2026 17:39:55 +0000
+Message-ID: <577268.c6449215280@nixpkgs.nixlore.dev>
+In-Reply-To: <577268@nixpkgs.nixlore.dev>
+References: <577268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387#issuecomment-6446363952
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577268#issuecomment-6449215280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/issues/576779 is also (partially) caused by this, and the accompanying PR https://github.com/NixOS/nixpkgs/pull/578975 will contain a fix that can be reverted for the new patchelf version.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-If the PR had a separate commit with the revert-able part that we could link here, that would be cool.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-577268-to-release-26.05 origin/release-26.05
+cd .worktree/backport-577268-to-release-26.05
+git switch --create backport-577268-to-release-26.05
+git cherry-pick -x 103297f46a8d842258843207e20e95af5d571123
+```
