@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-xbox: 0.3.0 -> 0.4.0
-Date: Tue, 27 Oct 2026 23:07:05 +0000
-Message-ID: <579839.patch.a226dada7587@nixpkgs.nixlore.dev>
-In-Reply-To: <579839@nixpkgs.nixlore.dev>
-References: <579839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule.goModules: add test suite for FOD fetching
+Date: Tue, 27 Oct 2026 23:07:31 +0000
+Message-ID: <579829.c6455805208@nixpkgs.nixlore.dev>
+In-Reply-To: <579829@nixpkgs.nixlore.dev>
+References: <579829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579839/commits/a226dada758733727a46de150d26a5f628f7f3e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579829#issuecomment-6455805208
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-xbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-xbox/default.nix b/pkgs/development/python-modules/python-xbox/default.nix
-index 02afea22246a..4ca4f165d425 100644
---- a/pkgs/development/python-modules/python-xbox/default.nix
-+++ b/pkgs/development/python-modules/python-xbox/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-xbox";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tr4nt0r";
-     repo = "python-xbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Aw6EdGkKDEb75mAPZm+z4V1Y4sCNGIxbOmSE9tv1YFY=";
-+    hash = "sha256-Y2dwurzhqHg6MewY65YwX7axc8tLrfkFLQGlAJFLUIo=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579829 --tests`
+Commit: `e94a77e0eb348f851b4f4c406d2b3846b16bc04f`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- tests.go.goModules.deleteVendor
+- tests.go.goModules.env
+- tests.go.goModules.modPostBuild
+- tests.go.goModules.modRoot
+- tests.go.goModules.overrideModAttrs
+- tests.go.goModules.patches
+- tests.go.goModules.proxyVendor
+- tests.go.goModules.proxyVendor-modRoot
