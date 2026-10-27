@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kiriwalawren" <kiriwalawren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symposium: init at 0.5.1
-Date: Tue, 27 Oct 2026 16:31:15 +0000
-Message-ID: <577716.merged.1793118675@nixpkgs.nixlore.dev>
-In-Reply-To: <577716@nixpkgs.nixlore.dev>
-References: <577716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
+Date: Tue, 27 Oct 2026 16:36:08 +0000
+Message-ID: <577983.c6447671298@nixpkgs.nixlore.dev>
+In-Reply-To: <577983@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577716
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#issuecomment-6447671298
+X-GitHub-Login: kiriwalawren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4244af2ad27ebaaa8d12c46caf27d4396987571.
+@purcell, @tie, @niklaskorz, @karaolidis, @nyanloutre. Would any of you be willing to review this PR? Thanks in advance.
