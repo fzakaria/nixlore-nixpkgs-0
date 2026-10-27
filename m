@@ -1,51 +1,39 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unzip: add patch for CVE-2018-1000035
-Date: Tue, 27 Oct 2026 18:57:53 +0000
-Message-ID: <579754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unzip: add patch for CVE-2018-1000035
+Date: Tue, 27 Oct 2026 18:57:54 +0000
+Message-ID: <579754.patch.e11fafc72bd7@nixpkgs.nixlore.dev>
+In-Reply-To: <579754@nixpkgs.nixlore.dev>
+References: <579754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579754/commits/e11fafc72bd7fd92cc63d3b60f6447cf9c522844
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently started scanning my systems for vulnerability using [sbomnix](https://github.com/tiiuae/sbomnix) and saw that protontricks was pulling this vulnerability in transitively. I did use AI (Claude Opus 5.5) to confirm that this actually affects the version distributed by nixpkgs, and it told me there was a patch that debian uses.
+Heap overflow in the password prompt (UzpPassword, fileio.c) for
+password-protected archives. Patch from Debian (6.0-22+), originally
+from SUSE: https://bugs.debian.org/889838
 
-So this is my first try patching a package. I hope this is the correct way of doing this.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579754
-base-commit: 8c5f6df35946b86bfdd36293e47c2f3457eeae75
+ pkgs/by-name/un/unzip/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
+index c6893ddef92f..a00dc092e7cf 100644
+--- a/pkgs/by-name/un/unzip/package.nix
++++ b/pkgs/by-name/un/unzip/package.nix
+@@ -38,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ./CVE-2016-9844.patch
+     ./CVE-2018-18384.patch
+     ./dont-hardcode-cc.patch
++    (fetchurl {
++      url = "https://sources.debian.org/data/main/u/unzip/6.0-31/debian/patches/cve-2018-1000035-unzip-buffer-overflow.patch";
++      name = "CVE-2018-1000035-unzip-buffer-overflow.patch";
++      hash = "sha256-TqvD+u3dVuvD1QU0hrYfh1jYQJAnJf1VXTRyz/sJRDc=";
++    })
+     (fetchurl {
+       url = "https://github.com/madler/unzip/commit/41beb477c5744bc396fa1162ee0c14218ec12213.patch";
+       name = "CVE-2019-13232-1.patch";
