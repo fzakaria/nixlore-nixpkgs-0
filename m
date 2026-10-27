@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-10-10 -> 1.2.12-unstable-2026-10-17
-Date: Tue, 27 Oct 2026 20:31:53 +0000
-Message-ID: <578521.r5673892616@nixpkgs.nixlore.dev>
-In-Reply-To: <578521@nixpkgs.nixlore.dev>
-References: <578521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umple-lsp: fix cross compilation
+Date: Tue, 27 Oct 2026 20:57:38 +0000
+Message-ID: <578502.r5674215260@nixpkgs.nixlore.dev>
+In-Reply-To: <578502@nixpkgs.nixlore.dev>
+References: <578502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578521#pullrequestreview-5673892616
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578502#pullrequestreview-5674215260
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+LGTM
+
+Reviewed-by: MysteryBlokHed <MysteryBlokHed@users.noreply.github.com>
