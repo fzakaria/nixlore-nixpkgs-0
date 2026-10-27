@@ -1,27 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Tue, 27 Oct 2026 11:19:27 +0000
-Message-ID: <571493.rc4388057453@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/upki: change timer trigger
+Date: Tue, 27 Oct 2026 15:26:28 +0000
+Message-ID: <571447.r5669742012@nixpkgs.nixlore.dev>
+In-Reply-To: <571447@nixpkgs.nixlore.dev>
+References: <571447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4388057453
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571447#pullrequestreview-5669742012
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+Approved.
 
-It's been two weeks since the ping. Let's expose the `openssl_3_5_fips` and `openssl_3_6_fips` packages.
+Reviewed-by: cpu <cpu@users.noreply.github.com>
