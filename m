@@ -1,56 +1,40 @@
 From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harper-desktop: 2.13.0 -> 3.0.0
-Date: Tue, 27 Oct 2026 05:17:35 +0000
-Message-ID: <579534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harper-desktop: 2.13.0 -> 3.0.0
+Date: Tue, 27 Oct 2026 05:17:36 +0000
+Message-ID: <579534.patch.76cc4cad763f@nixpkgs.nixlore.dev>
+In-Reply-To: <579534@nixpkgs.nixlore.dev>
+References: <579534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579534/commits/76cc4cad763f8d33144b8000d0db0f1708633ff9
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `harper-desktop` from `2.13.0` to `3.0.0`.
-
-Upstream release: https://github.com/Automattic/harper/releases/tag/v3.0.0
-
-Ran the package's declared nixpkgs update script and successfully ran `nix-build --no-out-link -A harper-desktop` on `aarch64-darwin`.
-No derivation-valued `harper-desktop.passthru.tests` were present.
-
-Nixpkgs base: `3abfe8dfcc8de92751907045fae370b469970002`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/Automattic/harper/releases/tag/v3.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579534
-base-commit: 3abfe8dfcc8de92751907045fae370b469970002
+ pkgs/by-name/ha/harper-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harper-desktop/package.nix b/pkgs/by-name/ha/harper-desktop/package.nix
+index 751e8d60146d..24e8f6af7df9 100644
+--- a/pkgs/by-name/ha/harper-desktop/package.nix
++++ b/pkgs/by-name/ha/harper-desktop/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "harper-desktop";
+-  version = "2.13.0";
++  version = "3.0.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/Automattic/harper/releases/download/v${finalAttrs.version}/Harper_${finalAttrs.version}_universal.dmg";
+-    hash = "sha256-Kcg+S403OrPFMnLfwSFSOzOMjg/3OdrA5ABlAYWiBUU=";
++    hash = "sha256-zvxe7ytph64CDaIbcCCBKsarOBpRPNjs9n24lhkmGSc=";
+   };
+ 
+   sourceRoot = ".";
