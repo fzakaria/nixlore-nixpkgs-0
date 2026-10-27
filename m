@@ -1,19 +1,22 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.10.0 -> 1.11.0
-Date: Tue, 27 Oct 2026 14:36:18 +0000
-Message-ID: <576055.r5668880849@nixpkgs.nixlore.dev>
-In-Reply-To: <576055@nixpkgs.nixlore.dev>
-References: <576055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rill: init at 0.7.0
+Date: Tue, 27 Oct 2026 15:06:01 +0000
+Message-ID: <575637.rc4390356932@nixpkgs.nixlore.dev>
+In-Reply-To: <575637.rc4388759540@nixpkgs.nixlore.dev>
+References: <575637@nixpkgs.nixlore.dev> <575637.rc4388759540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576055#pullrequestreview-5668880849
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#discussion_r4390356932
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
+> @@ -0,0 +1,69 @@
+> +{
+> +  stdenv,
+> +  fetchFromCodeberg,
+> +  lib,
 
-LGTM
-
-Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>
+is there a document of nix packaging best practices that I can look through that might include this and other tips?
