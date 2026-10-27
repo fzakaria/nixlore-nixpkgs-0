@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions: correct `meta` for overridden extensions
-Date: Tue, 27 Oct 2026 10:40:51 +0000
-Message-ID: <579029.r5665731593@nixpkgs.nixlore.dev>
-In-Reply-To: <579029@nixpkgs.nixlore.dev>
-References: <579029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimagereader-qt: 3.4.3 -> 3.4.4
+Date: Tue, 27 Oct 2026 12:03:30 +0000
+Message-ID: <578985.merged.1793102610@nixpkgs.nixlore.dev>
+In-Reply-To: <578985@nixpkgs.nixlore.dev>
+References: <578985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579029#pullrequestreview-5665731593
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578985
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+Merged into master as 2378afdae77ba463240f295e03bd4902f042672d.
