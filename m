@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: use cacert bundle instead of vendored CA bundle
-Date: Tue, 27 Oct 2026 17:17:08 +0000
-Message-ID: <578553.merged.1793121428@nixpkgs.nixlore.dev>
-In-Reply-To: <578553@nixpkgs.nixlore.dev>
-References: <578553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
+Date: Tue, 27 Oct 2026 17:20:32 +0000
+Message-ID: <578499.rc4391900317@nixpkgs.nixlore.dev>
+In-Reply-To: <578499.rc4388630166@nixpkgs.nixlore.dev>
+References: <578499@nixpkgs.nixlore.dev> <578499.rc4388630166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4391900317
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57a028c30068aa2a7e00fa87300804dab748ff5.
+> diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+> @@ -8,17 +8,17 @@
+> [...]
+> -    hash = "sha256-tRx/ZCyHnDP3BmK/xOgVKtjlKCyKUfIll8y1sSDgzV8=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-gzT45m4S/S7sighNwYw4I01jiLsUrGh+9H9p0neaQDE=";
+>    };
+>  
+>    postPatch = ''
+> -    yq -i '.compilerOptions.types = ["node"]' tsconfig.json
+> +    ${lib.getExe yq-go} -i '.compilerOptions.types = ["node"]' tsconfig.json
+
+All fixed ! Thank you.
