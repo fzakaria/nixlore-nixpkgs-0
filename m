@@ -1,39 +1,17 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.154.1 -> 1.155.0
-Date: Tue, 27 Oct 2026 16:48:34 +0000
-Message-ID: <579715.patch.6c7d4fad3c62@nixpkgs.nixlore.dev>
-In-Reply-To: <579715@nixpkgs.nixlore.dev>
-References: <579715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/upki: use v4 revocation mirror
+Date: Tue, 27 Oct 2026 16:57:03 +0000
+Message-ID: <579713.r5671127494@nixpkgs.nixlore.dev>
+In-Reply-To: <579713@nixpkgs.nixlore.dev>
+References: <579713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579715/commits/6c7d4fad3c62921ce6c74c99033e534b21d44c26
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579713#pullrequestreview-5671127494
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.155.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 087a0fd13e3c..e27b8d1d1a0e 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.154.1";
-+  version = "1.155.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PG0UTQtn1zgeoFoEG82lsrr/Bo4TRTX/UHLGrPV5tGY=";
-+    hash = "sha256-RBu+Z3LuHwoWGDkuYfUdB0VZl3zDaP3rowP759zaTy4=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
