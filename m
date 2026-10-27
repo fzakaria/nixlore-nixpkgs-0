@@ -1,15 +1,30 @@
-From: "jtliang24" <jtliang24@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] obsidian: fix startupWMClass
-Date: Tue, 27 Oct 2026 15:23:59 +0000
-Message-ID: <579683.c6445990441@nixpkgs.nixlore.dev>
-In-Reply-To: <579683@nixpkgs.nixlore.dev>
-References: <579683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtracefs: 1.8.3 -> 1.8.4
+Date: Tue, 27 Oct 2026 15:27:36 +0000
+Message-ID: <579681.c6446076118@nixpkgs.nixlore.dev>
+In-Reply-To: <579681@nixpkgs.nixlore.dev>
+References: <579681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579683#issuecomment-6445990441
-X-GitHub-Login: jtliang24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579681#issuecomment-6446076118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure that the version of Obsidian on 26.05 has the altered startupWMclass that we needed to change in the desktop file. We may also need to backport the Obsidian updates as well for this fix to work.
+@wentasah wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wentasah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: wentasah is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
