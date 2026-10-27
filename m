@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] davmail: 7.0.0 -> 7.1.0
-Date: Tue, 27 Oct 2026 00:13:25 +0000
-Message-ID: <579453.patch.fcaab124be7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] davmail: remove doronbehar from maintainers
+Date: Tue, 27 Oct 2026 00:13:26 +0000
+Message-ID: <579453.patch.64c1516e0a05@nixpkgs.nixlore.dev>
 In-Reply-To: <579453@nixpkgs.nixlore.dev>
 References: <579453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579453/commits/fcaab124be7fd67fda16c714b10fdc241c716584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579453/commits/64c1516e0a05dc2346a72631dd4d8bc766703b45
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/davmail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/da/davmail/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 5de9b266392c..ef842389a90f 100644
+index ef842389a90f..93644598af2b 100644
 --- a/pkgs/by-name/da/davmail/package.nix
 +++ b/pkgs/by-name/da/davmail/package.nix
-@@ -20,13 +20,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "davmail";
--  version = "7.0.0";
-+  version = "7.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mguessan";
-     repo = "davmail";
-     tag = finalAttrs.version;
--    hash = "sha256-N1+jj+iXRIQ0zxZcZgXPRY+u35ucLXXvh7ofPdrYrVE=";
-+    hash = "sha256-Fz85n5lmjYmxa1upnDsFCHkR/veGEPe74CHcn6/E9EM=";
-   };
- 
-   buildPhase = ''
+@@ -81,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+       peterhoeg
+-      doronbehar
+       shymega
+     ];
+     platforms = lib.platforms.all;
