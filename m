@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualisation.containers: use stable symlink for catatonit init_path
-Date: Tue, 27 Oct 2026 12:39:48 +0000
-Message-ID: <535528.r5667162856@nixpkgs.nixlore.dev>
-In-Reply-To: <535528@nixpkgs.nixlore.dev>
-References: <535528@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 12:45:17 +0000
+Message-ID: <535528.rc4388805934@nixpkgs.nixlore.dev>
+In-Reply-To: <535528.patch.78ed8204fee7@nixpkgs.nixlore.dev>
+References: <535528@nixpkgs.nixlore.dev> <535528.patch.78ed8204fee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535528#pullrequestreview-5667162856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535528#discussion_r4388805934
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -79,6 +79,22 @@ in
+> [...]
+> +
+> +        Disable it only if you never use `--init`: catatonit is needed just by
+> +        containers created with `--init`. Podman then falls back to the catatonit
+> +        bundled in its own package, whose store path changes with every podman
+> +        upgrade, so those containers break again after a garbage collection
+> +        removes the old podman.
+> +      '';
+> +    };
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I don't see why this should be optional at all
