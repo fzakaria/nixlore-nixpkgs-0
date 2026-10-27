@@ -1,614 +1,646 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/78] rocmPackages_10.rocblas: init at 10.1
-Date: Tue, 27 Oct 2026 04:26:50 +0000
-Message-ID: <579527.patch.e90983c1e713@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/61] rocmPackages_10: copy composable_kernel from rocmPackages
+Date: Tue, 27 Oct 2026 04:26:51 +0000
+Message-ID: <579524.patch.c0373a973f25@nixpkgs.nixlore.dev>
+In-Reply-To: <579524@nixpkgs.nixlore.dev>
+References: <579524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/e90983c1e713670de65fd208c06895b1cee9b56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/c0373a973f252d443a4856ec65b0d0b9ea0e447d
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocblas copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope.
-
-From "rocmPackages.rocblas: split Tensile kernels into per-arch shards":
-
-Introduce a per-architecture Tensile "shard" split for rocBLAS: base.nix
-is the raw single-/multi-arch builder (the former default.nix), and
-default.nix now assembles one joined output from per-arch shards.
-
-For a multi-arch build the host librocblas.so + headers + cmake are
-built once for the head arch, and every other arch's self-contained
-lib/rocblas/library/<gfx>/ Tensile directory is built as a separate
-minimal shard and merged in postInstall. rocBLAS builds Tensile with
-SEPARATE_ARCHITECTURES + LAZY_LIBRARY_LOADING, so in a shared build the
-kernels are not linked into librocblas.so; each per-arch dir is loaded
-by path at runtime, making the join a plain per-arch-dir merge with no
-relink.
-
-Single-arch scopes (e.g. rocmPackages.gfx906.*) have no tail archs and
-return the base build verbatim, so their derivation stays byte-identical
-to before the split.
-
-The merge strips the shard store path that Tensile bakes into a per-arch
-code object's ELF metadata (remove-references-to). That reference is not
-load-bearing -- the unsplit multi-arch build self-references $out in the
-same spot and runs fine -- and disallowedReferences guards against a
-regression.
-
-Validated on a gfx1102 (Radeon Pro W7500): a [gfx906-head,
-gfx1102-shard] join runs a correct rocBLAS SGEMM on the gfx1102
-hardware, loading the merged gfx1102 Tensile directory from the joined
-output.
-
-From "rocmPackages.rocblas: 7.2.4 -> 10.1.0":
-
-- Clients switched rocm_smi -> amd_smi (find_package(amd_smi CONFIG
-  REQUIRED)); add amdsmi for the test/benchmark builds.
-- Drop the GZGavinZhao "Extend rocBLAS HIP ISA compatibility" patch:
-  library/src/handle.cpp now has explicit Processor::gfx906/gfx90c
-  cases, so with gfx906 in gpuTargets Tensile builds real gfx906
-  kernels.
-- Give cblas an explicit -L. rocBLAS compiles with the unwrapped
-  rocm-toolchain clang, so buildInput lib dirs are not injected into the
-  clang-linker-wrapper host-link path. With LLVM 24 the rocm-cmake
-  rocm_check_target_ids probe (run before find_package(BLAS)) does a
-  full --hip-link, and CMake seeds CMAKE_EXE_LINKER_FLAGS from $LDFLAGS,
-  so a bare `-lcblas` makes that probe fail, emptying the
-  supported-target list and aborting with "Unsupported target". Add
-  amd-blis's libdir.
-- Drop the testing_logging.hpp /usr/bin/diff substitution; the source no
-  longer shells out to it.
-- ROCm 10 installs a bin/rocblas/ CTest scaffolding dir alongside the
-  client yaml/txt, so remove the whole bin/ tree from the library
-  output.
-
-Revised during the split review:
-
-Forward package overrides to base.nix and read the effective settings
-from its passthru. Shard only builds whose Tensile libraries are
-separate-architecture and lazily loaded; use the base build otherwise.
-Omit -lzstd and the Tensile reference removal when Tensile is disabled.
+Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
+composable_kernel, not yet part of the rocmPackages_10 scope. The
+following commits update each one to ROCm 10.1, so their diffs read
+against 7.2.4.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  |   6 +
- .../rocm-modules/10/rocblas/base.nix          | 212 ++++++++++++++
- .../rocm-modules/10/rocblas/default.nix       | 277 ++++++------------
- 3 files changed, 300 insertions(+), 195 deletions(-)
- create mode 100644 pkgs/development/rocm-modules/10/rocblas/base.nix
+ .../10/composable_kernel/base.nix             | 205 +++++++++++
+ .../10/composable_kernel/ck4inductor.nix      |  44 +++
+ .../10/composable_kernel/default.nix          | 319 ++++++++++++++++++
+ .../fix-empty-offload-targets.diff            |  23 ++
+ 4 files changed, 591 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/base.nix
+ create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix
+ create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/default.nix
+ create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 4ed29774a59a..3154983f16e3 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -130,6 +130,12 @@ let
-           ;
-       };
- 
-+      # rocblas_base is the raw per-arch builder (marked broken, like
-+      # composable_kernel_base); rocblas (default.nix) assembles the per-arch
-+      # Tensile shards into one joined output (see rocblas/default.nix).
-+      rocblas_base = self.callPackage ./rocblas/base.nix { };
-+      rocblas = self.callPackage ./rocblas { };
-+
-       hipblas-common = self.callPackage ./hipblas-common { };
- 
-       hipblaslt = self.callPackage ./hipblaslt { };
-diff --git a/pkgs/development/rocm-modules/10/rocblas/base.nix b/pkgs/development/rocm-modules/10/rocblas/base.nix
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
 new file mode 100644
-index 000000000000..478616b76bab
+index 000000000000..ef7304291ed4
 --- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocblas/base.nix
-@@ -0,0 +1,212 @@
++++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+@@ -0,0 +1,205 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
 +  rocmUpdateScript,
 +  cmake,
 +  rocm-cmake,
 +  clr,
++  rocminfo,
 +  python3,
-+  tensile,
-+  boost,
-+  msgpack-cxx,
-+  libxml2,
-+  gtest,
-+  gfortran,
-+  openmp,
++  hipify,
 +  gitMinimal,
-+  amd-blis,
++  gtest,
++  jemalloc,
 +  zstd,
-+  roctracer,
-+  hipblas-common,
-+  hipblaslt,
-+  python3Packages,
-+  amdsmi,
-+  pkg-config,
-+  removeReferencesTo,
-+  buildTensile ? true,
-+  buildTests ? true,
-+  buildBenchmarks ? true,
-+  tensileSepArch ? true,
-+  tensileLazyLib ? true,
-+  withHipBlasLt ? true,
-+  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
++  buildTests ? false,
++  buildExamples ? false,
++  # limits prebuilt kernel selection to those needed for MIOPEN (currently "*conv*")
++  # Other kernels can still be used if treating CK as a header only library
++  # and building specific instances, as done with ck4inductor/torch
++  miOpenReqLibsOnly ? true,
++  withDeprecatedKernels ? false,
++  gpuTargets ? (
++    clr.localGpuTargets or [
++      "gfx900"
++      "gfx906"
++      "gfx908"
++      "gfx90a"
++      "gfx942"
++      "gfx950"
++      "gfx10-3-generic"
++      "gfx11-generic"
++      "gfx12-generic"
++    ]
++  ),
 +}:
-+
 +let
-+  gpuTargets' = lib.concatStringsSep ";" gpuTargets;
++  projectRoot = "projects/composablekernel";
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocblas${clr.gpuArchSuffix}";
-+  version = "10.1";
++  preBuild = ''
++    echo "This derivation isn't intended to be built directly and only exists to be overridden and built in chunks";
++    exit 1
++  '';
++
++  pname = "composable_kernel_base";
++  version = "7.2.4";
++
++  outputs = [
++    "out"
++  ]
++  ++ lib.optionals buildTests [
++    "test"
++  ]
++  ++ lib.optionals buildExamples [
++    "example"
++  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCm";
 +    repo = "rocm-libraries";
-+    rev = "therock-${finalAttrs.version}";
++    tag = "rocm-${finalAttrs.version}";
 +    sparseCheckout = [
-+      "projects/rocblas"
++      projectRoot
 +      "shared"
 +    ];
-+    hash = "sha256-G6vo78dbgP02zQJKsAuFPoncy2rsGkenZWrfvj4mD8M=";
++    hash = "sha256-Zs6wwPmys1kUlgDD4XzKKw273nH/Ur3HtuYxJjvjDs0=";
 +  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
-+
-+  outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
++  sourceRoot = "${finalAttrs.src.name}/${projectRoot}";
 +
 +  nativeBuildInputs = [
-+    cmake
-+    # no ninja, it buffers console output and nix times out long periods of no output
-+    rocm-cmake
-+    clr
++    # Deliberately not using ninja
++    # because we're jankily composing build outputs from multiple drvs
++    # ninja won't believe they're up to date
 +    gitMinimal
-+    pkg-config
-+    removeReferencesTo
-+  ]
-+  ++ lib.optionals buildTensile [
-+    tensile
++    cmake
++    rocminfo
++    clr
++    hipify
++    zstd
++    python3
 +  ];
 +
 +  buildInputs = [
-+    python3
-+    hipblas-common
-+    roctracer
-+    openmp
-+    amd-blis
-+  ]
-+  ++ lib.optionals withHipBlasLt [
-+    hipblaslt
-+  ]
-+  ++ lib.optionals buildTensile [
++    rocm-cmake
++    clr
 +    zstd
-+    msgpack-cxx
-+    libxml2
-+    python3Packages.msgpack
-+    python3Packages.zstandard
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gtest
-+    gfortran
-+    # clients/CMakeLists.txt: find_package(amd_smi CONFIG REQUIRED)
-+    amdsmi
-+  ]
-+  ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
-+    python3Packages.pyyaml
 +  ];
 +
-+  env.CXXFLAGS = "-fopenmp -I${lib.getDev boost}/include -I${hipblas-common}/include -I${roctracer}/include";
-+  # Fails to link tests with undefined symbol: cblas_* (cblas comes from amd-blis).
-+  # cblas needs an explicit -L: rocBLAS compiles with the unwrapped rocm-toolchain
-+  # clang, so buildInput lib dirs are not injected into the clang-linker-wrapper
-+  # host-link path the way the nixpkgs cc-wrapper would. With LLVM 24 the rocm-cmake
-+  # `rocm_check_target_ids` probe (run before find_package(BLAS)) does a full
-+  # `--hip-link`, and CMake seeds CMAKE_EXE_LINKER_FLAGS from $LDFLAGS, so a bare
-+  # `-lcblas` makes that probe's link fail ("unable to find library -lcblas"), which
-+  # empties the supported-target list and aborts with "Unsupported target <arch>".
-+  # Only builds with tests/benchmarks hit this; the Tensile shards build with them off.
-+  env.LDFLAGS =
-+    "-Wl,--as-needed"
-+    + lib.optionalString buildTensile " -lzstd"
-+    + lib.optionalString (buildTests || buildBenchmarks) " -L${amd-blis}/lib -lcblas";
-+  env.TENSILE_ROCM_ASSEMBLER_PATH = "${stdenv.cc}/bin/clang++";
++  strictDeps = true;
++  enableParallelBuilding = true;
++  env.ROCM_PATH = clr;
++  # Speed up build by ~7% with jemalloc (template torture test workload means allocation heavy clang invocations)
++  env.LD_PRELOAD = "${jemalloc}/lib/libjemalloc.so";
++  env.MALLOC_CONF = "background_thread:true,metadata_thp:auto,dirty_decay_ms:10000,muzzy_decay_ms:10000";
 +
 +  cmakeFlags = [
-+    (lib.cmakeFeature "Boost_INCLUDE_DIR" "${lib.getDev boost}/include") # msgpack FindBoost fails to find boost
-+    (lib.cmakeFeature "CMAKE_EXECUTE_PROCESS_COMMAND_ECHO" "STDERR")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getBin gfortran}/bin/gfortran")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_AR" "${lib.getBin gfortran}/bin/ar")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_RANLIB" "${lib.getBin gfortran}/bin/ranlib")
-+    (lib.cmakeFeature "python" "python3")
-+    (lib.cmakeFeature "SUPPORTED_TARGETS" gpuTargets')
-+    (lib.cmakeFeature "AMDGPU_TARGETS" gpuTargets')
-+    (lib.cmakeFeature "GPU_TARGETS" gpuTargets')
-+    (lib.cmakeBool "BUILD_WITH_TENSILE" buildTensile)
-+    (lib.cmakeBool "ROCM_SYMLINK_LIBS" false)
-+    (lib.cmakeFeature "ROCBLAS_TENSILE_LIBRARY_DIR" "lib/rocblas")
-+    (lib.cmakeBool "BUILD_WITH_HIPBLASLT" withHipBlasLt)
-+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
-+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
-+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildBenchmarks)
-+    (lib.cmakeBool "BUILD_OFFLOAD_COMPRESS" true)
-+    # # Temporarily set variables to work around upstream CMakeLists issue
-+    # # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
++    (lib.cmakeBool "MIOPEN_REQ_LIBS_ONLY" miOpenReqLibsOnly)
++    (lib.cmakeBool "BUILD_MHA_LIB" (!miOpenReqLibsOnly))
++    (lib.cmakeBool "DISABLE_DL_KERNELS" true)
++    (lib.cmakeBool "DISABLE_DPP_KERNELS" true)
++    (lib.cmakeBool "CK_TIME_KERNEL" false)
++    "-DCMAKE_MODULE_PATH=${clr}/hip/cmake"
++    "-DCMAKE_POLICY_DEFAULT_CMP0069=NEW"
++    "-DDL_KERNELS=OFF"
++    # CK_USE_CODEGEN Required for migraphx which uses device_gemm_multiple_d.hpp
++    # but migraphx requires an incompatible fork of CK and fails anyway
++    # "-DCK_USE_CODEGEN=ON"
++    # It might be worth skipping fp64 in future with this:
++    # "-DDTYPES=fp32;fp16;fp8;bf16;int8"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DBUILD_DEV=OFF"
++    "-DBUILD_MHA_LIB=ON"
++    "-DROCM_PATH=${clr}"
++    "-DENABLE_CLANG_CPP_CHECKS=OFF"
++    "-DCMAKE_HIP_COMPILER_ROCM_ROOT=${clr}"
++
++    # FP8 can build for 908/90a but very slow build
++    # and produces unusably slow kernels that are huge
++    "-DCK_USE_FP8_ON_UNSUPPORTED_ARCH=OFF"
 +  ]
-+  ++ lib.optionals buildTensile [
-+    "-DCPACK_SET_DESTDIR=OFF"
-+    "-DLINK_BLIS=ON"
-+    "-DBLAS_LIBRARY=${amd-blis}/lib/libblis-mt.so"
-+    "-DBLIS_INCLUDE_DIR=${amd-blis}/include/blis/"
-+    "-DBLA_PREFER_PKGCONFIG=ON"
-+    "-DTensile_CODE_OBJECT_VERSION=default"
-+    "-DTensile_LOGIC=asm_full"
-+    "-DTensile_LIBRARY_FORMAT=msgpack"
-+    (lib.cmakeBool "BUILD_WITH_PIP" false)
-+    (lib.cmakeBool "Tensile_SEPARATE_ARCHITECTURES" tensileSepArch)
-+    (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
++  ++ lib.optionals (gpuTargets != [ ]) [
++    # We intentionally set GPU_ARCHS and not AMD/GPU_TARGETS
++    # per readme this is required if archs are dissimilar
++    # In rocm-6.3.x not setting any arch flag worked
++    # but setting dissimilar arches always failed
++    "-DGPU_ARCHS=${lib.concatStringsSep ";" gpuTargets}"
++  ]
++  ++ lib.optionals buildTests [
++    "-DGOOGLETEST_DIR=${gtest.src}" # Custom linker names
 +  ];
 +
-+  # Pass $NIX_BUILD_CORES to Tensile
-+  postPatch = ''
-+    substituteInPlace cmake/build-options.cmake \
-+      --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
-+  ''
-+  # Workaround: libblis detection uses broken absolute paths
-+  # TODO: upstream a proper fix
-+  + ''
-+    substituteInPlace clients/CMakeLists.txt \
-+      --replace-fail "if ( NOT WIN32 )" "if(OFF)" \
-+      --replace-fail "else() # WIN32" "elseif(OFF)"
-+  '';
++  patches = [
++    # Hacky fix for failure for some targets when all targets are selected out
++    # for a non-optional at link time kernel
++    ./fix-empty-offload-targets.diff
++  ];
++
++  postPatch =
++    # Reduce configure time by preventing thousands of clang-tidy targets being added
++    # We will never call them
++    # Never build profiler
++    ''
++      substituteInPlace library/src/utility/CMakeLists.txt library/src/tensor_operation_instance/gpu/CMakeLists.txt \
++        --replace-fail clang_tidy_check '#clang_tidy_check'
++      substituteInPlace CMakeLists.txt \
++        --replace-fail "add_subdirectory(profiler)" ""
++      substituteInPlace cmake/EnableCompilerWarnings.cmake \
++        --replace-fail "-Werror" ""
++    ''
++    + lib.optionalString (!withDeprecatedKernels) ''
++      substituteInPlace include/ck/ck.hpp \
++        --replace-fail "CK_BUILD_DEPRECATED 1" "CK_BUILD_DEPRECATED 0"
++    ''
++    # Optionally remove tests
++    + lib.optionalString (!buildTests) ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail "add_subdirectory(test)" ""
++      substituteInPlace codegen/CMakeLists.txt \
++        --replace-fail "include(ROCMTest)" ""
++    ''
++    # Optionally remove examples
++    + lib.optionalString (!buildExamples) ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail "add_subdirectory(example)" ""
++    '';
 +
 +  postInstall =
-+    # Tensile is only needed while generating kernels.
-+    lib.optionalString buildTensile ''
-+      remove-references-to -t ${tensile} \
-+        "$out/lib/librocblas.so."*
++    lib.optionalString buildTests ''
++      mkdir -p $test/bin
++      mv $out/bin/test_* $test/bin
 +    ''
-+    + lib.optionalString buildBenchmarks ''
-+      moveToOutput "bin/*-tune" "$benchmark"
-+      moveToOutput "bin/*-bench" "$benchmark"
-+      moveToOutput "bin/*example*" "$benchmark"
-+      cp "$out/bin/"*.{yaml,txt} "$benchmark/bin"
-+    ''
-+    + lib.optionalString buildTests ''
-+      moveToOutput "bin/*test*" "$test"
-+      cp "$out/bin/"*.{yaml,txt} "$test/bin"
-+    ''
-+    + ''
-+      # The rocBLAS library output keeps no bin/ (clients live in $test /
-+      # $benchmark). ROCm 10 also installs a bin/rocblas/ CTest scaffolding dir
-+      # alongside the client yaml/txt, so remove the whole bin/ tree rather than
-+      # rmdir'ing (which fails on the non-empty directory).
-+      rm -rf $out/bin
++    + lib.optionalString buildExamples ''
++      mkdir -p $example/bin
++      mv $out/bin/example_* $example/bin
 +    '';
 +
 +  passthru = {
-+    # Read by ./default.nix to decide whether the build can be sharded.
-+    inherit
-+      buildTensile
-+      tensileSepArch
-+      tensileLazyLib
-+      gpuTargets
-+      ;
-+    amdgpu_targets = gpuTargets';
++    inherit gpuTargets miOpenReqLibsOnly;
++    composable_kernel_src = "${finalAttrs.src}/${projectRoot}";
++
 +    updateScript = rocmUpdateScript { inherit finalAttrs; };
++    anyGfx9Target = lib.lists.any (lib.strings.hasPrefix "gfx9") gpuTargets;
++    anyMfmaTarget =
++      (lib.lists.intersectLists gpuTargets [
++        "gfx908"
++        "gfx90a"
++        "gfx942"
++        "gfx950"
++      ]) != [ ];
 +  };
 +
-+  enableParallelBuilding = true;
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
 +  meta = {
-+    description = "BLAS implementation for ROCm platform";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocblas";
++    description = "Performance portable programming model for machine learning tensor operators";
++    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/composablekernel";
 +    license = lib.licenses.mit;
 +    teams = [ lib.teams.rocm ];
 +    platforms = lib.platforms.linux;
 +    broken = true; # this base package shouldn't be built directly
 +  };
 +})
-diff --git a/pkgs/development/rocm-modules/10/rocblas/default.nix b/pkgs/development/rocm-modules/10/rocblas/default.nix
-index 0e9d0485a2c6..bd731d100bcc 100644
---- a/pkgs/development/rocm-modules/10/rocblas/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocblas/default.nix
-@@ -1,208 +1,95 @@
-+# One Tensile shard per GPU architecture. With separate architectures and lazy
-+# loading, librocblas.so opens lib/rocblas/library/<gfx>/ at runtime, so the
-+# shards join by directory merge. Other layouts use ./base.nix directly.
- {
-   lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  rocmUpdateScript,
--  cmake,
--  rocm-cmake,
-   clr,
--  diffutils,
--  python3,
--  tensile,
--  boost,
--  msgpack-cxx,
--  libxml2,
--  gtest,
--  gfortran,
--  openmp,
--  gitMinimal,
--  amd-blis,
--  zstd,
--  roctracer,
--  hipblas-common,
--  hipblaslt,
--  python3Packages,
--  rocm-smi,
--  pkg-config,
--  removeReferencesTo,
--  buildTensile ? true,
--  buildTests ? true,
--  buildBenchmarks ? true,
--  tensileSepArch ? true,
--  tensileLazyLib ? true,
--  withHipBlasLt ? true,
--  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
--}:
-+  rocblas_base,
-+  ...
-+}@args:
- 
- let
--  gpuTargets' = lib.concatStringsSep ";" gpuTargets;
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "rocblas${clr.gpuArchSuffix}";
--  version = "7.2.4";
-+  base = rocblas_base.override (
-+    builtins.removeAttrs args [
-+      "lib"
-+      "clr"
-+      "rocblas_base"
-+    ]
-+  );
-+  inherit (base.passthru)
-+    buildTensile
-+    tensileSepArch
-+    tensileLazyLib
-+    gpuTargets
-+    ;
-+  archList = gpuTargets;
-+  headArch = lib.head archList;
-+  tailArchs = lib.drop 1 archList;
-+  shardTensile = buildTensile && tensileSepArch && tensileLazyLib && lib.length archList > 1;
- 
--  src = fetchFromGitHub {
--    owner = "ROCm";
--    repo = "rocm-libraries";
--    tag = "rocm-${finalAttrs.version}";
--    sparseCheckout = [
--      "projects/rocblas"
--      "shared"
--    ];
--    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
--  };
--  sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
-+  # One architecture's lazy Tensile library; everything else is dropped.
-+  mkTensileShard =
-+    arch:
-+    (base.override {
-+      gpuTargets = [ arch ];
-+      buildTests = false;
-+      buildBenchmarks = false;
-+    }).overrideAttrs
-+      (old: {
-+        pname = "rocblas-tensile-${arch}";
-+        meta = (unbreak old).meta;
-+        outputs = [ "out" ];
-+        doCheck = false;
-+        postInstall = (old.postInstall or "") + ''
-+          keep="$(mktemp -d)"
-+          cp -r "$out/lib/rocblas/library" "$keep/library"
-+          rm -rf "$out"/*
-+          mkdir -p "$out/lib/rocblas"
-+          mv "$keep/library" "$out/lib/rocblas/library"
-+          rm -rf "$keep"
-+        '';
-+      });
- 
--  outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
-+  tensileShards = map mkTensileShard tailArchs;
- 
--  nativeBuildInputs = [
--    cmake
--    # no ninja, it buffers console output and nix times out long periods of no output
--    rocm-cmake
--    clr
--    gitMinimal
--    pkg-config
--    removeReferencesTo
--  ]
--  ++ lib.optionals buildTensile [
--    tensile
--  ];
-+  # The base is hidden from Hydra; the configured public builds are usable.
-+  unbreak = old: {
-+    meta = old.meta // {
-+      broken = false;
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix
+new file mode 100644
+index 000000000000..6c8839fb75f6
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix
+@@ -0,0 +1,44 @@
++{
++  buildPythonPackage,
++  python,
++  composable_kernel,
++  lib,
++  rocm-toolchain,
++  setuptools,
++  setuptools-scm,
++}:
++buildPythonPackage {
++  pyproject = true;
++  pname = "ck4inductor";
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++  inherit (composable_kernel) version src sourceRoot;
++  # Upstream uses the distribution name "rocm-composable-kernel".
++  dontCheckPythonMetadata = true;
++  pythonImportsCheck = [
++    "ck4inductor"
++    "ck4inductor.universal_gemm.gen_instances"
++    "ck4inductor.universal_gemm.gen_instances"
++    "ck4inductor.universal_gemm.op"
++  ];
++  propagatedBuildInputs = [
++    # At runtime will fail to compile anything with ck4inductor without this
++    # can't easily use in checks phase because most of the compiler machinery is in torch
++    rocm-toolchain
++  ];
++  checkPhase = ''
++    if [ ! -d "$out/${python.sitePackages}/ck4inductor" ]; then
++      echo "ck4inductor isn't at the expected location in $out/${python.sitePackages}/ck4inductor"
++      exit 1
++    fi
++  '';
++  meta = {
++    description = "Pytorch inductor backend which uses composable_kernel universal GEMM implementations";
++    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/composablekernel";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.rocm ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/default.nix b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+new file mode 100644
+index 000000000000..ae0707fabbd0
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+@@ -0,0 +1,319 @@
++{
++  lib,
++  clr,
++  composable_kernel_base,
++}:
++
++let
++  inherit (composable_kernel_base) miOpenReqLibsOnly;
++  parts = {
++    _mha = {
++      enabled = !miOpenReqLibsOnly;
++      # mha takes ~3hrs on 64 cores on an EPYC milan system at ~2.5GHz
++      # big-parallel builders are one gen newer and clocked ~30% higher but only 24 cores
++      # Should be <10h timeout but might be cutting it close
++      # TODO: work out how to split this into smaller chunks instead of all 3k mha instances together
++      # mha_0,1,2, search ninja target file for the individual instances, split by the index?
++      # TODO: can we prune the generated instances down to only what in practice are used with popular models
++      # when using flash-attention + MHA kernels?
++      targets = [
++        "device_mha_instance"
++      ];
++      extraCmakeFlags = [ "-DHIP_CLANG_NUM_PARALLEL_JOBS=2" ];
++    };
++    gemm_multiply_multiply = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_multiply_multiply_instance"
++      ];
++      extraCmakeFlags = [ "-DHIP_CLANG_NUM_PARALLEL_JOBS=2" ];
++      onlyFor = [
++        "gfx942"
++        "gfx950"
++      ];
++    };
++    gemm_multiply_multiply_wp = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_multiply_multiply_wp_instance"
++      ];
++      extraCmakeFlags = [ "-DHIP_CLANG_NUM_PARALLEL_JOBS=2" ];
++      onlyFor = [
++        "gfx942"
++        "gfx950"
++      ];
++    };
++    grouped_conv_bwd = {
++      targets = [
++        "device_grouped_conv1d_bwd_weight_instance"
++        "device_grouped_conv2d_bwd_data_instance"
++        "device_grouped_conv2d_bwd_weight_instance"
++      ];
++    };
++    grouped_conv_fwd = {
++      targets = [
++        "device_grouped_conv1d_fwd_instance"
++        "device_grouped_conv2d_fwd_instance"
++        "device_grouped_conv2d_fwd_bias_bnorm_clamp_instance"
++        "device_grouped_conv2d_fwd_bias_clamp_instance"
++        "device_grouped_conv2d_fwd_clamp_instance"
++        "device_grouped_conv2d_fwd_dynamic_op_instance"
++      ];
++    };
++    grouped_conv_bwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_bwd_data_instance"
++        "device_grouped_conv3d_bwd_data_bilinear_instance"
++        "device_grouped_conv3d_bwd_data_scale_instance"
++      ];
++    };
++    grouped_conv_bwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_bwd_weight_instance"
++        "device_grouped_conv3d_bwd_weight_bilinear_instance"
++        "device_grouped_conv3d_bwd_weight_scale_instance"
++      ];
++    };
++    grouped_conv_fwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_fwd_instance"
++        "device_grouped_conv3d_fwd_clamp_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_instance"
++        "device_grouped_conv3d_fwd_bias_clamp_instance"
++        "device_grouped_conv3d_fwd_bilinear_instance"
++        "device_grouped_conv3d_fwd_convinvscale_instance"
++        "device_grouped_conv3d_fwd_convscale_instance"
++        "device_grouped_conv3d_fwd_convscale_add_instance"
++      ];
++    };
++    grouped_conv_fwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_fwd_convscale_relu_instance"
++        "device_grouped_conv3d_fwd_dynamic_op_instance"
++        "device_grouped_conv3d_fwd_scale_instance"
++        "device_grouped_conv3d_fwd_scaleadd_ab_instance"
++        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_instance"
++      ];
++    };
++    grouped_conv_fwd_nd = {
++      targets = [
++        "device_grouped_convnd_bwd_weight_instance"
++      ];
++    };
++    batched_gemm1 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_batched_gemm_instance"
++        "device_batched_gemm_b_scale_instance"
++        "device_batched_gemm_multi_d_instance"
++        "device_batched_gemm_add_relu_gemm_add_instance"
++        "device_batched_gemm_bias_permute_instance"
++        "device_batched_gemm_gemm_instance"
++        "device_batched_gemm_reduce_instance"
++        "device_batched_gemm_softmax_gemm_instance"
++      ];
++    };
++    batched_gemm2 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_batched_gemm_softmax_gemm_permute_instance"
++        "device_grouped_gemm_instance"
++        "device_grouped_gemm_bias_instance"
++        "device_grouped_gemm_fastgelu_instance"
++        "device_grouped_gemm_fixed_nk_instance"
++        "device_grouped_gemm_fixed_nk_multi_abd_instance"
++        "device_grouped_gemm_tile_loop_instance"
++      ];
++    };
++    gemm_universal1 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_universal_instance"
++        "device_gemm_universal_batched_instance"
++      ];
++    };
++    gemm_universal2 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_universal_reduce_instance"
++        "device_gemm_universal_streamk_instance"
++      ];
++    };
++    gemm_other1 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_instance"
++        "device_gemm_b_scale_instance"
++        "device_gemm_ab_scale_instance"
++        "device_gemm_add_instance"
++        "device_gemm_add_add_fastgelu_instance"
++        "device_gemm_add_fastgelu_instance"
++        "device_gemm_add_multiply_instance"
++        "device_gemm_add_relu_instance"
++      ];
++    };
++    gemm_other2 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_gemm_add_relu_add_layernorm_instance"
++        "device_gemm_add_silu_instance"
++        "device_gemm_bias_add_reduce_instance"
++        "device_gemm_bilinear_instance"
++        "device_gemm_fastgelu_instance"
++        "device_gemm_multi_abd_instance"
++        "device_gemm_multiply_add_instance"
++        "device_gemm_reduce_instance"
++        "device_gemm_splitk_instance"
++        "device_gemm_streamk_instance"
++      ];
++    };
++    conv = {
++      targets = [
++        "device_conv1d_bwd_data_instance"
++        "device_conv2d_bwd_data_instance"
++        "device_conv2d_fwd_instance"
++        "device_conv2d_fwd_bias_relu_instance"
++        "device_conv2d_fwd_bias_relu_add_instance"
++        "device_conv3d_bwd_data_instance"
++      ];
++    };
++    pool = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_avg_pool2d_bwd_instance"
++        "device_avg_pool3d_bwd_instance"
++        "device_pool2d_fwd_instance"
++        "device_pool3d_fwd_instance"
++        "device_max_pool_bwd_instance"
++      ];
++    };
++    other0 = {
++      targets = [
++        "device_quantization_instance"
++      ];
++    };
++    other1 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_batchnorm_instance"
++        "device_contraction_bilinear_instance"
++        "device_contraction_scale_instance"
++        "device_elementwise_instance"
++        "device_elementwise_normalization_instance"
++      ];
++    };
++    other2 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_column_to_image_instance"
++        "device_image_to_column_instance"
++        "device_permute_scale_instance"
++        "device_reduce_instance"
++      ];
++    };
++    other3 = {
++      enabled = !miOpenReqLibsOnly;
++      targets = [
++        "device_normalization_bwd_data_instance"
++        "device_normalization_bwd_gamma_beta_instance"
++        "device_normalization_fwd_instance"
++        "device_softmax_instance"
++        "device_transpose_instance"
++      ];
 +    };
 +  };
++  tensorOpBuilder =
++    {
++      part,
++      targets,
++      extraCmakeFlags ? [ ],
++      requiredSystemFeatures ? [ "big-parallel" ],
++      enabled ? true,
++      onlyFor ? [ ],
++    }:
++    let
++      supported =
++        enabled
++        && (onlyFor == [ ] || (lib.lists.intersectLists composable_kernel_base.gpuTargets onlyFor) != [ ]);
++    in
++    if supported then
++      (composable_kernel_base.overrideAttrs (old: {
++        inherit requiredSystemFeatures;
++        pname = "composable_kernel${clr.gpuArchSuffix}-${part}";
++        makeTargets = targets;
++        preBuild = ''
++          echo "Building ${part}"
++          makeFlagsArray+=($makeTargets)
++          substituteInPlace $(find ./ -name "Makefile" -type f) \
++            --replace-fail '.NOTPARALLEL:' '.UNUSED_NOTPARALLEL:'
++        '';
++
++        # Compile parallelism adjusted based on available RAM
++        # Never uses less than NIX_BUILD_CORES/4, never uses more than NIX_BUILD_CORES
++        # CK uses an unusually high amount of memory per core in the build step
++        # Nix/nixpkgs doesn't really have any infra to tell it that this build is unusually memory hungry
++        # So, bodge. Otherwise you end up having to build all of ROCm with a low core limit when
++        # it's only this package that has trouble.
++        preConfigure = old.preConfigure or "" + ''
++          MEM_GB_TOTAL=$(awk '/MemTotal/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
++          MEM_GB_AVAILABLE=$(awk '/MemAvailable/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
++          APPX_GB=$((MEM_GB_AVAILABLE > MEM_GB_TOTAL ? MEM_GB_TOTAL : MEM_GB_AVAILABLE))
++          MAX_CORES=$((1 + APPX_GB/3))
++          MAX_CORES=$((MAX_CORES < NIX_BUILD_CORES/3 ? NIX_BUILD_CORES/3 : MAX_CORES))
++          export NIX_BUILD_CORES="$((NIX_BUILD_CORES > MAX_CORES ? MAX_CORES : NIX_BUILD_CORES))"
++          echo "Picked new core limit NIX_BUILD_CORES=$NIX_BUILD_CORES based on available mem: $APPX_GB GB"
++          cmakeFlagsArray+=(
++            "-DCK_PARALLEL_COMPILE_JOBS=$NIX_BUILD_CORES"
++          )
++        '';
++        cmakeFlags = old.cmakeFlags ++ extraCmakeFlags;
++        # Early exit after build phase with success, skips fixups etc
++        # Will get copied back into /build of the final CK
++        postBuild = ''
++          find . -name "*.o" -type f | while read -r file; do
++            mkdir -p "$out/$(dirname "$file")"
++            cp --reflink=auto "$file" "$out/$file"
++          done
++          exit 0
++        '';
++        meta = old.meta // {
++          broken = false;
++        };
++      }))
++    else
++      null;
++  composable_kernel_parts = builtins.mapAttrs (
++    part: targets: tensorOpBuilder (targets // { inherit part; })
++  ) parts;
 +in
- 
--  buildInputs = [
--    python3
--    hipblas-common
--    roctracer
--    openmp
--    amd-blis
--  ]
--  ++ lib.optionals withHipBlasLt [
--    hipblaslt
--  ]
--  ++ lib.optionals buildTensile [
--    zstd
--    msgpack-cxx
--    libxml2
--    python3Packages.msgpack
--    python3Packages.zstandard
--  ]
--  ++ lib.optionals (buildTests || buildBenchmarks) [
--    gtest
--    gfortran
--    rocm-smi
--  ]
--  ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
--    python3Packages.pyyaml
--  ];
-+# Other Tensile layouts cannot be merged by copying architecture directories.
-+if !shardTensile then
-+  base.overrideAttrs unbreak
-+else
-+  (base.override {
-+    gpuTargets = [ headArch ];
-+  }).overrideAttrs
-+    (old: {
-+      pname = "rocblas${clr.gpuArchSuffix}";
-+      meta = (unbreak old).meta;
- 
--  env.CXXFLAGS = "-fopenmp -I${lib.getDev boost}/include -I${hipblas-common}/include -I${roctracer}/include";
--  # Fails to link tests with undefined symbol: cblas_*
--  env.LDFLAGS =
--    "-Wl,--as-needed -lzstd" + lib.optionalString (buildTests || buildBenchmarks) " -lcblas";
--  env.TENSILE_ROCM_ASSEMBLER_PATH = "${stdenv.cc}/bin/clang++";
-+      inherit tensileShards;
-+      disallowedReferences = tensileShards;
- 
--  cmakeFlags = [
--    (lib.cmakeFeature "Boost_INCLUDE_DIR" "${lib.getDev boost}/include") # msgpack FindBoost fails to find boost
--    (lib.cmakeFeature "CMAKE_EXECUTE_PROCESS_COMMAND_ECHO" "STDERR")
--    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getBin gfortran}/bin/gfortran")
--    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_AR" "${lib.getBin gfortran}/bin/ar")
--    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_RANLIB" "${lib.getBin gfortran}/bin/ranlib")
--    (lib.cmakeFeature "python" "python3")
--    (lib.cmakeFeature "SUPPORTED_TARGETS" gpuTargets')
--    (lib.cmakeFeature "AMDGPU_TARGETS" gpuTargets')
--    (lib.cmakeFeature "GPU_TARGETS" gpuTargets')
--    (lib.cmakeBool "BUILD_WITH_TENSILE" buildTensile)
--    (lib.cmakeBool "ROCM_SYMLINK_LIBS" false)
--    (lib.cmakeFeature "ROCBLAS_TENSILE_LIBRARY_DIR" "lib/rocblas")
--    (lib.cmakeBool "BUILD_WITH_HIPBLASLT" withHipBlasLt)
--    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
--    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
--    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildBenchmarks)
--    (lib.cmakeBool "BUILD_OFFLOAD_COMPRESS" true)
--    # # Temporarily set variables to work around upstream CMakeLists issue
--    # # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
--    "-DCMAKE_INSTALL_BINDIR=bin"
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--  ]
--  ++ lib.optionals buildTensile [
--    "-DCPACK_SET_DESTDIR=OFF"
--    "-DLINK_BLIS=ON"
--    "-DBLAS_LIBRARY=${amd-blis}/lib/libblis-mt.so"
--    "-DBLIS_INCLUDE_DIR=${amd-blis}/include/blis/"
--    "-DBLA_PREFER_PKGCONFIG=ON"
--    "-DTensile_CODE_OBJECT_VERSION=default"
--    "-DTensile_LOGIC=asm_full"
--    "-DTensile_LIBRARY_FORMAT=msgpack"
--    (lib.cmakeBool "BUILD_WITH_PIP" false)
--    (lib.cmakeBool "Tensile_SEPARATE_ARCHITECTURES" tensileSepArch)
--    (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
--  ];
-+      # Merge the shard directories, then strip the shard store path that Tensile
-+      # embeds in one code object's ELF metadata per architecture. It is not
-+      # load-bearing (the unsplit build embeds its own $out in the same place),
-+      # and remove-references-to keeps the ELF layout. disallowedReferences
-+      # keeps the private shards out of consumers' closures.
-+      postInstall = (old.postInstall or "") + ''
-+        for shard in $tensileShards; do
-+          cp -r --no-preserve=mode "$shard/lib/rocblas/library/"* "$out/lib/rocblas/library/"
++
++composable_kernel_base.overrideAttrs (
++  finalAttrs: old: {
++    pname = "composable_kernel${clr.gpuArchSuffix}";
++    parts_dirs = builtins.filter (x: x != null) (builtins.attrValues composable_kernel_parts);
++    disallowedReferences = builtins.filter (x: x != null) (builtins.attrValues composable_kernel_parts);
++    preBuild = ''
++      for dir in $parts_dirs; do
++        find "$dir" -type f -name "*.o" | while read -r file; do
++          # Extract the relative path by removing the output directory prefix
++          rel_path="''${file#"$dir/"}"
++
++          # Create parent directory if it doesn't exist
++          mkdir -p "$(dirname "$rel_path")"
++
++          # Copy the file back to its original location, give it a future timestamp
++          # so make treats it as up to date
++          cp --reflink=auto --no-preserve=all "$file" "$rel_path"
++          touch -d "now +10 hours" "$rel_path"
 +        done
-+        for shard in $tensileShards; do
-+          find "$out/lib/rocblas/library" -type f -exec remove-references-to -t "$shard" {} +
-+        done
-+      '';
- 
--  patches = [
--    (fetchpatch {
--      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
--      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
--      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
--      relative = "projects/rocblas";
-+      passthru = (old.passthru or { }) // {
-+        amdgpu_targets = lib.concatStringsSep ";" archList;
-+        inherit tensileShards;
-+      };
-     })
--  ];
--
--  # Pass $NIX_BUILD_CORES to Tensile
--  postPatch = ''
--    substituteInPlace cmake/build-options.cmake \
--      --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
--  ''
--  # Workaround: libblis detection uses broken absolute paths
--  # TODO: upstream a proper fix
--  + ''
--    substituteInPlace clients/CMakeLists.txt \
--      --replace-fail "if ( NOT WIN32 )" "if(OFF)" \
--      --replace-fail "else() # WIN32" "elseif(OFF)"
--  ''
--  # Fixes sh: line 1: /usr/bin/diff: No such file or directory
--  # /build/source/clients/gtest/../include/testing_logging.hpp:1117: Failure
--  + lib.optionalString buildTests ''
--    substituteInPlace clients/include/testing_logging.hpp \
--      --replace-fail "/usr/bin/diff" "${lib.getExe' diffutils "diff"}"
--  '';
--
--  postInstall =
--    # tensile isn't needed at runtime and pulls in ~400MB of python deps
--    ''
--      remove-references-to -t ${tensile} \
--        "$out/lib/librocblas.so."*
--    ''
--    + lib.optionalString buildBenchmarks ''
--      moveToOutput "bin/*-tune" "$benchmark"
--      moveToOutput "bin/*-bench" "$benchmark"
--      moveToOutput "bin/*example*" "$benchmark"
--      cp "$out/bin/"*.{yaml,txt} "$benchmark/bin"
--    ''
--    + lib.optionalString buildTests ''
--      moveToOutput "bin/*test*" "$test"
--      cp "$out/bin/"*.{yaml,txt} "$test/bin"
--    ''
--    + ''
--      if [ -d $out/bin ]; then
--        rm $out/bin/*.{yaml,txt} || true
--        rmdir $out/bin
--      fi
--    '';
--
--  passthru = {
--    amdgpu_targets = gpuTargets';
--    updateScript = rocmUpdateScript { inherit finalAttrs; };
--  };
--
--  enableParallelBuilding = true;
--  requiredSystemFeatures = [ "big-parallel" ];
--
--  meta = {
--    description = "BLAS implementation for ROCm platform";
--    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocblas";
--    license = lib.licenses.mit;
--    teams = [ lib.teams.rocm ];
--    platforms = lib.platforms.linux;
--  };
--})
++      done
++    '';
++    passthru = old.passthru // {
++      parts = composable_kernel_parts;
++    };
++    meta = old.meta // {
++      # Builds without any gfx9 fail
++      broken = !finalAttrs.passthru.anyGfx9Target;
++    };
++  }
++)
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+new file mode 100644
+index 000000000000..d314873ff61b
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+@@ -0,0 +1,23 @@
++diff --git a/library/src/tensor_operation_instance/gpu/CMakeLists.txt b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
++index 172f6681b8..d3ddbb2f15 100644
++--- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+++++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
++@@ -154,9 +154,15 @@ function(add_instance_library INSTANCE_NAME)
++                 list(FILTER INST_TARGETS INCLUDE REGEX "gfx12")
++             endif()
++             set(offload_targets)
++-            foreach(target IN LISTS INST_TARGETS)
++-                string(APPEND offload_targets "--offload-arch=${target} ")
++-            endforeach()
+++            if(NOT INST_TARGETS)
+++                # No valid GPU targets for this source, compile for 90a as fallback
+++                # so the add_device…instances and hip_fatbin… symbols still exist
+++                set(offload_targets "--offload-arch=gfx90a")
+++            else()
+++                foreach(target IN LISTS INST_TARGETS)
+++                    string(APPEND offload_targets "--offload-arch=${target} ")
+++                endforeach()
+++            endif()
++             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS ${offload_targets})
++             list(APPEND INST_OBJ ${source})
++         endforeach()
