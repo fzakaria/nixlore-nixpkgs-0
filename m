@@ -1,17 +1,15 @@
-From: "caldetas" <caldetas@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient-frontend: init at 2.0.1
-Date: Tue, 27 Oct 2026 16:10:08 +0000
-Message-ID: <579641.c6447078039@nixpkgs.nixlore.dev>
-In-Reply-To: <579641@nixpkgs.nixlore.dev>
-References: <579641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtiff: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 27 Oct 2026 16:12:57 +0000
+Message-ID: <579633.merged.1793117577@nixpkgs.nixlore.dev>
+In-Reply-To: <579633@nixpkgs.nixlore.dev>
+References: <579633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579641#issuecomment-6447078039
-X-GitHub-Login: caldetas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579633
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems some more refactoring is necessary to follow the guidelines, to not reference the frontend import twice via passthru and top-level exposure..
-
-tell me i can work on it
+Merged into staging as 9d9783d966db732a86f340fba06597b003170977.
