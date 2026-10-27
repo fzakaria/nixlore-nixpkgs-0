@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktor-cli: 0.5.0 -> 0.5.1
-Date: Tue, 27 Oct 2026 16:19:33 +0000
-Message-ID: <579695.patch.5e8af6afece3@nixpkgs.nixlore.dev>
-In-Reply-To: <579695@nixpkgs.nixlore.dev>
-References: <579695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: 4.19.0 -> 4.20.0
+Date: Tue, 27 Oct 2026 16:20:35 +0000
+Message-ID: <579688.c6447318488@nixpkgs.nixlore.dev>
+In-Reply-To: <579688@nixpkgs.nixlore.dev>
+References: <579688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579695/commits/5e8af6afece3f761e8286c594bac1d4bc9c8960a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579688#issuecomment-6447318488
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kt/ktor-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kt/ktor-cli/package.nix b/pkgs/by-name/kt/ktor-cli/package.nix
-index d4cda368236b..dc33f0e6303a 100644
---- a/pkgs/by-name/kt/ktor-cli/package.nix
-+++ b/pkgs/by-name/kt/ktor-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ktor-cli";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "ktorio";
-     repo = "ktor-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-DZEEaTz55vIBU8Byl51cEWgXu2Wjmctz/9XBAKX8VKY=";
-+    hash = "sha256-okw/h/q+7t1WFKjsVej3aChaLf9PC1ovKcwRYDSODz0=";
-   };
- 
-   subPackages = "cmd/ktor";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579688`
+Commit: `7c1dbbfc43bbfcc8e1a526c82a56e5d7d03e6df2`
+
+---
+### `aarch64-darwin`
+
+  ✅ 22 packages built:
+
+- deltachat-repl
+- deltachat-rpc-server
+- enpass-cli
+- libdeltachat
+- libnick
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat2
+- python313Packages.sqlcipher3
+- python313Packages.sqlcipher3-binary
+- python313Packages.sqlcipher3-wheels
+- python314Packages.deltachat
+- python314Packages.deltachat-rpc-client
+- python314Packages.deltachat2
+- python314Packages.sqlcipher3
+- python314Packages.sqlcipher3-binary
+- python314Packages.sqlcipher3-wheels
+- element-desktop
+- sqlcipher
+- arcanechat-tui
+- signal-export
+- sqlitebrowser
