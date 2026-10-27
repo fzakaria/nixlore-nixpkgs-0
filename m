@@ -1,37 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnulib: add missing install hooks
-Date: Tue, 27 Oct 2026 13:54:53 +0000
-Message-ID: <579661.patch.9cee42e981bb@nixpkgs.nixlore.dev>
-In-Reply-To: <579661@nixpkgs.nixlore.dev>
-References: <579661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-test-driver: Add timestamps to `TerminalLogger`
+Date: Tue, 27 Oct 2026 13:55:55 +0000
+Message-ID: <579662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579661/commits/9cee42e981bbf7e98445bd0a074962106e0482c3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579662
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnulib/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Things done
+Adds a simple timestamp from test start time to the `TerminalLogger`. This is helpful for profiling a NixOS test & identifying what part of a test is slow. This is most useful for tests with multiple machines, where the serial logs/VM system time gets quite noisy and differs due to VM boot times.
 
-diff --git a/pkgs/by-name/gn/gnulib/package.nix b/pkgs/by-name/gn/gnulib/package.nix
-index b6b4756fdd0e..48a7df32030c 100644
---- a/pkgs/by-name/gn/gnulib/package.nix
-+++ b/pkgs/by-name/gn/gnulib/package.nix
-@@ -26,10 +26,14 @@ stdenv.mkDerivation {
-   strictDeps = true;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     cp -r * $out/
-     ln -s $out/lib $out/include
-     ln -s $out/gnulib-tool $out/bin/
-+
-+    runHook postInstall
-   '';
- 
-   # do not change headers to not update all vendored build files
+https://github.com/user-attachments/assets/a8d82fdf-8425-4e47-8b9a-1e4e2ebfee87
+
+Assisted-by: Codex (GPT-6)
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579662
+base-commit: 727de28a5d3b8dc33bd16bf4b88c3c0533128934
