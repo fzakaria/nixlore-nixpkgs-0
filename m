@@ -1,19 +1,30 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libressl: use the host CA bundle like openssl
-Date: Tue, 27 Oct 2026 10:18:48 +0000
-Message-ID: <576513.r5665468175@nixpkgs.nixlore.dev>
-In-Reply-To: <576513@nixpkgs.nixlore.dev>
-References: <576513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
+Date: Tue, 27 Oct 2026 11:04:31 +0000
+Message-ID: <576379.rc4387883779@nixpkgs.nixlore.dev>
+In-Reply-To: <576379.rc4375461867@nixpkgs.nixlore.dev>
+References: <576379@nixpkgs.nixlore.dev> <576379.rc4375461867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576513#pullrequestreview-5665468175
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4387883779
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -469,12 +470,81 @@ lib.extendMkDerivation {
+> [...]
+> +                    if attrs ? pytestFlagsArray && attrs.pytestFlagsArray != null && attrs.pytestFlagsArray != [ ] then
+> +                      unsafeGetAttrPos "pytestFlagsArray" attrs
+> +                    else
+> +                      null;
+> +                  posString = optionalString (pos != null) " at ${pos.file}:${toString pos.line}";
+> +                in
+> +                ''
+> +                  ${finalAttrs.name}: Deprecated argument pytestFlagsArray found${posString}
 
-It looks okay to me. @samueldr-at-cyberus, if you have a suggestion to improve it further, could it be done as a follow-up, or do you think anything is wrong with the current version?
+At "prefix internal problem messages with finalAttrs.name", the "pytestFlagsArray" assertion was not part of `meta.problems`.
+I need a new commit title to cover the change there.
 
-Reviewed-by: ruuda <ruuda@users.noreply.github.com>
+The typo is fixed.
