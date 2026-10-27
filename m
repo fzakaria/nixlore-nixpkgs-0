@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule.goModules: add test suite for FOD fetching
-Date: Tue, 27 Oct 2026 22:45:13 +0000
-Message-ID: <579829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule.goModules: add test suite for FOD fetching
+Date: Tue, 27 Oct 2026 22:45:14 +0000
+Message-ID: <579829.patch.e94a77e0eb34@nixpkgs.nixlore.dev>
+In-Reply-To: <579829@nixpkgs.nixlore.dev>
+References: <579829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579829/commits/e94a77e0eb348f851b4f4c406d2b3846b16bc04f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,155 @@ Content-Transfer-Encoding: 8bit
 Needed to test strictDeps, __structuredAttrs support. Plus just good for
 safety.
 
-Related: https://github.com/NixOS/nixpkgs/pull/578640
-Related: https://github.com/NixOS/nixpkgs/pull/555294
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579829
-base-commit: 9c836246c631907fa812551320c26604d7a7e6a3
+ .../go/tests/goModules/package.nix            | 140 ++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 pkgs/build-support/go/tests/goModules/package.nix
+
+diff --git a/pkgs/build-support/go/tests/goModules/package.nix b/pkgs/build-support/go/tests/goModules/package.nix
+new file mode 100644
+index 000000000000..b93a14da480e
+--- /dev/null
++++ b/pkgs/build-support/go/tests/goModules/package.nix
+@@ -0,0 +1,140 @@
++{
++  lib,
++  testers,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchpatch,
++}:
++
++let
++  testGoModules = testers.invalidateFetcherByDrvHash (args: (buildGoModule args).goModules);
++in
++
++lib.recurseIntoAttrs {
++  # sets modRoot
++  modRoot = testGoModules {
++    pname = "chroma";
++    version = "2.27.0";
++    src = fetchFromGitHub {
++      owner = "alecthomas";
++      repo = "chroma";
++      tag = "v2.27.0";
++      hash = "sha256-iIu0FFAavXbma/LiKEDltvrGMYYd4uxSfHpNTrmN6aI=";
++    };
++    modRoot = "./cmd/chroma";
++    vendorHash = "sha256-B2TvCIBqgdTpQApmQkO2COIarqmgF9mhZ0HG5aFgVhY=";
++  };
++
++  # proxyVendor = true;
++  proxyVendor = testGoModules {
++    pname = "obs-cli";
++    version = "0.5.0";
++    src = fetchFromGitHub {
++      owner = "muesli";
++      repo = "obs-cli";
++      tag = "v0.5.0";
++      hash = "sha256-4tjS+PWyP/T0zs4IGE6VQ5c+3tuqxlBwfpPBVEcim6c=";
++    };
++    proxyVendor = true;
++    vendorHash = "sha256-tjQOHvmhHyVMqIJQvFaisEqci1wkB4ke/a+GSgwXzCo=";
++  };
++
++  # proxyVendor = true; with modRoot
++  proxyVendor-modRoot = testGoModules {
++    pname = "gorm-gentool";
++    version = "0.0.2";
++    src = fetchFromGitHub {
++      owner = "go-gorm";
++      repo = "gen";
++      tag = "tools/gentool/v0.0.2";
++      hash = "sha256-8xuprFktGflx/5BR3Sbzx/MWerSp57q2Ky2Yn5P6Y28=";
++    };
++    modRoot = "tools/gentool";
++    proxyVendor = true;
++    vendorHash = "sha256-0VU+zGQb6Ob9V2zOsUO5+ObUFdQO26236Ei2/TqjTBs=";
++  };
++
++  # deleteVendor = true;
++  deleteVendor = testGoModules {
++    pname = "2fa";
++    version = "1.2.0";
++    src = fetchFromGitHub {
++      owner = "rsc";
++      repo = "2fa";
++      tag = "v1.2.0";
++      hash = "sha256-cB5iADZwvJQwwK1GockE2uicFlqFMEAY6xyeXF5lnUY=";
++    };
++    deleteVendor = true;
++    vendorHash = "sha256-4h/+ZNxlJPYY0Kyu2vDE1pDXxC/kGE5JdnagWVOGzAE=";
++  };
++
++  # patches adding go.mod/go.sum, with deleteVendor = true;
++  patches = testGoModules {
++    pname = "gdrive";
++    version = "2.1.1";
++    src = fetchFromGitHub {
++      owner = "prasmussen";
++      repo = "gdrive";
++      tag = "2.1.1";
++      hash = "sha256-2dJmGFHfGSroucn4WgiV2NExBs5wtMDe2kX1jDBwbRs=";
++    };
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/prasmussen/gdrive/pull/585/commits/faa6fc3dc104236900caa75eb22e9ed2e5ecad42.patch";
++        hash = "sha256-W8o2ZfhQFJISHfPavjx9sw5UB6xOZ7qRW4L0bHNddS8=";
++      })
++    ];
++    deleteVendor = true;
++    vendorHash = "sha256-sHNP1YwnZYu0UfgLx5+gxJmesY8Brt7rr9cptlyk9Bk=";
++  };
++
++  # sets env
++  env = testGoModules {
++    pname = "snitch";
++    version = "0.2.2";
++    src = fetchFromGitHub {
++      owner = "karol-broda";
++      repo = "snitch";
++      tag = "v0.2.2";
++      hash = "sha256-SssAiRUfUaDgAoVO2rDacru8e914Wl+4sA4JQ4Mv4eA=";
++    };
++    env.CGO_ENABLED = 0;
++    vendorHash = "sha256-fX3wOqeOgjH7AuWGxPQxJ+wbhp240CW8tiF4rVUUDzk=";
++  };
++
++  # sets modPostBuild
++  modPostBuild = testGoModules {
++    pname = "json-patch";
++    version = "5.9.11";
++    src = fetchFromGitHub {
++      owner = "evanphx";
++      repo = "json-patch";
++      tag = "v5.9.11";
++      hash = "sha256-lRgz3Bw2mwQSfXvXmKUcWfexEf3YHBFy47tqWB6lzWs=";
++    };
++    modRoot = "v5";
++    modPostBuild = ''
++      test -f vendor/modules.txt
++    '';
++    vendorHash = "sha256-W6XVd68MS0ungMgam8jefYMVhyiN6/DB+bliFzs2rdk=";
++  };
++
++  # overrideModAttrs, dropping a preBuild that must not run in goModules
++  overrideModAttrs = testGoModules {
++    pname = "yubihsm-connector";
++    version = "3.0.7";
++    src = fetchFromGitHub {
++      owner = "Yubico";
++      repo = "yubihsm-connector";
++      tag = "3.0.7";
++      hash = "sha256-ddf8IamX8wC8IG9puFDoSKsVqc9KE/LtsJ0Wk0FFquw=";
++    };
++    preBuild = ''
++      GOOS= GOARCH= go generate
++    '';
++    overrideModAttrs = _: {
++      preBuild = null;
++    };
++    vendorHash = "sha256-vtIXFOptDbBKjnDUSD9ng5tnfYQ3lklwgcEUvKMdCOM=";
++  };
++}
