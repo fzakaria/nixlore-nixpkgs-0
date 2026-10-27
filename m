@@ -1,59 +1,63 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/65] rocmPackages_10.hipify: init at 10.1
+Subject: [PATCH 15/67] rocmPackages_10.rocm-smi: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:16 +0000
-Message-ID: <579525.patch.42f9decb7538@nixpkgs.nixlore.dev>
-In-Reply-To: <579525@nixpkgs.nixlore.dev>
-References: <579525@nixpkgs.nixlore.dev>
+Message-ID: <579526.patch.73518dd3c459@nixpkgs.nixlore.dev>
+In-Reply-To: <579526@nixpkgs.nixlore.dev>
+References: <579526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/42f9decb75382dcbb9b96dd47e671f12e85663a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/73518dd3c45939c7a5c505426e237cff5d2fd0ef
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.hipify copy from the previous commit to ROCm
+Update the rocmPackages.rocm-smi copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix        | 4 ++++
- pkgs/development/rocm-modules/10/hipify/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/default.nix          | 4 ++++
+ pkgs/development/rocm-modules/10/rocm-smi/default.nix | 6 +++---
  2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 75f32e901a18..3356c1c61fdf 100644
+index 486046756902..b96aa6b235f1 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -68,6 +68,10 @@ let
- 
-       # Replaces hip, opencl-runtime, and rocclr
-       clr = self.callPackage ./clr { };
-+
-+      hipify = self.callPackage ./hipify {
-+        stdenv = origStdenv;
-+      };
-       rocprofiler-register = self.callPackage ./rocprofiler-register {
-         inherit (llvm) clang;
+@@ -56,6 +56,10 @@ let
+         inherit (self) rocmUpdateScript;
        };
-diff --git a/pkgs/development/rocm-modules/10/hipify/default.nix b/pkgs/development/rocm-modules/10/hipify/default.nix
-index b121f0859dce..5f35a82d79f4 100644
---- a/pkgs/development/rocm-modules/10/hipify/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipify/default.nix
-@@ -12,13 +12,13 @@
+ 
++      rocm-smi = pyPackages.callPackage ./rocm-smi {
++        inherit (self) rocmUpdateScript;
++      };
++
+       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+ 
+       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
+diff --git a/pkgs/development/rocm-modules/10/rocm-smi/default.nix b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
+index ad5309419916..35fc58c037bf 100644
+--- a/pkgs/development/rocm-modules/10/rocm-smi/default.nix
++++ b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
+@@ -11,17 +11,17 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipify";
+   pname = "rocm-smi";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "HIPIFY";
+     repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-LC0lnYetV7RPVw92zew6za6bDH4zmnERXUM4MVaRVtc=";
 +    tag = "therock-${finalAttrs.version}";
-+    hash = "sha256-Ayw+jfXmeK9XDy1C+cmalTIDStvr6kGY2n78x5b2KYk=";
+     sparseCheckout = [
+       "projects/rocm-smi-lib"
+       "shared"
+     ];
+-    hash = "sha256-Si8SbeVKUBtqk6h2QJ9ssQV68bLq6TvESrYXJuArHd8=";
++    hash = "sha256-t5yMLdDaylgdhreVzWBmhY5rFvNSGRs3v2bZcRQyqI0=";
    };
+   sourceRoot = "${finalAttrs.src.name}/projects/rocm-smi-lib";
  
-   strictDeps = true;
