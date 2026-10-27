@@ -1,98 +1,115 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/78] rocmPackages_10.rocm-core: init at 10.1
-Date: Tue, 27 Oct 2026 04:26:12 +0000
-Message-ID: <579527.patch.f174967cf64f@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] rocmPackages_10.rocfft: init at 10.1
+Date: Tue, 27 Oct 2026 04:26:13 +0000
+Message-ID: <579518.patch.abc136950bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <579518@nixpkgs.nixlore.dev>
+References: <579518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/f174967cf64fc2282bb0d3720d9b9736ae064afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579518/commits/abc136950bb29d8c9a72e6986754f1d362f033ca
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocm-core copy from the previous commit to ROCm
+Update the rocmPackages.rocfft copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope.
 
-Revised during the split review:
-
-Report the padded version (10.1.0) in the setup hook as well, the
-three-part form 7.2.4 exported; ROCM_VERSION is only read from the
-environment as a CPack fallback in comgr and hipcc. Keep the version
-helper in the outer let.
+From the mass bump:
+- rocfft: rebase log-every-n-aot-jobs.patch onto the 10.1 source.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix       |  2 ++
- .../rocm-modules/10/rocm-core/default.nix          | 14 ++++++++------
- 2 files changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 ++
+ .../rocm-modules/10/rocfft/default.nix        |  6 ++--
+ .../10/rocfft/log-every-n-aot-jobs.patch      | 32 ++++++-------------
+ 3 files changed, 15 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 22be4a41f52e..03cf5ad7aa6d 100644
+index 6474b4cb9666..cddfb9078d17 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -37,6 +37,8 @@ let
-       );
-       inherit (self.llvm) rocm-toolchain clang openmp;
+@@ -111,6 +111,8 @@ let
  
-+      rocm-core = self.callPackage ./rocm-core { stdenv = origStdenv; };
+       hiprand = self.callPackage ./hiprand { };
+ 
++      rocfft = self.callPackage ./rocfft { };
 +
-       rocm-device-libs = self.callPackage ./rocm-device-libs { };
+       mscclpp = self.callPackage ../mscclpp { };
  
-       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
-diff --git a/pkgs/development/rocm-modules/10/rocm-core/default.nix b/pkgs/development/rocm-modules/10/rocm-core/default.nix
-index 861c6107935e..d28c0668477b 100644
---- a/pkgs/development/rocm-modules/10/rocm-core/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocm-core/default.nix
-@@ -14,20 +14,22 @@
- # only the last usage makes sense in nixpkgs
- let
-   padIfSingle = s: if lib.stringLength s == 1 then "0${s}" else s;
-+  # TheRock tags are two-component (therock-10.1); ROCm reports X.Y.Z.
-+  rocmVersion = version: lib.versions.pad 3 version;
- in
+       rccl = self.callPackage ./rccl { };
+diff --git a/pkgs/development/rocm-modules/10/rocfft/default.nix b/pkgs/development/rocm-modules/10/rocfft/default.nix
+index c48529ac5a83..53ab3ae97693 100644
+--- a/pkgs/development/rocm-modules/10/rocfft/default.nix
++++ b/pkgs/development/rocm-modules/10/rocfft/default.nix
+@@ -20,17 +20,17 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocm-core";
+   pname = "rocfft${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocm-core"
+       "projects/rocfft"
        "shared"
      ];
--    hash = "sha256-Y3WuDwruD5zKN2epwfUCZAGq5vgxCT27awJN8JxmOsY=";
-+    hash = "sha256-3bEmFF4jivCslDINOTA5nIu1/nreGWZuIMYMxaUgd18=";
+-    hash = "sha256-RjWMzLX0nBA8ClweJ8YgRTn+Nzt/VUkOoSw3jMQ3IWg=";
++    hash = "sha256-N7bqrYrrYg9p6YnG7UcvOL7qYDPD/XwKUj7Jco57/oY=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocm-core";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
  
-@@ -37,13 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
-   env = {
--    ROCM_LIBPATCH_VERSION = "${lib.versions.major finalAttrs.version}${padIfSingle (lib.versions.minor finalAttrs.version)}${padIfSingle (lib.versions.patch finalAttrs.version)}";
-+    ROCM_LIBPATCH_VERSION = "${lib.versions.major (rocmVersion finalAttrs.version)}${padIfSingle (lib.versions.minor (rocmVersion finalAttrs.version))}${padIfSingle (lib.versions.patch (rocmVersion finalAttrs.version))}";
-     BUILD_ID = "nixpkgs-${finalAttrs.env.ROCM_LIBPATCH_VERSION}";
-     ROCM_BUILD_ID = "${finalAttrs.env.BUILD_ID}";
-   };
-   cmakeFlags = [
-     "-DROCM_LIBPATCH_VERSION=${finalAttrs.env.ROCM_LIBPATCH_VERSION}"
--    "-DROCM_VERSION=${finalAttrs.version}"
-+    "-DROCM_VERSION=${rocmVersion finalAttrs.version}"
-     "-DBUILD_ID=${finalAttrs.env.BUILD_ID}"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
-@@ -52,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   setupHook = writeText "setupHook.sh" ''
--    export ROCM_VERSION="${finalAttrs.version}"
-+    export ROCM_VERSION="${rocmVersion finalAttrs.version}"
-     export ROCM_LIBPATCH_VERSION="${finalAttrs.env.ROCM_LIBPATCH_VERSION}"
-     export ROCM_BUILD_ID="${finalAttrs.env.ROCM_BUILD_ID}"
-   '';
+diff --git a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
+index 266f495d3e7c..6b366860f5c4 100644
+--- a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
++++ b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
+@@ -1,11 +1,10 @@
+ diff --git a/library/src/rocfft_aot_helper.cpp b/library/src/rocfft_aot_helper.cpp
+-index f0a889f4..452eb37f 100644
+---- a/library/src/rocfft_aot_helper.cpp
+-+++ b/library/src/rocfft_aot_helper.cpp
+-@@ -771,26 +771,22 @@ int main(int argc, char** argv)
++--- a/library/src/rocfft_aot_helper.cpp	2026-09-23 08:37:25.278407528 -0700
+++++ b/library/src/rocfft_aot_helper.cpp	2026-09-23 08:37:25.298619033 -0700
++@@ -786,12 +786,19 @@
+      for(size_t i = 0; i < NUM_THREADS; ++i)
+      {
+-         threads.emplace_back([&queue, &gpu_archs]() {
++         threads.emplace_back([&queue, &gpu_archs, &rtc_helper]() {
+ +            int compile_count = 0;
+              while(true)
+              {
+@@ -13,23 +12,12 @@ index f0a889f4..452eb37f 100644
+                  if(item.kernel_name.empty())
+                      break;
+  
+++                // Emit periodic progress so the Nix builder does not time out on the
+++                // long, otherwise-silent ahead-of-time kernel compile step.
+ +                if(++compile_count % 16 == 0)
+-+                    std::cerr << "rocfft_aot_helper processing " << item.kernel_name << std::endl << std::flush;
+++                    std::cerr << "rocfft_aot_helper processing " << item.kernel_name
+++                              << std::endl
+++                              << std::flush;
+                  for(const auto& gpu_arch : gpu_archs)
+                  {
+--                    if(item.sol_arch_name.empty())
+-+                    if(item.sol_arch_name.empty() || gpu_arch.find(item.sol_arch_name) != std::string::npos)
+-                     {
+-                         RTCCache::cached_compile(
+-                             item.kernel_name, gpu_arch, item.generate_src, generator_sum());
+-                     }
+--                    else if(gpu_arch.find(item.sol_arch_name) != std::string::npos)
+--                    {
+--                        // std::cout << "arch: " << gpu_arch
+--                        //           << ", solution-kernel: " << item.kernel_name << std::endl;
+--                        RTCCache::cached_compile(
+--                            item.kernel_name, gpu_arch, item.generate_src, generator_sum());
+--                    }
+-                 }
+-             }
+-         });
++                     if(item.sol_arch_name.empty())
