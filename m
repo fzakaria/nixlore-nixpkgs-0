@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare: 2.6.5 -> 2.7
-Date: Tue, 27 Oct 2026 09:00:29 +0000
-Message-ID: <579461.merged.1793091629@nixpkgs.nixlore.dev>
-In-Reply-To: <579461@nixpkgs.nixlore.dev>
-References: <579461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: schedule removal in 27.05
+Date: Tue, 27 Oct 2026 09:01:07 +0000
+Message-ID: <579408.c6437765011@nixpkgs.nixlore.dev>
+In-Reply-To: <579408@nixpkgs.nixlore.dev>
+References: <579408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579461
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579408#issuecomment-6437765011
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55227b7b48c48274cd6c167f2196b2d9a8da632f.
+Basically a dupe of https://github.com/NixOS/nixpkgs/pull/523738, which is blocked on CI team being stubborn about having no problematic packages be consumed in-tree.
