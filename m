@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pokemmo-installer: broken / outdated
-Date: Tue, 27 Oct 2026 07:29:18 +0000
-Message-ID: <554057.closed.1793086158@nixpkgs.nixlore.dev>
-In-Reply-To: <554057@nixpkgs.nixlore.dev>
-References: <554057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icingaweb2: 2.12.6 -> 2.14.0
+Date: Tue, 27 Oct 2026 09:55:20 +0000
+Message-ID: <554333.c6438785286@nixpkgs.nixlore.dev>
+In-Reply-To: <554333@nixpkgs.nixlore.dev>
+References: <554333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554057
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554333#issuecomment-6438785286
+X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ok.
+
+@oxzi ok?
