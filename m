@@ -1,27 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
-Date: Tue, 27 Oct 2026 12:21:49 +0000
-Message-ID: <578539.rc4388593338@nixpkgs.nixlore.dev>
-In-Reply-To: <578539.rc4380203738@nixpkgs.nixlore.dev>
-References: <578539@nixpkgs.nixlore.dev> <578539.rc4380203738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
+Date: Tue, 27 Oct 2026 12:25:45 +0000
+Message-ID: <578499.rc4388630166@nixpkgs.nixlore.dev>
+In-Reply-To: <578499.patch.618406f0ce08@nixpkgs.nixlore.dev>
+References: <578499@nixpkgs.nixlore.dev> <578499.patch.618406f0ce08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4388593338
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4388630166
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
-> @@ -193,19 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+> @@ -8,17 +8,17 @@
 > [...]
-> -  # needed for compilating to AMD.
-> -  # Build `pkgsRocm.intel-llvm.tests.sycl-compile-amdgcn-amd-amdhsa` to check; it fails without this patch.
-> -  # TODO: It's likely that we can drop this on the next update.
-> -  + lib.optionalString rocmSupport ''
-> -    substituteInPlace libclc/CMakeLists.txt \
-> -      --replace-fail $'  amdgcn-amd-amdhsa\n' $'  amdgcn-amd-amdhsa\n  amdgcn--amdhsa\n' \
-> -      --replace-fail 'set( amdgcn-amd-amdhsa_devices none )' \
-> -        $'set( amdgcn-amd-amdhsa_devices none )\nset( amdgcn--amdhsa_devices none )'
+> -    hash = "sha256-tRx/ZCyHnDP3BmK/xOgVKtjlKCyKUfIll8y1sSDgzV8=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-gzT45m4S/S7sighNwYw4I01jiLsUrGh+9H9p0neaQDE=";
+>    };
+>  
+>    postPatch = ''
+> -    yq -i '.compilerOptions.types = ["node"]' tsconfig.json
+> +    ${lib.getExe yq-go} -i '.compilerOptions.types = ["node"]' tsconfig.json
 
-Might be related to https://github.com/intel/llvm/issues/23531
+That's not good for cross compilation.
