@@ -1,24 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reuse: fix build
-Date: Tue, 27 Oct 2026 13:50:09 +0000
-Message-ID: <579232.rc4389467295@nixpkgs.nixlore.dev>
-In-Reply-To: <579232.rc4389143711@nixpkgs.nixlore.dev>
-References: <579232@nixpkgs.nixlore.dev> <579232.rc4389143711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensplat: add pkg-config for ROCm 10
+Date: Tue, 27 Oct 2026 14:04:34 +0000
+Message-ID: <579511.r5668328252@nixpkgs.nixlore.dev>
+In-Reply-To: <579511@nixpkgs.nixlore.dev>
+References: <579511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579232#discussion_r4389467295
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579511#pullrequestreview-5668328252
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
-> @@ -74,11 +80,10 @@ buildPythonPackage (finalAttrs: {
->      "src/reuse"
->    ];
->  
-> -  sphinxBuilders = [
-> -    "html"
-> -    "man"
+Approved.
 
-As this? Maybe just wait until the staging is merged.
+Not quite sure how meaningful this is as the package doesn't build anyway, but I guess it will make my work easier should I finally get around to properly bumping opensplat…
+
+Reviewed-by: jcaesar <jcaesar@users.noreply.github.com>
