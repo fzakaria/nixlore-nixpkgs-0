@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxp: 1.74.0 -> 1.76.0
-Date: Tue, 27 Oct 2026 10:46:43 +0000
-Message-ID: <579620.patch.ebc2604b21b7@nixpkgs.nixlore.dev>
-In-Reply-To: <579620@nixpkgs.nixlore.dev>
-References: <579620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dawarich: 1.16.0 -> 1.19.0
+Date: Tue, 27 Oct 2026 10:48:42 +0000
+Message-ID: <579621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579620/commits/ebc2604b21b7e687f4094f29ce3707d0bc514b9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579621
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1.18.0 and 1.19.0 contain one way migration, which could be breaking?
 
-diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
-index 69d7db59c6dc..47c3a4fb8261 100644
---- a/pkgs/by-name/tm/tmuxp/package.nix
-+++ b/pkgs/by-name/tm/tmuxp/package.nix
-@@ -7,12 +7,12 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tmuxp";
--  version = "1.74.0";
-+  version = "1.76.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-ngSA6gEpmWAmNYh+BGHTlcLYqm42qFtabR1l3NbHgJw=";
-+    hash = "sha256-rtrTKcWTTpOA7s9D5Kk3L0+HyrZAyWlRBeHpHJ2uyW8=";
-   };
- 
-   build-system = with python3Packages; [
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579621
+base-commit: 3bcb3a1b324a3ec8225227a7411184646e8b52d5
