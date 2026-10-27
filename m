@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotdl: 4.5.2 -> 4.6.0
-Date: Tue, 27 Oct 2026 00:20:28 +0000
-Message-ID: <579456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotdl: 4.5.2 -> 4.6.0
+Date: Tue, 27 Oct 2026 00:20:29 +0000
+Message-ID: <579456.patch.becaa528ae41@nixpkgs.nixlore.dev>
+In-Reply-To: <579456@nixpkgs.nixlore.dev>
+References: <579456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579456/commits/becaa528ae4147995263ddeb7cf51c8371b428c5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/spotDL/spotify-downloader/compare/v4.5.2...v4.6.0
 
 Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.6.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579456
-base-commit: 2822ab77621ca705bf0cd8e03710c1f3284bbfcf
+ pkgs/by-name/sp/spotdl/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spotdl/package.nix b/pkgs/by-name/sp/spotdl/package.nix
+index 0db5ba5e0c86..706c6b1f433d 100644
+--- a/pkgs/by-name/sp/spotdl/package.nix
++++ b/pkgs/by-name/sp/spotdl/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "spotdl";
+-  version = "4.5.2";
++  version = "4.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "spotDL";
+     repo = "spotify-downloader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qztG9q7hwajyCTVg0iTrPrvL2UYrzAPw7Z+CFOTSi/U=";
++    hash = "sha256-6qFLvwnvOUaT7NE+lkiat39yjVLySr5hDiFgSWKLXho=";
+   };
+ 
+   build-system = with python3Packages; [ hatchling ];
+@@ -52,7 +52,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   nativeCheckInputs = with python3Packages; [
+     pyfakefs
++    pytest-asyncio
+     pytest-mock
++    pytest-recording
+     pytest-subprocess
+     pytestCheckHook
+     vcrpy
