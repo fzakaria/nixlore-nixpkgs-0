@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
-Date: Tue, 27 Oct 2026 20:56:43 +0000
-Message-ID: <576379.merged.1793134603@nixpkgs.nixlore.dev>
-In-Reply-To: <576379@nixpkgs.nixlore.dev>
-References: <576379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{desktop,web-unwrapped}: 1.12.30 -> 1.12.33, use electron 44
+Date: Tue, 27 Oct 2026 21:56:02 +0000
+Message-ID: <576521.c6454599058@nixpkgs.nixlore.dev>
+In-Reply-To: <576521@nixpkgs.nixlore.dev>
+References: <576521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576521#issuecomment-6454599058
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b80ce62850a74b8d5c1428e675a33862fc471373.
+Ah yes, Element 1.12.33 is already out 😭
