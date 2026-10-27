@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shift" <shift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: parameterise sql setup script
-Date: Tue, 27 Oct 2026 11:21:05 +0000
-Message-ID: <578260.c6440637249@nixpkgs.nixlore.dev>
-In-Reply-To: <578260@nixpkgs.nixlore.dev>
-References: <578260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-dnscollector: 3.2.0 -> 3.2.2
+Date: Tue, 27 Oct 2026 11:40:14 +0000
+Message-ID: <578098.c6440982710@nixpkgs.nixlore.dev>
+In-Reply-To: <578098@nixpkgs.nixlore.dev>
+References: <578098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578260#issuecomment-6440637249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578098#issuecomment-6440982710
+X-GitHub-Login: shift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3452
+@NixOS/nixpkgs-merge-bot merge
