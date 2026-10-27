@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust-rs: init at 0.9.7
-Date: Tue, 27 Oct 2026 20:04:22 +0000
-Message-ID: <579730.c6452296668@nixpkgs.nixlore.dev>
-In-Reply-To: <579730@nixpkgs.nixlore.dev>
-References: <579730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghostty{,-bin}: 1.3.1 -> 1.4.0
+Date: Tue, 27 Oct 2026 20:27:16 +0000
+Message-ID: <579717.c6452760107@nixpkgs.nixlore.dev>
+In-Reply-To: <579717@nixpkgs.nixlore.dev>
+References: <579717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579730#issuecomment-6452296668
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579717#issuecomment-6452760107
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sletz At which point would you say "downstream usage is intended"?
+Hmm I think we should just avoid building libghostty in general for the GUI package. Let me look into how to do that
