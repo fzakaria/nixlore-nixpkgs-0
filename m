@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bubblewrap: 0.13.0 -> 0.13.1
-Date: Tue, 27 Oct 2026 00:26:32 +0000
-Message-ID: <579458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bubblewrap: 0.13.0 -> 0.13.1
+Date: Tue, 27 Oct 2026 00:26:33 +0000
+Message-ID: <579458.patch.e6ed6d812e41@nixpkgs.nixlore.dev>
+In-Reply-To: <579458@nixpkgs.nixlore.dev>
+References: <579458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579458/commits/e6ed6d812e413484dff72a73571151e0885bae3b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/containers/bubblewrap/compare/v0.13.0...v0.13.1
 
 Changelog: https://github.com/containers/bubblewrap/releases/tag/v0.13.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579458
-base-commit: 7b225c4c14f46060a19391f98de00bb3ca67a711
+ pkgs/by-name/bu/bubblewrap/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
+index c0d9a67901e2..f237b4e10f6f 100644
+--- a/pkgs/by-name/bu/bubblewrap/package.nix
++++ b/pkgs/by-name/bu/bubblewrap/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bubblewrap";
+-  version = "0.13.0";
++  version = "0.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "bubblewrap";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-lR9ii3Dhwpy/s7RZglbJkHyfhzZNEl3t0tXf03YGBfI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sgIATYiBYbHaftA+ShIqfxS3OScz7VurjPciL2WB1oQ=";
+   };
+ 
+   outputs = [
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false;
+ 
+   meta = {
+-    changelog = "https://github.com/containers/bubblewrap/releases/tag/${finalAttrs.src.rev}";
++    changelog = "https://github.com/containers/bubblewrap/releases/tag/${finalAttrs.src.tag}";
+     description = "Unprivileged sandboxing tool";
+     homepage = "https://github.com/containers/bubblewrap";
+     license = lib.licenses.lgpl21Plus;
