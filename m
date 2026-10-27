@@ -1,35 +1,79 @@
 From: "Nomadcxx" <noovie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add nomadcxx
-Date: Tue, 27 Oct 2026 10:16:27 +0000
-Message-ID: <579610.patch.e2f63db2bfd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sysc-greet: init at 1.3.2
+Date: Tue, 27 Oct 2026 10:16:28 +0000
+Message-ID: <579610.patch.d376a8b578ea@nixpkgs.nixlore.dev>
 In-Reply-To: <579610@nixpkgs.nixlore.dev>
 References: <579610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610/commits/e2f63db2bfd01d357e65deb52f3b6cbfc2928aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610/commits/d376a8b578ea08a514805fc5e78e0cf6a4955e9e
 X-GitHub-Login: Nomadcxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sy/sysc-greet/package.nix | 54 ++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysc-greet/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e7268e1f186..7fb4bb75163d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21602,6 +21602,12 @@
-     name = "Alessio Caiazza";
-     matrix = "@alessio:caiazza.info";
-   };
-+  nomadcxx = {
-+    name = "RAMA";
-+    email = "rama@syscworks.dev";
-+    github = "Nomadcxx";
-+    githubId = 143774106;
+diff --git a/pkgs/by-name/sy/sysc-greet/package.nix b/pkgs/by-name/sy/sysc-greet/package.nix
+new file mode 100644
+index 000000000000..7e326fe0a2b6
+--- /dev/null
++++ b/pkgs/by-name/sy/sysc-greet/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "sysc-greet";
++  version = "1.3.2";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Nomadcxx";
++    repo = "sysc-greet";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uHv/Je7cQooSgdVY0pxPYe6FXUoFkxa/49nwFBSRj/Q=";
 +  };
-   nomadium = {
-     email = "miguel@miguel.cc";
-     github = "nomadium";
++
++  vendorHash = "sha256-6JhzDC7uu9RC4K9WJTzOR2DMo+nsUStrVQWl9KdecQw=";
++
++  subPackages = [ "cmd/sysc-greet" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++    "-X main.dataDir=${placeholder "out"}/share/sysc-greet"
++  ];
++
++  postInstall = ''
++    datadir=$out/share/sysc-greet
++    mkdir -p $datadir/borders $datadir/config
++    cp -r ascii_configs fonts themes wallpapers THIRD_PARTY_NOTICES.md $datadir/
++    cp cmd/sysc-greet/assets/borders/*.ans $datadir/borders/
++
++    # Compositor and kitty configs for the NixOS module to install under /etc/greetd
++    cp config/* $datadir/config/
++    substituteInPlace $datadir/config/* \
++      --replace-quiet /usr/local/bin/sysc-greet $out/bin/sysc-greet
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Graphical console greeter for greetd with ASCII art, themes and animated backgrounds";
++    homepage = "https://github.com/Nomadcxx/sysc-greet";
++    changelog = "https://github.com/Nomadcxx/sysc-greet/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nomadcxx ];
++    mainProgram = "sysc-greet";
++    platforms = lib.platforms.linux;
++  };
++})
