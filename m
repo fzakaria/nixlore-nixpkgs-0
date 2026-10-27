@@ -1,20 +1,16 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] execline: prepend target triple to pkg-config calls when cross
-Date: Sun, 25 Oct 2026 20:10:53 +0000
-Message-ID: <560025.c6402585181@nixpkgs.nixlore.dev>
-In-Reply-To: <560025@nixpkgs.nixlore.dev>
-References: <560025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pgvectorscale: 0.9.0 -> 0.9.1
+Date: Tue, 27 Oct 2026 06:44:08 +0000
+Message-ID: <560027.c6435587864@nixpkgs.nixlore.dev>
+In-Reply-To: <560027@nixpkgs.nixlore.dev>
+References: <560027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560025#issuecomment-6402585181
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560027#issuecomment-6435587864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the nixpkgs-ci bot did not find a maintainer and did not notify anyone.
-
-Pinging maintainers: @sternenseemann (execline and s6{,-networking,-rc} maintainer), @alyssais (s6-rc maintainer)
-
-And if pinging maintainers (or people that contributed to the package/module in the past) did not help, posting to https://discourse.nixos.org/t/prs-ready-for-review/ or https://discourse.nixos.org/t/prs-already-reviewed/ sometimes works.
-Or you could try to find people in the #review-requests:nixos.org matrix channel.
+Successfully created backport PR for `release-26.05`:
+- #579560
