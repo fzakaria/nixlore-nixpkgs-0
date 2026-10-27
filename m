@@ -1,62 +1,57 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/40] rocmPackages_10.rocminfo: init at 10.1
+Subject: [PATCH 09/43] rocmPackages_10.rocm-cmake: init at 10.1
 Date: Tue, 27 Oct 2026 04:25:47 +0000
-Message-ID: <579518.patch.8f99c38ef13b@nixpkgs.nixlore.dev>
-In-Reply-To: <579518@nixpkgs.nixlore.dev>
-References: <579518@nixpkgs.nixlore.dev>
+Message-ID: <579519.patch.f9321dbab48b@nixpkgs.nixlore.dev>
+In-Reply-To: <579519@nixpkgs.nixlore.dev>
+References: <579519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579518/commits/8f99c38ef13b2d2c24838892cc3d92ee269ff807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579519/commits/f9321dbab48bde03e0cd7292bd3cc0f6bb355a9b
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocminfo copy from the previous commit to ROCm
+Update the rocmPackages.rocm-cmake copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix          | 2 ++
- pkgs/development/rocm-modules/10/rocminfo/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/default.nix            | 2 ++
+ pkgs/development/rocm-modules/10/rocm-cmake/default.nix | 6 +++---
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 16120eabf283..834bdb6efef8 100644
+index 03cf5ad7aa6d..0b51f8101a9f 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -49,6 +49,8 @@ let
+@@ -39,6 +39,8 @@ let
  
-       rocm-comgr = self.callPackage ./rocm-comgr { };
+       rocm-core = self.callPackage ./rocm-core { stdenv = origStdenv; };
  
-+      rocminfo = self.callPackage ./rocminfo { stdenv = origStdenv; };
++      rocm-cmake = self.callPackage ./rocm-cmake { stdenv = origStdenv; };
 +
-       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+       rocm-device-libs = self.callPackage ./rocm-device-libs { };
  
-       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
-diff --git a/pkgs/development/rocm-modules/10/rocminfo/default.nix b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-index 1cfbe4ddc9b7..2da6d54f403d 100644
---- a/pkgs/development/rocm-modules/10/rocminfo/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-@@ -12,18 +12,18 @@
- }:
+       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+diff --git a/pkgs/development/rocm-modules/10/rocm-cmake/default.nix b/pkgs/development/rocm-modules/10/rocm-cmake/default.nix
+index dac12d5d0fcc..1c0a5e4e7a22 100644
+--- a/pkgs/development/rocm-modules/10/rocm-cmake/default.nix
++++ b/pkgs/development/rocm-modules/10/rocm-cmake/default.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
+   pname = "rocm-cmake";
 -  version = "7.2.4";
 +  version = "10.1";
-   pname = "rocminfo";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "rocm-cmake";
 -    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-gY6jzIIN1pSXGbCMN6y35Q/VJgbIqWDRjD8aI/fc1L0=";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocminfo"
-       "shared"
-     ];
--    hash = "sha256-0esRBEXVibC2uzyonpc0ABNNHQ2NAWZrBmmg6p1zP0c=";
-+    hash = "sha256-oK9fUtHb2qvFTpQ/9KE6LfiopDUvoreApZtsDb9aGvA=";
++    hash = "sha256-im6UO0crO0Jc27zkTsdvJYPHit8IGlw/vDPGrmP1XqY=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocminfo";
  
+   nativeBuildInputs = [ cmake ];
