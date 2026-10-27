@@ -1,64 +1,95 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/78] rocmPackages_10.rocthrust: init at 10.1
-Date: Tue, 27 Oct 2026 04:26:39 +0000
-Message-ID: <579527.patch.354a792e086f@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/56] rocmPackages_10.hipfort: init at 10.1.0
+Date: Tue, 27 Oct 2026 04:26:40 +0000
+Message-ID: <579521.patch.8e12dc08fc3a@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/354a792e086fb0952434f0d1e38f86170e79ab98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/8e12dc08fc3af953ade4240b0a35755e6d0cb5b5
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocthrust copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.hipfort copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.hipfort: 7.2.4 -> 10.1.0":
+
+hipfort keeps the three-component rocm-X.Y.Z tag scheme (rocm-10.1.0),
+so it is not derived from the therock-X.Y monorepo tags like the rest of
+the set.
+
+hipfort 10.x dropped the bin/ wrapper scripts (hipfc, mymcpu) entirely
+and is now a pure Fortran interface library, so the obsolete bin/
+postPatch and meta.mainProgram are removed.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix           | 2 ++
- pkgs/development/rocm-modules/10/rocthrust/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 ++
+ .../rocm-modules/10/hipfort/default.nix       | 19 ++-----------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 833cc3a3535f..42dbd21ab6a5 100644
+index 1238c93ec6dd..0cbb030a9d7a 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -105,6 +105,8 @@ let
+@@ -125,6 +125,8 @@ let
  
-       rocprim = self.callPackage ./rocprim { };
+       hipsparse = self.callPackage ./hipsparse { };
  
-+      rocthrust = self.callPackage ./rocthrust { };
++      hipfort = self.callPackage ./hipfort { };
 +
-       mscclpp = self.callPackage ../mscclpp { };
+       hipfft = self.callPackage ./hipfft { };
  
-       rccl = self.callPackage ./rccl { };
-diff --git a/pkgs/development/rocm-modules/10/rocthrust/default.nix b/pkgs/development/rocm-modules/10/rocthrust/default.nix
-index 653498cb8565..8e3febeddccc 100644
---- a/pkgs/development/rocm-modules/10/rocthrust/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocthrust/default.nix
-@@ -15,7 +15,7 @@
+       tensile = pyPackages.callPackage ./tensile {
+diff --git a/pkgs/development/rocm-modules/10/hipfort/default.nix b/pkgs/development/rocm-modules/10/hipfort/default.nix
+index 72519db7b045..c8430de356c8 100644
+--- a/pkgs/development/rocm-modules/10/hipfort/default.nix
++++ b/pkgs/development/rocm-modules/10/hipfort/default.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocthrust";
+   pname = "hipfort";
 -  version = "7.2.4";
-+  version = "10.1";
++  version = "10.1.0";
  
-   outputs = [
-     "out"
-@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-libraries";
--    tag = "rocm-${finalAttrs.version}";
-+    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocthrust"
-       "shared"
-     ];
--    hash = "sha256-wHEgpmBZCYtvp+OyebrRyfoFz3WQyKWfHPrdzQVL8lY=";
-+    hash = "sha256-VYIOMrJj+6fxuV3SkntYnPnCsyqAvLERlxrQQ5qzYJA=";
+     repo = "hipfort";
+     tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-XaB4jauCN41tgD1YHHA2td/yckwfMBemBe/iL0SCxQo=";
++    hash = "sha256-/Q/wVXkJJjDSsqVRSdtMPyOw72SRDawxnyv4BY0be8g=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocthrust";
  
+   __structuredAttrs = true;
+@@ -42,20 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+   ];
+ 
+-  postPatch = ''
+-    patchShebangs bin
+-
+-    substituteInPlace bin/hipfc bin/mymcpu \
+-      --replace-fail "/bin/cat" "cat"
+-
+-    substituteInPlace bin/CMakeLists.txt \
+-      --replace-fail "/bin/mkdir" "mkdir" \
+-      --replace-fail "/bin/cp" "cp" \
+-      --replace-fail "/bin/sed" "sed" \
+-      --replace-fail "/bin/chmod" "chmod" \
+-      --replace-fail "/bin/ln" "ln"
+-  '';
+-
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+ 
+   meta = {
+@@ -63,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ROCm/hipfort";
+     changelog = "https://github.com/ROCm/hipfort/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit; # mitx11
+-    mainProgram = "hipfc";
+     teams = [ lib.teams.rocm ];
+     platforms = lib.platforms.linux;
+   };
