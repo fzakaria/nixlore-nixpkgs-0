@@ -1,49 +1,93 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] copr-cli: init at 2.6
-Date: Tue, 27 Oct 2026 13:43:20 +0000
-Message-ID: <579657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.copr: init at 2.7
+Date: Tue, 27 Oct 2026 13:43:21 +0000
+Message-ID: <579657.patch.b9cdb827431f@nixpkgs.nixlore.dev>
+In-Reply-To: <579657@nixpkgs.nixlore.dev>
+References: <579657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579657/commits/b9cdb827431f3089a7d3ad77eb4a9a6d284fc228
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-who doesn't love packaging fedora stuff on nixos..
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579657
-base-commit: 0351aeacdaa29a9074a0753022231954b57c98eb
+ .../python-modules/copr/default.nix           | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/copr/default.nix
+
+diff --git a/pkgs/development/python-modules/copr/default.nix b/pkgs/development/python-modules/copr/default.nix
+new file mode 100644
+index 000000000000..ed8c02a48be4
+--- /dev/null
++++ b/pkgs/development/python-modules/copr/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  filelock,
++  munch,
++  requests,
++  requests-toolbelt,
++  requests-gssapi,
++  pytestCheckHook,
++  responses,
++}:
++
++buildPythonPackage rec {
++  pname = "copr";
++  version = "2.7";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Q6qohAA0JcxFb19uZQsTicpqsSrqpvwJ5RChzKfB8SI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    filelock
++    munch
++    requests
++    requests-toolbelt
++    setuptools
++  ];
++
++  optional-dependencies = {
++    gssapi = [ requests-gssapi ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    responses
++  ]
++  ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  pythonImportsCheck = [ "copr" ];
++
++  meta = {
++    description = "Python client for the Copr build service";
++    homepage = "https://github.com/fedora-copr/copr";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ katexochen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8517f8a53971..e89c1bf03967 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3697,6 +3697,8 @@ self: super: with self; {
+ 
+   copier-template-tester = callPackage ../development/python-modules/copier-template-tester { };
+ 
++  copr = callPackage ../development/python-modules/copr { };
++
+   copykitten = callPackage ../development/python-modules/copykitten { };
+ 
+   coq-tools = callPackage ../development/python-modules/coq-tools { };
