@@ -1,15 +1,15 @@
-From: "qhga" <qhga@users.noreply.github.com>
+From: "georgkrause" <georgkrause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidginPackages.pidgin-libnotify: init at 0.14.1
-Date: Tue, 27 Oct 2026 08:05:16 +0000
-Message-ID: <544300.closed.1793088316@nixpkgs.nixlore.dev>
-In-Reply-To: <544300@nixpkgs.nixlore.dev>
-References: <544300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tine: init at 0.6.2
+Date: Tue, 27 Oct 2026 13:39:43 +0000
+Message-ID: <544077.c6443334035@nixpkgs.nixlore.dev>
+In-Reply-To: <544077@nixpkgs.nixlore.dev>
+References: <544077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544300
-X-GitHub-Login: qhga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544077#issuecomment-6443334035
+X-GitHub-Login: georgkrause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Due to the lack of activity by the initial author I filed a new PR with some improvements and a later version (0.8.0) of the package. I therefore suggest to close this PR in favor of https://github.com/NixOS/nixpkgs/pull/579655
