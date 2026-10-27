@@ -1,70 +1,60 @@
-From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beyond-all-reason: use finalAttrs
-Date: Tue, 27 Oct 2026 17:31:10 +0000
-Message-ID: <579723.patch.11e49b3ed33b@nixpkgs.nixlore.dev>
-In-Reply-To: <579723@nixpkgs.nixlore.dev>
-References: <579723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.llama-index-core: bundle punkt_tab and tiktoken encodings
+Date: Tue, 27 Oct 2026 17:31:39 +0000
+Message-ID: <579724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579723/commits/11e49b3ed33b3de7b4f7d1af2818964ee26b3d41
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579724
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/578068
+llama-index-core looks up NLTK `punkt_tab` and tiktoken encodings in `llama_index/core/_static` and downloads them when missing. Only the obsolete `punkt` is bundled, so sentence splitting falls back to a runtime download. Without network access, as in sandboxed services like paperless-ngx, each call blocks until the connection times out (about 9 minutes per document).
 
-Assisted-by: omp:openai-codex/gpt-6-luna
+- `llama-index-core`:
+  - bundle `punkt_tab` and the `cl100k_base` encoding
+  - align `dependencies` with `pyproject.toml`; drop `jsonpath-ng`, `pyvis`, `spacy` (optional, lazily imported); `openai`, `pandas` only for checks
+  - drop obsolete `pythonRelaxDeps`
+  - deselect only network-bound tests instead of whole directories (1435 pass)
+- `llama-index-readers-file`, `llama-index-legacy`: declare `pandas`/`openai`, previously propagated by core
+
+`nixpkgs-review`: 58 built. `newelle` fails identically on master (`makeCWrapper: Unknown argument ${gappsWrapperArgs[@]}`). `llama-index-legacy` already fails to import (`pkg_resources`); not addressed here.
+
+Drafted with Claude Code (Claude Opus 5.5); commits carry `Assisted-by:` trailers.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/be/beyond-all-reason/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/be/beyond-all-reason/package.nix b/pkgs/by-name/be/beyond-all-reason/package.nix
-index 380da7ac703e..07d9c8db74c6 100644
---- a/pkgs/by-name/be/beyond-all-reason/package.nix
-+++ b/pkgs/by-name/be/beyond-all-reason/package.nix
-@@ -4,24 +4,20 @@
-   appimageTools,
-   openal,
- }:
--let
--  version = "1.2988.0";
-+appimageTools.wrapType2 (finalAttrs: {
-   pname = "beyond-all-reason";
-+  version = "1.2988.0";
- 
-   src = fetchurl {
--    url = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v${version}/Beyond-All-Reason-${version}.AppImage";
-+    url = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v${finalAttrs.version}/Beyond-All-Reason-${finalAttrs.version}.AppImage";
-     hash = "sha256-ZJW5BdxxqyrM2TJTO0SBp4BXt3ILyi77EZx73X8hqJE=";
-   };
--  appimageContents = appimageTools.extract { inherit pname version src; };
--in
--appimageTools.wrapType2 {
--  inherit pname version src;
- 
-   extraPkgs = pkgs: [ openal ];
- 
-   extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/beyond-all-reason.desktop $out/share/applications/beyond-all-reason.desktop
--    install -m 444 -D ${appimageContents}/beyond-all-reason.png \
-+    install -m 444 -D ${finalAttrs.contents}/beyond-all-reason.desktop $out/share/applications/beyond-all-reason.desktop
-+    install -m 444 -D ${finalAttrs.contents}/beyond-all-reason.png \
-       $out/share/icons/hicolor/256x256/apps/beyond-all-reason.png
-     substituteInPlace $out/share/applications/beyond-all-reason.desktop \
-       --replace-fail 'Exec=AppRun' 'Exec=beyond-all-reason'
-@@ -30,7 +26,7 @@ appimageTools.wrapType2 {
-   meta = {
-     homepage = "https://www.beyondallreason.info/";
-     downloadPage = "https://www.beyondallreason.info/download";
--    changelog = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/tag/v${version}";
-+    changelog = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/tag/v${finalAttrs.version}";
-     description = "Free Real Time Strategy Game with a grand scale and full physical simulation in a sci-fi setting";
-     license = lib.licenses.gpl2Plus;
-     platforms = [ "x86_64-linux" ];
-@@ -38,4 +34,4 @@ appimageTools.wrapType2 {
-       kiyotoko
-     ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/579724
+base-commit: 2e893f9350fb1157e9137c97b5e3b78523ee4fb7
