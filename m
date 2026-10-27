@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
-Date: Tue, 27 Oct 2026 21:15:01 +0000
-Message-ID: <548454.rc4394246050@nixpkgs.nixlore.dev>
-In-Reply-To: <548454.patch.682096be7038@nixpkgs.nixlore.dev>
-References: <548454@nixpkgs.nixlore.dev> <548454.patch.682096be7038@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 21:22:01 +0000
+Message-ID: <548454.rc4394316551@nixpkgs.nixlore.dev>
+In-Reply-To: <548454.rc4394246050@nixpkgs.nixlore.dev>
+References: <548454@nixpkgs.nixlore.dev> <548454.rc4394246050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#discussion_r4394246050
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#discussion_r4394316551
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        DATA_DIR = dataDir;
 > +      };
 
-Please set `services.omniroute.settings.DATA_DIR = dataDir;`.
-This way the module system throws an error if the user tries to override it, with the current way it gets ignored silently.
+Right. Btw thanks for the review!
