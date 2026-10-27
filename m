@@ -1,26 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-bandwidth-test: remove
+Subject: [PATCH 19/32] rocmPackages_10.hipify: init at 10.1
 Date: Tue, 27 Oct 2026 04:25:50 +0000
-Message-ID: <579509.r5662200760@nixpkgs.nixlore.dev>
-In-Reply-To: <579509@nixpkgs.nixlore.dev>
-References: <579509@nixpkgs.nixlore.dev>
+Message-ID: <579517.patch.42f9decb7538@nixpkgs.nixlore.dev>
+In-Reply-To: <579517@nixpkgs.nixlore.dev>
+References: <579517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579509#pullrequestreview-5662200760
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517/commits/42f9decb75382dcbb9b96dd47e671f12e85663a3
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Update the rocmPackages.hipify copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/development/rocm-modules/10/default.nix        | 4 ++++
+ pkgs/development/rocm-modules/10/hipify/default.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 75f32e901a18..3356c1c61fdf 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -68,6 +68,10 @@ let
+ 
+       # Replaces hip, opencl-runtime, and rocclr
+       clr = self.callPackage ./clr { };
++
++      hipify = self.callPackage ./hipify {
++        stdenv = origStdenv;
++      };
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+       };
+diff --git a/pkgs/development/rocm-modules/10/hipify/default.nix b/pkgs/development/rocm-modules/10/hipify/default.nix
+index b121f0859dce..5f35a82d79f4 100644
+--- a/pkgs/development/rocm-modules/10/hipify/default.nix
++++ b/pkgs/development/rocm-modules/10/hipify/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hipify";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "HIPIFY";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-LC0lnYetV7RPVw92zew6za6bDH4zmnERXUM4MVaRVtc=";
++    tag = "therock-${finalAttrs.version}";
++    hash = "sha256-Ayw+jfXmeK9XDy1C+cmalTIDStvr6kGY2n78x5b2KYk=";
+   };
+ 
+   strictDeps = true;
