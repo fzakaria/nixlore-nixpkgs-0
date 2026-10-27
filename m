@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.arteplussept: 2.0.1 -> 2.1.0
-Date: Tue, 27 Oct 2026 22:02:52 +0000
-Message-ID: <579540.merged.1793138572@nixpkgs.nixlore.dev>
-In-Reply-To: <579540@nixpkgs.nixlore.dev>
-References: <579540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stalwart_1_0: init at 1.0.0
+Date: Tue, 27 Oct 2026 22:05:06 +0000
+Message-ID: <579380.rc4394717996@nixpkgs.nixlore.dev>
+In-Reply-To: <579380.patch.b526b014c0c7@nixpkgs.nixlore.dev>
+References: <579380@nixpkgs.nixlore.dev> <579380.patch.b526b014c0c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579540
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579380#discussion_r4394717996
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b8e47e33c1e63d81374a43d25101f2790bb400.
+> diff --git a/pkgs/by-name/st/stalwart_1_0/package.nix b/pkgs/by-name/st/stalwart_1_0/package.nix
+> @@ -0,0 +1,315 @@
+> [...]
+> +  cacert,
+> +  libredirect,
+> +  writeTextFile,
+> +  withFoundationdb ? false,
+> +  stalwartEnterprise ? false,
+> +}:
+> +let
+> +  migrate_v016 =
+
+Also does this still apply?
