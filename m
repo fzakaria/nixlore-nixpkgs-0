@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.docling-jobkit: 3.2.0 -> 3.9.1
-Date: Tue, 27 Oct 2026 01:06:33 +0000
-Message-ID: <579475.patch.15a384e87f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.docling-serve: 1.29.0 -> 1.38.2
+Date: Tue, 27 Oct 2026 01:06:34 +0000
+Message-ID: <579475.patch.fff1256a27ab@nixpkgs.nixlore.dev>
 In-Reply-To: <579475@nixpkgs.nixlore.dev>
 References: <579475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/15a384e87f291aec677f5b18f632e33248fcb47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/fff1256a27ab57c053388df8272161bb1e0ccf49
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,136 +14,103 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/docling-jobkit/default.nix | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ .../python-modules/docling-serve/default.nix  | 42 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-jobkit/default.nix b/pkgs/development/python-modules/docling-jobkit/default.nix
-index e6ddff51f826..9e766f8ed63b 100644
---- a/pkgs/development/python-modules/docling-jobkit/default.nix
-+++ b/pkgs/development/python-modules/docling-jobkit/default.nix
-@@ -3,14 +3,13 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/docling-serve/default.nix b/pkgs/development/python-modules/docling-serve/default.nix
+index bde5bc7cc9fe..d0847b84d712 100644
+--- a/pkgs/development/python-modules/docling-serve/default.nix
++++ b/pkgs/development/python-modules/docling-serve/default.nix
+@@ -2,9 +2,12 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
--  pythonAtLeast,
--  pythonOlder,
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
  
    # build-system
-   hatchling,
+-  hatchling,
++  setuptools,
  
    # dependencies
-   boto3,
-+  docling-core,
-   docling-slim,
-   httpx,
-   pandas,
-@@ -33,6 +32,8 @@
-   azure-storage-blob,
-   # opensearch:
-   opensearch-py,
-+  # kafka:
-+  confluent-kafka,
+   docling-core,
+@@ -28,8 +31,6 @@
+   websockets,
  
-   # tests
-   aiohttp,
-@@ -45,7 +46,7 @@
+   # optional-dependencies
+-  # ui:
+-  gradio,
+   # tesserocr:
+   tesserocr,
+   # easyocr:
+@@ -50,7 +51,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "docling-jobkit";
--  version = "3.2.0";
-+  version = "3.9.1";
+   pname = "docling-serve";
+-  version = "1.29.0";
++  version = "1.38.2";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -53,7 +54,7 @@ buildPythonPackage (finalAttrs: {
+@@ -58,17 +59,11 @@ buildPythonPackage (finalAttrs: {
      owner = "docling-project";
-     repo = "docling-jobkit";
+     repo = "docling-serve";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4OUNDn90jGWqHcs9QPpOKqYnKDxH+N/YUeszY21nhMo=";
-+    hash = "sha256-tRws9cRy8zEuy16f/ZTAT99SiAfpVKKtwjnVIa6OLFk=";
+-    hash = "sha256-sYpi7vgeUH2xw2Jq8Rgou8SsS8aq+TWgq29gqv/xNnU=";
++    hash = "sha256-B71HuMIUQG+tSogW1pPlMtcBtZQ8kkWppKNdZDFwgEM=";
    };
  
+-  pythonRelaxDeps = [
+-    "fastapi"
+-    "opentelemetry-instrumentation-fastapi"
+-    "websockets"
+-  ];
+-
    build-system = [
-@@ -65,6 +66,7 @@ buildPythonPackage (finalAttrs: {
+-    hatchling
++    setuptools
    ];
+ 
    dependencies = [
-     boto3
-+    docling-core
-     docling-slim
-     httpx
-     pandas
-@@ -78,16 +80,14 @@ buildPythonPackage (finalAttrs: {
-       rq
-       msgpack
-     ];
-+    # codeflare-sdk is not packaged in nixpkgs
-     ray = [
-       msgpack
-       psutil
-       ray
-     ]
-     ++ ray.optional-dependencies.serve
--    ++ redis.optional-dependencies.hiredis
--    ++ lib.optionals ((pythonAtLeast "3.11") && (pythonOlder "3.14")) [
--      # cloudflare-sdk
+@@ -103,14 +98,10 @@ buildPythonPackage (finalAttrs: {
+   ++ docling-jobkit.optional-dependencies.gdrive
+   ++ fastapi.optional-dependencies.standard
+   ++ uvicorn.optional-dependencies.standard
+-  ++ lib.optionals withUI finalAttrs.passthru.optional-dependencies.ui
+   ++ lib.optionals withTesserocr finalAttrs.passthru.optional-dependencies.tesserocr
+   ++ lib.optionals withRapidocr finalAttrs.passthru.optional-dependencies.rapidocr;
+ 
+   optional-dependencies = {
+-    ui = [
+-      gradio
 -    ];
-+    ++ redis.optional-dependencies.hiredis;
-     gdrive = [
-       google-api-python-client
-       google-auth-oauthlib
-@@ -101,6 +101,11 @@ buildPythonPackage (finalAttrs: {
-     opensearch = [
-       opensearch-py
+     tesserocr = [
+       tesserocr
      ];
-+    kafka = [
-+      confluent-kafka
-+    ];
-+    # astrapy (astradb), office365-rest-python-client (sharepoint) and boxsdk (box)
-+    # are not packaged in nixpkgs
+@@ -126,6 +117,25 @@ buildPythonPackage (finalAttrs: {
+     ];
    };
  
++  # Web UI bundle, served when DOCLING_SERVE_ENABLE_UI is set
++  nativeBuildInputs = lib.optionals withUI [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++  npmRoot = "ui";
++  npmDeps =
++    if withUI then
++      fetchNpmDeps {
++        name = "docling-serve-ui-${finalAttrs.version}-npm-deps";
++        src = "${finalAttrs.src}/ui";
++        hash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
++      }
++    else
++      null;
++  preBuild = lib.optionalString withUI ''
++    npm --prefix ui run build
++  '';
++
    pythonImportsCheck = [
-@@ -119,6 +124,11 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-+  pytestFlags = [
-+    # Upstream's addopts stop the run after 5 failures
-+    "--maxfail=0"
-+  ];
-+
-   disabledTests = [
-     # requires network access
-     "test_chunk_file"
-@@ -129,6 +139,12 @@ buildPythonPackage (finalAttrs: {
-     "test_convert_warmup"
-     "test_convert_with_callbacks"
-     "test_replicated_convert"
-+    "test_threaded_request_reaches_conversion"
-+
-+    # Expect the astradb, box and sharepoint connectors to be registered, but their
-+    # dependencies are not packaged in nixpkgs
-+    "test_builtin_source_connectors_registered"
-+    "test_builtin_target_connectors_registered"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Flaky due to comparison with magic object
-@@ -136,6 +152,18 @@ buildPythonPackage (finalAttrs: {
-     "test_options_validator"
+     "docling_serve"
    ];
- 
-+  disabledTestPaths = [
-+    # astrapy, boxsdk and office365-rest-python-client are not packaged in nixpkgs
-+    "tests/test_astradb_target_processor.py"
-+    "tests/test_box_helper.py"
-+    "tests/test_box_source_processor.py"
-+    "tests/test_box_target_processor.py"
-+    "tests/test_sharepoint_coords.py"
-+    "tests/test_sharepoint_helper.py"
-+    "tests/test_sharepoint_source_processor.py"
-+    "tests/test_sharepoint_target_processor.py"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
