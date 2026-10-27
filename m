@@ -1,24 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart_1_0: init at 1.0.0
-Date: Tue, 27 Oct 2026 21:57:45 +0000
-Message-ID: <579380.c6454630065@nixpkgs.nixlore.dev>
-In-Reply-To: <579380@nixpkgs.nixlore.dev>
-References: <579380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.arteplussept: 2.0.1 -> 2.1.0
+Date: Tue, 27 Oct 2026 22:02:52 +0000
+Message-ID: <579540.merged.1793138572@nixpkgs.nixlore.dev>
+In-Reply-To: <579540@nixpkgs.nixlore.dev>
+References: <579540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579380#issuecomment-6454630065
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579540
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is more or less identical to stalwart 0.16, I noticed that this part is missing for the webui?
-
-```diff
--  doCheck = true;
--  checkPhase = ''
--    runHook preCheck
--    npm run test
--    runHook postCheck
--  '';
-```
+Merged into master as 95b8e47e33c1e63d81374a43d25101f2790bb400.
