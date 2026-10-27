@@ -1,76 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add Gramps Web packages
-Date: Mon, 26 Oct 2026 12:20:23 +0000
-Message-ID: <566475.c6415849008@nixpkgs.nixlore.dev>
-In-Reply-To: <566475@nixpkgs.nixlore.dev>
-References: <566475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Tue, 27 Oct 2026 07:22:19 +0000
+Message-ID: <566470.rc4386050051@nixpkgs.nixlore.dev>
+In-Reply-To: <566470.rc4368400602@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev> <566470.rc4368400602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#issuecomment-6415849008
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4386050051
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +        User = cfg.user;
+> +        WorkingDirectory = "~";
+> +        ExecStart = "${lib.getExe' cfg.package "t3"} serve --host ${utils.escapeSystemdExecArg cfg.host} --port ${toString cfg.port}";
+> +        LogFilterPatterns = [
+> +          "~^Token: "
+> +          "~^Pairing URL: "
+> +          "~[█▀▄]"
+> +        ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
-
-Command: `nixpkgs-review pr 566475`
-Commit: [`aef2c93da54e89688e97725a4d4bc3747d5553e6`](https://github.com/NixOS/nixpkgs/commit/aef2c93da54e89688e97725a4d4bc3747d5553e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aef2c93da54e89688e97725a4d4bc3747d5553e6..pull/566475/head))
-Merge: [`b4afc93acd904e5998c76ff3e05ef86c811b1c42`](https://github.com/NixOS/nixpkgs/commit/b4afc93acd904e5998c76ff3e05ef86c811b1c42)
-
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/40320773810/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 21 packages built:
-
-- gramps-web
-- gramps
-- python313Packages.gedcom7
-- python313Packages.gramps
-- python313Packages.gramps-gedcom7
-- python313Packages.gramps-object-query-language
-- python313Packages.gramps-ql
-- python313Packages.object-ql
-- python313Packages.sifts
-- python313Packages.yclade
-- python314Packages.flask-smorest
-- python314Packages.gedcom7
-- python314Packages.gramps
-- python314Packages.gramps-gedcom7
-- python314Packages.gramps-object-query-language
-- python314Packages.gramps-ql
-- python314Packages.object-ql
-- python314Packages.sifts
-- python314Packages.yclade
-- python313Packages.flask-smorest
-- gramps-webapi
-
----
-### `aarch64-linux`
-:white_check_mark: 21 packages built:
-
-- gramps-web
-- gramps
-- python313Packages.gedcom7
-- python313Packages.gramps
-- python313Packages.gramps-gedcom7
-- python313Packages.gramps-object-query-language
-- python313Packages.gramps-ql
-- python313Packages.object-ql
-- python313Packages.sifts
-- python313Packages.yclade
-- python313Packages.flask-smorest
-- python314Packages.gedcom7
-- python314Packages.gramps
-- python314Packages.gramps-gedcom7
-- python314Packages.gramps-object-query-language
-- python314Packages.gramps-ql
-- python314Packages.object-ql
-- python314Packages.sifts
-- python314Packages.yclade
-- python314Packages.flask-smorest
-- gramps-webapi
+It now runs as a user regular unit like upstream's `t3 service install` (`ConditionUser = cfg.user`, `WantedBy=default.target`), with linger enabled for `cfg.user`, sch that `XDG_RUNTIME_DIR` and the user manager come from systemd. The VM test waits for `user@1000.service` before any login, then starts a codex thread with `t3 thread start`. It checks that the server logs "Agent scopes are on" and that the `codex app-server` process runs in its own `t3code-codex-*.scope`. Terminals use the same `AgentScope.wrap` path but can only be opened over the WebSocket API, so the test uses a provider launch instead. Hope that suffice.
