@@ -1,37 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
-Date: Tue, 27 Oct 2026 04:10:06 +0000
-Message-ID: <579505.c6433530593@nixpkgs.nixlore.dev>
-In-Reply-To: <579505@nixpkgs.nixlore.dev>
-References: <579505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.rocm-bandwidth-test: remove
+Date: Tue, 27 Oct 2026 04:25:06 +0000
+Message-ID: <579509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579505#issuecomment-6433530593
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579509
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of splitting #573885 (`rocmPackages: 7.2.4 -> 10.1`) into smaller PRs, as asked in its review.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Removes `rocmPackages.rocm-bandwidth-test` and adds a `throw` alias
+- Upstream retired it during the TheRock 7.x series ([docs](https://rocm.docs.amd.com/projects/rocm_bandwidth_test/en/latest/index.html))
+- No updates in nixpkgs since 6.3.3, and nothing depends on it
+- Rebuilds: none
 
-Command: `nixpkgs-review pr 579505 --additional-package forgejo.tests --additional-package forgejo-lts.tests`
-Commit: `372363c1978f1035137caab4b0dd6be5441724de`
+### Testing
+- nixpkgs-review: no rebuilds
 
 ---
-### `x86_64-linux`
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-  ✅ 6 tests built:
-
-- forgejo.tests.postgres
-- forgejo-lts.tests.mysql
-- forgejo.tests.mysql
-- forgejo-lts.tests.postgres
-- forgejo.tests.sqlite3
-- forgejo-lts.tests.sqlite3
-
-  ✅ 2 packages built:
-
-- forgejo
-- forgejo-lts
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579509
+base-commit: 42dd2cc57dfd657762acf172013e5af63cdedae7
