@@ -1,49 +1,48 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.{dash-to-dock,unite}: remove rhoriguchi from maintainers
-Date: Tue, 27 Oct 2026 21:25:08 +0000
-Message-ID: <579799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.{dash-to-dock,unite}: remove rhoriguchi from maintainers
+Date: Tue, 27 Oct 2026 21:25:09 +0000
+Message-ID: <579799.patch.75a59bf07f36@nixpkgs.nixlore.dev>
+In-Reply-To: <579799@nixpkgs.nixlore.dev>
+References: <579799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579799/commits/75a59bf07f36b6d499dc96891d0b40e16cc86644
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since i switched to Hyprland I'm removing my self from these 2 GNOME extensions since i can't test them.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579799
-base-commit: 515e166b7d74a9e49757d961b59ff393b7aec414
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 6 ------
+ pkgs/desktops/gnome/extensions/unite/default.nix      | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index 16478b058711..7f9d5f46553c 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -90,12 +90,6 @@ lib.trivial.pipe super [
+     '';
+   }))
+ 
+-  (patchExtension "dash-to-dock@micxgx.gmail.com" (old: {
+-    meta = old.meta // {
+-      maintainers = with lib.maintainers; [ rhoriguchi ];
+-    };
+-  }))
+-
+   (patchExtension "ddterm@amezin.github.com" (old: {
+     nativeBuildInputs = [
+       gobject-introspection
+diff --git a/pkgs/desktops/gnome/extensions/unite/default.nix b/pkgs/desktops/gnome/extensions/unite/default.nix
+index b462010eb96c..95c6398d6cc1 100644
+--- a/pkgs/desktops/gnome/extensions/unite/default.nix
++++ b/pkgs/desktops/gnome/extensions/unite/default.nix
+@@ -43,7 +43,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Unite is a GNOME Shell extension which makes a few layout tweaks to the top panel and removes window decorations to make it look like Ubuntu Unity Shell";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ rhoriguchi ];
+     homepage = "https://github.com/hardpixel/unite-shell";
+     broken = lib.versionOlder gnome-shell.version "3.32";
+   };
