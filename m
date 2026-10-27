@@ -1,8 +1,8 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport release-26.05] rocketchat-desktop: 4.15.6 -> 4.19.0
-Date: Tue, 27 Oct 2026 20:14:07 +0000
-Message-ID: <579774.closed.1793132047@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 20:15:09 +0000
+Message-ID: <579774.reopened.1793132109@nixpkgs.nixlore.dev>
 In-Reply-To: <579774@nixpkgs.nixlore.dev>
 References: <579774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
