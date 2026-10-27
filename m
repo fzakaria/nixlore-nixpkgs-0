@@ -1,535 +1,362 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/78] rocmPackages_10: copy Tensile and rocBLAS from rocmPackages
-Date: Tue, 27 Oct 2026 04:26:48 +0000
-Message-ID: <579527.patch.69b36ec747db@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/59] rocmPackages_10.composable_kernel: init at 10.1
+Date: Tue, 27 Oct 2026 04:26:49 +0000
+Message-ID: <579523.patch.0fbdfd42ffe0@nixpkgs.nixlore.dev>
+In-Reply-To: <579523@nixpkgs.nixlore.dev>
+References: <579523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/69b36ec747dbea6a51f469b854dac0411cfe04df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579523/commits/0fbdfd42ffe012ab47ed110c67e8a8e1509b3159
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
-tensile, rocblas, not yet part of the rocmPackages_10 scope. The
-following commits update each one to ROCm 10.1, so their diffs read
-against 7.2.4.
+Update the rocmPackages.composable_kernel copy from the previous commit
+to ROCm 10.1 and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.composable_kernel: adapt to ROCm 10 conv targets and
+clang 24":
+
+ROCm 10 restructured CK's per-op conv instance libraries into OBJECT
+libraries aggregated under a single STATIC target
+device_conv_operations.
+
+clang 24 forwards NIX_LDFLAGS to the HIP device linker, so every split
+"parts" instance's device object is stamped with DT_RUNPATH=$out/lib.
+That RUNPATH is baked into the --offload-compress'd .hip_fatbin (a CCOB
+integrity-checked blob that cannot be scrubbed post-hoc without
+corrupting the device code), and since those .o are copied into the
+final CK derivation it becomes a disallowed cross-reference. The parts
+only emit relocatable .o, so the self-rpath is useless here; strip
+"-rpath $out/lib" from NIX_LDFLAGS (and any role-suffixed copies) in
+preConfigure, keeping offload compression.
+
+Also give fix-empty-offload-targets.diff a gfx90a fallback for an empty
+offload-target list.
+
+Revised during the split review:
+
+Restore memory-bounded per-group parts for the convolution instances,
+using ROCm 10's layout-specific OBJECT targets; the final build only
+archives their objects into device_conv_operations. Parts skip targets
+CMake did not generate for the configuration and fail on names the CK
+source no longer defines. Drop the streamk targets, removed upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/10/rocblas/default.nix       | 208 ++++++++++++++++++
- .../10/rocblas/hiplaslt-unstable-compat.patch |  99 +++++++++
- .../rocm-modules/10/tensile/default.nix       |  96 ++++++++
- ...ensile-create-library-dont-copy-twice.diff |  20 ++
- .../tensile-solutionstructs-perf-fix.diff     |  48 ++++
- 5 files changed, 471 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/rocblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch
- create mode 100644 pkgs/development/rocm-modules/10/tensile/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff
- create mode 100644 pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff
+ .../10/composable_kernel/base.nix             |   6 +-
+ .../10/composable_kernel/default.nix          | 184 ++++++++++--------
+ .../fix-empty-offload-targets.diff            |   9 +-
+ pkgs/development/rocm-modules/10/default.nix  |   9 +
+ 4 files changed, 124 insertions(+), 84 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/rocblas/default.nix b/pkgs/development/rocm-modules/10/rocblas/default.nix
-new file mode 100644
-index 000000000000..0e9d0485a2c6
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocblas/default.nix
-@@ -0,0 +1,208 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  diffutils,
-+  python3,
-+  tensile,
-+  boost,
-+  msgpack-cxx,
-+  libxml2,
-+  gtest,
-+  gfortran,
-+  openmp,
-+  gitMinimal,
-+  amd-blis,
-+  zstd,
-+  roctracer,
-+  hipblas-common,
-+  hipblaslt,
-+  python3Packages,
-+  rocm-smi,
-+  pkg-config,
-+  removeReferencesTo,
-+  buildTensile ? true,
-+  buildTests ? true,
-+  buildBenchmarks ? true,
-+  tensileSepArch ? true,
-+  tensileLazyLib ? true,
-+  withHipBlasLt ? true,
-+  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
-+}:
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+index ef7304291ed4..b740419c1bf4 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   pname = "composable_kernel_base";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   outputs = [
+     "out"
+@@ -59,12 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-libraries";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       projectRoot
+       "shared"
+     ];
+-    hash = "sha256-Zs6wwPmys1kUlgDD4XzKKw273nH/Ur3HtuYxJjvjDs0=";
++    hash = "sha256-1ycnnO7ul/uFsIPAOWfg641nsx96LI/Txs79RAxaBDI=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/${projectRoot}";
+ 
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/default.nix b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+index ae0707fabbd0..cbe11dfebd2a 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/default.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+@@ -7,6 +7,88 @@
+ let
+   inherit (composable_kernel_base) miOpenReqLibsOnly;
+   parts = {
++    # Compile convolution OBJECT targets in groups; the final build archives them.
++    grouped_conv_bwd = {
++      targets = [
++        "device_grouped_conv1d_bwd_weight_gnwc_instance"
++        "device_grouped_conv1d_bwd_weight_nwgc_instance"
++        "device_grouped_conv2d_bwd_data_nhwgc_instance"
++        "device_grouped_conv2d_bwd_data_gnhwc_instance"
++        "device_grouped_conv2d_bwd_data_ngchw_instance"
++        "device_grouped_conv2d_bwd_weight_nhwgc_instance"
++        "device_grouped_conv2d_bwd_weight_gnhwc_instance"
++        "device_grouped_conv2d_bwd_weight_ngchw_instance"
++      ];
++    };
++    grouped_conv_fwd = {
++      targets = [
++        "device_grouped_conv1d_fwd_gnwc_instance"
++        "device_grouped_conv2d_fwd_nhwgc_instance"
++        "device_grouped_conv2d_fwd_gnhwc_instance"
++        "device_grouped_conv2d_fwd_ngchw_instance"
++        "device_grouped_conv2d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_bias_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_dynamic_op_nhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_bwd_data_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_gndhwc_instance"
++        "device_grouped_conv3d_bwd_data_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_data_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_bwd_weight_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_gndhwc_instance"
++        "device_grouped_conv3d_bwd_weight_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_weight_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_fwd_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_gndhwc_instance"
++        "device_grouped_conv3d_fwd_ngcdhw_instance"
++        "device_grouped_conv3d_fwd_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convinvscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_add_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_fwd_convscale_relu_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_dynamic_op_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_ab_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_nd = {
++      targets = [
++        "device_grouped_convnd_bwd_weight_instance"
++      ];
++    };
++    conv_other = {
++      targets = [
++        "device_conv1d_bwd_data_instance"
++        "device_conv2d_bwd_data_instance"
++        "device_conv2d_fwd_instance"
++        "device_conv2d_fwd_bias_relu_instance"
++        "device_conv2d_fwd_bias_relu_add_instance"
++        "device_conv3d_bwd_data_instance"
++      ];
++    };
+     _mha = {
+       enabled = !miOpenReqLibsOnly;
+       # mha takes ~3hrs on 64 cores on an EPYC milan system at ~2.5GHz
+@@ -43,63 +125,6 @@ let
+         "gfx950"
+       ];
+     };
+-    grouped_conv_bwd = {
+-      targets = [
+-        "device_grouped_conv1d_bwd_weight_instance"
+-        "device_grouped_conv2d_bwd_data_instance"
+-        "device_grouped_conv2d_bwd_weight_instance"
+-      ];
+-    };
+-    grouped_conv_fwd = {
+-      targets = [
+-        "device_grouped_conv1d_fwd_instance"
+-        "device_grouped_conv2d_fwd_instance"
+-        "device_grouped_conv2d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv2d_fwd_bias_clamp_instance"
+-        "device_grouped_conv2d_fwd_clamp_instance"
+-        "device_grouped_conv2d_fwd_dynamic_op_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_data_instance"
+-        "device_grouped_conv3d_bwd_data_bilinear_instance"
+-        "device_grouped_conv3d_bwd_data_scale_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_weight_instance"
+-        "device_grouped_conv3d_bwd_weight_bilinear_instance"
+-        "device_grouped_conv3d_bwd_weight_scale_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_instance"
+-        "device_grouped_conv3d_fwd_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_clamp_instance"
+-        "device_grouped_conv3d_fwd_bilinear_instance"
+-        "device_grouped_conv3d_fwd_convinvscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_add_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_convscale_relu_instance"
+-        "device_grouped_conv3d_fwd_dynamic_op_instance"
+-        "device_grouped_conv3d_fwd_scale_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_ab_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_nd = {
+-      targets = [
+-        "device_grouped_convnd_bwd_weight_instance"
+-      ];
+-    };
+     batched_gemm1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -136,7 +161,6 @@ let
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+         "device_gemm_universal_reduce_instance"
+-        "device_gemm_universal_streamk_instance"
+       ];
+     };
+     gemm_other1 = {
+@@ -164,17 +188,6 @@ let
+         "device_gemm_multiply_add_instance"
+         "device_gemm_reduce_instance"
+         "device_gemm_splitk_instance"
+-        "device_gemm_streamk_instance"
+-      ];
+-    };
+-    conv = {
+-      targets = [
+-        "device_conv1d_bwd_data_instance"
+-        "device_conv2d_bwd_data_instance"
+-        "device_conv2d_fwd_instance"
+-        "device_conv2d_fwd_bias_relu_instance"
+-        "device_conv2d_fwd_bias_relu_add_instance"
+-        "device_conv3d_bwd_data_instance"
+       ];
+     };
+     pool = {
+@@ -187,11 +200,6 @@ let
+         "device_max_pool_bwd_instance"
+       ];
+     };
+-    other0 = {
+-      targets = [
+-        "device_quantization_instance"
+-      ];
+-    };
+     other1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -243,7 +251,24 @@ let
+         makeTargets = targets;
+         preBuild = ''
+           echo "Building ${part}"
+-          makeFlagsArray+=($makeTargets)
++          # Build the targets this configuration generates; fail on names the CK
++          # source no longer defines, so they are not compiled unsplit later.
++          partTargets=()
++          for target in $makeTargets; do
++            if grep -q "^$target:" Makefile; then
++              partTargets+=("$target")
++            elif grep -rqsE "add_instance_library\($target([[:space:])]|$)" ../library/src/tensor_operation_instance; then
++              echo "CK part ${part}: $target not configured, skipping"
++            else
++              echo "CK part ${part}: $target is not defined in the CK source" >&2
++              exit 1
++            fi
++          done
++          if (( ''${#partTargets[@]} == 0 )); then
++            mkdir -p "$out"
++            exit 0
++          fi
++          makeFlagsArray+=("''${partTargets[@]}")
+           substituteInPlace $(find ./ -name "Makefile" -type f) \
+             --replace-fail '.NOTPARALLEL:' '.UNUSED_NOTPARALLEL:'
+         '';
+@@ -254,7 +279,14 @@ let
+         # Nix/nixpkgs doesn't really have any infra to tell it that this build is unusually memory hungry
+         # So, bodge. Otherwise you end up having to build all of ROCm with a low core limit when
+         # it's only this package that has trouble.
+-        preConfigure = old.preConfigure or "" + ''
++        preConfigure = (old.preConfigure or "") + ''
++          # clang 24 passes NIX_LDFLAGS' self-rpath into the compressed .hip_fatbin,
++          # where it cannot be scrubbed; the parts only emit objects.
++          for _v in NIX_LDFLAGS ''${!NIX_LDFLAGS_*}; do
++            printf -v "$_v" '%s' "$(sed "s| *-rpath $out/lib||g" <<< "''${!_v-}")"
++            export "$_v"
++          done
 +
-+let
-+  gpuTargets' = lib.concatStringsSep ";" gpuTargets;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocblas${clr.gpuArchSuffix}";
-+  version = "7.2.4";
+           MEM_GB_TOTAL=$(awk '/MemTotal/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           MEM_GB_AVAILABLE=$(awk '/MemAvailable/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           APPX_GB=$((MEM_GB_AVAILABLE > MEM_GB_TOTAL ? MEM_GB_TOTAL : MEM_GB_AVAILABLE))
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+index d314873ff61b..ca7b7aceccae 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
++++ b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+@@ -1,8 +1,7 @@
+ diff --git a/library/src/tensor_operation_instance/gpu/CMakeLists.txt b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-index 172f6681b8..d3ddbb2f15 100644
+---- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-+++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-@@ -154,9 +154,15 @@ function(add_instance_library INSTANCE_NAME)
++--- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.472466099 -0700
+++++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.502420794 -0700
++@@ -182,9 +182,15 @@
+                  list(FILTER INST_TARGETS INCLUDE REGEX "gfx12")
+              endif()
+              set(offload_targets)
+@@ -18,6 +17,6 @@ index 172f6681b8..d3ddbb2f15 100644
+ +                    string(APPEND offload_targets "--offload-arch=${target} ")
+ +                endforeach()
+ +            endif()
+-             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS ${offload_targets})
++             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS "${offload_targets}")
+              list(APPEND INST_OBJ ${source})
+          endforeach()
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 709e07e947f7..5c966e60298b 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -158,6 +158,15 @@ let
+ 
+       hipsparselt = self.callPackage ./hipsparselt { };
+ 
++      # hipTensor - Only supports GFX9
 +
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocblas"
-+      "shared"
-+    ];
-+    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
++      composable_kernel_base = self.callPackage ./composable_kernel/base.nix { };
++      composable_kernel = self.callPackage ./composable_kernel { };
 +
-+  outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
++      ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
++        inherit (self) composable_kernel rocm-toolchain;
++      };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    # no ninja, it buffers console output and nix times out long periods of no output
-+    rocm-cmake
-+    clr
-+    gitMinimal
-+    pkg-config
-+    removeReferencesTo
-+  ]
-+  ++ lib.optionals buildTensile [
-+    tensile
-+  ];
-+
-+  buildInputs = [
-+    python3
-+    hipblas-common
-+    roctracer
-+    openmp
-+    amd-blis
-+  ]
-+  ++ lib.optionals withHipBlasLt [
-+    hipblaslt
-+  ]
-+  ++ lib.optionals buildTensile [
-+    zstd
-+    msgpack-cxx
-+    libxml2
-+    python3Packages.msgpack
-+    python3Packages.zstandard
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gtest
-+    gfortran
-+    rocm-smi
-+  ]
-+  ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
-+    python3Packages.pyyaml
-+  ];
-+
-+  env.CXXFLAGS = "-fopenmp -I${lib.getDev boost}/include -I${hipblas-common}/include -I${roctracer}/include";
-+  # Fails to link tests with undefined symbol: cblas_*
-+  env.LDFLAGS =
-+    "-Wl,--as-needed -lzstd" + lib.optionalString (buildTests || buildBenchmarks) " -lcblas";
-+  env.TENSILE_ROCM_ASSEMBLER_PATH = "${stdenv.cc}/bin/clang++";
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "Boost_INCLUDE_DIR" "${lib.getDev boost}/include") # msgpack FindBoost fails to find boost
-+    (lib.cmakeFeature "CMAKE_EXECUTE_PROCESS_COMMAND_ECHO" "STDERR")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getBin gfortran}/bin/gfortran")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_AR" "${lib.getBin gfortran}/bin/ar")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_RANLIB" "${lib.getBin gfortran}/bin/ranlib")
-+    (lib.cmakeFeature "python" "python3")
-+    (lib.cmakeFeature "SUPPORTED_TARGETS" gpuTargets')
-+    (lib.cmakeFeature "AMDGPU_TARGETS" gpuTargets')
-+    (lib.cmakeFeature "GPU_TARGETS" gpuTargets')
-+    (lib.cmakeBool "BUILD_WITH_TENSILE" buildTensile)
-+    (lib.cmakeBool "ROCM_SYMLINK_LIBS" false)
-+    (lib.cmakeFeature "ROCBLAS_TENSILE_LIBRARY_DIR" "lib/rocblas")
-+    (lib.cmakeBool "BUILD_WITH_HIPBLASLT" withHipBlasLt)
-+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
-+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
-+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildBenchmarks)
-+    (lib.cmakeBool "BUILD_OFFLOAD_COMPRESS" true)
-+    # # Temporarily set variables to work around upstream CMakeLists issue
-+    # # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ]
-+  ++ lib.optionals buildTensile [
-+    "-DCPACK_SET_DESTDIR=OFF"
-+    "-DLINK_BLIS=ON"
-+    "-DBLAS_LIBRARY=${amd-blis}/lib/libblis-mt.so"
-+    "-DBLIS_INCLUDE_DIR=${amd-blis}/include/blis/"
-+    "-DBLA_PREFER_PKGCONFIG=ON"
-+    "-DTensile_CODE_OBJECT_VERSION=default"
-+    "-DTensile_LOGIC=asm_full"
-+    "-DTensile_LIBRARY_FORMAT=msgpack"
-+    (lib.cmakeBool "BUILD_WITH_PIP" false)
-+    (lib.cmakeBool "Tensile_SEPARATE_ARCHITECTURES" tensileSepArch)
-+    (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
-+  ];
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
-+      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
-+      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
-+      relative = "projects/rocblas";
-+    })
-+  ];
-+
-+  # Pass $NIX_BUILD_CORES to Tensile
-+  postPatch = ''
-+    substituteInPlace cmake/build-options.cmake \
-+      --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
-+  ''
-+  # Workaround: libblis detection uses broken absolute paths
-+  # TODO: upstream a proper fix
-+  + ''
-+    substituteInPlace clients/CMakeLists.txt \
-+      --replace-fail "if ( NOT WIN32 )" "if(OFF)" \
-+      --replace-fail "else() # WIN32" "elseif(OFF)"
-+  ''
-+  # Fixes sh: line 1: /usr/bin/diff: No such file or directory
-+  # /build/source/clients/gtest/../include/testing_logging.hpp:1117: Failure
-+  + lib.optionalString buildTests ''
-+    substituteInPlace clients/include/testing_logging.hpp \
-+      --replace-fail "/usr/bin/diff" "${lib.getExe' diffutils "diff"}"
-+  '';
-+
-+  postInstall =
-+    # tensile isn't needed at runtime and pulls in ~400MB of python deps
-+    ''
-+      remove-references-to -t ${tensile} \
-+        "$out/lib/librocblas.so."*
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      moveToOutput "bin/*-tune" "$benchmark"
-+      moveToOutput "bin/*-bench" "$benchmark"
-+      moveToOutput "bin/*example*" "$benchmark"
-+      cp "$out/bin/"*.{yaml,txt} "$benchmark/bin"
-+    ''
-+    + lib.optionalString buildTests ''
-+      moveToOutput "bin/*test*" "$test"
-+      cp "$out/bin/"*.{yaml,txt} "$test/bin"
-+    ''
-+    + ''
-+      if [ -d $out/bin ]; then
-+        rm $out/bin/*.{yaml,txt} || true
-+        rmdir $out/bin
-+      fi
-+    '';
-+
-+  passthru = {
-+    amdgpu_targets = gpuTargets';
-+    updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  };
-+
-+  enableParallelBuilding = true;
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  meta = {
-+    description = "BLAS implementation for ROCm platform";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocblas";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch b/pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch
-new file mode 100644
-index 000000000000..4d8c885c8d39
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch
-@@ -0,0 +1,99 @@
-+diff --git a/library/src/hipblaslt_host.cpp b/library/src/hipblaslt_host.cpp
-+index 8080070c..97d5216e 100644
-+--- a/library/src/hipblaslt_host.cpp
-++++ b/library/src/hipblaslt_host.cpp
-+@@ -155,22 +155,22 @@ namespace
-+                                  hipblaslt_compute_type<Tc>);
-+ 
-+         hipblaslt_ext::GemmProblemType problemType;
-+-        problemType.op_a         = (hipblasOperation_t)prob.trans_a;
-+-        problemType.op_b         = (hipblasOperation_t)prob.trans_b;
-+-        problemType.type_a       = hipblaslt_datatype<TiA>;
-+-        problemType.type_b       = hipblaslt_datatype<TiB>;
-+-        problemType.type_c       = hipblaslt_datatype<To>;
-+-        problemType.type_d       = hipblaslt_datatype<To>;
-+-        problemType.type_compute = hipblaslt_compute_type<Tc>;
-++        problemType.setOpA((hipblasOperation_t)prob.trans_a);
-++        problemType.setOpB((hipblasOperation_t)prob.trans_b);
-++        problemType.setTypeA(hipblaslt_datatype<TiA>);
-++        problemType.setTypeB(hipblaslt_datatype<TiB>);
-++        problemType.setTypeC(hipblaslt_datatype<To>);
-++        problemType.setTypeD(hipblaslt_datatype<To>);
-++        problemType.setTypeCompute(hipblaslt_compute_type<Tc>);
-+ 
-+         hipblaslt_ext::GemmEpilogue epilogue;
-+         hipblaslt_ext::GemmInputs   inputs;
-+-        inputs.a     = (void*)(prob.A + prob.buffer_offset_a);
-+-        inputs.b     = (void*)(prob.B + prob.buffer_offset_b);
-+-        inputs.c     = (void*)(prob.C + prob.buffer_offset_c);
-+-        inputs.d     = (void*)(prob.D + prob.buffer_offset_d);
-+-        inputs.alpha = (void*)prob.alpha;
-+-        inputs.beta  = (void*)prob.beta;
-++        inputs.setA((void*)(prob.A + prob.buffer_offset_a));
-++        inputs.setB((void*)(prob.B + prob.buffer_offset_b));
-++        inputs.setC((void*)(prob.C + prob.buffer_offset_c));
-++        inputs.setD((void*)(prob.D + prob.buffer_offset_d));
-++        inputs.setAlpha((void*)prob.alpha);
-++        inputs.setBeta((void*)prob.beta);
-+ 
-+         gemm.setProblem(prob.m,
-+                         prob.n,
-+@@ -214,13 +214,13 @@ namespace
-+                                         hipblaslt_compute_type<Tc>);
-+ 
-+         hipblaslt_ext::GemmProblemType problemType;
-+-        problemType.op_a         = (hipblasOperation_t)prob.trans_a;
-+-        problemType.op_b         = (hipblasOperation_t)prob.trans_b;
-+-        problemType.type_a       = hipblaslt_datatype<TiA>;
-+-        problemType.type_b       = hipblaslt_datatype<TiB>;
-+-        problemType.type_c       = hipblaslt_datatype<To>;
-+-        problemType.type_d       = hipblaslt_datatype<To>;
-+-        problemType.type_compute = hipblaslt_compute_type<Tc>;
-++        problemType.setOpA((hipblasOperation_t)prob.trans_a);
-++        problemType.setOpB((hipblasOperation_t)prob.trans_b);
-++        problemType.setTypeA(hipblaslt_datatype<TiA>);
-++        problemType.setTypeB(hipblaslt_datatype<TiB>);
-++        problemType.setTypeC(hipblaslt_datatype<To>);
-++        problemType.setTypeD(hipblaslt_datatype<To>);
-++        problemType.setTypeCompute(hipblaslt_compute_type<Tc>);
-+ 
-+         std::vector<int64_t>                     Ms(prob.batch_count);
-+         std::vector<int64_t>                     Ns(prob.batch_count);
-+@@ -251,12 +251,12 @@ namespace
-+             stridecs[batch]     = prob.batch_stride_c;
-+             strideds[batch]     = prob.batch_stride_d;
-+             batch_counts[batch] = 1;
-+-            inputs[batch].a     = (void*)(prob.batch_A[batch] + prob.buffer_offset_a);
-+-            inputs[batch].b     = (void*)(prob.batch_B[batch] + prob.buffer_offset_b);
-+-            inputs[batch].c     = (void*)(prob.batch_C[batch] + prob.buffer_offset_c);
-+-            inputs[batch].d     = (void*)(prob.batch_D[batch] + prob.buffer_offset_d);
-+-            inputs[batch].alpha = (void*)prob.alpha;
-+-            inputs[batch].beta  = (void*)prob.beta;
-++            inputs[batch].setA((void*)(prob.batch_A[batch] + prob.buffer_offset_a));
-++            inputs[batch].setB((void*)(prob.batch_B[batch] + prob.buffer_offset_b));
-++            inputs[batch].setC((void*)(prob.batch_C[batch] + prob.buffer_offset_c));
-++            inputs[batch].setD((void*)(prob.batch_D[batch] + prob.buffer_offset_d));
-++            inputs[batch].setAlpha((void*)prob.alpha);
-++            inputs[batch].setBeta((void*)prob.beta);
-+         }
-+ 
-+         gemm.setProblem(Ms,
-+diff --git a/library/src/tensile_host.cpp b/library/src/tensile_host.cpp
-+index 1b1289f3..ed463725 100644
-+--- a/library/src/tensile_host.cpp
-++++ b/library/src/tensile_host.cpp
-+@@ -271,14 +271,6 @@ namespace
-+         {
-+             return Tensile::LazyLoadingInit::gfx90a;
-+         }
-+-        else if(deviceString.find("gfx940") != std::string::npos)
-+-        {
-+-            return Tensile::LazyLoadingInit::gfx940;
-+-        }
-+-        else if(deviceString.find("gfx941") != std::string::npos)
-+-        {
-+-            return Tensile::LazyLoadingInit::gfx941;
-+-        }
-+         else if(deviceString.find("gfx942") != std::string::npos)
-+         {
-+             return Tensile::LazyLoadingInit::gfx942;
-diff --git a/pkgs/development/rocm-modules/10/tensile/default.nix b/pkgs/development/rocm-modules/10/tensile/default.nix
-new file mode 100644
-index 000000000000..ee84ccc4eabe
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/tensile/default.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  rocmUpdateScript,
-+  buildPythonPackage,
-+  pytestCheckHook,
-+  setuptools,
-+  distro,
-+  pyyaml,
-+  msgpack,
-+  pandas,
-+  joblib,
-+  filelock,
-+  clr,
-+  rich,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "tensile";
-+  version = "7.2.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "shared/tensile"
-+      "shared"
-+    ];
-+    hash = "sha256-sYudPiEPGeZLmf6+3XfQDZqRXiKgRsGPucApzYwlGV8=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/shared/tensile";
-+
-+  # TODO: It should be possible to run asm caps test ONCE for all supported arches
-+  # We currently disable the test because it's slow and runs each time tensile launches
-+  postPatch = ''
-+    substituteInPlace Tensile/Common.py \
-+      --replace-fail 'if globalParameters["AssemblerPath"] is not None:' "if False:"
-+    # Add an assert that the fallback 9,0,0 is supported before setting the kernel to it
-+    # If it's not detected as supported we have an issue with compiler paths or the compiler is broken
-+    # and it's better to stop immediately
-+    substituteInPlace Tensile/KernelWriter.py \
-+      --replace-fail '= (9,0,0)' '= (9,0,0);assert(globalParameters["AsmCaps"][(9,0,0)]["SupportedISA"])'
-+    find . -type f -iname "*.sh" -exec chmod +x {} \;
-+    patchShebangs Tensile
-+  '';
-+
-+  buildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+    msgpack
-+    pandas
-+    joblib
-+    distro
-+    rich
-+  ];
-+
-+  patches = [
-+    ./tensile-solutionstructs-perf-fix.diff
-+    ./tensile-create-library-dont-copy-twice.diff
-+    (fetchpatch {
-+      # [PATCH] Extend Tensile HIP ISA compatibility
-+      hash = "sha256-ZHXNYSeLkhhNDaIfdqQm68Pxmh1shUL7mAVmh8/I6Xk=";
-+      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/1f7135dfc0cdb175c8f0e5eb71b2d24699942873.patch";
-+      relative = "shared/tensile";
-+    })
-+  ];
-+
-+  doCheck = false; # Too many errors, not sure how to set this up properly
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    filelock
-+    clr
-+  ];
-+
-+  env = {
-+    dontCheckPythonMetadata = true;
-+    ROCM_PATH = "${clr}";
-+  };
-+
-+  pythonImportsCheck = [ "Tensile" ];
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "GEMMs and tensor contractions";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/shared/tensile";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff b/pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff
-new file mode 100644
-index 000000000000..2b680241d9e4
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff
-@@ -0,0 +1,20 @@
-+diff --git a/Tensile/TensileCreateLibrary.py b/Tensile/TensileCreateLibrary.py
-+index a1644606..c6ca2882 100644
-+--- a/Tensile/TensileCreateLibrary.py
-++++ b/Tensile/TensileCreateLibrary.py
-+@@ -852,9 +852,14 @@ def copyStaticFiles(outputPath=None):
-+         "KernelHeader.h",
-+     ]
-+ 
-++    import filecmp
-+     for fileName in libraryStaticFiles:
-+         # copy file
-+-        shutil.copy(os.path.join(globalParameters["SourcePath"], fileName), outputPath)
-++        # no need to copy twice if it has already been copied
-++        src = os.path.join(globalParameters["SourcePath"], fileName)
-++        dst = os.path.join(outputPath, os.path.basename(src))
-++        if not os.path.isfile(dst) or not filecmp.cmp(src, dst):
-++            shutil.copyfile(src, dst)
-+ 
-+     return libraryStaticFiles
-+ 
-diff --git a/pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff b/pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff
-new file mode 100644
-index 000000000000..7157238042ec
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff
-@@ -0,0 +1,48 @@
-+diff --git a/Tensile/SolutionStructs.py b/Tensile/SolutionStructs.py
-+index f663c6f1..17bcf897 100644
-+--- a/Tensile/SolutionStructs.py
-++++ b/Tensile/SolutionStructs.py
-+@@ -4828,24 +4828,26 @@ class Solution(collections.abc.Mapping):
-+   # create a dictionary of lists of parameter values
-+   @staticmethod
-+   def getSerialNaming(objs):
-++    valid_params = sorted(validParameters.keys())
-+     data = {}
-+-    for objIdx in range(0, len(objs)):
-+-      obj = objs[objIdx]
-+-      for paramName in sorted(obj.keys()):
-+-        if paramName in list(validParameters.keys()):
-+-          paramValue = obj[paramName]
-+-          if paramName in data:
-+-            if paramValue not in data[paramName]:
-+-              data[paramName].append(paramValue)
-+-          else:
-+-            data[paramName] = [ paramValue ]
-+-    maxObjs = 1
-+-    for paramName in data:
-+-      if not isinstance(data[paramName][0],dict):
-+-        data[paramName] = sorted(data[paramName])
-+-      maxObjs *= len(data[paramName])
-+-    numDigits = len(str(maxObjs))
-+-    return [ data, numDigits ]
-++
-++    objs = [getattr(obj, "_state", obj) for obj in objs]
-++
-++    for param in valid_params:
-++      d = []
-++      for obj in objs:
-++        if param in obj:
-++          v = obj[param]
-++          if v not in d:
-++            d.append(v)
-++      if len(d):
-++        if not isinstance(d[0], dict): d.sort()
-++        data[param] = d
-++
-++    # Calculate max objects using prod() from math module
-++    max_objs = math.prod(len(values) for values in data.values())
-++    num_digits = len(str(max_objs))
-++    return data, num_digits
-+ 
-+   ########################################
-+   # Get Name Serial
-\ No newline at end of file
+       half = self.callPackage ./half { };
+ 
+       # Even if config.rocmSupport is false we need rocmSupport true
