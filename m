@@ -1,71 +1,61 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/46] rocmPackages_10: init
-Date: Tue, 27 Oct 2026 04:25:43 +0000
-Message-ID: <579520.patch.fd15a8a16162@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] rocmPackages_10.hip-common: init at 10.1
+Date: Tue, 27 Oct 2026 04:25:44 +0000
+Message-ID: <579516.patch.f5d1623465ca@nixpkgs.nixlore.dev>
+In-Reply-To: <579516@nixpkgs.nixlore.dev>
+References: <579516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/fd15a8a16162dd5b2f587b046518bf14f41e7529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579516/commits/f5d1623465ca4ac6c5e104d120d0ae6e62f2d0b9
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an empty rocmPackages_10 scope next to rocmPackages, sharing its
-structure (rocm-modules/10/default.nix is derived from
-rocm-modules/default.nix). The following PRs add the ROCm 10.1 packages
-to it tier by tier; a final PR on staging switches rocmPackages over.
-Following the rocmPackages_5/_6 layout.
-
-It is deliberately not wrapped in recurseIntoAttrs, so Hydra and the CI
-rebuild count are unaffected until the switch.
-
-The update script runs with maxMajor = 10, the therock- tag prefix, and
-setName = "rocmPackages_10".
+Update the rocmPackages.hip-common copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/default.nix
+ pkgs/development/rocm-modules/10/default.nix            | 2 ++
+ pkgs/development/rocm-modules/10/hip-common/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-new file mode 100644
-index 000000000000..47b10a6e9e7f
---- /dev/null
+index b96aa6b235f1..63fd18ac140c 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -0,0 +1,19 @@
-+{
-+  lib,
-+  newScope,
-+}:
-+
-+let
-+  outer = lib.makeScope newScope (self: {
-+
-+    rocmUpdateScript = self.callPackage ../update.nix {
-+      maxMajor = 10;
-+      tagPrefixes = [
-+        "rocm"
-+        "therock"
-+      ];
-+      setName = "rocmPackages_10";
-+    };
-+  });
-+in
-+outer
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84975494cd37..3d980af6b639 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1818,6 +1818,8 @@ with pkgs;
-     ;
+@@ -62,6 +62,8 @@ let
  
-   rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
-+  # Kept out of Hydra until the default ROCm scope switches.
-+  rocmPackages_10 = callPackage ../development/rocm-modules/10 { };
+       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
  
-   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
++      hip-common = self.callPackage ./hip-common { };
++
+       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+diff --git a/pkgs/development/rocm-modules/10/hip-common/default.nix b/pkgs/development/rocm-modules/10/hip-common/default.nix
+index f2415ab549c3..c791e60f5b31 100644
+--- a/pkgs/development/rocm-modules/10/hip-common/default.nix
++++ b/pkgs/development/rocm-modules/10/hip-common/default.nix
+@@ -7,17 +7,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hip-common";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-systems";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       "projects/hip"
+       "shared"
+     ];
+-    hash = "sha256-orfTXKjcZJ5E73cmXEyltZVYhCQo8FLExVHM3J/rqUM=";
++    hash = "sha256-MP92iAemtjBLt9hy4JJpud+UfT2xolfm7mtLknrU5EE=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/projects/hip";
  
