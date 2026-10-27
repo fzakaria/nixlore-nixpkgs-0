@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nomadcxx" <Nomadcxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: 3.0.7 -> 3.0.13
-Date: Tue, 27 Oct 2026 10:16:19 +0000
-Message-ID: <579609.patch.74cf14c3cc8b@nixpkgs.nixlore.dev>
-In-Reply-To: <579609@nixpkgs.nixlore.dev>
-References: <579609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sysc-greet: init at 1.3.2
+Date: Tue, 27 Oct 2026 10:16:26 +0000
+Message-ID: <579610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579609/commits/74cf14c3cc8b7191e68102fd21d07d2da2dc20bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610
+X-GitHub-Login: Nomadcxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add [sysc-greet](https://github.com/Nomadcxx/sysc-greet), a graphical console greeter for greetd. It uses Go and Bubble Tea and runs inside kitty on a Wayland compositor.
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index 0af7571d4308..ff9a29756721 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
--  version = "3.0.7";
-+  version = "3.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "kvndrsslr";
-     repo = "sketchybar-app-font";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Vm1GJDAv1PaR6fOHSVVTgqiKX+xp+dMrPjOnjZQSXBY=";
-+    hash = "sha256-Dh/srXMHdHpfJCjFYkibOFL9uNzi+Cm+Y4Fb9uqTaAs=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Assets and example compositor/kitty configs install under `share/sysc-greet`. The configs use the packaged binary's store path. A NixOS module for `services.greetd` will follow in a separate PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`: `sysc-greet --version` reports `sysc-greet 1.3.2`.
+  - [x] Ran `nixpkgs-review` on this PR: 1 package built (`sysc-greet`). See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579610
+base-commit: a53f966693de1744aa545ede585c4475c26b6679
