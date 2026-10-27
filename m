@@ -1,36 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] rocketchat-desktop: 4.15.6 -> 4.19.0
-Date: Tue, 27 Oct 2026 20:35:44 +0000
-Message-ID: <579774.c6452934100@nixpkgs.nixlore.dev>
-In-Reply-To: <579774@nixpkgs.nixlore.dev>
-References: <579774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imantics: fix version
+Date: Tue, 27 Oct 2026 20:38:11 +0000
+Message-ID: <579782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579774#issuecomment-6452934100
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579782
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+This is not the `0.12.0` release commit which is https://github.com/jsbroks/imantics/commit/92f1a1195dab016d2dffdb035a51a48e802ddb8b. Pyproject reports `0.13.0` but according to our convention, this is `0.1.12-unstable-2020-09-17`, hence both changes.
 
-Command: `nixpkgs-review pr 579774 -c commit`
-Commit: [`e501031a436a42864b79b6dd916ffc59cc29a5ff`](https://github.com/NixOS/nixpkgs/commit/e501031a436a42864b79b6dd916ffc59cc29a5ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e501031a436a42864b79b6dd916ffc59cc29a5ff..pull/579774/head))
-Merge: [`6cc3356b4eeae1d2dbee9ad4da0343c0fad4e62f`](https://github.com/NixOS/nixpkgs/commit/6cc3356b4eeae1d2dbee9ad4da0343c0fad4e62f)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Mynacol (26695166)
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/40578410051/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rocketchat-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rocketchat-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/579782
+base-commit: 4d9a381543f4c807c5537eff3c3bab5eddebdca1
