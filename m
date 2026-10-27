@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] budslink: 0.2.1 -> 0.2.2
-Date: Tue, 27 Oct 2026 06:39:33 +0000
-Message-ID: <579559.patch.b022ddf52458@nixpkgs.nixlore.dev>
-In-Reply-To: <579559@nixpkgs.nixlore.dev>
-References: <579559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] postgresqlPackages.pgvectorscale: 0.9.0 -> 0.9.1
+Date: Tue, 27 Oct 2026 06:44:05 +0000
+Message-ID: <579560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579559/commits/b022ddf524587f0897d62225798aa2d483b23154
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579560
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/budslink/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #560027.
 
-diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
-index 2c38885ab4e6..53ae98d96c0e 100644
---- a/pkgs/by-name/bu/budslink/package.nix
-+++ b/pkgs/by-name/bu/budslink/package.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "budslink";
--  version = "0.2.1";
-+  version = "0.2.2";
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "maniacx";
-     repo = "BudsLink";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bOVymVN9WoGUKvYUZ93OcIu3Avw1ybmAK3W4uViXzQc=";
-+    hash = "sha256-FCoLH808hAKGTPwdCHnMzKxlEg8JyNGc9NkqzAfMM4I=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579560
+base-commit: 4fb45a87dacd6124244d97a70dd04d0419964c33
