@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "silikeite" <silikeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: add fullAccessHomeservers option
-Date: Tue, 27 Oct 2026 22:19:25 +0000
-Message-ID: <576264.r5675196318@nixpkgs.nixlore.dev>
-In-Reply-To: <576264@nixpkgs.nixlore.dev>
-References: <576264@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
+Date: Tue, 27 Oct 2026 23:35:45 +0000
+Message-ID: <576266.c6456244118@nixpkgs.nixlore.dev>
+In-Reply-To: <576266@nixpkgs.nixlore.dev>
+References: <576266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576264#pullrequestreview-5675196318
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6456244118
+X-GitHub-Login: silikeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/NixOS/nixpkgs/pull/548367 is a better solution, but this is fine until we can get that into a mergeable state.
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Question here: Is this only supposed to affect linux 7.3 or also 6.18? Not sure if that should be a separate bug to this one.
