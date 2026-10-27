@@ -1,90 +1,113 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/65] rocmPackages_10.hipsparselt: init at 10.1
+Subject: [PATCH 52/67] rocmPackages_10.hipsolver: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:53 +0000
-Message-ID: <579525.patch.648e24ce9c39@nixpkgs.nixlore.dev>
-In-Reply-To: <579525@nixpkgs.nixlore.dev>
-References: <579525@nixpkgs.nixlore.dev>
+Message-ID: <579526.patch.2d6431e10520@nixpkgs.nixlore.dev>
+In-Reply-To: <579526@nixpkgs.nixlore.dev>
+References: <579526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/648e24ce9c39ed96ed5e432e74b497c5809f7eaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/2d6431e1052059746a3d99416689f73289a620dd
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.hipsparselt copy from the previous commit to
-ROCm 10.1 and add it to the rocmPackages_10 scope.
+Update the rocmPackages.hipsolver copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope.
 
-From "rocmPackages.hipsparselt: add hipblaslt device-library/stinkytofu
-sources":
+From "rocmPackages.{hipsolver,rocsolver}: link openblas-backed LAPACK":
 
-ROCm 10 hipsparselt configures hipBLASLt's CMakeLists (for rocisa),
-which needs library/include/hipblaslt-version.h.in and
-add_subdirectory's shared/stinkytofu. Extend the sparse checkout.
-
-Revised during the split review:
-
-Drop the stinkytofu clang-tidy workaround: therock-10.1 guards its
-include(ClangTidy) with ENABLE_CLANG_TIDY. Drop the HOME override;
-disabling the helper cache is enough, as hipBLASLt shows.
+ROCm 10 hipSOLVER/rocSOLVER link a CPU-side BLAS/LAPACK. Upstream
+defaults to git-clone+build a static OpenBLAS at configure (blocked in
+the sandbox), so set HIPSOLVER_INTERNAL_LAPACK_BUILD=OFF and provide the
+openblas-backed 'blas'/'lapack' wrappers (LP64). Deliberately NOT
+lapack-reference: its libblas.so.3 carries ILP64 (_64_) symbols that
+collide with numpy's openblas in one process (e.g. 'import torch' ->
+undefined symbol cherk_64_). Discover LAPACK in CMake MODULE mode, since
+the openblas wrappers ship no LAPACKConfig.cmake.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix        |  2 ++
- .../rocm-modules/10/hipsparselt/default.nix         | 13 ++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 ++
+ .../rocm-modules/10/hipsolver/default.nix     | 20 ++++++++++++-------
+ 2 files changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 0cbb030a9d7a..709e07e947f7 100644
+index 636d8fd1935d..440c12459bac 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -156,6 +156,8 @@ let
+@@ -142,6 +142,8 @@ let
  
-       hipblaslt = self.callPackage ./hipblaslt { };
+       rocsolver = self.callPackage ./rocsolver { };
  
-+      hipsparselt = self.callPackage ./hipsparselt { };
++      hipsolver = self.callPackage ./hipsolver { };
 +
-       half = self.callPackage ./half { };
+       hipblas-common = self.callPackage ./hipblas-common { };
  
-       # Even if config.rocmSupport is false we need rocmSupport true
-diff --git a/pkgs/development/rocm-modules/10/hipsparselt/default.nix b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-index 9cd7c710a6d6..297f261ce955 100644
---- a/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-@@ -43,19 +43,23 @@ let
- in
+       hipblas = self.callPackage ./hipblas { };
+diff --git a/pkgs/development/rocm-modules/10/hipsolver/default.nix b/pkgs/development/rocm-modules/10/hipsolver/default.nix
+index c0f548bf7d1e..cfc00ed7b406 100644
+--- a/pkgs/development/rocm-modules/10/hipsolver/default.nix
++++ b/pkgs/development/rocm-modules/10/hipsolver/default.nix
+@@ -12,7 +12,8 @@
+   rocsparse,
+   suitesparse,
+   gtest,
+-  lapack-reference,
++  blas,
++  lapack,
+   buildTests ? false,
+   buildBenchmarks ? false,
+   buildSamples ? false,
+@@ -21,7 +22,7 @@
+ # Can also use cuSOLVER
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipsparselt${clr.gpuArchSuffix}";
+   pname = "hipsolver";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -39,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-Al/0yZPn/wqtBFQU1FcGoSquDMObk6HQ3D5sSh5biHg=";
 +    tag = "therock-${finalAttrs.version}";
-+    hash = "sha256-pJvsJv007YCXR4YiOq3qFWlcDFoGxwKovNSk0Mjxnes=";
      sparseCheckout = [
-       "projects/hipsparselt"
-       "projects/hipblaslt/tensilelite"
-       "projects/hipblaslt/cmake"
-       "projects/hipblaslt/device-library"
-+      # hipBLASLt's CMakeLists, configured for rocisa, needs hipblaslt-version.h.in.
-+      "projects/hipblaslt/library/include"
-       "shared/origami"
-+      # rocisa (tensilelite/rocisa/CMakeLists.txt) add_subdirectory's stinkytofu
-+      "shared/stinkytofu"
+       "projects/hipsolver"
+       "shared"
      ];
+-    hash = "sha256-ts5wuXHoBFZ1WMAk8Ir5cucP75G0SMOWmn3FEH04ZEQ=";
++    hash = "sha256-Djncqth/JEH1ko0iVvx3WdvK2UeK/Ywuwca9y4q2Xvg=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hipsparselt";
-@@ -64,6 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
-   env.ROCM_PATH = "${clr}";
-   env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
-   env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
-+  # The tensilelite helper cache defaults to the unwritable $HOME/.tensile.
-+  env.TENSILE_DISABLE_HELPER_CACHE = "1";
-+
-   requiredSystemFeatures = [ "big-parallel" ];
+   sourceRoot = "${finalAttrs.src.name}/projects/hipsolver";
  
-   __structuredAttrs = true;
+@@ -60,12 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
+     rocsolver
+     rocsparse
+     suitesparse
++    # CPU LAPACK for geev. Not lapack-reference: its ILP64 libblas.so.3 breaks
++    # `import torch` ("undefined symbol: cherk_64_").
++    blas
++    lapack
+   ]
+   ++ lib.optionals buildTests [
+     gtest
+-  ]
+-  ++ lib.optionals (buildTests || buildBenchmarks) [
+-    lapack-reference
+   ];
+ 
+   cmakeFlags = [
+@@ -76,6 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DBUILD_WITH_SPARSE=OFF" # FIXME: broken - can't find suitesparse/cholmod, looks fixed in master
++    # Don't clone and build OpenBLAS at configure time.
++    "-DHIPSOLVER_INTERNAL_LAPACK_BUILD=OFF"
++    # The openblas-backed wrappers ship no LAPACKConfig.cmake.
++    "-DHIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG=OFF"
+   ]
+   ++ lib.optionals buildTests [
+     "-DBUILD_CLIENTS_TESTS=ON"
