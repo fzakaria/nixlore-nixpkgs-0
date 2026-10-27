@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiointercept: 0.1.12 -> 1.0.0
-Date: Tue, 27 Oct 2026 00:41:24 +0000
-Message-ID: <579462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiointercept: 0.1.12 -> 1.0.0
+Date: Tue, 27 Oct 2026 00:41:25 +0000
+Message-ID: <579462.patch.91dbcc6a9e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <579462@nixpkgs.nixlore.dev>
+References: <579462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579462/commits/91dbcc6a9e4bf7619bbb3052d5f7c7a7459146b0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Polandia94/aiointercept/compare/v0.1.12...v.1.0.0
 
 Changelog: https://github.com/Polandia94/aiointercept/blob/v.1.0.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579462
-base-commit: 7d8a6233da5249c78fcf1ac208c75293ae82e942
+ .../python-modules/aiointercept/default.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiointercept/default.nix b/pkgs/development/python-modules/aiointercept/default.nix
+index ea706617a05c..e6e5a4353e4a 100644
+--- a/pkgs/development/python-modules/aiointercept/default.nix
++++ b/pkgs/development/python-modules/aiointercept/default.nix
+@@ -4,23 +4,25 @@
+   ddt,
+   fetchFromGitHub,
+   hatchling,
++  httpx,
+   lib,
+   multidict,
+   pytest-asyncio,
+   pytestCheckHook,
++  requests,
+   yarl,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiointercept";
+-  version = "0.1.12";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Polandia94";
+     repo = "aiointercept";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-siO1Oey2Qu4pFpOZpQFjtNvZa9muo96OOaMeZwaBx1I=";
++    tag = "v.${finalAttrs.version}";
++    hash = "sha256-yDCWoMIWj0H9Zmac0WYZTzM28ooBC9dEKAKKkb4LSDs=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -38,8 +40,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     ddt
++    httpx
+     pytest-asyncio
+     pytestCheckHook
++    requests
+   ];
+ 
+   disabledTests = [
