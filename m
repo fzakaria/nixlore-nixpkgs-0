@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 20.0 -> 20.1
-Date: Tue, 27 Oct 2026 00:32:25 +0000
-Message-ID: <579459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source2viewer-cli: 20.0 -> 20.1
+Date: Tue, 27 Oct 2026 00:32:26 +0000
+Message-ID: <579459.patch.26b6dbb0bada@nixpkgs.nixlore.dev>
+In-Reply-To: <579459@nixpkgs.nixlore.dev>
+References: <579459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579459/commits/26b6dbb0badaa124b7705c6a3cbf9300be27582d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #579328.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 421b9d73a7c5a2784f2df37bdf949609d7f34f38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579459
-base-commit: 6f09c18dda1c67957f1979107e5a7ad24046c555
+ pkgs/by-name/so/source2viewer-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
+index 60324ebc4a07..5009462b904b 100644
+--- a/pkgs/by-name/so/source2viewer-cli/package.nix
++++ b/pkgs/by-name/so/source2viewer-cli/package.nix
+@@ -12,13 +12,13 @@ buildDotnetModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "source2viewer-cli";
+-  version = "20.0";
++  version = "20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ValveResourceFormat";
+     repo = "ValveResourceFormat";
+     tag = finalAttrs.version;
+-    hash = "sha256-GgDRWrZKqAaWL145r6sAqPA31B8KmqW9XlxG75vzESM=";
++    hash = "sha256-CMcWWf06lBNLGvFbalEn+LsbeOV3NmUtneDa8tKrfhQ=";
+   };
+ 
+   projectFile = "CLI/CLI.csproj";
