@@ -1,84 +1,51 @@
-From: "Bohdan Tsap" <bohdaq@gmail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust-web-server: init at 18.35.1
-Date: Tue, 27 Oct 2026 05:57:22 +0000
-Message-ID: <579545.patch.20354480fcc9@nixpkgs.nixlore.dev>
-In-Reply-To: <579545@nixpkgs.nixlore.dev>
-References: <579545@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_h2o:_2.3.0-rolling-2026-10-24_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-10-27?=
+Date: Tue, 27 Oct 2026 05:59:39 +0000
+Message-ID: <579546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579545/commits/20354480fcc914cfa885e702553bb538c215060c
-X-GitHub-Login: bohdaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579546
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-web-server/package.nix | 59 +++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ru/rust-web-server/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ru/rust-web-server/package.nix b/pkgs/by-name/ru/rust-web-server/package.nix
-new file mode 100644
-index 000000000000..eebd76d54384
---- /dev/null
-+++ b/pkgs/by-name/ru/rust-web-server/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  cmake,
-+  perl,
-+  aws-lc,
-+  pkg-config,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rust-web-server";
-+  version = "18.35.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bohdaq";
-+    repo = "rust-web-server";
-+    tag = finalAttrs.version;
-+    hash = "sha256-F1CvO7JQGxKcmnVqruUbBlQysT/tUW8diALW9+n6WS4=";
-+  };
-+
-+  cargoHash = "sha256-rEOIOkYuKRxoqta28PadxvC2paSbMXt9bIgK3hMJ4QE=";
-+
-+  # nixpkgs' cargo hook links system libraries: aws-lc-sys (TLS) the aws-lc
-+  # package (AWS_LC_SYS_USE_SYSTEM=1), zstd-sys zstd through pkg-config.
-+  nativeBuildInputs = [
-+    cmake
-+    perl
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "rws"
-+  ];
-+  buildFeatures = [
-+    "acme"
-+    "auth"
-+  ];
-+
-+  # The library's unit tests; the rest bind sockets or need the network.
-+  cargoTestFlags = [ "--lib" ];
-+
-+  meta = {
-+    description = "Web server and reverse proxy with automatic HTTPS, HTTP/3, load balancing and auth";
-+    homepage = "https://rws8.tech";
-+    changelog = "https://github.com/bohdaq/rust-web-server/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "rws";
-+    maintainers = with lib.maintainers; [ bohdaq ];
-+  };
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579546
+base-commit: b9d2fe707bca7d42412cadd924f8593619b6cb3d
