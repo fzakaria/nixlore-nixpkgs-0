@@ -1,58 +1,72 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/65] rocmPackages_10: add MIGraphX, RPP, MIVisionX
-Date: Tue, 27 Oct 2026 04:25:57 +0000
-Message-ID: <579525@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/32] rocmPackages_10.rocr-debug-agent: init at 10.1
+Date: Tue, 27 Oct 2026 04:25:58 +0000
+Message-ID: <579517.patch.5d57d4f2aa97@nixpkgs.nixlore.dev>
+In-Reply-To: <579517@nixpkgs.nixlore.dev>
+References: <579517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517/commits/5d57d4f2aa97e1f68d0a017ac34d4fcd50ff3987
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part 12/14. Part of splitting #573885 (`rocmPackages: 7.2.4 -> 10.1`) into smaller PRs, as asked in its review.
+Update the rocmPackages.rocr-debug-agent copy from the previous commit
+to ROCm 10.1 and add it to the rocmPackages_10 scope.
 
-- **Adds to `rocmPackages_10`:** `migraphx`, `rpp`; shared unchanged: `mivisionx`
-- **Target:** `master`. No existing derivation changes: `rocmPackages_10` is not recursed into
-- **Depends on #579524.** GitHub also shows the earlier parts' commits; only the last 4 commits (after `da5c0a14455e`) are new here
+From "rocmPackages.{rocdbgapi,rocr-debug-agent}: move to rocm-systems
+monorepo":
 
-### How to review
-- First commit: copies the 7.2.4 expressions unchanged into `rocm-modules/10/`
-- Then one commit per package: the 10.1 changes, with the reasons in the commit message
+ROCdbgapi and rocr_debug_agent moved into the rocm-systems monorepo in
+ROCm 10. Switch both to the sparse-checkout source (projects/<name> +
+shared) at the therock-10.1 tag.
 
-### Notes
-- MIGraphX stubs `rocm_add_version_resource`, a Windows-only macro missing from the therock-10.1 rocm-cmake
-- MIVisionX has no 10.x tag, so it stays shared at 7.2.4
-
-### Testing
-- `rocmPackages_10` evaluates: 68 derivations, 0 failures
-- Built on x86_64-linux with the default GPU targets
-- nixpkgs-review: no rebuilds in the default package set
-- Hardware smoke tests: see #579527
-
-### Series
-Preparatory PRs, each against `master`: #579509, #579510, #579511, #579512, #579513.
-
-| Part | PR | Contents | Base |
-|---:|---|---|---|
-| 1 | #579514 | rocmPackages_10: init | `master` |
-| 2 | #579515 | llvm (LLVM 24) | #579514 |
-| 3 | #579516 | runtime | #579515 |
-| 4 | #579517 | profiling and debugging tools, RCCL | #579516 |
-| 5 | #579518 | rocPRIM, rocRAND, rocFFT | #579517 |
-| 6 | #579519 | hipBLASLt | #579518 |
-| 7 | #579520 | Tensile and rocBLAS | #579519 |
-| 8 | #579521 | sparse, solvers, rocALUTION, rocWMMA, hipfort | #579520 |
-| 9 | #579522 | composable_kernel | #579521 |
-| 10 | #579523 | rocMLIR | #579522 |
-| 11 | #579524 | MIOpen | #579523 |
-| **▶ 12** | **#579525** | **MIGraphX, RPP, MIVisionX** (this PR) | **#579524** |
-| 13 | #579526 | remaining packages | #579525 |
-| 14 | #579527 | rocmPackages: 7.2.4 -> 10.1 (the switch) | #579526 |
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+ pkgs/development/rocm-modules/10/default.nix       |  2 ++
+ .../rocm-modules/10/rocr-debug-agent/default.nix   | 14 ++++++++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579525
-base-commit: 42dd2cc57dfd657762acf172013e5af63cdedae7
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index f10765a04559..03ea95c9224f 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -94,6 +94,8 @@ let
+ 
+       rocdbgapi = self.callPackage ./rocdbgapi { };
+ 
++      rocr-debug-agent = self.callPackage ./rocr-debug-agent { };
++
+       mscclpp = self.callPackage ../mscclpp { };
+ 
+       half = self.callPackage ./half { };
+diff --git a/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix
+index a153ff75e284..b134c42718a4 100644
+--- a/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix
++++ b/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix
+@@ -12,14 +12,20 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rocr-debug-agent";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+-    repo = "rocr_debug_agent";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-w2Zg4kpuKy68DkVGsBTUsjRZoV/Y/Z3Q8s0oSIR3Ask=";
++    # rocr_debug_agent lives in the rocm-systems monorepo since ROCm 10
++    repo = "rocm-systems";
++    tag = "therock-${finalAttrs.version}";
++    sparseCheckout = [
++      "projects/rocr-debug-agent"
++      "shared"
++    ];
++    hash = "sha256-WpBG1ogF161EM3tgXnVGstyDBdCmTXQPUPnkZF1eF3A=";
+   };
++  sourceRoot = "${finalAttrs.src.name}/projects/rocr-debug-agent";
+ 
+   nativeBuildInputs = [
+     cmake
