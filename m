@@ -1,61 +1,103 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/56] rocmPackages_10.aqlprofile: init at 10.1
+Subject: [PATCH 20/58] rocmPackages_10.half: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:08 +0000
-Message-ID: <579521.patch.903e9ee43e90@nixpkgs.nixlore.dev>
-In-Reply-To: <579521@nixpkgs.nixlore.dev>
-References: <579521@nixpkgs.nixlore.dev>
+Message-ID: <579522.patch.3997baabe147@nixpkgs.nixlore.dev>
+In-Reply-To: <579522@nixpkgs.nixlore.dev>
+References: <579522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/903e9ee43e90c45d043e51380204f29299930138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579522/commits/3997baabe1477a6e82a566f5fdef67058e2ccbea
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.aqlprofile copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.half copy from the previous commit to ROCm 10.1
+and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/aqlprofile/default.nix | 6 +++---
- pkgs/development/rocm-modules/10/default.nix            | 2 ++
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  | 29 +++++++++++++++++++
+ .../rocm-modules/10/half/default.nix          |  4 +--
+ 2 files changed, 31 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/aqlprofile/default.nix b/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-index 85e2e1f93166..4aa78189704d 100644
---- a/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-+++ b/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-@@ -9,17 +9,17 @@
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 3356c1c61fdf..fc71188cf36b 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  config,
+   callPackage,
+   newScope,
+   python3Packages,
++  openmpi,
+   stdenv,
+ }:
+ 
+@@ -13,6 +15,7 @@ let
+       inherit (self) llvm;
+       origStdenv = stdenv;
+       pyPackages = python3Packages;
++      openmpi-orig = openmpi;
+       rocmClangStdenv = llvm.rocmClangStdenv;
+     in
+     {
+@@ -72,11 +75,37 @@ let
+       hipify = self.callPackage ./hipify {
+         stdenv = origStdenv;
+       };
++
++      # hsakmt was merged into rocm-runtime
++      hsakmt = self.rocm-runtime;
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+       };
+ 
+       roctracer = self.callPackage ./roctracer { };
++
++      half = self.callPackage ./half { };
++
++      # Even if config.rocmSupport is false we need rocmSupport true
++      # version of ucc/ucx in openmpi in this package set
++      openmpi = openmpi-orig.override (
++        prev:
++        let
++          ucx = prev.ucx.override {
++            enableCuda = false;
++            enableRocm = true;
++            rocmPackages = self;
++          };
++        in
++        {
++          inherit ucx;
++          ucc = prev.ucc.override {
++            enableCuda = false;
++            inherit ucx;
++          };
++        }
++      );
++      mpi = self.openmpi;
+     }
+   );
+   scopeForArches =
+diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
+index 8541b82d596f..ae57c10d2cae 100644
+--- a/pkgs/development/rocm-modules/10/half/default.nix
++++ b/pkgs/development/rocm-modules/10/half/default.nix
+@@ -9,12 +9,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aqlprofile";
+   pname = "half";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "half";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/aqlprofile"
-       "shared"
-     ];
--    hash = "sha256-74HjB5Ughu17rSRx9mfCCsPJI4TVyXnT4aU7vIbm7ak=";
-+    hash = "sha256-7yeEJoyShSCwy1MTCeArYBabh5qTVm5uZL8N74rvxPA=";
+     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/aqlprofile";
  
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 6adebf4b7c68..853eb103d452 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -63,6 +63,8 @@ let
-         inherit (self) rocmUpdateScript;
-       };
- 
-+      aqlprofile = self.callPackage ./aqlprofile { };
-+
-       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
- 
-       hip-common = self.callPackage ./hip-common { };
