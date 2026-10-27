@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bvcxza" <bvcxza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: use cacert bundle instead of vendored CakePHP CA bundle
-Date: Tue, 27 Oct 2026 19:41:15 +0000
-Message-ID: <577804.c6451817069@nixpkgs.nixlore.dev>
-In-Reply-To: <577804@nixpkgs.nixlore.dev>
-References: <577804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.61.0 -> 3.0.0
+Date: Tue, 27 Oct 2026 21:03:40 +0000
+Message-ID: <577836.c6453502851@nixpkgs.nixlore.dev>
+In-Reply-To: <577836@nixpkgs.nixlore.dev>
+References: <577836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577804#issuecomment-6451817069
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577836#issuecomment-6453502851
+X-GitHub-Login: bvcxza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> Duplicate of #577836 ?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-577804-to-release-26.05 origin/release-26.05
-cd .worktree/backport-577804-to-release-26.05
-git switch --create backport-577804-to-release-26.05
-git cherry-pick -x a6e7c2334c43ba7e3e479e56df5b330aaa72c111
-```
+If you mean #576614; no, this makes libs and headers available
