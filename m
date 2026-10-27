@@ -1,33 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nginx: run tests per package
-Date: Tue, 27 Oct 2026 21:20:49 +0000
-Message-ID: <575962.c6453856216@nixpkgs.nixlore.dev>
-In-Reply-To: <575962@nixpkgs.nixlore.dev>
-References: <575962@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5Fgit:_24.0.0-unstable-2026-10-11_?= =?utf-8?q?->_24.0.0-unstable-2026-=E2=80=A6?=
+Date: Tue, 27 Oct 2026 22:07:05 +0000
+Message-ID: <575700.r5675075557@nixpkgs.nixlore.dev>
+In-Reply-To: <575700@nixpkgs.nixlore.dev>
+References: <575700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575962#issuecomment-6453856216
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575700#pullrequestreview-5675075557
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `curl.tests` eval. What is the new way to refer to this test?
+Approved.
 
-```
-$ nix build --no-link -f. curl.tests
-error:
-       … while evaluating the attribute 'nginx-http3'
-         at pkgs/by-name/cu/curlMinimal/package.nix:305:9:
-          304|         # nginx-http3 = useThisCurl nixosTests.nginx-http3;
-          305|         nginx-http3 = nixosTests.nginx-http3;
-             |         ^
-          306|         pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-       error: attribute 'nginx-http3' missing
-       at pkgs/by-name/cu/curlMinimal/package.nix:305:23:
-          304|         # nginx-http3 = useThisCurl nixosTests.nginx-http3;
-          305|         nginx-http3 = nixosTests.nginx-http3;
-             |                       ^
-          306|         pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-```
+Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
