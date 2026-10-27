@@ -1,23 +1,47 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirldownloader: 0.5 -> 0.6
-Date: Tue, 27 Oct 2026 16:46:28 +0000
-Message-ID: <579455.c6447903008@nixpkgs.nixlore.dev>
-In-Reply-To: <579455@nixpkgs.nixlore.dev>
-References: <579455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_golangci-lint:_do_not_compile_packages_for_test?= =?utf-8?q?s_to_then_not_run_any_=E2=80=A6?=
+Date: Tue, 27 Oct 2026 16:46:37 +0000
+Message-ID: <579286.c6447906398@nixpkgs.nixlore.dev>
+In-Reply-To: <579286@nixpkgs.nixlore.dev>
+References: <579286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579455#issuecomment-6447903008
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579286#issuecomment-6447906398
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a heads-up: for simple version bumps it's usually better to let the update bot handle it, since maintainers can merge the bot's automated PR themselves using the merge-bot.
-> 
-> You can check it here: https://nixkeeper.com/?pkg=catgirldownloader Under update failures, it shows the estimated next retry date: Nov 4, 2026 (in 8 days)
-> 
-> That means if this PR is still open by then, the bot will skip the package. Logs are here: https://nixpkgs-update-logs.nixos.org/catgirldownloader/
-> 
-> I'd recommend waiting for the bot instead of blocking it with a manual PR if it's just a straightforward version bump since it may take longer to get this manually merged. If manual changes are required, then it makes sense to open a PR instead of waiting.
+## :white_check_mark: `nixpkgs-review` result
 
-I'll remember this for next time!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+
+Command: `nixpkgs-review pr 579286`
+Commit: [`30824a77c9eea6546e6cba8a72fd5f5c8ab55e12`](https://github.com/NixOS/nixpkgs/commit/30824a77c9eea6546e6cba8a72fd5f5c8ab55e12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30824a77c9eea6546e6cba8a72fd5f5c8ab55e12..pull/579286/head))
+Merge: [`f52c08769302f25b88a3bbadeacf2e4e40b4aba7`](https://github.com/NixOS/nixpkgs/commit/f52c08769302f25b88a3bbadeacf2e4e40b4aba7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40512307935/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
