@@ -1,15 +1,32 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Gernomaly" <Gernomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions: correct `meta` for overridden extensions
-Date: Tue, 27 Oct 2026 19:27:32 +0000
-Message-ID: <579029.merged.1793129252@nixpkgs.nixlore.dev>
-In-Reply-To: <579029@nixpkgs.nixlore.dev>
-References: <579029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-{desktop,unwrapped}: 4.12.7 -> 4.12.8
+Date: Tue, 27 Oct 2026 19:30:42 +0000
+Message-ID: <578827.r5673079862@nixpkgs.nixlore.dev>
+In-Reply-To: <578827@nixpkgs.nixlore.dev>
+References: <578827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579029
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578827#pullrequestreview-5673079862
+X-GitHub-Login: Gernomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aaebc881412aabcbd186ed159178717a56ab59d.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578827`
+Commit: `d6b5babc156b45e74f0fcf164573f22eaf48ac97`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+Reviewed-by: Gernomaly <Gernomaly@users.noreply.github.com>
