@@ -1,17 +1,17 @@
-From: "biskasarchaniotakis" <biskasarchaniotakis@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modrinth-app: stuck compiling and build cache doesnt exist on hydra server
-Date: Tue, 27 Oct 2026 09:17:14 +0000
-Message-ID: <579149.c6438065758@nixpkgs.nixlore.dev>
-In-Reply-To: <579149@nixpkgs.nixlore.dev>
-References: <579149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libtransmission_4: 4.1.3 -> 4.1.4
+Date: Tue, 27 Oct 2026 09:29:08 +0000
+Message-ID: <579122.r5664865095@nixpkgs.nixlore.dev>
+In-Reply-To: <579122@nixpkgs.nixlore.dev>
+References: <579122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579149#issuecomment-6438065758
-X-GitHub-Login: biskasarchaniotakis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579122#pullrequestreview-5664865095
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. consider using free alternatives like `prismlauncher` instead (which is already in your provided configuration anyways)
+Approved.
 
-@TheArcaneBrony how do I import form modrinth since I can’t export to mrpack?
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
