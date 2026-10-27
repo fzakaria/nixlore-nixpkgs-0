@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _7zz: 26.04 -> 26.06
-Date: Tue, 27 Oct 2026 02:52:48 +0000
-Message-ID: <579496.patch.31c29dfc79ed@nixpkgs.nixlore.dev>
-In-Reply-To: <579496@nixpkgs.nixlore.dev>
-References: <579496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diun: 4.33.0 -> 4.33.1
+Date: Tue, 27 Oct 2026 02:54:07 +0000
+Message-ID: <579395.c6432574881@nixpkgs.nixlore.dev>
+In-Reply-To: <579395@nixpkgs.nixlore.dev>
+References: <579395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579496/commits/31c29dfc79edc4769725dad898631429b4d24ec3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579395#issuecomment-6432574881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_7/_7zz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Sped0n wants to merge this PR.
 
-diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
-index d64bec39fdfb..47c8406a36b2 100644
---- a/pkgs/by-name/_7/_7zz/package.nix
-+++ b/pkgs/by-name/_7/_7zz/package.nix
-@@ -46,7 +46,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "7zz";
--  version = "26.04";
-+  version = "26.06";
- 
-   src = fetchFromGitHub {
-     owner = "ip7z";
-@@ -54,9 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = finalAttrs.version;
-     hash =
-       if enableUnfree then
--        "sha256-JLLbkrptKzC4UuEaA0X9rXBFPH5v4n6a2jSF2E3yEv8="
-+        "sha256-uHLCTqFPJdFG8RwSISiGAwSwNs3xN7tkofqMFlSwc5s="
-       else
--        "sha256-DDe8nMgzzciZ+SroHYqaEtOXg/MoT3RYnXvN1YC1Znc=";
-+        "sha256-N9NDcem1+lHEusM23oi/XW1QTNRvCDsMiYZXReYE7k4=";
-     # remove the unRAR related code from the src drv
-     # > the license requires that you agree to these use restrictions,
-     # > or you must remove the software (source and binary) from your hard disks
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Sped0n is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Sped0n is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
