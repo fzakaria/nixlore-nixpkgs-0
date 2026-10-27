@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/43] neovim-unwrapped: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:19:48 +0000
-Message-ID: <579597.patch.4c0d297bdbf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/43] notepad-next: install AppStream metainfo
+Date: Tue, 27 Oct 2026 09:19:49 +0000
+Message-ID: <579597.patch.1bb795d95e74@nixpkgs.nixlore.dev>
 In-Reply-To: <579597@nixpkgs.nixlore.dev>
 References: <579597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/4c0d297bdbf396489a7f91d74424a6f91a87fccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/1bb795d95e746ae337417a90ada8b32af7deb01c
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/no/notepad-next/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index d471807e9428..a11cde1892b2 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -258,6 +258,10 @@ stdenv.mkDerivation (
-       '') finalAttrs.treesitter-parsers
-     );
+diff --git a/pkgs/by-name/no/notepad-next/package.nix b/pkgs/by-name/no/notepad-next/package.nix
+index 5f3e87cf804d..a7656daf2e60 100644
+--- a/pkgs/by-name/no/notepad-next/package.nix
++++ b/pkgs/by-name/no/notepad-next/package.nix
+@@ -102,13 +102,17 @@ stdenv.mkDerivation (finalAttrs: {
+     echo "target_link_libraries(lexilla PRIVATE scintilla)" >> thirdparty/CMakeLists.txt
+   '';
  
-+    postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+      install -Dm644 ../runtime/nvim.appdata.xml $out/share/metainfo/io.neovim.nvim.metainfo.xml
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    mv $out/NotepadNext.app $out/Applications/
+-    rm -rf $out/share
+-    mkdir -p $out/bin
+-    ln -s $out/Applications/NotepadNext.app/Contents/MacOS/NotepadNext $out/bin/NotepadNext
+-  '';
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 ../deploy/linux/com.github.dail8859.NotepadNext.metainfo.xml -t $out/share/metainfo
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      mv $out/NotepadNext.app $out/Applications/
++      rm -rf $out/share
++      mkdir -p $out/bin
++      ln -s $out/Applications/NotepadNext.app/Contents/MacOS/NotepadNext $out/bin/NotepadNext
 +    '';
-+
-     shellHook = ''
-       export VIMRUNTIME=$PWD/runtime
-     '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/dail8859/NotepadNext";
