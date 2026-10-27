@@ -1,51 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uammd: 3.1.0 -> 3.1.1
-Date: Tue, 27 Oct 2026 15:43:34 +0000
-Message-ID: <579689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uammd: 3.1.0 -> 3.1.1
+Date: Tue, 27 Oct 2026 15:43:35 +0000
+Message-ID: <579689.patch.cda23711ca84@nixpkgs.nixlore.dev>
+In-Reply-To: <579689@nixpkgs.nixlore.dev>
+References: <579689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579689/commits/cda23711ca841c085896f6b2240e537a764f062d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/RaulPPelaez/UAMMD/compare/v3.1.0...v3.1.1
+
 Changelog: https://github.com/RaulPPelaez/UAMMD/blob/v3.1.1/CHANGELOG.txt
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579689
-base-commit: 4e080de6da3c94834baabef2530a1a21b4d7a3e6
+ pkgs/by-name/ua/uammd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ua/uammd/package.nix b/pkgs/by-name/ua/uammd/package.nix
+index 0f73a8f1d5ed..7a15c668dcba 100644
+--- a/pkgs/by-name/ua/uammd/package.nix
++++ b/pkgs/by-name/ua/uammd/package.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uammd";
+-  version = "3.1.0";
++  version = "3.1.1";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "UAMMD";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-TgGtjERxor/82ueWbl4zW712MyoI7N7f6qloJg+mXRM=";
++    hash = "sha256-ua85pcT9kpaZYp3IDO6aGwcigRYTxgzMDWClczCcclY=";
+   };
+ 
+   nativeBuildInputs = [
