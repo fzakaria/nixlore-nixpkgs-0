@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 157.0.1 -> 158.0.1
-Date: Tue, 27 Oct 2026 00:18:13 +0000
-Message-ID: <579028.merged.1793060293@nixpkgs.nixlore.dev>
-In-Reply-To: <579028@nixpkgs.nixlore.dev>
-References: <579028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ironbar: add systemd user service support
+Date: Tue, 27 Oct 2026 03:15:09 +0000
+Message-ID: <578887.rc4384745672@nixpkgs.nixlore.dev>
+In-Reply-To: <578887.patch.e1671bcdb5db@nixpkgs.nixlore.dev>
+References: <578887@nixpkgs.nixlore.dev> <578887.patch.e1671bcdb5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579028
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578887#discussion_r4384745672
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3f98a984662cb23e26e48dab9ff11610177d557e.
+> diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
+> @@ -73,6 +73,12 @@ rustPlatform.buildRustPackage rec {
+>  
+>    runtimeDeps = [ luajitPackages.lgi ];
+>  
+> +  postInstall = ''
+> +    install -Dm644 "$src/ironbar.service" "$out/lib/systemd/user/ironbar.service"
+
+How about:
+
+```suggestion
+    install -Dm644 ironbar.service "$out/lib/systemd/user/ironbar.service"
+```
