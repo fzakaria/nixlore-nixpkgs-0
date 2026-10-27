@@ -1,15 +1,53 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.10.1 -> 2026.10.3
-Date: Tue, 27 Oct 2026 00:52:45 +0000
-Message-ID: <579392.merged.1793062365@nixpkgs.nixlore.dev>
-In-Reply-To: <579392@nixpkgs.nixlore.dev>
-References: <579392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotosocial: enable structuredAttrs
+Date: Tue, 27 Oct 2026 00:53:56 +0000
+Message-ID: <579471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579392
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579471
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 961477de77e64128af5497e09e1e136d82e665fa.
+only difference is the `all_licenses.txt` file changing order, verified using diffoscope and by
+```
+diff -q <(sort ./result.gotosocial.pre/share/gotosocial/web/assets/all_licenses.txt) <(sort ./result.gotosocial.post/share/gotosocial/web/assets/all_licenses.txt)
+```
+coming back clean
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579471
+base-commit: 7d8a6233da5249c78fcf1ac208c75293ae82e942
