@@ -1,98 +1,53 @@
-From: "lethargii" <l.sevault@proton.me>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neural-pixel: init at 0.9.6
-Date: Tue, 27 Oct 2026 11:03:04 +0000
-Message-ID: <579623.patch.d02e954caa08@nixpkgs.nixlore.dev>
-In-Reply-To: <579623@nixpkgs.nixlore.dev>
-References: <579623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next-26.05] python3Packages.openapi-core: ignore anyio deprecation warning
+Date: Tue, 27 Oct 2026 11:07:37 +0000
+Message-ID: <579624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579623/commits/d02e954caa08cc2b8c3a4dfb6c3934d46e470642
-X-GitHub-Login: lethargii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579624
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neural-pixel/package.nix | 73 ++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/ne/neural-pixel/package.nix
+starlette <1.7.0 uses `anyio.abc.BlockingPortal`, which is a deprecated alias since anyio 4.15.0.
 
-diff --git a/pkgs/by-name/ne/neural-pixel/package.nix b/pkgs/by-name/ne/neural-pixel/package.nix
-new file mode 100644
-index 000000000000..38fc1bb249c3
---- /dev/null
-+++ b/pkgs/by-name/ne/neural-pixel/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  gtk4,
-+  sd ? stable-diffusion-cpp,
-+  stable-diffusion-cpp,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "neural-pixel";
-+  version = "0.9.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Luiz-Alcantara";
-+    repo = "Neural-Pixel";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Zos/rJLjqGjUaaU0Lg87cYB8QYvMvoHfVSNzcCkcAe4=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  postPatch = ''
-+    substituteInPlace src/cmd_generator.c \
-+    --replace-fail '		g_ptr_array_add(data->sd_cmd_array, g_strdup("./sd"));' \
-+    '		g_ptr_array_add(data->sd_cmd_array, g_strdup("${sd}/bin/sd-cli"));'
-+    substituteInPlace src/widgets_cb.c \
-+    --replace-fail '		sd_bin = g_strdup("./sd");' \
-+    '		sd_bin = g_strdup("${sd}/bin/sd-cli");'
-+    substituteInPlace src/main.c \
-+    --replace-fail '	gtk_css_provider_load_from_file (css_provider, g_file_new_for_path ("resources/styles.css"));' \
-+    '	gtk_css_provider_load_from_file (css_provider, g_file_new_for_path ("${placeholder "out"}/share/neural_pixel/styles.css"));'
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+  ];
-+
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 bin/neural_pixel $out/bin/neural_pixel
-+    install -Dm644 resources/styles.css $out/share/neural_pixel/styles.css
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/neural_pixel --help > /dev/null
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "A simple GUI wrapper for stable-diffusion.cpp written using C and GTK 4";
-+    homepage = "https://github.com/Luiz-Alcantara/Neural-Pixel";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ lethargii ];
-+    changelog = "https://github.com/Luiz-Alcantara/Neural-Pixel/releases";
-+    platforms = lib.platforms.linux;
-+    mainProgram = "neural_pixel";
-+  };
-+})
+On stable (26.05), we've updated anyio but not starlette, which is still on version 1.1.0 and therefore still uses the deprecated `anyio.abc.BlockingPortal` alias.
+
+Hydra: https://hydra.nixos.org/build/350919522
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `python3{13,14}Packages.openapi-core`
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579624
+base-commit: 82357ce01ff800eb847c08107682d506a461959f
