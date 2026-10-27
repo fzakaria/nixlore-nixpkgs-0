@@ -1,16 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 9 - 2026-10-16
-Date: Tue, 27 Oct 2026 11:38:44 +0000
-Message-ID: <575490.c6440955458@nixpkgs.nixlore.dev>
-In-Reply-To: <575490@nixpkgs.nixlore.dev>
-References: <575490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: 21.1.24 -> 21.1.25
+Date: Tue, 27 Oct 2026 14:47:50 +0000
+Message-ID: <575526.r5669073618@nixpkgs.nixlore.dev>
+In-Reply-To: <575526@nixpkgs.nixlore.dev>
+References: <575526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490#issuecomment-6440955458
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575526#pullrequestreview-5669073618
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- imageio failure probably has to do with the pillow 13 upgrade, reproduced by [upstream CI](https://github.com/imageio/imageio/actions/runs/39874773774/job/120157584788) in https://github.com/imageio/imageio/pull/1248
-- openapi-core: https://github.com/NixOS/nixpkgs/pull/579624
+Changes requested.
+
+Diagnosed and looks like xorg cherry picked from main which broke driver ABI causing AMD machines to crash, revert is here.
+
+https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd
+
+Main Upstream issue:
+https://gitlab.freedesktop.org/xorg/xserver/-/work_items/1930
+
+If you would add the revert commit as a patch please or I will open a PR and do it there figured since you had one open you might be able
