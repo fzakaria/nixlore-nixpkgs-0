@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.weasel: 1.0.0 -> 1.0.1
-Date: Tue, 27 Oct 2026 08:59:16 +0000
-Message-ID: <579443.r5664483731@nixpkgs.nixlore.dev>
-In-Reply-To: <579443@nixpkgs.nixlore.dev>
-References: <579443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.6.5 -> 2.7
+Date: Tue, 27 Oct 2026 09:00:29 +0000
+Message-ID: <579461.merged.1793091629@nixpkgs.nixlore.dev>
+In-Reply-To: <579461@nixpkgs.nixlore.dev>
+References: <579461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579443#pullrequestreview-5664483731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579461
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-`newelle` is already broken on `master`.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 55227b7b48c48274cd6c167f2196b2d9a8da632f.
