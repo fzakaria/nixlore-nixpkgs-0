@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.docling-core: 2.90.0 -> 2.105.0
-Date: Tue, 27 Oct 2026 01:06:29 +0000
-Message-ID: <579475.patch.f43320ba0999@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.docling-parse: 7.8.1 -> 7.24.2
+Date: Tue, 27 Oct 2026 01:06:30 +0000
+Message-ID: <579475.patch.79a8cbd27761@nixpkgs.nixlore.dev>
 In-Reply-To: <579475@nixpkgs.nixlore.dev>
 References: <579475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/f43320ba0999fc8555bb093d7ed67b5a7058663b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/79a8cbd27761e37557c703554b8307d1f6105342
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,84 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/docling-core/default.nix   | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../python-modules/docling-parse/default.nix  | 50 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index 483088d3c772..ff3e789c7cc9 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -18,6 +18,7 @@
-   pydantic,
-   pydantic-settings,
-   pyyaml,
-+  requests,
-   semchunk,
-   tabulate,
-   transformers,
-@@ -30,14 +31,13 @@
-   jsondiff,
-   opencv-python-headless,
-   pytestCheckHook,
--  requests,
-   saxonche,
-   universal-pathlib,
- }:
+diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
+index 549b155ff045..5b10e78bf712 100644
+--- a/pkgs/development/python-modules/docling-parse/default.nix
++++ b/pkgs/development/python-modules/docling-parse/default.nix
+@@ -32,7 +32,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "docling-core";
--  version = "2.90.0";
-+  version = "2.105.0";
+   pname = "docling-parse";
+-  version = "7.8.1";
++  version = "7.24.2";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+@@ -40,23 +40,37 @@ buildPythonPackage (finalAttrs: {
      owner = "docling-project";
-     repo = "docling-core";
+     repo = "docling-parse";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-giPdZKVwR+Gvo4hpn/hUhACMuZwCEqhZwqph+wOrqgk=";
-+    hash = "sha256-1e98ahll1NI6tklVmglTtbKzEFNQNqkniG5NhlcQ3d8=";
+-    hash = "sha256-WTXWIJWwxfBdPnoCvo1sq7o9itG/MUX3FNz1GGtvaVo=";
++    hash = "sha256-wuPK41aFj285MEKeEoH64vjocv8baILXucx0ugb0EHA=";
    };
  
-   build-system = [
-@@ -70,6 +70,7 @@ buildPythonPackage (finalAttrs: {
-     pydantic
-     pydantic-settings
-     pyyaml
-+    requests
-     semchunk
-     tabulate
-     transformers
-@@ -87,23 +88,25 @@ buildPythonPackage (finalAttrs: {
-     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
-     opencv-python-headless
-     pytestCheckHook
--    requests
-     saxonche
-     universal-pathlib
-   ];
+-  # cibuildwheel and delocate are listed as build-system dependencies but are only used in CI to
+-  # build wheels.
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail \
+-        "cmake>=3.27.0,<4.0.0" \
+-        "cmake>=3.27.0" \
+-      --replace-fail \
+-        "\"cibuildwheel>=2.19.2,<4.0.0; python_version >= '3.11'\"," \
+-        "" \
+-      --replace-fail \
+-        '"delocate>=0.11.0,<1.0.0",' \
+-        ""
+-  '';
++  postPatch =
++    # cibuildwheel and delocate are listed as build-system dependencies but are only used in CI to
++    # build wheels.
++    ''
++      substituteInPlace pyproject.toml \
++        --replace-fail \
++          "\"cibuildwheel>=4.3.0,<5.0.0; python_version >= '3.11'\"," \
++          "" \
++        --replace-fail \
++          '"delocate>=0.11.0,<1.0.0",' \
++          ""
++    ''
++    # Upstream vendors utfcpp 4.0.6. In newer releases (as packaged in nixpkgs), the 3-argument
++    # `internal::validate_next` was renamed `internal::decode_next`.
++    + ''
++      substituteInPlace src/parse/pdf_resources/page_font.h \
++        --replace-fail \
++          "utf8::internal::validate_next(itr, value.end(), cp)" \
++          "utf8::internal::decode_next(itr, value.end(), cp)"
++    ''
++    # The throwing `is_directory` overload aborts parsing when a font directory can't be read,
++    # e.g. /System/Library/Fonts in the darwin sandbox
++    + ''
++      substituteInPlace src/render/blend2d_font_resolver.h \
++        --replace-fail \
++          "if (not fs::is_directory(dir))" \
++          "if (std::error_code dir_ec; not fs::is_directory(dir, dir_ec))"
++    '';
  
-   disabledTestPaths = [
-     # attempts to download models
--    "test/test_chunk_expander.py"
--    "test/test_code_chunker.py"
--    "test/test_code_chunking_strategy.py"
--    "test/test_hybrid_chunker.py"
--    "test/test_line_chunker.py"
-+    "tests/test_chunk_expander.py"
-+    "tests/test_code_chunker.py"
-+    "tests/test_code_chunking_strategy.py"
-+    "tests/test_hybrid_chunker.py"
-+    "tests/test_line_chunker.py"
+   dontUseCmakeConfigure = true;
  
-     # Requires unpackaged dclq
-     "packages/dclq/tests/test_cli.py"
-   ];
+@@ -102,9 +116,9 @@ buildPythonPackage (finalAttrs: {
+   doCheck = false;
  
-+  # test_connect_time_validation_connects_to_validated_address binds a local socket
-+  __darwinAllowLocalNetworking = true;
-+
    meta = {
-     description = "Python library to define and validate data types in Docling";
-     homepage = "https://github.com/docling-project/docling-core";
+-    changelog = "https://github.com/DS4SD/docling-parse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/docling-project/docling-parse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Simple package to extract text with coordinates from programmatic PDFs";
+-    homepage = "https://github.com/DS4SD/docling-parse";
++    homepage = "https://github.com/docling-project/docling-parse";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
