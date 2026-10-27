@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.digestif: 1.4.0 -> 1.4.1
-Date: Tue, 27 Oct 2026 20:05:46 +0000
-Message-ID: <579772.patch.a255f7a27b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <579772@nixpkgs.nixlore.dev>
-References: <579772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundsource: 6.1.1 -> 6.2.0
+Date: Tue, 27 Oct 2026 20:10:51 +0000
+Message-ID: <579773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579772/commits/a255f7a27b3cc904c40a982be7caa2c52533aaac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579773
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/digestif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://rogueamoeba.com/support/releasenotes/?product=SoundSource
 
-diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
-index 1500a78d5bb9..fe4e036bd0af 100644
---- a/pkgs/development/ocaml-modules/digestif/default.nix
-+++ b/pkgs/development/ocaml-modules/digestif/default.nix
-@@ -10,11 +10,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "digestif";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/digestif/releases/download/v${finalAttrs.version}/digestif-${finalAttrs.version}.tbz";
--    hash = "sha256-AkfSaRy6DjiC6BlnOZsoQgr1eIG2XLZRyVQnoWAeYbM=";
-+    hash = "sha256-2amLFiGWUd7965lsedGr7tOv8wm6wDlMmPkfog8rjvk=";
-   };
- 
-   propagatedBuildInputs = [ eqaf ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579773
+base-commit: c4c3c4129d84bbdb85f14365e19455e1eef873b4
