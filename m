@@ -1,77 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotop: enable structuredAttrs
-Date: Tue, 27 Oct 2026 01:07:17 +0000
-Message-ID: <579468.c6431167244@nixpkgs.nixlore.dev>
-In-Reply-To: <579468@nixpkgs.nixlore.dev>
-References: <579468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 20.0 -> 20.1
+Date: Tue, 27 Oct 2026 01:11:56 +0000
+Message-ID: <579459.c6431231160@nixpkgs.nixlore.dev>
+In-Reply-To: <579459@nixpkgs.nixlore.dev>
+References: <579459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579468#issuecomment-6431167244
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579459#issuecomment-6431231160
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@n0rc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: n0rc is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 579468`
-Commit: [`02973101c89f48f52e15ba5d4ced05ef152e7556`](https://github.com/NixOS/nixpkgs/commit/02973101c89f48f52e15ba5d4ced05ef152e7556) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02973101c89f48f52e15ba5d4ced05ef152e7556..pull/579468/head))
-Merge: [`27047f05542aab5b3b0e63b04ee59d11e0f4ac53`](https://github.com/NixOS/nixpkgs/commit/27047f05542aab5b3b0e63b04ee59d11e0f4ac53)
-
-Triggered by @rntpts (325411005)
-Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/40430193982/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/5y2vi4rhfik9lz77glg0mg749gpy9zdb-gotop-4.2.0-man \
-  /nix/store/6l86iddi62v47xxc47kc9a1g6iwlqvh5-gotop-4.2.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/3q8xcgqr4fpfnrmq9d985r2spv8qzsgr-gotop-4.2.0-man \
-  /nix/store/aza222d4dnv7yvlb58b4zzxa2y55hdcp-gotop-4.2.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/s28nhp1119nk7i1w12m5y7x4f6rgfb3y-gotop-4.2.0-man \
-  /nix/store/d4pb8xdw07a9bkjv29ih2xk7j98fgja3-gotop-4.2.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gotop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gotop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gotop
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
