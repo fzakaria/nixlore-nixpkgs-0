@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reuse: fix build
-Date: Tue, 27 Oct 2026 13:19:26 +0000
-Message-ID: <579232.rc4389143711@nixpkgs.nixlore.dev>
-In-Reply-To: <579232.patch.10b635b36ca0@nixpkgs.nixlore.dev>
-References: <579232@nixpkgs.nixlore.dev> <579232.patch.10b635b36ca0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: update ffmpeg in accordance with upstream
+Date: Tue, 27 Oct 2026 13:27:37 +0000
+Message-ID: <579228.c6443077660@nixpkgs.nixlore.dev>
+In-Reply-To: <579228@nixpkgs.nixlore.dev>
+References: <579228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579232#discussion_r4389143711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579228#issuecomment-6443077660
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
-> @@ -74,11 +80,10 @@ buildPythonPackage (finalAttrs: {
->      "src/reuse"
->    ];
->  
-> -  sphinxBuilders = [
-> -    "html"
-> -    "man"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-IMO we just comment out man or html and remove that hack when staging is merged
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7856
