@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio-bionic: 1.1.8-10 -> 1.1.9-6
-Date: Tue, 27 Oct 2026 21:40:05 +0000
-Message-ID: <579804.patch.0005d2cf6d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <579804@nixpkgs.nixlore.dev>
-References: <579804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 156.0.8078.47 -> 156.0.8078.73
+Date: Tue, 27 Oct 2026 21:40:36 +0000
+Message-ID: <579805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579804/commits/0005d2cf6d0cad6c8cfdaeb83ca9e693438155b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio-bionic/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #579800.
 
-diff --git a/pkgs/by-name/lm/lmstudio-bionic/package.nix b/pkgs/by-name/lm/lmstudio-bionic/package.nix
-index ffb1de3bab02..c4c758f716c8 100644
---- a/pkgs/by-name/lm/lmstudio-bionic/package.nix
-+++ b/pkgs/by-name/lm/lmstudio-bionic/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio-bionic";
- 
--  version_aarch64-darwin = "1.1.8-10";
--  hash_aarch64-darwin = "sha256-Q6tNoah/HEoQU/t+W+/EZJnxy02oH718uBdxsixKNz8=";
--  version_x86_64-linux = "1.1.8-10";
--  hash_x86_64-linux = "sha256-g1xIXoNGwLOroY2el5UkqGJXvfXMpImughaSgxKlgAE=";
--  version_aarch64-linux = "1.1.8-10";
--  hash_aarch64-linux = "sha256-6QRljzt6sf3obN6T69fLP4G0eFuiKTcVVzl/dmxVAnI=";
-+  version_aarch64-darwin = "1.1.9-6";
-+  hash_aarch64-darwin = "sha256-hPpmtikwKj2hYUuDl7wtw0QIRXHUJspoWvSuNS7BPDg=";
-+  version_x86_64-linux = "1.1.9-6";
-+  hash_x86_64-linux = "sha256-I8/UNRlQXa0GQcYebbvI2uER85obNjO2wgSstvNiYZU=";
-+  version_aarch64-linux = "1.1.9-6";
-+  hash_aarch64-linux = "sha256-cgWnLvEWuuc7Ltb1zfO1zbAhWjTNP8Cw4ieJTzRiQbU=";
- 
-   meta = {
-     description = "Bionic is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579805
+base-commit: 56896ee929ceca20794d25e52ec6084e859d1fe0
