@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_golangci-lint:_do_not_compile_packages_for_test?= =?utf-8?q?s_to_then_not_run_any_=E2=80=A6?=
-Date: Tue, 27 Oct 2026 16:07:34 +0000
-Message-ID: <579286.merged.1793117254@nixpkgs.nixlore.dev>
-In-Reply-To: <579286@nixpkgs.nixlore.dev>
-References: <579286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
+Date: Tue, 27 Oct 2026 16:08:10 +0000
+Message-ID: <579314.r5670389382@nixpkgs.nixlore.dev>
+In-Reply-To: <579314@nixpkgs.nixlore.dev>
+References: <579314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579286
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579314#pullrequestreview-5670389382
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb2af5362d345e86c68eed599b04bc7a0fc93e9c.
+Approved.
+
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
