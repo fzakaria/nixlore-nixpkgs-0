@@ -1,127 +1,121 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/67] rocmPackages_10.hipfile: init at 10.1
+Subject: [PATCH 64/78] rocmPackages_10.rpp: init at 10.1
 Date: Tue, 27 Oct 2026 04:27:08 +0000
-Message-ID: <579526.patch.66d5267e15fd@nixpkgs.nixlore.dev>
-In-Reply-To: <579526@nixpkgs.nixlore.dev>
-References: <579526@nixpkgs.nixlore.dev>
+Message-ID: <579527.patch.94847cd47803@nixpkgs.nixlore.dev>
+In-Reply-To: <579527@nixpkgs.nixlore.dev>
+References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/66d5267e15fd46013d57a179c613a4b7979bb0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/94847cd478030ffb2d130ec0c348addc990685d0
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hipFile is ROCm's direct-to-GPU file I/O library, the counterpart of
-cuFile. TheRock 10.1 builds it from rocm-systems projects/hipfile
-(storage-libs/CMakeLists.txt). torch 2.14 needs it: Caffe2's LoadHIP
-runs find_package(hipfile REQUIRED) for ROCm 7.14 and later.
+Update the rocmPackages.rpp copy from the previous commit to ROCm 10.1
+and add it to the rocmPackages_10 scope.
 
-- ROCM_PATH and ROCM_VERSION are passed explicitly; without them the
-  build reads /opt/rocm/core-10.1/.info/version.
-- backend/memcpy-kernel.hip is device code, so the library is built for
-  the scope's GPU targets and carries the arch suffix.
-- The unwrapped clang++ ignores NIX_CFLAGS_COMPILE and hipFile links
-  libmount with a bare find_library, so util-linux's include directory
-  is added through CXXFLAGS.
-- Tests and examples are off; the ais-check and ais-stats tools are
-  installed.
+From the mass bump:
+- rocalution, rpp: moved into the rocm-libraries monorepo (sparse
+
+From "rocmPackages.rpp: fix the 10.1.0 build for both backends":
+
+Two failures surfaced by building the full rocmPackages set at 10.1.0:
+
+- The new in-tree test (test_rpp_backend_macro) builds against the rpp
+  target, whose public header api/rppdefs.h includes <half.hpp>, but
+  HALF::half is linked PRIVATE, so the test cannot find it. Export it as
+  a PUBLIC dependency.
+
+- CPU backend only: with -fopenmp the clang driver adds `<clang
+  prefix>/../include` as a plain -I to locate omp.h. In the merged
+  rocm-toolchain that directory also holds the glibc headers, so
+  stdlib.h stops being a system header and clang 24 rejects
+  mm_malloc.h's redeclaration of posix_memalign ("missing exception
+  specification 'noexcept(true)'" with glibc 2.44). Passing the same
+  directory as -isystem makes clang treat it as a system directory
+  again. The HIP backend compiles through hipcc, whose prefix has no
+  libc headers.
+
+Revised during the split review:
+
+Use a checked substituteInPlace for the public half dependency.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
  pkgs/development/rocm-modules/10/default.nix  |  2 +
- .../rocm-modules/10/hipfile/default.nix       | 72 +++++++++++++++++++
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/hipfile/default.nix
+ .../rocm-modules/10/rpp/default.nix           | 37 ++++++++++++++-----
+ 2 files changed, 30 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 7e44b01c40d2..c72d06e9a16e 100644
+index 6d29b532ea4e..5d1ef605aea2 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -96,6 +96,8 @@ let
-       };
-       rocprofiler-sdk = self.callPackage ./rocprofiler-sdk { };
+@@ -183,6 +183,8 @@ let
  
-+      hipfile = self.callPackage ./hipfile { };
-+
-       rocprof-compute-viewer = self.callPackage ../rocprof-compute-viewer { };
+       migraphx = self.callPackage ./migraphx { stdenv = origStdenv; };
  
-       rocprof-trace-decoder = self.callPackage ./rocprof-trace-decoder { };
-diff --git a/pkgs/development/rocm-modules/10/hipfile/default.nix b/pkgs/development/rocm-modules/10/hipfile/default.nix
-new file mode 100644
-index 000000000000..86b3353af136
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipfile/default.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  rocm-runtime,
-+  rocprofiler-register,
-+  util-linux,
-+  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
-+}:
++      rpp = self.callPackage ./rpp { };
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipfile${clr.gpuArchSuffix}";
+       # Even if config.rocmSupport is false we need rocmSupport true
+       # version of ucc/ucx in openmpi in this package set
+       openmpi = openmpi-orig.override (
+diff --git a/pkgs/development/rocm-modules/10/rpp/default.nix b/pkgs/development/rocm-modules/10/rpp/default.nix
+index f43c630e470e..00e00f47fca3 100644
+--- a/pkgs/development/rocm-modules/10/rpp/default.nix
++++ b/pkgs/development/rocm-modules/10/rpp/default.nix
+@@ -19,14 +19,20 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rpp-${if useCPU then "cpu" else "hip"}";
+ 
+-  version = "7.2.4";
 +  version = "10.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-systems";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+-    repo = "rpp";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-6e4JHKFC2dvtSGo9xbQKzIdUwlHB09pr5C/5xHwP3l4=";
++    # rpp lives in the rocm-libraries monorepo since ROCm 10
++    repo = "rocm-libraries";
 +    tag = "therock-${finalAttrs.version}";
-+    sparseCheckout = [ "projects/hipfile" ];
-+    hash = "sha256-huhoP2J2qw/y6xdhlcLF3kH7CO2cjL5FEJXAmVucANY=";
++    sparseCheckout = [
++      "projects/rpp"
++      "shared"
++    ];
++    hash = "sha256-ZD3gzZhb1n5hSJ6nnYVksuoYEEy+wzaLbh02tMdv8dQ=";
+   };
++  sourceRoot = "${finalAttrs.src.name}/projects/rpp";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -55,11 +61,24 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+   ];
+ 
+-  postPatch = lib.optionalString (!useCPU) ''
+-    # Bad path
+-    substituteInPlace CMakeLists.txt \
+-      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
+-  '';
++  # -fopenmp adds the toolchain include dir, which holds glibc's headers, as a
++  # plain -I; keep it a system dir so mm_malloc.h compiles with glibc >= 2.44.
++  env = lib.optionalAttrs useCPU {
++    CXXFLAGS = "-isystem ${stdenv.cc}/include";
 +  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipfile";
 +
-+  # The unwrapped clang++ ignores NIX_CFLAGS_COMPILE, and hipFile links
-+  # libmount with a bare find_library and no include directory.
-+  env.CXXFLAGS = "-isystem ${lib.getDev util-linux}/include";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs = [
-+    clr
-+    rocm-runtime
-+    rocprofiler-register
-+    # libmount, for mount-point detection
-+    util-linux
-+  ];
-+
-+  cmakeFlags = [
-+    # Without ROCM_PATH, the build reads /opt/rocm/core-10.1/.info/version.
-+    (lib.cmakeFeature "ROCM_PATH" "${clr}")
-+    (lib.cmakeFeature "ROCM_VERSION" "10.1.0")
-+    (lib.cmakeFeature "CMAKE_HIP_COMPILER" "amdclang++")
-+    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" "${clr}")
-+    # backend/memcpy-kernel.hip is device code.
-+    (lib.cmakeFeature "CMAKE_HIP_ARCHITECTURES" (lib.concatStringsSep ";" gpuTargets))
-+    (lib.cmakeBool "BUILD_TESTING" false)
-+    (lib.cmakeBool "AIS_INSTALL_EXAMPLES" false)
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+  ];
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Direct-to-GPU file I/O for ROCm, the counterpart of cuFile";
-+    homepage = "https://github.com/ROCm/rocm-systems/tree/develop/projects/hipfile";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
++  postPatch =
++    # api/rppdefs.h includes <half.hpp>, so half must be a PUBLIC dependency.
++    ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'set_target_properties(''${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)' \
++          $'target_link_libraries(''${PROJECT_NAME} PUBLIC HALF::half)\nset_target_properties(''${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)'
++    ''
++    + lib.optionalString (!useCPU) ''
++      # Bad path
++      substituteInPlace CMakeLists.txt \
++        --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
++    '';
+ 
+   postBuild = lib.optionalString buildDocs ''
+     python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
