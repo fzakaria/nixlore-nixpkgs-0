@@ -1,377 +1,256 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/67] rocmPackages_10: copy MIGraphX, RPP, MIVisionX from rocmPackages
+Subject: [PATCH 59/78] rocmPackages_10.rocmlir-triton: init at 10.1
 Date: Tue, 27 Oct 2026 04:27:03 +0000
-Message-ID: <579526.patch.64a4ff2a2aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <579526@nixpkgs.nixlore.dev>
-References: <579526@nixpkgs.nixlore.dev>
+Message-ID: <579527.patch.316bb835ef81@nixpkgs.nixlore.dev>
+In-Reply-To: <579527@nixpkgs.nixlore.dev>
+References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/64a4ff2a2aa746728edfbe78226e1e15712f09be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/316bb835ef819ede9a0fe004d71dffa8c82aca0d
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
-migraphx, rpp, not yet part of the rocmPackages_10 scope. The following
-commits update each one to ROCm 10.1, so their diffs read against 7.2.4.
+rocmlirTriton is the fork of rocMLIR that AMDMIGraphX 10.1 pins
+(requirements.txt: ROCm/rocmlirTriton@release/rocm-rel-10.1, a branch;
+the repository has no tags). ROCm/rocMLIR has no ROCm 10 release, so
+rocmPackages_10 has no rocmlir; with aliases enabled, rocmlir and
+rocmlir-rock throw with that explanation. The expression starts from
+rocmPackages.rocmlir.
+
+From "rocmPackages.rocmlir: track rocmlirTriton for therock-10.1":
+
+ROCm 10.1's AMDMIGraphX (rocm-10.1) moved its rocMLIR pin to a new
+upstream repo: requirements.txt pins
+ROCm/rocmlirTriton@release/rocm-rel-10.1. It has no ROCm 10.x tag, so
+track the branch-head commit directly, as the old ROCm/rocMLIR pin did.
+
+Build fixes for the new source:
+- pybind11 for the Rock Python bindings' find_package(pybind11).
+- LLVM_TARGETS_TO_BUILD: append the native target unconditionally.
+  Triton's librockcompiler_deps.cmake bundles host codegen
+  (LLVMX86AsmParser/CodeGen/ Desc/Disassembler/Info) into the
+  librockCompiler fat archive, which failed to link with AMDGPU-only.
+- MLIR_INCLUDE_TESTS=false: the check-rocmlir lit suite DEPENDS on
+  ci-performance-scripts, a target only created when
+  MLIR_ENABLE_ROCM_RUNNER is on (off for the rock-compiler build), so
+  Generate failed.
+- preConfigure: give the build a writable HOME and TRITON_CACHE_PATH.
+  Triton's build_helpers.py symlinks the in-tree LLVM into $HOME/.triton
+  at configure time, which failed against the read-only
+  /homeless-shelter.
+- postPatch: patchShebangs the whole external/llvm-project/mlir subtree
+  and drop the BufferDependencyAnalysis.cpp enum-class fix (file no
+  longer ships).
+
+Revised during the split review:
+
+Package it as rocmlir-triton instead of replacing rocmlir. Point the
+homepage at rocmlirTriton and remove the generic tag updater: the
+revision must move together with MIGraphX's pin.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/10/migraphx/default.nix      | 208 ++++++++++++++++++
- .../10/migraphx/test-migraphx-driver.nix      |  47 ++++
- .../rocm-modules/10/rpp/default.nix           |  77 +++++++
- 3 files changed, 332 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
- create mode 100644 pkgs/development/rocm-modules/10/rpp/default.nix
+ pkgs/development/rocm-modules/10/default.nix  |   5 +
+ .../10/rocmlir-triton/default.nix             | 176 ++++++++++++++++++
+ 2 files changed, 181 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/10/rocmlir-triton/default.nix
 
-diff --git a/pkgs/development/rocm-modules/10/migraphx/default.nix b/pkgs/development/rocm-modules/10/migraphx/default.nix
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 5c966e60298b..035dde57e92d 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -148,6 +148,11 @@ let
+ 
+       rocalution = self.callPackage ./rocalution { };
+ 
++      # ROCm/rocMLIR has no ROCm 10 release; MIGraphX 10.1 pins this fork.
++      rocmlir-triton = self.callPackage ./rocmlir-triton {
++        buildRockCompiler = true;
++      };
++
+       hipsolver = self.callPackage ./hipsolver { };
+ 
+       hipblas-common = self.callPackage ./hipblas-common { };
+diff --git a/pkgs/development/rocm-modules/10/rocmlir-triton/default.nix b/pkgs/development/rocm-modules/10/rocmlir-triton/default.nix
 new file mode 100644
-index 000000000000..dfa8bd5ea457
+index 000000000000..68fcfc3eece2
 --- /dev/null
-+++ b/pkgs/development/rocm-modules/10/migraphx/default.nix
-@@ -0,0 +1,208 @@
++++ b/pkgs/development/rocm-modules/10/rocmlir-triton/default.nix
+@@ -0,0 +1,176 @@
 +{
 +  lib,
 +  stdenv,
-+  callPackage,
 +  fetchFromGitHub,
-+  rocmUpdateScript,
-+  pkg-config,
 +  cmake,
 +  rocm-cmake,
 +  clr,
-+  openmp,
-+  rocblas,
-+  hipblas-common,
-+  hipblas,
-+  hipblaslt,
-+  rocmlir,
-+  miopen,
-+  protobuf,
-+  abseil-cpp,
-+  half,
-+  nlohmann_json,
-+  boost,
-+  msgpack-cxx,
-+  sqlite,
-+  # TODO(@LunNova): Swap to `onednn` once v3 is supported
-+  # Upstream issue: https://github.com/ROCm/AMDMIGraphX/issues/4351
-+  onednn_2,
-+  blaze,
-+  texliveSmall,
-+  doxygen,
-+  sphinx,
-+  docutils,
-+  ghostscript,
++  libxml2,
++  libedit,
++  rocm-comgr,
++  rocm-device-libs,
++  rocm-runtime,
++  zstd,
++  zlib,
++  ncurses,
 +  python3Packages,
-+  writableTmpDirAsHomeHook,
-+  buildDocs ? false,
-+  buildTests ? false,
-+  gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
++  buildRockCompiler ? false,
++  buildTests ? false, # `argument of type 'NoneType' is not iterable`
 +}:
 +
-+let
-+  # this standard version needs to match the version that migraphx pins, or
-+  # compilation fails if the pinned version is not the same as the compiler's
-+  # default.
-+  # https://github.com/ROCm/AMDMIGraphX/blob/07ef4ba4f9ef95d241b7be165e60ad148f3344ee/CMakeLists.txt#L143-L148
-+  abseil-cpp' = abseil-cpp.override { cxxStandard = "17"; };
++# FIXME: rocmlir has an entire separate LLVM build in a subdirectory this is silly
++# It seems to be forked from AMD's own LLVM
++# If possible reusing the rocmPackages.llvm build would be better
++# Would have to confirm it is compatible with ROCm's tagged LLVM.
++# Fairly likely it's not given AMD's track record with forking their own software in incompatible ways
++# in subdirs
 +
-+  latex = lib.optionalAttrs buildDocs (
-+    texliveSmall.withPackages (
-+      ps: with ps; [
-+        latexmk
-+        tex-gyre
-+        fncychap
-+        wrapfig
-+        capt-of
-+        framed
-+        needspace
-+        tabulary
-+        varwidth
-+        titlesec
-+        epstopdf
-+      ]
-+    )
-+  );
++# Theoretically, we could have our MLIR have an output
++# with the source and built objects so that we can just
++# use it as the external LLVM repo for this
++let
++  suffix = if buildRockCompiler then "-rock" else "";
++
++  llvmNativeTarget =
++    if stdenv.hostPlatform.isx86_64 then
++      "X86"
++    else if stdenv.hostPlatform.isAarch64 then
++      "AArch64"
++    else
++      throw "Unsupported ROCm LLVM platform";
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "migraphx";
-+  version = "7.2.4";
++  pname = "rocmlir-triton${suffix}";
++  version = "10.1";
 +
 +  outputs = [
 +    "out"
 +  ]
-+  ++ lib.optionals buildDocs [
-+    "doc"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
++  ++ lib.optionals (!buildRockCompiler) [
++    "external"
 +  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCm";
-+    repo = "AMDMIGraphX";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
++    # Snapshot of release/rocm-rel-10.1, the branch required by MIGraphX 10.1.
++    # Update this revision together with MIGraphX; the repository has no release tags.
++    repo = "rocmlirTriton";
++    rev = "f347064fea12aa0ab325e1244b65766652a2530c";
++    hash = "sha256-w/eGFiXDfmY9Yog+U037mIG7wEQ9nD/m8z/2sErSuE8=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkg-config
++    clr
 +    cmake
 +    rocm-cmake
-+    clr
 +    python3Packages.python
-+  ]
-+  ++ lib.optionals buildDocs [
-+    latex
-+    doxygen
-+    sphinx
-+    docutils
-+    ghostscript
-+    python3Packages.sphinx-rtd-theme
-+    python3Packages.breathe
-+    writableTmpDirAsHomeHook
++    python3Packages.tomli
++    # mlir/lib/Dialect/Rock/utility/Bindings/CMakeLists.txt does find_package(pybind11);
++    # without this the (buildRockCompiler) configure fails.
++    python3Packages.pybind11
 +  ];
 +
 +  buildInputs = [
-+    openmp
-+    rocblas
-+    hipblas-common
-+    hipblas
-+    hipblaslt
-+    rocmlir
-+    miopen
-+    protobuf
-+    half
-+    nlohmann_json
-+    boost
-+    msgpack-cxx
-+    sqlite
-+    onednn_2
-+    blaze
-+    python3Packages.pybind11
-+    python3Packages.onnx
++    libxml2
++    libedit
++    rocm-comgr
++    rocm-runtime
++    rocm-device-libs
 +  ];
 +
-+  env.LDFLAGS = "-Wl,--allow-shlib-undefined";
++  propagatedBuildInputs = [
++    zstd
++    zlib
++    ncurses
++  ];
 +
 +  cmakeFlags = [
-+    "-DMIGRAPHX_ENABLE_GPU=ON"
-+    "-DMIGRAPHX_ENABLE_CPU=ON"
-+    "-DMIGRAPHX_ENABLE_FPGA=ON"
-+    "-DMIGRAPHX_ENABLE_MLIR=ON"
-+    "-DCMAKE_C_COMPILER=amdclang"
-+    "-DCMAKE_CXX_COMPILER=amdclang++"
-+    "-DCMAKE_VERBOSE_MAKEFILE=ON"
-+    "-DEMBED_USE=CArrays" # Fixes error with lld
-+    "-DDMIGRAPHX_ENABLE_PYTHON=ON"
-+    "-DROCM_PATH=${clr}"
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # migraphx relies on an incompatible fork of composable_kernel
-+    # migraphxs relies on miopen which relies on current composable_kernel
-+    # impossible to build with this ON; we can't link both of them even if we package both
-+    "-DMIGRAPHX_USE_COMPOSABLEKERNEL=OFF"
++    # The rock-compiler build must build the native (host) target too, not only
++    # AMDGPU: rocmlirTriton's librockcompiler_deps.cmake bundles the host codegen
++    # members (LLVMX86AsmParser/CodeGen/Desc/Disassembler/Info; Triton does host
++    # JIT) into the librockCompiler fat archive, so with LLVM_TARGETS_TO_BUILD=AMDGPU
++    # only the archive step fails with `No rule to make target '.../LLVMX86AsmParser'`.
++    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "AMDGPU;${llvmNativeTarget}")
++    (lib.cmakeFeature "LLVM_USE_LINKER" "lld")
++    (lib.cmakeFeature "LLVM_ENABLE_ZSTD" "FORCE_ON")
++    (lib.cmakeFeature "LLVM_ENABLE_ZLIB" "FORCE_ON")
++    (lib.cmakeBool "LLVM_ENABLE_LIBCXX" true)
++    (lib.cmakeBool "LLVM_ENABLE_TERMINFO" true)
++    (lib.cmakeFeature "ROCM_PATH" "${clr}")
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeBool "MLIR_ENABLE_ROCM_RUNNER" (!buildRockCompiler))
++    (lib.cmakeBool "BUILD_FAT_LIBROCKCOMPILER" buildRockCompiler)
++  ]
++  ++ lib.optionals buildRockCompiler [
++    (lib.cmakeBool "LLVM_INCLUDE_TESTS" false)
++    # mlir/test declares the `check-rocmlir` lit suite with a DEPENDS on
++    # `ci-performance-scripts`, a target only created by mlir/utils/performance,
++    # which is gated behind MLIR_ENABLE_ROCM_RUNNER (= !buildRockCompiler, i.e. OFF
++    # here). With MLIR tests left ON, CMake's Generate step fails with `The
++    # dependency target "ci-performance-scripts" ... does not exist`. The
++    # rock-compiler build only needs librockCompiler, so turn MLIR tests off
++    # (LLVM_INCLUDE_TESTS above governs a different variable).
++    (lib.cmakeBool "MLIR_INCLUDE_TESTS" false)
++  ]
++  ++ lib.optionals (!buildRockCompiler) [
++    (lib.cmakeFeature "ROCM_TEST_CHIPSET" "gfx900")
 +  ];
 +
 +  postPatch = ''
-+    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
-+    patchShebangs tools
++    patchShebangs mlir
++    patchShebangs external/llvm-project/mlir
 +
-+    # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
-+    substituteInPlace CMakeLists.txt \
-+      --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
-+
-+    # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
-+    # The embed mechanism generates char[] arrays that can't store unicode −
-+    # which has values >127
-+    substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
-+      --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
-+  ''
-+  + lib.optionalString (!buildDocs) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "add_subdirectory(doc)" ""
-+  ''
-+  + lib.optionalString (!buildTests) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "add_subdirectory(test)" ""
++    substituteInPlace mlir/utils/performance/common/CMakeLists.txt \
++      --replace-fail " PATHS /opt/rocm" ""
 +  '';
 +
-+  # Unfortunately, it seems like we have to call make on this manually
-+  preInstall = lib.optionalString buildDocs ''
-+    make -j$NIX_BUILD_CORES doc
-+    cd ../doc/pdf
-+    make -j$NIX_BUILD_CORES
-+    cd -
++  # The source bundles Triton, whose external/triton/python/build_helpers.py
++  # symlinks the pinned in-tree LLVM into $TRITON_CACHE_PATH (= $HOME/.triton) at
++  # configure time. The sandbox HOME is the read-only /homeless-shelter, so give
++  # the build a writable HOME (and point TRITON_CACHE_PATH at it explicitly).
++  preConfigure = ''
++    export HOME="$(mktemp -d)"
++    export TRITON_CACHE_PATH="$HOME/.triton"
 +  '';
++
++  dontBuild = true;
++  doCheck = true;
++
++  # Certain libs aren't being generated, try enabling tests next update
++  checkTarget =
++    if buildRockCompiler then
++      "librockCompiler"
++    else if buildTests then
++      "check-rocmlir"
++    else
++      "check-rocmlir-build-only";
 +
 +  postInstall =
-+    lib.optionalString buildDocs ''
-+      mv ../doc/html $out/share/doc/migraphx
-+      mv ../doc/pdf/MIGraphX.pdf $out/share/doc/migraphx
-+    ''
-+    + lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv bin/test_* $test/bin
-+      patchelf $test/bin/test_* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
++    let
++      libPath = lib.makeLibraryPath [
++        zstd
++        zlib
++        ncurses
++        clr
++        stdenv.cc.cc
++      ];
++    in
++    lib.optionalString (!buildRockCompiler) ''
++      mkdir -p $external/lib
++      cp -a external/llvm-project/llvm/lib/{*.a*,*.so*} $external/lib
++      patchelf --set-rpath $external/lib:$out/lib:${libPath} $external/lib/*.so*
++      patchelf --set-rpath $out/lib:$external/lib:${libPath} $out/{bin/*,lib/*.so*}
 +    '';
 +
-+  passthru.impureTests = {
-+    # NIXPKGS_ALLOW_UNFREE=1 bash $(nix-build -A rocmPackages.migraphx.impureTests.migraphx-driver)
-+    migraphx-driver = callPackage ./test-migraphx-driver.nix {
-+      migraphx = finalAttrs.finalPackage;
-+    };
-+  };
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
 +  meta = {
-+    description = "AMD's graph optimization engine";
-+    homepage = "https://github.com/ROCm/AMDMIGraphX";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix b/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
-new file mode 100644
-index 000000000000..c34c5a8a71d4
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchurl,
-+  makeImpureTest,
-+  writableTmpDirAsHomeHook,
-+  migraphx,
-+  clr,
-+  rocm-smi,
-+}:
-+
-+# Verify that a ≈50MiB resnet onnx can run with migraphx
-+let
-+  resnet18 = fetchurl {
-+    url = "https://huggingface.co/onnxmodelzoo/resnet18_Opset18_timm/resolve/main/resnet18_Opset18_timm.onnx";
-+    hash = "sha256-u2Io20n72qoA9atRsFIWb0zHF1WdJYgHQdMWfJhJGHA=";
-+    meta.license = lib.licenses.unfree;
-+  };
-+in
-+makeImpureTest {
-+  name = "migraphx-driver";
-+  testedPackage = "rocmPackages.migraphx";
-+
-+  sandboxPaths = [
-+    "/sys"
-+    "/dev/dri"
-+    "/dev/kfd"
-+  ];
-+
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+    migraphx
-+    clr
-+    rocm-smi
-+  ];
-+
-+  # FIXME(@LunNova): tol values are set too high - was seeing high divergence on iGPU
-+  # want this test to be useful for verifying workloads run at all
-+  # and will investigate what's broken for accuracy
-+  testScript = ''
-+    rocm-smi
-+    migraphx-driver verify -O --rms-tol 0.03 --atol 1.0 --rtol 0.01 ${resnet18}
-+  '';
-+
-+  meta = {
-+    teams = [ lib.teams.rocm ];
-+  };
-+}
-diff --git a/pkgs/development/rocm-modules/10/rpp/default.nix b/pkgs/development/rocm-modules/10/rpp/default.nix
-new file mode 100644
-index 000000000000..f43c630e470e
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rpp/default.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocm-docs-core,
-+  half,
-+  clr,
-+  openmp,
-+  boost,
-+  python3Packages,
-+  buildDocs ? false, # Needs internet
-+  useCPU ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rpp-${if useCPU then "cpu" else "hip"}";
-+
-+  version = "7.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rpp";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-6e4JHKFC2dvtSGo9xbQKzIdUwlHB09pr5C/5xHwP3l4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ]
-+  ++ lib.optionals buildDocs [
-+    rocm-docs-core
-+    python3Packages.python
-+  ];
-+
-+  buildInputs = [
-+    half
-+    openmp
-+    boost
-+  ];
-+
-+  cmakeFlags = [
-+    "-DROCM_PATH=${clr}"
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DBACKEND=${if useCPU then "CPU" else "HIP"}"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ];
-+
-+  postPatch = lib.optionalString (!useCPU) ''
-+    # Bad path
-+    substituteInPlace CMakeLists.txt \
-+      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
-+  '';
-+
-+  postBuild = lib.optionalString buildDocs ''
-+    python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Comprehensive high-performance computer vision library for AMD processors";
-+    homepage = "https://github.com/ROCm/rpp";
-+    license = lib.licenses.mit;
++    description = "Fork of rocMLIR, the MLIR-based convolution and GEMM kernel generator, used by MIGraphX";
++    homepage = "https://github.com/ROCm/rocmlirTriton";
++    license = lib.licenses.asl20;
 +    teams = [ lib.teams.rocm ];
 +    platforms = lib.platforms.linux;
 +  };
