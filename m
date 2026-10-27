@@ -1,39 +1,15 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_h2o:_2.3.0-rolling-2026-10-24_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-10-27?=
-Date: Tue, 27 Oct 2026 05:59:40 +0000
-Message-ID: <579546.patch.9e4f80f2f37f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0-rolling-2026-10-24_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-10-27?=
+Date: Tue, 27 Oct 2026 06:00:16 +0000
+Message-ID: <579546.c6434967185@nixpkgs.nixlore.dev>
 In-Reply-To: <579546@nixpkgs.nixlore.dev>
 References: <579546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579546/commits/9e4f80f2f37fad9535c9eb9aabccee766409a9c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579546#issuecomment-6434967185
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/h2/h2o/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 5f03076a7560..f8193ed2e2eb 100644
---- a/pkgs/by-name/h2/h2o/package.nix
-+++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "h2o";
--  version = "2.3.0-rolling-2026-10-24";
-+  version = "2.3.0-rolling-2026-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "h2o";
-     repo = "h2o";
--    rev = "8c95f0682c3ff573c8ab6451ed3587b82eb15a4d";
--    hash = "sha256-snaDwyTY5807X0x7PwH0XcAwDYX7cOsu5SRdB6zibN0=";
-+    rev = "229e9c15b2eb709af4e4e43ad5c51400bc05f5c4";
-+    hash = "sha256-oQucQcFbNXF56W1Vk8wVT4O/f3cGn8PeVRUhxFhsQ3g=";
-   };
- 
-   outputs = [
+@ofborg test movim.ejabberd-h2o
