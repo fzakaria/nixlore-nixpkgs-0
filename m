@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.194 -> 3.1.195
-Date: Tue, 27 Oct 2026 12:07:26 +0000
-Message-ID: <579576.merged.1793102846@nixpkgs.nixlore.dev>
-In-Reply-To: <579576@nixpkgs.nixlore.dev>
-References: <579576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.28.48 -> 1.28.55
+Date: Tue, 27 Oct 2026 12:47:44 +0000
+Message-ID: <579614.c6442256081@nixpkgs.nixlore.dev>
+In-Reply-To: <579614@nixpkgs.nixlore.dev>
+References: <579614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579614#issuecomment-6442256081
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 965105059e9e63bab775f0f65ea89338b7e628b3.
+@NixOS/nixpkgs-merge-bot merge
