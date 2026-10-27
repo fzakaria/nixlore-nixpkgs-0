@@ -1,15 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceDirectDependencies: try rewriting with more effort
-Date: Tue, 27 Oct 2026 16:20:27 +0000
-Message-ID: <579409.c6447315261@nixpkgs.nixlore.dev>
-In-Reply-To: <579409@nixpkgs.nixlore.dev>
-References: <579409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.14.1 -> 0.14.2
+Date: Tue, 27 Oct 2026 16:35:14 +0000
+Message-ID: <579246.c6447651468@nixpkgs.nixlore.dev>
+In-Reply-To: <579246@nixpkgs.nixlore.dev>
+References: <579246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579409#issuecomment-6447315261
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579246#issuecomment-6447651468
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish we had some tests for this as it is a useful tool. I'll give it a go
+A simple and effective workflow I'd recommend is:
+
+- Wait until a new release is available.
+- Try to update the package locally using `nix-shell maintainers/scripts/update.nix --argstr package spotifast` (this is roughly the same script the update bot uses).
+- Test it. If the script updates the package successfully and everything works as expected, you just need to wait for the bot to open a PR and ping you for review, then you can just merge it yourself.
+
+If additional code changes are needed, a manual PR is required (though keep in mind this can take much longer to get merged).
+
+Since you use Claude, you can feed this workflow into it. You can also point it to https://nixkeeper.com/llms.txt to ask questions about the packages you maintain, like when the bot will retry an update, if a build is failing, etc.
+
+I unfortunately cannot help you merge this PR, but I will run nixpkgs-review-gha and leave a review later if everything looks right and I have time to do some testing. :) Just be aware this PR will block the bot on Oct 29 if not merged by then.
