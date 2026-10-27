@@ -1,148 +1,127 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/78] rocmPackages_10: share aotriton, hiprt, rocm-tests with rocmPackages
-Date: Tue, 27 Oct 2026 04:27:10 +0000
-Message-ID: <579527.patch.9b58f8eb740c@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/78] rocmPackages_10.hipfile: init at 10.1
+Date: Tue, 27 Oct 2026 04:27:11 +0000
+Message-ID: <579527.patch.66d5267e15fd@nixpkgs.nixlore.dev>
 In-Reply-To: <579527@nixpkgs.nixlore.dev>
 References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/9b58f8eb740c4474d3a548f67226cbb574ba12d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/66d5267e15fd46013d57a179c613a4b7979bb0bb
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aotriton, hiprt, rocm-tests are unchanged between ROCm 7.2.4 and 10.1
-(no 10.x upstream release, or versioned independently of ROCm), so the
-rocmPackages_10 scope calls the existing expression instead of copying
-it.
+hipFile is ROCm's direct-to-GPU file I/O library, the counterpart of
+cuFile. TheRock 10.1 builds it from rocm-systems projects/hipfile
+(storage-libs/CMakeLists.txt). torch 2.14 needs it: Caffe2's LoadHIP
+runs find_package(hipfile REQUIRED) for ROCm 7.14 and later.
 
-Also add meta.
+- ROCM_PATH and ROCM_VERSION are passed explicitly; without them the
+  build reads /opt/rocm/core-10.1/.info/version.
+- backend/memcpy-kernel.hip is device code, so the library is built for
+  the scope's GPU targets and carries the arch suffix.
+- The unwrapped clang++ ignores NIX_CFLAGS_COMPILE and hipFile links
+  libmount with a bare find_library, so util-linux's include directory
+  is added through CXXFLAGS.
+- Tests and examples are off; the ais-check and ais-stats tools are
+  installed.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix | 90 ++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +
+ .../rocm-modules/10/hipfile/default.nix       | 72 +++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/10/hipfile/default.nix
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index f05e592ff9e4..7e44b01c40d2 100644
+index 7e44b01c40d2..c72d06e9a16e 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -8,6 +8,7 @@
-   python3Packages,
-   openmpi,
-   stdenv,
-+  pkgs,
- }:
- 
- let
-@@ -78,6 +79,8 @@ let
-       # Replaces hip, opencl-runtime, and rocclr
-       clr = self.callPackage ./clr { };
- 
-+      aotriton = self.callPackage ../aotriton { stdenv = origStdenv; };
-+
-       hipify = self.callPackage ./hipify {
-         stdenv = origStdenv;
+@@ -96,6 +96,8 @@ let
        };
-@@ -131,6 +134,8 @@ let
+       rocprofiler-sdk = self.callPackage ./rocprofiler-sdk { };
  
-       hipfft = self.callPackage ./hipfft { };
++      hipfile = self.callPackage ./hipfile { };
++
+       rocprof-compute-viewer = self.callPackage ../rocprof-compute-viewer { };
  
-+      hiprt = self.callPackage ../hiprt { };
+       rocprof-trace-decoder = self.callPackage ./rocprof-trace-decoder { };
+diff --git a/pkgs/development/rocm-modules/10/hipfile/default.nix b/pkgs/development/rocm-modules/10/hipfile/default.nix
+new file mode 100644
+index 000000000000..86b3353af136
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/hipfile/default.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rocmUpdateScript,
++  cmake,
++  rocm-cmake,
++  clr,
++  rocm-runtime,
++  rocprofiler-register,
++  util-linux,
++  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
++}:
 +
-       tensile = pyPackages.callPackage ./tensile {
-         inherit (self)
-           rocmUpdateScript
-@@ -227,6 +232,91 @@ let
-         }
-       );
-       mpi = self.openmpi;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hipfile${clr.gpuArchSuffix}";
++  version = "10.1";
 +
-+      meta = {
-+        # eval all pkgsRocm release attrs with
-+        # nix-eval-jobs --force-recurse pkgs/top-level/release.nix -I . --select "p: p.pkgsRocm" --no-instantiate
-+        release-packagePlatforms =
-+          let
-+            platforms = [
-+              "x86_64-linux"
-+            ];
-+            attrPaths = (builtins.fromJSON (builtins.readFile ../release-attrPaths.json)).attrPaths;
-+          in
-+          lib.foldl' (
-+            acc: path:
-+            if lib.hasAttrByPath (lib.splitString "." path) pkgs then
-+              lib.recursiveUpdate acc (lib.setAttrByPath (lib.splitString "." path) platforms)
-+            else
-+              acc
-+          ) { } attrPaths;
-+      };
++  src = fetchFromGitHub {
++    owner = "ROCm";
++    repo = "rocm-systems";
++    tag = "therock-${finalAttrs.version}";
++    sparseCheckout = [ "projects/hipfile" ];
++    hash = "sha256-huhoP2J2qw/y6xdhlcLF3kH7CO2cjL5FEJXAmVucANY=";
++  };
++  sourceRoot = "${finalAttrs.src.name}/projects/hipfile";
 +
-+      rocm-tests = self.callPackage ../rocm-tests {
-+        rocmPackages = self;
-+      };
-+    }
-+    // lib.optionalAttrs config.allowAliases {
-+      rocmlir = throw ''
-+        'rocmlir' (ROCm/rocMLIR) has no ROCm 10 release. MIGraphX uses
-+        'rocmlir-triton', the fork it pins.
-+      ''; # Added 2026-10-17
-+      rocmlir-rock = throw "'rocmlir-rock' has been replaced by 'rocmlir-triton'"; # Added 2026-10-17
++  # The unwrapped clang++ ignores NIX_CFLAGS_COMPILE, and hipFile links
++  # libmount with a bare find_library and no include directory.
++  env.CXXFLAGS = "-isystem ${lib.getDev util-linux}/include";
 +
-+      rocm-bandwidth-test = throw ''
-+        'rocm-bandwidth-test' has been removed as it is no longer maintained upstream.
-+      ''; # Added 2026-10-14
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    clr
++  ];
 +
-+      rpp-opencl = throw ''
-+        'rpp-opencl' has been removed as it has been broken for a year and has no consuming packages.
-+        Use 'rpp' or 'rpp-cpu' instead.
-+      ''; # Added 2026-03-08
++  buildInputs = [
++    clr
++    rocm-runtime
++    rocprofiler-register
++    # libmount, for mount-point detection
++    util-linux
++  ];
 +
-+      rocmPath = throw ''
-+        'rocm-path' has been removed. If a ROCM_PATH value is required in nixpkgs please
-+        construct one with the minimal set of required deps.
-+        For convenience use outside of nixpkgs consider one of the entries in
-+        'rocmPackages.meta'.
-+      ''; # Added 2025-09-30
++  cmakeFlags = [
++    # Without ROCM_PATH, the build reads /opt/rocm/core-10.1/.info/version.
++    (lib.cmakeFeature "ROCM_PATH" "${clr}")
++    (lib.cmakeFeature "ROCM_VERSION" "10.1.0")
++    (lib.cmakeFeature "CMAKE_HIP_COMPILER" "amdclang++")
++    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" "${clr}")
++    # backend/memcpy-kernel.hip is device code.
++    (lib.cmakeFeature "CMAKE_HIP_ARCHITECTURES" (lib.concatStringsSep ";" gpuTargets))
++    (lib.cmakeBool "BUILD_TESTING" false)
++    (lib.cmakeBool "AIS_INSTALL_EXAMPLES" false)
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++  ];
 +
-+      rocm-merged-llvm = throw ''
-+        'rocm-merged-llvm' has been removed.
-+        For 'libllvm' or 'libclang' use 'rocmPackages.llvm.libllvm/clang'.
-+        For a ROCm compiler toolchain use 'rocmPackages.rocm-toolchain'.
-+        If a package uses '$<TARGET_FILE:clang>' in CMake from 'libclang'
-+        it may be necessary to convince it to use 'rocm-toolchain' instead.
-+        'rocm-merged-llvm' avoided this at the cost of significantly bloating closure
-+        size.
-+      ''; # Added 2025-09-30
++  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
 +
-+      hsa-amd-aqlprofile-bin = lib.warn ''
-+        'hsa-amd-aqlprofile-bin' has been replaced by 'aqlprofile'.
-+      '' self.aqlprofile; # Added 2025-08-27
-+
-+      triton = throw ''
-+        'rocmPackages.triton' has been removed. Please use python3Packages.triton
-+      ''; # Added 2025-08-24
-+
-+      rocm-thunk = throw ''
-+        'rocm-thunk' has been removed. It's now part of the ROCm runtime.
-+      ''; # Added 2025-3-16
-+
-+      clang-ocl = throw ''
-+        'clang-ocl' has been deprecated upstream. Use ROCm's clang directly.
-+      ''; # Added 2025-3-16
-+
-+      miopengemm = throw ''
-+        'miopengemm' has been deprecated.
-+      ''; # Added 2024-3-3
-+
-+      miopen-opencl = throw ''
-+        'miopen-opencl' has been deprecated.
-+      ''; # Added 2024-3-3
-+
-+      mivisionx-opencl = throw ''
-+        'mivisionx-opencl' has been deprecated.
-+        Other versions of mivisionx are still available.
-+      ''; # Added 2024-3-24
-     }
-   );
-   scopeForArches =
++  meta = {
++    description = "Direct-to-GPU file I/O for ROCm, the counterpart of cuFile";
++    homepage = "https://github.com/ROCm/rocm-systems/tree/develop/projects/hipfile";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.rocm ];
++    platforms = lib.platforms.linux;
++  };
++})
