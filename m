@@ -1,50 +1,53 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/61] rocmPackages_10.rocminfo: init at 10.1
+Subject: [PATCH 10/65] rocmPackages_10.rocprofiler-register: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:07 +0000
-Message-ID: <579524.patch.8f99c38ef13b@nixpkgs.nixlore.dev>
-In-Reply-To: <579524@nixpkgs.nixlore.dev>
-References: <579524@nixpkgs.nixlore.dev>
+Message-ID: <579525.patch.21a2bd5090b5@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/8f99c38ef13b2d2c24838892cc3d92ee269ff807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/21a2bd5090b5e2c612a5e5e5dacedb5338833e92
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocminfo copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.rocprofiler-register copy from the previous
+commit to ROCm 10.1 and add it to the rocmPackages_10 scope.
+
+From the mass bump:
+- rocprofiler-register: drop 3 fetchpatches now upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix          | 2 ++
- pkgs/development/rocm-modules/10/rocminfo/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  3 ++
+ .../10/rocprofiler-register/default.nix       | 29 ++-----------------
+ 2 files changed, 6 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 16120eabf283..834bdb6efef8 100644
+index 0b51f8101a9f..037a55b1cb30 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -49,6 +49,8 @@ let
- 
-       rocm-comgr = self.callPackage ./rocm-comgr { };
- 
-+      rocminfo = self.callPackage ./rocminfo { stdenv = origStdenv; };
-+
+@@ -46,6 +46,9 @@ let
        rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
  
        hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
-diff --git a/pkgs/development/rocm-modules/10/rocminfo/default.nix b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-index 1cfbe4ddc9b7..2da6d54f403d 100644
---- a/pkgs/development/rocm-modules/10/rocminfo/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-@@ -12,18 +12,18 @@
- }:
++      rocprofiler-register = self.callPackage ./rocprofiler-register {
++        inherit (llvm) clang;
++      };
+     }
+   );
+ in
+diff --git a/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
+index 710985790d70..7effd89bd26f 100644
+--- a/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
++++ b/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
+@@ -17,43 +17,20 @@
  
  stdenv.mkDerivation (finalAttrs: {
+   pname = "rocprofiler-register";
 -  version = "7.2.4";
 +  version = "10.1";
-   pname = "rocminfo";
  
    src = fetchFromGitHub {
      owner = "ROCm";
@@ -52,11 +55,37 @@ index 1cfbe4ddc9b7..2da6d54f403d 100644
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocminfo"
+       "projects/rocprofiler-register"
        "shared"
      ];
--    hash = "sha256-0esRBEXVibC2uzyonpc0ABNNHQ2NAWZrBmmg6p1zP0c=";
-+    hash = "sha256-oK9fUtHb2qvFTpQ/9KE6LfiopDUvoreApZtsDb9aGvA=";
+-    hash = "sha256-XhxED3LHIjxBcSVyyEC3pgg0fyKyfKtHkF7umExSboM=";
++    hash = "sha256-/y+ZerbaSKyHfEttomNtmF5zccnpqsQFNw/5gjGBuyA=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocminfo";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocprofiler-register";
  
+-  patches = [
+-    (fetchpatch {
+-      # [rocprofiler-sdk][rocprofiler-register] add CPackComponent
+-      url = "https://github.com/ROCm/rocm-systems/commit/ef7253365c420ca486f074b9e9119a222e30fea0.patch";
+-      hash = "sha256-dwqvZ4AaTcOk2mSnxgHp/NbhjlD8W6KVz1H5ZF4i/Tw=";
+-      relative = "projects/rocprofiler-register";
+-    })
+-    (fetchpatch {
+-      # [rocprofiler-register] Fix compilation with system fmt/glog
+-      url = "https://github.com/ROCm/rocm-systems/commit/c8ad2522083c6e00539ce5c1c22df766c20084fb.patch";
+-      hash = "sha256-VloRKV6kUzIfIInltx/bV1EM0FUfeQZrVAx6qgdsLyg=";
+-      relative = "projects/rocprofiler-register";
+-    })
+-    (fetchpatch {
+-      # fix(rocprofiler-sdk): include fmt/format.h instead of fmt/core.h for fmt::format
+-      # fmt 12.2.0 changes the meaning of fmt/core.h so it no longer includes
+-      # fmt::format, so this upstream commit switches to the correct header.
+-      url = "https://github.com/ROCm/rocm-systems/commit/e2f588592ecfb0653ed5b3078753186325adf70a.patch";
+-      hash = "sha256-ip/s7tmUptcXMen3fyQJYKiZKwoe3SH0XqTVb0YBA7k=";
+-      relative = "projects/rocprofiler-register";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     clang
