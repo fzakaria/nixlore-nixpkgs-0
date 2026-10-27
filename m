@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.63.1 -> 0.64.3
-Date: Tue, 27 Oct 2026 06:53:46 +0000
-Message-ID: <579398.c6435722709@nixpkgs.nixlore.dev>
-In-Reply-To: <579398@nixpkgs.nixlore.dev>
-References: <579398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-mcp: 0.9.2 -> 0.10.0
+Date: Tue, 27 Oct 2026 06:54:46 +0000
+Message-ID: <579532.c6435736541@nixpkgs.nixlore.dev>
+In-Reply-To: <579532@nixpkgs.nixlore.dev>
+References: <579532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579398#issuecomment-6435722709
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579532#issuecomment-6435736541
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DimitarNestorov wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: DimitarNestorov is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 579532`
+Commit: [`baf39d419362c8bca3530a941a8e9663fee4cf81`](https://github.com/NixOS/nixpkgs/commit/baf39d419362c8bca3530a941a8e9663fee4cf81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf39d419362c8bca3530a941a8e9663fee4cf81..pull/579532/head))
+Merge: [`41fe29c8013f840695438b75163235f1ba3814f7`](https://github.com/NixOS/nixpkgs/commit/41fe29c8013f840695438b75163235f1ba3814f7)
+
+Triggered by @drupol (252042)
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/40463484734/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- thunderbird-mcp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- thunderbird-mcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- thunderbird-mcp
