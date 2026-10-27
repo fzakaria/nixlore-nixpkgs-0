@@ -1,103 +1,64 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/59] rocmPackages_10.half: init at 10.1
+Subject: [PATCH 17/61] rocmPackages_10.roctracer: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:11 +0000
-Message-ID: <579523.patch.3997baabe147@nixpkgs.nixlore.dev>
-In-Reply-To: <579523@nixpkgs.nixlore.dev>
-References: <579523@nixpkgs.nixlore.dev>
+Message-ID: <579524.patch.609ecd02b330@nixpkgs.nixlore.dev>
+In-Reply-To: <579524@nixpkgs.nixlore.dev>
+References: <579524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579523/commits/3997baabe1477a6e82a566f5fdef67058e2ccbea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/609ecd02b3306d69a5955f65c1b3cb14ba2c3350
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.half copy from the previous commit to ROCm 10.1
-and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.roctracer copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  | 29 +++++++++++++++++++
- .../rocm-modules/10/half/default.nix          |  4 +--
- 2 files changed, 31 insertions(+), 2 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix           | 2 ++
+ pkgs/development/rocm-modules/10/roctracer/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 3356c1c61fdf..fc71188cf36b 100644
+index 63fd18ac140c..f8da269205ae 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  config,
-   callPackage,
-   newScope,
-   python3Packages,
-+  openmpi,
-   stdenv,
- }:
- 
-@@ -13,6 +15,7 @@ let
-       inherit (self) llvm;
-       origStdenv = stdenv;
-       pyPackages = python3Packages;
-+      openmpi-orig = openmpi;
-       rocmClangStdenv = llvm.rocmClangStdenv;
-     in
-     {
-@@ -72,11 +75,37 @@ let
-       hipify = self.callPackage ./hipify {
-         stdenv = origStdenv;
-       };
-+
-+      # hsakmt was merged into rocm-runtime
-+      hsakmt = self.rocm-runtime;
+@@ -68,6 +68,8 @@ let
        rocprofiler-register = self.callPackage ./rocprofiler-register {
          inherit (llvm) clang;
        };
- 
-       roctracer = self.callPackage ./roctracer { };
 +
-+      half = self.callPackage ./half { };
-+
-+      # Even if config.rocmSupport is false we need rocmSupport true
-+      # version of ucc/ucx in openmpi in this package set
-+      openmpi = openmpi-orig.override (
-+        prev:
-+        let
-+          ucx = prev.ucx.override {
-+            enableCuda = false;
-+            enableRocm = true;
-+            rocmPackages = self;
-+          };
-+        in
-+        {
-+          inherit ucx;
-+          ucc = prev.ucc.override {
-+            enableCuda = false;
-+            inherit ucx;
-+          };
-+        }
-+      );
-+      mpi = self.openmpi;
++      roctracer = self.callPackage ./roctracer { };
      }
    );
-   scopeForArches =
-diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
-index 8541b82d596f..ae57c10d2cae 100644
---- a/pkgs/development/rocm-modules/10/half/default.nix
-+++ b/pkgs/development/rocm-modules/10/half/default.nix
-@@ -9,12 +9,12 @@
+ in
+diff --git a/pkgs/development/rocm-modules/10/roctracer/default.nix b/pkgs/development/rocm-modules/10/roctracer/default.nix
+index 6cc979eb3648..0fd5b25342c3 100644
+--- a/pkgs/development/rocm-modules/10/roctracer/default.nix
++++ b/pkgs/development/rocm-modules/10/roctracer/default.nix
+@@ -19,7 +19,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "half";
+   pname = "roctracer";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -34,12 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "half";
+     repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
-     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
+     sparseCheckout = [
+       "projects/roctracer"
+       "shared"
+     ];
+-    hash = "sha256-Ps9b/MMdxXthGV96ZDg0kZGPdmn7Sy5if1a/Fjx2fEE=";
++    hash = "sha256-1pXWl8yUlfw5C3PFhrLxXPwHxscu1+AHx+lEqhl59vk=";
    };
+   sourceRoot = "${finalAttrs.src.name}/projects/roctracer";
  
