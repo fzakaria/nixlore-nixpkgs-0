@@ -1,19 +1,54 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: fix bundled executable interpreters and library paths
-Date: Tue, 27 Oct 2026 14:11:34 +0000
-Message-ID: <579669.r5668435635@nixpkgs.nixlore.dev>
-In-Reply-To: <579669@nixpkgs.nixlore.dev>
-References: <579669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove runtime packages from deps.json
+Date: Tue, 27 Oct 2026 14:11:53 +0000
+Message-ID: <579658.c6444231842@nixpkgs.nixlore.dev>
+In-Reply-To: <579658@nixpkgs.nixlore.dev>
+References: <579658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579669#pullrequestreview-5668435635
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579658#issuecomment-6444231842
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-*` or `master`) instead.
+Command: `nixpkgs-review pr 579658`
+Commit: [`b2443c26d9bd5787532fafc897741e02e66a0fc4`](https://github.com/NixOS/nixpkgs/commit/b2443c26d9bd5787532fafc897741e02e66a0fc4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2443c26d9bd5787532fafc897741e02e66a0fc4..pull/579658/head))
+Merge: [`f0b049f8352f07e50e635514db06ab764d74086d`](https://github.com/NixOS/nixpkgs/commit/f0b049f8352f07e50e635514db06ab764d74086d)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/40515168081/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- duplicati
+- uvtools
+- renode-unstable
+- renode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- renode-unstable
+- renode
+- duplicati
+- uvtools
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- duplicati
