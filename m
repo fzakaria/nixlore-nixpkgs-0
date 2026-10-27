@@ -1,53 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysmhi: use finalAttrs
-Date: Tue, 27 Oct 2026 18:19:36 +0000
-Message-ID: <579743.patch.2808d78d1638@nixpkgs.nixlore.dev>
-In-Reply-To: <579743@nixpkgs.nixlore.dev>
-References: <579743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.142.0 -> 1.143.1
+Date: Tue, 27 Oct 2026 18:22:07 +0000
+Message-ID: <579744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579743/commits/2808d78d1638e3ab5df4ba556f4d118367f4fe5b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579744
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysmhi/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Updates Visual Studio Code from 1.142.0 to 1.143.1.
 
-diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
-index 948d78c8ae02..720c4ce0c356 100644
---- a/pkgs/development/python-modules/pysmhi/default.nix
-+++ b/pkgs/development/python-modules/pysmhi/default.nix
-@@ -13,7 +13,7 @@
-   syrupy,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pysmhi";
-   version = "2.1.0";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "gjohansson-ST";
-     repo = "pysmhi";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-QGpheSXmYWLgrIYg98qBgR2R6pFCH1eB0HQPK1T3/qo=";
-   };
- 
-@@ -49,10 +49,10 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
--    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${src.tag}";
-+    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${finalAttrs.src.tag}";
-     description = "Retrieve open data from SMHI api";
-     homepage = "https://github.com/gjohansson-ST/pysmhi";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+This updates the upstream release version, platform-specific source hashes, and VS Code server revision and hash using the existing Nixpkgs update script.
+
+Changelog: https://code.visualstudio.com/updates/v1_143
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579744
+base-commit: d80ba2f1408115a14b3cffae3c399bbe1d7d9c9e
