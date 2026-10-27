@@ -1,46 +1,48 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] julia_111{, -bin}: mark as insecure
-Date: Tue, 27 Oct 2026 07:41:27 +0000
-Message-ID: <579571.patch.67ac49d47bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] julia_112{, -bin}: warn about upcoming removal
+Date: Tue, 27 Oct 2026 07:41:28 +0000
+Message-ID: <579571.patch.520bf5609706@nixpkgs.nixlore.dev>
 In-Reply-To: <579571@nixpkgs.nixlore.dev>
 References: <579571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579571/commits/67ac49d47bc08f56808d739df3773985d7d279e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579571/commits/520bf5609706ec3c9fab2fd824a12b568d923e2a
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Julia 1.11 is end-of-life and vendors outdated security dependencies
-(MbedTLS 2.28.6 and curl 8.6.0).
+Julia 1.12 has been superseded by 1.13 and receives infrequent updates.
+Warn about its upcoming removal via meta.problems.removal.
 
 Assisted-by: Antigravity (Gemini 3.8 Flash)
 ---
- pkgs/development/compilers/julia/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/julia/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 8f1ea7d741cc..adc7304135ad 100644
+index adc7304135ad..9fbcb4b90048 100644
 --- a/pkgs/development/compilers/julia/default.nix
 +++ b/pkgs/development/compilers/julia/default.nix
-@@ -34,6 +34,9 @@ in
-   julia_111-bin = wrapJulia (
+@@ -47,6 +47,10 @@ in
+   julia_112-bin = wrapJulia (
      callPackage (import ./generic-bin.nix {
-       version = "1.11.9";
-+      knownVulnerabilities = [
-+        "Julia 1.11 is end-of-life and vendors outdated security dependencies (MbedTLS 2.28.6, curl 8.6.0). See https://julialang.org/downloads/."
-+      ];
+       version = "1.12.7";
++      extraMeta.problems.removal = {
++        message = "Julia 1.12 has been superseded by 1.13 and receives infrequent updates. See https://julialang.org/downloads/.";
++        urls = [ "https://julialang.org/downloads/" ];
++      };
        sha256 = {
-         x86_64-linux = "0dfy4wlrz6jbs7kd9r0bjk9d6sqgf4fakrxrnzwfl1bsdlsn6qxk";
-         aarch64-linux = "0gk2zxkwz2yyg3im23jpgaxzixchyywm19nbh51szmniah31y1x2";
-@@ -94,6 +97,9 @@ in
+         x86_64-linux = "1s39x8l6rgp6jw3b4bj3phaszm5h77g7rrhd4lslililcrvrwzjf";
+         aarch64-linux = "1whyfcdf7bncz2n1ixxzf3h30slildgfx8a06a401wy74jsw0hwj";
+@@ -120,6 +124,10 @@ in
        (import ./generic.nix {
-         version = "1.11.9";
-         hash = "sha256-SX5jIfJfxQQfP2P5sCGtglFn+GZlOIyHgnQ3qrr8GSI=";
-+        knownVulnerabilities = [
-+          "Julia 1.11 is end-of-life and vendors outdated security dependencies (MbedTLS 2.28.6, curl 8.6.0). See https://julialang.org/downloads/."
-+        ];
+         version = "1.12.7";
+         hash = "sha256-XH2Ft3HeMYXuyp+8LmFz2Lz2109oQYYiqenEOtdSr1E=";
++        extraMeta.problems.removal = {
++          message = "Julia 1.12 has been superseded by 1.13 and receives infrequent updates. See https://julialang.org/downloads/.";
++          urls = [ "https://julialang.org/downloads/" ];
++        };
          patches = [
            # stackwalk: derive glibc longjmp pointer mangling
-           # https://github.com/JuliaLang/julia/pull/62776
+           # https://github.com/JuliaLang/julia/pull/62777
