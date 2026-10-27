@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.microsoft-kiota-serialization-form: 1.15.0 -> 1.16.0
-Date: Tue, 27 Oct 2026 00:13:09 +0000
-Message-ID: <579451.patch.b45b50a94884@nixpkgs.nixlore.dev>
-In-Reply-To: <579451@nixpkgs.nixlore.dev>
-References: <579451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipses.plugins.spotbugs: 3.1.11 -> 4.10.5
+Date: Tue, 27 Oct 2026 00:13:11 +0000
+Message-ID: <579452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579451/commits/b45b50a94884c8a5cc50065f90c35cc392dfae5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579452
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-serialization-form/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+bump eclipses.plugins.spotbugs to 3.1.11
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-index 0c750f5e07de..f46a5c83436c 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "microsoft-kiota-serialization-form";
--  version = "1.15.0";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-form-v${finalAttrs.version}";
--    hash = "sha256-QyOcSVPWqhPTqvpurzHXiIlU59SP8s1+lpi06aDZjP8=";
-+    hash = "sha256-RE+jgBNRsR96RSkeJhtKAiIfNowSmCPRlA+EZcBnuac=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/serialization/form/";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579452
+base-commit: 676546b2872c15438fd367fc7bd497a1f31c7367
