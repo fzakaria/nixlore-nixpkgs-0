@@ -1,879 +1,182 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/61] rocmPackages_10: copy rocPRIM, rocRAND, rocFFT from rocmPackages
+Subject: [PATCH 30/65] rocmPackages_10.rccl: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:27 +0000
-Message-ID: <579524.patch.21794b2355d2@nixpkgs.nixlore.dev>
-In-Reply-To: <579524@nixpkgs.nixlore.dev>
-References: <579524@nixpkgs.nixlore.dev>
+Message-ID: <579525.patch.3cc455cdf06b@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/21794b2355d210e9efc7a10b0382991508bfff1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/3cc455cdf06b25b9b297d9aa35df477ae9e49441
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
-rocprim, rocthrust, hipcub, rocrand, hiprand, rocfft, hipfft, not yet
-part of the rocmPackages_10 scope. The following commits update each one
-to ROCm 10.1, so their diffs read against 7.2.4.
+Update the rocmPackages.rccl copy from the previous commit to ROCm 10.1
+and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.rccl: monorepo source, rocm_smi -> amd_smi, drop
+mscclpp":
+
+rccl moved into the rocm-systems monorepo in ROCm 10. Switch to the
+sparse-checkout source and adapt:
+- rocm_smi -> amd_smi (CMakeLists find_package(amd_smi) gated on
+  ROCM_VERSION >= 71100; SMI is dlopen'd at runtime).
+- Drop fix_hw_reg_hw_id_gt_gfx10.patch: its __trace_hwreg() target was
+  removed when collTrace was restructured; the other hunk only touches
+  tools/JitterBench (not built by default).
+- Drop the MSCCLPP integration (ENABLE_MSCCLPP / MSCCLPP_ROOT): upstream
+  removed it from CMakeLists, so the separate mscclpp input is gone.
+
+Revised during the split review:
+
+Drop -DENABLE_MSCCL_KERNEL; 10.x no longer has the option.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/10/hipcub/default.nix        | 100 +++++++++++
- .../rocm-modules/10/hipfft/default.nix        | 121 +++++++++++++
- .../rocm-modules/10/hiprand/default.nix       |  78 ++++++++
- .../rocm-modules/10/rocfft/default.nix        | 170 ++++++++++++++++++
- .../10/rocfft/log-every-n-aot-jobs.patch      |  35 ++++
- .../rocm-modules/10/rocprim/default.nix       |  97 ++++++++++
- .../rocm-modules/10/rocrand/default.nix       |  98 ++++++++++
- .../rocm-modules/10/rocthrust/default.nix     |  93 ++++++++++
- 8 files changed, 792 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/hipcub/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hiprand/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprim/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocrand/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocthrust/default.nix
+ pkgs/development/rocm-modules/10/default.nix  |  2 ++
+ .../rocm-modules/10/rccl/default.nix          | 29 +++++++---------
+ .../10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch   | 33 -------------------
+ 3 files changed, 14 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
 
-diff --git a/pkgs/development/rocm-modules/10/hipcub/default.nix b/pkgs/development/rocm-modules/10/hipcub/default.nix
-new file mode 100644
-index 000000000000..a775d81509a1
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipcub/default.nix
-@@ -0,0 +1,100 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocprim,
-+  clr,
-+  gtest,
-+  gbenchmark,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 9f2264f660ab..c129e332e4ee 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -104,6 +104,8 @@ let
+ 
+       mscclpp = self.callPackage ../mscclpp { };
+ 
++      rccl = self.callPackage ./rccl { };
 +
-+# CUB can also be used as a backend instead of rocPRIM.
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipcub";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
+       half = self.callPackage ./half { };
+ 
+       # Even if config.rocmSupport is false we need rocmSupport true
+diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
+index 1dbcd0c84945..2269b178b928 100644
+--- a/pkgs/development/rocm-modules/10/rccl/default.nix
++++ b/pkgs/development/rocm-modules/10/rccl/default.nix
+@@ -5,11 +5,10 @@
+   rocmUpdateScript,
+   cmake,
+   rocm-cmake,
+-  rocm-smi,
++  amdsmi,
+   rocm-core,
+   pkg-config,
+   clr,
+-  mscclpp,
+   perl,
+   hipify,
+   python3,
+@@ -40,7 +39,7 @@ in
+ # infiniband ib_peer_mem support isn't in the mainline kernel but is carried by some distros
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rccl${clr.gpuArchSuffix}";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   outputs = [
+     "out"
+@@ -51,15 +50,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./rccl-test-missing-iomanip.diff
+-    ./fix_hw_reg_hw_id_gt_gfx10.patch
+   ];
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+-    repo = "rccl";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-A1IQYIDWqu3JLiPQ70G52s1/0ZweQxFlgMUH81qJWmU=";
++    repo = "rocm-systems";
++    tag = "therock-${finalAttrs.version}";
 +    sparseCheckout = [
-+      "projects/hipcub"
++      "projects/rccl"
 +      "shared"
 +    ];
-+    hash = "sha256-geO6LS1osKAlmVRtiZ6keqFHsJccyB7pRZdWPEkue2M=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipcub";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs = [
-+    rocprim
-+  ]
-+  ++ lib.optionals buildTests [
-+    gtest
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    gbenchmark
-+  ];
-+
-+  cmakeFlags = [
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_BENCHMARK=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/test_* $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/benchmark_* $benchmark/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Thin wrapper library on top of rocPRIM or CUB";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipcub";
-+    license = lib.licenses.bsd3;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hipfft/default.nix b/pkgs/development/rocm-modules/10/hipfft/default.nix
-new file mode 100644
-index 000000000000..62c98375d029
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipfft/default.nix
-@@ -0,0 +1,121 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  rocfft,
-+  gtest,
-+  boost,
-+  fftw,
-+  fftwFloat,
-+  openmp,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+# Can also use cuFFT
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipfft";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/hipfft"
-+      "shared"
-+    ];
-+    fetchSubmodules = true;
-+    hash = "sha256-EtxZuxBPx6trTN9iC7uri2+UR0Eolp919Ry4U1PEqNA=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipfft";
-+
-+  nativeBuildInputs = [
-+    clr
-+    cmake
-+    rocm-cmake
-+  ];
-+
-+  buildInputs = [
-+    rocfft
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks || buildSamples) [
-+    gtest
-+    boost
-+    fftw
-+    fftwFloat
-+    openmp
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_C_COMPILER=hipcc"
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    "-DCMAKE_MODULE_PATH=${clr}/lib/cmake/hip"
-+    "-DHIP_ROOT_DIR=${clr}"
-+    "-DHIP_PATH=${clr}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_RIDER=ON"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "-DBUILD_CLIENTS_SAMPLES=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/hipfft-test $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/hipfft-rider $benchmark/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv clients/staging/hipfft_* $sample/bin
-+      patchelf $sample/bin/hipfft_* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "FFT marshalling library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipfft";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hiprand/default.nix b/pkgs/development/rocm-modules/10/hiprand/default.nix
-new file mode 100644
-index 000000000000..5e0fd0812ada
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hiprand/default.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  rocrand,
-+  gtest,
-+  buildTests ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hiprand";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/hiprand"
-+      "shared"
-+    ];
-+    hash = "sha256-bjcwjN1dNukhoDAbiSpATlK6dtAwM8bOJTe3IjhdwwY=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hiprand";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs = [ rocrand ] ++ (lib.optionals buildTests [ gtest ]);
-+
-+  cmakeFlags = [
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ];
-+
-+  postInstall = lib.optionalString buildTests ''
-+    mkdir -p $test/bin
-+    mv $out/bin/test_* $test/bin
-+    rm -r $out/bin/hipRAND
-+    # Fail if bin/ isn't actually empty
-+    rmdir $out/bin
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "HIP wrapper for rocRAND and cuRAND";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hiprand";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocfft/default.nix b/pkgs/development/rocm-modules/10/rocfft/default.nix
-new file mode 100644
-index 000000000000..c48529ac5a83
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocfft/default.nix
-@@ -0,0 +1,170 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  clr,
-+  python3,
-+  rocm-cmake,
-+  sqlite,
-+  boost,
-+  fftw,
-+  fftwFloat,
-+  gtest,
-+  openmp,
-+  rocrand,
-+  hiprand,
-+  gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocfft${clr.gpuArchSuffix}";
-+  version = "7.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocfft"
-+      "shared"
-+    ];
-+    hash = "sha256-RjWMzLX0nBA8ClweJ8YgRTn+Nzt/VUkOoSw3jMQ3IWg=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    clr
-+    python3
-+    rocm-cmake
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    hiprand
-+  ];
-+
-+  patches = [
-+    # Fixes build timeout due to no log output during rocfft_aot step
-+    ./log-every-n-aot-jobs.patch
-+  ];
-+
-+  cmakeFlags = [
-+    "-DSQLITE_USE_SYSTEM_PACKAGE=ON"
-+    "-DHIP_PLATFORM=amd"
-+    "-DBUILD_CLIENTS=OFF"
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DUSE_HIPRAND=ON"
-+    "-DROCFFT_KERNEL_CACHE_ENABLE=ON"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ];
-+
-+  passthru = {
-+    test = stdenv.mkDerivation {
-+      pname = "${finalAttrs.pname}-test";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/tests";
-+
-+      nativeBuildInputs = [
-+        cmake
-+        clr
-+        rocm-cmake
-+      ];
-+
-+      buildInputs = [
-+        boost
-+        fftw
-+        fftwFloat
-+        finalAttrs.finalPackage
-+        gtest
-+        openmp
-+        rocrand
-+        hiprand
-+      ];
-+
-+      postInstall = ''
-+        rm -r "$out/lib/fftw"
-+        rmdir "$out/lib"
-+      '';
-+    };
-+
-+    benchmark = stdenv.mkDerivation {
-+      pname = "${finalAttrs.pname}-benchmark";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/rider";
-+
-+      nativeBuildInputs = [
-+        cmake
-+        clr
-+        rocm-cmake
-+      ];
-+
-+      buildInputs = [
-+        boost
-+        finalAttrs.finalPackage
-+        openmp
-+        (python3.withPackages (
-+          ps: with ps; [
-+            pandas
-+            scipy
-+          ]
-+        ))
-+        rocrand
-+      ];
-+
-+      postInstall = ''
-+        cp -a ../../../scripts/perf "$out/bin"
-+      '';
-+    };
-+
-+    samples = stdenv.mkDerivation {
-+      pname = "${finalAttrs.pname}-samples";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/samples";
-+
-+      nativeBuildInputs = [
-+        cmake
-+        clr
-+        rocm-cmake
-+      ];
-+
-+      buildInputs = [
-+        boost
-+        finalAttrs.finalPackage
-+        openmp
-+        rocrand
-+      ];
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir "$out"
-+        cp -a bin "$out"
-+        runHook postInstall
-+      '';
-+    };
-+
-+    updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  };
-+
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  meta = {
-+    description = "FFT implementation for ROCm";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocfft";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-new file mode 100644
-index 000000000000..266f495d3e7c
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-@@ -0,0 +1,35 @@
-+diff --git a/library/src/rocfft_aot_helper.cpp b/library/src/rocfft_aot_helper.cpp
-+index f0a889f4..452eb37f 100644
-+--- a/library/src/rocfft_aot_helper.cpp
-++++ b/library/src/rocfft_aot_helper.cpp
-+@@ -771,26 +771,22 @@ int main(int argc, char** argv)
-+     for(size_t i = 0; i < NUM_THREADS; ++i)
-+     {
-+         threads.emplace_back([&queue, &gpu_archs]() {
-++            int compile_count = 0;
-+             while(true)
-+             {
-+                 auto item = queue.pop();
-+                 if(item.kernel_name.empty())
-+                     break;
-+ 
-++                if(++compile_count % 16 == 0)
-++                    std::cerr << "rocfft_aot_helper processing " << item.kernel_name << std::endl << std::flush;
-+                 for(const auto& gpu_arch : gpu_archs)
-+                 {
-+-                    if(item.sol_arch_name.empty())
-++                    if(item.sol_arch_name.empty() || gpu_arch.find(item.sol_arch_name) != std::string::npos)
-+                     {
-+                         RTCCache::cached_compile(
-+                             item.kernel_name, gpu_arch, item.generate_src, generator_sum());
-+                     }
-+-                    else if(gpu_arch.find(item.sol_arch_name) != std::string::npos)
-+-                    {
-+-                        // std::cout << "arch: " << gpu_arch
-+-                        //           << ", solution-kernel: " << item.kernel_name << std::endl;
-+-                        RTCCache::cached_compile(
-+-                            item.kernel_name, gpu_arch, item.generate_src, generator_sum());
-+-                    }
-+                 }
-+             }
-+         });
-diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
-new file mode 100644
-index 000000000000..577cbfb86201
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocprim/default.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  gtest,
-+  gbenchmark,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocprim";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocprim"
-+      "shared"
-+    ];
-+    hash = "sha256-e0mZ27OXyblcnXQGv2ex/CvWx9smw6nBbHZIijj7lP8=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocprim";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs =
-+    lib.optionals buildTests [
-+      gtest
-+    ]
-+    ++ lib.optionals buildBenchmarks [
-+      gbenchmark
-+    ];
-+
-+  cmakeFlags = [
-+    "-DHIP_CXX_COMPILER=amdclang++"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_BENCHMARK=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/test_* $test/bin
-+      mv $out/bin/rocprim $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/benchmark_* $benchmark/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "ROCm parallel primitives";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocprim";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocrand/default.nix b/pkgs/development/rocm-modules/10/rocrand/default.nix
-new file mode 100644
-index 000000000000..cefff33fafd6
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocrand/default.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  gtest,
-+  gbenchmark,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocrand${clr.gpuArchSuffix}";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocrand"
-+      "shared"
-+    ];
-+    hash = "sha256-tl++h7LSEXf0jWe007+RIRwYHdB6TKPDpzipj1Emew8=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocrand";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs =
-+    lib.optionals buildTests [
-+      gtest
-+    ]
-+    ++ lib.optionals buildBenchmarks [
-+      gbenchmark
-+    ];
-+
-+  cmakeFlags = [
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_BENCHMARK=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/test_* $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/benchmark_* $benchmark/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rm -r $out/bin/rocRAND
-+      # Fail if bin/ isn't actually empty
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Generate pseudo-random and quasi-random numbers";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocrand";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocthrust/default.nix b/pkgs/development/rocm-modules/10/rocthrust/default.nix
-new file mode 100644
-index 000000000000..653498cb8565
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocthrust/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocprim,
-+  clr,
-+  gtest,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocthrust";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocthrust"
-+      "shared"
-+    ];
-+    hash = "sha256-wHEgpmBZCYtvp+OyebrRyfoFz3WQyKWfHPrdzQVL8lY=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocthrust";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    rocprim
-+    clr
-+  ];
-+
-+  buildInputs = lib.optionals buildTests [
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_BENCHMARKS=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/{test_*,*.hip} $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/benchmark_* $benchmark/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rm -rf $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "ROCm parallel algorithm library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocthrust";
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
++    hash = "sha256-OkX15/P1wQ9E8QfAOklXvxmVw700kvIyi6CwdorqNhA=";
+   };
++  sourceRoot = "${finalAttrs.src.name}/projects/rccl";
+ 
+   requiredSystemFeatures = [ "big-parallel" ]; # Very resource intensive LTO
+ 
+@@ -75,13 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    rocm-smi
++    # Headers only; RCCL dlopens amd_smi at runtime.
++    amdsmi
+     fmt
+     gtest
+     roctracer
+     rocprofiler
+     rocprofiler-register
+-    mscclpp
+   ]
+   ++ lib.optionals buildTests [
+     chrpath
+@@ -95,10 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DROCM_PATCH_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
+     "-DROCM_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
+     "-DBUILD_BFD=OFF" # Can't get it to detect bfd.h
+-    "-DENABLE_MSCCL_KERNEL=ON"
+-    # FIXME: this is still running a download because if(NOT mscclpp_nccl_FOUND) is commented out T_T
+-    "-DENABLE_MSCCLPP=OFF"
+-    #"-DMSCCLPP_ROOT=${mscclpp}"
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
+     "-DCMAKE_INSTALL_BINDIR=bin"
+@@ -121,10 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
+   env.LDFLAGS = "${san}";
+   postPatch = ''
+     patchShebangs src tools
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"' \
+-      --replace-fail 'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIR})' \
+-      'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIRS})'
+   '';
+ 
+   postInstall =
+diff --git a/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch b/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
+deleted file mode 100644
+index c69000814a8a..000000000000
+--- a/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-fix: __trace_hwreg should use HW_REG_HW_ID1 for all gfx10/11/12
+-diff --git a/src/device/common.h b/src/device/common.h
+-index c6c61021..742885f4 100644
+---- a/src/device/common.h
+-+++ b/src/device/common.h
+-@@ -26,8 +26,9 @@
+-   { __atomic_store_n((DST), (SRC), __ATOMIC_SEQ_CST); }
+- #endif
+- 
+--#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || defined(__gfx1200__) || defined(__gfx1201__)
+--#define __trace_hwreg()
+-+#if defined(__GFX10__) || defined(__GFX11__) || defined(__GFX12__)
+-+#define __trace_hwreg() \
+-+  asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID1)" : "=s" (collTrace->data_0));
+- #else
+- #define __trace_hwreg() \
+-   asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID)" : "=s" (collTrace->data_0));
+-diff --git a/tools/JitterBench/Common.hpp b/tools/JitterBench/Common.hpp
+-index bad12a1b..b59856a8 100644
+---- a/tools/JitterBench/Common.hpp
+-+++ b/tools/JitterBench/Common.hpp
+-@@ -43,9 +43,9 @@ THE SOFTWARE.
+- #endif
+- 
+- // Macro for collecting HW_REG_HW_ID
+--#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || defined(__NVCC__)
+-+#if defined(__GFX10__) || defined(__GFX11__) || defined(__GFX12__)
+- #define GetHwId(val) \
+--  val = 0
+-+  asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID1)" : "=s" (val));
+- #else
+- #define GetHwId(val) \
+-   asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID)" : "=s" (val));
