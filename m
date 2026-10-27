@@ -1,44 +1,59 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/78] ollama: use the rocm_v7_2 backend with ROCm 10
-Date: Tue, 27 Oct 2026 04:27:21 +0000
-Message-ID: <579527.patch.ffd85764c31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/78] nixos/doc/manual/release-notes: note ROCm 10.1 update
+Date: Tue, 27 Oct 2026 04:27:22 +0000
+Message-ID: <579527.patch.c404e5cb5482@nixpkgs.nixlore.dev>
 In-Reply-To: <579527@nixpkgs.nixlore.dev>
 References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/ffd85764c31f86e3fdfca9f7d2f20fcf77a60db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/c404e5cb5482ebe5fc170f68ed74d3077f45f521
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmake/local.cmake only knows the rocm_v7_1 and rocm_v7_2 backend labels,
-so deriving the label from the ROCm version fails with "Unknown ROCm
-backend" on ROCm 10. The label only selects ollama's build preset; the
-runner links the ROCm in buildInputs.
+Describe the ROCm 7.2.4 -> 10.1 update: ABI/API breaks, LLVM 24, rocmlir
+replaced by rocmlir-triton, the new hipfile package that torch 2.14
+requires, dropped gfx900/gfx906 support in composable_kernel and
+MIOpen's CK solvers, and the disabled hipconv backend.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ol/ollama/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../manual/release-notes/rl-2705.section.md   | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 2b33e30d15d7..f93a7fae6f00 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -259,13 +259,12 @@ goBuild (finalAttrs: {
-       # ship without `libggml-cuda.so` and fall back to CPU at runtime.
-       # The accepted values map to cmake/local.cmake's elseif chain
-       # (cuda_v12 / cuda_v13 / rocm_v7_1 / rocm_v7_2 / vulkan / cuda_jetpack*).
--      rocmMajorVersion = lib.versions.major rocmPackages.clr.version;
--      rocmMinorVersion = lib.versions.minor rocmPackages.clr.version;
-       llamaBackend =
-         if enableCuda then
-           "cuda_v${cudaMajorVersion}"
-         else if enableRocm then
--          "rocm_v${rocmMajorVersion}_${rocmMinorVersion}"
-+          # TODO: switch to a ROCm 10 backend once ollama has one.
-+          "rocm_v7_2"
-         else if enableVulkan then
-           "vulkan"
-         else
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index ca52eaea202c..8e8c1db510db 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -23,3 +23,30 @@
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ - `rocmPackages.rocm-bandwidth-test` has been removed; upstream retired it.
++
++- `rocmPackages` has been updated from ROCm 7.2.4 to ROCm 10.1. AMD skipped
++  the 8.x and 9.x series. ROCm 10 breaks ABI and API:
++  `amdsmi` moves to the 27.0.0 ABI (`libamd_smi.so.27`, several clock/throttle
++  APIs removed), `rocsparse` drops `rocsparse_indextype_u16`, `hipcub` removes
++  its deprecated iterators and operators, and `miopen` drops its OpenCL backend.
++  Update out-of-tree packages that compile against `rocmPackages` for these
++  changes. The ROCm LLVM toolchain is now LLVM 24.
++
++  `rocmPackages.rocmlir` has been removed: `ROCm/rocMLIR` has no ROCm 10
++  release. MIGraphX uses `rocmPackages.rocmlir-triton`, the fork that
++  AMDMIGraphX 10.1 pins. MIOpen 10.1 is built without MLIR, following
++  upstream's new default.
++
++  `rocmPackages.hipfile` is new: hipFile, ROCm's direct-to-GPU file I/O
++  library (the counterpart of cuFile). PyTorch 2.14 requires it with ROCm 7.14
++  and later, so `torch` with `rocmSupport` now builds against it.
++
++  `composable_kernel`, the `miopen` CK solvers, and `vllm` no longer support
++  `gfx900`/`gfx906` (Vega / MI25 / MI50 / Radeon VII) on ROCm 10.
++  `rocblas`/`hipblas`-only consumers such as `llama-cpp` and `ollama` still
++  build for those targets. To stay on ROCm 7.2.x, use the NixOS 26.11
++  stable channel.
++
++  The versioned `rocmPackages_10` attribute remains available. MIOpen's hipconv
++  backend is disabled because its cdna4 kernels fail to compile with the ROCm
++  LLVM 24 toolchain.
