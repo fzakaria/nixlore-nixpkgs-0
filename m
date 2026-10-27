@@ -1,17 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iam-policy-json-to-terraform: exclude web UI
-Date: Tue, 27 Oct 2026 20:00:04 +0000
-Message-ID: <578837.r5673482932@nixpkgs.nixlore.dev>
-In-Reply-To: <578837@nixpkgs.nixlore.dev>
-References: <578837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hoomd-blue: 6.0.0 -> 7.2.1; python3Packages.hoomd-blue: add debtquity as maintainer; python3Packages.gsd: 4.2.0 -> 5.0.1; python3Packages.gsd: add debtquity as maintainer
+Date: Tue, 27 Oct 2026 20:11:20 +0000
+Message-ID: <579046.rc4393602246@nixpkgs.nixlore.dev>
+In-Reply-To: <579046.rc4389685374@nixpkgs.nixlore.dev>
+References: <579046@nixpkgs.nixlore.dev> <579046.rc4389685374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578837#pullrequestreview-5673482932
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579046#discussion_r4393602246
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/hoomd-blue/default.nix b/pkgs/development/python-modules/hoomd-blue/default.nix
+> @@ -1,70 +1,100 @@
+> [...]
+> +    [ (lib.cmakeBool "BUILD_METAL" withMetal) ]
+> +    [ (lib.cmakeBool "BUILD_MPCD" withMpcd) ]
+> +
+> +    [ (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck) ]
+> +
+> +    [ (lib.cmakeBool "ENABLE_MPI" withMpi) ]
+> +    (lib.optional withMpi (lib.cmakeFeature "MPI_HOME" "${lib.getDev mpi}"))
+> +  ];
 
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+now it's fixed, `lib.optional` was root cause
