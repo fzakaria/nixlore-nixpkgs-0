@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimagereader-qt: 3.4.3 -> 3.4.4
-Date: Tue, 27 Oct 2026 12:03:30 +0000
-Message-ID: <578985.merged.1793102610@nixpkgs.nixlore.dev>
-In-Reply-To: <578985@nixpkgs.nixlore.dev>
-References: <578985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: fix vermin test dependency
+Date: Tue, 27 Oct 2026 12:49:38 +0000
+Message-ID: <578842.rc4388846720@nixpkgs.nixlore.dev>
+In-Reply-To: <578842.patch.d4928584882c@nixpkgs.nixlore.dev>
+References: <578842@nixpkgs.nixlore.dev> <578842.patch.d4928584882c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578985
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578842#discussion_r4388846720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2378afdae77ba463240f295e03bd4902f042672d.
+> diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
+> @@ -44,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+>    nativeCheckInputs = [
+>      pytest-mock
+>      pytestCheckHook
+> -    vermin
+> +    (toPythonModule (vermin.override { python3Packages = python.pkgs; }))
+
+Should we not add this to python-packages.nix instead?
