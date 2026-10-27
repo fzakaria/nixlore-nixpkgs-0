@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycfmodel: 2.1.3 -> 2.1.4
-Date: Tue, 27 Oct 2026 19:38:37 +0000
-Message-ID: <579765.patch.2361b655dfa8@nixpkgs.nixlore.dev>
-In-Reply-To: <579765@nixpkgs.nixlore.dev>
-References: <579765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyenphase: 4.2.0 -> 4.4.0
+Date: Tue, 27 Oct 2026 19:38:47 +0000
+Message-ID: <579766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579765/commits/2361b655dfa8dd23b5708d62f6b0d5c88a284f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579766
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Skyscanner/pycfmodel/compare/v2.1.3...v2.1.4
+Diff: https://github.com/pyenphase/pyenphase/compare/v4.2.0...v4.4.0
 
-Changelog: https://github.com/Skyscanner/pycfmodel/releases/tag/v2.1.4
+Changelog: https://github.com/pyenphase/pyenphase/blob/v4.4.0/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pycfmodel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
-index 3713811b3085..43ccceed1023 100644
---- a/pkgs/development/python-modules/pycfmodel/default.nix
-+++ b/pkgs/development/python-modules/pycfmodel/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pycfmodel";
--  version = "2.1.3";
-+  version = "2.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
-     repo = "pycfmodel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XXuTbe9+fAKP6ikeoHlA9TWMEdP3qlpWQgP7MOawE14=";
-+    hash = "sha256-zp1btMvxl+CY9CywWfYULjppgH12gYBq5sxN70dDAXw=";
-   };
- 
-   pythonRelaxDeps = [ "pydantic" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/579766
+base-commit: 7000c359b2d9172ef637418f724b1d7b1715908d
