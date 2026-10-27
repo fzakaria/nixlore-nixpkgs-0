@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.memory-allocator: 0.2.0 -> 0.2.1
-Date: Tue, 27 Oct 2026 22:05:31 +0000
-Message-ID: <579814.patch.811d1997fe6b@nixpkgs.nixlore.dev>
-In-Reply-To: <579814@nixpkgs.nixlore.dev>
-References: <579814@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Tue, 27 Oct 2026 22:06:00 +0000
+Message-ID: <579810.c6454774169@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579814/commits/811d1997fe6bae792241952b22717d99e90b5866
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6454774169
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/memory-allocator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/memory-allocator/default.nix b/pkgs/development/python-modules/memory-allocator/default.nix
-index 4b0f1628de62..f89590afb4bf 100644
---- a/pkgs/development/python-modules/memory-allocator/default.nix
-+++ b/pkgs/development/python-modules/memory-allocator/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "memory-allocator";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "memory_allocator";
--    hash = "sha256-Z108kQGduYyXRB3nPVxkiCHlroE/P1TNCYY9R0tI/iY=";
-+    hash = "sha256-jBoEMsJom1K/P1y4nz2do8+l/fTNUNGMEjh0CGGtuLw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+this also impacts `renoise`
