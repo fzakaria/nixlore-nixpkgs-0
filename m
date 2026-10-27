@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asap: 8.0.0 -> 8.0.1, drop OPNA2608 from meta.maintainers
-Date: Tue, 27 Oct 2026 12:53:47 +0000
-Message-ID: <579647.patch.f70d5ecb6c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <579647@nixpkgs.nixlore.dev>
-References: <579647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openlist: 4.2.7 -> 4.2.9
+Date: Tue, 27 Oct 2026 12:57:16 +0000
+Message-ID: <579648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579647/commits/f70d5ecb6c0ae9de17c14f1c2fe9a05e96d1b776
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OPNA2608 <opna2608@protonmail.com>
----
- pkgs/by-name/as/asap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #578644.
 
-diff --git a/pkgs/by-name/as/asap/package.nix b/pkgs/by-name/as/asap/package.nix
-index f33bae3557f3..cb8c20214b7a 100644
---- a/pkgs/by-name/as/asap/package.nix
-+++ b/pkgs/by-name/as/asap/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "asap";
--  version = "8.0.0";
-+  version = "8.0.1";
- 
-   src = fetchzip {
-     url = "mirror://sourceforge/project/asap/asap/${finalAttrs.version}/asap-${finalAttrs.version}.tar.gz";
--    hash = "sha256-lk43jknsPndQ3KIvTgJBYYG2hhVaUrq5CGyuH0qXHeo=";
-+    hash = "sha256-EPTFsRXi1wEj2v2xsex0De50dxF+IMf+u5JrUtMSoOQ=";
-   };
- 
-   outputs = [
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-       music (*.sap, *.cmc, *.mpt, *.rmt, *.tmc, ...) on modern computers and
-       mobile devices.
-     '';
--    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    maintainers = [ ];
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.all;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579648
+base-commit: 3f30131f1f44be1235b47d04cb74dab94f16788e
