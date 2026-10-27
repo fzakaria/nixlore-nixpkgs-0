@@ -1,59 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 156.0.8078.47 -> 156.0.8078.73
-Date: Tue, 27 Oct 2026 21:33:42 +0000
-Message-ID: <579800.c6454129856@nixpkgs.nixlore.dev>
-In-Reply-To: <579800@nixpkgs.nixlore.dev>
-References: <579800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] openbao: 2.6.4 -> 2.6.5
+Date: Tue, 27 Oct 2026 21:34:13 +0000
+Message-ID: <579803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579800#issuecomment-6454129856
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579803
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/openbao/openbao/releases/tag/v2.6.5
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`08d322f`](https://github.com/Defelo/nixpkgs-review-gha/commit/08d322f98af5676447217afe674f81cc5fe18627))
+## Things done
 
-Command: `nixpkgs-review pr 579800 --tests`
-Commit: [`9824afadf99a7f81cd5725190978442651211017`](https://github.com/NixOS/nixpkgs/commit/9824afadf99a7f81cd5725190978442651211017) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9824afadf99a7f81cd5725190978442651211017..pull/579800/head))
-Merge: [`71a60ebd510e4572b40cf58c2c675c34edb1e11b`](https://github.com/NixOS/nixpkgs/commit/71a60ebd510e4572b40cf58c2c675c34edb1e11b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/40586960928/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- google-chrome.tests.version
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- google-chrome.tests.version
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 test built:
-
-- google-chrome.tests.version
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+GitHub: https://github.com/NixOS/nixpkgs/pull/579803
+base-commit: 56896ee929ceca20794d25e52ec6084e859d1fe0
