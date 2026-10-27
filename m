@@ -1,37 +1,27 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "georgkrause" <georgkrause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: 0.18.2 -> 0.18.3
-Date: Tue, 27 Oct 2026 16:12:13 +0000
-Message-ID: <579692.c6447125661@nixpkgs.nixlore.dev>
-In-Reply-To: <579692@nixpkgs.nixlore.dev>
-References: <579692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tine-outliner: init at 0.8.1
+Date: Tue, 27 Oct 2026 16:15:42 +0000
+Message-ID: <579655.rc4391190823@nixpkgs.nixlore.dev>
+In-Reply-To: <579655.rc4390811211@nixpkgs.nixlore.dev>
+References: <579655@nixpkgs.nixlore.dev> <579655.rc4390811211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579692#issuecomment-6447125661
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579655#discussion_r4391190823
+X-GitHub-Login: georgkrause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ti/tine/package.nix b/pkgs/by-name/ti/tine/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  cargo-tauri,
+> +  nodejs,
+> +  npmHooks,
+> +  pkg-config,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "tine";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 579692`
-Commit: [`02554c00d265a1442d8b8f9370fe0009cd797164`](https://github.com/NixOS/nixpkgs/commit/02554c00d265a1442d8b8f9370fe0009cd797164) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02554c00d265a1442d8b8f9370fe0009cd797164..pull/579692/head))
-Merge: [`9e5bcf431a4144593fd048dba7ee94a8e495791a`](https://github.com/NixOS/nixpkgs/commit/9e5bcf431a4144593fd048dba7ee94a8e495791a)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/40538070843/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mango
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mango
+@Skyb0rg007 Thank you for bringing this up, we already discussed this, I agreed and ... forgot :D So thanks for the reminder, I will adjust the name!
