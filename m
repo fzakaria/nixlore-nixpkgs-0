@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code: 0.6.181 -> 0.6.196
-Date: Tue, 27 Oct 2026 08:11:36 +0000
-Message-ID: <564568.merged.1793088696@nixpkgs.nixlore.dev>
-In-Reply-To: <564568@nixpkgs.nixlore.dev>
-References: <564568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-vcache: 3.1.1 -> 3.2.0
+Date: Tue, 27 Oct 2026 16:15:17 +0000
+Message-ID: <565015.merged.1793117717@nixpkgs.nixlore.dev>
+In-Reply-To: <565015@nixpkgs.nixlore.dev>
+References: <565015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564568
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ebb6f83fea4d6201e97339ea7f63e62369e2cc3.
+Merged into master as 5d47d4b14b867af601a201230201b2ec7bfe4aa9.
