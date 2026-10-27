@@ -1,115 +1,64 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] rocmPackages_10.rocfft: init at 10.1
+Subject: [PATCH 35/43] rocmPackages_10.rocthrust: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:13 +0000
-Message-ID: <579518.patch.abc136950bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <579518@nixpkgs.nixlore.dev>
-References: <579518@nixpkgs.nixlore.dev>
+Message-ID: <579519.patch.354a792e086f@nixpkgs.nixlore.dev>
+In-Reply-To: <579519@nixpkgs.nixlore.dev>
+References: <579519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579518/commits/abc136950bb29d8c9a72e6986754f1d362f033ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579519/commits/354a792e086fb0952434f0d1e38f86170e79ab98
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocfft copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope.
-
-From the mass bump:
-- rocfft: rebase log-every-n-aot-jobs.patch onto the 10.1 source.
+Update the rocmPackages.rocthrust copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 ++
- .../rocm-modules/10/rocfft/default.nix        |  6 ++--
- .../10/rocfft/log-every-n-aot-jobs.patch      | 32 ++++++-------------
- 3 files changed, 15 insertions(+), 25 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix           | 2 ++
+ pkgs/development/rocm-modules/10/rocthrust/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 6474b4cb9666..cddfb9078d17 100644
+index 833cc3a3535f..42dbd21ab6a5 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -111,6 +111,8 @@ let
+@@ -105,6 +105,8 @@ let
  
-       hiprand = self.callPackage ./hiprand { };
+       rocprim = self.callPackage ./rocprim { };
  
-+      rocfft = self.callPackage ./rocfft { };
++      rocthrust = self.callPackage ./rocthrust { };
 +
        mscclpp = self.callPackage ../mscclpp { };
  
        rccl = self.callPackage ./rccl { };
-diff --git a/pkgs/development/rocm-modules/10/rocfft/default.nix b/pkgs/development/rocm-modules/10/rocfft/default.nix
-index c48529ac5a83..53ab3ae97693 100644
---- a/pkgs/development/rocm-modules/10/rocfft/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocfft/default.nix
-@@ -20,17 +20,17 @@
+diff --git a/pkgs/development/rocm-modules/10/rocthrust/default.nix b/pkgs/development/rocm-modules/10/rocthrust/default.nix
+index 653498cb8565..8e3febeddccc 100644
+--- a/pkgs/development/rocm-modules/10/rocthrust/default.nix
++++ b/pkgs/development/rocm-modules/10/rocthrust/default.nix
+@@ -15,7 +15,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocfft${clr.gpuArchSuffix}";
+   pname = "rocthrust";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocfft"
+       "projects/rocthrust"
        "shared"
      ];
--    hash = "sha256-RjWMzLX0nBA8ClweJ8YgRTn+Nzt/VUkOoSw3jMQ3IWg=";
-+    hash = "sha256-N7bqrYrrYg9p6YnG7UcvOL7qYDPD/XwKUj7Jco57/oY=";
+-    hash = "sha256-wHEgpmBZCYtvp+OyebrRyfoFz3WQyKWfHPrdzQVL8lY=";
++    hash = "sha256-VYIOMrJj+6fxuV3SkntYnPnCsyqAvLERlxrQQ5qzYJA=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocthrust";
  
-diff --git a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-index 266f495d3e7c..6b366860f5c4 100644
---- a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-+++ b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-@@ -1,11 +1,10 @@
- diff --git a/library/src/rocfft_aot_helper.cpp b/library/src/rocfft_aot_helper.cpp
--index f0a889f4..452eb37f 100644
----- a/library/src/rocfft_aot_helper.cpp
--+++ b/library/src/rocfft_aot_helper.cpp
--@@ -771,26 +771,22 @@ int main(int argc, char** argv)
-+--- a/library/src/rocfft_aot_helper.cpp	2026-09-23 08:37:25.278407528 -0700
-++++ b/library/src/rocfft_aot_helper.cpp	2026-09-23 08:37:25.298619033 -0700
-+@@ -786,12 +786,19 @@
-      for(size_t i = 0; i < NUM_THREADS; ++i)
-      {
--         threads.emplace_back([&queue, &gpu_archs]() {
-+         threads.emplace_back([&queue, &gpu_archs, &rtc_helper]() {
- +            int compile_count = 0;
-              while(true)
-              {
-@@ -13,23 +12,12 @@ index f0a889f4..452eb37f 100644
-                  if(item.kernel_name.empty())
-                      break;
-  
-++                // Emit periodic progress so the Nix builder does not time out on the
-++                // long, otherwise-silent ahead-of-time kernel compile step.
- +                if(++compile_count % 16 == 0)
--+                    std::cerr << "rocfft_aot_helper processing " << item.kernel_name << std::endl << std::flush;
-++                    std::cerr << "rocfft_aot_helper processing " << item.kernel_name
-++                              << std::endl
-++                              << std::flush;
-                  for(const auto& gpu_arch : gpu_archs)
-                  {
---                    if(item.sol_arch_name.empty())
--+                    if(item.sol_arch_name.empty() || gpu_arch.find(item.sol_arch_name) != std::string::npos)
--                     {
--                         RTCCache::cached_compile(
--                             item.kernel_name, gpu_arch, item.generate_src, generator_sum());
--                     }
---                    else if(gpu_arch.find(item.sol_arch_name) != std::string::npos)
---                    {
---                        // std::cout << "arch: " << gpu_arch
---                        //           << ", solution-kernel: " << item.kernel_name << std::endl;
---                        RTCCache::cached_compile(
---                            item.kernel_name, gpu_arch, item.generate_src, generator_sum());
---                    }
--                 }
--             }
--         });
-+                     if(item.sol_arch_name.empty())
