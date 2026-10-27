@@ -1,17 +1,52 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "minispiki" <minispiki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/upki: use v4 revocation mirror
-Date: Tue, 27 Oct 2026 17:14:23 +0000
-Message-ID: <579713.c6448525024@nixpkgs.nixlore.dev>
-In-Reply-To: <579713@nixpkgs.nixlore.dev>
-References: <579713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lolcrab: init at 0.4.1
+Date: Tue, 27 Oct 2026 17:18:26 +0000
+Message-ID: <579720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579713#issuecomment-6448525024
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579720
+X-GitHub-Login: minispiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To make sure this kind of thing doesn't happen again (ex. for a v5 format), do you think defaulting to null makes sense? We can just write out the url in a NixOS example option.
+## Things done
 
-Good question, but unless I'm missing something I don't think it will work. AIUI the `upki` defaults are only applied when no configuration file exists at all. I also think we might not be able to use `null` as a TOML value for the `fetch-url` field (but could be wrong on that front).
+Created package.nix file for *lolcrab*
+> Like [lolcat](https://github.com/busyloop/lolcat) but with [noise](https://en.wikipedia.org/wiki/OpenSimplex_noise) and more colorful. This is a fork of [lcat](https://github.com/davidkna/lcat-rs).
+
+In README.md of [Lolcrab](https://github.com/mazznoer/lolcrab)
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579720
+base-commit: a4dc42aa46cec1a89da61a55c6e7dea5d9a82ef2
