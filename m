@@ -1,15 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "thunderboltsid" <thunderboltsid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openroad: 26Q2 -> 26Q3
-Date: Tue, 27 Oct 2026 10:03:58 +0000
-Message-ID: <551828.c6438944326@nixpkgs.nixlore.dev>
-In-Reply-To: <551828@nixpkgs.nixlore.dev>
-References: <551828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.13.4 -> 1.14.4
+Date: Tue, 27 Oct 2026 14:08:01 +0000
+Message-ID: <551603.c6444116553@nixpkgs.nixlore.dev>
+In-Reply-To: <551603@nixpkgs.nixlore.dev>
+References: <551603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551828#issuecomment-6438944326
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551603#issuecomment-6444116553
+X-GitHub-Login: thunderboltsid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @GaetanLepage! :tada:
+@qjoly can we merge this?
