@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rolldown: 1.2.9 -> 1.2.15
-Date: Tue, 27 Oct 2026 21:22:11 +0000
-Message-ID: <578384.c6453883128@nixpkgs.nixlore.dev>
-In-Reply-To: <578384@nixpkgs.nixlore.dev>
-References: <578384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upterm: 0.29.0 -> 0.41.1; upterm: add debtquity as maintainer
+Date: Tue, 27 Oct 2026 21:29:02 +0000
+Message-ID: <578147.c6454022238@nixpkgs.nixlore.dev>
+In-Reply-To: <578147@nixpkgs.nixlore.dev>
+References: <578147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578384#issuecomment-6453883128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578147#issuecomment-6454022238
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## :white_check_mark: `nixpkgs-review` result for [#578147](https://github.com/NixOS/nixpkgs/pull/578147)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-578384-to-release-26.05 origin/release-26.05
-cd .worktree/backport-578384-to-release-26.05
-git switch --create backport-578384-to-release-26.05
-git cherry-pick -x 3cab2c27311cc7e8aba60bdf4a0441ec59fc5f62
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 578147`
+Commit: [`3fc0863411f3f48cff182c17c6fcd38d408c22f4`](https://github.com/NixOS/nixpkgs/commit/3fc0863411f3f48cff182c17c6fcd38d408c22f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fc0863411f3f48cff182c17c6fcd38d408c22f4..pull/578147/head))
+Merge: [`d301628b7b48760abc14d24115043bbd01067e1b`](https://github.com/NixOS/nixpkgs/commit/d301628b7b48760abc14d24115043bbd01067e1b)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/40585551355/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- upterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- upterm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- upterm
