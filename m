@@ -1,30 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
-Date: Tue, 27 Oct 2026 11:04:31 +0000
-Message-ID: <576379.rc4387883779@nixpkgs.nixlore.dev>
-In-Reply-To: <576379.rc4375461867@nixpkgs.nixlore.dev>
-References: <576379@nixpkgs.nixlore.dev> <576379.rc4375461867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nordvpn: add meshnet support
+Date: Tue, 27 Oct 2026 11:46:54 +0000
+Message-ID: <576413.c6441102358@nixpkgs.nixlore.dev>
+In-Reply-To: <576413@nixpkgs.nixlore.dev>
+References: <576413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4387883779
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576413#issuecomment-6441102358
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -469,12 +470,81 @@ lib.extendMkDerivation {
-> [...]
-> +                    if attrs ? pytestFlagsArray && attrs.pytestFlagsArray != null && attrs.pytestFlagsArray != [ ] then
-> +                      unsafeGetAttrPos "pytestFlagsArray" attrs
-> +                    else
-> +                      null;
-> +                  posString = optionalString (pos != null) " at ${pos.file}:${toString pos.line}";
-> +                in
-> +                ''
-> +                  ${finalAttrs.name}: Deprecated argument pytestFlagsArray found${posString}
-
-At "prefix internal problem messages with finalAttrs.name", the "pytestFlagsArray" assertion was not part of `meta.problems`.
-I need a new commit title to cover the change there.
-
-The typo is fixed.
+Re-tested 273e920d (6.0.1) the same way: nordvpn.cli build and nixosTests.nordvpn pass, and on real hardware meshnet, peer ping and fileshare both ways work, /etc/hosts untouched.
+really hope this PR also merged and go to stable release
