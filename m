@@ -1,60 +1,116 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/58] rocmPackages_10: add composable_kernel
-Date: Tue, 27 Oct 2026 04:25:48 +0000
-Message-ID: <579522@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] rocmPackages_10.clr: init at 10.1
+Date: Tue, 27 Oct 2026 04:25:49 +0000
+Message-ID: <579517.patch.8d8f072b61b6@nixpkgs.nixlore.dev>
+In-Reply-To: <579517@nixpkgs.nixlore.dev>
+References: <579517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517/commits/8d8f072b61b6748ff4800d12451e00d1efca6ff3
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part 9/14. Part of splitting #573885 (`rocmPackages: 7.2.4 -> 10.1`) into smaller PRs, as asked in its review.
+Update the rocmPackages.clr copy from the previous commit to ROCm 10.1
+and add it to the rocmPackages_10 scope. Source/version bump only.
 
-- **Adds to `rocmPackages_10`:** `composable_kernel`
-- **Target:** `master`. No existing derivation changes: `rocmPackages_10` is not recursed into
-- **Depends on #579521.** GitHub also shows the earlier parts' commits; only the last 2 commits (after `648e24ce9c39`) are new here
-
-### How to review
-- First commit: copies the 7.2.4 expressions unchanged into `rocm-modules/10/`
-- Then one commit per package: the 10.1 changes, with the reasons in the commit message
-
-### Notes
-- Split out on reviewer request
-- Convolution instances are compiled in 8 memory-bounded parts again, using ROCm 10's layout-specific OBJECT targets
-- The final derivation only archives their objects into `device_conv_operations`
-- Parts skip targets CMake didn't generate for the configuration, and fail on names the CK source no longer defines (this caught the removed streamk targets)
-
-### Testing
-- `rocmPackages_10` evaluates: 58 derivations, 0 failures
-- Built on x86_64-linux with the default GPU targets, including the 8 convolution parts (peak memory ≤ ~30 GB each)
-- nixpkgs-review: no rebuilds in the default package set
-- Hardware smoke tests: see #579527
-
-### Series
-Preparatory PRs, each against `master`: #579509, #579510, #579511, #579512, #579513.
-
-| Part | PR | Contents | Base |
-|---:|---|---|---|
-| 1 | #579514 | rocmPackages_10: init | `master` |
-| 2 | #579515 | llvm (LLVM 24) | #579514 |
-| 3 | #579516 | runtime | #579515 |
-| 4 | #579517 | profiling and debugging tools, RCCL | #579516 |
-| 5 | #579518 | rocPRIM, rocRAND, rocFFT | #579517 |
-| 6 | #579519 | hipBLASLt | #579518 |
-| 7 | #579520 | Tensile and rocBLAS | #579519 |
-| 8 | #579521 | sparse, solvers, rocALUTION, rocWMMA, hipfort | #579520 |
-| **▶ 9** | **#579522** | **composable_kernel** (this PR) | **#579521** |
-| 10 | #579523 | rocMLIR | #579522 |
-| 11 | #579524 | MIOpen | #579523 |
-| 12 | #579525 | MIGraphX, RPP, MIVisionX | #579524 |
-| 13 | #579526 | remaining packages | #579525 |
-| 14 | #579527 | rocmPackages: 7.2.4 -> 10.1 (the switch) | #579526 |
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+ .../rocm-modules/10/clr/default.nix           | 11 ++++--
+ pkgs/development/rocm-modules/10/default.nix  | 36 +++++++++++++++++++
+ 2 files changed, 44 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579522
-base-commit: 42dd2cc57dfd657762acf172013e5af63cdedae7
+diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
+index 554c76d845c0..238c9ae4ba02 100644
+--- a/pkgs/development/rocm-modules/10/clr/default.nix
++++ b/pkgs/development/rocm-modules/10/clr/default.nix
+@@ -70,7 +70,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clr";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   outputs = [
+     "out"
+@@ -83,12 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-systems";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       "projects/clr"
+       "shared"
+     ];
+-    hash = "sha256-//cQBKlSB9uSP4fBgJpI1FxnqlzyQN913CHVGa2tqv8=";
++    hash = "sha256-uK/JD5p72os15+n6Jw6aU0xELphBHdYnVu7NmXC3BA4=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/projects/clr";
+ 
+@@ -212,6 +212,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${rocminfo}/bin/* $out/bin
+     ln -s ${rocm-core}/include/* $out/include/
+ 
++    # Installed by opencl/CMakeLists.txt; the ICD file would collide with $icd's.
++    # https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143
++    rm $out/etc/OpenCL/vendors/amdocl64.icd $out/etc/ld.so.conf.d/10-rocm-opencl.conf
++    rmdir $out/etc/OpenCL/vendors $out/etc/OpenCL $out/etc/ld.so.conf.d $out/etc
++
+     # Replace rocm-opencl-icd functionality
+     mkdir -p $icd/etc/OpenCL/vendors
+     echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index f8da269205ae..75f32e901a18 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -65,6 +65,9 @@ let
+       hip-common = self.callPackage ./hip-common { };
+ 
+       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
++
++      # Replaces hip, opencl-runtime, and rocclr
++      clr = self.callPackage ./clr { };
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+       };
+@@ -72,5 +75,38 @@ let
+       roctracer = self.callPackage ./roctracer { };
+     }
+   );
++  scopeForArches =
++    arches:
++    outer.overrideScope (
++      _final: prev: {
++        clr = prev.clr.override {
++          localGpuTargets = arches;
++        };
++      }
++    );
+ in
+ outer
++// lib.genAttrs outer.clr.gpuTargets (arch: scopeForArches [ arch ])
++// {
++  gfx9 = scopeForArches [
++    "gfx906"
++    "gfx908"
++    "gfx90a"
++    "gfx942"
++  ];
++  gfx10 = scopeForArches [
++    "gfx1010"
++    "gfx1030"
++  ];
++  gfx11 = scopeForArches [
++    "gfx1100"
++    "gfx1101"
++    "gfx1102"
++    "gfx1150"
++    "gfx1151"
++  ];
++  gfx12 = scopeForArches [
++    "gfx1200"
++    "gfx1201"
++  ];
++}
