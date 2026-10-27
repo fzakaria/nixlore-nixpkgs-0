@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scooby: 0.12.0 -> 0.12.1
-Date: Tue, 27 Oct 2026 22:46:05 +0000
-Message-ID: <579830.patch.23b10e0fd09c@nixpkgs.nixlore.dev>
-In-Reply-To: <579830@nixpkgs.nixlore.dev>
-References: <579830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: drop, rustdesk-flutter: rename to rustdesk, libsciter: drop
+Date: Tue, 27 Oct 2026 22:49:47 +0000
+Message-ID: <579827.c6455516136@nixpkgs.nixlore.dev>
+In-Reply-To: <579827@nixpkgs.nixlore.dev>
+References: <579827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579830/commits/23b10e0fd09c86b744f9c7c70f291a30b3c3d0d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579827#issuecomment-6455516136
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scooby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scooby/default.nix b/pkgs/development/python-modules/scooby/default.nix
-index f3e72ab776e8..447d9def6fc3 100644
---- a/pkgs/development/python-modules/scooby/default.nix
-+++ b/pkgs/development/python-modules/scooby/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "scooby";
--  version = "0.12.0";
-+  version = "0.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "banesullivan";
-     repo = "scooby";
-     tag = "v${version}";
--    hash = "sha256-NFl0bfSv+AHT031gbGpY6G1zoZrtR85uYH2+1IsceBc=";
-+    hash = "sha256-41GPjsfue7w1Wu9WCKxOttoxKRYHwQIsmrEAOgkeY7U=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+
+Command: `nixpkgs-review pr 579827`
+Commit: [`58030a219bbb84dc81f5abbc71ab455591b3989f`](https://github.com/NixOS/nixpkgs/commit/58030a219bbb84dc81f5abbc71ab455591b3989f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58030a219bbb84dc81f5abbc71ab455591b3989f..pull/579827/head))
+Merge: [`611113a6b8f042d26aebeaf4b7821e1d7ded3389`](https://github.com/NixOS/nixpkgs/commit/611113a6b8f042d26aebeaf4b7821e1d7ded3389)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40597200755/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- libsciter
+- rustdesk-flutter
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- libsciter
+- rustdesk-flutter
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
