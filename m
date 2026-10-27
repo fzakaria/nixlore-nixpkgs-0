@@ -1,154 +1,143 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] duplicati: remove WindowsDesktop dependency
-Date: Tue, 27 Oct 2026 13:47:04 +0000
-Message-ID: <579658.patch.b15c34ba6b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] uvtools: use runtime packages from nixpkg
+Date: Tue, 27 Oct 2026 13:47:05 +0000
+Message-ID: <579658.patch.b2443c26d9bd@nixpkgs.nixlore.dev>
 In-Reply-To: <579658@nixpkgs.nixlore.dev>
 References: <579658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579658/commits/b15c34ba6b452dd4d42767e804eedeec449b596b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579658/commits/b2443c26d9bd5787532fafc897741e02e66a0fc4
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/duplicati/deps.json   | 70 ---------------------------
- pkgs/by-name/du/duplicati/package.nix |  2 +-
- 2 files changed, 1 insertion(+), 71 deletions(-)
+ pkgs/by-name/uv/uvtools/deps.json   | 80 -----------------------------
+ pkgs/by-name/uv/uvtools/package.nix | 15 +++++-
+ 2 files changed, 14 insertions(+), 81 deletions(-)
 
-diff --git a/pkgs/by-name/du/duplicati/deps.json b/pkgs/by-name/du/duplicati/deps.json
-index 66256e591eb6..296ba525eae7 100644
---- a/pkgs/by-name/du/duplicati/deps.json
-+++ b/pkgs/by-name/du/duplicati/deps.json
-@@ -904,11 +904,6 @@
-     "version": "17.14.1",
-     "hash": "sha256-1cxHWcvHRD7orQ3EEEPPxVGEkTpxom1/zoICC9SInJs="
+diff --git a/pkgs/by-name/uv/uvtools/deps.json b/pkgs/by-name/uv/uvtools/deps.json
+index 8348d31fe512..0b4cc07f2e02 100644
+--- a/pkgs/by-name/uv/uvtools/deps.json
++++ b/pkgs/by-name/uv/uvtools/deps.json
+@@ -199,36 +199,6 @@
+     "version": "0.11.6",
+     "hash": "sha256-RTr200R3sZuyxi0XQ25ox2p1kVt5R1CbH/YBs21+eNg="
    },
 -  {
--    "pname": "Microsoft.Toolkit.Uwp.Notifications",
--    "version": "7.1.3",
--    "hash": "sha256-sygTmtEBzLgQ6dh0Hpq/Cz9x+dcDl73+9maOvZvNbF4="
+-    "pname": "Microsoft.AspNetCore.App.Ref",
+-    "version": "8.0.31",
+-    "hash": "sha256-vMnNfXlEkZq5fpys8z5SnCn9q/BYXLw+CXcEdGeD6hg="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Ref",
+-    "version": "9.0.20",
+-    "hash": "sha256-ZMaHC0MFs2YvW/fHGsxuXZnS74rcS9GJ1LGaMuscdMo="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+-    "version": "8.0.31",
+-    "hash": "sha256-gPPxKQRPdKXBKlGyLe4jg/gNZ4vYa3iCwshiRPmkH4s="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+-    "version": "9.0.20",
+-    "hash": "sha256-fAcTgHdWUgQ1Q6gO1WfHzrcmdxyCNxosYyRgP0nnlt0="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+-    "version": "8.0.31",
+-    "hash": "sha256-0sAwUHBaAhI2vIRlSD/HtNBrJHa132JTzfnWIDaPJXY="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+-    "version": "9.0.20",
+-    "hash": "sha256-ll6isPNcUHbChwtBEh+vIi6AI1DMf+cRaxk/q+d5Iyg="
 -  },
    {
-     "pname": "Microsoft.VisualStudio.Threading",
-     "version": "16.3.52",
-@@ -944,16 +939,6 @@
-     "version": "10.0.0",
-     "hash": "sha256-p0rfcBwM6pkVY+G49ujVcHwwFgrEq46FGPpGFOg0H5w="
+     "pname": "Microsoft.Build.Tasks.Git",
+     "version": "10.0.401",
+@@ -304,56 +274,6 @@
+     "version": "18.10.1",
+     "hash": "sha256-12rO5bWnSE7xdrZg4zgRxu8/M4vUdR46ov0xiz2y/P4="
    },
 -  {
--    "pname": "Microsoft.Windows.SDK.NET.Ref",
--    "version": "10.0.17763.57",
--    "hash": "sha256-zlqlDMcjBqA8pXPhh5vuYBwc5u4622orITqeECn1xps="
+-    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
+-    "version": "8.0.31",
+-    "hash": "sha256-2FWhduT40HVnt18J46uxhF5RxK9kdUojw8w24s+77zU="
 -  },
 -  {
--    "pname": "Microsoft.WindowsDesktop.App.Ref",
--    "version": "10.0.12",
--    "hash": "sha256-omruH9MPqONFT43CGi3/ZDuw8UkqIp0kZhTfq/CMr4k="
+-    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
+-    "version": "9.0.20",
+-    "hash": "sha256-LQDhn3AD6gIiBSf8Je+rdwLjtssNx8NR7Zt3u9G1+GM="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-x64",
+-    "version": "8.0.31",
+-    "hash": "sha256-MGH8ZnjM4fZFp63mbLNpkojI2T7TvpvNgvpjOGfrTIE="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-x64",
+-    "version": "9.0.20",
+-    "hash": "sha256-lsqBpxZyE13FPNsQrSEXDyjTpXnF6PX/hnUx4a+IikM="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Ref",
+-    "version": "8.0.31",
+-    "hash": "sha256-oChiwq8Hnb0R+Fx61PlO1VMFUw4M8Gcd4nnxoSlPIMY="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Ref",
+-    "version": "9.0.20",
+-    "hash": "sha256-6FQ6u7gCcf0IabmnZZ2jUU2TpYNQHzcPtqT1BaoaMkI="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
+-    "version": "8.0.31",
+-    "hash": "sha256-yIr6s/EZUrzm1k3H0CImh1vtcomBgECs37q4B3hnQwI="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
+-    "version": "9.0.20",
+-    "hash": "sha256-QO3vk6l6ONBC4MfeppSIKbFJWXhxcl18jKePoBWHT6w="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+-    "version": "8.0.31",
+-    "hash": "sha256-J6iRM18YDWcyxaU7SEd5B1O276obx8P4FAE6qWjWqjY="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+-    "version": "9.0.20",
+-    "hash": "sha256-hCPvae3q8+fSnPqVWWXkziZsrkATUy2bcLEGjUKC5ik="
 -  },
    {
-     "pname": "MimeKit",
-     "version": "4.17.0",
-@@ -1244,21 +1229,11 @@
-     "version": "10.0.0",
-     "hash": "sha256-pN3tld926Fp0n5ZNjjzIJviUQrynlOAB0vhc1aoso6E="
-   },
--  {
--    "pname": "System.DirectoryServices",
--    "version": "9.0.7",
--    "hash": "sha256-xp5ldf1KFEytrvlGKbk3Oe39I1y/nJJdF0dv9tj/iKU="
--  },
-   {
-     "pname": "System.Drawing.Common",
-     "version": "10.0.0",
-     "hash": "sha256-ZFneSifHbDj3O+IbwHSSs5YpDEunTeu9Hnz9APZKOA8="
-   },
--  {
--    "pname": "System.Drawing.Common",
--    "version": "4.7.0",
--    "hash": "sha256-D3qG+xAe78lZHvlco9gHK2TEAM370k09c6+SQi873Hk="
--  },
-   {
-     "pname": "System.Drawing.Common",
-     "version": "7.0.0",
-@@ -1384,66 +1359,21 @@
-     "version": "2.14.3623",
-     "hash": "sha256-Rv5/hVXKrSOOCn9aHbaH6TmB9H2Xvq1kyJv5sQRygRo="
-   },
--  {
--    "pname": "Vanara.Core",
--    "version": "4.1.2",
--    "hash": "sha256-nZQ2GV1Uv1hpmjj5MBOhz0A+RULCHyns1xiXaMy2UsY="
--  },
-   {
-     "pname": "Vanara.Core",
-     "version": "5.0.0",
-     "hash": "sha256-jv9TBQ8KkkrLWPC2F6XwBdrLj5bN1rovLFoIORFAUew="
-   },
--  {
--    "pname": "Vanara.PInvoke.Cryptography",
--    "version": "5.0.0",
--    "hash": "sha256-lwRGaswib9H6sw6vmF0GEaDl3KqrcikVisjzYvNwbuU="
--  },
--  {
--    "pname": "Vanara.PInvoke.Gdi32",
--    "version": "5.0.0",
--    "hash": "sha256-iewIEufCyCBKWx4Lpj2m7HwQgOYwP2ZEdt/wtRw4KBM="
--  },
-   {
-     "pname": "Vanara.PInvoke.Kernel32",
-     "version": "5.0.0",
-     "hash": "sha256-sF4VLD+XvzIpjP5S1GG92SQRzfH20Lum2ljmqQkZWQ4="
-   },
--  {
--    "pname": "Vanara.PInvoke.NTDSApi",
--    "version": "5.0.0",
--    "hash": "sha256-wB73Dt7fQ1z89jLZ93PP6khwWQYSlPKRN2G8DIQO+sc="
--  },
--  {
--    "pname": "Vanara.PInvoke.Security",
--    "version": "5.0.0",
--    "hash": "sha256-tkQy3OZ+IW8Qoq1aLbTWFjTts6ZV0sjngtnbBR/6jz0="
--  },
--  {
--    "pname": "Vanara.PInvoke.Shared",
--    "version": "4.1.2",
--    "hash": "sha256-kmcBNcn98sfWtmLrFcuxiyxa6BJLacl5uNHaRBGmc8k="
--  },
-   {
-     "pname": "Vanara.PInvoke.Shared",
-     "version": "5.0.0",
-     "hash": "sha256-GmYvYTQspfDPtJOG8d4M6Hy2vHtCc10pVXraSsmy26s="
-   },
--  {
--    "pname": "Vanara.PInvoke.User32",
--    "version": "5.0.0",
--    "hash": "sha256-HTj/KpzsppERmSewriiSmGPnZXdpOIAcYC6buPTLyyo="
--  },
--  {
--    "pname": "Vanara.PInvoke.VssApi",
--    "version": "5.0.0",
--    "hash": "sha256-L4xkuHHKP8FPkLs+F00via2mBYHGcqzNG9rpS0VDsk0="
--  },
--  {
--    "pname": "Vanara.Security",
--    "version": "5.0.0",
--    "hash": "sha256-Zd3s9PVMFOo3QKBWiS1RbrcaNNJEY23wBIndYbXTTyQ="
--  },
-   {
-     "pname": "VaultSharp",
-     "version": "1.17.5.1",
-diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-index aa4a3cc0e9bb..d57f8cbcb4fa 100644
---- a/pkgs/by-name/du/duplicati/package.nix
-+++ b/pkgs/by-name/du/duplicati/package.nix
-@@ -128,7 +128,7 @@ buildDotnetModule {
-   ];
+     "pname": "Microsoft.SourceLink.Common",
+     "version": "10.0.401",
+diff --git a/pkgs/by-name/uv/uvtools/package.nix b/pkgs/by-name/uv/uvtools/package.nix
+index 927be9e78301..2c82630c8374 100644
+--- a/pkgs/by-name/uv/uvtools/package.nix
++++ b/pkgs/by-name/uv/uvtools/package.nix
+@@ -69,7 +69,20 @@ buildDotnetModule (finalAttrs: {
+   doCheck = true;
+   testProjectFile = "tests/UVtools.Tests/UVtools.Tests.csproj";
  
-   postPatch = ''
--    sed -i '/Duplicati.ShellExtension.csproj/d' Duplicati.slnx
-+    sed -i '/\(Duplicati.ShellExtension\|Duplicati.Library.WindowsModules\|Duplicati.WindowsModulesLoader\).csproj/d' Duplicati.slnx
+-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-sdk =
++    with dotnetCorePackages;
++    sdk_10_0
++    // {
++      inherit
++        (combinePackages [
++          sdk_10_0
++          sdk_9_0
++          sdk_8_0
++        ])
++        packages
++        targetPackages
++        ;
++    };
+   dotnet-runtime = dotnetCorePackages.runtime_10_0;
  
-     rm -rf Duplicati/Server/webroot/ngclient
-     ln -s ${ngclient}/browser Duplicati/Server/webroot/ngclient
+   executables = [
