@@ -1,37 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbutils: 019 -> 020
-Date: Tue, 27 Oct 2026 22:41:52 +0000
-Message-ID: <579826.patch.08ec2bfd2805@nixpkgs.nixlore.dev>
-In-Reply-To: <579826@nixpkgs.nixlore.dev>
-References: <579826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rustdesk: drop, rustdesk-flutter: rename to rustdesk, libsciter: drop
+Date: Tue, 27 Oct 2026 22:43:36 +0000
+Message-ID: <579827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579826/commits/08ec2bfd280598c53b707ba6f9d98e3d5d3af72b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579827
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/gregkh/usbutils/compare/v019...v020
----
- pkgs/by-name/us/usbutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Remove the Sciter build of `rustdesk` together with `libsciter`, so that `rustdesk` is the Flutter build.  The Sciter build depended on the unfree `libsciter` binary, so it could not be evaluated without `allowUnfree` and was not built by Hydra, and upstream marks the Sciter UI as deprecated.  `rustdesk-flutter` is kept as an alias for `rustdesk`.
 
-diff --git a/pkgs/by-name/us/usbutils/package.nix b/pkgs/by-name/us/usbutils/package.nix
-index dd790cdc00d2..dab271af50d4 100644
---- a/pkgs/by-name/us/usbutils/package.nix
-+++ b/pkgs/by-name/us/usbutils/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usbutils";
--  version = "019";
-+  version = "020";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/usb/usbutils/usbutils-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZZ9AxEDjG6hlxSyBijPTumqXNJ4zU/ixmFF5yyqnHsU=";
-+    hash = "sha256-ICh9aPzZ67UKBboGRaSvdYO9jfxzByFboSHkvG0FeqE=";
-   };
- 
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579827
+base-commit: 61dbd509b9804c967070957f6e6345e9e3124970
