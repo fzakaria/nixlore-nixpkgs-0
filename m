@@ -1,36 +1,47 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ghostty-bin: 1.3.1 -> 1.4.0
-Date: Tue, 27 Oct 2026 17:02:11 +0000
-Message-ID: <579717.patch.1e7c32be6792@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ghostty: remove built libghostty-vt files
+Date: Tue, 27 Oct 2026 17:02:12 +0000
+Message-ID: <579717.patch.539f91178021@nixpkgs.nixlore.dev>
 In-Reply-To: <579717@nixpkgs.nixlore.dev>
 References: <579717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579717/commits/1e7c32be679206bee7f4ae90f54e8c16b924a4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579717/commits/539f911780217ea2a8f694271b68e2e2aae9c7cc
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostty-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://github.com/NixOS/nixpkgs/pull/579717#issuecomment-6451520553
+for more context.
 
-diff --git a/pkgs/by-name/gh/ghostty-bin/package.nix b/pkgs/by-name/gh/ghostty-bin/package.nix
-index 81a171a77889..91b9d3e5d578 100644
---- a/pkgs/by-name/gh/ghostty-bin/package.nix
-+++ b/pkgs/by-name/gh/ghostty-bin/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ghostty-bin";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url = "https://release.files.ghostty.org/${finalAttrs.version}/Ghostty.dmg";
--    hash = "sha256-GM/ysKbO6Q7q2cfTBk6AiiUqQLryFKp1LB7LeTuPX2k=";
-+    hash = "sha256-OgIHXb0kMY13hCavQd7lUH1T7MRXjt6WkS7Jzm0Y0+g=";
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
+---
+ pkgs/by-name/gh/ghostty/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+index 2d1d134e6d8d..70a3fc20e7e7 100644
+--- a/pkgs/by-name/gh/ghostty/package.nix
++++ b/pkgs/by-name/gh/ghostty/package.nix
+@@ -124,6 +124,20 @@ stdenv.mkDerivation (finalAttrs: {
+     fontDirectories = [ ];
    };
  
-   sourceRoot = ".";
++  # FIXME: Ghostty currently unconditionally builds libghostty-vt,
++  # even though that should really be built as its own package.
++  # Having the libghostty-vt binaries around also bloats our runtime
++  # closure immensely (from ~1 GiB to ~1.8 GiB) since the static library
++  # references glibc.dev, the Zig compiler and the dependency cache.
++  #
++  # The GUI app doesn't need any of this so we just nuke all -vt related
++  # output files for now.
++  postInstall = ''
++    rm -r $out/include/ghostty/{vt.h,vt}
++    rm $out/lib/libghostty-vt.*
++    rm $out/share/pkgconfig/libghostty-vt*.pc
++  '';
++
+   /**
+     Ghostty really likes all of it's resources to be in the same directory, so link them back after we split them
+ 
