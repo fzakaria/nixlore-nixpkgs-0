@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] senv: do not compile packages for tests to then not run any at all
-Date: Tue, 27 Oct 2026 12:32:00 +0000
-Message-ID: <579288.merged.1793104320@nixpkgs.nixlore.dev>
-In-Reply-To: <579288@nixpkgs.nixlore.dev>
-References: <579288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
+Date: Tue, 27 Oct 2026 12:34:09 +0000
+Message-ID: <579505.merged.1793104449@nixpkgs.nixlore.dev>
+In-Reply-To: <579505@nixpkgs.nixlore.dev>
+References: <579505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579505
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d498f374c0356ceb74af1fe700f0e131b854fd0.
+Merged into release-26.05 as 3f30131f1f44be1235b47d04cb74dab94f16788e.
