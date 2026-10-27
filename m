@@ -1,51 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.asciitree: migrate to finalAttrs
-Date: Tue, 27 Oct 2026 10:25:56 +0000
-Message-ID: <579615.patch.aca4709ca64d@nixpkgs.nixlore.dev>
-In-Reply-To: <579615@nixpkgs.nixlore.dev>
-References: <579615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pdfcraft: init at 0.14.0
+Date: Tue, 27 Oct 2026 10:26:53 +0000
+Message-ID: <579616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579615/commits/aca4709ca64d47f7fdad210b427b17b8fa4f8f08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579616
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asciitree/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571437.
 
-diff --git a/pkgs/development/python-modules/asciitree/default.nix b/pkgs/development/python-modules/asciitree/default.nix
-index 9da43aeeafb8..0fcaa4e1efe6 100644
---- a/pkgs/development/python-modules/asciitree/default.nix
-+++ b/pkgs/development/python-modules/asciitree/default.nix
-@@ -6,7 +6,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asciitree";
-   version = "1.0.0";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mbr";
-     repo = "asciitree";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-67GWk6K2AyEyt5lzL0LMRnY+Uxtsig6ld2rNTvZe5ro=";
-   };
- 
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Draws ASCII trees";
-     homepage = "https://github.com/mbr/asciitree";
--    changelog = "https://github.com/mbr/asciitree/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/mbr/asciitree/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579616
+base-commit: b1228bc8593dea0e851ae21caaa21477e2412f76
