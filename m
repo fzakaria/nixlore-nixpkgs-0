@@ -1,1492 +1,362 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/78] rocmPackages_10: copy sparse, solvers, rocALUTION, rocWMMA, hipfort
-Date: Tue, 27 Oct 2026 04:26:51 +0000
-Message-ID: <579527.patch.9ad96504f264@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/61] rocmPackages_10.composable_kernel: init at 10.1
+Date: Tue, 27 Oct 2026 04:26:52 +0000
+Message-ID: <579524.patch.0fbdfd42ffe0@nixpkgs.nixlore.dev>
+In-Reply-To: <579524@nixpkgs.nixlore.dev>
+References: <579524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/9ad96504f2642f4bc0b20396f7a72842e975695d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/0fbdfd42ffe012ab47ed110c67e8a8e1509b3159
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
-rocsparse, hipsparse, rocsolver, hipblas, hipsolver, rocalution,
-rocwmma, hipfort, hipsparselt, not yet part of the rocmPackages_10
-scope. The following commits update each one to ROCm 10.1, so their
-diffs read against 7.2.4.
+Update the rocmPackages.composable_kernel copy from the previous commit
+to ROCm 10.1 and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.composable_kernel: adapt to ROCm 10 conv targets and
+clang 24":
+
+ROCm 10 restructured CK's per-op conv instance libraries into OBJECT
+libraries aggregated under a single STATIC target
+device_conv_operations.
+
+clang 24 forwards NIX_LDFLAGS to the HIP device linker, so every split
+"parts" instance's device object is stamped with DT_RUNPATH=$out/lib.
+That RUNPATH is baked into the --offload-compress'd .hip_fatbin (a CCOB
+integrity-checked blob that cannot be scrubbed post-hoc without
+corrupting the device code), and since those .o are copied into the
+final CK derivation it becomes a disallowed cross-reference. The parts
+only emit relocatable .o, so the self-rpath is useless here; strip
+"-rpath $out/lib" from NIX_LDFLAGS (and any role-suffixed copies) in
+preConfigure, keeping offload compression.
+
+Also give fix-empty-offload-targets.diff a gfx90a fallback for an empty
+offload-target list.
+
+Revised during the split review:
+
+Restore memory-bounded per-group parts for the convolution instances,
+using ROCm 10's layout-specific OBJECT targets; the final build only
+archives their objects into device_conv_operations. Parts skip targets
+CMake did not generate for the configuration and fail on names the CK
+source no longer defines. Drop the streamk targets, removed upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/10/hipblas/default.nix       | 132 +++++++++++
- .../rocm-modules/10/hipfort/default.nix       |  70 ++++++
- .../rocm-modules/10/hipsolver/default.nix     | 117 +++++++++
- .../rocm-modules/10/hipsparse/default.nix     | 148 ++++++++++++
- .../rocm-modules/10/hipsparselt/default.nix   | 123 ++++++++++
- .../rocm-modules/10/rocalution/default.nix    | 122 ++++++++++
- .../rocm-modules/10/rocsolver/default.nix     | 135 +++++++++++
- .../rocm-modules/10/rocsparse/default.nix     | 159 +++++++++++++
- .../rocm-modules/10/rocsparse/deps.nix        | 223 ++++++++++++++++++
- .../rocwmma/0000-dont-fetch-googletest.patch  |  35 +++
- .../rocm-modules/10/rocwmma/default.nix       | 116 +++++++++
- 11 files changed, 1380 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/hipblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipfort/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsparselt/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocalution/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsparse/deps.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocwmma/default.nix
+ .../10/composable_kernel/base.nix             |   6 +-
+ .../10/composable_kernel/default.nix          | 184 ++++++++++--------
+ .../fix-empty-offload-targets.diff            |   9 +-
+ pkgs/development/rocm-modules/10/default.nix  |   9 +
+ 4 files changed, 124 insertions(+), 84 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/hipblas/default.nix b/pkgs/development/rocm-modules/10/hipblas/default.nix
-new file mode 100644
-index 000000000000..af6c62021180
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipblas/default.nix
-@@ -0,0 +1,132 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  gfortran,
-+  hipblas-common,
-+  rocblas,
-+  rocsolver,
-+  rocsparse,
-+  rocprim,
-+  gtest,
-+  lapack-reference,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+  # for passthru.tests
-+  hipblas,
-+}:
-+
-+# Can also use cuBLAS
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipblas";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/hipblas"
-+      "shared"
-+    ];
-+    hash = "sha256-1+aNDotV5liHBnGddmWtaKYCcsWPxQD3AoEubnghV0M=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipblas";
-+
-+  postPatch = ''
-+    substituteInPlace library/CMakeLists.txt \
-+      --replace-fail "find_package(Git REQUIRED)" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+    gfortran
-+  ];
-+
-+  propagatedBuildInputs = [ hipblas-common ];
-+
-+  buildInputs = [
-+    rocblas
-+    rocprim
-+    rocsparse
-+    rocsolver
-+  ]
-+  ++ lib.optionals buildTests [
-+    gtest
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    lapack-reference
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_COMPILER=${lib.getExe' clr "amdclang++"}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DBUILD_WITH_SOLVER=ON"
-+    "-DAMDGPU_TARGETS=${rocblas.amdgpu_targets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "-DBUILD_CLIENTS_SAMPLES=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/hipblas-test $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/hipblas-bench $benchmark/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv $out/bin/example-* $sample/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks || buildSamples) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  passthru.tests.hipblas-tested = hipblas.override {
-+    buildTests = true;
-+    buildBenchmarks = true;
-+    buildSamples = true;
-+  };
-+
-+  meta = {
-+    description = "ROCm BLAS marshalling library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipblas";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hipfort/default.nix b/pkgs/development/rocm-modules/10/hipfort/default.nix
-new file mode 100644
-index 000000000000..72519db7b045
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipfort/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  gfortran,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipfort";
-+  version = "7.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "hipfort";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-XaB4jauCN41tgD1YHHA2td/yckwfMBemBe/iL0SCxQo=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    rocm-cmake
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "HIPFORT_COMPILER" "${gfortran}/bin/gfortran")
-+    (lib.cmakeFeature "HIPFORT_AR" "${gfortran.cc}/bin/gcc-ar")
-+    (lib.cmakeFeature "HIPFORT_RANLIB" "${gfortran.cc}/bin/gcc-ranlib")
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs bin
-+
-+    substituteInPlace bin/hipfc bin/mymcpu \
-+      --replace-fail "/bin/cat" "cat"
-+
-+    substituteInPlace bin/CMakeLists.txt \
-+      --replace-fail "/bin/mkdir" "mkdir" \
-+      --replace-fail "/bin/cp" "cp" \
-+      --replace-fail "/bin/sed" "sed" \
-+      --replace-fail "/bin/chmod" "chmod" \
-+      --replace-fail "/bin/ln" "ln"
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Fortran interfaces for ROCm libraries";
-+    homepage = "https://github.com/ROCm/hipfort";
-+    changelog = "https://github.com/ROCm/hipfort/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit; # mitx11
-+    mainProgram = "hipfc";
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hipsolver/default.nix b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-new file mode 100644
-index 000000000000..c0f548bf7d1e
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-@@ -0,0 +1,117 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  gfortran,
-+  rocblas,
-+  rocsolver,
-+  rocsparse,
-+  suitesparse,
-+  gtest,
-+  lapack-reference,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+}:
-+
-+# Can also use cuSOLVER
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipsolver";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/hipsolver"
-+      "shared"
-+    ];
-+    hash = "sha256-ts5wuXHoBFZ1WMAk8Ir5cucP75G0SMOWmn3FEH04ZEQ=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipsolver";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    rocblas
-+    rocsolver
-+    rocsparse
-+    suitesparse
-+  ]
-+  ++ lib.optionals buildTests [
-+    gtest
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    lapack-reference
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DBUILD_WITH_SPARSE=OFF" # FIXME: broken - can't find suitesparse/cholmod, looks fixed in master
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "-DBUILD_CLIENTS_SAMPLES=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/hipsolver-test $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/hipsolver-bench $benchmark/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv clients/staging/example-* $sample/bin
-+      patchelf $sample/bin/example-* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "ROCm SOLVER marshalling library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipsolver";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hipsparse/default.nix b/pkgs/development/rocm-modules/10/hipsparse/default.nix
-new file mode 100644
-index 000000000000..7057fb8ceb5b
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipsparse/default.nix
-@@ -0,0 +1,148 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocsparse,
-+  clr,
-+  gfortran,
-+  gtest,
-+  openmp,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+# This can also use cuSPARSE as a backend instead of rocSPARSE
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipsparse";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/hipsparse"
-+      "shared"
-+    ];
-+    hash = "sha256-E1chG+giFtf02fjutoV4yM2XvrQKjgXRSvxs0NBBkvI=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipsparse";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    rocsparse
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gtest
-+  ]
-+  ++ lib.optionals (buildTests || buildSamples) [
-+    openmp
-+  ];
-+
-+  cmakeFlags = [
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
-+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
-+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildSamples)
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ];
-+
-+  # We have to manually generate the matrices
-+  # CMAKE_MATRICES_DIR seems to be reset in clients/tests/CMakeLists.txt
-+  postPatch = lib.optionalString buildTests ''
-+    mkdir -p matrices
-+
-+    ln -s ${rocsparse.passthru.matrices.matrix-01}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-02}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-03}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-04}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-05}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-06}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-07}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-08}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-09}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-10}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-11}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-12}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-13}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-14}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-15}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-16}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-17}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-18}/*.mtx matrices
-+    ln -s ${rocsparse.passthru.matrices.matrix-19}/*.mtx matrices
-+
-+    # Not used by the original cmake, causes an error
-+    rm matrices/*_b.mtx
-+
-+    echo "deps/convert.cpp -> deps/mtx2csr"
-+    hipcc deps/convert.cpp -O3 -o deps/mtx2csr
-+
-+    for mat in $(ls -1 matrices | cut -d "." -f 1); do
-+      echo "mtx2csr: $mat.mtx -> $mat.bin"
-+      deps/mtx2csr matrices/$mat.mtx matrices/$mat.bin
-+      unlink matrices/$mat.mtx
-+    done
-+
-+    substituteInPlace clients/tests/CMakeLists.txt \
-+      --replace "\''${PROJECT_BINARY_DIR}/matrices" "/build/source/matrices"
-+  '';
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/hipsparse-test $test/bin
-+      mv /build/source/matrices $test
-+      rmdir $out/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv clients/staging/example_* $sample/bin
-+      patchelf --set-rpath $out/lib:${
-+        lib.makeLibraryPath (
-+          finalAttrs.buildInputs
-+          ++ [
-+            clr
-+            gfortran.cc
-+          ]
-+        )
-+      } $sample/bin/example_*
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "ROCm SPARSE marshalling library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipsparse";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/hipsparselt/default.nix b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-new file mode 100644
-index 000000000000..9cd7c710a6d6
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-@@ -0,0 +1,123 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  ninja,
-+  git,
-+  pkg-config,
-+  rocm-cmake,
-+  rocm-smi,
-+  clr,
-+  hipsparse,
-+  openmp,
-+  llvm,
-+  msgpack-cxx,
-+  libxml2,
-+  zlib,
-+  zstd,
-+  python3,
-+  python3Packages,
-+  # hipsparselt only supports gfx942/gfx950
-+  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
-+}:
-+
-+let
-+  supportedTargets = (
-+    lib.lists.intersectLists gpuTargets [
-+      "gfx942"
-+      "gfx950"
-+    ]
-+  );
-+  supportsTargetArches = supportedTargets != [ ];
-+  py = python3.withPackages (ps: [
-+    ps.pyyaml
-+    ps.setuptools
-+    ps.packaging
-+    ps.nanobind
-+    ps.msgpack
-+    ps.joblib
-+  ]);
-+  compiler = "amdclang++";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipsparselt${clr.gpuArchSuffix}";
-+  version = "7.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-Al/0yZPn/wqtBFQU1FcGoSquDMObk6HQ3D5sSh5biHg=";
-+    sparseCheckout = [
-+      "projects/hipsparselt"
-+      "projects/hipblaslt/tensilelite"
-+      "projects/hipblaslt/cmake"
-+      "projects/hipblaslt/device-library"
-+      "shared/origami"
-+    ];
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/hipsparselt";
-+
-+  env.CXX = compiler;
-+  env.ROCM_PATH = "${clr}";
-+  env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
-+  env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    git
-+    pkg-config
-+    rocm-cmake
-+    rocm-smi
-+    py
-+    clr
-+  ];
-+
-+  buildInputs = [
-+    llvm.llvm
-+    clr
-+    rocm-cmake
-+    hipsparse
-+    openmp
-+    msgpack-cxx
-+    libxml2
-+    python3Packages.msgpack
-+    zlib
-+    zstd
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" supportedTargets))
-+    (lib.cmakeBool "HIPSPARSELT_ENABLE_DEVICE" supportsTargetArches)
-+    (lib.cmakeBool "HIPSPARSELT_ENABLE_CLIENT" false)
-+    (lib.cmakeBool "HIPSPARSELT_BUILD_TESTING" false)
-+    (lib.cmakeBool "HIPSPARSELT_ENABLE_MARKER" false)
-+    (lib.cmakeBool "HIPBLASLT_ENABLE_ROCROLLER" false)
-+    (lib.cmakeBool "HIPBLASLT_ENABLE_MARKER" false)
-+    (lib.cmakeFeature "CMAKE_C_COMPILER" "amdclang")
-+    (lib.cmakeFeature "CMAKE_HIP_COMPILER" compiler)
-+    (lib.cmakeFeature "CMAKE_CXX_COMPILER" compiler)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NANOBIND" "${python3Packages.nanobind.src}")
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+  ];
-+
-+  passthru.supportsTargetArches = supportsTargetArches;
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "ROCm hipSPARSELt - a SPARSE marshalling library";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipsparselt";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocalution/default.nix b/pkgs/development/rocm-modules/10/rocalution/default.nix
-new file mode 100644
-index 000000000000..8fd50e6fc589
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocalution/default.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocblas,
-+  rocsparse,
-+  rocprim,
-+  rocrand,
-+  clr,
-+  pkg-config,
-+  openmp,
-+  openmpi,
-+  gtest,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ], # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocalution";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocALUTION";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-yPM26e8tGNpPScIriAPRb+6OZfdpX4PgE0E9bmc3FkU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    rocblas
-+    rocsparse
-+    rocprim
-+    rocrand
-+    openmp
-+    openmpi
-+  ]
-+  ++ lib.optionals buildTests [
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    "-DROCM_PATH=${clr}"
-+    "-DHIP_ROOT_DIR=${clr}"
-+    "-DSUPPORT_HIP=ON"
-+    "-DSUPPORT_OMP=ON"
-+    "-DSUPPORT_MPI=ON"
-+    "-DBUILD_CLIENTS_SAMPLES=${if buildSamples then "ON" else "OFF"}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
-+    "-DGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/rocalution-test $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/rocalution-bench $benchmark/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv clients/staging/* $sample/bin
-+      rm $sample/bin/rocalution-test || true
-+      rm $sample/bin/rocalution-bench || true
-+
-+      patchelf --set-rpath \
-+        $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ clr ])} \
-+        $sample/bin/*
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Iterative sparse solvers for ROCm";
-+    homepage = "https://github.com/ROCm/rocALUTION";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocsolver/default.nix b/pkgs/development/rocm-modules/10/rocsolver/default.nix
-new file mode 100644
-index 000000000000..a70d06e30efc
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocsolver/default.nix
-@@ -0,0 +1,135 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocblas,
-+  rocprim,
-+  rocsparse,
-+  clr,
-+  fmt,
-+  gtest,
-+  gfortran,
-+  lapack-reference,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-+  gpuTargets ? (
-+    clr.localGpuTargets or [
-+      "gfx900"
-+      "gfx906"
-+      "gfx908"
-+      "gfx90a"
-+      "gfx942"
-+      "gfx1010"
-+      "gfx1030"
-+      "gfx1100"
-+      "gfx1101"
-+      "gfx1102"
-+      "gfx1150"
-+      "gfx1151"
-+      "gfx1200"
-+      "gfx1201"
-+    ]
-+  ),
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocsolver${clr.gpuArchSuffix}";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocsolver"
-+      "shared"
-+    ];
-+    hash = "sha256-n+Y8RheA0UYeSfpvOw5zfwe4VAW5hsKjlCXtBceGhf0=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocsolver";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    # no ninja, it buffers console output and nix times out long periods of no output
-+    rocm-cmake
-+    clr
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    # FIXME: rocblas and rocsolver can't build in parallel
-+    # but rocsolver doesn't need rocblas' offload builds at build time
-+    # could we build against a rocblas-minimal?
-+    rocblas
-+    rocprim
-+    rocsparse
-+    fmt
-+  ]
-+  ++ lib.optionals buildTests [
-+    gtest
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    lapack-reference
-+  ];
-+
-+  cmakeFlags = [
-+    "-DHIP_CLANG_NUM_PARALLEL_JOBS=4"
-+    "-DCMAKE_VERBOSE_MAKEFILE=ON"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv $out/bin/rocsolver-test $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/rocsolver-bench $benchmark/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      rmdir $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  meta = {
-+    description = "ROCm LAPACK implementation";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocsolver";
-+    license = lib.licenses.bsd2;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+    timeout = 14400; # 4 hours
-+    maxSilent = 14400; # 4 hours
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-new file mode 100644
-index 000000000000..db7b0b156850
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-@@ -0,0 +1,159 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchzip,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocprim,
-+  rocblas,
-+  clr,
-+  gfortran,
-+  gtest,
-+  boost,
-+  python3Packages,
-+  buildTests ? false,
-+  buildBenchmarks ? false, # Seems to depend on tests
-+  gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocsparse${clr.gpuArchSuffix}";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocsparse"
-+      "shared"
-+    ];
-+    hash = "sha256-hkfBTcLig39al2w8zFTSQQnouaou9wlD6VlvIyFTNMg=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    # no ninja, it buffers console output and nix times out long periods of no output
-+    rocm-cmake
-+    clr
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    rocprim
-+    rocblas
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gtest
-+    boost
-+    python3Packages.python
-+    python3Packages.pyyaml
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_COMPILER=amdclang++"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    "-DBUILD_CLIENTS_TESTS=ON"
-+    "-DCMAKE_MATRICES_DIR=/build/source/matrices"
-+    "-Dpython=python3"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+  ];
-+
-+  # We have to manually generate the matrices
-+  postPatch = lib.optionalString (buildTests || buildBenchmarks) ''
-+    mkdir -p matrices
-+
-+    ln -s ${finalAttrs.passthru.matrices.matrix-01}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-02}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-03}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-04}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-05}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-06}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-07}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-08}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-09}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-10}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-11}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-12}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-13}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-14}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-15}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-16}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-17}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-18}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-19}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-20}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-21}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-22}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-23}/*.mtx matrices
-+    ln -s ${finalAttrs.passthru.matrices.matrix-24}/*.mtx matrices
-+
-+    # Not used by the original cmake, causes an error
-+    rm matrices/*_b.mtx
-+
-+    echo "deps/convert.cpp -> deps/mtx2csr"
-+    hipcc deps/convert.cpp -O3 -o deps/mtx2csr
-+
-+    for mat in $(ls -1 matrices | cut -d "." -f 1); do
-+      echo "mtx2csr: $mat.mtx -> $mat.csr"
-+      deps/mtx2csr matrices/$mat.mtx matrices/$mat.csr
-+      unlink matrices/$mat.mtx
-+    done
-+  '';
-+
-+  postInstall =
-+    lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      cp -a $out/bin/* $benchmark/bin
-+      rm $benchmark/bin/rocsparse-test
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks) ''
-+      mkdir -p $test/bin
-+      mv $out/bin/* $test/bin
-+      rm $test/bin/rocsparse-bench || true
-+      mv /build/source/matrices $test
-+      rmdir $out/bin
-+    '';
-+
-+  passthru = {
-+    matrices = import ./deps.nix {
-+      inherit fetchzip;
-+      mirror1 = "https://sparse.tamu.edu/MM";
-+      mirror2 = "https://www.cise.ufl.edu/research/sparse/MM";
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+index ef7304291ed4..b740419c1bf4 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   pname = "composable_kernel_base";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   outputs = [
+     "out"
+@@ -59,12 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-libraries";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       projectRoot
+       "shared"
+     ];
+-    hash = "sha256-Zs6wwPmys1kUlgDD4XzKKw273nH/Ur3HtuYxJjvjDs0=";
++    hash = "sha256-1ycnnO7ul/uFsIPAOWfg641nsx96LI/Txs79RAxaBDI=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/${projectRoot}";
+ 
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/default.nix b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+index ae0707fabbd0..cbe11dfebd2a 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/default.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+@@ -7,6 +7,88 @@
+ let
+   inherit (composable_kernel_base) miOpenReqLibsOnly;
+   parts = {
++    # Compile convolution OBJECT targets in groups; the final build archives them.
++    grouped_conv_bwd = {
++      targets = [
++        "device_grouped_conv1d_bwd_weight_gnwc_instance"
++        "device_grouped_conv1d_bwd_weight_nwgc_instance"
++        "device_grouped_conv2d_bwd_data_nhwgc_instance"
++        "device_grouped_conv2d_bwd_data_gnhwc_instance"
++        "device_grouped_conv2d_bwd_data_ngchw_instance"
++        "device_grouped_conv2d_bwd_weight_nhwgc_instance"
++        "device_grouped_conv2d_bwd_weight_gnhwc_instance"
++        "device_grouped_conv2d_bwd_weight_ngchw_instance"
++      ];
 +    };
++    grouped_conv_fwd = {
++      targets = [
++        "device_grouped_conv1d_fwd_gnwc_instance"
++        "device_grouped_conv2d_fwd_nhwgc_instance"
++        "device_grouped_conv2d_fwd_gnhwc_instance"
++        "device_grouped_conv2d_fwd_ngchw_instance"
++        "device_grouped_conv2d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_bias_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_dynamic_op_nhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_bwd_data_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_gndhwc_instance"
++        "device_grouped_conv3d_bwd_data_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_data_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_bwd_weight_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_gndhwc_instance"
++        "device_grouped_conv3d_bwd_weight_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_weight_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_fwd_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_gndhwc_instance"
++        "device_grouped_conv3d_fwd_ngcdhw_instance"
++        "device_grouped_conv3d_fwd_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convinvscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_add_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_fwd_convscale_relu_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_dynamic_op_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_ab_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_nd = {
++      targets = [
++        "device_grouped_convnd_bwd_weight_instance"
++      ];
++    };
++    conv_other = {
++      targets = [
++        "device_conv1d_bwd_data_instance"
++        "device_conv2d_bwd_data_instance"
++        "device_conv2d_fwd_instance"
++        "device_conv2d_fwd_bias_relu_instance"
++        "device_conv2d_fwd_bias_relu_add_instance"
++        "device_conv3d_bwd_data_instance"
++      ];
++    };
+     _mha = {
+       enabled = !miOpenReqLibsOnly;
+       # mha takes ~3hrs on 64 cores on an EPYC milan system at ~2.5GHz
+@@ -43,63 +125,6 @@ let
+         "gfx950"
+       ];
+     };
+-    grouped_conv_bwd = {
+-      targets = [
+-        "device_grouped_conv1d_bwd_weight_instance"
+-        "device_grouped_conv2d_bwd_data_instance"
+-        "device_grouped_conv2d_bwd_weight_instance"
+-      ];
+-    };
+-    grouped_conv_fwd = {
+-      targets = [
+-        "device_grouped_conv1d_fwd_instance"
+-        "device_grouped_conv2d_fwd_instance"
+-        "device_grouped_conv2d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv2d_fwd_bias_clamp_instance"
+-        "device_grouped_conv2d_fwd_clamp_instance"
+-        "device_grouped_conv2d_fwd_dynamic_op_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_data_instance"
+-        "device_grouped_conv3d_bwd_data_bilinear_instance"
+-        "device_grouped_conv3d_bwd_data_scale_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_weight_instance"
+-        "device_grouped_conv3d_bwd_weight_bilinear_instance"
+-        "device_grouped_conv3d_bwd_weight_scale_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_instance"
+-        "device_grouped_conv3d_fwd_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_clamp_instance"
+-        "device_grouped_conv3d_fwd_bilinear_instance"
+-        "device_grouped_conv3d_fwd_convinvscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_add_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_convscale_relu_instance"
+-        "device_grouped_conv3d_fwd_dynamic_op_instance"
+-        "device_grouped_conv3d_fwd_scale_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_ab_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_nd = {
+-      targets = [
+-        "device_grouped_convnd_bwd_weight_instance"
+-      ];
+-    };
+     batched_gemm1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -136,7 +161,6 @@ let
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+         "device_gemm_universal_reduce_instance"
+-        "device_gemm_universal_streamk_instance"
+       ];
+     };
+     gemm_other1 = {
+@@ -164,17 +188,6 @@ let
+         "device_gemm_multiply_add_instance"
+         "device_gemm_reduce_instance"
+         "device_gemm_splitk_instance"
+-        "device_gemm_streamk_instance"
+-      ];
+-    };
+-    conv = {
+-      targets = [
+-        "device_conv1d_bwd_data_instance"
+-        "device_conv2d_bwd_data_instance"
+-        "device_conv2d_fwd_instance"
+-        "device_conv2d_fwd_bias_relu_instance"
+-        "device_conv2d_fwd_bias_relu_add_instance"
+-        "device_conv3d_bwd_data_instance"
+       ];
+     };
+     pool = {
+@@ -187,11 +200,6 @@ let
+         "device_max_pool_bwd_instance"
+       ];
+     };
+-    other0 = {
+-      targets = [
+-        "device_quantization_instance"
+-      ];
+-    };
+     other1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -243,7 +251,24 @@ let
+         makeTargets = targets;
+         preBuild = ''
+           echo "Building ${part}"
+-          makeFlagsArray+=($makeTargets)
++          # Build the targets this configuration generates; fail on names the CK
++          # source no longer defines, so they are not compiled unsplit later.
++          partTargets=()
++          for target in $makeTargets; do
++            if grep -q "^$target:" Makefile; then
++              partTargets+=("$target")
++            elif grep -rqsE "add_instance_library\($target([[:space:])]|$)" ../library/src/tensor_operation_instance; then
++              echo "CK part ${part}: $target not configured, skipping"
++            else
++              echo "CK part ${part}: $target is not defined in the CK source" >&2
++              exit 1
++            fi
++          done
++          if (( ''${#partTargets[@]} == 0 )); then
++            mkdir -p "$out"
++            exit 0
++          fi
++          makeFlagsArray+=("''${partTargets[@]}")
+           substituteInPlace $(find ./ -name "Makefile" -type f) \
+             --replace-fail '.NOTPARALLEL:' '.UNUSED_NOTPARALLEL:'
+         '';
+@@ -254,7 +279,14 @@ let
+         # Nix/nixpkgs doesn't really have any infra to tell it that this build is unusually memory hungry
+         # So, bodge. Otherwise you end up having to build all of ROCm with a low core limit when
+         # it's only this package that has trouble.
+-        preConfigure = old.preConfigure or "" + ''
++        preConfigure = (old.preConfigure or "") + ''
++          # clang 24 passes NIX_LDFLAGS' self-rpath into the compressed .hip_fatbin,
++          # where it cannot be scrubbed; the parts only emit objects.
++          for _v in NIX_LDFLAGS ''${!NIX_LDFLAGS_*}; do
++            printf -v "$_v" '%s' "$(sed "s| *-rpath $out/lib||g" <<< "''${!_v-}")"
++            export "$_v"
++          done
 +
-+    updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  };
+           MEM_GB_TOTAL=$(awk '/MemTotal/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           MEM_GB_AVAILABLE=$(awk '/MemAvailable/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           APPX_GB=$((MEM_GB_AVAILABLE > MEM_GB_TOTAL ? MEM_GB_TOTAL : MEM_GB_AVAILABLE))
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+index d314873ff61b..ca7b7aceccae 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
++++ b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+@@ -1,8 +1,7 @@
+ diff --git a/library/src/tensor_operation_instance/gpu/CMakeLists.txt b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-index 172f6681b8..d3ddbb2f15 100644
+---- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-+++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-@@ -154,9 +154,15 @@ function(add_instance_library INSTANCE_NAME)
++--- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.472466099 -0700
+++++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.502420794 -0700
++@@ -182,9 +182,15 @@
+                  list(FILTER INST_TARGETS INCLUDE REGEX "gfx12")
+              endif()
+              set(offload_targets)
+@@ -18,6 +17,6 @@ index 172f6681b8..d3ddbb2f15 100644
+ +                    string(APPEND offload_targets "--offload-arch=${target} ")
+ +                endforeach()
+ +            endif()
+-             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS ${offload_targets})
++             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS "${offload_targets}")
+              list(APPEND INST_OBJ ${source})
+          endforeach()
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 709e07e947f7..5c966e60298b 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -158,6 +158,15 @@ let
+ 
+       hipsparselt = self.callPackage ./hipsparselt { };
+ 
++      # hipTensor - Only supports GFX9
 +
-+  meta = {
-+    description = "ROCm SPARSE implementation";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocsparse";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/deps.nix b/pkgs/development/rocm-modules/10/rocsparse/deps.nix
-new file mode 100644
-index 000000000000..00096ca4bf7b
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocsparse/deps.nix
-@@ -0,0 +1,223 @@
-+{
-+  fetchzip,
-+  mirror1,
-+  mirror2,
-+}:
++      composable_kernel_base = self.callPackage ./composable_kernel/base.nix { };
++      composable_kernel = self.callPackage ./composable_kernel { };
 +
-+{
-+  matrix-01 = fetchzip {
-+    hash = "sha256-AHur5ZIDZTFRrO2GV0ieXrffq4KUiGWiZ59pv0fUtEQ=";
++      ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
++        inherit (self) composable_kernel rocm-toolchain;
++      };
 +
-+    urls = [
-+      "${mirror1}/SNAP/amazon0312.tar.gz"
-+      "${mirror2}/SNAP/amazon0312.tar.gz"
-+    ];
-+  };
-+
-+  matrix-02 = fetchzip {
-+    hash = "sha256-0rSxaN4lQcdaCLsvlgicG70FXUxXeERPiEmQ4MzbRdE=";
-+
-+    urls = [
-+      "${mirror1}/Muite/Chebyshev4.tar.gz"
-+      "${mirror2}/Muite/Chebyshev4.tar.gz"
-+    ];
-+  };
-+
-+  matrix-03 = fetchzip {
-+    hash = "sha256-hDzDWDUnHEyFedX/tMNq83ZH8uWyM4xtZYUUAD3rizo=";
-+
-+    urls = [
-+      "${mirror1}/FEMLAB/sme3Dc.tar.gz"
-+      "${mirror2}/FEMLAB/sme3Dc.tar.gz"
-+    ];
-+  };
-+
-+  matrix-04 = fetchzip {
-+    hash = "sha256-GmN2yOt/MoX01rKe05aTyB3ypUP4YbQGOITZ0BqPmC0=";
-+
-+    urls = [
-+      "${mirror1}/Williams/webbase-1M.tar.gz"
-+      "${mirror2}/Williams/webbase-1M.tar.gz"
-+    ];
-+  };
-+
-+  matrix-05 = fetchzip {
-+    hash = "sha256-gQNjfVyWzNM9RwImJGhkhahRmZz74LzDs1oijL7mI7k=";
-+
-+    urls = [
-+      "${mirror1}/Williams/mac_econ_fwd500.tar.gz"
-+      "${mirror2}/Williams/mac_econ_fwd500.tar.gz"
-+    ];
-+  };
-+
-+  matrix-06 = fetchzip {
-+    hash = "sha256-87cdZjntNcTuz5BtO59irhcuRbPllWSbhCEX3Td02qc=";
-+
-+    urls = [
-+      "${mirror1}/Williams/mc2depi.tar.gz"
-+      "${mirror2}/Williams/mc2depi.tar.gz"
-+    ];
-+  };
-+
-+  matrix-07 = fetchzip {
-+    hash = "sha256-WRamuJX3D8Tm+k0q67RjUDG3DeNAxhKiaPkk5afY5eU=";
-+
-+    urls = [
-+      "${mirror1}/Bova/rma10.tar.gz"
-+      "${mirror2}/Bova/rma10.tar.gz"
-+    ];
-+  };
-+
-+  matrix-08 = fetchzip {
-+    hash = "sha256-5dhkm293Mc3lzakKxHy5W5XIn4Rw+gihVh7gyrjEHXo=";
-+
-+    urls = [
-+      "${mirror1}/JGD_BIBD/bibd_22_8.tar.gz"
-+      "${mirror2}/JGD_BIBD/bibd_22_8.tar.gz"
-+    ];
-+  };
-+
-+  matrix-09 = fetchzip {
-+    hash = "sha256-czjLWCjXAjZCk5TGYHaEkwSAzQu3TQ3QyB6eNKR4G88=";
-+
-+    urls = [
-+      "${mirror1}/Hamm/scircuit.tar.gz"
-+      "${mirror2}/Hamm/scircuit.tar.gz"
-+    ];
-+  };
-+
-+  matrix-10 = fetchzip {
-+    hash = "sha256-bYuLnJViAIcIejAkh69/bsNAVIDU4wfTLtD+nmHd6FM=";
-+
-+    urls = [
-+      "${mirror1}/Sandia/ASIC_320k.tar.gz"
-+      "${mirror2}/Sandia/ASIC_320k.tar.gz"
-+    ];
-+  };
-+
-+  matrix-11 = fetchzip {
-+    hash = "sha256-aDwn8P1khYjo2Agbq5m9ZBInJUxf/knJNvyptt0fak0=";
-+
-+    urls = [
-+      "${mirror1}/GHS_psdef/bmwcra_1.tar.gz"
-+      "${mirror2}/GHS_psdef/bmwcra_1.tar.gz"
-+    ];
-+  };
-+
-+  matrix-12 = fetchzip {
-+    hash = "sha256-8OJqA/byhlAZd869TPUzZFdsOiwOoRGfKyhM+RMjXoY=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos1.tar.gz"
-+      "${mirror2}/HB/nos1.tar.gz"
-+    ];
-+  };
-+
-+  matrix-13 = fetchzip {
-+    hash = "sha256-FS0rKqmg+uHwsM/yGfQLBdd7LH/rUrdutkNGBD/Mh1I=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos2.tar.gz"
-+      "${mirror2}/HB/nos2.tar.gz"
-+    ];
-+  };
-+
-+  matrix-14 = fetchzip {
-+    hash = "sha256-DANnlrNJikrI7Pst9vRedtbuxepyHmCIu2yhltc4Qcs=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos3.tar.gz"
-+      "${mirror2}/HB/nos3.tar.gz"
-+    ];
-+  };
-+
-+  matrix-15 = fetchzip {
-+    hash = "sha256-21mUgqjWGUfYgiWwSrKh9vH8Vdt3xzcefmqYNYRpxiY=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos4.tar.gz"
-+      "${mirror2}/HB/nos4.tar.gz"
-+    ];
-+  };
-+
-+  matrix-16 = fetchzip {
-+    hash = "sha256-FOuXvGqBBFNkVS6cexmkluret54hCfCOdK+DOZllE4c=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos5.tar.gz"
-+      "${mirror2}/HB/nos5.tar.gz"
-+    ];
-+  };
-+
-+  matrix-17 = fetchzip {
-+    hash = "sha256-+7NI1rA/qQxYPpjXKHvAaCZ+LSaAJ4xuJvMRMBEUYxg=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos6.tar.gz"
-+      "${mirror2}/HB/nos6.tar.gz"
-+    ];
-+  };
-+
-+  matrix-18 = fetchzip {
-+    hash = "sha256-q3NxJjbwGGcFiQ9nhWfUKgZmdVwCfPmgQoqy0AqOsNc=";
-+
-+    urls = [
-+      "${mirror1}/HB/nos7.tar.gz"
-+      "${mirror2}/HB/nos7.tar.gz"
-+    ];
-+  };
-+
-+  matrix-19 = fetchzip {
-+    hash = "sha256-0GAN6qmVfD+tprIigzuUUUwm5KVhkN9X65wMEvFltDY=";
-+
-+    urls = [
-+      "${mirror1}/DNVS/shipsec1.tar.gz"
-+      "${mirror2}/DNVS/shipsec1.tar.gz"
-+    ];
-+  };
-+
-+  matrix-20 = fetchzip {
-+    hash = "sha256-f28Du/Urxsiq5NkRmRO10Zz9vvGRjEchquzHzbZpZ7U=";
-+
-+    urls = [
-+      "${mirror1}/Cote/mplate.tar.gz"
-+      "${mirror2}/Cote/mplate.tar.gz"
-+    ];
-+  };
-+
-+  matrix-21 = fetchzip {
-+    hash = "sha256-O+Wy0NfCU1hVUOfNR1dJpvDHLBwwa301IRJDrQJnhak=";
-+
-+    urls = [
-+      "${mirror1}/Bai/qc2534.tar.gz"
-+      "${mirror2}/Bai/qc2534.tar.gz"
-+    ];
-+  };
-+
-+  matrix-22 = fetchzip {
-+    hash = "sha256-oxMnt8U5Cf1ILWcBdU6W9jdSMMm+U6bIVl8nm3n3+OA=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron2.tar.gz"
-+      "${mirror2}/Chevron/Chevron2.tar.gz"
-+    ];
-+  };
-+
-+  matrix-23 = fetchzip {
-+    hash = "sha256-MFD9BxFI/3IS7yatW121BAI04fbqrXpgYDT5UKjeKcU=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron3.tar.gz"
-+      "${mirror2}/Chevron/Chevron3.tar.gz"
-+    ];
-+  };
-+
-+  matrix-24 = fetchzip {
-+    hash = "sha256-ikS8O51pe1nt3BNyhvfvqCbVL0+bg/da9bqGqeBDkTg=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron4.tar.gz"
-+      "${mirror2}/Chevron/Chevron4.tar.gz"
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch
-new file mode 100644
-index 000000000000..fa47a3c42249
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch
-@@ -0,0 +1,35 @@
-+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
-+index 0d00883..86ce282 100644
-+--- a/test/CMakeLists.txt
-++++ b/test/CMakeLists.txt
-+@@ -30,30 +30,6 @@ cmake_dependent_option( ROCWMMA_BUILD_VALIDATION_TESTS "Build validation tests"
-+ cmake_dependent_option( ROCWMMA_BUILD_BENCHMARK_TESTS "Build benchmarking tests" OFF "ROCWMMA_BUILD_TESTS" OFF )
-+ cmake_dependent_option( ROCWMMA_BUILD_EXTENDED_TESTS "Build extended test parameter coverage" OFF "ROCWMMA_BUILD_TESTS" OFF )
-+ 
-+-# Test/benchmark requires additional dependencies
-+-include( FetchContent )
-+-
-+-FetchContent_Declare(
-+-  googletest
-+-  GIT_REPOSITORY https://github.com/google/googletest.git
-+-  GIT_TAG release-1.12.1
-+-)
-+-FetchContent_GetProperties(googletest)
-+-if(NOT googletest_POPULATED)
-+-
-+-  # Fetch the content using default details
-+-  FetchContent_Populate(googletest)
-+-  # Save the shared libs setting, then force to static libs
-+-  set(BUILD_SHARED_LIBS_OLD ${BUILD_SHARED_LIBS})
-+-  set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "Build SHARED libraries" FORCE)
-+-  
-+-  # Add gtest targets as static libs
-+-  add_subdirectory(${googletest_SOURCE_DIR} ${googletest_BINARY_DIR})
-+-  
-+-  # Restore shared libs setting
-+-  set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_OLD} CACHE INTERNAL "Build SHARED libraries" FORCE)
-+-endif()
-+-
-+ set(ROCWMMA_TEST_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR})
-+ set(ROCWMMA_COMMON_TEST_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/hip_device.cpp
-+                                 ${CMAKE_CURRENT_SOURCE_DIR}/rocwmma_gtest_main.cpp)
-diff --git a/pkgs/development/rocm-modules/10/rocwmma/default.nix b/pkgs/development/rocm-modules/10/rocwmma/default.nix
-new file mode 100644
-index 000000000000..454cced2a0fd
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocwmma/default.nix
-@@ -0,0 +1,116 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocm-smi,
-+  clr,
-+  openmp,
-+  gtest,
-+  rocblas,
-+  buildTests ? false, # Will likely fail building because wavefront shifts are not supported for certain archs
-+  buildExtendedTests ? false,
-+  buildBenchmarks ? false,
-+  buildSamples ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocwmma";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    "test"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ]
-+  ++ lib.optionals buildSamples [
-+    "sample"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rocm-libraries";
-+    tag = "rocm-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocwmma"
-+      "shared"
-+    ];
-+    hash = "sha256-eoF8a7zknpgvDOSDzolOrdtszUJ5tC7Ur2sRShiQEO0=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocwmma";
-+
-+  patches = lib.optionals (buildTests || buildBenchmarks) [
-+    ./0000-dont-fetch-googletest.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ];
-+
-+  buildInputs = [
-+    openmp
-+  ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    rocm-smi
-+    gtest
-+    rocblas
-+  ];
-+
-+  cmakeFlags = [
-+    "-DROCWMMA_BUILD_TESTS=${if buildTests || buildBenchmarks then "ON" else "OFF"}"
-+    "-DROCWMMA_BUILD_SAMPLES=${if buildSamples then "ON" else "OFF"}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ]
-+  ++ lib.optionals buildExtendedTests [
-+    "-DROCWMMA_BUILD_EXTENDED_TESTS=ON"
-+  ]
-+  ++ lib.optionals buildBenchmarks [
-+    "-DROCWMMA_BUILD_BENCHMARK_TESTS=ON"
-+    "-DROCWMMA_BENCHMARK_WITH_ROCBLAS=ON"
-+  ];
-+
-+  postInstall =
-+    lib.optionalString (buildTests || buildBenchmarks) ''
-+      mkdir -p $test/bin
-+      mv $out/bin/{*_test,*-validate} $test/bin
-+    ''
-+    + lib.optionalString buildBenchmarks ''
-+      mkdir -p $benchmark/bin
-+      mv $out/bin/*-bench $benchmark/bin
-+    ''
-+    + lib.optionalString buildSamples ''
-+      mkdir -p $sample/bin
-+      mv $out/bin/sgemmv $sample/bin
-+      mv $out/bin/simple_gemm $sample/bin
-+      mv $out/bin/simple_dlrm $sample/bin
-+    ''
-+    + lib.optionalString (buildTests || buildBenchmarks || buildSamples) ''
-+      rm -rf $out/bin
-+    '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Mixed precision matrix multiplication and accumulation";
-+    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocwmma";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+       half = self.callPackage ./half { };
+ 
+       # Even if config.rocmSupport is false we need rocmSupport true
