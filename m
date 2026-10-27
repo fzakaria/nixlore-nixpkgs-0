@@ -1,92 +1,67 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/46] rocmPackages_10.rocshmem: init at 10.1
+Subject: [PATCH 28/56] rocmPackages_10.rocprofiler: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:13 +0000
-Message-ID: <579520.patch.14d572ee4a47@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Message-ID: <579521.patch.4f561001c19f@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/14d572ee4a471f8e05d1122a6bd15736bbf7f288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/4f561001c19ff26c0a43a66b7482e81aa9083964
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocshmem copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope.
+Update the rocmPackages.rocprofiler copy from the previous commit to
+ROCm 10.1 and add it to the rocmPackages_10 scope.
 
-From "rocmPackages.rocshmem: move to rocm-systems monorepo, fix device
-bitcode":
-
-rocSHMEM moved into the rocm-systems monorepo in ROCm 10. Switch to the
-sparse-checkout source and fix its device-bitcode build:
-cmake/DeviceBitcode.cmake compiles device-side .bc with a manual clang
-command whose -I list omits the HSA headers (the host librocshmem.a gets
-them via the hsa-runtime64 link interface), so the bitcode build failed
-with "'hsa/hsa.h' file not found". Add rocm-runtime's include dir to the
-bitcode flags.
+From the mass bump:
+- rocprofiler-register: drop 3 fetchpatches now upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 ++
- .../rocm-modules/10/rocshmem/default.nix      | 23 +++++++++++++++----
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix             | 4 ++++
+ pkgs/development/rocm-modules/10/rocprofiler/default.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index fc166698fcda..ca6fa75dbb7f 100644
+index 03ea95c9224f..d18d539f16a2 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -107,6 +107,8 @@ let
+@@ -80,6 +80,10 @@ let
  
-       rccl = self.callPackage ./rccl { };
- 
-+      rocshmem = self.callPackage ./rocshmem { };
+       # hsakmt was merged into rocm-runtime
+       hsakmt = self.rocm-runtime;
 +
-       half = self.callPackage ./half { };
- 
-       # Even if config.rocmSupport is false we need rocmSupport true
-diff --git a/pkgs/development/rocm-modules/10/rocshmem/default.nix b/pkgs/development/rocm-modules/10/rocshmem/default.nix
-index 33c8f4cce5a4..c18d6c77da49 100644
---- a/pkgs/development/rocm-modules/10/rocshmem/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocshmem/default.nix
-@@ -17,14 +17,20 @@
- 
++      rocprofiler = self.callPackage ./rocprofiler {
++        inherit (llvm) clang;
++      };
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+       };
+diff --git a/pkgs/development/rocm-modules/10/rocprofiler/default.nix b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
+index 02500210e2d2..358a2467e797 100644
+--- a/pkgs/development/rocm-modules/10/rocprofiler/default.nix
++++ b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
+@@ -44,18 +44,18 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocshmem${clr.gpuArchSuffix}";
+   pname = "rocprofiler";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
--    repo = "rocSHMEM";
+     repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-7TiUABwCVPvosoLdR8zN+QGiX+OD7iD+HKMLnGMmRYA=";
-+    # rocSHMEM lives in the rocm-systems monorepo since ROCm 10
-+    repo = "rocm-systems";
 +    tag = "therock-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocshmem"
-+      "shared"
-+    ];
-+    hash = "sha256-uVUHYyJbaE5vauN1mczLf7rYNxRSD93eJDIDbzbYzHs=";
+     sparseCheckout = [
+       "projects/rocprofiler"
+       "shared"
+     ];
+     fetchSubmodules = true;
+-    hash = "sha256-Wo0pymD8LsrdczdIUEEVe5x2Id//KIFkh40kliAQgWo=";
++    hash = "sha256-vKs+2TpbxmHZNmQK0WDRRKohUTpu/Zkc1V1b8V+lExk=";
    };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocshmem";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocprofiler";
  
-   nativeBuildInputs = [
-     cmake
-@@ -39,6 +45,15 @@ stdenv.mkDerivation (finalAttrs: {
-     mpi
-   ];
- 
-+  # The device bitcode command does not see the HSA headers the host target gets.
-+  postPatch = ''
-+    substituteInPlace cmake/DeviceBitcode.cmake \
-+      --replace-fail \
-+        '-Xclang -mcode-object-version=none' \
-+        '-Xclang -mcode-object-version=none
-+    -I${rocm-runtime}/include'
-+  '';
-+
-   cmakeFlags = [
-     (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
-     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
