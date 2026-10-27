@@ -1,33 +1,17 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests: fix ghostty test in terminal-emulators
-Date: Tue, 27 Oct 2026 17:02:13 +0000
-Message-ID: <579717.patch.b5dcd1400bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <579717@nixpkgs.nixlore.dev>
-References: <579717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: load a potential system wide git config file
+Date: Tue, 27 Oct 2026 17:05:06 +0000
+Message-ID: <579716.r5671236110@nixpkgs.nixlore.dev>
+In-Reply-To: <579716@nixpkgs.nixlore.dev>
+References: <579716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579717/commits/b5dcd1400bc6214da100d70195abebc61ade3ac7
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579716#pullrequestreview-5671236110
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/579717#issuecomment-6451520553
-
-Co-authored-by: Philip Taron <philip.taron@gmail.com>
----
- nixos/tests/terminal-emulators.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
-index e0913974b86d..7a9489c58fbd 100644
---- a/nixos/tests/terminal-emulators.nix
-+++ b/nixos/tests/terminal-emulators.nix
-@@ -39,6 +39,7 @@ let
-     germinal.pkg = p: p.germinal;
- 
-     ghostty.pkg = p: p.ghostty;
-+    ghostty.cmd = "ghostty -e $command";
- 
-     gnome-terminal.pkg = p: p.gnome-terminal;
- 
+The PR's base branch is set to `master`, but this PR causes 4313 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
