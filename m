@@ -1,30 +1,42 @@
-From: "Andrea Ciceri" <andrea@ciceri.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dump1090-fa: remove PrivateNetwork
-Date: Tue, 27 Oct 2026 20:56:53 +0000
-Message-ID: <579790.patch.50b664579417@nixpkgs.nixlore.dev>
-In-Reply-To: <579790@nixpkgs.nixlore.dev>
-References: <579790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xh: 0.26.2 -> 0.26.3, use system `aws-lc` and `oniguruma`
+Date: Tue, 27 Oct 2026 20:59:13 +0000
+Message-ID: <579787.c6453406927@nixpkgs.nixlore.dev>
+In-Reply-To: <579787@nixpkgs.nixlore.dev>
+References: <579787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579790/commits/50b6645794177bdad2c0c3c224bbd2bf4b25154e
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579787#issuecomment-6453406927
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/dump1090-fa.nix | 1 -
- 1 file changed, 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/dump1090-fa.nix b/nixos/modules/services/misc/dump1090-fa.nix
-index 91f60f2d1d1f..afaa63fef6c8 100644
---- a/nixos/modules/services/misc/dump1090-fa.nix
-+++ b/nixos/modules/services/misc/dump1090-fa.nix
-@@ -42,7 +42,6 @@ in
-         RuntimeDirectory = "dump1090-fa";
-         WorkingDirectory = "%t/dump1090-fa";
-         RuntimeDirectoryMode = 755;
--        PrivateNetwork = true;
-         LockPersonality = true;
-         MemoryDenyWriteExecute = true;
-         NoNewPrivileges = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 579787`
+Commit: [`3a8d50047815e0b0f18d3dd83567a8c1bf64c594`](https://github.com/NixOS/nixpkgs/commit/3a8d50047815e0b0f18d3dd83567a8c1bf64c594) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a8d50047815e0b0f18d3dd83567a8c1bf64c594..pull/579787/head))
+Merge: [`f61cef2fa7b0a2c05b1ab91ed27c4caff200ced1`](https://github.com/NixOS/nixpkgs/commit/f61cef2fa7b0a2c05b1ab91ed27c4caff200ced1)
+
+Triggered by @aidandenlinger (47428697)
+Logs: https://github.com/aidandenlinger/nixpkgs-review-gha/actions/runs/40581918742/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- xh
