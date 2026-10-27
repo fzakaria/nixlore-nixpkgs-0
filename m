@@ -1,55 +1,15 @@
 From: "caldetas" <caldetas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gradient-frontend: update pnpmDeps hash
-Date: Tue, 27 Oct 2026 11:09:25 +0000
-Message-ID: <579625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradient-frontend: update pnpmDeps hash
+Date: Tue, 27 Oct 2026 11:09:26 +0000
+Message-ID: <579625.patch.f526ce0091dc@nixpkgs.nixlore.dev>
+In-Reply-To: <579625@nixpkgs.nixlore.dev>
+References: <579625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579625/commits/f526ce0091dc4cca9cc58450989ed61a59c3dbe7
 X-GitHub-Login: caldetas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the `fetchPnpmDeps` hash for `gradient-frontend`.
-
-The current hash (`sha256-MWtr...`) fails on x86_64-linux: Nix reports
-`sha256-7LhcfB/O0p2KipGNe3ixEBe9bYhKRFVdzP8chKwBd3I=` as the calculated hash.
-This updates the expected hash to match the fetched pnpm dependencies.
-
-
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579625
-base-commit: 933b243767c0c3b2bd786195b1e6dc796d5b1a72
+[nixlore: commit f526ce0091dc4cca9cc58450989ed61a59c3dbe7 is a merge and has no patch of its own.]
