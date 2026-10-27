@@ -1,47 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.astropy: disable build-date-dependent irreproducible test
-Date: Tue, 27 Oct 2026 00:03:28 +0000
-Message-ID: <579447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.astropy: disable build-date-dependent irreproducible test
+Date: Tue, 27 Oct 2026 00:03:29 +0000
+Message-ID: <579447.patch.960a3a111e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <579447@nixpkgs.nixlore.dev>
+References: <579447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579447/commits/960a3a111e3d98d7ba116fdb554202f60e1bda55
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to patch the `brotli` CVE fix (https://github.com/NixOS/nixpkgs/issues/577796) into an older nixpkgs, I noticed software doesn't build because `astropy` being its dependency has a test that fails 300 days after the release of some celestial data table.
+See: https://github.com/astropy/astropy/issues/20725
 
-There's no place for "time bomb tests" in nixpkgs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Test-disabling only
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5.5 in Zoo Code, human review.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579447
-base-commit: ac1883804d47596a7218ebfe145c1d5c6ae1b477
+ pkgs/development/python-modules/astropy/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index 02291cdfef73..55bb4db82bb1 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -153,6 +153,14 @@ buildPythonPackage rec {
+   pytestFlags = [
+     "--hypothesis-profile=ci"
+   ];
++  disabledTests = [
++    # Depends on the build date: Asserts that the IERS-B table bundled in
++    # `astropy-iers-data` covers `Time.now() - 300 days`, so it fails for any
++    # build more than 300 days after the end of that table.
++    # Tests run by nixpkgs should not be time-dependent for reproducibility.
++    # See https://github.com/astropy/astropy/issues/20725
++    "test_iers_b_out_of_range_handling"
++  ];
+   postCheck = ''
+     rm conftest.py
+   '';
