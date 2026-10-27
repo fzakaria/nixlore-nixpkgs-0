@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop sztupi
-Date: Tue, 27 Oct 2026 08:39:04 +0000
-Message-ID: <576965.r5664200810@nixpkgs.nixlore.dev>
-In-Reply-To: <576965@nixpkgs.nixlore.dev>
-References: <576965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop bodil
+Date: Tue, 27 Oct 2026 08:39:09 +0000
+Message-ID: <576959.r5664201819@nixpkgs.nixlore.dev>
+In-Reply-To: <576959@nixpkgs.nixlore.dev>
+References: <576959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576965#pullrequestreview-5664200810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576959#pullrequestreview-5664201819
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
