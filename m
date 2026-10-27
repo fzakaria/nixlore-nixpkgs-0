@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: always use c++20
-Date: Thu, 22 Oct 2026 14:36:27 +0000
-Message-ID: <500088.closed.1792679787@nixpkgs.nixlore.dev>
-In-Reply-To: <500088@nixpkgs.nixlore.dev>
-References: <500088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mapillary_tools, mapillary-desktop-uploader: init
+Date: Tue, 27 Oct 2026 12:39:16 +0000
+Message-ID: <500152.c6442091226@nixpkgs.nixlore.dev>
+In-Reply-To: <500152@nixpkgs.nixlore.dev>
+References: <500152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500088
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#issuecomment-6442091226
+X-GitHub-Login: StrangeGirlMurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@FliegendeWurst @Sigmanificient @sikmir 
+
+pinging anyone who was once evolved again to hopefully finally move this along now...
