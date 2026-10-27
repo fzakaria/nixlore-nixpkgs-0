@@ -1,95 +1,140 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/78] rocmPackages_10.hipfort: init at 10.1.0
-Date: Tue, 27 Oct 2026 04:26:59 +0000
-Message-ID: <579527.patch.8e12dc08fc3a@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/65] rocmPackages_10.migraphx: init at 10.1
+Date: Tue, 27 Oct 2026 04:27:00 +0000
+Message-ID: <579525.patch.4ce157e3e6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/8e12dc08fc3af953ade4240b0a35755e6d0cb5b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/4ce157e3e6fe5d310864c9767e3a0fd8e13ed4f0
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.hipfort copy from the previous commit to ROCm
+Update the rocmPackages.migraphx copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope.
 
-From "rocmPackages.hipfort: 7.2.4 -> 10.1.0":
+From "rocmPackages.migraphx: 7.2.4 -> 10.1.0, stub
+rocm_add_version_resource":
 
-hipfort keeps the three-component rocm-X.Y.Z tag scheme (rocm-10.1.0),
-so it is not derived from the therock-X.Y monorepo tags like the rest of
-the set.
+Its rocm-10.1 tag calls rocm_add_version_resource() in
+src/CMakeLists.txt, but that rocm-cmake macro is not present in the
+therock-10.1 tag the rest of the set builds against (it currently only
+lives on rocm-cmake's develop branch), so configure fails with 'Unknown
+CMake command "rocm_add_version_resource"'.
 
-hipfort 10.x dropped the bin/ wrapper scripts (hipfc, mymcpu) entirely
-and is now a pure Fortran interface library, so the obsolete bin/
-postPatch and meta.mainProgram are removed.
+Upstream the macro's entire body is guarded by if(WIN32) -- it only
+emits a Windows .rc VERSIONINFO resource and is a no-op on Linux.
+Provide a guarded no-op stub after find_package(ROCmCMakeBuildTools) so
+it stays inert once rocm-cmake ships the macro on a release tag.
+
+This unblocks onnxruntime's MIGraphX execution provider and, through it,
+obs-backgroundremoval on ROCm 10.
+
+Revised during the split review:
+
+Take rocmlir-triton, the rocMLIR fork MIGraphX 10.1 pins.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 ++
- .../rocm-modules/10/hipfort/default.nix       | 19 ++-----------------
- 2 files changed, 4 insertions(+), 17 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +
+ .../rocm-modules/10/migraphx/default.nix      | 42 ++++++++++++-------
+ 2 files changed, 30 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 1238c93ec6dd..0cbb030a9d7a 100644
+index 213f0452e0c1..6d29b532ea4e 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -125,6 +125,8 @@ let
+@@ -181,6 +181,8 @@ let
  
-       hipsparse = self.callPackage ./hipsparse { };
+       miopen-hip = self.miopen;
  
-+      hipfort = self.callPackage ./hipfort { };
++      migraphx = self.callPackage ./migraphx { stdenv = origStdenv; };
 +
-       hipfft = self.callPackage ./hipfft { };
- 
-       tensile = pyPackages.callPackage ./tensile {
-diff --git a/pkgs/development/rocm-modules/10/hipfort/default.nix b/pkgs/development/rocm-modules/10/hipfort/default.nix
-index 72519db7b045..c8430de356c8 100644
---- a/pkgs/development/rocm-modules/10/hipfort/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipfort/default.nix
-@@ -10,13 +10,13 @@
- 
+       # Even if config.rocmSupport is false we need rocmSupport true
+       # version of ucc/ucx in openmpi in this package set
+       openmpi = openmpi-orig.override (
+diff --git a/pkgs/development/rocm-modules/10/migraphx/default.nix b/pkgs/development/rocm-modules/10/migraphx/default.nix
+index dfa8bd5ea457..3008b3bba10d 100644
+--- a/pkgs/development/rocm-modules/10/migraphx/default.nix
++++ b/pkgs/development/rocm-modules/10/migraphx/default.nix
+@@ -13,7 +13,7 @@
+   hipblas-common,
+   hipblas,
+   hipblaslt,
+-  rocmlir,
++  rocmlir-triton,
+   miopen,
+   protobuf,
+   abseil-cpp,
+@@ -65,7 +65,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipfort";
+   pname = "migraphx";
 -  version = "7.2.4";
-+  version = "10.1.0";
++  version = "10.1";
  
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "ROCm";
-     repo = "hipfort";
+     repo = "AMDMIGraphX";
      tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-XaB4jauCN41tgD1YHHA2td/yckwfMBemBe/iL0SCxQo=";
-+    hash = "sha256-/Q/wVXkJJjDSsqVRSdtMPyOw72SRDawxnyv4BY0be8g=";
+-    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
++    hash = "sha256-NusXF2BrmLrAbImnBh4zGKrsBs2O8E6R0kMmPN5S858=";
    };
  
-   __structuredAttrs = true;
-@@ -42,20 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+   nativeBuildInputs = [
+@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hipblas-common
+     hipblas
+     hipblaslt
+-    rocmlir
++    rocmlir-triton
+     miopen
+     protobuf
+     half
+@@ -149,18 +149,32 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
--  postPatch = ''
--    patchShebangs bin
--
--    substituteInPlace bin/hipfc bin/mymcpu \
--      --replace-fail "/bin/cat" "cat"
--
--    substituteInPlace bin/CMakeLists.txt \
--      --replace-fail "/bin/mkdir" "mkdir" \
--      --replace-fail "/bin/cp" "cp" \
--      --replace-fail "/bin/sed" "sed" \
--      --replace-fail "/bin/chmod" "chmod" \
--      --replace-fail "/bin/ln" "ln"
--  '';
--
-   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+   postPatch = ''
+-    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
+-    patchShebangs tools
++        export CXXFLAGS+=" -w -isystem${rocmlir-triton}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
++        patchShebangs tools
  
-   meta = {
-@@ -63,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/ROCm/hipfort";
-     changelog = "https://github.com/ROCm/hipfort/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit; # mitx11
--    mainProgram = "hipfc";
-     teams = [ lib.teams.rocm ];
-     platforms = lib.platforms.linux;
-   };
+-    # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
+-    substituteInPlace CMakeLists.txt \
+-      --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
++        # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
++        substituteInPlace CMakeLists.txt \
++          --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
++
++        # AMDMIGraphX's rocm-10.1 tag calls rocm_add_version_resource (src/CMakeLists.txt),
++        # a macro only present in rocm-cmake newer than the therock-10.1 tag the rest of
++        # the set builds against. Upstream it merely emits a Windows .rc VERSIONINFO
++        # resource (its whole body is guarded by `if(WIN32)`), so it is a no-op on Linux.
++        # Provide a guarded stub until rocm-cmake ships it on a release tag.
++        substituteInPlace CMakeLists.txt \
++          --replace-fail \
++            'find_package(ROCmCMakeBuildTools REQUIRED)' \
++            'find_package(ROCmCMakeBuildTools REQUIRED)
++    if(NOT COMMAND rocm_add_version_resource)
++      function(rocm_add_version_resource)
++      endfunction()
++    endif()'
+ 
+-    # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
+-    # The embed mechanism generates char[] arrays that can't store unicode −
+-    # which has values >127
+-    substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
+-      --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
++        # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
++        # The embed mechanism generates char[] arrays that can't store unicode −
++        # which has values >127
++        substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
++          --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
+   ''
+   + lib.optionalString (!buildDocs) ''
+     substituteInPlace CMakeLists.txt \
