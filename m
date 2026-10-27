@@ -1,60 +1,41 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/46] rocmPackages_10.rocgdb: init at 10.1
+Subject: [PATCH 22/56] rocmPackages_10: share rocprof-compute-viewer, mscclpp with rocmPackages
 Date: Tue, 27 Oct 2026 04:26:07 +0000
-Message-ID: <579520.patch.b6da8b203735@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Message-ID: <579521.patch.fc862ae387e4@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/b6da8b203735148d534bf8d0e076a5aba415fd0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/fc862ae387e4cdbdf7f70878ff03066dcd89e4c3
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocgdb copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope.
-
-From "rocmPackages.rocgdb: 7.2.4 -> 10.1.0".
+rocprof-compute-viewer, mscclpp are unchanged between ROCm 7.2.4 and
+10.1 (no 10.x upstream release, or versioned independently of ROCm), so
+the rocmPackages_10 scope calls the existing expression instead of
+copying it.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix        | 2 ++
- pkgs/development/rocm-modules/10/rocgdb/default.nix | 7 ++++---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 76ea49641bb1..f10765a04559 100644
+index fc71188cf36b..6adebf4b7c68 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -90,6 +90,8 @@ let
+@@ -82,8 +82,12 @@ let
+         inherit (llvm) clang;
+       };
  
++      rocprof-compute-viewer = self.callPackage ../rocprof-compute-viewer { };
++
        roctracer = self.callPackage ./roctracer { };
  
-+      rocgdb = self.callPackage ./rocgdb { };
++      mscclpp = self.callPackage ../mscclpp { };
 +
-       rocdbgapi = self.callPackage ./rocdbgapi { };
+       half = self.callPackage ./half { };
  
-       mscclpp = self.callPackage ../mscclpp { };
-diff --git a/pkgs/development/rocm-modules/10/rocgdb/default.nix b/pkgs/development/rocm-modules/10/rocgdb/default.nix
-index 121cf2567c22..72e5d0e966d8 100644
---- a/pkgs/development/rocm-modules/10/rocgdb/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocgdb/default.nix
-@@ -23,13 +23,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocgdb";
--  version = "7.2.4";
-+  version = "10.1";
- 
-   src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "ROCgdb";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-oml/HLExnnjh7+axeWPZRWecpwK2BnzVOaGvXYhrxKs=";
-+    # ROCgdb switched to the two-component therock-X.Y tag scheme in 10.0.
-+    tag = "therock-${finalAttrs.version}";
-+    hash = "sha256-BenTuntdO+NUgzty0en2b7uaIvugISNU4rqxRG/Ka1w=";
-   };
- 
-   nativeBuildInputs = [
+       # Even if config.rocmSupport is false we need rocmSupport true
