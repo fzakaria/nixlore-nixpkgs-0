@@ -1,29 +1,21 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "no-mood" <no-mood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
-Date: Tue, 27 Oct 2026 17:40:34 +0000
-Message-ID: <574139.rc4392120547@nixpkgs.nixlore.dev>
-In-Reply-To: <574139.rc4325266208@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev> <574139.rc4325266208@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 17:56:49 +0000
+Message-ID: <574139.c6449633665@nixpkgs.nixlore.dev>
+In-Reply-To: <574139@nixpkgs.nixlore.dev>
+References: <574139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#discussion_r4392120547
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#issuecomment-6449633665
+X-GitHub-Login: no-mood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epic-games-launcher/package.nix b/pkgs/by-name/ep/epic-games-launcher/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    install -Dm444 ${appimageContents}/usr/share/applications/epic-games-launcher.desktop \
-> +      -t $out/share/applications
-> +    substituteInPlace $out/share/applications/epic-games-launcher.desktop \
-> +      --replace-fail 'Exec=EpicGamesLauncher' 'Exec=epic-games-launcher'
-> +
-> +    for size in 32x32 128x128 256x256@2; do
-> +      install -Dm444 ${appimageContents}/usr/share/icons/hicolor/$size/apps/EpicGamesLauncher.png \
-> +        -t $out/share/icons/hicolor/$size/apps
+> hey I got "Error: xrandr is not installed or not in PATH." when trying to launch a game so I think some dependencies are probably still missing
 
-> The launcher has just been released, so I'd say it's up to icon themes to provide an icon under the right name (which I expect will happen anyway), rather than changing upstream's behavior here
+Which game was it? I haven't hit this error in my testing. From what I can see it comes from GE-Proton's `proton` script, which runs `xrandr` to detect the primary monitor when the Wine Wayland driver is enabled. Do you have `PROTON_ENABLE_WAYLAND=1` set?
 
-good point
+I wanted to avoid adding a lot of packages that may not be needed, so locally I'm following the same approach as heroic (`steam.buildRuntimeEnv` with `extraPkgs`/`extraLibraries`/`extraEnv` overridable), plus `python3`, since heroic launches Proton through `umu-run` while this launcher runs GE-Proton's `proton` script directly, and `xrandr` for the case above. If you have other errors or logs, let me know and I'll look into it, so I can add the packages that are actually needed.
+
+Also, do you get this error with heroic too? Based on that, you shouldn't
