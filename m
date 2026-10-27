@@ -1,15 +1,23 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pillow-heif: 1.4.0 -> 1.8.0
-Date: Mon, 26 Oct 2026 23:35:35 +0000
-Message-ID: <572479.merged.1793057735@nixpkgs.nixlore.dev>
-In-Reply-To: <572479@nixpkgs.nixlore.dev>
-References: <572479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.9.0 -> 0.10.0
+Date: Tue, 27 Oct 2026 15:52:26 +0000
+Message-ID: <572423.c6446658869@nixpkgs.nixlore.dev>
+In-Reply-To: <572423@nixpkgs.nixlore.dev>
+References: <572423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572479
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572423#issuecomment-6446658869
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 46d1334742b1d53d3190cb7b083800bbcc464dfa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572423`
+Commit: `e46cb7fdf7097876dff99cb16c2bc85a9f8dd063`
+
+---
+### `x86_64-linux`
