@@ -1,47 +1,47 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/61] rocmPackages_10.rocrand: init at 10.1
+Subject: [PATCH 34/65] rocmPackages_10.rocprim: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:31 +0000
-Message-ID: <579524.patch.5eef68b796ed@nixpkgs.nixlore.dev>
-In-Reply-To: <579524@nixpkgs.nixlore.dev>
-References: <579524@nixpkgs.nixlore.dev>
+Message-ID: <579525.patch.f0aa5c341af2@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/5eef68b796ed6041a12980de0da1681564a7c1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/f0aa5c341af2bd7a7932730390f35d33026644ad
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocrand copy from the previous commit to ROCm
+Update the rocmPackages.rocprim copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
  pkgs/development/rocm-modules/10/default.nix         | 2 ++
- pkgs/development/rocm-modules/10/rocrand/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/rocprim/default.nix | 6 +++---
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 9c5f6626b719..9c26f7c00d75 100644
+index ca6fa75dbb7f..833cc3a3535f 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -107,6 +107,8 @@ let
+@@ -103,6 +103,8 @@ let
  
-       rocthrust = self.callPackage ./rocthrust { };
+       rocr-debug-agent = self.callPackage ./rocr-debug-agent { };
  
-+      rocrand = self.callPackage ./rocrand { };
++      rocprim = self.callPackage ./rocprim { };
 +
        mscclpp = self.callPackage ../mscclpp { };
  
        rccl = self.callPackage ./rccl { };
-diff --git a/pkgs/development/rocm-modules/10/rocrand/default.nix b/pkgs/development/rocm-modules/10/rocrand/default.nix
-index cefff33fafd6..412b24ff7ce1 100644
---- a/pkgs/development/rocm-modules/10/rocrand/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocrand/default.nix
+diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
+index 577cbfb86201..07bf5ac9dcd2 100644
+--- a/pkgs/development/rocm-modules/10/rocprim/default.nix
++++ b/pkgs/development/rocm-modules/10/rocprim/default.nix
 @@ -15,7 +15,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocrand${clr.gpuArchSuffix}";
+   pname = "rocprim";
 -  version = "7.2.4";
 +  version = "10.1";
  
@@ -54,11 +54,11 @@ index cefff33fafd6..412b24ff7ce1 100644
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocrand"
+       "projects/rocprim"
        "shared"
      ];
--    hash = "sha256-tl++h7LSEXf0jWe007+RIRwYHdB6TKPDpzipj1Emew8=";
-+    hash = "sha256-vBNKXBOfBi+f9VaxZWaka/phgidi/lGOow+aSjBpy+4=";
+-    hash = "sha256-e0mZ27OXyblcnXQGv2ex/CvWx9smw6nBbHZIijj7lP8=";
++    hash = "sha256-ObSLanTmi2Utv7kWM7hjnVzmNU2e4P23SB3+7Z3qO0o=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocrand";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocprim";
  
