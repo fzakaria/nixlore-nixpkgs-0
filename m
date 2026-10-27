@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313: 3.13.16 -> 3.13.17
-Date: Tue, 27 Oct 2026 07:55:43 +0000
-Message-ID: <577702.merged.1793087743@nixpkgs.nixlore.dev>
-In-Reply-To: <577702@nixpkgs.nixlore.dev>
-References: <577702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add falco
+Date: Tue, 27 Oct 2026 08:23:13 +0000
+Message-ID: <578025.c6437076752@nixpkgs.nixlore.dev>
+In-Reply-To: <578025@nixpkgs.nixlore.dev>
+References: <578025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578025#issuecomment-6437076752
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3d6b928e6882395fa27159a0dda91428f922bd4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578025`
+Commit: `018f3cdc6dae453267002389be4f8d1308c6fe52`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- falco-plugin-container
+- falco
