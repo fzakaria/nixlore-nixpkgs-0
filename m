@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "biskasarchaniotakis" <biskasarchaniotakis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
-Date: Tue, 27 Oct 2026 08:12:59 +0000
-Message-ID: <579176.c6436910607@nixpkgs.nixlore.dev>
-In-Reply-To: <579176@nixpkgs.nixlore.dev>
-References: <579176@nixpkgs.nixlore.dev>
+Subject: Re: modrinth-app: stuck compiling and build cache doesnt exist on hydra server
+Date: Tue, 27 Oct 2026 09:17:14 +0000
+Message-ID: <579149.c6438065758@nixpkgs.nixlore.dev>
+In-Reply-To: <579149@nixpkgs.nixlore.dev>
+References: <579149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579176#issuecomment-6436910607
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579149#issuecomment-6438065758
+X-GitHub-Login: biskasarchaniotakis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened https://github.com/NixOS/nixpkgs/pull/579314
+> 3\. consider using free alternatives like `prismlauncher` instead (which is already in your provided configuration anyways)
+
+@TheArcaneBrony how do I import form modrinth since I can’t export to mrpack?
