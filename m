@@ -1,53 +1,59 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "Shun Ueda" <git@shunueda.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.magit-difftastic: init at 0-unstable-2026-10-07
-Date: Tue, 27 Oct 2026 03:02:00 +0000
-Message-ID: <579497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.magit-difftastic: init at 0-unstable-2026-10-07
+Date: Tue, 27 Oct 2026 03:02:01 +0000
+Message-ID: <579497.patch.0ce8e7ef53bd@nixpkgs.nixlore.dev>
+In-Reply-To: <579497@nixpkgs.nixlore.dev>
+References: <579497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579497/commits/0ce8e7ef53bd9847b89b6895be4343be4b0783b9
 X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init [magit-difftastic](https://github.com/rschmukler/magit-difftastic) -- "Integrate difftastic into magit". Well maintained package with 60+ stars.
-
-Issue on upstream to request Melpa submission, stale for a few months: https://github.com/rschmukler/magit-difftastic/issues/13
-
-Listing myself as a maintainer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579497
-base-commit: 0ea84757b36a8ad56a89a73b3cc51d868ac363ee
+ .../magit-difftastic/package.nix              | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/magit-difftastic/package.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/magit-difftastic/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/magit-difftastic/package.nix
+new file mode 100644
+index 000000000000..17c19f2975e1
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/magit-difftastic/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  melpaBuild,
++  fetchFromGitHub,
++  nix-update-script,
++  magit,
++  difftastic,
++}:
++
++melpaBuild {
++  pname = "magit-difftastic";
++  version = "0-unstable-2026-10-07";
++
++  src = fetchFromGitHub {
++    owner = "rschmukler";
++    repo = "magit-difftastic";
++    rev = "9394ab5e7a29d4507cc69471ea13a14a4bf78da1";
++    hash = "sha256-+/eF/FFgwdRX0wX2reCoNXmwIgH7ZsoJLJXGKqN6Vsk=";
++  };
++
++  packageRequires = [
++    magit
++    difftastic
++  ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
++
++  meta = {
++    description = "Integrate difftastic into magit";
++    homepage = "https://github.com/rschmukler/magit-difftastic";
++    maintainers = [ lib.maintainers.shunueda ];
++    license = lib.licenses.mit;
++  };
++}
