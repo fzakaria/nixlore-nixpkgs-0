@@ -1,51 +1,35 @@
-From: "Nomadcxx" <Nomadcxx@users.noreply.github.com>
+From: "Nomadcxx" <noovie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sysc-greet: init at 1.3.2
-Date: Tue, 27 Oct 2026 10:16:26 +0000
-Message-ID: <579610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nomadcxx
+Date: Tue, 27 Oct 2026 10:16:27 +0000
+Message-ID: <579610.patch.e2f63db2bfd0@nixpkgs.nixlore.dev>
+In-Reply-To: <579610@nixpkgs.nixlore.dev>
+References: <579610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610/commits/e2f63db2bfd01d357e65deb52f3b6cbfc2928aaa
 X-GitHub-Login: Nomadcxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [sysc-greet](https://github.com/Nomadcxx/sysc-greet), a graphical console greeter for greetd. It uses Go and Bubble Tea and runs inside kitty on a Wayland compositor.
-
-Assets and example compositor/kitty configs install under `share/sysc-greet`. The configs use the packaged binary's store path. A NixOS module for `services.greetd` will follow in a separate PR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`: `sysc-greet --version` reports `sysc-greet 1.3.2`.
-  - [x] Ran `nixpkgs-review` on this PR: 1 package built (`sysc-greet`). See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579610
-base-commit: a53f966693de1744aa545ede585c4475c26b6679
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8e7268e1f186..7fb4bb75163d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21602,6 +21602,12 @@
+     name = "Alessio Caiazza";
+     matrix = "@alessio:caiazza.info";
+   };
++  nomadcxx = {
++    name = "RAMA";
++    email = "rama@syscworks.dev";
++    github = "Nomadcxx";
++    githubId = 143774106;
++  };
+   nomadium = {
+     email = "miguel@miguel.cc";
+     github = "nomadium";
