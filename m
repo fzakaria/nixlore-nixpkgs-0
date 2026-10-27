@@ -1,71 +1,103 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/58] rocmPackages_10: init
-Date: Tue, 27 Oct 2026 04:25:50 +0000
-Message-ID: <579522.patch.fd15a8a16162@nixpkgs.nixlore.dev>
-In-Reply-To: <579522@nixpkgs.nixlore.dev>
-References: <579522@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] rocmPackages_10.half: init at 10.1
+Date: Tue, 27 Oct 2026 04:25:51 +0000
+Message-ID: <579517.patch.3997baabe147@nixpkgs.nixlore.dev>
+In-Reply-To: <579517@nixpkgs.nixlore.dev>
+References: <579517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579522/commits/fd15a8a16162dd5b2f587b046518bf14f41e7529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517/commits/3997baabe1477a6e82a566f5fdef67058e2ccbea
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an empty rocmPackages_10 scope next to rocmPackages, sharing its
-structure (rocm-modules/10/default.nix is derived from
-rocm-modules/default.nix). The following PRs add the ROCm 10.1 packages
-to it tier by tier; a final PR on staging switches rocmPackages over.
-Following the rocmPackages_5/_6 layout.
-
-It is deliberately not wrapped in recurseIntoAttrs, so Hydra and the CI
-rebuild count are unaffected until the switch.
-
-The update script runs with maxMajor = 10, the therock- tag prefix, and
-setName = "rocmPackages_10".
+Update the rocmPackages.half copy from the previous commit to ROCm 10.1
+and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/default.nix
+ pkgs/development/rocm-modules/10/default.nix  | 29 +++++++++++++++++++
+ .../rocm-modules/10/half/default.nix          |  4 +--
+ 2 files changed, 31 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-new file mode 100644
-index 000000000000..47b10a6e9e7f
---- /dev/null
+index 3356c1c61fdf..fc71188cf36b 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -0,0 +1,19 @@
-+{
-+  lib,
-+  newScope,
-+}:
-+
-+let
-+  outer = lib.makeScope newScope (self: {
-+
-+    rocmUpdateScript = self.callPackage ../update.nix {
-+      maxMajor = 10;
-+      tagPrefixes = [
-+        "rocm"
-+        "therock"
-+      ];
-+      setName = "rocmPackages_10";
-+    };
-+  });
-+in
-+outer
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84975494cd37..3d980af6b639 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1818,6 +1818,8 @@ with pkgs;
-     ;
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  config,
+   callPackage,
+   newScope,
+   python3Packages,
++  openmpi,
+   stdenv,
+ }:
  
-   rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
-+  # Kept out of Hydra until the default ROCm scope switches.
-+  rocmPackages_10 = callPackage ../development/rocm-modules/10 { };
+@@ -13,6 +15,7 @@ let
+       inherit (self) llvm;
+       origStdenv = stdenv;
+       pyPackages = python3Packages;
++      openmpi-orig = openmpi;
+       rocmClangStdenv = llvm.rocmClangStdenv;
+     in
+     {
+@@ -72,11 +75,37 @@ let
+       hipify = self.callPackage ./hipify {
+         stdenv = origStdenv;
+       };
++
++      # hsakmt was merged into rocm-runtime
++      hsakmt = self.rocm-runtime;
+       rocprofiler-register = self.callPackage ./rocprofiler-register {
+         inherit (llvm) clang;
+       };
  
-   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
+       roctracer = self.callPackage ./roctracer { };
++
++      half = self.callPackage ./half { };
++
++      # Even if config.rocmSupport is false we need rocmSupport true
++      # version of ucc/ucx in openmpi in this package set
++      openmpi = openmpi-orig.override (
++        prev:
++        let
++          ucx = prev.ucx.override {
++            enableCuda = false;
++            enableRocm = true;
++            rocmPackages = self;
++          };
++        in
++        {
++          inherit ucx;
++          ucc = prev.ucc.override {
++            enableCuda = false;
++            inherit ucx;
++          };
++        }
++      );
++      mpi = self.openmpi;
+     }
+   );
+   scopeForArches =
+diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
+index 8541b82d596f..ae57c10d2cae 100644
+--- a/pkgs/development/rocm-modules/10/half/default.nix
++++ b/pkgs/development/rocm-modules/10/half/default.nix
+@@ -9,12 +9,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "half";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "half";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
+   };
  
