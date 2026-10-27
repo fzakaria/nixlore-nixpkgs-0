@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskwatch: 0.6.1 -> 0.7.0
-Date: Tue, 27 Oct 2026 08:13:11 +0000
-Message-ID: <579562.merged.1793088791@nixpkgs.nixlore.dev>
-In-Reply-To: <579562@nixpkgs.nixlore.dev>
-References: <579562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] postgresqlPackages.pgvectorscale: 0.9.0 -> 0.9.1
+Date: Tue, 27 Oct 2026 08:42:21 +0000
+Message-ID: <579560.r5664243693@nixpkgs.nixlore.dev>
+In-Reply-To: <579560@nixpkgs.nixlore.dev>
+References: <579560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579562
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579560#pullrequestreview-5664243693
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73718aad11615319a1677f98e8267ee222efb68d.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
