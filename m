@@ -1,378 +1,362 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/65] rocmPackages_10: copy MIGraphX, RPP, MIVisionX from rocmPackages
+Subject: [PATCH 58/67] rocmPackages_10.composable_kernel: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:59 +0000
-Message-ID: <579525.patch.64a4ff2a2aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <579525@nixpkgs.nixlore.dev>
-References: <579525@nixpkgs.nixlore.dev>
+Message-ID: <579526.patch.0fbdfd42ffe0@nixpkgs.nixlore.dev>
+In-Reply-To: <579526@nixpkgs.nixlore.dev>
+References: <579526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/64a4ff2a2aa746728edfbe78226e1e15712f09be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/0fbdfd42ffe012ab47ed110c67e8a8e1509b3159
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbatim copies of the rocmPackages (ROCm 7.2.4) expressions for
-migraphx, rpp, not yet part of the rocmPackages_10 scope. The following
-commits update each one to ROCm 10.1, so their diffs read against 7.2.4.
+Update the rocmPackages.composable_kernel copy from the previous commit
+to ROCm 10.1 and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.composable_kernel: adapt to ROCm 10 conv targets and
+clang 24":
+
+ROCm 10 restructured CK's per-op conv instance libraries into OBJECT
+libraries aggregated under a single STATIC target
+device_conv_operations.
+
+clang 24 forwards NIX_LDFLAGS to the HIP device linker, so every split
+"parts" instance's device object is stamped with DT_RUNPATH=$out/lib.
+That RUNPATH is baked into the --offload-compress'd .hip_fatbin (a CCOB
+integrity-checked blob that cannot be scrubbed post-hoc without
+corrupting the device code), and since those .o are copied into the
+final CK derivation it becomes a disallowed cross-reference. The parts
+only emit relocatable .o, so the self-rpath is useless here; strip
+"-rpath $out/lib" from NIX_LDFLAGS (and any role-suffixed copies) in
+preConfigure, keeping offload compression.
+
+Also give fix-empty-offload-targets.diff a gfx90a fallback for an empty
+offload-target list.
+
+Revised during the split review:
+
+Restore memory-bounded per-group parts for the convolution instances,
+using ROCm 10's layout-specific OBJECT targets; the final build only
+archives their objects into device_conv_operations. Parts skip targets
+CMake did not generate for the configuration and fail on names the CK
+source no longer defines. Drop the streamk targets, removed upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/10/migraphx/default.nix      | 208 ++++++++++++++++++
- .../10/migraphx/test-migraphx-driver.nix      |  47 ++++
- .../rocm-modules/10/rpp/default.nix           |  77 +++++++
- 3 files changed, 332 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
- create mode 100644 pkgs/development/rocm-modules/10/rpp/default.nix
+ .../10/composable_kernel/base.nix             |   6 +-
+ .../10/composable_kernel/default.nix          | 184 ++++++++++--------
+ .../fix-empty-offload-targets.diff            |   9 +-
+ pkgs/development/rocm-modules/10/default.nix  |   9 +
+ 4 files changed, 124 insertions(+), 84 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/migraphx/default.nix b/pkgs/development/rocm-modules/10/migraphx/default.nix
-new file mode 100644
-index 000000000000..dfa8bd5ea457
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/migraphx/default.nix
-@@ -0,0 +1,208 @@
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  pkg-config,
-+  cmake,
-+  rocm-cmake,
-+  clr,
-+  openmp,
-+  rocblas,
-+  hipblas-common,
-+  hipblas,
-+  hipblaslt,
-+  rocmlir,
-+  miopen,
-+  protobuf,
-+  abseil-cpp,
-+  half,
-+  nlohmann_json,
-+  boost,
-+  msgpack-cxx,
-+  sqlite,
-+  # TODO(@LunNova): Swap to `onednn` once v3 is supported
-+  # Upstream issue: https://github.com/ROCm/AMDMIGraphX/issues/4351
-+  onednn_2,
-+  blaze,
-+  texliveSmall,
-+  doxygen,
-+  sphinx,
-+  docutils,
-+  ghostscript,
-+  python3Packages,
-+  writableTmpDirAsHomeHook,
-+  buildDocs ? false,
-+  buildTests ? false,
-+  gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
-+}:
-+
-+let
-+  # this standard version needs to match the version that migraphx pins, or
-+  # compilation fails if the pinned version is not the same as the compiler's
-+  # default.
-+  # https://github.com/ROCm/AMDMIGraphX/blob/07ef4ba4f9ef95d241b7be165e60ad148f3344ee/CMakeLists.txt#L143-L148
-+  abseil-cpp' = abseil-cpp.override { cxxStandard = "17"; };
-+
-+  latex = lib.optionalAttrs buildDocs (
-+    texliveSmall.withPackages (
-+      ps: with ps; [
-+        latexmk
-+        tex-gyre
-+        fncychap
-+        wrapfig
-+        capt-of
-+        framed
-+        needspace
-+        tabulary
-+        varwidth
-+        titlesec
-+        epstopdf
-+      ]
-+    )
-+  );
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "migraphx";
-+  version = "7.2.4";
-+
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals buildDocs [
-+    "doc"
-+  ]
-+  ++ lib.optionals buildTests [
-+    "test"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "AMDMIGraphX";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    rocm-cmake
-+    clr
-+    python3Packages.python
-+  ]
-+  ++ lib.optionals buildDocs [
-+    latex
-+    doxygen
-+    sphinx
-+    docutils
-+    ghostscript
-+    python3Packages.sphinx-rtd-theme
-+    python3Packages.breathe
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  buildInputs = [
-+    openmp
-+    rocblas
-+    hipblas-common
-+    hipblas
-+    hipblaslt
-+    rocmlir
-+    miopen
-+    protobuf
-+    half
-+    nlohmann_json
-+    boost
-+    msgpack-cxx
-+    sqlite
-+    onednn_2
-+    blaze
-+    python3Packages.pybind11
-+    python3Packages.onnx
-+  ];
-+
-+  env.LDFLAGS = "-Wl,--allow-shlib-undefined";
-+
-+  cmakeFlags = [
-+    "-DMIGRAPHX_ENABLE_GPU=ON"
-+    "-DMIGRAPHX_ENABLE_CPU=ON"
-+    "-DMIGRAPHX_ENABLE_FPGA=ON"
-+    "-DMIGRAPHX_ENABLE_MLIR=ON"
-+    "-DCMAKE_C_COMPILER=amdclang"
-+    "-DCMAKE_CXX_COMPILER=amdclang++"
-+    "-DCMAKE_VERBOSE_MAKEFILE=ON"
-+    "-DEMBED_USE=CArrays" # Fixes error with lld
-+    "-DDMIGRAPHX_ENABLE_PYTHON=ON"
-+    "-DROCM_PATH=${clr}"
-+    "-DHIP_ROOT_DIR=${clr}"
-+    # migraphx relies on an incompatible fork of composable_kernel
-+    # migraphxs relies on miopen which relies on current composable_kernel
-+    # impossible to build with this ON; we can't link both of them even if we package both
-+    "-DMIGRAPHX_USE_COMPOSABLEKERNEL=OFF"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ];
-+
-+  postPatch = ''
-+    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
-+    patchShebangs tools
-+
-+    # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
-+    substituteInPlace CMakeLists.txt \
-+      --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
-+
-+    # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
-+    # The embed mechanism generates char[] arrays that can't store unicode −
-+    # which has values >127
-+    substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
-+      --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
-+  ''
-+  + lib.optionalString (!buildDocs) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "add_subdirectory(doc)" ""
-+  ''
-+  + lib.optionalString (!buildTests) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "add_subdirectory(test)" ""
-+  '';
-+
-+  # Unfortunately, it seems like we have to call make on this manually
-+  preInstall = lib.optionalString buildDocs ''
-+    make -j$NIX_BUILD_CORES doc
-+    cd ../doc/pdf
-+    make -j$NIX_BUILD_CORES
-+    cd -
-+  '';
-+
-+  postInstall =
-+    lib.optionalString buildDocs ''
-+      mv ../doc/html $out/share/doc/migraphx
-+      mv ../doc/pdf/MIGraphX.pdf $out/share/doc/migraphx
-+    ''
-+    + lib.optionalString buildTests ''
-+      mkdir -p $test/bin
-+      mv bin/test_* $test/bin
-+      patchelf $test/bin/test_* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
-+    '';
-+
-+  passthru.impureTests = {
-+    # NIXPKGS_ALLOW_UNFREE=1 bash $(nix-build -A rocmPackages.migraphx.impureTests.migraphx-driver)
-+    migraphx-driver = callPackage ./test-migraphx-driver.nix {
-+      migraphx = finalAttrs.finalPackage;
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+index ef7304291ed4..b740419c1bf4 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   pname = "composable_kernel_base";
+-  version = "7.2.4";
++  version = "10.1";
+ 
+   outputs = [
+     "out"
+@@ -59,12 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-libraries";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       projectRoot
+       "shared"
+     ];
+-    hash = "sha256-Zs6wwPmys1kUlgDD4XzKKw273nH/Ur3HtuYxJjvjDs0=";
++    hash = "sha256-1ycnnO7ul/uFsIPAOWfg641nsx96LI/Txs79RAxaBDI=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/${projectRoot}";
+ 
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/default.nix b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+index ae0707fabbd0..cbe11dfebd2a 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/default.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
+@@ -7,6 +7,88 @@
+ let
+   inherit (composable_kernel_base) miOpenReqLibsOnly;
+   parts = {
++    # Compile convolution OBJECT targets in groups; the final build archives them.
++    grouped_conv_bwd = {
++      targets = [
++        "device_grouped_conv1d_bwd_weight_gnwc_instance"
++        "device_grouped_conv1d_bwd_weight_nwgc_instance"
++        "device_grouped_conv2d_bwd_data_nhwgc_instance"
++        "device_grouped_conv2d_bwd_data_gnhwc_instance"
++        "device_grouped_conv2d_bwd_data_ngchw_instance"
++        "device_grouped_conv2d_bwd_weight_nhwgc_instance"
++        "device_grouped_conv2d_bwd_weight_gnhwc_instance"
++        "device_grouped_conv2d_bwd_weight_ngchw_instance"
++      ];
 +    };
-+  };
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
++    grouped_conv_fwd = {
++      targets = [
++        "device_grouped_conv1d_fwd_gnwc_instance"
++        "device_grouped_conv2d_fwd_nhwgc_instance"
++        "device_grouped_conv2d_fwd_gnhwc_instance"
++        "device_grouped_conv2d_fwd_ngchw_instance"
++        "device_grouped_conv2d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_bias_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_clamp_nhwgc_instance"
++        "device_grouped_conv2d_fwd_dynamic_op_nhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_bwd_data_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_gndhwc_instance"
++        "device_grouped_conv3d_bwd_data_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_data_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_data_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_bwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_bwd_weight_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_gndhwc_instance"
++        "device_grouped_conv3d_bwd_weight_ngcdhw_instance"
++        "device_grouped_conv3d_bwd_weight_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_bwd_weight_scale_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d1 = {
++      targets = [
++        "device_grouped_conv3d_fwd_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_gndhwc_instance"
++        "device_grouped_conv3d_fwd_ngcdhw_instance"
++        "device_grouped_conv3d_fwd_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_bnorm_clamp_nhwgc_instance"
++        "device_grouped_conv3d_fwd_bias_clamp_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_bilinear_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convinvscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_convscale_add_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_3d2 = {
++      targets = [
++        "device_grouped_conv3d_fwd_convscale_relu_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_dynamic_op_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scale_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_ab_ndhwgc_instance"
++        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_ndhwgc_instance"
++      ];
++    };
++    grouped_conv_fwd_nd = {
++      targets = [
++        "device_grouped_convnd_bwd_weight_instance"
++      ];
++    };
++    conv_other = {
++      targets = [
++        "device_conv1d_bwd_data_instance"
++        "device_conv2d_bwd_data_instance"
++        "device_conv2d_fwd_instance"
++        "device_conv2d_fwd_bias_relu_instance"
++        "device_conv2d_fwd_bias_relu_add_instance"
++        "device_conv3d_bwd_data_instance"
++      ];
++    };
+     _mha = {
+       enabled = !miOpenReqLibsOnly;
+       # mha takes ~3hrs on 64 cores on an EPYC milan system at ~2.5GHz
+@@ -43,63 +125,6 @@ let
+         "gfx950"
+       ];
+     };
+-    grouped_conv_bwd = {
+-      targets = [
+-        "device_grouped_conv1d_bwd_weight_instance"
+-        "device_grouped_conv2d_bwd_data_instance"
+-        "device_grouped_conv2d_bwd_weight_instance"
+-      ];
+-    };
+-    grouped_conv_fwd = {
+-      targets = [
+-        "device_grouped_conv1d_fwd_instance"
+-        "device_grouped_conv2d_fwd_instance"
+-        "device_grouped_conv2d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv2d_fwd_bias_clamp_instance"
+-        "device_grouped_conv2d_fwd_clamp_instance"
+-        "device_grouped_conv2d_fwd_dynamic_op_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_data_instance"
+-        "device_grouped_conv3d_bwd_data_bilinear_instance"
+-        "device_grouped_conv3d_bwd_data_scale_instance"
+-      ];
+-    };
+-    grouped_conv_bwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_bwd_weight_instance"
+-        "device_grouped_conv3d_bwd_weight_bilinear_instance"
+-        "device_grouped_conv3d_bwd_weight_scale_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d1 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_instance"
+-        "device_grouped_conv3d_fwd_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_bnorm_clamp_instance"
+-        "device_grouped_conv3d_fwd_bias_clamp_instance"
+-        "device_grouped_conv3d_fwd_bilinear_instance"
+-        "device_grouped_conv3d_fwd_convinvscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_instance"
+-        "device_grouped_conv3d_fwd_convscale_add_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_3d2 = {
+-      targets = [
+-        "device_grouped_conv3d_fwd_convscale_relu_instance"
+-        "device_grouped_conv3d_fwd_dynamic_op_instance"
+-        "device_grouped_conv3d_fwd_scale_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_ab_instance"
+-        "device_grouped_conv3d_fwd_scaleadd_scaleadd_relu_instance"
+-      ];
+-    };
+-    grouped_conv_fwd_nd = {
+-      targets = [
+-        "device_grouped_convnd_bwd_weight_instance"
+-      ];
+-    };
+     batched_gemm1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -136,7 +161,6 @@ let
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+         "device_gemm_universal_reduce_instance"
+-        "device_gemm_universal_streamk_instance"
+       ];
+     };
+     gemm_other1 = {
+@@ -164,17 +188,6 @@ let
+         "device_gemm_multiply_add_instance"
+         "device_gemm_reduce_instance"
+         "device_gemm_splitk_instance"
+-        "device_gemm_streamk_instance"
+-      ];
+-    };
+-    conv = {
+-      targets = [
+-        "device_conv1d_bwd_data_instance"
+-        "device_conv2d_bwd_data_instance"
+-        "device_conv2d_fwd_instance"
+-        "device_conv2d_fwd_bias_relu_instance"
+-        "device_conv2d_fwd_bias_relu_add_instance"
+-        "device_conv3d_bwd_data_instance"
+       ];
+     };
+     pool = {
+@@ -187,11 +200,6 @@ let
+         "device_max_pool_bwd_instance"
+       ];
+     };
+-    other0 = {
+-      targets = [
+-        "device_quantization_instance"
+-      ];
+-    };
+     other1 = {
+       enabled = !miOpenReqLibsOnly;
+       targets = [
+@@ -243,7 +251,24 @@ let
+         makeTargets = targets;
+         preBuild = ''
+           echo "Building ${part}"
+-          makeFlagsArray+=($makeTargets)
++          # Build the targets this configuration generates; fail on names the CK
++          # source no longer defines, so they are not compiled unsplit later.
++          partTargets=()
++          for target in $makeTargets; do
++            if grep -q "^$target:" Makefile; then
++              partTargets+=("$target")
++            elif grep -rqsE "add_instance_library\($target([[:space:])]|$)" ../library/src/tensor_operation_instance; then
++              echo "CK part ${part}: $target not configured, skipping"
++            else
++              echo "CK part ${part}: $target is not defined in the CK source" >&2
++              exit 1
++            fi
++          done
++          if (( ''${#partTargets[@]} == 0 )); then
++            mkdir -p "$out"
++            exit 0
++          fi
++          makeFlagsArray+=("''${partTargets[@]}")
+           substituteInPlace $(find ./ -name "Makefile" -type f) \
+             --replace-fail '.NOTPARALLEL:' '.UNUSED_NOTPARALLEL:'
+         '';
+@@ -254,7 +279,14 @@ let
+         # Nix/nixpkgs doesn't really have any infra to tell it that this build is unusually memory hungry
+         # So, bodge. Otherwise you end up having to build all of ROCm with a low core limit when
+         # it's only this package that has trouble.
+-        preConfigure = old.preConfigure or "" + ''
++        preConfigure = (old.preConfigure or "") + ''
++          # clang 24 passes NIX_LDFLAGS' self-rpath into the compressed .hip_fatbin,
++          # where it cannot be scrubbed; the parts only emit objects.
++          for _v in NIX_LDFLAGS ''${!NIX_LDFLAGS_*}; do
++            printf -v "$_v" '%s' "$(sed "s| *-rpath $out/lib||g" <<< "''${!_v-}")"
++            export "$_v"
++          done
 +
-+  meta = {
-+    description = "AMD's graph optimization engine";
-+    homepage = "https://github.com/ROCm/AMDMIGraphX";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix b/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
-new file mode 100644
-index 000000000000..c34c5a8a71d4
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchurl,
-+  makeImpureTest,
-+  writableTmpDirAsHomeHook,
-+  migraphx,
-+  clr,
-+  rocm-smi,
-+}:
+           MEM_GB_TOTAL=$(awk '/MemTotal/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           MEM_GB_AVAILABLE=$(awk '/MemAvailable/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+           APPX_GB=$((MEM_GB_AVAILABLE > MEM_GB_TOTAL ? MEM_GB_TOTAL : MEM_GB_AVAILABLE))
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+index d314873ff61b..ca7b7aceccae 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
++++ b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
+@@ -1,8 +1,7 @@
+ diff --git a/library/src/tensor_operation_instance/gpu/CMakeLists.txt b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-index 172f6681b8..d3ddbb2f15 100644
+---- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-+++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt
+-@@ -154,9 +154,15 @@ function(add_instance_library INSTANCE_NAME)
++--- a/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.472466099 -0700
+++++ b/library/src/tensor_operation_instance/gpu/CMakeLists.txt	2026-10-08 00:34:05.502420794 -0700
++@@ -182,9 +182,15 @@
+                  list(FILTER INST_TARGETS INCLUDE REGEX "gfx12")
+              endif()
+              set(offload_targets)
+@@ -18,6 +17,6 @@ index 172f6681b8..d3ddbb2f15 100644
+ +                    string(APPEND offload_targets "--offload-arch=${target} ")
+ +                endforeach()
+ +            endif()
+-             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS ${offload_targets})
++             set_source_files_properties(${source} PROPERTIES COMPILE_FLAGS "${offload_targets}")
+              list(APPEND INST_OBJ ${source})
+          endforeach()
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 709e07e947f7..5c966e60298b 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -158,6 +158,15 @@ let
+ 
+       hipsparselt = self.callPackage ./hipsparselt { };
+ 
++      # hipTensor - Only supports GFX9
 +
-+# Verify that a ≈50MiB resnet onnx can run with migraphx
-+let
-+  resnet18 = fetchurl {
-+    url = "https://huggingface.co/onnxmodelzoo/resnet18_Opset18_timm/resolve/main/resnet18_Opset18_timm.onnx";
-+    hash = "sha256-u2Io20n72qoA9atRsFIWb0zHF1WdJYgHQdMWfJhJGHA=";
-+    meta.license = lib.licenses.unfree;
-+  };
-+in
-+makeImpureTest {
-+  name = "migraphx-driver";
-+  testedPackage = "rocmPackages.migraphx";
++      composable_kernel_base = self.callPackage ./composable_kernel/base.nix { };
++      composable_kernel = self.callPackage ./composable_kernel { };
 +
-+  sandboxPaths = [
-+    "/sys"
-+    "/dev/dri"
-+    "/dev/kfd"
-+  ];
++      ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
++        inherit (self) composable_kernel rocm-toolchain;
++      };
 +
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+    migraphx
-+    clr
-+    rocm-smi
-+  ];
-+
-+  # FIXME(@LunNova): tol values are set too high - was seeing high divergence on iGPU
-+  # want this test to be useful for verifying workloads run at all
-+  # and will investigate what's broken for accuracy
-+  testScript = ''
-+    rocm-smi
-+    migraphx-driver verify -O --rms-tol 0.03 --atol 1.0 --rtol 0.01 ${resnet18}
-+  '';
-+
-+  meta = {
-+    teams = [ lib.teams.rocm ];
-+  };
-+}
-diff --git a/pkgs/development/rocm-modules/10/rpp/default.nix b/pkgs/development/rocm-modules/10/rpp/default.nix
-new file mode 100644
-index 000000000000..f43c630e470e
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rpp/default.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rocmUpdateScript,
-+  cmake,
-+  rocm-cmake,
-+  rocm-docs-core,
-+  half,
-+  clr,
-+  openmp,
-+  boost,
-+  python3Packages,
-+  buildDocs ? false, # Needs internet
-+  useCPU ? false,
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rpp-${if useCPU then "cpu" else "hip"}";
-+
-+  version = "7.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm";
-+    repo = "rpp";
-+    tag = "rocm-${finalAttrs.version}";
-+    hash = "sha256-6e4JHKFC2dvtSGo9xbQKzIdUwlHB09pr5C/5xHwP3l4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clr
-+  ]
-+  ++ lib.optionals buildDocs [
-+    rocm-docs-core
-+    python3Packages.python
-+  ];
-+
-+  buildInputs = [
-+    half
-+    openmp
-+    boost
-+  ];
-+
-+  cmakeFlags = [
-+    "-DROCM_PATH=${clr}"
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DBACKEND=${if useCPU then "CPU" else "HIP"}"
-+  ]
-+  ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ];
-+
-+  postPatch = lib.optionalString (!useCPU) ''
-+    # Bad path
-+    substituteInPlace CMakeLists.txt \
-+      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
-+  '';
-+
-+  postBuild = lib.optionalString buildDocs ''
-+    python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+
-+  meta = {
-+    description = "Comprehensive high-performance computer vision library for AMD processors";
-+    homepage = "https://github.com/ROCm/rpp";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.rocm ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+       half = self.callPackage ./half { };
+ 
+       # Even if config.rocmSupport is false we need rocmSupport true
