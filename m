@@ -1,41 +1,37 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spamassassin: modernize
-Date: Tue, 27 Oct 2026 17:40:50 +0000
-Message-ID: <579732.patch.887e5d1f9fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <579732@nixpkgs.nixlore.dev>
-References: <579732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlab-plugins: init at 0-unstable-2025-08-15
+Date: Tue, 27 Oct 2026 17:47:05 +0000
+Message-ID: <579722.c6449421188@nixpkgs.nixlore.dev>
+In-Reply-To: <579722@nixpkgs.nixlore.dev>
+References: <579722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579732/commits/887e5d1f9fbe79df613b2dfd64a213871d8686e2
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579722#issuecomment-6449421188
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the recently added structuredAttrs, we can use checkFlags directly.
----
- pkgs/by-name/sp/spamassassin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spamassassin/package.nix b/pkgs/by-name/sp/spamassassin/package.nix
-index fc41a3aeeab0..9ceaf91b18e6 100644
---- a/pkgs/by-name/sp/spamassassin/package.nix
-+++ b/pkgs/by-name/sp/spamassassin/package.nix
-@@ -96,7 +96,7 @@ perlPackages.buildPerlPackage rec {
-     ];
-   preCheck = ''
-     substituteInPlace t/spamc_x_e.t \
--      --replace "/bin/echo" "${coreutils}/bin/echo"
-+      --replace-fail "/bin/echo" "${coreutils}/bin/echo"
-     export C_INCLUDE_PATH='${lib.makeSearchPathOutput "include" "include" [ libxcrypt ]}'
-     export HARNESS_OPTIONS="j''${NIX_BUILD_CORES}"
- 
-@@ -108,7 +108,7 @@ perlPackages.buildPerlPackage rec {
-     rm t/spamd_ssl.t
- 
-     # https://bz.apache.org/SpamAssassin/show_bug.cgi?id=8068
--    checkFlagsArray+=(TEST_FILES='$(shell find t -name *.t -not -name spamd_ssl_accept_fail.t)')
-+    checkFlags+=(TEST_FILES='$(shell find t -name *.t -not -name spamd_ssl_accept_fail.t)')
-   '';
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 579722`
+Commit: [`bf47d52a36474af47fb7d5054ca965115f63bf3b`](https://github.com/NixOS/nixpkgs/commit/bf47d52a36474af47fb7d5054ca965115f63bf3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf47d52a36474af47fb7d5054ca965115f63bf3b..pull/579722/head))
+Merge: [`39f00aec7974146fcf7d09fff0929bc9c4bc9f4c`](https://github.com/NixOS/nixpkgs/commit/39f00aec7974146fcf7d09fff0929bc9c4bc9f4c)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/40551577089/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- newlab-plugins
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- newlab-plugins
