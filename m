@@ -1,50 +1,42 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/78] rocmPackages.rocprof-trace-decoder: take comgr and runtime from scope
-Date: Tue, 27 Oct 2026 04:27:15 +0000
-Message-ID: <579527.patch.c6a4957dcc9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/78] rocmPackages: 7.2.4 -> 10.1
+Date: Tue, 27 Oct 2026 04:27:16 +0000
+Message-ID: <579527.patch.903a74066f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <579527@nixpkgs.nixlore.dev>
 References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/c6a4957dcc9beecef95b81e7149d43939024cf5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/903a74066f3b33a34b96d91ef560de13a247c80f
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took the top-level rocmPackages and used rocmPackages.rocm-comgr and
-rocmPackages.rocm-runtime, so the per-arch scopes (rocmPackages.gfx906,
-...) and any other instance of the scope built it against the default
-set's libraries. Take them as scope arguments like every other package.
-The default rocmPackages.rocprof-trace-decoder derivation is unchanged.
+Make the ROCm 10.1 scope the default: rocmPackages is now
+rocmPackages_10, which stays a concrete attribute (rocm-modules/10/,
+like rocm-modules/6 before it) so it also exists with allowAliases =
+false.
+
+Every rocmPackages derivation is identical to the corresponding
+rocmPackages_10 derivation before this commit, including the
+per-architecture scopes.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../rocm-modules/rocprof-trace-decoder/default.nix         | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix b/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix
-index 3ab1bb644688..edc20bfa3397 100644
---- a/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix
-+++ b/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix
-@@ -2,7 +2,8 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  rocmPackages,
-+  rocm-comgr,
-+  rocm-runtime,
-   cmake,
-   python3,
-   nlohmann_json,
-@@ -38,8 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d980af6b639..4676ebc853c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1817,8 +1817,7 @@ with pkgs;
+     dubCheckHook
+     ;
  
-   buildInputs = [
--    rocmPackages.rocm-comgr
--    rocmPackages.rocm-runtime
-+    rocm-comgr
-+    rocm-runtime
-   ];
+-  rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
+-  # Kept out of Hydra until the default ROCm scope switches.
++  rocmPackages = recurseIntoAttrs rocmPackages_10;
+   rocmPackages_10 = callPackage ../development/rocm-modules/10 { };
  
-   cmakeFlags = [
+   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
