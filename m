@@ -1,15 +1,15 @@
-From: "landure" <landure@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hunspellDicts.fr *: fr dictionnaries use outdated version (defunct download domain)
-Date: Mon, 26 Oct 2026 16:38:40 +0000
-Message-ID: <480639.c6421570527@nixpkgs.nixlore.dev>
-In-Reply-To: <480639@nixpkgs.nixlore.dev>
-References: <480639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprvoice: init at version 0.1.13
+Date: Tue, 27 Oct 2026 20:14:19 +0000
+Message-ID: <480836.c6452497445@nixpkgs.nixlore.dev>
+In-Reply-To: <480836@nixpkgs.nixlore.dev>
+References: <480836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480639#issuecomment-6421570527
-X-GitHub-Login: landure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836#issuecomment-6452497445
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@attoknot Thank you for your work. Could you open a pull request for commit [922f1e2](https://github.com/attoknot/nixpkgs/commit/922f1e2b5d30fdfca3c215ebde8c33f1d252cc5d) ?
+hyprvoice was archived by the owner on Sep 19, 2026
