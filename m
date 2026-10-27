@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uammd: 3.1.0 -> 3.1.1
-Date: Tue, 27 Oct 2026 15:50:44 +0000
-Message-ID: <579689.c6446619277@nixpkgs.nixlore.dev>
-In-Reply-To: <579689@nixpkgs.nixlore.dev>
-References: <579689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.37 -> 0.4.40
+Date: Tue, 27 Oct 2026 15:55:44 +0000
+Message-ID: <579686.c6446735616@nixpkgs.nixlore.dev>
+In-Reply-To: <579686@nixpkgs.nixlore.dev>
+References: <579686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579689#issuecomment-6446619277
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579686#issuecomment-6446735616
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579689`
-Commit: `cda23711ca841c085896f6b2240e537a764f062d`
+Command: `nixpkgs-review pr 579686 --checkout commit`
+Commit: `ea17b2f03c1db47e6a30283a6c42fbfbae5a9b4b`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- uammd
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- uammd
+- python314Packages.langgraph-cli
+- langgraph-cli
+- python313Packages.langgraph-cli
