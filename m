@@ -1,27 +1,58 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuvs: init at 26.08.01
-Date: Tue, 27 Oct 2026 04:41:06 +0000
-Message-ID: <578873.rc4385139884@nixpkgs.nixlore.dev>
-In-Reply-To: <578873.rc4371593250@nixpkgs.nixlore.dev>
-References: <578873@nixpkgs.nixlore.dev> <578873.rc4371593250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unified-memory-framework: fix check phase
+Date: Tue, 27 Oct 2026 05:09:46 +0000
+Message-ID: <578908.c6434297178@nixpkgs.nixlore.dev>
+In-Reply-To: <578908@nixpkgs.nixlore.dev>
+References: <578908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578873#discussion_r4385139884
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578908#issuecomment-6434297178
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuvs/package.nix b/pkgs/development/cuda-modules/packages/cuvs/package.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
-> +    cuda_nvcc
-> +    rapids-cmake
-> +    python3
-> +    git
+## `nixpkgs-review` result
 
-works!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 578908`
+Commit: [`04bcf623a00a231631b125e6ff31d7285edff47b`](https://github.com/NixOS/nixpkgs/commit/04bcf623a00a231631b125e6ff31d7285edff47b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04bcf623a00a231631b125e6ff31d7285edff47b..pull/578908/head))
+Merge: [`0ab2033c957b7a059bb4067b3d793506b1120fbf`](https://github.com/NixOS/nixpkgs/commit/0ab2033c957b7a059bb4067b3d793506b1120fbf)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/40399791760
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-578908-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/wg53phl7f8sj9hgpff8h2j3z18ak7s8r-unified-memory-framework-1.2.0
+```
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- blender-oneapi
+- generic-sycl-components
+- intel-llvm
+- intelLlvmStdenv
+- oneMath
+- onedpl
+
+  :white_check_mark: 1 package built:
+
+- unified-memory-framework
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unified-memory-framework
