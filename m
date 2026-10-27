@@ -1,58 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portmaster: 2.2.4 -> 2.2.7
-Date: Tue, 27 Oct 2026 01:07:09 +0000
-Message-ID: <579477.patch.1a7b1bf50340@nixpkgs.nixlore.dev>
-In-Reply-To: <579477@nixpkgs.nixlore.dev>
-References: <579477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: enable structuredAttrs
+Date: Tue, 27 Oct 2026 01:07:17 +0000
+Message-ID: <579468.c6431167244@nixpkgs.nixlore.dev>
+In-Reply-To: <579468@nixpkgs.nixlore.dev>
+References: <579468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579477/commits/1a7b1bf503403810f71af3d2e023b6cb0278266c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579468#issuecomment-6431167244
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portmaster/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 7510f3b12fe6..e0449a700a79 100644
---- a/pkgs/by-name/po/portmaster/package.nix
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "2.2.4";
-+  version = "2.2.7";
- 
-   nodejsPython = buildPackages.nodejs.python.withPackages (ps: [ ps.setuptools ]);
- 
-@@ -34,7 +34,7 @@ let
-     owner = "safing";
-     repo = "portmaster";
-     tag = "v${version}";
--    hash = "sha256-N4FHUY1xmY2P5F0RFnb8mXn2KMMpmYcQC4hcvf1XNrE=";
-+    hash = "sha256-eoHBvtYJkAmSWSvSXmR6draRu8jqsPGyb1JySGTOlE0=";
-   };
- 
-   portmasterUI = buildNpmPackage {
-@@ -49,7 +49,7 @@ let
-     ];
- 
-     sourceRoot = "${src.name}/desktop/angular";
--    npmDepsHash = "sha256-8SNdZLN4Mn8gfPUvQSBxrWeyS68wpLgjVHsnsOBIsz4=";
-+    npmDepsHash = "sha256-Fnw/bAoykMAduSLXh9F1jsKu14W8RWOULxOKdJQc1d8=";
- 
-     nativeBuildInputs = [ nodejsPython ];
- 
-@@ -85,7 +85,7 @@ let
-     pname = "portmaster-desktop";
-     inherit version src;
- 
--    cargoHash = "sha256-Tf/0ZVVvxXEDNPpvrlTzeItIWk/p99XoRJaj78gFRPo=";
-+    cargoHash = "sha256-ahWQtLwMgUAUfG2cR2V3mA9QTvxbVX/CbdxiSAPP0fU=";
-     cargoRoot = "desktop/tauri/src-tauri";
-     buildAndTestSubdir = finalAttrs.cargoRoot;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 579468`
+Commit: [`02973101c89f48f52e15ba5d4ced05ef152e7556`](https://github.com/NixOS/nixpkgs/commit/02973101c89f48f52e15ba5d4ced05ef152e7556) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02973101c89f48f52e15ba5d4ced05ef152e7556..pull/579468/head))
+Merge: [`27047f05542aab5b3b0e63b04ee59d11e0f4ac53`](https://github.com/NixOS/nixpkgs/commit/27047f05542aab5b3b0e63b04ee59d11e0f4ac53)
+
+Triggered by @rntpts (325411005)
+Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/40430193982/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
+  ' \
+  /nix/store/5y2vi4rhfik9lz77glg0mg749gpy9zdb-gotop-4.2.0-man \
+  /nix/store/6l86iddi62v47xxc47kc9a1g6iwlqvh5-gotop-4.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
+  ' \
+  /nix/store/3q8xcgqr4fpfnrmq9d985r2spv8qzsgr-gotop-4.2.0-man \
+  /nix/store/aza222d4dnv7yvlb58b4zzxa2y55hdcp-gotop-4.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
+  ' \
+  /nix/store/s28nhp1119nk7i1w12m5y7x4f6rgfb3y-gotop-4.2.0-man \
+  /nix/store/d4pb8xdw07a9bkjv29ih2xk7j98fgja3-gotop-4.2.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gotop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gotop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gotop
