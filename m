@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610261 -> 0.1.202610271
-Date: Tue, 27 Oct 2026 09:01:59 +0000
-Message-ID: <579575.c6437782286@nixpkgs.nixlore.dev>
-In-Reply-To: <579575@nixpkgs.nixlore.dev>
-References: <579575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pkgs: improve reproducibility
+Date: Tue, 27 Oct 2026 09:57:37 +0000
+Message-ID: <579573.c6438826343@nixpkgs.nixlore.dev>
+In-Reply-To: <579573@nixpkgs.nixlore.dev>
+References: <579573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579575#issuecomment-6437782286
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579573#issuecomment-6438826343
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579575`
-Commit: `bb5d0d066406e6aeca66054c7f209227dfa5b2ab`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- python313Packages.iamdata
-- prowler
+Ideally, this would use `SOURCE_DATE_EPOCH`. That makes it way less trivial though. See https://reproducible-builds.org/docs/source-date-epoch/#go
