@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ironbar: add systemd user service support
-Date: Tue, 27 Oct 2026 09:36:42 +0000
-Message-ID: <578887.merged.1793093802@nixpkgs.nixlore.dev>
-In-Reply-To: <578887@nixpkgs.nixlore.dev>
-References: <578887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nss_latest: 3.131.1 -> 3.132
+Date: Tue, 27 Oct 2026 09:45:31 +0000
+Message-ID: <578958.merged.1793094331@nixpkgs.nixlore.dev>
+In-Reply-To: <578958@nixpkgs.nixlore.dev>
+References: <578958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578887
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578958
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f5a1a3d87cbe8c96ec0755bc58b42dc9cc1875.
+Merged into release-26.05 as fb27740a4a326adcd374614ae194c4898cfd5cb4.
