@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.herepy: 3.6.5 -> 3.6.6
-Date: Tue, 27 Oct 2026 00:23:43 +0000
-Message-ID: <579457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.herepy: 3.6.5 -> 3.6.6
+Date: Tue, 27 Oct 2026 00:23:44 +0000
+Message-ID: <579457.patch.670afb887944@nixpkgs.nixlore.dev>
+In-Reply-To: <579457@nixpkgs.nixlore.dev>
+References: <579457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579457/commits/670afb887944bfd7e040365ac1c3687b07614932
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/abdullahselek/HerePy/compare/3.6.5...3.6.6
 
 Changelog: https://github.com/abdullahselek/HerePy/releases/tag/3.6.6
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579457
-base-commit: 2822ab77621ca705bf0cd8e03710c1f3284bbfcf
+ pkgs/development/python-modules/herepy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
+index 19278241c99b..0d5c3812c8f1 100644
+--- a/pkgs/development/python-modules/herepy/default.nix
++++ b/pkgs/development/python-modules/herepy/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  hatchling,
+   requests,
+   pytestCheckHook,
+   responses,
+@@ -10,17 +10,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "herepy";
+-  version = "3.6.5";
++  version = "3.6.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "abdullahselek";
+     repo = "HerePy";
+     tag = version;
+-    hash = "sha256-8DwzzC0sTrGnMpuADc55HCIeH/KyWacv8X+Ubh+n7ZM=";
++    hash = "sha256-JJUfQClB4gExxqNfL8u//HCvnO049hm8n3zuRnB0sBE=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [ requests ];
+ 
