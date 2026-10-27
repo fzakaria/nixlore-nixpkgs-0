@@ -1,47 +1,59 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bintools-wrapper: look only at shared libraries in library directories
-Date: Tue, 27 Oct 2026 21:30:27 +0000
-Message-ID: <579802.patch.d401bfc00f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <579802@nixpkgs.nixlore.dev>
-References: <579802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 156.0.8078.47 -> 156.0.8078.73
+Date: Tue, 27 Oct 2026 21:33:42 +0000
+Message-ID: <579800.c6454129856@nixpkgs.nixlore.dev>
+In-Reply-To: <579800@nixpkgs.nixlore.dev>
+References: <579800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579802/commits/d401bfc00f6bd9fd65bf6d9b92c7ba72f98f2aa2
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579800#issuecomment-6454129856
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To decide whether a store library directory belongs in the rpath,
-ld-wrapper looks up each entry of the directory among the libraries
-being linked.  But those are all named lib*.so (from -l), or *.so or
-*.so.* (when given by path), so only entries matching *.so* can be
-among them.  List only those, leaving bash with far fewer entries to
-look up; the directory is still read just once.
+## :white_check_mark: `nixpkgs-review` result
 
-Linking an empty C program with 1500 different store library
-directories, which together have 12241 entries but only 7614 matching
-*.so*, now takes about 0.40 s instead of 0.44 s, in a VM where starting
-a process is slow.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`08d322f`](https://github.com/Defelo/nixpkgs-review-gha/commit/08d322f98af5676447217afe674f81cc5fe18627))
 
-Assisted-by: Claude Code:claude-opus-5-5
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+Command: `nixpkgs-review pr 579800 --tests`
+Commit: [`9824afadf99a7f81cd5725190978442651211017`](https://github.com/NixOS/nixpkgs/commit/9824afadf99a7f81cd5725190978442651211017) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9824afadf99a7f81cd5725190978442651211017..pull/579800/head))
+Merge: [`71a60ebd510e4572b40cf58c2c675c34edb1e11b`](https://github.com/NixOS/nixpkgs/commit/71a60ebd510e4572b40cf58c2c675c34edb1e11b)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/40586960928/attempts/1
+
 ---
- pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-index f85c448ba4f6..dd751666a1c9 100644
---- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-@@ -221,7 +221,9 @@ if [[ "$NIX_DONT_SET_RPATH_@suffixSalt@" != 1 && "$linkType" != static-pie ]]; t
-         if [ -n "${rpaths[$dir]:-}" ] || [[ "$dir" != "${NIX_STORE:-}"/* ]]; then
-             continue
-         fi
--        for path in "$dir"/*; do
-+        # Every name in libs is that of a shared library, ending in .so or
-+        # containing .so., so the rest of the directory can be skipped.
-+        for path in "$dir"/*.so*; do
-             file="${path##*/}"
-             if [ "${libs[$file]:-}" ]; then
-                 # This library may have been provided by a previous directory,
+  :white_check_mark: 1 test built:
+
+- google-chrome.tests.version
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- google-chrome.tests.version
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 test built:
+
+- google-chrome.tests.version
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
