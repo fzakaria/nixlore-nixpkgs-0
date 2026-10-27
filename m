@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
-Date: Tue, 27 Oct 2026 01:50:09 +0000
-Message-ID: <575244.c6431736839@nixpkgs.nixlore.dev>
-In-Reply-To: <575244@nixpkgs.nixlore.dev>
-References: <575244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 9 - 2026-10-16
+Date: Tue, 27 Oct 2026 02:22:28 +0000
+Message-ID: <575490.c6432163600@nixpkgs.nixlore.dev>
+In-Reply-To: <575490@nixpkgs.nixlore.dev>
+References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#issuecomment-6431736839
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490#issuecomment-6432163600
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Astropy: [python3Packages.astropy: disable failing test #579426](https://github.com/NixOS/nixpkgs/pull/579426)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7855
+@doronbehar I made the same PR here, but my comment explains exactly why it's happening:
+
+* https://github.com/NixOS/nixpkgs/pull/579447
