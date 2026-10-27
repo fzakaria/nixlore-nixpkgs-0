@@ -1,42 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
-Date: Tue, 27 Oct 2026 02:44:25 +0000
-Message-ID: <574538.c6432451702@nixpkgs.nixlore.dev>
-In-Reply-To: <574538@nixpkgs.nixlore.dev>
-References: <574538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libcublas: use standalone cuBLAS releases
+Date: Tue, 27 Oct 2026 03:00:38 +0000
+Message-ID: <574103.rc4384678648@nixpkgs.nixlore.dev>
+In-Reply-To: <574103.patch.01837a1b53ec@nixpkgs.nixlore.dev>
+References: <574103@nixpkgs.nixlore.dev> <574103.patch.01837a1b53ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574538#issuecomment-6432451702
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574103#discussion_r4384678648
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/cuda-modules/packages/libcublas.nix b/pkgs/development/cuda-modules/packages/libcublas.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574538 --additional-package forgejo.tests --additional-package forgejo-lts.tests`
-Commit: `3e91c285f22c714bf2d8ab72219832e4d6bedb53`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 6 tests built:
-
-- forgejo.tests.postgres
-- forgejo.tests.sqlite3
-- forgejo-lts.tests.mysql
-- forgejo-lts.tests.sqlite3
-- forgejo-lts.tests.postgres
-- forgejo.tests.mysql
-
-  ✅ 3 packages built:
-
-- forgejo
-- forgejo-lts
-- nixpkgs-manual
+```suggestion
+    homepage = "https://developer.nvidia.com/cublas";
+    license = lib.licenses.nvidiaCudaRedist;
+```
