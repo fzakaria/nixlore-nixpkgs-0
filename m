@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
-Date: Tue, 27 Oct 2026 16:26:23 +0000
-Message-ID: <545066.closed.1793118383@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 16:26:27 +0000
+Message-ID: <545066.reopened.1793118387@nixpkgs.nixlore.dev>
 In-Reply-To: <545066@nixpkgs.nixlore.dev>
 References: <545066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
