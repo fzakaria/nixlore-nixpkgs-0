@@ -1,15 +1,25 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.55.0 -> 1.56.0
-Date: Tue, 27 Oct 2026 17:23:08 +0000
-Message-ID: <578469.closed.1793121788@nixpkgs.nixlore.dev>
-In-Reply-To: <578469@nixpkgs.nixlore.dev>
-References: <578469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mcp: 2.2.0 -> 2.3.0
+Date: Tue, 27 Oct 2026 17:36:16 +0000
+Message-ID: <578499.rc4392075911@nixpkgs.nixlore.dev>
+In-Reply-To: <578499.patch.618406f0ce08@nixpkgs.nixlore.dev>
+References: <578499@nixpkgs.nixlore.dev> <578499.patch.618406f0ce08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578469
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578499#discussion_r4392075911
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+> @@ -30,7 +31,13 @@ buildNpmPackage (finalAttrs: {
+>    ];
+>  
+>    npmWorkspace = "src/filesystem";
+> -  npmDepsHash = "sha256-psy1XH4DuZu2+tkHpe/bQw3R7uNr8nF5u/AFKoxJeTg=";
+> +  npmRoot = ".";
+
+This seems unnecessary.
+```suggestion
+```
