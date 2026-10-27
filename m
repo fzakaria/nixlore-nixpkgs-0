@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.docling-parse: 7.8.1 -> 7.24.2
-Date: Tue, 27 Oct 2026 01:06:30 +0000
-Message-ID: <579475.patch.79a8cbd27761@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.docling-ibm-models: 3.14.0 -> 4.0.4
+Date: Tue, 27 Oct 2026 01:06:31 +0000
+Message-ID: <579475.patch.a7eaf21d03a0@nixpkgs.nixlore.dev>
 In-Reply-To: <579475@nixpkgs.nixlore.dev>
 References: <579475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/79a8cbd27761e37557c703554b8307d1f6105342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475/commits/a7eaf21d03a0c617040668264c5f90f98132a695
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,116 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/docling-parse/default.nix  | 50 ++++++++++++-------
- 1 file changed, 32 insertions(+), 18 deletions(-)
+ .../docling-ibm-models/default.nix            | 41 ++++---------------
+ 1 file changed, 9 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
-index 549b155ff045..5b10e78bf712 100644
---- a/pkgs/development/python-modules/docling-parse/default.nix
-+++ b/pkgs/development/python-modules/docling-parse/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
+index c0f84865af0e..5a13bac3bf1a 100644
+--- a/pkgs/development/python-modules/docling-ibm-models/default.nix
++++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
+@@ -4,33 +4,26 @@
+   fetchFromGitHub,
+ 
+   # build-system
+-  poetry-core,
++  setuptools,
+ 
+   # dependencies
+-  accelerate,
+-  docling-core,
+   huggingface-hub,
+-  jsonlines,
+   numpy,
+   opencv-python-headless,
+   pillow,
+-  pydantic,
+-  rtree,
+   safetensors,
+   torch,
+   torchvision,
+-  tqdm,
+   transformers,
+ 
+   # tests
+-  datasets,
+   pytestCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "docling-parse";
--  version = "7.8.1";
-+  version = "7.24.2";
+   pname = "docling-ibm-models";
+-  version = "3.14.0";
++  version = "4.0.4";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -40,23 +40,37 @@ buildPythonPackage (finalAttrs: {
+@@ -38,40 +31,32 @@ buildPythonPackage (finalAttrs: {
      owner = "docling-project";
-     repo = "docling-parse";
+     repo = "docling-ibm-models";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-WTXWIJWwxfBdPnoCvo1sq7o9itG/MUX3FNz1GGtvaVo=";
-+    hash = "sha256-wuPK41aFj285MEKeEoH64vjocv8baILXucx0ugb0EHA=";
+-    hash = "sha256-+nGqh/ABv6Zg/0iguqse4Sk6VPsUTDHNuOeQ7IkWdX0=";
++    hash = "sha256-ELMMnDGXPfq6S7EFwuHI2Zb9PnvcBrQcfAC8ek2VCJE=";
    };
  
--  # cibuildwheel and delocate are listed as build-system dependencies but are only used in CI to
--  # build wheels.
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail \
--        "cmake>=3.27.0,<4.0.0" \
--        "cmake>=3.27.0" \
--      --replace-fail \
--        "\"cibuildwheel>=2.19.2,<4.0.0; python_version >= '3.11'\"," \
--        "" \
--      --replace-fail \
--        '"delocate>=0.11.0,<1.0.0",' \
--        ""
--  '';
-+  postPatch =
-+    # cibuildwheel and delocate are listed as build-system dependencies but are only used in CI to
-+    # build wheels.
-+    ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail \
-+          "\"cibuildwheel>=4.3.0,<5.0.0; python_version >= '3.11'\"," \
-+          "" \
-+        --replace-fail \
-+          '"delocate>=0.11.0,<1.0.0",' \
-+          ""
-+    ''
-+    # Upstream vendors utfcpp 4.0.6. In newer releases (as packaged in nixpkgs), the 3-argument
-+    # `internal::validate_next` was renamed `internal::decode_next`.
-+    + ''
-+      substituteInPlace src/parse/pdf_resources/page_font.h \
-+        --replace-fail \
-+          "utf8::internal::validate_next(itr, value.end(), cp)" \
-+          "utf8::internal::decode_next(itr, value.end(), cp)"
-+    ''
-+    # The throwing `is_directory` overload aborts parsing when a font directory can't be read,
-+    # e.g. /System/Library/Fonts in the darwin sandbox
-+    + ''
-+      substituteInPlace src/render/blend2d_font_resolver.h \
-+        --replace-fail \
-+          "if (not fs::is_directory(dir))" \
-+          "if (std::error_code dir_ec; not fs::is_directory(dir, dir_ec))"
-+    '';
++  # No [build-system] table upstream, so it falls back to setuptools
+   build-system = [
+-    poetry-core
++    setuptools
+   ];
  
-   dontUseCmakeConfigure = true;
+   pythonRelaxDeps = [
+     "huggingface_hub"
+-    "jsonlines"
+-    "numpy"
+-    "transformers"
+   ];
+   dependencies = [
+-    accelerate
+-    docling-core
+     huggingface-hub
+-    jsonlines
+     numpy
++    # Declared as an optional extra upstream, but cv2 is imported unconditionally by tableformer
+     opencv-python-headless
+     pillow
+-    pydantic
+-    rtree
+     safetensors
+     torch
+     torchvision
+-    tqdm
+     transformers
+   ];
  
-@@ -102,9 +116,9 @@ buildPythonPackage (finalAttrs: {
-   doCheck = false;
+   pythonImportsCheck = [ "docling_ibm_models" ];
+ 
+   nativeCheckInputs = [
+-    datasets
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+   ];
+@@ -79,21 +64,13 @@ buildPythonPackage (finalAttrs: {
+   disabledTestPaths = [
+     # Require network access
+     "tests/test_tableformer_v2.py"
+-  ];
+-
+-  disabledTests = [
+-    # Require network access
+-    "test_code_formula_predictor" # huggingface_hub.errors.LocalEntryNotFoundError
+-    "test_figure_classifier" # huggingface_hub.errors.LocalEntryNotFoundError
+-    "test_layoutpredictor"
+-    "test_readingorder"
+-    "test_tf_predictor"
++    "tests/test_tf_predictor.py"
+   ];
  
    meta = {
--    changelog = "https://github.com/DS4SD/docling-parse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/docling-project/docling-parse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Simple package to extract text with coordinates from programmatic PDFs";
--    homepage = "https://github.com/DS4SD/docling-parse";
-+    homepage = "https://github.com/docling-project/docling-parse";
+-    changelog = "https://github.com/DS4SD/docling-ibm-models/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/docling-project/docling-ibm-models/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Docling IBM models";
+-    homepage = "https://github.com/DS4SD/docling-ibm-models";
++    homepage = "https://github.com/docling-project/docling-ibm-models";
      license = lib.licenses.mit;
      maintainers = [ ];
    };
