@@ -1,103 +1,61 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/65] rocmPackages_10.half: init at 10.1
+Subject: [PATCH 16/67] rocmPackages_10.hip-common: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:17 +0000
-Message-ID: <579525.patch.3997baabe147@nixpkgs.nixlore.dev>
-In-Reply-To: <579525@nixpkgs.nixlore.dev>
-References: <579525@nixpkgs.nixlore.dev>
+Message-ID: <579526.patch.f5d1623465ca@nixpkgs.nixlore.dev>
+In-Reply-To: <579526@nixpkgs.nixlore.dev>
+References: <579526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/3997baabe1477a6e82a566f5fdef67058e2ccbea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/f5d1623465ca4ac6c5e104d120d0ae6e62f2d0b9
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.half copy from the previous commit to ROCm 10.1
-and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.hip-common copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  | 29 +++++++++++++++++++
- .../rocm-modules/10/half/default.nix          |  4 +--
- 2 files changed, 31 insertions(+), 2 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix            | 2 ++
+ pkgs/development/rocm-modules/10/hip-common/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 3356c1c61fdf..fc71188cf36b 100644
+index b96aa6b235f1..63fd18ac140c 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  config,
-   callPackage,
-   newScope,
-   python3Packages,
-+  openmpi,
-   stdenv,
- }:
+@@ -62,6 +62,8 @@ let
  
-@@ -13,6 +15,7 @@ let
-       inherit (self) llvm;
-       origStdenv = stdenv;
-       pyPackages = python3Packages;
-+      openmpi-orig = openmpi;
-       rocmClangStdenv = llvm.rocmClangStdenv;
-     in
-     {
-@@ -72,11 +75,37 @@ let
-       hipify = self.callPackage ./hipify {
-         stdenv = origStdenv;
-       };
+       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+ 
++      hip-common = self.callPackage ./hip-common { };
 +
-+      # hsakmt was merged into rocm-runtime
-+      hsakmt = self.rocm-runtime;
+       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
        rocprofiler-register = self.callPackage ./rocprofiler-register {
          inherit (llvm) clang;
-       };
- 
-       roctracer = self.callPackage ./roctracer { };
-+
-+      half = self.callPackage ./half { };
-+
-+      # Even if config.rocmSupport is false we need rocmSupport true
-+      # version of ucc/ucx in openmpi in this package set
-+      openmpi = openmpi-orig.override (
-+        prev:
-+        let
-+          ucx = prev.ucx.override {
-+            enableCuda = false;
-+            enableRocm = true;
-+            rocmPackages = self;
-+          };
-+        in
-+        {
-+          inherit ucx;
-+          ucc = prev.ucc.override {
-+            enableCuda = false;
-+            inherit ucx;
-+          };
-+        }
-+      );
-+      mpi = self.openmpi;
-     }
-   );
-   scopeForArches =
-diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
-index 8541b82d596f..ae57c10d2cae 100644
---- a/pkgs/development/rocm-modules/10/half/default.nix
-+++ b/pkgs/development/rocm-modules/10/half/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/rocm-modules/10/hip-common/default.nix b/pkgs/development/rocm-modules/10/hip-common/default.nix
+index f2415ab549c3..c791e60f5b31 100644
+--- a/pkgs/development/rocm-modules/10/hip-common/default.nix
++++ b/pkgs/development/rocm-modules/10/hip-common/default.nix
+@@ -7,17 +7,17 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "half";
+   pname = "hip-common";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "half";
+     repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
-     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
+     sparseCheckout = [
+       "projects/hip"
+       "shared"
+     ];
+-    hash = "sha256-orfTXKjcZJ5E73cmXEyltZVYhCQo8FLExVHM3J/rqUM=";
++    hash = "sha256-MP92iAemtjBLt9hy4JJpud+UfT2xolfm7mtLknrU5EE=";
    };
+   sourceRoot = "${finalAttrs.src.name}/projects/hip";
  
