@@ -1,61 +1,130 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] rocmPackages_10.llvm: init at 10.1 (LLVM 24)
-Date: Tue, 27 Oct 2026 04:25:25 +0000
-Message-ID: <579515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rocmPackages.rocmUpdateScript: take maxMajor and tagPrefixes
+Date: Tue, 27 Oct 2026 04:25:26 +0000
+Message-ID: <579515.patch.f6e1184a4c87@nixpkgs.nixlore.dev>
+In-Reply-To: <579515@nixpkgs.nixlore.dev>
+References: <579515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579515/commits/f6e1184a4c8789ae497d45fffc3d202fe3097965
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part 2/14. Part of splitting #573885 (`rocmPackages: 7.2.4 -> 10.1`) into smaller PRs, as asked in its review.
+Prepare the update script for a rocmPackages_10 set built from the
+TheRock monorepos, whose sources are tagged therock-X.Y[.Z]:
 
-- **Adds to `rocmPackages_10`:** `llvm`, `rocm-device-libs`
-- **Target:** `master`. No existing derivation changes: `rocmPackages_10` is not recursed into
-- **Depends on #579514.** GitHub also shows the earlier parts' commits; only the last 3 commits (after `fd15a8a16162`) are new here
+- maxMajor (default 7) replaces the hard-coded major cap, so a second
+  set can call it with its own cap.
+- tagPrefixes (default [ "rocm" ]) selects which tag families count as
+  releases. The current set keeps rocm- only, so the therock-7.x
+  preview tags are not picked up.
+- setName (default "rocmPackages") is the attribute path passed to
+  update-source-version.
+- Pick the highest matching version instead of the first release
+  listed: releases are not ordered by version (a rocm-7.2.x maintenance
+  release can be published after a newer series).
+- Follow GitHub's pagination (100 per page) so the highest version is
+  found even when it is not on the first page, and fail on fetch
+  errors instead of reporting "no valid version".
 
-### How to review
-- First commit: copies the 7.2.4 expressions unchanged into `rocm-modules/10/`
-- Then one commit per package: the 10.1 changes, with the reasons in the commit message
+No change to any derivation; passthru.updateScript only.
 
-### Notes
-- ROCm 10.1's llvm-project fork is LLVM 24
-- Built on `llvmPackages_23`: there is no `llvmPackages_24`, and `llvmPackages_git` is an alias, which breaks with `allowAliases = false` (as CI uses)
-- The base only supplies the packaging and the bootstrap toolchain (LTO off)
-- openmp gets `LIBOMP_COPY_EXPORTS = FALSE` (ROCm's fork defaults to `TRUE`, upstream LLVM to `FALSE`)
-- Keeps the pre-24 `llvm-lit-cfg-add-libs-to-dylib-path.patch` (via `patchesFn`): the fork reports 24.0.0 but predates upstream's 24.x `lit.cfg.py` change
-
-### Testing
-- `rocmPackages_10` evaluates: 6 derivations, 0 failures
-- Built on x86_64-linux with the default GPU targets
-- nixpkgs-review: no rebuilds in the default package set
-- Hardware smoke tests: see #579527
-
-### Series
-Preparatory PRs, each against `master`: #579509, #579510, #579511, #579512, #579513.
-
-| Part | PR | Contents | Base |
-|---:|---|---|---|
-| 1 | #579514 | rocmPackages_10: init | `master` |
-| **▶ 2** | **#579515** | **llvm (LLVM 24)** (this PR) | **#579514** |
-| 3 | #579516 | runtime | #579515 |
-| 4 | #579517 | profiling and debugging tools, RCCL | #579516 |
-| 5 | #579518 | rocPRIM, rocRAND, rocFFT | #579517 |
-| 6 | #579519 | hipBLASLt | #579518 |
-| 7 | #579520 | Tensile and rocBLAS | #579519 |
-| 8 | #579521 | sparse, solvers, rocALUTION, rocWMMA, hipfort | #579520 |
-| 9 | #579522 | composable_kernel | #579521 |
-| 10 | #579523 | rocMLIR | #579522 |
-| 11 | #579524 | MIOpen | #579523 |
-| 12 | #579525 | MIGraphX, RPP, MIVisionX | #579524 |
-| 13 | #579526 | remaining packages | #579525 |
-| 14 | #579527 | rocmPackages: 7.2.4 -> 10.1 (the switch) | #579526 |
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+ pkgs/development/rocm-modules/update.nix | 48 +++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/579515
-base-commit: 42dd2cc57dfd657762acf172013e5af63cdedae7
+diff --git a/pkgs/development/rocm-modules/update.nix b/pkgs/development/rocm-modules/update.nix
+index 7ffc5f9a7e6c..71b281e816fa 100644
+--- a/pkgs/development/rocm-modules/update.nix
++++ b/pkgs/development/rocm-modules/update.nix
+@@ -1,6 +1,12 @@
+ {
+   lib,
+   writeScript,
++  # Newest major this set accepts; a newer major goes into a new rocmPackages_X.
++  maxMajor ? 7,
++  # Tag prefixes this set's versions are published under (rocm-X.Y.Z, therock-X.Y[.Z]).
++  tagPrefixes ? [ "rocm" ],
++  # Attribute path of the package set, for update-source-version.
++  setName ? "rocmPackages",
+ }:
+ 
+ {
+@@ -8,10 +14,17 @@
+   name ? finalAttrs.pname,
+   owner ? finalAttrs.src.owner,
+   repo ? finalAttrs.src.repo,
+-  page ? "releases?per_page=10",
+-  # input: array of [ { tag_name: "rocm-6.x.x", }, ... ]. some entries may have bad names like rocm-test-date we want to skip
+-  # output: first tag_name/name that's a proper version if any
+-  filter ? "map(.tag_name // .name) | map(select(test(\"^rocm-[0-9]+\\\\.[0-9]+(\\\\.[0-9]+)?$\"))) | first | ltrimstr(\"rocm-\")",
++  page ? "releases?per_page=100",
++  # input: array of [ { tag_name: "rocm-7.2.4", }, { tag_name: "therock-10.1" }, ... ]. some entries
++  # may have bad names like rocm-test-date we want to skip
++  # output: the highest proper version with an accepted prefix and major <= maxMajor, if any.
++  # Releases are not ordered by version (a rocm-7.2.x maintenance release can follow therock-10.1).
++  filter ? lib.concatStringsSep " | " [
++    "map(.tag_name // .name)"
++    "map(select(test(\"^(${lib.concatStringsSep "|" tagPrefixes})-[0-9]+\\\\.[0-9]+(\\\\.[0-9]+)?$\")) | sub(\"^(${lib.concatStringsSep "|" tagPrefixes})-\"; \"\"))"
++    "map(select((split(\".\")[0] | tonumber) <= ${toString maxMajor}))"
++    "sort_by(split(\".\") | map(tonumber)) | last // empty"
++  ],
+ }:
+ 
+ let
+@@ -23,14 +36,21 @@ let
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+     set -euo pipefail
+ 
+-    fetch_releases() {
++    fetch_releases() (
+       local api_url="https://api.github.com/repos/${owner}/${repo}/${page}"
+-      if [ "${page}" = "releases" ]; then
+-        api_url="$api_url?per_page=4"
++      local headers
++      headers="$(mktemp)"
++      trap 'rm -f "$headers"' EXIT
++      local -a auth=()
++      if [[ -n "''${GITHUB_TOKEN:-}" ]]; then
++        auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+       fi
+-      >&2 echo $api_url
+-      curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL "$api_url"
+-    }
++      while [[ -n "$api_url" ]]; do
++        curl "''${auth[@]}" -fsSL --dump-header "$headers" "$api_url" || return
++        printf '\n'
++        api_url="$(tr -d '\r' < "$headers" | sed -nE 's/^link:.*<([^>]+)>; rel="next".*/\1/ip')"
++      done
++    )
+ 
+     find_valid_version() {
+       local releases="$1"
+@@ -40,7 +60,7 @@ let
+       echo "$releases" | jq -r 'if type == "array" then . else [.] end | ${filter}'
+     }
+ 
+-    releases="$(fetch_releases)"
++    releases="$(fetch_releases | jq -s 'map(if type == "array" then . else [.] end) | add')"
+     version="$(find_valid_version "$releases")"
+ 
+     if [ -z "$version" ]; then
+@@ -52,12 +72,12 @@ let
+ 
+     >&2 echo parsed version "$version_arr" from "$version"
+ 
+-    if (( ''${version_arr[0]} > 7 )); then
+-      echo "'rocmPackages.${pname}' is already at its maximum allowed version.''\nAny further upgrades should go into 'rocmPackages_X.${pname}'." >&2
++    if (( ''${version_arr[0]} > ${toString maxMajor} )); then
++      echo "'${setName}.${pname}' is already at its maximum allowed version.''\nAny further upgrades should go into 'rocmPackages_X.${pname}'." >&2
+       exit 1
+     fi
+ 
+-    update-source-version rocmPackages.${pname} "$version" --ignore-same-hash
++    update-source-version ${setName}.${pname} "$version" --ignore-same-hash
+   '';
+ in
+ [ updateScript ]
