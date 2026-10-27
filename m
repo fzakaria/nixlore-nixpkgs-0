@@ -1,19 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: drop redundant glslang header patch
-Date: Tue, 27 Oct 2026 11:58:57 +0000
-Message-ID: <579412.r5666676946@nixpkgs.nixlore.dev>
-In-Reply-To: <579412@nixpkgs.nixlore.dev>
-References: <579412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.14.1 -> 0.14.2
+Date: Tue, 27 Oct 2026 12:05:09 +0000
+Message-ID: <579246.c6441434742@nixpkgs.nixlore.dev>
+In-Reply-To: <579246@nixpkgs.nixlore.dev>
+References: <579246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579412#pullrequestreview-5666676946
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579246#issuecomment-6441434742
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Just a heads-up: for simple version bumps it's usually better to let the update bot handle it, since maintainers can merge the bot's automated PR themselves using the merge-bot.
+> 
+> You can check it here: https://nixkeeper.com/?pkg=spotifast Under update failures, it shows the estimated next retry date: Oct 29, 2026 (in 3 days)
+> 
+> That means if this PR is still open by then, the bot will skip the package. Logs are here: https://nixpkgs-update-logs.nixos.org/spotifast/
+> 
+> I'd recommend waiting for the bot instead of blocking it with a manual PR if it's just a straightforward version bump. If manual changes are required, then it makes sense to open a PR instead of waiting.
 
-I was at first confused that the patch still applied without failure, but after reviewing the upstream PR I understand this was fixed by adding SPIRV to the include search paths in CMake (so it makes sense that both variants still worked).
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+I didn't know it worked that way. Thanks for the info.) I'll see how the bot works.
