@@ -1,27 +1,44 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.hoomd-blue: 6.0.0 -> 7.2.1; python3Packages.hoomd-blue: add debtquity as maintainer; python3Packages.gsd: 4.2.0 -> 5.0.1; python3Packages.gsd: add debtquity as maintainer
-Date: Tue, 27 Oct 2026 17:19:27 +0000
-Message-ID: <579046.rc4391888944@nixpkgs.nixlore.dev>
-In-Reply-To: <579046.rc4389685374@nixpkgs.nixlore.dev>
-References: <579046@nixpkgs.nixlore.dev> <579046.rc4389685374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cramjam: fix system libs
+Date: Tue, 27 Oct 2026 17:29:29 +0000
+Message-ID: <578844.c6448899141@nixpkgs.nixlore.dev>
+In-Reply-To: <578844@nixpkgs.nixlore.dev>
+References: <578844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579046#discussion_r4391888944
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578844#issuecomment-6448899141
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hoomd-blue/default.nix b/pkgs/development/python-modules/hoomd-blue/default.nix
-> @@ -1,70 +1,100 @@
-> [...]
-> +    [ (lib.cmakeBool "BUILD_METAL" withMetal) ]
-> +    [ (lib.cmakeBool "BUILD_MPCD" withMpcd) ]
-> +
-> +    [ (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck) ]
-> +
-> +    [ (lib.cmakeBool "ENABLE_MPI" withMpi) ]
-> +    (lib.optional withMpi (lib.cmakeFeature "MPI_HOME" "${lib.getDev mpi}"))
-> +  ];
+## :x: `nixpkgs-review` result
 
-actually, it's not just `CMAKE_INSTALL_PREFIX`, but rather _all_ of the defined `cmakeFlags` are missing if it's reduced to a single list ...
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`188f101`](https://github.com/Defelo/nixpkgs-review-gha/commit/188f101b7b9390c21142c4e0dca1894707391690))
+
+Command: `nixpkgs-review pr 578844 -p python3Packages.cramjam`
+Commit: [`5dc88bc743002408b7aaa2c9f64518181a6f88f2`](https://github.com/NixOS/nixpkgs/commit/5dc88bc743002408b7aaa2c9f64518181a6f88f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dc88bc743002408b7aaa2c9f64518181a6f88f2..pull/578844/head))
+Merge: [`3729cbc22b76fdfcd68caf19eb8896c6f4dc1c93`](https://github.com/NixOS/nixpkgs/commit/3729cbc22b76fdfcd68caf19eb8896c6f4dc1c93)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40506733422/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- python3Packages.cramjam
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- python3Packages.cramjam
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python3Packages.cramjam
