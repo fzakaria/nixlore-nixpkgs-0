@@ -1,50 +1,44 @@
-From: "Yifei Sun" <ysun@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 16.2.0 -> 17.0.0
+Subject: [PATCH 1/1] tsukimi: 26.9.2 -> 26.10.1
 Date: Tue, 27 Oct 2026 10:16:45 +0000
-Message-ID: <579611.patch.edeb0bbe5799@nixpkgs.nixlore.dev>
-In-Reply-To: <579611@nixpkgs.nixlore.dev>
-References: <579611@nixpkgs.nixlore.dev>
+Message-ID: <579612.patch.cfa3897f548a@nixpkgs.nixlore.dev>
+In-Reply-To: <579612@nixpkgs.nixlore.dev>
+References: <579612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579611/commits/edeb0bbe5799ce83c0b109326c25d8171b2711ef
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579612/commits/cfa3897f548aad9e96982ec0848d25165dbc59aa
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fastly/cli/compare/v16.2.0...v17.0.0
-
-Changelog: https://github.com/fastly/cli/blob/v17.0.0/CHANGELOG.md
 ---
- pkgs/by-name/fa/fastly/package.nix | 6 +++---
+ pkgs/by-name/ts/tsukimi/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
-index a92a0c34ee78..68926b2502d3 100644
---- a/pkgs/by-name/fa/fastly/package.nix
-+++ b/pkgs/by-name/fa/fastly/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fastly";
--  version = "16.2.0";
-+  version = "17.0.0";
+diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
+index 084bff1941ad..700a5b1717b5 100644
+--- a/pkgs/by-name/ts/tsukimi/package.nix
++++ b/pkgs/by-name/ts/tsukimi/package.nix
+@@ -27,18 +27,18 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tsukimi";
+-  version = "26.9.2";
++  version = "26.10.1";
  
    src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
+     owner = "tsukinaha";
+     repo = "tsukimi";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-UCk12PYpY/dnP8HvO5UB4RH3zmaYu+gc/bz62+9fJ7o=";
-+    hash = "sha256-wPrj4sPLEHavGIBFhPEaSNjEY+f7t5BjsbIFc6rz0JA=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+-    hash = "sha256-qlkXQxae8rhDgIJk60NzD6yk6b71S8jTGuChcnW9VuM=";
++    hash = "sha256-j5qiZ4v0TTwEu8l112O9sAXGo9LDaWnzRkte+IHo+50=";
+   };
  
-   subPackages = [ "cmd/fastly" ];
- 
--  vendorHash = "sha256-LaWk1RIoVoOOaZ6QG2Zw4corUffi91bMOSfsRt0L/ZM=";
-+  vendorHash = "sha256-/MzvbmCScuPfS9ZJ+WlbGcnIF0L1CgWsgDblRjbZcNM=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Phwn2qBPVaGEyzaBHIg9vq8LEFI0DsSUWkHrpimjy30=";
++    hash = "sha256-ukE/5/jFP7sR5WaWg3zYMPyA3/4IKaUfVYpmfhqAFkk=";
+   };
  
    nativeBuildInputs = [
-     installShellFiles
