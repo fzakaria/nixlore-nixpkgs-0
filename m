@@ -1,23 +1,22 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
-Date: Tue, 27 Oct 2026 14:00:42 +0000
-Message-ID: <577983.c6443891644@nixpkgs.nixlore.dev>
-In-Reply-To: <577983@nixpkgs.nixlore.dev>
-References: <577983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] portable generation of configuration files
+Date: Tue, 27 Oct 2026 15:51:28 +0000
+Message-ID: <577887.rc4390905465@nixpkgs.nixlore.dev>
+In-Reply-To: <577887.patch.126525368651@nixpkgs.nixlore.dev>
+References: <577887@nixpkgs.nixlore.dev> <577887.patch.126525368651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#issuecomment-6443891644
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#discussion_r4390905465
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you a commiter, @lennartmueh?
+> diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+> @@ -132,6 +133,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      }
+>    '';
+>  
+> +  passthru.configFiles = configFiles (import ./config-files.nix);
 
-Nope, not right now, previously was, but didn't need it back then. :) You find a [list of all committers here](https://github.com/NixOS/nixpkgs-committers/blob/main/members).
-
-Once this PR has enough approvals, one of them will come by and merge.
-
-I'll ping @camillemndn and @fallenbagel (who maintain seerr) for a second look. The package is quite big with those patches.
-
-You can also ask the maintainers of the other related software (lidarr, sonarr, etc).
+maybe also expose that underlying module, to facilitate remixing/reuse
