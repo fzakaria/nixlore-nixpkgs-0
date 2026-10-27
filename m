@@ -1,38 +1,33 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] julia_113-bin: 1.13.2 -> 1.13.3
-Date: Tue, 27 Oct 2026 06:56:05 +0000
-Message-ID: <579566.patch.ac58ae9f0a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] julia_113: 1.13.2 -> 1.13.3
+Date: Tue, 27 Oct 2026 06:56:06 +0000
+Message-ID: <579566.patch.7501664d7389@nixpkgs.nixlore.dev>
 In-Reply-To: <579566@nixpkgs.nixlore.dev>
 References: <579566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579566/commits/ac58ae9f0a445e3a2fc2bf7581df73352eecd2ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579566/commits/7501664d738951e1756117f98eeb57ccdbfbfccb
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/julia/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/julia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index b3fcd92c9b62..537350cc183c 100644
+index 537350cc183c..8f1ea7d741cc 100644
 --- a/pkgs/development/compilers/julia/default.nix
 +++ b/pkgs/development/compilers/julia/default.nix
-@@ -53,11 +53,11 @@ in
-   );
-   julia_113-bin = wrapJulia (
-     callPackage (import ./generic-bin.nix {
--      version = "1.13.2";
-+      version = "1.13.3";
-       sha256 = {
--        x86_64-linux = "01vxs4ckil94q8n2jpdx7n9lm852bf8lqh4jvmgmc2mbj2cgrk9f";
--        aarch64-linux = "0a3ich81hyizibfrq18dhgq1kiyyhxs3jdi4x1rb4hid2riaqrmk";
--        aarch64-darwin = "11q3401j5nqdnk711z2inpra61705bl6k85ln0v100k5mdsrfc33";
-+        x86_64-linux = "1r33bkw1657h37nns4d1lk597h6sypi7jxsfa2ivab1k815wnqaw";
-+        aarch64-linux = "00yz3lbsz16xzjjh33dcizzvgag3bn9ddbs0pn4q3yvdxqxhbsww";
-+        aarch64-darwin = "0r9pmp20lkq8z1z5sw5z65d6d4wrq0gzlhwb7sm95cxw1x2yiw5r";
-       };
-     }) { }
-   );
+@@ -141,8 +141,8 @@ in
+   julia_113 = wrapJulia (
+     callPackage
+       (import ./generic.nix {
+-        version = "1.13.2";
+-        hash = "sha256-M3A6vzCiP13Sfk4a23/GbHwDrpiWE3bpwEZhyE04kik=";
++        version = "1.13.3";
++        hash = "sha256-E8TNBnli1sgf6mAIGSW+nimSpCBCicww3uPd2Wks8xs=";
+         patches = [
+           # Upstream only sets CMAKE_BUILD_RPATH on Darwin (JuliaLang/julia#63103).
+           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
