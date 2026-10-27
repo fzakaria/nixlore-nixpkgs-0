@@ -1,31 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libavif: enable structuredAttrs
-Date: Tue, 27 Oct 2026 12:50:23 +0000
-Message-ID: <579644.patch.8af8777b2a77@nixpkgs.nixlore.dev>
-In-Reply-To: <579644@nixpkgs.nixlore.dev>
-References: <579644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.manim: fix
+Date: Tue, 27 Oct 2026 12:52:20 +0000
+Message-ID: <579645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579644/commits/8af8777b2a77c79ed64ace6905c6dfdf51877210
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579645
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libavif/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/li/libavif/package.nix b/pkgs/by-name/li/libavif/package.nix
-index 446594915076..10cd1a4ef618 100644
---- a/pkgs/by-name/li/libavif/package.nix
-+++ b/pkgs/by-name/li/libavif/package.nix
-@@ -112,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "_IMPORT_PREFIX \"$out\"" "_IMPORT_PREFIX \"$dev\""
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "C implementation of the AV1 Image File Format";
-     longDescription = ''
+Skip a failing test.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579645
+base-commit: f27ebd61bb82ab25986282edd6fe6200141526b1
