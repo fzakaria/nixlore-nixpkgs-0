@@ -1,52 +1,34 @@
 From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] aws-ofi-nccl: drop unused build inputs
-Date: Tue, 27 Oct 2026 21:51:11 +0000
-Message-ID: <579809.patch.b4048e6478c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] aws-ofi-nccl: run upstream unit tests
+Date: Tue, 27 Oct 2026 21:51:12 +0000
+Message-ID: <579809.patch.917450eae9b9@nixpkgs.nixlore.dev>
 In-Reply-To: <579809@nixpkgs.nixlore.dev>
 References: <579809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809/commits/b4048e6478c98dc43666586a440c8b7c56ae8848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809/commits/917450eae9b90a3c32c04a570add65c149570cee
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ 21 of 22 pass. gdrcopy skips because it needs a GPU.
+
 Assisted-by: Claude Opus 5.5
 ---
- pkgs/by-name/aw/aws-ofi-nccl/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/by-name/aw/aws-ofi-nccl/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/aw/aws-ofi-nccl/package.nix b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
-index 14f05f923d35..58b210e49553 100644
+index 58b210e49553..edb4d71f832c 100644
 --- a/pkgs/by-name/aw/aws-ofi-nccl/package.nix
 +++ b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
-@@ -5,9 +5,6 @@
-   nix-update-script,
-   autoAddDriverRunpath,
-   autoreconfHook,
--  numactl,
--  libuuid,
--  rdma-core,
-   libfabric,
-   hwloc,
-   cudaPackages,
-@@ -32,16 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-libfabric=${libfabric}"
    ];
  
-   buildInputs = [
--    numactl
--    libuuid
--    rdma-core
-     libfabric
-     hwloc
--  ]
--  ++ (with cudaPackages; [
--    cuda_cudart
--    nccl
--  ]);
-+    cudaPackages.cuda_cudart
-+  ];
++  doCheck = true;
++
+   passthru.updateScript = nix-update-script { };
  
-   postPatch = ''
-     patchShebangs m4
+   meta = {
