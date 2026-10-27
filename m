@@ -1,42 +1,16 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
-Date: Tue, 27 Oct 2026 11:34:09 +0000
-Message-ID: <575244.c6440873157@nixpkgs.nixlore.dev>
-In-Reply-To: <575244@nixpkgs.nixlore.dev>
-References: <575244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 9 - 2026-10-16
+Date: Tue, 27 Oct 2026 11:38:44 +0000
+Message-ID: <575490.c6440955458@nixpkgs.nixlore.dev>
+In-Reply-To: <575490@nixpkgs.nixlore.dev>
+References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#issuecomment-6440873157
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490#issuecomment-6440955458
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 575244`
-Commit: [`8b7f2cbe21523c09ef0ffdc7e2e12f2ee4e2a151`](https://github.com/NixOS/nixpkgs/commit/8b7f2cbe21523c09ef0ffdc7e2e12f2ee4e2a151) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b7f2cbe21523c09ef0ffdc7e2e12f2ee4e2a151..pull/575244/head))
-Merge: [`bdab4629cdfe3bcc50a7ea2d60a31d4b48ff622b`](https://github.com/NixOS/nixpkgs/commit/bdab4629cdfe3bcc50a7ea2d60a31d4b48ff622b)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/40496673947/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- portprotonqt
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- imageio failure probably has to do with the pillow 13 upgrade, reproduced by [upstream CI](https://github.com/imageio/imageio/actions/runs/39874773774/job/120157584788) in https://github.com/imageio/imageio/pull/1248
+- openapi-core: https://github.com/NixOS/nixpkgs/pull/579624
