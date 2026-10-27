@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ci/bot: opted-out reviewers are re-requested
-Date: Mon, 26 Oct 2026 09:58:00 +0000
-Message-ID: <532030.c6413212308@nixpkgs.nixlore.dev>
-In-Reply-To: <532030@nixpkgs.nixlore.dev>
-References: <532030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radar: init at 1.20.2
+Date: Tue, 27 Oct 2026 18:38:36 +0000
+Message-ID: <531629.c6450533946@nixpkgs.nixlore.dev>
+In-Reply-To: <531629@nixpkgs.nixlore.dev>
+References: <531629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532030#issuecomment-6413212308
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531629#issuecomment-6450533946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently you get re-requested even after you've removed yourself from `meta.maintainers`: https://github.com/NixOS/nixpkgs/pull/569544#event-34231588579. It get why this happens, but this is arguably still a frustrating experience.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3454
