@@ -1,62 +1,64 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/46] rocmPackages_10.hipblas-common: init at 10.1
+Subject: [PATCH 38/56] rocmPackages_10.hiprand: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:23 +0000
-Message-ID: <579520.patch.03b7e958dd9c@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Message-ID: <579521.patch.5f86719fddb6@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/03b7e958dd9cc6ce3f7184c3630e4c9611907a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/5f86719fddb6660dac9307a57e9ef42c6ad2bd58
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.hipblas-common copy from the previous commit to
-ROCm 10.1 and add it to the rocmPackages_10 scope. Source/version bump
-only.
+Update the rocmPackages.hiprand copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix                | 2 ++
- pkgs/development/rocm-modules/10/hipblas-common/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/default.nix         | 2 ++
+ pkgs/development/rocm-modules/10/hiprand/default.nix | 6 +++---
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 759abf2f3308..2b5214bc6e4e 100644
+index 9c26f7c00d75..6474b4cb9666 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -123,6 +123,8 @@ let
+@@ -109,6 +109,8 @@ let
  
-       hipfft = self.callPackage ./hipfft { };
+       rocrand = self.callPackage ./rocrand { };
  
-+      hipblas-common = self.callPackage ./hipblas-common { };
++      hiprand = self.callPackage ./hiprand { };
 +
-       half = self.callPackage ./half { };
+       mscclpp = self.callPackage ../mscclpp { };
  
-       # Even if config.rocmSupport is false we need rocmSupport true
-diff --git a/pkgs/development/rocm-modules/10/hipblas-common/default.nix b/pkgs/development/rocm-modules/10/hipblas-common/default.nix
-index 6ddc7c8e258a..620be6f63942 100644
---- a/pkgs/development/rocm-modules/10/hipblas-common/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipblas-common/default.nix
-@@ -8,17 +8,17 @@
- }:
+       rccl = self.callPackage ./rccl { };
+diff --git a/pkgs/development/rocm-modules/10/hiprand/default.nix b/pkgs/development/rocm-modules/10/hiprand/default.nix
+index 5e0fd0812ada..663cd52383aa 100644
+--- a/pkgs/development/rocm-modules/10/hiprand/default.nix
++++ b/pkgs/development/rocm-modules/10/hiprand/default.nix
+@@ -14,7 +14,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipblas-common";
+   pname = "hiprand";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -26,12 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/hipblas-common"
+       "projects/hiprand"
        "shared"
      ];
--    hash = "sha256-83LgS4I1fMSaNtWdVFf1qhYRMT7a9jVzO3XpUzEipXg=";
-+    hash = "sha256-2sUJqcy/LSfKOvY1IBzlxmbKZImMxf6YGA+qQml8DLc=";
+-    hash = "sha256-bjcwjN1dNukhoDAbiSpATlK6dtAwM8bOJTe3IjhdwwY=";
++    hash = "sha256-ocVmceoelvCbg95F+z02wbSi+M/Wm4nFolrlpqKIhlk=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hipblas-common";
+   sourceRoot = "${finalAttrs.src.name}/projects/hiprand";
  
