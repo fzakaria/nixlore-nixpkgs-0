@@ -1,30 +1,24 @@
-From: "Hannes Graf" <misterhannes@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradient: expose frontend as top-level to trigger build
-Date: Tue, 27 Oct 2026 15:03:11 +0000
-Message-ID: <579682.patch.8037125521f4@nixpkgs.nixlore.dev>
-In-Reply-To: <579682@nixpkgs.nixlore.dev>
-References: <579682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] obsidian: fix startupWMClass
+Date: Tue, 27 Oct 2026 15:05:43 +0000
+Message-ID: <579683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579682/commits/8037125521f4d9079fd832193cdf89b38688456f
-X-GitHub-Login: caldetas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradient-frontend/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 pkgs/by-name/gr/gradient-frontend/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #561709.
 
-diff --git a/pkgs/by-name/gr/gradient-frontend/package.nix b/pkgs/by-name/gr/gradient-frontend/package.nix
-new file mode 100644
-index 000000000000..9fd5ff2c4eb2
---- /dev/null
-+++ b/pkgs/by-name/gr/gradient-frontend/package.nix
-@@ -0,0 +1,5 @@
-+{ callPackage, gradient }:
-+
-+callPackage ../gradient/frontend.nix {
-+  inherit gradient;
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579683
+base-commit: 3f30131f1f44be1235b47d04cb74dab94f16788e
