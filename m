@@ -1,34 +1,29 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wannier90: 3.1.0 -> 4.0.3 and quantum-espresso: 7.5 -> 7.6
-Date: Tue, 27 Oct 2026 11:04:01 +0000
-Message-ID: <576015.r5665998919@nixpkgs.nixlore.dev>
-In-Reply-To: <576015@nixpkgs.nixlore.dev>
-References: <576015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rill: init at 0.7.0
+Date: Tue, 27 Oct 2026 12:39:53 +0000
+Message-ID: <575637.rc4388758119@nixpkgs.nixlore.dev>
+In-Reply-To: <575637.patch.31baf6873fa1@nixpkgs.nixlore.dev>
+References: <575637@nixpkgs.nixlore.dev> <575637.patch.31baf6873fa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576015#pullrequestreview-5665998919
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#discussion_r4388758119
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromCodeberg {
+> +    owner = "lzj15";
+> +    repo = "rill";
+> +    tag = "${finalAttrs.version}";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576015`
-Commit: `8348b6a641923300013f1ad7286b565663ab548a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- quantum-espresso
-- wannier90
-
-Looks good to me now, thank you very much. 🐑
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+```suggestion
+    tag = finalAttrs.version;
+```
