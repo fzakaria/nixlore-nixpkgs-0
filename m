@@ -1,15 +1,15 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
-Date: Tue, 27 Oct 2026 09:15:53 +0000
-Message-ID: <572064.closed.1793092553@nixpkgs.nixlore.dev>
-In-Reply-To: <572064@nixpkgs.nixlore.dev>
-References: <572064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xurl: init at 1.3.4
+Date: Tue, 27 Oct 2026 20:28:23 +0000
+Message-ID: <572099.c6452782148@nixpkgs.nixlore.dev>
+In-Reply-To: <572099@nixpkgs.nixlore.dev>
+References: <572099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064
-X-GitHub-Login: 223740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572099#issuecomment-6452782148
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
