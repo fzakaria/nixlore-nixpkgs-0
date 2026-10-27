@@ -1,22 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6Packages: remove unused stdenv argument
-Date: Mon, 26 Oct 2026 21:08:15 +0000
-Message-ID: <528088.c6427360612@nixpkgs.nixlore.dev>
-In-Reply-To: <528088@nixpkgs.nixlore.dev>
-References: <528088@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 07:23:17 +0000
+Message-ID: <528088.rc4386055173@nixpkgs.nixlore.dev>
+In-Reply-To: <528088.patch.2f71f0812768@nixpkgs.nixlore.dev>
+References: <528088@nixpkgs.nixlore.dev> <528088.patch.2f71f0812768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528088#issuecomment-6427360612
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528088#discussion_r4386055173
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin I wish to merge the following PRs before the next nixos release branch:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6908,37 +6917,13 @@ with pkgs;
+> [...]
+> -        generateSplicesForMkScope
+> -        pkgsHostTarget
+> -        kdePackages
+> -        ;
+> -      inherit stdenv;
+> -    }
+> -  );
+> +  qt6Packages = recurseIntoAttrs (callPackage ./qt6-packages.nix { });
 
-- (This PR)
-- https://github.com/NixOS/nixpkgs/pull/533069
-
-And hopefully this (or part of it) too:
-
-- https://github.com/NixOS/nixpkgs/pull/528151
+Doesn't `callPackage` on a set also create `.override` on the package set?
