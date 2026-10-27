@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr: 4.8.0 -> 4.9.0
-Date: Tue, 27 Oct 2026 11:25:22 +0000
-Message-ID: <579627.patch.14dbc07689ca@nixpkgs.nixlore.dev>
-In-Reply-To: <579627@nixpkgs.nixlore.dev>
-References: <579627@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dorion_6.13.2_=E2=86=92_7.0.0?=
+Date: Tue, 27 Oct 2026 11:30:12 +0000
+Message-ID: <579628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579627/commits/14dbc07689ca0bfc296ab672011369cb7ed9a163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579628
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zettlr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ze/zettlr/package.nix b/pkgs/by-name/ze/zettlr/package.nix
-index e5a2580ad804..7f2a3bfd3240 100644
---- a/pkgs/by-name/ze/zettlr/package.nix
-+++ b/pkgs/by-name/ze/zettlr/package.nix
-@@ -9,11 +9,11 @@
- # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
- let
-   pname = "zettlr";
--  version = "4.8.0";
-+  version = "4.9.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
--    hash = "sha256-DICsOp5ojOmcLJoFJU2vMqr5qqxKQPIwfmlevpjQvfs=";
-+    hash = "sha256-2WOabu+DR18pl3FsFc7tXx1H98ynMkZbUs885QfAaHM=";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
+- Unstable (26.11)
+
+### Package name
+
+dorion
+
+### Upstream version
+
+7.0.0
+
+### Nixpkgs version
+
+6.13.2
+
+### Changelog
+
+https://github.com/SpikeHD/Dorion/releases/tag/v7.0.0
+
+### Additional context
+
+This version switched from WebKitGTK to CEF.
+
+### Notify maintainers
+
+@nyabinary @Aleksanaa @griffi-gh @getchoo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/579628
