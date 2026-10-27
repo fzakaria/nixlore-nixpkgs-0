@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: miraclecast: bad interpreter python3
-Date: Mon, 26 Oct 2026 17:58:20 +0000
-Message-ID: <510449.closed.1793037500@nixpkgs.nixlore.dev>
-In-Reply-To: <510449@nixpkgs.nixlore.dev>
-References: <510449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/systems, gcc, glibc: add HPPA (PA-RISC) cross-compilation target
+Date: Tue, 27 Oct 2026 10:29:25 +0000
+Message-ID: <510161.c6439522036@nixpkgs.nixlore.dev>
+In-Reply-To: <510161@nixpkgs.nixlore.dev>
+References: <510161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510449
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510161#issuecomment-6439522036
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510161 --package pkgsCross.hppa.hello`
+Commit: `d289e194773af0cc2c5397b3ad36e4194f9391b6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pkgsCross.hppa.hello
