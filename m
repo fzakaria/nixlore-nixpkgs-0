@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.copr: init at 2.7
-Date: Tue, 27 Oct 2026 13:43:21 +0000
-Message-ID: <579657.patch.b9cdb827431f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] copr-cli: init at 2.6
+Date: Tue, 27 Oct 2026 13:43:22 +0000
+Message-ID: <579657.patch.68c944e46403@nixpkgs.nixlore.dev>
 In-Reply-To: <579657@nixpkgs.nixlore.dev>
 References: <579657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579657/commits/b9cdb827431f3089a7d3ad77eb4a9a6d284fc228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579657/commits/68c944e46403ba419b8e913ad1405c32f8a1d072
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,80 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/copr/default.nix           | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/copr/default.nix
+ pkgs/by-name/co/copr-cli/package.nix | 70 ++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/co/copr-cli/package.nix
 
-diff --git a/pkgs/development/python-modules/copr/default.nix b/pkgs/development/python-modules/copr/default.nix
+diff --git a/pkgs/by-name/co/copr-cli/package.nix b/pkgs/by-name/co/copr-cli/package.nix
 new file mode 100644
-index 000000000000..ed8c02a48be4
+index 000000000000..6f4b02090842
 --- /dev/null
-+++ b/pkgs/development/python-modules/copr/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/co/copr-cli/package.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  asciidoctor,
 +  fetchPypi,
-+  setuptools,
-+  filelock,
-+  munch,
-+  requests,
-+  requests-toolbelt,
-+  requests-gssapi,
-+  pytestCheckHook,
-+  responses,
++  installShellFiles,
++  python3Packages,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "copr";
-+  version = "2.7";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "copr-cli";
++  version = "2.6";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Q6qohAA0JcxFb19uZQsTicpqsSrqpvwJ5RChzKfB8SI=";
++    pname = "copr_cli";
++    inherit (finalAttrs) version;
++    hash = "sha256-smNR1kg8IcN0p2iVFZlNMpHy1GqhEQJEAv04qdvhBLM=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
 +
-+  dependencies = [
-+    filelock
-+    munch
-+    requests
-+    requests-toolbelt
-+    setuptools
++  dependencies =
++    with python3Packages;
++    [
++      argcomplete
++      copr
++      humanize
++      jinja2
++      rich
++      setuptools
++    ]
++    ++ copr.optional-dependencies.gssapi;
++
++  nativeBuildInputs = [
++    asciidoctor
++    installShellFiles
++    python3Packages.argcomplete
 +  ];
 +
-+  optional-dependencies = {
-+    gssapi = [ requests-gssapi ];
-+  };
++  postBuild = ''
++    asciidoctor -b manpage -o copr-cli.1 man/copr-cli.1.asciidoc
++  '';
 +
-+  nativeCheckInputs = [
++  postInstall = ''
++    installManPage copr-cli.1 man/copr.1
++    installShellCompletion --cmd copr-cli \
++      --bash <(register-python-argcomplete copr-cli --shell bash) \
++      --zsh <(register-python-argcomplete copr-cli --shell zsh) \
++      --fish <(register-python-argcomplete copr-cli --shell fish)
++  '';
++
++  nativeCheckInputs = with python3Packages; [
 +    pytestCheckHook
 +    responses
-+  ]
-+  ++ lib.flatten (lib.attrValues optional-dependencies);
++  ];
 +
-+  pythonImportsCheck = [ "copr" ];
++  pythonImportsCheck = [ "copr_cli" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
 +
 +  meta = {
-+    description = "Python client for the Copr build service";
++    description = "Command line interface for the Copr build service";
 +    homepage = "https://github.com/fedora-copr/copr";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ katexochen ];
++    mainProgram = "copr-cli";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8517f8a53971..e89c1bf03967 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3697,6 +3697,8 @@ self: super: with self; {
- 
-   copier-template-tester = callPackage ../development/python-modules/copier-template-tester { };
- 
-+  copr = callPackage ../development/python-modules/copr { };
-+
-   copykitten = callPackage ../development/python-modules/copykitten { };
- 
-   coq-tools = callPackage ../development/python-modules/coq-tools { };
++})
