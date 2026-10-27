@@ -1,47 +1,36 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man-db: enable structuredAttrs
-Date: Tue, 27 Oct 2026 17:58:24 +0000
-Message-ID: <579737.patch.52a3094c95ba@nixpkgs.nixlore.dev>
-In-Reply-To: <579737@nixpkgs.nixlore.dev>
-References: <579737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.18.2 -> 4.19.0
+Date: Tue, 27 Oct 2026 18:01:54 +0000
+Message-ID: <579734.c6449742661@nixpkgs.nixlore.dev>
+In-Reply-To: <579734@nixpkgs.nixlore.dev>
+References: <579734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579737/commits/52a3094c95bacf1d41ec5ac11c82d4cd472f618a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579734#issuecomment-6449742661
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/man-db/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
-index 080978cc0302..e71caafac480 100644
---- a/pkgs/by-name/ma/man-db/package.nix
-+++ b/pkgs/by-name/ma/man-db/package.nix
-@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
-     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-     "--with-pager=less"
-+    "--with-sections=1 n l 8 3 0 2 5 4 9 6 7"
-   ]
-   ++ lib.optionals util-linuxMinimal.hasCol [
-     "--with-col=${util-linuxMinimal}/bin/col"
-@@ -103,7 +104,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preConfigure = ''
-     ./bootstrap --no-git --gnulib-srcdir=${gnulib} --gen
--    configureFlagsArray+=("--with-sections=1 n l 8 3 0 2 5 4 9 6 7")
-   '';
- 
-   postInstall = ''
-@@ -140,6 +140,8 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://man-db.nongnu.org";
-     description = "Implementation of the standard Unix documentation system accessed using the man command";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 579734`
+Commit: [`ac6a38d52d7803ab1c5f1e445361f9cddd7cd828`](https://github.com/NixOS/nixpkgs/commit/ac6a38d52d7803ab1c5f1e445361f9cddd7cd828) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac6a38d52d7803ab1c5f1e445361f9cddd7cd828..pull/579734/head))
+Merge: [`9205a8e72155e6ff3f12c09eca6602f699fb3881`](https://github.com/NixOS/nixpkgs/commit/9205a8e72155e6ff3f12c09eca6602f699fb3881)
+
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/40554980592/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rocketchat-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rocketchat-desktop
