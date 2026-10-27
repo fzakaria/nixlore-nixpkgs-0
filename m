@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/cassandra: use PrivateTmp
-Date: Tue, 27 Oct 2026 19:29:48 +0000
-Message-ID: <579761.r5673069291@nixpkgs.nixlore.dev>
-In-Reply-To: <579761@nixpkgs.nixlore.dev>
-References: <579761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Tue, 27 Oct 2026 19:29:53 +0000
+Message-ID: <579760.r5673070237@nixpkgs.nixlore.dev>
+In-Reply-To: <579760@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579761#pullrequestreview-5673069291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#pullrequestreview-5673070237
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
