@@ -1,17 +1,28 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mayberry: init at 0.8.29
-Date: Tue, 27 Oct 2026 14:53:31 +0000
-Message-ID: <577043.c6445221215@nixpkgs.nixlore.dev>
-In-Reply-To: <577043@nixpkgs.nixlore.dev>
-References: <577043@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Tue, 27 Oct 2026 16:58:43 +0000
+Message-ID: <576945.c6448186412@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577043#issuecomment-6445221215
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6448186412
+X-GitHub-Login: BrockoliniMorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the LLM policy and keep the PR template intact.
-
-Thanks for the pointer! I've restored the current PR template and replaced the commit trailer.
+>      Off topic:
+>      It’s probably been mentioned in the past. But, would be cool if this can show up as part of evaluating nix configuration.
+>      Print list of packages/derivations that have no maintainer, or at risk of becoming orphan.
+>      Obvious benefit here is reaching a wider audience. Of course, should be able to silence the message if one does not care or running in automated fashion (ie, CI).
+@debtquity You can get this using [problems.matchers](https://nixos.org/manual/nixpkgs/stable/#sec-problems) like this:
+```
+          config.problems.matchers = [
+            {
+              kind = "maintainerless";
+              handler = "warn";
+            }
+          ];
+```
+But be prepared for a lot of output
