@@ -1,24 +1,17 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: 21.1.24 -> 21.1.25
-Date: Tue, 27 Oct 2026 14:47:50 +0000
-Message-ID: <575526.r5669073618@nixpkgs.nixlore.dev>
-In-Reply-To: <575526@nixpkgs.nixlore.dev>
-References: <575526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.40.13 -> 2.41.15, intel-compute-runtime: 26.31.39395.13 -> 26.35.39758.17
+Date: Tue, 27 Oct 2026 23:10:41 +0000
+Message-ID: <575234.c6455857971@nixpkgs.nixlore.dev>
+In-Reply-To: <575234@nixpkgs.nixlore.dev>
+References: <575234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575526#pullrequestreview-5669073618
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575234#issuecomment-6455857971
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@nagisa Thanks for this. Once both packages are on the Release versions and the build is adjusted as discussed, I think there is nothing blocking it.
 
-Diagnosed and looks like xorg cherry picked from main which broke driver ABI causing AMD machines to crash, revert is here.
-
-https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd
-
-Main Upstream issue:
-https://gitlab.freedesktop.org/xorg/xserver/-/work_items/1930
-
-If you would add the revert commit as a patch please or I will open a PR and do it there figured since you had one open you might be able
+If you don't have the bandwidth, I'll take it over in a new PR next week and credit you with a `Co-authored-by` trailer.
