@@ -1,30 +1,111 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shortwavesurfer2009" <github@feder8.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: 2.7.1 -> 2.7.2
+Subject: [PATCH 2/2] cuprate: init at 0.1.0-unstable-2026-10-08
 Date: Tue, 27 Oct 2026 05:24:31 +0000
-Message-ID: <579396.c6434494564@nixpkgs.nixlore.dev>
-In-Reply-To: <579396@nixpkgs.nixlore.dev>
-References: <579396@nixpkgs.nixlore.dev>
+Message-ID: <579537.patch.ded11fbaad21@nixpkgs.nixlore.dev>
+In-Reply-To: <579537@nixpkgs.nixlore.dev>
+References: <579537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579396#issuecomment-6434494564
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579537/commits/ded11fbaad21067d74d6a0cabd8f9d783c08998e
+X-GitHub-Login: shortwavesurfer2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@brianmay wants to merge this PR.
+Assisted-by: OpenAI API assistant (openai/gpt-sol-latest)
+---
+ pkgs/by-name/cu/cuprate/package.nix | 85 +++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cuprate/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: brianmay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: brianmay is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/cu/cuprate/package.nix b/pkgs/by-name/cu/cuprate/package.nix
+new file mode 100644
+index 000000000000..5fb102a2e47a
+--- /dev/null
++++ b/pkgs/by-name/cu/cuprate/package.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  patchelf,
++  stdenv,
++}:
++
++let
++  rev = "857af95c043d588e750908f6c6c64d2b13556720";
++in
++rustPlatform.buildRustPackage {
++  pname = "cuprate";
++  version = "0.1.0-unstable-2026-10-08";
++
++  src = fetchFromGitHub {
++    owner = "Cuprate";
++    repo = "cuprate";
++    inherit rev;
++    hash = "sha256-fPJ0OFn6JgXVYpRozVN8kOHLz1aN6bvp+6ByxxxIORg=";
++  };
++
++  # The source archive does not contain Git metadata.
++  GITHUB_SHA = rev;
++
++  cargoHash = "sha256-amPnBlziVSChGr4kt0nry6UpfN/HWbnYYwbPKuKGCUM=";
++
++  nativeBuildInputs = [
++    cmake
++    patchelf
++    pkg-config
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++  ];
++
++  # RandomX invokes CMake from its Cargo build script.
++  dontUseCmakeConfigure = true;
++
++  cargoBuildFlags = [
++    "--package"
++    "cuprated"
++    "--bin"
++    "cuprated"
++  ];
++
++  # Run cuprated's library unit tests.
++  doCheck = true;
++  cargoTestFlags = [
++    "--package"
++    "cuprated"
++    "--lib"
++  ];
++
++  # RandomX links against the C++ runtime.
++  postFixup = ''
++    patchelf --add-rpath \
++      "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
++      "$out/bin/cuprated"
++  '';
++
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    "$out/bin/cuprated" -h > /dev/null
++
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "Monero node implementation written in Rust";
++    homepage = "https://cuprate.org";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "cuprated";
++    maintainers = [ lib.maintainers.shortwavesurfer2009 ];
++
++    # Initially limit availability to the platform tested so far.
++    platforms = [ "x86_64-linux" ];
++  };
++}
