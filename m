@@ -1,15 +1,28 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
-Date: Sun, 25 Oct 2026 16:53:18 +0000
-Message-ID: <533343.c6400438047@nixpkgs.nixlore.dev>
-In-Reply-To: <533343@nixpkgs.nixlore.dev>
-References: <533343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.contextily: init at 1.7.0
+Date: Tue, 27 Oct 2026 10:24:48 +0000
+Message-ID: <533107.c6439394520@nixpkgs.nixlore.dev>
+In-Reply-To: <533107@nixpkgs.nixlore.dev>
+References: <533107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#issuecomment-6400438047
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533107#issuecomment-6439394520
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not use mutable etc anymore, but it would still be good to see this. It did work back when I did have a mutable etc, but I would like to get some eyes on some of the changes besides just me before merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533107`
+Commit: `7037ba0cdab36e8a7d79131b888c83d4b19a2de0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.contextily
+- python313Packages.contextily
