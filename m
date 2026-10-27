@@ -1,21 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirldownloader: 0.5 -> 0.6
-Date: Tue, 27 Oct 2026 05:47:58 +0000
-Message-ID: <579455.c6434798798@nixpkgs.nixlore.dev>
-In-Reply-To: <579455@nixpkgs.nixlore.dev>
-References: <579455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.async-lru: 2.3.0 -> 2.4.0
+Date: Tue, 27 Oct 2026 05:48:25 +0000
+Message-ID: <579544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579455#issuecomment-6434798798
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579544
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads-up: for simple version bumps it's usually better to let the update bot handle it, since maintainers can merge the bot's automated PR themselves using the merge-bot.
+Diff: https://github.com/aio-libs/async-lru/compare/v2.3.0...v2.4.0
 
-You can check it here: https://nixkeeper.com/?pkg=catgirldownloader Under update failures, it shows the estimated next retry date: Nov 4, 2026 (in 8 days)
+Changelog: https://github.com/aio-libs/async-lru/releases/tag/v2.4.0
 
-That means if this PR is still open by then, the bot will skip the package. Logs are here: https://nixpkgs-update-logs.nixos.org/catgirldownloader/
+## Things done
 
-I'd recommend waiting for the bot instead of blocking it with a manual PR if it's just a straightforward version bump since it may take longer to get this manually merged. If manual changes are required, then it makes sense to open a PR instead of waiting.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579544
+base-commit: c1db351638341950e4e6af2e381d798255f4d65c
