@@ -1,67 +1,64 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/78] rocmPackages_10.rocprofiler: init at 10.1
-Date: Tue, 27 Oct 2026 04:26:32 +0000
-Message-ID: <579527.patch.4f561001c19f@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/56] rocmPackages_10.rocsparse: init at 10.1
+Date: Tue, 27 Oct 2026 04:26:33 +0000
+Message-ID: <579521.patch.e17d54ea0be5@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/4f561001c19ff26c0a43a66b7482e81aa9083964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/e17d54ea0be5304cca77bba84a885e50c2989b44
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocprofiler copy from the previous commit to
-ROCm 10.1 and add it to the rocmPackages_10 scope.
-
-From the mass bump:
-- rocprofiler-register: drop 3 fetchpatches now upstream.
+Update the rocmPackages.rocsparse copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix             | 4 ++++
- pkgs/development/rocm-modules/10/rocprofiler/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix           | 2 ++
+ pkgs/development/rocm-modules/10/rocsparse/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 03ea95c9224f..d18d539f16a2 100644
+index 3154983f16e3..568f502b69f2 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -80,6 +80,10 @@ let
+@@ -105,6 +105,8 @@ let
  
-       # hsakmt was merged into rocm-runtime
-       hsakmt = self.rocm-runtime;
+       rocprim = self.callPackage ./rocprim { };
+ 
++      rocsparse = self.callPackage ./rocsparse { };
 +
-+      rocprofiler = self.callPackage ./rocprofiler {
-+        inherit (llvm) clang;
-+      };
-       rocprofiler-register = self.callPackage ./rocprofiler-register {
-         inherit (llvm) clang;
-       };
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler/default.nix b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-index 02500210e2d2..358a2467e797 100644
---- a/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-@@ -44,18 +44,18 @@ let
- in
+       rocthrust = self.callPackage ./rocthrust { };
+ 
+       rocrand = self.callPackage ./rocrand { };
+diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
+index db7b0b156850..a25210f1c788 100644
+--- a/pkgs/development/rocm-modules/10/rocsparse/default.nix
++++ b/pkgs/development/rocm-modules/10/rocsparse/default.nix
+@@ -20,7 +20,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocprofiler";
+   pname = "rocsparse${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -35,12 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocprofiler"
+       "projects/rocsparse"
        "shared"
      ];
-     fetchSubmodules = true;
--    hash = "sha256-Wo0pymD8LsrdczdIUEEVe5x2Id//KIFkh40kliAQgWo=";
-+    hash = "sha256-vKs+2TpbxmHZNmQK0WDRRKohUTpu/Zkc1V1b8V+lExk=";
+-    hash = "sha256-hkfBTcLig39al2w8zFTSQQnouaou9wlD6VlvIyFTNMg=";
++    hash = "sha256-CdUH85q4ZwZh+1OwzOMvLhE0LSwkAl4RzBSjhY1xuGo=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocprofiler";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
  
