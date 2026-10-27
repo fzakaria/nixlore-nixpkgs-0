@@ -1,17 +1,24 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] legcord: 1.2.4 -> 1.3.1
-Date: Tue, 27 Oct 2026 21:47:15 +0000
-Message-ID: <579221.r5674871069@nixpkgs.nixlore.dev>
-In-Reply-To: <579221@nixpkgs.nixlore.dev>
-References: <579221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stalwart_1_0: init at 1.0.0
+Date: Tue, 27 Oct 2026 21:57:45 +0000
+Message-ID: <579380.c6454630065@nixpkgs.nixlore.dev>
+In-Reply-To: <579380@nixpkgs.nixlore.dev>
+References: <579380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579221#pullrequestreview-5674871069
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579380#issuecomment-6454630065
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So this is more or less identical to stalwart 0.16, I noticed that this part is missing for the webui?
 
-Reviewed-by: Krutonium <Krutonium@users.noreply.github.com>
+```diff
+-  doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
+-    npm run test
+-    runHook postCheck
+-  '';
+```
