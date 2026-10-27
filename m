@@ -1,18 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
-Date: Tue, 27 Oct 2026 01:17:00 +0000
-Message-ID: <579247.c6431300768@nixpkgs.nixlore.dev>
-In-Reply-To: <579247@nixpkgs.nixlore.dev>
-References: <579247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 20.0 -> 20.1
+Date: Tue, 27 Oct 2026 01:17:39 +0000
+Message-ID: <579459.merged.1793063859@nixpkgs.nixlore.dev>
+In-Reply-To: <579459@nixpkgs.nixlore.dev>
+References: <579459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#issuecomment-6431300768
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---with-system-libs <libs>         Use system versions of these libraries. Combine with a plus. 'all' will use all supported libraries. e.g. brotli+libunwind+rapidjson+zlib+zstd
-```
-We might want to just get it over with and do 'all'.
+Merged into release-26.05 as 0509e246b1adcddda5afe666f14aa652ca255f9f.
