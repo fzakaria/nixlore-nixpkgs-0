@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirldownloader: 0.5 -> 0.6
-Date: Tue, 27 Oct 2026 17:08:52 +0000
-Message-ID: <579455.r5671286537@nixpkgs.nixlore.dev>
-In-Reply-To: <579455@nixpkgs.nixlore.dev>
-References: <579455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.13.0 -> 0.13.1
+Date: Tue, 27 Oct 2026 17:10:23 +0000
+Message-ID: <579458.merged.1793121023@nixpkgs.nixlore.dev>
+In-Reply-To: <579458@nixpkgs.nixlore.dev>
+References: <579458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579455#pullrequestreview-5671286537
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579458
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Builds correctly on Linux.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into staging as b012a16a120d6bb614e6858387e5c93cc942e930.
