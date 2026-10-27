@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensordict: 0.15.2 -> 0.15.3
-Date: Tue, 27 Oct 2026 01:32:08 +0000
-Message-ID: <579434.r5661231689@nixpkgs.nixlore.dev>
-In-Reply-To: <579434@nixpkgs.nixlore.dev>
-References: <579434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia: 5.3.0 -> 5.4.0
+Date: Tue, 27 Oct 2026 01:32:33 +0000
+Message-ID: <579293.merged.1793064753@nixpkgs.nixlore.dev>
+In-Reply-To: <579293@nixpkgs.nixlore.dev>
+References: <579293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579434#pullrequestreview-5661231689
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579293
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into master as 474dbaf66f4f926fd36d8fc66918dcc4f5a39944.
