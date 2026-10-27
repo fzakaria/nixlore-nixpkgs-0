@@ -1,17 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciipat: init at 1.7.0
-Date: Tue, 27 Oct 2026 17:02:58 +0000
-Message-ID: <578155.c6448278824@nixpkgs.nixlore.dev>
-In-Reply-To: <578155@nixpkgs.nixlore.dev>
-References: <578155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: use cacert bundle instead of vendored CA bundle
+Date: Tue, 27 Oct 2026 17:17:08 +0000
+Message-ID: <578553.merged.1793121428@nixpkgs.nixlore.dev>
+In-Reply-To: <578553@nixpkgs.nixlore.dev>
+References: <578553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578155#issuecomment-6448278824
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [ ] Module addition: when adding a new NixOS module.
-
-no need to check this box btw
+Merged into master as c57a028c30068aa2a7e00fa87300804dab748ff5.
