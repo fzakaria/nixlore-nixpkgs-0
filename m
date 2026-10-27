@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: use `mkPackageOption`
-Date: Tue, 27 Oct 2026 02:55:21 +0000
-Message-ID: <575497.c6432590391@nixpkgs.nixlore.dev>
-In-Reply-To: <575497@nixpkgs.nixlore.dev>
-References: <575497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ki-ng: init at 0.0.20a; ki: switch to use maintained fork
+Date: Tue, 27 Oct 2026 05:52:07 +0000
+Message-ID: <575506.c6434855080@nixpkgs.nixlore.dev>
+In-Reply-To: <575506@nixpkgs.nixlore.dev>
+References: <575506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575497#issuecomment-6432590391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575506#issuecomment-6434855080
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> that upstream thread was a joy to read, and it really makes me want to consider anki. Stellar work!
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3449
+Thanks!
