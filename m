@@ -1,17 +1,17 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbutils: clean up meta
-Date: Tue, 27 Oct 2026 09:17:14 +0000
-Message-ID: <579023.r5664707502@nixpkgs.nixlore.dev>
-In-Reply-To: <579023@nixpkgs.nixlore.dev>
-References: <579023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ironbar: add systemd user service support
+Date: Tue, 27 Oct 2026 09:30:26 +0000
+Message-ID: <578887.r5664884165@nixpkgs.nixlore.dev>
+In-Reply-To: <578887@nixpkgs.nixlore.dev>
+References: <578887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579023#pullrequestreview-5664707502
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578887#pullrequestreview-5664884165
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
