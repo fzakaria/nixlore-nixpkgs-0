@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: use cacert bundle instead of vendored CA bundle
-Date: Tue, 27 Oct 2026 07:36:32 +0000
-Message-ID: <577581.merged.1793086592@nixpkgs.nixlore.dev>
-In-Reply-To: <577581@nixpkgs.nixlore.dev>
-References: <577581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313: 3.13.16 -> 3.13.17
+Date: Tue, 27 Oct 2026 07:50:03 +0000
+Message-ID: <577702.c6436554846@nixpkgs.nixlore.dev>
+In-Reply-To: <577702@nixpkgs.nixlore.dev>
+References: <577702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577581
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577702#issuecomment-6436554846
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b69641256d97ac6c61ca072ddcb8577a065d4fc.
+3.13 bump itself should be fine.  It builds for me atop latest staging, and it got used a lot on staging-next-26.05 now.
