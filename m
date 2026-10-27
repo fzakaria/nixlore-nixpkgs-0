@@ -1,76 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpac-unstable: 26.07.0-unstable-2026-08-04 -> 26.07.0-unstable-2026-11-06
-Date: Mon, 26 Oct 2026 21:28:07 +0000
-Message-ID: <518151.c6427763189@nixpkgs.nixlore.dev>
-In-Reply-To: <518151@nixpkgs.nixlore.dev>
-References: <518151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akeyless: init at 1.143.0
+Date: Tue, 27 Oct 2026 16:44:07 +0000
+Message-ID: <518105.rc4391502672@nixpkgs.nixlore.dev>
+In-Reply-To: <518105.patch.3679c4038a97@nixpkgs.nixlore.dev>
+References: <518105@nixpkgs.nixlore.dev> <518105.patch.3679c4038a97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518151#issuecomment-6427763189
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518105#discussion_r4391502672
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ak/akeyless/package.nix b/pkgs/by-name/ak/akeyless/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      url = "https://download.akeyless.io/Akeyless_Artifacts/MacOS/CLI/akeyless-arm";
+> +      hash = "sha256-OaAO9y2G+5Q4y3Cjpm4aYyD/M6OAU8fpReVh5IJpzsw=";
+> +    };
+> +    x86_64-linux = {
+> +      url = "https://download.akeyless.io/Akeyless_Artifacts/Linux/CLI/akeyless";
+> +      hash = "sha256-4KsH8YWPGhot3XyvVJFStRj5A8FYhpDEsnpgqU6JhIY=";
+> +    };
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+- Why exclude `aarch64-linux` although it's supported? The docs list a Linux ARM binary (`cli-linux-arm64`).
+- You should remove `x86_64-darwin`: support has been dropped on master (see the [26.11 release notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2611.section.md)).
+- The download URLs do not match what's in the [docs](https://docs.akeyless.io/docs/cli), and they don't target a specific version. That's why the package is already broken: `download.akeyless.io/…/Linux/CLI/akeyless` now serves 1.155.0, while the hashes here are for 1.143.0. They exactly match `https://akeyless-cli.s3.us-east-2.amazonaws.com/cli/1.143.0/cli-linux-amd64`, so the fetch fails with a hash mismatch. The package is unfree, so Hydra doesn't build it and there's no binary cache. Every user downloads from upstream, so this breaks on every upstream release, and permanently on stable branches.
 
-Command: `nixpkgs-review pr 518151`
-Commit: [`ad35d7e6710df4b20dc911a91c46fcbf42973cb2`](https://github.com/NixOS/nixpkgs/commit/ad35d7e6710df4b20dc911a91c46fcbf42973cb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad35d7e6710df4b20dc911a91c46fcbf42973cb2..pull/518151/head))
-Merge: [`8fab2b6e92692eabc7143a1f76003e70730e3252`](https://github.com/NixOS/nixpkgs/commit/8fab2b6e92692eabc7143a1f76003e70730e3252)
+Replacing `latest` with an exact version in the docs' URLs works, e.g. `https://akeyless-cli.s3.us-east-2.amazonaws.com/cli/1.155.0/cli-linux-amd64`. Only the suffix and hash differ per platform; the URL is built in `src` (L36-38).
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40403621167/attempts/1
+```suggestion
+  srcs = {
+    x86_64-linux = {
+      suffix = "linux-amd64";
+      hash = "sha256-MO+UDcaDO6UarsTsFBCD2AW1pdpQMqhOTm0dMUTGHWw=";
+    };
+    aarch64-linux = {
+      suffix = "linux-arm64";
+      hash = "sha256-mLQc7z/I+VUCc549V40hcO1fjjo5ljCd/NXwbvkEVC8=";
+    };
+    aarch64-darwin = {
+      suffix = "darwin-arm64";
+      hash = "sha256-lAPrgVemdiS78XyZRF03bzzKlt3q+Ka5vgeS9tMPZSk=";
+    };
+  };
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/z8kl0x5nfbk3cp52a9rrjhvdgbslij6c-gpac-26.07.0-unstable-2026-10-19
+  source =
+    srcs.${stdenvNoCC.hostPlatform.system}
+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/6kvmjm7c32yzij5dy3c4br7ap28d1yrn-gpac-26.07.0-unstable-2026-10-19
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/03sq3sc7qgdiwc46b3llq4212m50szb0-gpac-26.07.0-unstable-2026-10-19
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gpac-unstable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gpac-unstable
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gpac-unstable
