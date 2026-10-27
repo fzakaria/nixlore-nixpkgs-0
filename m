@@ -1,26 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hime: remove
-Date: Tue, 27 Oct 2026 12:32:33 +0000
-Message-ID: <499264.r5667074338@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 12:50:47 +0000
+Message-ID: <499264.c6442316324@nixpkgs.nixlore.dev>
 In-Reply-To: <499264@nixpkgs.nixlore.dev>
 References: <499264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499264#pullrequestreview-5667074338
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499264#issuecomment-6442316324
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Hi @GrimmTheShrimp 
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Thanks for your kind and warm notice.  
+You point out what I need to update clearly.  It is supper helpful.  :pray: 
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+As an array input method user, I put some input methods into Hime and also bring Hime to NixOS, and daily use it on a machine with X11 + LeftWM + Hime for years.  
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+However, I am working oversea with another new laptop with wayland + niri + fcitx5 + fcitx5-array.  My old machine is not on my hand, it is hard for me to upgrade and maintain Hime easily and I am not a daily Hime user anymore.
+
+I am still a daily NixOS user and love open source. Thanks for pin me again. :smile:
