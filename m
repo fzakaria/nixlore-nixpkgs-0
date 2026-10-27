@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
-Date: Tue, 27 Oct 2026 13:14:14 +0000
-Message-ID: <545066.rc4389090150@nixpkgs.nixlore.dev>
-In-Reply-To: <545066.patch.f8e5095f9ba6@nixpkgs.nixlore.dev>
-References: <545066@nixpkgs.nixlore.dev> <545066.patch.f8e5095f9ba6@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 13:14:56 +0000
+Message-ID: <545066.c6442809948@nixpkgs.nixlore.dev>
+In-Reply-To: <545066@nixpkgs.nixlore.dev>
+References: <545066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#discussion_r4389090150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#issuecomment-6442809948
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk2/package.nix b/pkgs/by-name/gt/gtk2/package.nix
-> @@ -1,179 +1,26 @@
-> [...]
-> -      "gtk+-2.0"
-> -    ]
-> -    ++ lib.optionals (gdktarget == "x11") [
-> -      "gdk-x11-2.0"
-> -      "gtk+-x11-2.0"
-> -    ];
-> +    # Not removing the gtk2 attribute from pkgs just yet leaves an opportunity
-> +    # to migrate reverse dependencies to GTK 3.
+> Does someone know what's causing the CI failure on x86_64-linux?
 
-```suggestion
-    # Not removing the gtk2 attribute from pkgs just yet forces reverse dependencies to migrate to GTK 3.
-```
+something something gimp2 which should be gone by now
