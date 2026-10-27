@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XML::LibXML versions through 2.0210 for Perl read out-of-bounds heap memory when parsing XML node names containing truncated UTF-8 byte sequences
-Date: Thu, 22 Oct 2026 19:09:38 +0000
-Message-ID: <519088.closed.1792696178@nixpkgs.nixlore.dev>
-In-Reply-To: <519088@nixpkgs.nixlore.dev>
-References: <519088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-matlab: 1.3.0-unstable-2026-03-04 -> 1.3.1-unstable-2026-08-26
+Date: Tue, 27 Oct 2026 17:56:13 +0000
+Message-ID: <519245.merged.1793123773@nixpkgs.nixlore.dev>
+In-Reply-To: <519245@nixpkgs.nixlore.dev>
+References: <519245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519088
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519245
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f4d33807e4de333f94abc1086e05b0f934a3e617.
