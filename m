@@ -1,70 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome-device-builder: 1.24.0 -> 1.26.0
-Date: Tue, 27 Oct 2026 22:53:11 +0000
-Message-ID: <579833.patch.21ee81e886cd@nixpkgs.nixlore.dev>
-In-Reply-To: <579833@nixpkgs.nixlore.dev>
-References: <579833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.103.2 -> 2.103.3
+Date: Tue, 27 Oct 2026 22:54:51 +0000
+Message-ID: <579825.c6455595081@nixpkgs.nixlore.dev>
+In-Reply-To: <579825@nixpkgs.nixlore.dev>
+References: <579825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579833/commits/21ee81e886cdb32985b280b6b575504e7097b146
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579825#issuecomment-6455595081
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esphome-device-builder/frontend.nix | 6 +++---
- pkgs/by-name/es/esphome-device-builder/package.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/es/esphome-device-builder/frontend.nix b/pkgs/by-name/es/esphome-device-builder/frontend.nix
-index 8e9d1247bde4..151c71f48b55 100644
---- a/pkgs/by-name/es/esphome-device-builder/frontend.nix
-+++ b/pkgs/by-name/es/esphome-device-builder/frontend.nix
-@@ -14,7 +14,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "esphome-device-builder-frontend";
--  version = "0.1.371";
-+  version = "0.1.373";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -23,14 +23,14 @@ buildPythonPackage (finalAttrs: {
-     owner = "esphome";
-     repo = "device-builder-frontend";
-     tag = finalAttrs.version;
--    hash = "sha256-0aZzvlkv8x+MBMJsvJ2uztFJSaq29qgE16d0M3s7igU=";
-+    hash = "sha256-vroab1H3RsznC6CLf3DirOa6kufp3gBwNVW0FoR8vH4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-YuPZWBtDBoJ/Ha/A70zXsJoXUXh+IxIxMo6w1DT5fwQ=";
-+    hash = "sha256-3hLkPDFCxG55AuixG5AQhDJyyBEWPhBmNF1HdNo8Lfk=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
-index 694c0ead099c..077e7f3de568 100644
---- a/pkgs/by-name/es/esphome-device-builder/package.nix
-+++ b/pkgs/by-name/es/esphome-device-builder/package.nix
-@@ -34,14 +34,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "esphome-device-builder";
--  version = "1.24.0";
-+  version = "1.26.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "device-builder";
-     tag = finalAttrs.version;
--    hash = "sha256-cXnEx3HNvTEsSz2Gz/W5gswmvQ3bxHMPGq0Y4MwIHjM=";
-+    hash = "sha256-S1y0IXrCQV/EK9gQ7UdSKfdKJZK6UY6q7NdFEcy7yao=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`08d322f`](https://github.com/Defelo/nixpkgs-review-gha/commit/08d322f98af5676447217afe674f81cc5fe18627))
+
+Command: `nixpkgs-review pr 579825 --tests`
+Commit: [`12e6c8423f3a8388ac49e435b15dd891a17f61af`](https://github.com/NixOS/nixpkgs/commit/12e6c8423f3a8388ac49e435b15dd891a17f61af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12e6c8423f3a8388ac49e435b15dd891a17f61af..pull/579825/head))
+Merge: [`4c58b2b94a09b181c980eb6b78281fc3f023636c`](https://github.com/NixOS/nixpkgs/commit/4c58b2b94a09b181c980eb6b78281fc3f023636c)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/40596086822/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-signoff
+- gh-notify
+- gh-gonest
+- gitfetch
+- glab-tui
+- octorus
+- gsd
+- ghui
+- t3code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- gh (github-cli)
+- gh-gonest
+- gh-notify
+- gh-signoff
+- gh-contribs
+- gh-f
+- glab-tui
+- gitfetch
+- octorus
+- ghui
+- gsd
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 12 packages failed to build:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-gonest
+- gh-notify
+- gh-signoff
+- ghui
+- gitfetch
+- glab-tui
+- gsd
+- octorus
+- t3code
