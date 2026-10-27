@@ -1,148 +1,140 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/67] rocmPackages_10: share aotriton, hiprt, rocm-tests with rocmPackages
+Subject: [PATCH 63/78] rocmPackages_10.migraphx: init at 10.1
 Date: Tue, 27 Oct 2026 04:27:07 +0000
-Message-ID: <579526.patch.9b58f8eb740c@nixpkgs.nixlore.dev>
-In-Reply-To: <579526@nixpkgs.nixlore.dev>
-References: <579526@nixpkgs.nixlore.dev>
+Message-ID: <579527.patch.4ce157e3e6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <579527@nixpkgs.nixlore.dev>
+References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/9b58f8eb740c4474d3a548f67226cbb574ba12d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/4ce157e3e6fe5d310864c9767e3a0fd8e13ed4f0
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aotriton, hiprt, rocm-tests are unchanged between ROCm 7.2.4 and 10.1
-(no 10.x upstream release, or versioned independently of ROCm), so the
-rocmPackages_10 scope calls the existing expression instead of copying
-it.
+Update the rocmPackages.migraphx copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope.
 
-Also add meta.
+From "rocmPackages.migraphx: 7.2.4 -> 10.1.0, stub
+rocm_add_version_resource":
+
+Its rocm-10.1 tag calls rocm_add_version_resource() in
+src/CMakeLists.txt, but that rocm-cmake macro is not present in the
+therock-10.1 tag the rest of the set builds against (it currently only
+lives on rocm-cmake's develop branch), so configure fails with 'Unknown
+CMake command "rocm_add_version_resource"'.
+
+Upstream the macro's entire body is guarded by if(WIN32) -- it only
+emits a Windows .rc VERSIONINFO resource and is a no-op on Linux.
+Provide a guarded no-op stub after find_package(ROCmCMakeBuildTools) so
+it stays inert once rocm-cmake ships the macro on a release tag.
+
+This unblocks onnxruntime's MIGraphX execution provider and, through it,
+obs-backgroundremoval on ROCm 10.
+
+Revised during the split review:
+
+Take rocmlir-triton, the rocMLIR fork MIGraphX 10.1 pins.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix | 90 ++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +
+ .../rocm-modules/10/migraphx/default.nix      | 42 ++++++++++++-------
+ 2 files changed, 30 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index f05e592ff9e4..7e44b01c40d2 100644
+index 213f0452e0c1..6d29b532ea4e 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -8,6 +8,7 @@
-   python3Packages,
-   openmpi,
-   stdenv,
-+  pkgs,
- }:
+@@ -181,6 +181,8 @@ let
  
- let
-@@ -78,6 +79,8 @@ let
-       # Replaces hip, opencl-runtime, and rocclr
-       clr = self.callPackage ./clr { };
+       miopen-hip = self.miopen;
  
-+      aotriton = self.callPackage ../aotriton { stdenv = origStdenv; };
++      migraphx = self.callPackage ./migraphx { stdenv = origStdenv; };
 +
-       hipify = self.callPackage ./hipify {
-         stdenv = origStdenv;
-       };
-@@ -131,6 +134,8 @@ let
+       # Even if config.rocmSupport is false we need rocmSupport true
+       # version of ucc/ucx in openmpi in this package set
+       openmpi = openmpi-orig.override (
+diff --git a/pkgs/development/rocm-modules/10/migraphx/default.nix b/pkgs/development/rocm-modules/10/migraphx/default.nix
+index dfa8bd5ea457..3008b3bba10d 100644
+--- a/pkgs/development/rocm-modules/10/migraphx/default.nix
++++ b/pkgs/development/rocm-modules/10/migraphx/default.nix
+@@ -13,7 +13,7 @@
+   hipblas-common,
+   hipblas,
+   hipblaslt,
+-  rocmlir,
++  rocmlir-triton,
+   miopen,
+   protobuf,
+   abseil-cpp,
+@@ -65,7 +65,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "migraphx";
+-  version = "7.2.4";
++  version = "10.1";
  
-       hipfft = self.callPackage ./hipfft { };
+   outputs = [
+     "out"
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "AMDMIGraphX";
+     tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
++    hash = "sha256-NusXF2BrmLrAbImnBh4zGKrsBs2O8E6R0kMmPN5S858=";
+   };
  
-+      hiprt = self.callPackage ../hiprt { };
+   nativeBuildInputs = [
+@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hipblas-common
+     hipblas
+     hipblaslt
+-    rocmlir
++    rocmlir-triton
+     miopen
+     protobuf
+     half
+@@ -149,18 +149,32 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
+-    patchShebangs tools
++        export CXXFLAGS+=" -w -isystem${rocmlir-triton}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
++        patchShebangs tools
+ 
+-    # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
+-    substituteInPlace CMakeLists.txt \
+-      --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
++        # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
++        substituteInPlace CMakeLists.txt \
++          --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
 +
-       tensile = pyPackages.callPackage ./tensile {
-         inherit (self)
-           rocmUpdateScript
-@@ -227,6 +232,91 @@ let
-         }
-       );
-       mpi = self.openmpi;
-+
-+      meta = {
-+        # eval all pkgsRocm release attrs with
-+        # nix-eval-jobs --force-recurse pkgs/top-level/release.nix -I . --select "p: p.pkgsRocm" --no-instantiate
-+        release-packagePlatforms =
-+          let
-+            platforms = [
-+              "x86_64-linux"
-+            ];
-+            attrPaths = (builtins.fromJSON (builtins.readFile ../release-attrPaths.json)).attrPaths;
-+          in
-+          lib.foldl' (
-+            acc: path:
-+            if lib.hasAttrByPath (lib.splitString "." path) pkgs then
-+              lib.recursiveUpdate acc (lib.setAttrByPath (lib.splitString "." path) platforms)
-+            else
-+              acc
-+          ) { } attrPaths;
-+      };
-+
-+      rocm-tests = self.callPackage ../rocm-tests {
-+        rocmPackages = self;
-+      };
-+    }
-+    // lib.optionalAttrs config.allowAliases {
-+      rocmlir = throw ''
-+        'rocmlir' (ROCm/rocMLIR) has no ROCm 10 release. MIGraphX uses
-+        'rocmlir-triton', the fork it pins.
-+      ''; # Added 2026-10-17
-+      rocmlir-rock = throw "'rocmlir-rock' has been replaced by 'rocmlir-triton'"; # Added 2026-10-17
-+
-+      rocm-bandwidth-test = throw ''
-+        'rocm-bandwidth-test' has been removed as it is no longer maintained upstream.
-+      ''; # Added 2026-10-14
-+
-+      rpp-opencl = throw ''
-+        'rpp-opencl' has been removed as it has been broken for a year and has no consuming packages.
-+        Use 'rpp' or 'rpp-cpu' instead.
-+      ''; # Added 2026-03-08
-+
-+      rocmPath = throw ''
-+        'rocm-path' has been removed. If a ROCM_PATH value is required in nixpkgs please
-+        construct one with the minimal set of required deps.
-+        For convenience use outside of nixpkgs consider one of the entries in
-+        'rocmPackages.meta'.
-+      ''; # Added 2025-09-30
-+
-+      rocm-merged-llvm = throw ''
-+        'rocm-merged-llvm' has been removed.
-+        For 'libllvm' or 'libclang' use 'rocmPackages.llvm.libllvm/clang'.
-+        For a ROCm compiler toolchain use 'rocmPackages.rocm-toolchain'.
-+        If a package uses '$<TARGET_FILE:clang>' in CMake from 'libclang'
-+        it may be necessary to convince it to use 'rocm-toolchain' instead.
-+        'rocm-merged-llvm' avoided this at the cost of significantly bloating closure
-+        size.
-+      ''; # Added 2025-09-30
-+
-+      hsa-amd-aqlprofile-bin = lib.warn ''
-+        'hsa-amd-aqlprofile-bin' has been replaced by 'aqlprofile'.
-+      '' self.aqlprofile; # Added 2025-08-27
-+
-+      triton = throw ''
-+        'rocmPackages.triton' has been removed. Please use python3Packages.triton
-+      ''; # Added 2025-08-24
-+
-+      rocm-thunk = throw ''
-+        'rocm-thunk' has been removed. It's now part of the ROCm runtime.
-+      ''; # Added 2025-3-16
-+
-+      clang-ocl = throw ''
-+        'clang-ocl' has been deprecated upstream. Use ROCm's clang directly.
-+      ''; # Added 2025-3-16
-+
-+      miopengemm = throw ''
-+        'miopengemm' has been deprecated.
-+      ''; # Added 2024-3-3
-+
-+      miopen-opencl = throw ''
-+        'miopen-opencl' has been deprecated.
-+      ''; # Added 2024-3-3
-+
-+      mivisionx-opencl = throw ''
-+        'mivisionx-opencl' has been deprecated.
-+        Other versions of mivisionx are still available.
-+      ''; # Added 2024-3-24
-     }
-   );
-   scopeForArches =
++        # AMDMIGraphX's rocm-10.1 tag calls rocm_add_version_resource (src/CMakeLists.txt),
++        # a macro only present in rocm-cmake newer than the therock-10.1 tag the rest of
++        # the set builds against. Upstream it merely emits a Windows .rc VERSIONINFO
++        # resource (its whole body is guarded by `if(WIN32)`), so it is a no-op on Linux.
++        # Provide a guarded stub until rocm-cmake ships it on a release tag.
++        substituteInPlace CMakeLists.txt \
++          --replace-fail \
++            'find_package(ROCmCMakeBuildTools REQUIRED)' \
++            'find_package(ROCmCMakeBuildTools REQUIRED)
++    if(NOT COMMAND rocm_add_version_resource)
++      function(rocm_add_version_resource)
++      endfunction()
++    endif()'
+ 
+-    # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
+-    # The embed mechanism generates char[] arrays that can't store unicode −
+-    # which has values >127
+-    substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
+-      --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
++        # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
++        # The embed mechanism generates char[] arrays that can't store unicode −
++        # which has values >127
++        substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
++          --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
+   ''
+   + lib.optionalString (!buildDocs) ''
+     substituteInPlace CMakeLists.txt \
