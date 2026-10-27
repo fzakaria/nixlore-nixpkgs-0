@@ -1,67 +1,76 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/61] rocmPackages_10.rocprofiler: init at 10.1
+Subject: [PATCH 25/65] rocmPackages_10.rocdbgapi: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:22 +0000
-Message-ID: <579524.patch.4f561001c19f@nixpkgs.nixlore.dev>
-In-Reply-To: <579524@nixpkgs.nixlore.dev>
-References: <579524@nixpkgs.nixlore.dev>
+Message-ID: <579525.patch.8028af87fdf2@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/4f561001c19ff26c0a43a66b7482e81aa9083964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/8028af87fdf20933e8d6a262f21016d31cd7cc69
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocprofiler copy from the previous commit to
-ROCm 10.1 and add it to the rocmPackages_10 scope.
+Update the rocmPackages.rocdbgapi copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope.
 
-From the mass bump:
-- rocprofiler-register: drop 3 fetchpatches now upstream.
+From "rocmPackages.{rocdbgapi,rocr-debug-agent}: move to rocm-systems
+monorepo":
+
+ROCdbgapi and rocr_debug_agent moved into the rocm-systems monorepo in
+ROCm 10. Switch both to the sparse-checkout source (projects/<name> +
+shared) at the therock-10.1 tag.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix             | 4 ++++
- pkgs/development/rocm-modules/10/rocprofiler/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix       |  2 ++
+ .../rocm-modules/10/rocdbgapi/default.nix          | 14 ++++++++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 03ea95c9224f..d18d539f16a2 100644
+index a11712cb371a..76ea49641bb1 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -80,6 +80,10 @@ let
+@@ -90,6 +90,8 @@ let
  
-       # hsakmt was merged into rocm-runtime
-       hsakmt = self.rocm-runtime;
+       roctracer = self.callPackage ./roctracer { };
+ 
++      rocdbgapi = self.callPackage ./rocdbgapi { };
 +
-+      rocprofiler = self.callPackage ./rocprofiler {
-+        inherit (llvm) clang;
-+      };
-       rocprofiler-register = self.callPackage ./rocprofiler-register {
-         inherit (llvm) clang;
-       };
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler/default.nix b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-index 02500210e2d2..358a2467e797 100644
---- a/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-@@ -44,18 +44,18 @@ let
+       mscclpp = self.callPackage ../mscclpp { };
+ 
+       half = self.callPackage ./half { };
+diff --git a/pkgs/development/rocm-modules/10/rocdbgapi/default.nix b/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
+index 8cceaa35137b..c0014ac9a364 100644
+--- a/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
++++ b/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
+@@ -47,7 +47,7 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocprofiler";
+   pname = "rocdbgapi";
 -  version = "7.2.4";
 +  version = "10.1";
  
+   outputs = [
+     "out"
+@@ -60,10 +60,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+-    repo = "ROCdbgapi";
 -    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-KqvhwfIv8pbr8WbnfAKl71fg5yxbwYcpzZcGU9Htdkc=";
++    # ROCdbgapi lives in the rocm-systems monorepo since ROCm 10
++    repo = "rocm-systems";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocprofiler"
-       "shared"
-     ];
-     fetchSubmodules = true;
--    hash = "sha256-Wo0pymD8LsrdczdIUEEVe5x2Id//KIFkh40kliAQgWo=";
-+    hash = "sha256-vKs+2TpbxmHZNmQK0WDRRKohUTpu/Zkc1V1b8V+lExk=";
++    sparseCheckout = [
++      "projects/rocdbgapi"
++      "shared"
++    ];
++    hash = "sha256-vadmzQL3Sqtbtf7vMKCN6jabBuxnugPHDJd2yDhVDTM=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocprofiler";
++  sourceRoot = "${finalAttrs.src.name}/projects/rocdbgapi";
  
+   nativeBuildInputs = [
+     cmake
