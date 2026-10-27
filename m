@@ -1,31 +1,51 @@
-From: "tbereknyei" <tbereknyei@anduril.com>
+From: "kanru" <kanru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentabletdriver: fix typo for shell var
-Date: Tue, 27 Oct 2026 13:26:35 +0000
-Message-ID: <579653.patch.268e755e6457@nixpkgs.nixlore.dev>
-In-Reply-To: <579653@nixpkgs.nixlore.dev>
-References: <579653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-mono: 10.0.0 -> 10.4.1
+Date: Tue, 27 Oct 2026 13:29:30 +0000
+Message-ID: <579654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579653/commits/268e755e6457d8ea41d0dabe7876f5735a0175c3
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579654
+X-GitHub-Login: kanru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/opentabletdriver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes wine: bundled wine-mono 10.0.0 does not match wine 11.0's hardcoded requirement (10.4.1) #555837
 
-diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
-index 44e28b31b387..7003e8992ac0 100644
---- a/nixos/modules/hardware/opentabletdriver.nix
-+++ b/nixos/modules/hardware/opentabletdriver.nix
-@@ -75,7 +75,7 @@ in
-         # https://github.com/OpenTabletDriver/OpenTabletDriver/issues/4885
-         ExecStartPre = pkgs.writeShellScript "poll-for-non-gdm-greeter-display" ''
-           if [[ "$USER" = "gdm-greeter"* \
--              || ( "$${XDG_SESSION_TYPE}" = wayland && -z "$${WAYLAND_DISPLAY}" ) ]]; then
-+              || ( "''${XDG_SESSION_TYPE}" = wayland && -z "''${WAYLAND_DISPLAY}" ) ]]; then
-             exit 1
-           fi
-         '';
+I've tested with `nix-shell -p wine64Packages.stableFull` and mono is installed by `wineboot -i` correctly.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579654
+base-commit: aea45512208bc6ac844909dd2d468ace448e85d5
