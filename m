@@ -1,63 +1,185 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/61] rocmPackages_10.rocm-smi: init at 10.1
+Subject: [PATCH 12/65] rocmPackages_10.rocm-comgr: init at 24.0.0-rocm
 Date: Tue, 27 Oct 2026 04:26:09 +0000
-Message-ID: <579524.patch.73518dd3c459@nixpkgs.nixlore.dev>
-In-Reply-To: <579524@nixpkgs.nixlore.dev>
-References: <579524@nixpkgs.nixlore.dev>
+Message-ID: <579525.patch.e1ebfaf94cb3@nixpkgs.nixlore.dev>
+In-Reply-To: <579525@nixpkgs.nixlore.dev>
+References: <579525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579524/commits/73518dd3c45939c7a5c505426e237cff5d2fd0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579525/commits/e1ebfaf94cb3148a6330877fee11f56a28754a1d
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocm-smi copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.rocm-comgr copy from the previous commit to ROCm
+10.1 and add it to the rocmPackages_10 scope.
+
+From "rocmPackages.rocm-comgr: rebase ISA-compat CCOB patch for LLVM
+24":
+
+The "[Comgr] Extend ISA compatibility for CCOB" change (GZGavinZhao
+2c1e44fc) no longer applies as a fetchpatch: LLVM 24's comgr inserted
+comgr-unpackage-command.h into comgr-compiler.cpp's include block
+(shifting the comgr-metadata.h include past patch's default fuzz) and
+moved the unbundle() body ~477 lines down. Rebase it locally as
+comgr-isa-compat-ccob.patch against therock-10.1. The
+OffloadBundler::GetBundleIDsInFile it calls is provided clang-side by
+clang-add-getbundleidsinfile.diff in the llvm module.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix          | 4 ++++
- pkgs/development/rocm-modules/10/rocm-smi/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +
+ .../10/rocm-comgr/comgr-isa-compat-ccob.patch | 97 +++++++++++++++++++
+ .../rocm-modules/10/rocm-comgr/default.nix    | 14 +--
+ 3 files changed, 106 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/10/rocm-comgr/comgr-isa-compat-ccob.patch
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 486046756902..b96aa6b235f1 100644
+index a4b612431bb5..16120eabf283 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -56,6 +56,10 @@ let
-         inherit (self) rocmUpdateScript;
+@@ -47,6 +47,8 @@ let
+         stdenv = origStdenv;
        };
  
-+      rocm-smi = pyPackages.callPackage ./rocm-smi {
-+        inherit (self) rocmUpdateScript;
-+      };
++      rocm-comgr = self.callPackage ./rocm-comgr { };
 +
        rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
  
        hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
-diff --git a/pkgs/development/rocm-modules/10/rocm-smi/default.nix b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-index ad5309419916..35fc58c037bf 100644
---- a/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocm-smi";
--  version = "7.2.4";
-+  version = "10.1";
- 
-   src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "rocm-systems";
--    tag = "rocm-${finalAttrs.version}";
-+    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocm-smi-lib"
-       "shared"
-     ];
--    hash = "sha256-Si8SbeVKUBtqk6h2QJ9ssQV68bLq6TvESrYXJuArHd8=";
-+    hash = "sha256-t5yMLdDaylgdhreVzWBmhY5rFvNSGRs3v2bZcRQyqI0=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocm-smi-lib";
+diff --git a/pkgs/development/rocm-modules/10/rocm-comgr/comgr-isa-compat-ccob.patch b/pkgs/development/rocm-modules/10/rocm-comgr/comgr-isa-compat-ccob.patch
+new file mode 100644
+index 000000000000..f2c93adf45a2
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/rocm-comgr/comgr-isa-compat-ccob.patch
+@@ -0,0 +1,97 @@
++--- a/src/comgr-compiler.cpp
+++++ b/src/comgr-compiler.cpp
++@@ -20,6 +20,7 @@
++ #include "comgr-diagnostic-handler.h"
++ #include "comgr-env.h"
++ #include "comgr-libcxx-headers.h"
+++#include "comgr-metadata.h"
++ #include "comgr-resource-directory.h"
++ #include "comgr-spirv-command.h"
++ #include "comgr-unbundle-command.h"
++@@ -1855,17 +1856,72 @@
++     size_t Index = OutputPrefix.find_last_of(".");
++     OutputPrefix = OutputPrefix.substr(0, Index);
++ 
+++    std::set<std::string> CoEntryIds;
+++    if (auto Error = OffloadBundler::GetBundleIDsInFile(InputFilePath, BundlerConfig, CoEntryIds)) {
+++      if (env::shouldEmitVerboseLogs()) {
+++        LogS << "Failed to get bundle IDs in "
+++             << InputFilePath
+++             << ", not trying to coerce compatible archs\n";
+++        LogS.flush();
+++      }
+++    }
+++    std::set<std::pair<std::string, std::string>> entry_ids_with_idents;
+++    for (const auto& CoEntryId : CoEntryIds) {
+++      std::string TargetIdent;
+++      size_t Pos = std::string::npos;
+++      for (const auto& Prefix : {"hipv4-", "hip-"}) {
+++        if ((Pos = CoEntryId.find(Prefix)) == 0) {
+++          TargetIdent = CoEntryId.substr(std::char_traits<char>::length(Prefix));
+++          break;
+++        }
+++      }
+++
+++      if (TargetIdent.empty()) {
+++        continue;
+++      }
+++
+++      entry_ids_with_idents.emplace(CoEntryId, TargetIdent);
+++    }
+++
+++    // Bundler target and output names
++     for (StringRef Entry : ActionInfo->BundleEntryIDs) {
+++      std::string CompatEntry = Entry.str();
+++
+++      std::string EntryIdent;
+++      size_t Pos = std::string::npos;
+++      for (const auto& Prefix : {"hipv4-", "hip-"}) {
+++        if ((Pos = Entry.find(Prefix)) == 0) {
+++          EntryIdent = Entry.substr(std::char_traits<char>::length(Prefix));
+++          break;
+++        }
+++      }
+++
+++      if (!EntryIdent.empty()) {
+++        std::string BestEntry;
+++        for (const auto& [CoEntry, CoIdent] : entry_ids_with_idents) {
+++          if (EntryIdent == CoIdent) {
+++            BestEntry = CoEntry;
+++            break;
+++          } else if (metadata::isCompatibleIsaName(EntryIdent, CoIdent)) {
+++            BestEntry = CoEntry;
+++          }
+++        }
+++
+++        if (!BestEntry.empty()) {
+++          CompatEntry = BestEntry;
+++        }
+++      }
+++
++       // Add an output file for each target
++       SmallString<128> OutputFilePath = OutputDir;
++       sys::path::append(OutputFilePath,
++-                        OutputPrefix + "-" + Entry + "." + FileExtension);
+++                        OutputPrefix + "-" + CompatEntry + "." + FileExtension);
++ 
++-      BundlerConfig.TargetNames.emplace_back(Entry);
+++      BundlerConfig.TargetNames.emplace_back(CompatEntry);
++       BundlerConfig.OutputFileNames.emplace_back(OutputFilePath);
++ 
++       if (env::shouldEmitVerboseLogs()) {
++-        LogS << "\tBundle Entry ID: " << Entry << "\n"
+++        LogS << "\tBundle (Compat)Entry ID: " << CompatEntry << "\n"
++              << "\tOutput Filename: " << OutputFilePath << "\n";
++         LogS.flush();
++       }
++--- a/src/comgr-metadata.h
+++++ b/src/comgr-metadata.h
++@@ -37,6 +37,8 @@
++ 
++ bool isValidIsaName(llvm::StringRef IsaName);
++ 
+++bool isCompatibleIsaName(llvm::StringRef IsaName, llvm::StringRef CodeObjectIsaName);
+++
++ amd_comgr_status_t getElfIsaName(DataObject *DataP, std::string &IsaName);
++ 
++ amd_comgr_status_t lookUpCodeObject(DataObject *DataP,
+diff --git a/pkgs/development/rocm-modules/10/rocm-comgr/default.nix b/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
+index e7663a1f7130..fa6640d5c1f3 100644
+--- a/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
++++ b/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
+@@ -34,12 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/GZGavinZhao/rocm-llvm-project/commit/7002dc04863d38c57cfd2e6fc60a1cf5a613fd8e.patch";
+       relative = "amd/comgr";
+     })
+-    # [Comgr] Extend ISA compatibility for CCOB
+-    (fetchpatch {
+-      hash = "sha256-/50I+PqxL3oaQMqg5vR7+ibUcXO1SvfXBdw/sybRt1o=";
+-      url = "https://github.com/GZGavinZhao/rocm-llvm-project/commit/2c1e44fc3eacadcafdd4ada3e3184a092b6f26c5.patch";
+-      relative = "amd/comgr";
+-    })
++    # [Comgr] Extend ISA compatibility for CCOB.
++    # Rebased from GZGavinZhao/rocm-llvm-project 2c1e44fc onto the LLVM 24 comgr
++    # (comgr-compiler.cpp's include block and unbundle() body moved). The
++    # OffloadBundler::GetBundleIDsInFile it calls is provided by the clang-side
++    # clang-add-getbundleidsinfile.diff in the llvm module.
++    ./comgr-isa-compat-ccob.patch
+     # Fix: CCOB compat patch used coerced (featureless) name for output filename,
+     # causing CLR's code_obj_map key to miss when looking up device ISA with features
+     ./fix-ccob-compat-output-filename.patch
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     + ''
+       substituteInPlace src/comgr-env.cpp \
+         --replace-fail \
+-          'return EnvLLVMPath;' \
++          'return EnvLLVMPath ? EnvLLVMPath : "";' \
+           'return EnvLLVMPath ? EnvLLVMPath : "${llvm.rocm-toolchain}";'
+     '';
  
