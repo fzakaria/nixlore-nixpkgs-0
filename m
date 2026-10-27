@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: update ffmpeg in accordance with upstream
-Date: Tue, 27 Oct 2026 13:27:37 +0000
-Message-ID: <579228.c6443077660@nixpkgs.nixlore.dev>
-In-Reply-To: <579228@nixpkgs.nixlore.dev>
-References: <579228@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud34Packages.apps.recognize: not automatically detecting ffmpeg-headless binary
+Date: Tue, 27 Oct 2026 13:35:22 +0000
+Message-ID: <579356.c6443240569@nixpkgs.nixlore.dev>
+In-Reply-To: <579356@nixpkgs.nixlore.dev>
+References: <579356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579228#issuecomment-6443077660
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579356#issuecomment-6443240569
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hmm, indeed the latest versions of recognize have updated how ffmpeg is found.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7856
+(see https://github.com/nextcloud/recognize/commit/04967a180759150457f6cd0c09a7236c47ceac88)
+
+The following should be extended to also include `getSetting('ffmpeg_binary')`
+https://github.com/NixOS/nixpkgs/blob/aea45512208bc6ac844909dd2d468ace448e85d5/pkgs/servers/nextcloud/packages/apps/recognize.nix#L74-L85
+
+I don't know when I will have time for this.
