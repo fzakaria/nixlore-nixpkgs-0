@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
-Date: Tue, 27 Oct 2026 16:44:02 +0000
-Message-ID: <545066.r5670928905@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 17:39:03 +0000
+Message-ID: <545066.c6449190982@nixpkgs.nixlore.dev>
 In-Reply-To: <545066@nixpkgs.nixlore.dev>
 References: <545066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#pullrequestreview-5670928905
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#issuecomment-6449190982
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+What exactly is the plan for 26.11 here?
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I believe "half-"dropping the package is not actually useful for the stable branch. We wouldn't technically be able to drop the attribute during 26.11 either. At best we can mark it as broken I guess? Why don't we just drop it properly after branch off?
