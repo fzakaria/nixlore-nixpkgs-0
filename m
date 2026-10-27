@@ -1,65 +1,84 @@
-From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
+From: "Jorrit van der Heide" <jorrit+git@bw20.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gatus: drop CAP_NET_RAW, which ICMP checks don't use
-Date: Tue, 27 Oct 2026 08:15:45 +0000
-Message-ID: <579580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gatus: drop CAP_NET_RAW, which ICMP checks don't use
+Date: Tue, 27 Oct 2026 08:15:46 +0000
+Message-ID: <579580.patch.89e228d9d0f6@nixpkgs.nixlore.dev>
+In-Reply-To: <579580@nixpkgs.nixlore.dev>
+References: <579580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579580/commits/89e228d9d0f6b6f0702b0928c628d9e6ea5539ef
 X-GitHub-Login: jorritvanderheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unit grants `CAP_NET_RAW` (ambient and bounding) for ICMP endpoints, but Gatus never uses it as the module runs it. Gatus only opens raw sockets when its effective UID is 0 ([`ShouldRunPingerAsPrivileged`](https://github.com/TwiN/gatus/blob/master/client/client.go)), and the unit is a `DynamicUser`. Otherwise it pings through unprivileged ICMP sockets, which NixOS allows for every group by default (`net.ipv4.ping_group_range = "0 2147483647"` in `network-interfaces.nix`).
+The unit granted CAP_NET_RAW for ICMP endpoints, but Gatus only opens
+raw sockets when it runs as root (ShouldRunPingerAsPrivileged checks
+the effective UID), and the unit is a DynamicUser. Otherwise it pings
+through unprivileged ICMP sockets, which NixOS allows for every group
+by default (net.ipv4.ping_group_range in network-interfaces.nix). With
+ping_group_range closed, ICMP checks fail even with the capability.
 
-The unit now has an empty bounding set and no ambient capability. An ICMP endpoint in `nixosTests.gatus` keeps ICMP checks covered.
+So the capability was never used. Empty the bounding set, and add an
+ICMP endpoint to the VM test.
 
-I checked it in a separate three-node VM test with `icmp://127.0.0.1` and `icmp://::1` endpoints:
-
-| Node | IPv4 | IPv6 |
-| --- | --- | --- |
-| new unit (no capabilities) | ✓ | ✓ |
-| old `CAP_NET_RAW`, default sysctls | ✓ | ✓ |
-| old `CAP_NET_RAW`, `ping_group_range = "1 0"` | ✗ | ✗ |
-
-The last row shows that no setup loses anything: with unprivileged ICMP sockets closed, Gatus fails even with the capability. (`icmp://[::1]`, with brackets, fails on both of the first two nodes too: that's Gatus's URL parsing, unrelated to the capability.)
-
-One setup changes. To run Gatus as root, where it does use raw sockets, add `CAP_NET_RAW` back to `CapabilityBoundingSet` in the same override.
-
-I wrote the change and the tests with Claude Code (Claude Opus 5.5), and the commit's `Assisted-by:` trailer discloses it. I reviewed it myself, per the automation/AI policy.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.gatus`, with the new ICMP subtest.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579580
-base-commit: 200898b768eb6a20467a3b97835489f92e5c3f91
+ nixos/modules/services/monitoring/gatus.nix |  7 ++++---
+ nixos/tests/gatus.nix                       | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
+index 3251fa961f5f..44f55d576666 100644
+--- a/nixos/modules/services/monitoring/gatus.nix
++++ b/nixos/modules/services/monitoring/gatus.nix
+@@ -117,9 +117,10 @@ in
+         StateDirectory = "gatus";
+         SyslogIdentifier = "gatus";
+         EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+-        # see https://github.com/prometheus-community/pro-bing#linux
+-        AmbientCapabilities = "CAP_NET_RAW";
+-        CapabilityBoundingSet = "CAP_NET_RAW";
++        # As a non-root user, Gatus pings through unprivileged ICMP sockets,
++        # which need no CAP_NET_RAW. net.ipv4.ping_group_range allows them.
++        # See https://github.com/prometheus-community/pro-bing#linux
++        CapabilityBoundingSet = "";
+         NoNewPrivileges = true;
+       };
+ 
+diff --git a/nixos/tests/gatus.nix b/nixos/tests/gatus.nix
+index 8f679226f067..faa465d0a53f 100644
+--- a/nixos/tests/gatus.nix
++++ b/nixos/tests/gatus.nix
+@@ -22,13 +22,31 @@
+                 "[STATUS] == 200"
+               ];
+             }
++            {
++              name = "ping";
++              url = "icmp://127.0.0.1";
++              interval = "1s";
++              conditions = [
++                "[CONNECTED] == true"
++              ];
++            }
+           ];
+         };
+       };
+     };
+ 
+   testScript = ''
++    import datetime as dt
++    import json
++
+     machine.wait_for_unit("gatus.service")
+     machine.wait_until_succeeds("curl -s http://localhost:8080/metrics | grep go_info", timeout=60)
++
++    with subtest("ICMP checks work without CAP_NET_RAW"):
++      def ping_succeeded(_):
++        statuses = json.loads(machine.succeed("curl -sf http://localhost:8080/api/v1/endpoints/statuses"))
++        results = next((s["results"] for s in statuses if s["name"] == "ping"), [])
++        return len(results) > 0 and all(r["success"] for r in results)
++      retry(ping_succeeded, timeout=dt.timedelta(seconds=60))
+   '';
+ }
