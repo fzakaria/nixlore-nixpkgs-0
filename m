@@ -1,28 +1,29 @@
-From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lidarr: harden systemd
-Date: Tue, 27 Oct 2026 08:09:32 +0000
-Message-ID: <545384.c6436851795@nixpkgs.nixlore.dev>
-In-Reply-To: <545384@nixpkgs.nixlore.dev>
-References: <545384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
+Date: Tue, 27 Oct 2026 13:14:14 +0000
+Message-ID: <545066.rc4389090150@nixpkgs.nixlore.dev>
+In-Reply-To: <545066.patch.f8e5095f9ba6@nixpkgs.nixlore.dev>
+References: <545066@nixpkgs.nixlore.dev> <545066.patch.f8e5095f9ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545384#issuecomment-6436851795
-X-GitHub-Login: jorritvanderheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#discussion_r4389090150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the current head (9eca752) rebased onto master (c1db351). Two things are still broken:
+> diff --git a/pkgs/by-name/gt/gtk2/package.nix b/pkgs/by-name/gt/gtk2/package.nix
+> @@ -1,179 +1,26 @@
+> [...]
+> -      "gtk+-2.0"
+> -    ]
+> -    ++ lib.optionals (gdktarget == "x11") [
+> -      "gdk-x11-2.0"
+> -      "gtk+-x11-2.0"
+> -    ];
+> +    # Not removing the gtk2 attribute from pkgs just yet leaves an opportunity
+> +    # to migrate reverse dependencies to GTK 3.
 
-- `lib.genAttrs cfg.libraryPath` (the typo from h7x4's suggestion) is still there, so any configuration with `services.lidarr.enable = true` fails to evaluate with `attribute 'libraryPath' missing`, `nixosTests.lidarr` included, whether or not `libraryPaths` is set.
-- `ProtectControlGroup = true;` should be `ProtectControlGroups`. systemd ignores the unknown key, so that protection is currently off.
-
-With both fixed, the hardening itself held up in a VM test that extends `nixosTests.lidarr` with `libraryPaths = [ "/srv/music" ]`:
-
-- the web UI loads, and database writes through the API work (`POST /api/v1/tag`);
-- `/srv/music` is visible inside the `RootDirectory` and accepted as a root folder (`accessible: true`);
-- after a restart, the journal has no `EPERM`, `SIGSYS` or permission denials, and `NRestarts=0`.
-
-(The only errors logged were outbound connections failing, as the VM has no internet.)
-
-This testing and the comment were done with Claude Code (Claude Opus 5.5); I went through the results before posting.
+```suggestion
+    # Not removing the gtk2 attribute from pkgs just yet forces reverse dependencies to migrate to GTK 3.
+```
