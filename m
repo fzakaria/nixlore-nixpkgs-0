@@ -1,27 +1,30 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirldownloader: 0.5 -> 0.6
-Date: Tue, 27 Oct 2026 00:24:51 +0000
-Message-ID: <579455.c6430589667@nixpkgs.nixlore.dev>
-In-Reply-To: <579455@nixpkgs.nixlore.dev>
-References: <579455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source2viewer-cli: 20.0 -> 20.1
+Date: Tue, 27 Oct 2026 00:25:54 +0000
+Message-ID: <579328.c6430605095@nixpkgs.nixlore.dev>
+In-Reply-To: <579328@nixpkgs.nixlore.dev>
+References: <579328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579455#issuecomment-6430589667
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579328#issuecomment-6430605095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@n0rc wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: n0rc is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 579455`
-Commit: `29ee241cfeb2b93f20b8c465746cdec8d65572dc`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- catgirldownloader
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
