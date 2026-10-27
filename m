@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flix: 0.78.0 -> 0.79.0
-Date: Tue, 27 Oct 2026 09:51:30 +0000
-Message-ID: <579585.c6438713859@nixpkgs.nixlore.dev>
-In-Reply-To: <579585@nixpkgs.nixlore.dev>
-References: <579585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.24.0 -> 2.25.0
+Date: Tue, 27 Oct 2026 09:52:08 +0000
+Message-ID: <579601.c6438725578@nixpkgs.nixlore.dev>
+In-Reply-To: <579601@nixpkgs.nixlore.dev>
+References: <579601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579585#issuecomment-6438713859
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579601#issuecomment-6438725578
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@athas wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: athas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: athas is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 579601`
+Commit: [`3f9a5076682a280a47f643a24161211bdeebd66a`](https://github.com/NixOS/nixpkgs/commit/3f9a5076682a280a47f643a24161211bdeebd66a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f9a5076682a280a47f643a24161211bdeebd66a..pull/579601/head))
+Merge: [`afab754a8b9f4313ec3b5024da73b72929afd0e4`](https://github.com/NixOS/nixpkgs/commit/afab754a8b9f4313ec3b5024da73b72929afd0e4)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/40482724260/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- plezy
