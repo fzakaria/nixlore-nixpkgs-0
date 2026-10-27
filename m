@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Tue, 27 Oct 2026 00:23:42 +0000
-Message-ID: <562905.c6430573473@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: 0.39.1 -> 0.46.0
+Date: Tue, 27 Oct 2026 18:40:57 +0000
+Message-ID: <562768.c6450581936@nixpkgs.nixlore.dev>
+In-Reply-To: <562768@nixpkgs.nixlore.dev>
+References: <562768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6430573473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562768#issuecomment-6450581936
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/40425993491).
+@NixOS/nixpkgs-merge-bot merge
