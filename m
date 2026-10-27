@@ -1,63 +1,62 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/78] rocmPackages_10.rocm-smi: init at 10.1
-Date: Tue, 27 Oct 2026 04:26:19 +0000
-Message-ID: <579527.patch.73518dd3c459@nixpkgs.nixlore.dev>
-In-Reply-To: <579527@nixpkgs.nixlore.dev>
-References: <579527@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/43] rocmPackages_10.hipblas-common: init at 10.1
+Date: Tue, 27 Oct 2026 04:26:20 +0000
+Message-ID: <579519.patch.03b7e958dd9c@nixpkgs.nixlore.dev>
+In-Reply-To: <579519@nixpkgs.nixlore.dev>
+References: <579519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/73518dd3c45939c7a5c505426e237cff5d2fd0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579519/commits/03b7e958dd9cc6ce3f7184c3630e4c9611907a7a
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocm-smi copy from the previous commit to ROCm
-10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
+Update the rocmPackages.hipblas-common copy from the previous commit to
+ROCm 10.1 and add it to the rocmPackages_10 scope. Source/version bump
+only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix          | 4 ++++
- pkgs/development/rocm-modules/10/rocm-smi/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix                | 2 ++
+ pkgs/development/rocm-modules/10/hipblas-common/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 486046756902..b96aa6b235f1 100644
+index 759abf2f3308..2b5214bc6e4e 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -56,6 +56,10 @@ let
-         inherit (self) rocmUpdateScript;
-       };
+@@ -123,6 +123,8 @@ let
  
-+      rocm-smi = pyPackages.callPackage ./rocm-smi {
-+        inherit (self) rocmUpdateScript;
-+      };
+       hipfft = self.callPackage ./hipfft { };
+ 
++      hipblas-common = self.callPackage ./hipblas-common { };
 +
-       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+       half = self.callPackage ./half { };
  
-       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
-diff --git a/pkgs/development/rocm-modules/10/rocm-smi/default.nix b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-index ad5309419916..35fc58c037bf 100644
---- a/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-@@ -11,17 +11,17 @@
- 
+       # Even if config.rocmSupport is false we need rocmSupport true
+diff --git a/pkgs/development/rocm-modules/10/hipblas-common/default.nix b/pkgs/development/rocm-modules/10/hipblas-common/default.nix
+index 6ddc7c8e258a..620be6f63942 100644
+--- a/pkgs/development/rocm-modules/10/hipblas-common/default.nix
++++ b/pkgs/development/rocm-modules/10/hipblas-common/default.nix
+@@ -8,17 +8,17 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocm-smi";
+   pname = "hipblas-common";
 -  version = "7.2.4";
 +  version = "10.1";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocm-smi-lib"
+       "projects/hipblas-common"
        "shared"
      ];
--    hash = "sha256-Si8SbeVKUBtqk6h2QJ9ssQV68bLq6TvESrYXJuArHd8=";
-+    hash = "sha256-t5yMLdDaylgdhreVzWBmhY5rFvNSGRs3v2bZcRQyqI0=";
+-    hash = "sha256-83LgS4I1fMSaNtWdVFf1qhYRMT7a9jVzO3XpUzEipXg=";
++    hash = "sha256-2sUJqcy/LSfKOvY1IBzlxmbKZImMxf6YGA+qQml8DLc=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocm-smi-lib";
+   sourceRoot = "${finalAttrs.src.name}/projects/hipblas-common";
  
