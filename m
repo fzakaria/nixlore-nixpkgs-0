@@ -1,64 +1,62 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/46] rocmPackages_10.roctracer: init at 10.1
+Subject: [PATCH 13/56] rocmPackages_10.rocminfo: init at 10.1
 Date: Tue, 27 Oct 2026 04:25:58 +0000
-Message-ID: <579520.patch.609ecd02b330@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Message-ID: <579521.patch.8f99c38ef13b@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/609ecd02b3306d69a5955f65c1b3cb14ba2c3350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/8f99c38ef13b2d2c24838892cc3d92ee269ff807
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.roctracer copy from the previous commit to ROCm
+Update the rocmPackages.rocminfo copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix           | 2 ++
- pkgs/development/rocm-modules/10/roctracer/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/default.nix          | 2 ++
+ pkgs/development/rocm-modules/10/rocminfo/default.nix | 6 +++---
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 63fd18ac140c..f8da269205ae 100644
+index 16120eabf283..834bdb6efef8 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -68,6 +68,8 @@ let
-       rocprofiler-register = self.callPackage ./rocprofiler-register {
-         inherit (llvm) clang;
-       };
+@@ -49,6 +49,8 @@ let
+ 
+       rocm-comgr = self.callPackage ./rocm-comgr { };
+ 
++      rocminfo = self.callPackage ./rocminfo { stdenv = origStdenv; };
 +
-+      roctracer = self.callPackage ./roctracer { };
-     }
-   );
- in
-diff --git a/pkgs/development/rocm-modules/10/roctracer/default.nix b/pkgs/development/rocm-modules/10/roctracer/default.nix
-index 6cc979eb3648..0fd5b25342c3 100644
---- a/pkgs/development/rocm-modules/10/roctracer/default.nix
-+++ b/pkgs/development/rocm-modules/10/roctracer/default.nix
-@@ -19,7 +19,7 @@
+       rocm-docs-core = python3Packages.callPackage ../rocm-docs-core { };
+ 
+       hipcc = self.callPackage ../hipcc { stdenv = origStdenv; };
+diff --git a/pkgs/development/rocm-modules/10/rocminfo/default.nix b/pkgs/development/rocm-modules/10/rocminfo/default.nix
+index 1cfbe4ddc9b7..2da6d54f403d 100644
+--- a/pkgs/development/rocm-modules/10/rocminfo/default.nix
++++ b/pkgs/development/rocm-modules/10/rocminfo/default.nix
+@@ -12,18 +12,18 @@
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "roctracer";
 -  version = "7.2.4";
 +  version = "10.1";
+   pname = "rocminfo";
  
-   outputs = [
-     "out"
-@@ -34,12 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/roctracer"
+       "projects/rocminfo"
        "shared"
      ];
--    hash = "sha256-Ps9b/MMdxXthGV96ZDg0kZGPdmn7Sy5if1a/Fjx2fEE=";
-+    hash = "sha256-1pXWl8yUlfw5C3PFhrLxXPwHxscu1+AHx+lEqhl59vk=";
+-    hash = "sha256-0esRBEXVibC2uzyonpc0ABNNHQ2NAWZrBmmg6p1zP0c=";
++    hash = "sha256-oK9fUtHb2qvFTpQ/9KE6LfiopDUvoreApZtsDb9aGvA=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/roctracer";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocminfo";
  
