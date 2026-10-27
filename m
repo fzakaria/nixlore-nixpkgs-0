@@ -1,72 +1,97 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/67] rocmPackages_10.rocalution: init at 10.1
+Subject: [PATCH 50/78] rocmPackages_10.rocsolver: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:54 +0000
-Message-ID: <579526.patch.a938d12705d8@nixpkgs.nixlore.dev>
-In-Reply-To: <579526@nixpkgs.nixlore.dev>
-References: <579526@nixpkgs.nixlore.dev>
+Message-ID: <579527.patch.e8e97e2b978f@nixpkgs.nixlore.dev>
+In-Reply-To: <579527@nixpkgs.nixlore.dev>
+References: <579527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579526/commits/a938d12705d8286c47b1ea0fb41a906e93574d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579527/commits/e8e97e2b978ffee85436e89d4e40e9139fec6acb
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.rocalution copy from the previous commit to ROCm
+Update the rocmPackages.rocsolver copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope.
 
-From the mass bump:
-- rocalution, rpp: moved into the rocm-libraries monorepo (sparse
+From "rocmPackages.{hipsolver,rocsolver}: link openblas-backed LAPACK":
+
+ROCm 10 hipSOLVER/rocSOLVER link a CPU-side BLAS/LAPACK. Upstream
+defaults to git-clone+build a static OpenBLAS at configure (blocked in
+the sandbox), so set HIPSOLVER_INTERNAL_LAPACK_BUILD=OFF and provide the
+openblas-backed 'blas'/'lapack' wrappers (LP64). Deliberately NOT
+lapack-reference: its libblas.so.3 carries ILP64 (_64_) symbols that
+collide with numpy's openblas in one process (e.g. 'import torch' ->
+undefined symbol cherk_64_). Discover LAPACK in CMake MODULE mode, since
+the openblas wrappers ship no LAPACKConfig.cmake.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
  pkgs/development/rocm-modules/10/default.nix       |  2 ++
- .../rocm-modules/10/rocalution/default.nix         | 14 ++++++++++----
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ .../rocm-modules/10/rocsolver/default.nix          | 14 +++++++++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 440c12459bac..64a17f94a5bc 100644
+index 62e738541711..827b01578b63 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -142,6 +142,8 @@ let
+@@ -140,6 +140,8 @@ let
+       rocblas_base = self.callPackage ./rocblas/base.nix { };
+       rocblas = self.callPackage ./rocblas { };
  
-       rocsolver = self.callPackage ./rocsolver { };
- 
-+      rocalution = self.callPackage ./rocalution { };
++      rocsolver = self.callPackage ./rocsolver { };
 +
-       hipsolver = self.callPackage ./hipsolver { };
- 
        hipblas-common = self.callPackage ./hipblas-common { };
-diff --git a/pkgs/development/rocm-modules/10/rocalution/default.nix b/pkgs/development/rocm-modules/10/rocalution/default.nix
-index 8fd50e6fc589..a08359d89b14 100644
---- a/pkgs/development/rocm-modules/10/rocalution/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocalution/default.nix
-@@ -22,7 +22,7 @@
+ 
+       hipblaslt = self.callPackage ./hipblaslt { };
+diff --git a/pkgs/development/rocm-modules/10/rocsolver/default.nix b/pkgs/development/rocm-modules/10/rocsolver/default.nix
+index a70d06e30efc..d9c3a00ad339 100644
+--- a/pkgs/development/rocm-modules/10/rocsolver/default.nix
++++ b/pkgs/development/rocm-modules/10/rocsolver/default.nix
+@@ -12,7 +12,8 @@
+   fmt,
+   gtest,
+   gfortran,
+-  lapack-reference,
++  blas,
++  lapack,
+   buildTests ? false,
+   buildBenchmarks ? false,
+   gpuTargets ? (
+@@ -37,7 +38,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocalution";
+   pname = "rocsolver${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.1";
  
    outputs = [
      "out"
-@@ -39,10 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
+@@ -52,12 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
--    repo = "rocALUTION";
+     repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-yPM26e8tGNpPScIriAPRb+6OZfdpX4PgE0E9bmc3FkU=";
-+    # rocALUTION moved into the rocm-libraries monorepo during the TheRock 7.x series
-+    repo = "rocm-libraries";
 +    tag = "therock-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocalution"
-+      "shared"
-+    ];
-+    hash = "sha256-peElY9WF9GbITUkeUwW0Ys8UYrUeXQ3Go7uWYGvMZBY=";
+     sparseCheckout = [
+       "projects/rocsolver"
+       "shared"
+     ];
+-    hash = "sha256-n+Y8RheA0UYeSfpvOw5zfwe4VAW5hsKjlCXtBceGhf0=";
++    hash = "sha256-hqCOQ5frigvHc21MBnjPJff6pQNm+JjzelwO8NR9dXo=";
    };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocalution";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocsolver";
  
-   nativeBuildInputs = [
-     cmake
+@@ -84,7 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+   ]
+   ++ lib.optionals (buildTests || buildBenchmarks) [
+-    lapack-reference
++    # openblas-backed wrappers, not lapack-reference (avoids the ILP64 libblas.so.3
++    # soname collision — see hipsolver).
++    blas
++    lapack
+   ];
+ 
+   cmakeFlags = [
