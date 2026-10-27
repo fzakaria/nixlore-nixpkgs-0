@@ -1,65 +1,64 @@
 From: "randomizedcoder" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/46] rocmPackages_10.hipfft: init at 10.1
+Subject: [PATCH 36/56] rocmPackages_10.hipcub: init at 10.1
 Date: Tue, 27 Oct 2026 04:26:21 +0000
-Message-ID: <579520.patch.a05b61528243@nixpkgs.nixlore.dev>
-In-Reply-To: <579520@nixpkgs.nixlore.dev>
-References: <579520@nixpkgs.nixlore.dev>
+Message-ID: <579521.patch.d4cd77833ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <579521@nixpkgs.nixlore.dev>
+References: <579521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579520/commits/a05b61528243b2611d7a8b4a357520ae4a463d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579521/commits/d4cd77833ea581175be2890beb18fe3e6a9e9e41
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the rocmPackages.hipfft copy from the previous commit to ROCm
+Update the rocmPackages.hipcub copy from the previous commit to ROCm
 10.1 and add it to the rocmPackages_10 scope. Source/version bump only.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
  pkgs/development/rocm-modules/10/default.nix        | 2 ++
- pkgs/development/rocm-modules/10/hipfft/default.nix | 6 +++---
+ pkgs/development/rocm-modules/10/hipcub/default.nix | 6 +++---
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index cddfb9078d17..759abf2f3308 100644
+index 42dbd21ab6a5..9c5f6626b719 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -121,6 +121,8 @@ let
+@@ -113,6 +113,8 @@ let
  
-       hipcub = self.callPackage ./hipcub { };
+       rocshmem = self.callPackage ./rocshmem { };
  
-+      hipfft = self.callPackage ./hipfft { };
++      hipcub = self.callPackage ./hipcub { };
 +
        half = self.callPackage ./half { };
  
        # Even if config.rocmSupport is false we need rocmSupport true
-diff --git a/pkgs/development/rocm-modules/10/hipfft/default.nix b/pkgs/development/rocm-modules/10/hipfft/default.nix
-index 62c98375d029..0d7d6b75b078 100644
---- a/pkgs/development/rocm-modules/10/hipfft/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipfft/default.nix
-@@ -21,7 +21,7 @@
- # Can also use cuFFT
+diff --git a/pkgs/development/rocm-modules/10/hipcub/default.nix b/pkgs/development/rocm-modules/10/hipcub/default.nix
+index a775d81509a1..257a52b65508 100644
+--- a/pkgs/development/rocm-modules/10/hipcub/default.nix
++++ b/pkgs/development/rocm-modules/10/hipcub/default.nix
+@@ -17,7 +17,7 @@
+ # CUB can also be used as a backend instead of rocPRIM.
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipfft";
+   pname = "hipcub";
 -  version = "7.2.4";
 +  version = "10.1";
  
    outputs = [
      "out"
-@@ -39,13 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -32,12 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/hipfft"
+       "projects/hipcub"
        "shared"
      ];
-     fetchSubmodules = true;
--    hash = "sha256-EtxZuxBPx6trTN9iC7uri2+UR0Eolp919Ry4U1PEqNA=";
-+    hash = "sha256-QTcdNpA/xEH99DZ6rlhMGWUVpc0aitve4lKlhNiF0OM=";
+-    hash = "sha256-geO6LS1osKAlmVRtiZ6keqFHsJccyB7pRZdWPEkue2M=";
++    hash = "sha256-66uC/CxNSXoHWo9uSbrYfqZkchr7zHVLrwbsfZoYtUQ=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hipfft";
+   sourceRoot = "${finalAttrs.src.name}/projects/hipcub";
  
