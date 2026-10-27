@@ -1,22 +1,49 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
-Date: Tue, 27 Oct 2026 19:19:00 +0000
-Message-ID: <574139.c6451350868@nixpkgs.nixlore.dev>
-In-Reply-To: <574139@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uim: 1.9.6 -> 1.9.9
+Date: Tue, 27 Oct 2026 20:44:02 +0000
+Message-ID: <574426.c6453100644@nixpkgs.nixlore.dev>
+In-Reply-To: <574426@nixpkgs.nixlore.dev>
+References: <574426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#issuecomment-6451350868
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574426#issuecomment-6453100644
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > hey I got "Error: xrandr is not installed or not in PATH." when trying to launch a game so I think some dependencies are probably still missing
-> 
-> Which game was it? I haven't hit this error in my testing. From what I can see it comes from GE-Proton's `proton` script, which runs `xrandr` to detect the primary monitor when the Wine Wayland driver is enabled. Do you have `PROTON_ENABLE_WAYLAND=1` set?
-> 
-> I wanted to avoid adding a lot of packages that may not be needed, so locally I'm following the same approach as heroic (`steam.buildRuntimeEnv` with `extraPkgs`/`extraLibraries`/`extraEnv` overridable), plus `python3`, since heroic launches Proton through `umu-run` while this launcher runs GE-Proton's `proton` script directly, and `xrandr` for the case above. If you have other errors or logs, let me know and I'll look into it, so I can add the packages that are actually needed.
+## :white_check_mark: `nixpkgs-review` result for [#574426](https://github.com/NixOS/nixpkgs/pull/574426)
 
-Yeah I did have PROTON_ENABLE_WAYLAND set, it's my bad 👍
-Disabling it does fix it
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 574426`
+Commit: [`3775cc7a074154c8a42311e0d2c5f0c46cd4e867`](https://github.com/NixOS/nixpkgs/commit/3775cc7a074154c8a42311e0d2c5f0c46cd4e867) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3775cc7a074154c8a42311e0d2c5f0c46cd4e867..pull/574426/head))
+Merge: [`ee49ba522ba98ddde6a45c39bac1fd2cb521cc19`](https://github.com/NixOS/nixpkgs/commit/ee49ba522ba98ddde6a45c39bac1fd2cb521cc19)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/40578546579/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uim
+- mlterm-wayland
+- mlterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uim
+- mlterm
+- mlterm-wayland
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
