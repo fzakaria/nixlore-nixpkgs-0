@@ -1,15 +1,15 @@
-From: "caldetas" <caldetas@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into gradient-frontend-hash
-Date: Tue, 27 Oct 2026 11:09:27 +0000
-Message-ID: <579625.patch.90f487cbc2a2@nixpkgs.nixlore.dev>
-In-Reply-To: <579625@nixpkgs.nixlore.dev>
-References: <579625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uv: use only the system CA store
+Date: Tue, 27 Oct 2026 11:14:21 +0000
+Message-ID: <579622.merged.1793099661@nixpkgs.nixlore.dev>
+In-Reply-To: <579622@nixpkgs.nixlore.dev>
+References: <579622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579625/commits/90f487cbc2a204a3b0b7d111add4997c91c7e153
-X-GitHub-Login: caldetas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579622
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 90f487cbc2a204a3b0b7d111add4997c91c7e153 is a merge and has no patch of its own.]
+Merged into release-26.05 as 15f4b0aa7b1b276f8129408a9a6bec6e961f4379.
