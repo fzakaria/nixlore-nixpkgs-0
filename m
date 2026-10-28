@@ -1,69 +1,49 @@
-From: "Leona Maroni" <lm@flyingcircus.io>
+From: "dstengele" <dstengele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/crowdsec: allow defining custom appsec configs
-Date: Wed, 28 Oct 2026 12:15:11 +0000
-Message-ID: <580029.patch.f868cd8e1c59@nixpkgs.nixlore.dev>
-In-Reply-To: <580029@nixpkgs.nixlore.dev>
-References: <580029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bookorbit-read-aloud-worker: init at 3.6.0
+Date: Wed, 28 Oct 2026 12:15:15 +0000
+Message-ID: <580030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580029/commits/f868cd8e1c59cc69459603ef552c94068740dbc4
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580030
+X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/security/crowdsec/default.nix    | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+This adds a new worker package for Bookorbit. This worker is used for generation of read-aloud EPUBs, aka EPUB media overlays.
 
-diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-index c5b6b8085c9e..5afc4a4bfe47 100644
---- a/nixos/modules/services/security/crowdsec/default.nix
-+++ b/nixos/modules/services/security/crowdsec/default.nix
-@@ -411,6 +411,30 @@ in
-             ];
-           };
- 
-+          appsecConfigs = lib.mkOption {
-+            type = lib.types.listOf yaml.type;
-+            default = [ ];
-+            description = ''
-+              A list of appsec configs specifications.
-+
-+              See <https://docs.crowdsec.net/docs/next/appsec/configuration/> for details.
-+            '';
-+            example = [
-+              {
-+                "name" = "crowdsecurity/my-appsec-config";
-+                "default_remediation" = "ban";
-+                "on_load" = [
-+                  {
-+                    apply = [
-+                      "SetMaxBodySize(20971520)"
-+                      "SetBodySizeExceededAction(\"partial\")"
-+                    ];
-+                  }
-+                ];
-+              }
-+            ];
-+          };
-+
-           parsers = lib.mkOption {
-             type = lib.types.submodule {
-               options = {
-@@ -669,6 +693,7 @@ in
-         config_paths.plugin_dir
-         cfg.settings.config.crowdsec_service.acquisition_dir
-         "${config_paths.config_dir}/console"
-+        "${config_paths.config_dir}/appsec-configs"
-         "${config_paths.config_dir}/scenarios"
-         "${config_paths.config_dir}/parsers"
-         "${config_paths.config_dir}/parsers/s00-raw"
-@@ -967,6 +992,7 @@ in
-             ];
- 
-             enumeratedFiles = lib.lists.flatten [
-+              (createEnumeratedSymlinks "${config_paths.config_dir}/appsec-configs" cfg.settings.appsecConfigs)
-               (createEnumeratedSymlinks "${config_paths.config_dir}/scenarios" cfg.settings.scenarios)
-               (createEnumeratedSymlinks "${config_paths.config_dir}/parsers/s00-raw" cfg.settings.parsers.s00Raw)
-               (createEnumeratedSymlinks "${config_paths.config_dir}/parsers/s01-parse" cfg.settings.parsers.s01Parse)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580030
+base-commit: 10afd0b1477f736739d12927af24a8d207972725
