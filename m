@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: add x11Support and waylandSupport flags
-Date: Wed, 28 Oct 2026 05:45:42 +0000
-Message-ID: <578365.c6461697053@nixpkgs.nixlore.dev>
-In-Reply-To: <578365@nixpkgs.nixlore.dev>
-References: <578365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
+Date: Wed, 28 Oct 2026 07:53:48 +0000
+Message-ID: <578265.c6463689179@nixpkgs.nixlore.dev>
+In-Reply-To: <578265@nixpkgs.nixlore.dev>
+References: <578265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578365#issuecomment-6461697053
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265#issuecomment-6463689179
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this doesn’t get merged and/or for the time being I would look into making an overlay for nixpkgs (if you haven’t already)
+@kleinbem did you mean to close this PR?
