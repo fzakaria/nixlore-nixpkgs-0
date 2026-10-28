@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rrrnld" <rrrnld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: add updateScript
-Date: Wed, 28 Oct 2026 00:55:26 +0000
-Message-ID: <574055.merged.1793148926@nixpkgs.nixlore.dev>
-In-Reply-To: <574055@nixpkgs.nixlore.dev>
-References: <574055@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plugdata
+Date: Wed, 28 Oct 2026 20:55:15 +0000
+Message-ID: <573588.c6480471078@nixpkgs.nixlore.dev>
+In-Reply-To: <573588@nixpkgs.nixlore.dev>
+References: <573588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574055
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573588#issuecomment-6480471078
+X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae8fa9813a6c0244b2530c60cd9466bac19ad66.
+Not sure which input changed, but the [latest commit changing the plugdata package itself](https://github.com/NixOS/nixpkgs/commit/0849a96b0e08194e4c5a029f2a0801924dc5e5d9) works just fine:
+
+``` bash
+nix run github:NixOS/nixpkgs/0849a96b0e08194e4c5a029f2a0801924dc5e5d9#plugdata
+```
