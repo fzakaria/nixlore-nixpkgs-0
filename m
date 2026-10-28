@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: patch shebang of rules_cc generate_system_module_map.sh
-Date: Wed, 28 Oct 2026 18:36:05 +0000
-Message-ID: <576494.r5687806046@nixpkgs.nixlore.dev>
-In-Reply-To: <576494@nixpkgs.nixlore.dev>
-References: <576494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: avoid copying up existing file bind mount targets
+Date: Wed, 28 Oct 2026 18:49:59 +0000
+Message-ID: <576316.c6477705210@nixpkgs.nixlore.dev>
+In-Reply-To: <576316@nixpkgs.nixlore.dev>
+References: <576316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576494#pullrequestreview-5687806046
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576316#issuecomment-6477705210
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+I'd rather merge https://github.com/NixOS/nixpkgs/pull/533343 TBH, I am pretty sure that it also solves this issue.
