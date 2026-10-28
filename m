@@ -1,49 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dstengele" <dstengele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.31.6 -> 1.32.0
-Date: Wed, 28 Oct 2026 20:13:50 +0000
-Message-ID: <580025.c6479522061@nixpkgs.nixlore.dev>
-In-Reply-To: <580025@nixpkgs.nixlore.dev>
-References: <580025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookorbit-read-aloud-worker: init at 3.6.0
+Date: Wed, 28 Oct 2026 21:50:04 +0000
+Message-ID: <580030.c6481543792@nixpkgs.nixlore.dev>
+In-Reply-To: <580030@nixpkgs.nixlore.dev>
+References: <580030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580025#issuecomment-6479522061
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580030#issuecomment-6481543792
+X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+According to the docs, the worker needs to have access to the Bookorbit state directory: https://bookorbit.app/creating-a-read-aloud/#natively-for-apple-silicon:~:text=The%20worker%20must%20see%20book%20files%20at%20the%20same%20absolute%20paths%20as%20the%20server%2C%20and%20its%20job%20folder%20must%20be%20the%20server%E2%80%99s%20%3CAPP%5FDATA%5FPATH%3E%2Fread%2Daloud%2Fjobs%2E%20Point%20the%20server%20at%20it%20with%20the%20same%20token
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
-
-Command: `nixpkgs-review pr 580025 -a mailpit.passthru.tests`
-Commit: [`f52c887f7c34dabea7f6168cd48377c9e67e86fd`](https://github.com/NixOS/nixpkgs/commit/f52c887f7c34dabea7f6168cd48377c9e67e86fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f52c887f7c34dabea7f6168cd48377c9e67e86fd..pull/580025/head))
-Merge: [`02fd569bf2758b58e8c9a7fd9e2eed1e88299de4`](https://github.com/NixOS/nixpkgs/commit/02fd569bf2758b58e8c9a7fd9e2eed1e88299de4)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40713858365/attempts/2
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.passthru.tests.mailpit
-- mailpit.passthru.tests.version
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.passthru.tests.mailpit
-- mailpit.passthru.tests.version
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mailpit
-- mailpit.passthru.tests.version
+So I don’t see any good reason to create a dedicated package.
