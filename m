@@ -1,39 +1,40 @@
-From: "programmerHaaks" <programmerHaaks@users.noreply.github.com>
+From: "Haakon Meihack" <haakon.meihack@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-zsh: 2026-08-16 -> 2026-11-02
-Date: Wed, 28 Oct 2026 14:54:20 +0000
-Message-ID: <580084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-zsh: 2026-08-16 -> 2026-11-02
+Date: Wed, 28 Oct 2026 14:54:21 +0000
+Message-ID: <580084.patch.5316d4449b7e@nixpkgs.nixlore.dev>
+In-Reply-To: <580084@nixpkgs.nixlore.dev>
+References: <580084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580084/commits/5316d4449b7e52279088959a0733ec52e16163ef
 X-GitHub-Login: programmerHaaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping oh-my-zsh just like @r-ryantm would do, only it's number 9563 in the queue and hasn't been bumped since August.
-
-## Things done
-
-Updated oh-my-zsh to latest commit (they don't have versions, so the version is just the date of the last commit)
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580084
-base-commit: f823edce2736d48a2f12d59d8b3a191b8ff63abe
+ pkgs/by-name/oh/oh-my-zsh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oh/oh-my-zsh/package.nix b/pkgs/by-name/oh/oh-my-zsh/package.nix
+index 52d1c343ff23..259211525c66 100644
+--- a/pkgs/by-name/oh/oh-my-zsh/package.nix
++++ b/pkgs/by-name/oh/oh-my-zsh/package.nix
+@@ -19,14 +19,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2026-08-16";
++  version = "2026-11-02";
+   pname = "oh-my-zsh";
+ 
+   src = fetchFromGitHub {
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    rev = "97e11051e2f8053b1d694788d1cb4b0dbb1e2365";
+-    sha256 = "sha256-Fn6R7zlXiicUE8PtFfqoHY3iQrXZeKCBHxtSYHW3fBQ=";
++    rev = "b509b1c6ed0c1ba37de12cbd37f30b2b2f61193a";
++    sha256 = "sha256-4ZdYF1sjBo5OQJoPGx7E2O2+lCkAw5TN+8/cYjkjTQY=";
+   };
+ 
+   strictDeps = true;
