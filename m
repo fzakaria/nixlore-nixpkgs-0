@@ -1,30 +1,84 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpledbus: 1.2.0 -> 1.3.0
-Date: Wed, 28 Oct 2026 21:15:21 +0000
-Message-ID: <579906.c6480868723@nixpkgs.nixlore.dev>
-In-Reply-To: <579906@nixpkgs.nixlore.dev>
-References: <579906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: improve `postInstallSaveChecksumPhase`
+Date: Wed, 28 Oct 2026 21:17:27 +0000
+Message-ID: <579836.c6480908412@nixpkgs.nixlore.dev>
+In-Reply-To: <579836@nixpkgs.nixlore.dev>
+References: <579836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579906#issuecomment-6480868723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579836#issuecomment-6480908412
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aciceri wants to merge this PR.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · c1db351638341950e4e6af2e381d798255f4d65c → 96ee5b504d90415cef0e2eda077940936bf25f74
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aciceri is a maintainer of all touched packages on the master branch.
+Expand this for a reproducible command.
+```sh
+npb --base c1db351638341950e4e6af2e381d798255f4d65c --head 96ee5b504d90415cef0e2eda077940936bf25f74 -p stdenv -p gcc13Stdenv -p gcc14Stdenv -p gcc15Stdenv -p gcc16Stdenv -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+### `x86_64-linux`
+
+✅ → ✅ · 15 packages
+- `gcc13Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc13Stdenv.tests.succeedOnFailure`
+- `gcc13Stdenv`
+- `gcc14Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc14Stdenv.tests.succeedOnFailure`
+- `gcc14Stdenv`
+- `gcc15Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc15Stdenv.tests.succeedOnFailure`
+- `gcc15Stdenv`
+- `gcc16Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc16Stdenv.tests.succeedOnFailure`
+- `gcc16Stdenv`
+- `stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `stdenv.tests.succeedOnFailure`
+- `stdenv`
+
+### `aarch64-linux`
+
+✅ → ✅ · 15 packages
+- `gcc13Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc13Stdenv.tests.succeedOnFailure`
+- `gcc13Stdenv`
+- `gcc14Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc14Stdenv.tests.succeedOnFailure`
+- `gcc14Stdenv`
+- `gcc15Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc15Stdenv.tests.succeedOnFailure`
+- `gcc15Stdenv`
+- `gcc16Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc16Stdenv.tests.succeedOnFailure`
+- `gcc16Stdenv`
+- `stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `stdenv.tests.succeedOnFailure`
+- `stdenv`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 15 packages
+- `gcc13Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc13Stdenv.tests.succeedOnFailure`
+- `gcc13Stdenv`
+- `gcc14Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc14Stdenv.tests.succeedOnFailure`
+- `gcc14Stdenv`
+- `gcc15Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc15Stdenv.tests.succeedOnFailure`
+- `gcc15Stdenv`
+- `gcc16Stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `gcc16Stdenv.tests.succeedOnFailure`
+- `gcc16Stdenv`
+- `stdenv.tests.inputDerivationRequiredSystemFeatures`
+- `stdenv.tests.succeedOnFailure`
+- `stdenv`
