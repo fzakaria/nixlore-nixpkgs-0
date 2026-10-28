@@ -1,34 +1,15 @@
-From: "Greaka" <git@greaka.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xwin: add greaka as maintainer
-Date: Wed, 28 Oct 2026 09:44:35 +0000
-Message-ID: <579989.patch.93aeec163ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <579989@nixpkgs.nixlore.dev>
-References: <579989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.154.1 -> 1.155.0
+Date: Wed, 28 Oct 2026 09:46:07 +0000
+Message-ID: <579981.merged.1793180767@nixpkgs.nixlore.dev>
+In-Reply-To: <579981@nixpkgs.nixlore.dev>
+References: <579981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579989/commits/93aeec163ae2d34818aa15ae228d6f6c6e51a08f
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xw/xwin/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/xw/xwin/package.nix b/pkgs/by-name/xw/xwin/package.nix
-index d3bbc932c81c..ae5214072325 100644
---- a/pkgs/by-name/xw/xwin/package.nix
-+++ b/pkgs/by-name/xw/xwin/package.nix
-@@ -53,7 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       lib.licenses.mit
-       lib.licenses.asl20
-     ];
--    maintainers = [ lib.maintainers.eveeifyeve ];
-+    maintainers = with lib.maintainers; [
-+      eveeifyeve
-+      greaka
-+    ];
-     platforms = with lib.platforms; linux ++ darwin ++ windows;
-   };
- })
+Merged into release-26.05 as 6b0ea20cfea84bc1723e01a3d403064c605a6043.
