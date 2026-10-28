@@ -1,31 +1,26 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fix search link in Inkscape docs
-Date: Wed, 28 Oct 2026 16:01:21 +0000
-Message-ID: <580106.patch.d21b1a9ac739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: fix search link in Inkscape docs
+Date: Wed, 28 Oct 2026 16:02:09 +0000
+Message-ID: <580106.r5685747969@nixpkgs.nixlore.dev>
 In-Reply-To: <580106@nixpkgs.nixlore.dev>
 References: <580106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580106/commits/d21b1a9ac739b47cd70e4572fb461ccbdeefb908
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580106#pullrequestreview-5685747969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/packages/inkscape.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/packages/inkscape.section.md b/doc/packages/inkscape.section.md
-index c7316c1bd77b..a51bad90aed9 100644
---- a/doc/packages/inkscape.section.md
-+++ b/doc/packages/inkscape.section.md
-@@ -3,7 +3,7 @@
- [Inkscape](https://inkscape.org) is a powerful vector graphics editor.
- 
- ## Plugins {#inkscape-plugins}
--Inkscape plugins are collected in the [`inkscape-extensions`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages) package set.
-+Inkscape plugins are collected in the [`inkscape-extensions`](https://search.nixos.org/packages?query=inkscape-extensions) package set.
- To enable them, use an override on `inkscape-with-extensions`:
- 
- ```nix
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
