@@ -1,58 +1,71 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] tailscale: enable TestContainerBoot
-Date: Wed, 28 Oct 2026 12:56:27 +0000
-Message-ID: <580040.patch.8d0170d20b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] tailscale: enable TestSSH and TestExitCodePassthrough
+Date: Wed, 28 Oct 2026 12:56:28 +0000
+Message-ID: <580040.patch.50c97170fd76@nixpkgs.nixlore.dev>
 In-Reply-To: <580040@nixpkgs.nixlore.dev>
 References: <580040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/8d0170d20b1ca1b33e74073394ed4782ae17c2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/50c97170fd7694283933ac30741d96e910798d5a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test embeds two shell scripts as fake tailscale and tailscaled
-binaries; they failed to start because their `#!/usr/bin/env bash`
-shebang does not resolve in the sandbox. Patch the shebangs before the
-tests are compiled.
+Both talk to an in-process tailssh server through the system ssh
+client, so provide openssh for the ssh test group. Sessions use the
+login shell from $SHELL when getent is unavailable, so the build user's
+/noshell is not a problem.
 
-Upstream marks this test as flaky
-(https://github.com/tailscale/tailscale/issues/19380), but it passed five
-runs in a row in the sandbox.
+Set CI=true for the group, which makes TestSSH skip the same subtests
+upstream skips in its own CI. TestSSH/env cannot pass in the sandbox:
+it expects the session to start in $HOME, which tailssh only does after
+running /usr/bin/true or /bin/true successfully there.
 
 Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 95010823cd27bdf891b5aafee910f254894b6702)
+(cherry picked from commit d703a15cb08f1f15d0c7657f73a079df495008f5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 96922f3a6a99..18ad46f026cf 100644
+index 18ad46f026cf..027342a7f2d9 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -97,9 +97,6 @@ buildGo127Module (finalAttrs: {
-   checkFlags =
-     let
-       skippedTests = [
--        # tries to start tailscaled
--        "TestContainerBoot" # cmd/containerboot
--
-         # self reported potentially flakey test
-         "TestConnMemoryOverhead" # control/controlbase
+@@ -17,6 +17,7 @@
+   lsof,
+   # check phase tooling
+   gitMinimal,
++  openssh,
+   # check phase tooling - darwin
+   unixtools,
  
-@@ -195,7 +192,13 @@ buildGo127Module (finalAttrs: {
-       # group. Packages in every other directory are tested by `go-other`.
-       goTestGroups = {
-         client = { };
--        cmd = { };
-+        cmd = {
-+          # TestContainerBoot embeds these as fake tailscale{,d} binaries.
-+          preCheck = ''
-+            chmod +x cmd/containerboot/test_tailscale{,d}.sh
-+            patchShebangs cmd/containerboot/test_tailscale{,d}.sh
-+          '';
-+        };
-         # TestRace* run `go test -race`, which needs cgo.
-         "cmd/testwrapper" = old: {
-           env = old.env // {
+@@ -109,11 +110,6 @@ buildGo127Module (finalAttrs: {
+         # remote udp call to 8.8.8.8
+         "TestDefaultInterfacePortable" # net/netutil
+ 
+-        # launches an ssh server which works when provided openssh
+-        # also requires executing commands but nixbld user has /noshell
+-        "TestSSH" # ssh/tailssh
+-        "TestExitCodePassthrough" # ssh/tailssh
+-
+         # test for a dev util which helps to fork golang.org/x/crypto/acme
+         # not necessary and fails to match
+         "TestSyncedToUpstream" # tempfork/acme
+@@ -213,7 +209,15 @@ buildGo127Module (finalAttrs: {
+         k8s-operator = { };
+         kube = { };
+         net = { };
+-        ssh = {
++        ssh = old: {
++          # TestSSH and TestExitCodePassthrough drive the server with an ssh client.
++          nativeCheckInputs = old.nativeCheckInputs ++ [ openssh ];
++          env = old.env // {
++            # Skip the TestSSH subtests that upstream skips in its own CI;
++            # TestSSH/env expects sessions to start in $HOME, which tailssh
++            # only does if /usr/bin/true or /bin/true exists.
++            CI = "true";
++          };
+           # SSH sessions otherwise get an FHS-style default PATH, which finds
+           # nothing in the sandbox.
+           preCheck = ''
