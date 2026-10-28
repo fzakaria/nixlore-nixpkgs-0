@@ -1,23 +1,33 @@
-From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gatus: drop CAP_NET_RAW, which ICMP checks don't use
-Date: Wed, 28 Oct 2026 12:49:08 +0000
-Message-ID: <579580.c6469401079@nixpkgs.nixlore.dev>
-In-Reply-To: <579580@nixpkgs.nixlore.dev>
-References: <579580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 5.23.1 -> 5.24.0
+Date: Wed, 28 Oct 2026 12:50:18 +0000
+Message-ID: <579593.r5682829282@nixpkgs.nixlore.dev>
+In-Reply-To: <579593@nixpkgs.nixlore.dev>
+References: <579593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579580#issuecomment-6469401079
-X-GitHub-Login: jorritvanderheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579593#pullrequestreview-5682829282
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Change makes sense to me, though there is a new deprecation warning in your code:
-> 
-> ```
-> subtest: ICMP checks work without CAP_NET_RAW
-> ??? Warning (UserWarning): retry(): The 'timeout_seconds' argument is deprecated. Use 'timeout' instead.
->     File "/nix/store/nayp9npmgfxnqspz8a27fxin8v32dqbp-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py", line 179
-> ```
+Approved.
 
-Thanks, switched to `timeout=dt.timedelta(seconds=60)`.
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579593 --tests`
+Commit: `2b75e0eb3b44e63ac7c6b4e25561ab8b62691419`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- osquery
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
