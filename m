@@ -1,68 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apk-info: init at 1.0.13
-Date: Wed, 28 Oct 2026 11:07:27 +0000
-Message-ID: <580003.patch.31b3a62063c3@nixpkgs.nixlore.dev>
-In-Reply-To: <580003@nixpkgs.nixlore.dev>
-References: <580003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fosrl-pangolin: 1.24.0 -> 1.27.1
+Date: Wed, 28 Oct 2026 11:09:31 +0000
+Message-ID: <580004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580003/commits/31b3a62063c3e55ac701fe07210337a5bcded492
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580004
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast, malware-robust parser for Android APK/XAPK/APKM files
 
-https://github.com/delvinru/apk-info
+also bumps nodejs_24 to a non-vulnerable version
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ap/apk-info/package.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ap/apk-info/package.nix
-
-diff --git a/pkgs/by-name/ap/apk-info/package.nix b/pkgs/by-name/ap/apk-info/package.nix
-new file mode 100644
-index 000000000000..1507cdd96f9f
---- /dev/null
-+++ b/pkgs/by-name/ap/apk-info/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  python3,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "apk-info";
-+  version = "1.0.13";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "delvinru";
-+    repo = "apk-info";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+ToIYtzbC6xYrmGHbbCDifqe0IMUevW92aKhoCf9r3k=";
-+  };
-+
-+  cargoHash = "sha256-6BP9O4J21I2Pi9Fa0DuzD5wljgGVwsfoDDNyoQQ2dLQ=";
-+
-+  nativeBuildInputs = [ python3 ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, malware-robust parser for Android APK/XAPK/APKM files";
-+    homepage = "https://github.com/delvinru/apk-info";
-+    changelog = "https://github.com/delvinru/apk-info/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "apk-info";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/580004
+base-commit: d5bfd59829cc69b65402b368670b9203b3ba9842
