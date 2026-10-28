@@ -1,134 +1,134 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] tailscale{,-gitops-pusher,-nginx-auth}: 1.102.5 -> 1.104.1
-Date: Wed, 28 Oct 2026 12:56:16 +0000
-Message-ID: <580040.patch.9710498a340d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] tailscale: split passthru Go tests by top-level directory
+Date: Wed, 28 Oct 2026 12:56:17 +0000
+Message-ID: <580040.patch.e3b665ddd013@nixpkgs.nixlore.dev>
 In-Reply-To: <580040@nixpkgs.nixlore.dev>
 References: <580040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/9710498a340dedc9051053cc1c6b1287aaa591b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/e3b665ddd013b62fb05ddb1da8a5a41c8643a527
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://tailscale.com/changelog
-Diff: https://github.com/tailscale/tailscale/compare/v1.102.5...v1.104.1
+Running every Go test in one derivation made `tailscale.tests.tests`
+slow to build and hard to rerun: a single flaky test anywhere meant
+rebuilding and rerunning the whole suite, and because buildGoModule's
+check phase tests one package at a time and stops at the first failure,
+each attempt only surfaced one broken package.
 
-go.mod now requires Go >= 1.27.1, so build with buildGo127Module.
+Give each large top-level directory its own `go-<dir>` derivation, plus
+`go-other` for everything else so that new upstream directories are
+still covered. Each derivation skips building the binaries and runs a
+single `go test` over its packages, which reports every failure at once.
 
-New tests in misc/git_hook/githook build a scratch repository, so
-provide git for the check phase. Skip the new TestExitCodePassthrough
-for the same reason as TestSSH: it drives the system ssh client into
-the build user's login shell.
+The split derivations run the same 301 packages as before.
 
 Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 6daacfdb22539178b36acc2043ff258ad802772e)
+(cherry picked from commit 056a6ea8981ab05a82e556dd67887385e1b3be1f)
 ---
- .../ta/tailscale-gitops-pusher/package.nix    |  4 ++--
- .../ta/tailscale-nginx-auth/package.nix       |  4 ++--
- pkgs/by-name/ta/tailscale/package.nix         | 19 +++++++++++++------
- 3 files changed, 17 insertions(+), 10 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 83 +++++++++++++++++++++++++--
+ 1 file changed, 77 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix b/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix
-index e8821359fff2..f1b8bb1b3471 100644
---- a/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix
-+++ b/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix
-@@ -1,10 +1,10 @@
- {
-   lib,
-   tailscale,
--  buildGoModule,
-+  buildGo127Module,
- }:
- 
--buildGoModule {
-+buildGo127Module {
-   pname = "tailscale-gitops-pusher";
-   inherit (tailscale) version;
- 
-diff --git a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-index bdfc03cd8a68..c7ae3295f700 100644
---- a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-+++ b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo127Module,
-   tailscale,
- }:
- 
--buildGoModule {
-+buildGo127Module {
-   pname = "tailscale-nginx-auth";
-   inherit (tailscale) version src vendorHash;
- 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 6214f9774b59..5813a86844e4 100644
+index 5813a86844e4..6d226f86479c 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
+@@ -89,7 +89,7 @@ buildGo127Module (finalAttrs: {
+   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+   __darwinAllowLocalNetworking = true;
  
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
+-  # Tests are in the `tests` passthru derivation because they are flaky, frequently causing build failures.
++  # Tests are in the `go-*` passthru derivations because they are flaky, frequently causing build failures.
+   doCheck = false;
  
-   makeWrapper,
-@@ -15,6 +15,8 @@
-   procps,
-   # runtime tooling - darwin
-   lsof,
-+  # check phase tooling
-+  gitMinimal,
-   # check phase tooling - darwin
-   unixtools,
+   preCheck = ''
+@@ -252,11 +252,82 @@ buildGo127Module (finalAttrs: {
+       --zsh <($out/bin/tailscale completion zsh)
+   '';
  
-@@ -22,9 +24,9 @@
-   tailscale-nginx-auth,
- }:
+-  passthru.tests = {
+-    inherit (nixosTests) headscale;
+-    inherit tailscale-nginx-auth;
+-    tests = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
+-  };
++  passthru.tests =
++    let
++      # Top-level directories whose Go tests get a derivation of their own.
++      # Packages in every other directory are tested by `go-other`.
++      goTestGroups = [
++        "client"
++        "cmd"
++        "control"
++        "derp"
++        "drive"
++        "feature"
++        "ipn"
++        "k8s-operator"
++        "kube"
++        "net"
++        "ssh"
++        "tsnet"
++        "tstest"
++        "tsweb"
++        "types"
++        "util"
++        "wgengine"
++      ];
++
++      mkGoTests =
++        name: pattern: excludedDirs:
++        let
++          excludeRegex = "^tailscale\\.com/(${
++            lib.concatMapStringsSep "|" lib.escapeRegex (
++              [ "tool" ] ++ finalAttrs.excludedPackages ++ excludedDirs
++            )
++          })(/|$)";
++        in
++        finalAttrs.finalPackage.overrideAttrs (old: {
++          pname = "${old.pname}-go-tests-${name}";
++          outputs = [ "out" ];
++          dontBuild = true;
++          doCheck = true;
++
++          # A single `go test` invocation for the whole group, so that every
++          # failing package is reported rather than only the first.
++          checkPhase = ''
++            runHook preCheck
++            # We do not set trimpath for tests, in case they reference test assets
++            export GOFLAGS=''${GOFLAGS//-trimpath/}
++
++            tags=${lib.escapeShellArg (lib.concatStringsSep "," finalAttrs.tags)}
++            packages=$(go list -tags="$tags" ${pattern} | { grep -v -E ${lib.escapeShellArg excludeRegex} || true; })
++            if [[ -z $packages ]]; then
++              echo "error: no Go packages matched ${pattern}" >&2
++              exit 1
++            fi
++
++            go test -vet=off -p "$NIX_BUILD_CORES" -tags="$tags" \
++              -ldflags=${lib.escapeShellArg (toString finalAttrs.ldflags)} \
++              $checkFlags $packages
++
++            runHook postCheck
++          '';
++
++          installPhase = ''
++            runHook preInstall
++            touch $out
++            runHook postInstall
++          '';
++          postInstall = "";
++        });
++    in
++    {
++      inherit (nixosTests) headscale;
++      inherit tailscale-nginx-auth;
++      go-other = mkGoTests "other" "./..." goTestGroups;
++    }
++    // lib.genAttrs' goTestGroups (
++      dir: lib.nameValuePair "go-${dir}" (mkGoTests dir "./${dir}/..." [ ])
++    );
  
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "tailscale";
--  version = "1.102.5";
-+  version = "1.104.1";
- 
-   outputs = [
-     "out"
-@@ -35,17 +37,21 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gm5NN4IqR7epks8WjncQBsPYaPsH+ooXporzpuCEac0=";
-+    hash = "sha256-f80GVxstQrr8ENP1bseoIpLflQ+QYEisDF8PHzTs7Lg=";
-   };
- 
--  vendorHash = "sha256-amKkUPszyhG4N5ZtrB01swBACYq76raSS+SQRneLmwc=";
-+  vendorHash = "sha256-f9abuyk1qvVr6MPpfmHay6p/U/+8flm1SBmHGjZa1aU=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-     installShellFiles
-   ];
- 
--  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+  nativeCheckInputs = [
-+    # misc/git_hook/githook tests create a scratch repository
-+    gitMinimal
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     unixtools.netstat
-   ];
- 
-@@ -118,6 +124,7 @@ buildGoModule (finalAttrs: {
-         # launches an ssh server which works when provided openssh
-         # also requires executing commands but nixbld user has /noshell
-         "TestSSH" # ssh/tailssh
-+        "TestExitCodePassthrough" # ssh/tailssh
-         # wants users alice & ubuntu
-         "TestMultipleRecorders" # ssh/tailssh
-         "TestSSHAuthFlow" # ssh/tailssh
+   meta = {
+     homepage = "https://tailscale.com";
