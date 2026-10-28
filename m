@@ -1,27 +1,36 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zedis: init at 0.15.0
-Date: Wed, 28 Oct 2026 13:51:37 +0000
-Message-ID: <579001.rc4401393872@nixpkgs.nixlore.dev>
-In-Reply-To: <579001.patch.9a01c9a2cd8e@nixpkgs.nixlore.dev>
-References: <579001@nixpkgs.nixlore.dev> <579001.patch.9a01c9a2cd8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.8 -> 3.7.9
+Date: Wed, 28 Oct 2026 14:29:56 +0000
+Message-ID: <578995.r5684314964@nixpkgs.nixlore.dev>
+In-Reply-To: <578995@nixpkgs.nixlore.dev>
+References: <578995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001#discussion_r4401393872
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578995#pullrequestreview-5684314964
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zedis/package.nix b/pkgs/by-name/ze/zedis/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/zedis \
-> +      --prefix LD_LIBRARY_PATH : ${
-> +        lib.makeLibraryPath [
-> +          vulkan-loader
-> +          wayland
+Approved.
 
-Are you sure that zedis loads wayland and libxkbcommon at run time instead of linking against them
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578995 --additional-package grafana-loki.tests`
+Commit: `a7902c6c0bcf978fd2b0d074583df188d04943c9`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- grafana-loki.tests.version
+- grafana-loki.tests.loki
+
+  ✅ 1 package built:
+
+- grafana-loki
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
