@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport 26.05] Firefox: 158.0.1 -> 159.0; 153.5.1esr -> 153.6.0esr
-Date: Wed, 28 Oct 2026 07:05:45 +0000
-Message-ID: <579813.closed.1793171145@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 07:05:47 +0000
+Message-ID: <579813.reopened.1793171147@nixpkgs.nixlore.dev>
 In-Reply-To: <579813@nixpkgs.nixlore.dev>
 References: <579813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
