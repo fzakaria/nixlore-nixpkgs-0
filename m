@@ -1,50 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "hz2" <hz2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: don't count PR author as a default reviewer
-Date: Wed, 28 Oct 2026 13:10:08 +0000
-Message-ID: <580046.patch.03ebcfca96cc@nixpkgs.nixlore.dev>
-In-Reply-To: <580046@nixpkgs.nixlore.dev>
-References: <580046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esp-rust-bin: init at 1.99.0.0
+Date: Wed, 28 Oct 2026 13:12:29 +0000
+Message-ID: <580048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580046/commits/03ebcfca96cc71d143ac16fd48c2c549c4172cfa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580048
+X-GitHub-Login: hz2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/567241#issuecomment-6387518337
+Adds `esp-rust-bin`, the prebuilt esp-rs Rust fork with Xtensa support (ESP32, ESP32-S2, ESP32-S3). It repackages the `rust-build` release that espup installs, with `rustc` and `rust-src` pinned by hash. Upstream rustc has no Xtensa target, so bare-metal `esp-hal` projects need this compiler.
 
-(cherry picked from commit 687ba35b18641ed29198464b96eade05c87799d3)
+Depends on the `maintainers: add hz2` commit, which is also in a separate draft PR. The first commit here is that one.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/` (`rustc --version`, `xtensa-esp32-none-elf` in the target list).
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Disclosure
+
+This package was drafted with the help of Claude Code (claude-opus-5-5). I reviewed the derivation myself, built it locally on x86_64-linux, and ran the installed `rustc`. The aarch64 hashes come from the upstream release assets and are not built locally yet. The package is marked as draft until those are checked and the remaining items are done.
+
+The binaries are upstream prebuilt code, so the meta includes `sourceTypes.binaryNativeCode`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/bot.ts | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/ci/github-script/bot.ts b/ci/github-script/bot.ts
-index 5ff55f666ba7..729bcb83abc5 100644
---- a/ci/github-script/bot.ts
-+++ b/ci/github-script/bot.ts
-@@ -529,10 +529,21 @@ export default async ({
-           ),
-         ).map((id) => parseInt(id))
- 
-+        const hasNoDefaultReviewersFrom = (
-+          idsOrLogins: number[] | string[],
-+        ) => {
-+          if (idsOrLogins.length !== 1) return idsOrLogins.length === 0
-+
-+          return typeof idsOrLogins[0] === 'number'
-+            ? idsOrLogins[0] === pull_request.user.id
-+            : idsOrLogins[0].toLowerCase() ===
-+                pull_request.user.login.toLowerCase()
-+        }
-+
-         prLabels['7.no default reviewers'] =
--          user_maintainers.length === 0 &&
--          team_maintainers.length === 0 &&
--          owners.length === 0
-+          hasNoDefaultReviewersFrom(user_maintainers) &&
-+          hasNoDefaultReviewersFrom(team_maintainers) &&
-+          hasNoDefaultReviewersFrom(owners)
- 
-         // We set this label earlier already, but the current PR state can be very different
-         // after handleReviewers has requested reviews, so update it in this case to prevent
+GitHub: https://github.com/NixOS/nixpkgs/pull/580048
+base-commit: 248039a143920ba093e9cbd070ea9b57e4e63512
