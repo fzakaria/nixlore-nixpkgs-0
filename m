@@ -1,24 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: fix dead links
-Date: Wed, 28 Oct 2026 22:19:09 +0000
-Message-ID: <580232.rc4406680036@nixpkgs.nixlore.dev>
-In-Reply-To: <580232.patch.694d2ee10805@nixpkgs.nixlore.dev>
-References: <580232@nixpkgs.nixlore.dev> <580232.patch.694d2ee10805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jenkins: 2.580.1 -> 2.580.2
+Date: Wed, 28 Oct 2026 22:20:14 +0000
+Message-ID: <580252.c6482135912@nixpkgs.nixlore.dev>
+In-Reply-To: <580252@nixpkgs.nixlore.dev>
+References: <580252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580232#discussion_r4406680036
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580252#issuecomment-6482135912
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -374,7 +374,9 @@ in
->                  default = "basic";
->                  description = ''
->                    Dispatcher hook type. Look up the hooks described at
-> -                  [https://developer.gnome.org/NetworkManager/stable/NetworkManager.html](https://developer.gnome.org/NetworkManager/stable/NetworkManager.html)
-> +                  [
-> +                    https://networkmanager.dev/docs/api/latest/
-
-Shouldn't this link be https://networkmanager.dev/docs/api/latest/NetworkManager.html?
+@NixOS/nixpkgs-merge-bot merge
