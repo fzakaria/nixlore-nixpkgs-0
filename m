@@ -1,42 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytibber: 0.39.0 -> 0.39.1
-Date: Wed, 28 Oct 2026 05:06:38 +0000
-Message-ID: <579931.patch.cbe6d1111199@nixpkgs.nixlore.dev>
-In-Reply-To: <579931@nixpkgs.nixlore.dev>
-References: <579931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-10-10 -> 0-unstable-2026-10-26
+Date: Wed, 28 Oct 2026 05:11:35 +0000
+Message-ID: <579918.c6461218624@nixpkgs.nixlore.dev>
+In-Reply-To: <579918@nixpkgs.nixlore.dev>
+References: <579918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579931/commits/cbe6d11111992ad30672019433dd48eb9598ca5d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579918#issuecomment-6461218624
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Danielhiversen/pyTibber/compare/0.39.0...0.39.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.39.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 579918`
+Commit: [`67b3f3ef3ec1b5bc13002968d929fffad83b5461`](https://github.com/NixOS/nixpkgs/commit/67b3f3ef3ec1b5bc13002968d929fffad83b5461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b3f3ef3ec1b5bc13002968d929fffad83b5461..pull/579918/head))
+Merge: [`a1180fb6fbff6c48440877e4794103cbe56663bc`](https://github.com/NixOS/nixpkgs/commit/a1180fb6fbff6c48440877e4794103cbe56663bc)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/40634360177/attempts/1
+
 ---
- pkgs/development/python-modules/pytibber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
-index f0a0810276b3..2f0c2b76f6d5 100644
---- a/pkgs/development/python-modules/pytibber/default.nix
-+++ b/pkgs/development/python-modules/pytibber/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytibber";
--  version = "0.39.0";
-+  version = "0.39.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pyTibber";
-     tag = finalAttrs.version;
--    hash = "sha256-H0j/cXLLvTVy3CVHaU2AO/mBvM3Iti/LFfbPEnEgpxE=";
-+    hash = "sha256-Yac69G3ZQfeeZ1NNzlONmXS6buYALMCCCpdVnSU56N8=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wezterm
