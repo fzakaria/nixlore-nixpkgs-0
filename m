@@ -1,20 +1,56 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.26.2 -> 1.26.3
-Date: Thu, 10 Dec 2026 05:31:45 +0000
-Message-ID: <599935.c7576184269@nixpkgs.nixlore.dev>
-In-Reply-To: <599935@nixpkgs.nixlore.dev>
-References: <599935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nordvpn: order nordvpnd after its socket
+Date: Wed, 28 Oct 2026 13:28:55 +0000
+Message-ID: <580056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599935#issuecomment-7576184269
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580056
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebuild: linux 32163
+`Requires = "nordvpnd.socket"` sat in `serviceConfig`, so it ended up in `[Service]`, where systemd ignores it (`Unknown key 'Requires' in section [Service], ignoring`). Without a dependency on or ordering against its socket, and with `wantedBy = [ "default.target" ]`, activation could start `nordvpnd` before `nordvpnd.socket`. The socket then refused to start (`Socket service nordvpnd.service already active, refusing`) and `nixos-rebuild switch` failed. This moves it to `requires`/`after` at the unit level.
 
-Current staging-next is ~12k aarch64-linux left.  (the other platforms are long done but they're faster anyway, so they don't matter for the decision really)  So I don't think it's suitable.
+Reproducer: `systemctl stop nordvpnd.socket nordvpnd.service && systemctl start nordvpnd.service` leaves the socket inactive before this change and active after it.
 
-Also it won't help with the two stable branches.  If you want to improve this significantly in future, it's probably not difficult:
-https://discourse.nixos.org/t/security-fixes-should-bypass-staging-unbound-cve-batch-as-a-case-study/78147/11
+This touches the same module as #576413.
+
+AI disclosure: the change, commit message and this description were drafted with Claude Code (Opus 5.5); I reviewed them and tested as below.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - Also tested on my machine: `switch-to-configuration test` to a system with this change, the reproducer above, and reverting.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580056
+base-commit: 14f123f100bb51869fdc90aea657f1fee800b26b
