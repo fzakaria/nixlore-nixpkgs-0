@@ -1,65 +1,47 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] xdg-desktop-portal-hyprland: drop the hyprland input
-Date: Wed, 28 Oct 2026 11:13:05 +0000
-Message-ID: <580006.patch.fbca339649bd@nixpkgs.nixlore.dev>
-In-Reply-To: <580006@nixpkgs.nixlore.dev>
-References: <580006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libresplit: 0-unstable-2026-08-14 -> 0.3.0
+Date: Wed, 28 Oct 2026 11:14:01 +0000
+Message-ID: <580007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580006/commits/fbca339649bd4d01b69018a71d45ba52fe5ed7ac
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580007
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/wayland/hyprland.nix       | 15 +--------------
- .../xd/xdg-desktop-portal-hyprland/package.nix    |  2 --
- 2 files changed, 1 insertion(+), 16 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index ada935e3ca08..5b89dd1b2ad3 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -34,20 +34,7 @@ in
-           };
-       };
- 
--    portalPackage =
--      lib.mkPackageOption pkgs "xdg-desktop-portal-hyprland" {
--        extraDescription = ''
--          If the package is not overridable with `hyprland`, then the Hyprland package
--          used by the portal may differ from the one set in the module option {option}`package`.
--        '';
--      }
--      // {
--        apply =
--          p:
--          wayland-lib.genFinalPackage p {
--            hyprland = cfg.package;
--          };
--      };
-+    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-hyprland" { };
- 
-     xwayland.enable = lib.mkEnableOption "XWayland" // {
-       default = true;
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-index 1a9f1539a4f6..2bfc42ea2200 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-@@ -10,7 +10,6 @@
-   cairo,
-   grim,
-   hyprgraphics,
--  hyprland,
-   hyprland-protocols,
-   hyprlang,
-   hyprtoolkit,
-@@ -83,7 +82,6 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
-         lib.makeBinPath [
-           (placeholder "out")
-           grim
--          hyprland
-           slurp
-         ]
-       }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580007
+base-commit: 525d158ff42388cf484d4ea441c833486775085d
