@@ -1,31 +1,17 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alacritty: add x11Support and waylandSupport flags
-Date: Wed, 28 Oct 2026 04:46:23 +0000
-Message-ID: <578365.rc4396965514@nixpkgs.nixlore.dev>
-In-Reply-To: <578365.patch.7e155897c1a4@nixpkgs.nixlore.dev>
-References: <578365@nixpkgs.nixlore.dev> <578365.patch.7e155897c1a4@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 04:52:26 +0000
+Message-ID: <578365.r5677897383@nixpkgs.nixlore.dev>
+In-Reply-To: <578365@nixpkgs.nixlore.dev>
+References: <578365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578365#discussion_r4396965514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578365#pullrequestreview-5677897383
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-> @@ -87,6 +97,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    buildInputs = rpathLibs;
->  
-> +  buildFeatures =
-> +    [ ] ++ [ (lib.optionals waylandSupport "wayland") ] ++ [ (lib.optionals x11Support "x11") ];
+Changes requested.
 
-The empty list at the beginning is not necessary. Also the list surrounding each of the options are not necessary either. And since you are only wrapping a single value you can use lib.optional instead of lib optionals. 
-
-So:
-
-```
-buildFeatures =
-  (lib.optional waylandSupport "wayland")
-  ++ (lib.optional x11Support "x11");
-```
+I don't know how practical this feature is. I just don't see a lot of people willing to compile alacritty on their own to save 10-20 mb of space. That being said, its a small little patch.
