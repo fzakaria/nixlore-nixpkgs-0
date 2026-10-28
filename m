@@ -1,58 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python315: 3.15.0 -> 3.15.2
-Date: Wed, 28 Oct 2026 23:05:28 +0000
-Message-ID: <580281.patch.25f634d09ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313: 3.13.17 -> 3.13.18
+Date: Wed, 28 Oct 2026 23:05:29 +0000
+Message-ID: <580281.patch.fa7d8b5f41a5@nixpkgs.nixlore.dev>
 In-Reply-To: <580281@nixpkgs.nixlore.dev>
 References: <580281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580281/commits/25f634d09ec699bb90e3e8ebd3566ced0894b206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580281/commits/fa7d8b5f41a5cf7fa6f6727c21653227d19f0367
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.15.2/whatsnew/changelog.html
+https://docs.python.org/release/3.13.18/whatsnew/changelog.html
 
-Fixes: CVE-2026-1114583, CVE-2026-115557
-(cherry picked from commit 6d4887a81cc86dd3eb986af79fa5292f99da282d)
+Fixes: CVE-2026-114583, CVE-2026-115557, CVE-2026-12345
+
+(cherry picked from commit f0d8eff3cd4427c0fb742ca44f8e6ceeb6347193)
 ---
  pkgs/development/interpreters/python/cpython/default.nix | 4 ++--
  pkgs/development/interpreters/python/default.nix         | 4 ++--
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 996778acfa88..01d73ead06d7 100644
+index 01d73ead06d7..2936fa780f65 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
 @@ -392,11 +392,11 @@ stdenv.mkDerivation (finalAttrs: {
    ++ optionals (pythonAtLeast "3.13") [
      ./3.13/virtualenv-permissions.patch
    ]
--  ++ optionals (mimetypesSupport && (pythonOlder "3.14" || pythonAtLeast "3.15")) [
-+  ++ optionals (mimetypesSupport && (pythonOlder "3.14" || pythonAtLeast "3.16")) [
+-  ++ optionals (mimetypesSupport && (pythonOlder "3.14" || pythonAtLeast "3.16")) [
++  ++ optionals (mimetypesSupport && (pythonOlder "3.13" || pythonAtLeast "3.16")) [
      # Make the mimetypes module refer to the right file
      ./mimetypes.patch
    ]
--  ++ optionals (mimetypesSupport && pythonAtLeast "3.14" && pythonOlder "3.15") [
-+  ++ optionals (mimetypesSupport && pythonAtLeast "3.14" && pythonOlder "3.16") [
+-  ++ optionals (mimetypesSupport && pythonAtLeast "3.14" && pythonOlder "3.16") [
++  ++ optionals (mimetypesSupport && pythonAtLeast "3.13" && pythonOlder "3.16") [
      ./3.14/mimetypes.patch
    ]
    ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 3fb6d8207251..6ec1655e4cd1 100644
+index 6ec1655e4cd1..9084d4d746ce 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -91,10 +91,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "15";
--        patch = "0";
-+        patch = "2";
-         suffix = "";
+@@ -20,10 +20,10 @@
+         sourceVersion = {
+           major = "3";
+           minor = "13";
+-          patch = "17";
++          patch = "18";
+           suffix = "";
+         };
+-        hash = "sha256-YCC9EK/zv0ghvhbwiOuxWRvre4EdzY+rHaj3wip7J+c=";
++        hash = "sha256-q7AQLm1K4CdQm8uCMn2d2FUVtEo7qK1TjPxemEcCn2g=";
        };
--      hash = "sha256-ukvtG6NGuRaJC3bZ4yBFFCCqafZAiZfTPGZILurj1XU=";
-+      hash = "sha256-i1U20oAULs9s3+FdEqIbocZeMAu/eyio0M24SVdXl94=";
-       inherit passthruFun;
      };
  
