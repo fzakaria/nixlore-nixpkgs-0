@@ -1,17 +1,32 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_7: init at 3.7.2, etcd: update to 3.7
-Date: Tue, 27 Oct 2026 07:19:46 +0000
-Message-ID: <526917.c6436103999@nixpkgs.nixlore.dev>
-In-Reply-To: <526917@nixpkgs.nixlore.dev>
-References: <526917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmlinux-to-elf: 0-unstable-2024-07-20 -> 1.4.0
+Date: Wed, 28 Oct 2026 06:20:20 +0000
+Message-ID: <526979.c6462217496@nixpkgs.nixlore.dev>
+In-Reply-To: <526979@nixpkgs.nixlore.dev>
+References: <526979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526917#issuecomment-6436103999
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979#issuecomment-6462217496
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's out of `passthru.deps` because it's an entirely new package, but the binary is still in the package output : https://search.nixos.org/packages?channel=unstable&query=etcd#show=etcd
+## `nixpkgs-review` result
 
-So instead of building the three binaries / modules separate from each other and symlinking them, we now build all the binaries / modules at once? Nice, thanks I've missed that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526979`
+Commit: `cddc80baa34b2c091e04972164d186fd50ff730c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- python313Packages.minilzo
+- python314Packages.minilzo
+- vmlinux-to-elf
+- vmlinux-to-elf-gui
