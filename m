@@ -1,31 +1,20 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.10.2 -> 2.10.13
-Date: Wed, 28 Oct 2026 15:52:36 +0000
-Message-ID: <579922.r5685603386@nixpkgs.nixlore.dev>
-In-Reply-To: <579922@nixpkgs.nixlore.dev>
-References: <579922@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages whose upstream repository is gone
+Date: Wed, 28 Oct 2026 15:59:46 +0000
+Message-ID: <579930.c6473937662@nixpkgs.nixlore.dev>
+In-Reply-To: <579930@nixpkgs.nixlore.dev>
+References: <579930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579922#pullrequestreview-5685603386
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579930#issuecomment-6473937662
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+short answer:
 
-## `nixpkgs-review` result
+https://codeberg.org/museoa/hackedbox
+https://codeberg.org/museoa/steghide
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579922`
-Commit: `b0e6466af464f30afe6da1f9a39dd0a94f87c10f`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- whistle
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+https://github.com/kamilchm/nixops-dns
