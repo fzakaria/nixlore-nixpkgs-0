@@ -1,40 +1,49 @@
-From: "rntpts" <git@rntpts.de>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] formatjson5: enable structuredAttrs
+Subject: [PATCH 0/1] owofetch: add ambossmann as maintainer, use finalAttrs
 Date: Wed, 28 Oct 2026 11:53:56 +0000
-Message-ID: <580021.patch.3ae9a7a8d904@nixpkgs.nixlore.dev>
-In-Reply-To: <580021@nixpkgs.nixlore.dev>
-References: <580021@nixpkgs.nixlore.dev>
+Message-ID: <580022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580021/commits/3ae9a7a8d90427e9677606721768f92380d844ff
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580022
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/formatjson5/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+https://github.com/NixOS/nixpkgs/issues/576945
 
-diff --git a/pkgs/by-name/fo/formatjson5/package.nix b/pkgs/by-name/fo/formatjson5/package.nix
-index 55cc640cf25d..4c1579d0f4be 100644
---- a/pkgs/by-name/fo/formatjson5/package.nix
-+++ b/pkgs/by-name/fo/formatjson5/package.nix
-@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage {
-   pname = "formatjson5";
-   version = "0.2.6";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "json5format";
-@@ -38,7 +40,7 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-1CSt9dPVHdOqfQXio7/eXiDLWt+iOe6Qj+VtWblwSDE=";
- 
--  cargoBuildFlags = [ "--example formatjson5" ];
-+  cargoBuildFlags = [ "--example=formatjson5" ];
- 
-   postInstall =
-     let
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580022
+base-commit: fc992ac053a621b453506462a036229c5f80f6fb
