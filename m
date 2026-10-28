@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient-frontend: init at 2.0.1
-Date: Wed, 28 Oct 2026 00:54:37 +0000
-Message-ID: <579641.c6457721653@nixpkgs.nixlore.dev>
-In-Reply-To: <579641@nixpkgs.nixlore.dev>
-References: <579641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: fix darwin-cross-build.patch for glibc 2.44
+Date: Wed, 28 Oct 2026 03:09:26 +0000
+Message-ID: <579637.merged.1793156966@nixpkgs.nixlore.dev>
+In-Reply-To: <579637@nixpkgs.nixlore.dev>
+References: <579637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579641#issuecomment-6457721653
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579637
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please apply 
-
-```diff
---- a/pnpm-workspace.yaml
-+++ b/pnpm-workspace.yaml
-@@ -33,4 +33,4 @@
- supportedArchitectures:
--  os: [current, linux]
--  cpu: [current, x64, arm64]
--  libc: [current, glibc]
-+  os: [linux, darwin]
-+  cpu: [x64, arm64]
-+  libc: [glibc]
-```
+Merged into master as 847a58f3686a3d14dffc9b8f04a8b411fb7ea729.
