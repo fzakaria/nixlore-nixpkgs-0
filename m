@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pikepdf: 10.16.0 -> 10.17.0
-Date: Wed, 28 Oct 2026 23:03:31 +0000
-Message-ID: <580280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pikepdf: 10.16.0 -> 10.17.0
+Date: Wed, 28 Oct 2026 23:03:32 +0000
+Message-ID: <580280.patch.f4b846ff0580@nixpkgs.nixlore.dev>
+In-Reply-To: <580280@nixpkgs.nixlore.dev>
+References: <580280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580280/commits/f4b846ff058086d91221ff56f1bfe7893b6ebafb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pikepdf/pikepdf/compare/v10.16.0...v10.17.0
 
 Changelog: https://github.com/pikepdf/pikepdf/blob/v10.17.0/docs/releasenotes/version10.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580280
-base-commit: bc4166fd4a4852bd7d86127f4940eabb3f82d67d
+ .../python-modules/pikepdf/default.nix            | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 68bf488d01d2..5386df35f539 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -32,7 +32,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pikepdf";
+-  version = "10.16.0";
++  version = "10.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-6EDwFOs/++LBlAbHcCV42IvQ909B/9IlyV04ahZJqFo=";
++    hash = "sha256-r8r/WZ2mUox+rODGUOFXVgldKw8FwqeD94xKRmOlB1k=";
+   };
+ 
+   patches = [
+@@ -88,7 +88,8 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+     python-dateutil
+     python-xmp-toolkit
+-  ];
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   dependencies = [
+     deprecated
+@@ -107,6 +108,14 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "pikepdf" ];
+ 
++  disabledTests = [
++    # timezone issues in sandbox
++    "test_assume_local_time_zone_for_dates"
++    "test_declare_docinfo_agrees_and_validates"
++    "test_declare_properties"
++    "test_prepare_keeps_partial_docinfo_dates"
++  ];
++
+   meta = {
+     homepage = "https://github.com/pikepdf/pikepdf";
+     description = "Read and write PDFs with Python, powered by qpdf";
