@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: make the JDK conditional on javaBindings
-Date: Wed, 28 Oct 2026 16:43:48 +0000
-Message-ID: <579032.merged.1793205828@nixpkgs.nixlore.dev>
-In-Reply-To: <579032@nixpkgs.nixlore.dev>
-References: <579032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit: 1.13.10 -> 1.13.11
+Date: Wed, 28 Oct 2026 16:47:45 +0000
+Message-ID: <578804.c6475061003@nixpkgs.nixlore.dev>
+In-Reply-To: <578804@nixpkgs.nixlore.dev>
+References: <578804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579032
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578804#issuecomment-6475061003
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf88c85cfade8f83061a9d3f90efdb580e83116f.
+> Updating a package involves more than changing the version property
+
+Oh, it seems I was completely lost this day. ^^ 
+Will fix and squash asap.
