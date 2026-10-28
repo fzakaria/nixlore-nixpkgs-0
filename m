@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
-Date: Wed, 28 Oct 2026 17:15:48 +0000
-Message-ID: <575244.rc4403765091@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 17:16:07 +0000
+Message-ID: <575244.rc4403768448@nixpkgs.nixlore.dev>
 In-Reply-To: <575244.patch.308751c391ac@nixpkgs.nixlore.dev>
 References: <575244@nixpkgs.nixlore.dev> <575244.patch.308751c391ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#discussion_r4403765091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#discussion_r4403768448
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/po/portprotonqt/package.nix b/pkgs/by-name/po/portprotonqt/package.nix
 > @@ -0,0 +1,126 @@
 > [...]
-> +        {
-> +          nativeBuildInputs = [ python ];
-> +        }
-> +        ''
-> +          QT_PLUGIN_PATH="${qt6.qtsvg}/lib/qt-6/plugins" \
-> +            ${python}/bin/python3 -c "import sys; from PySide6.QtCore import QCoreApplication; from PySide6.QtGui import QImageReader; QCoreApplication(sys.argv); assert b'svg' in [bytes(f) for f in QImageReader.supportedImageFormats()], 'SVG image format plugin missing'"
-> +          touch $out
-> +        '';
+> +    popd
+> +  '';
+> +
+> +  postFixup = ''
+> +    mv $out/bin/portprotonqt $out/bin/.portprotonqt-unwrapped
+> +    makeQtWrapper ${lib.getExe steam-run} $out/bin/portprotonqt \
+> +      --add-flags $out/bin/.portprotonqt-unwrapped \
+> +      --prefix PATH : "$out/bin:${lib.makeBinPath [ python ]}" \
 
-this is really specific to svg is missing. Can't we test a general thing?
+```suggestion
+      --prefix PATH : "${lib.makeBinPath [ "$out" python ]}" \
+```
