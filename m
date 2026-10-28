@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasonfen" <jasonfen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roadrunner: 3.1.0 -> 2025.1.15
-Date: Wed, 28 Oct 2026 23:41:22 +0000
-Message-ID: <580297.patch.63f713b12f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <580297@nixpkgs.nixlore.dev>
-References: <580297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_terminal-space-program_0.51.2_=E2=86=92_0.64.3?=
+Date: Wed, 28 Oct 2026 23:41:55 +0000
+Message-ID: <580298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580297/commits/63f713b12f3d4e61f2ccac2353bf3e7430d75849
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580298
+X-GitHub-Login: jasonfen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roadrunner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ro/roadrunner/package.nix b/pkgs/by-name/ro/roadrunner/package.nix
-index b15bf029eaa3..2f3af6348d09 100644
---- a/pkgs/by-name/ro/roadrunner/package.nix
-+++ b/pkgs/by-name/ro/roadrunner/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "roadrunner";
--  version = "3.1.0";
-+  version = "2025.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "roadrunner-server";
-     repo = "roadrunner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SQs/QOZ3j+PGS9iJ4TW/RmBWCZPxNxqnV5192FvEqxc=";
-+    hash = "sha256-T7JWA/O25s7A/jSrWJJF4oJbQD0hQyCRt6vFiuz8kwE=";
-   };
- 
--  vendorHash = "sha256-LYHjx3ur1Qf0FPsndSKQNa04gursoAPv/Hdbt1+vsUg=";
-+  vendorHash = "sha256-OhfqfLYHCoBU8QyrpaHwKXtGZf5eK8ocfTyjtZxsgSg=";
-   env.GOWORK = "off";
- 
-   subPackages = [ "cmd/rr" ];
+- Unstable (26.11)
+
+### Package name
+
+terminal-space-program
+
+### Upstream version
+
+0.64.3
+
+### Nixpkgs version
+
+0.51.2 (unstable)
+
+### Changelog
+
+https://github.com/jasonfen/terminal-space-program/blob/main/docs/version-history.md
+
+### Additional context
+
+Since 0.51.2 the module requires Go 1.26 (go.mod `go 1.26.0`) and some dependency versions moved, so vendorHash will change.
+
+@tomasriveral: the upstream README says the package is "scheduled for the 26.11 stable release". Is that still the plan? I'll keep or adjust that line based on your answer.
+
+### Notify maintainers
+
+@tomasriveral quite a few revisions to terminal-space-program since 0.51.2 was packaged! See [docs/version-history.md](https://github.com/jasonfen/terminal-space-program/blob/main/docs/version-history.md).
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/580298
