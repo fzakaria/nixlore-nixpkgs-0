@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmp3gain: init at 4.2
-Date: Tue, 27 Oct 2026 20:09:30 +0000
-Message-ID: <481646.closed.1793131770@nixpkgs.nixlore.dev>
-In-Reply-To: <481646@nixpkgs.nixlore.dev>
-References: <481646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: add wayland window icon
+Date: Wed, 28 Oct 2026 17:35:21 +0000
+Message-ID: <481633.c6476115693@nixpkgs.nixlore.dev>
+In-Reply-To: <481633@nixpkgs.nixlore.dev>
+References: <481633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481646
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481633#issuecomment-6476115693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there an effort to upstream this?
