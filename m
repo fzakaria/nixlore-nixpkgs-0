@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] createrepo_c: 1.2.5 -> 1.2.6
-Date: Wed, 28 Oct 2026 17:48:14 +0000
-Message-ID: <579736.merged.1793209694@nixpkgs.nixlore.dev>
-In-Reply-To: <579736@nixpkgs.nixlore.dev>
-References: <579736@nixpkgs.nixlore.dev>
+Subject: Re: Routinator exits on malformed rsync URIs
+Date: Wed, 28 Oct 2026 17:49:10 +0000
+Message-ID: <579701.c6476416570@nixpkgs.nixlore.dev>
+In-Reply-To: <579701@nixpkgs.nixlore.dev>
+References: <579701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579736
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579701#issuecomment-6476416570
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313457e92702ccf979cfb448c2fbc8654262d606.
+fixed in https://github.com/NixOS/nixpkgs/pull/579361 for master
