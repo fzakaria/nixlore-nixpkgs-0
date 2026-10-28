@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rill: init at 0.7.0
-Date: Tue, 27 Oct 2026 23:02:50 +0000
-Message-ID: <575637.c6455728909@nixpkgs.nixlore.dev>
-In-Reply-To: <575637@nixpkgs.nixlore.dev>
-References: <575637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.bambu_lab: init at 2.2.26
+Date: Wed, 28 Oct 2026 00:22:31 +0000
+Message-ID: <575956.merged.1793146951@nixpkgs.nixlore.dev>
+In-Reply-To: <575956@nixpkgs.nixlore.dev>
+References: <575956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#issuecomment-6455728909
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've update the sha256 in my review.  @evanwporter, could you please apply them?
+Merged into master as 53a96fb51a08c25656ced7cdbf460e5179eb5ab5.
