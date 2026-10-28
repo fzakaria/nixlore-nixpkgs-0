@@ -1,42 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyflakes: 4.0.3 -> 4.1.0
-Date: Wed, 28 Oct 2026 22:40:33 +0000
-Message-ID: <580266.patch.af93feebe725@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyflakes: use finalAttrs
+Date: Wed, 28 Oct 2026 22:40:34 +0000
+Message-ID: <580266.patch.315a414eecc9@nixpkgs.nixlore.dev>
 In-Reply-To: <580266@nixpkgs.nixlore.dev>
 References: <580266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580266/commits/af93feebe725a23b509ab51ee1a44b5357c09f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580266/commits/315a414eecc9fa20fb08fa7d770e5463f8d9bbd1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/pyflakes/compare/4.0.3...4.1.0
-
-Changelog: https://github.com/PyCQA/pyflakes/blob/4.1.0/NEWS.rst
 ---
- pkgs/development/python-modules/pyflakes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyflakes/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index ef7c80272362..a596998d3523 100644
+index a596998d3523..a9123f94437a 100644
 --- a/pkgs/development/python-modules/pyflakes/default.nix
 +++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -9,14 +9,14 @@
+@@ -7,7 +7,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyflakes";
--  version = "4.0.3";
-+  version = "4.1.0";
+   version = "4.1.0";
    pyproject = true;
- 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "PyCQA";
      repo = "pyflakes";
-     tag = version;
--    hash = "sha256-uVNVSjaGuH2JRMnNBvrP6uvMu1ywhXvubpXgkVA1jZs=";
-+    hash = "sha256-Z8m4IaTr0+3C15O05G24LT2iNhvWebKhfoaaK0DfWWI=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-Z8m4IaTr0+3C15O05G24LT2iNhvWebKhfoaaK0DfWWI=";
    };
  
-   build-system = [ setuptools ];
+@@ -35,10 +35,10 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/PyCQA/pyflakes";
+-    changelog = "https://github.com/PyCQA/pyflakes/blob/${src.tag}/NEWS.rst";
++    changelog = "https://github.com/PyCQA/pyflakes/blob/${finalAttrs.src.tag}/NEWS.rst";
+     description = "Simple program which checks Python source files for errors";
+     mainProgram = "pyflakes";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
