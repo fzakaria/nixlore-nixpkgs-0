@@ -1,52 +1,59 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-pam: 1.7.2 -> 1.7.3
-Date: Wed, 28 Oct 2026 17:32:38 +0000
-Message-ID: <580148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: 1.7.2 -> 1.7.3
+Date: Wed, 28 Oct 2026 17:32:39 +0000
+Message-ID: <580148.patch.da11e2726a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <580148@nixpkgs.nixlore.dev>
+References: <580148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580148/commits/da11e2726a0b7a7b9b3514b4771a0078d22b007e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/linux-pam/linux-pam/releases/tag/v1.7.3
-diff: https://github.com/linux-pam/linux-pam/compare/v1.7.2...v1.7.3
-
-Also have some refactoring lined up which I'll move to a separate PR
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580148
-base-commit: f42909034539e9abc43d72b127b2e9cb07aea71a
+ pkgs/by-name/li/linux-pam/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
+index f8500bfac010..071331b1d20e 100644
+--- a/pkgs/by-name/li/linux-pam/package.nix
++++ b/pkgs/by-name/li/linux-pam/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchFromGitHub,
+-  fetchpatch,
+   flex,
+   db4,
+   gettext,
+@@ -36,25 +35,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linux-pam";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-pam";
+     repo = "linux-pam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
++    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "secure-opendir-fix-error-handling.patch";
+-      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
+-      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
+-    })
+-  ]
+-  ++ lib.optionals withSelinux [
++  patches = lib.optionals withSelinux [
+     ./selinux-lockdir.patch
+   ];
+ 
