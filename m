@@ -1,42 +1,49 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.23.6 -> 1.23.7
-Date: Wed, 28 Oct 2026 19:10:51 +0000
-Message-ID: <580196.patch.3ea73137b3ad@nixpkgs.nixlore.dev>
-In-Reply-To: <580196@nixpkgs.nixlore.dev>
-References: <580196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] capacities: use finalAttrs
+Date: Wed, 28 Oct 2026 19:11:19 +0000
+Message-ID: <580197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580196/commits/3ea73137b3adbd161e8ade4e157fee539c8f2c49
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580197
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/strukturag/libheif/compare/v1.23.6...v1.23.7
-(cherry picked from commit 1f276247b3f694cd98342eff59f8ce5c66fe17e3)
----
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Part of https://github.com/NixOS/nixpkgs/issues/578068
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index 592510d94101..89222dcb3e7b 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.23.6";
-+  version = "1.23.7";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pZuVZWnk/gIvjZQ8G7k5HMMC3E4vGuLNID96KT7Qo7c=";
-+    hash = "sha256-cC7a+xeEbWTw748+gYzpj0H9MGGgExXUndZrpFMoH40=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580197
+base-commit: bd4e8bb1d681d65165696857983924ff959d6311
