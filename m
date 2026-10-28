@@ -1,27 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: 2.0.1 -> 2.1.1
-Date: Wed, 28 Oct 2026 07:00:30 +0000
-Message-ID: <579150.c6462824702@nixpkgs.nixlore.dev>
-In-Reply-To: <579150@nixpkgs.nixlore.dev>
-References: <579150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: match server revision to the published desktop release
+Date: Wed, 28 Oct 2026 07:06:05 +0000
+Message-ID: <579073.r5678981882@nixpkgs.nixlore.dev>
+In-Reply-To: <579073@nixpkgs.nixlore.dev>
+References: <579073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579150#issuecomment-6462824702
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579073#pullrequestreview-5678981882
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579150`
-Commit: `ab79e161252a677ef7fd402d8e57c8185b1be493`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tuxguitar
+Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
