@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-operators: init at 0.3.0; python3Packages.nvidia-matmul-heuristics: init at 0.1.0.27
-Date: Tue, 27 Oct 2026 23:19:01 +0000
-Message-ID: <573384.merged.1793143141@nixpkgs.nixlore.dev>
-In-Reply-To: <573384@nixpkgs.nixlore.dev>
-References: <573384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.emporia_vue: 0.12.4 -> 0.13.0
+Date: Wed, 28 Oct 2026 14:17:15 +0000
+Message-ID: <573059.merged.1793197035@nixpkgs.nixlore.dev>
+In-Reply-To: <573059@nixpkgs.nixlore.dev>
+References: <573059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573384
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f2870ee6fdd69ef42330567482bcb2f5635b8c6.
+Merged into master as 81fb2882a02c6c6afcda52943679d21f6ab32479.
