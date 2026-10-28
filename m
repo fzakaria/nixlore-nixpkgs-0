@@ -1,56 +1,35 @@
-From: "hz2" <hz2@users.noreply.github.com>
+From: "hz2" <dev.json2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] esp-rust-bin: init at 1.99.0.0
-Date: Wed, 28 Oct 2026 13:12:29 +0000
-Message-ID: <580048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hz2
+Date: Wed, 28 Oct 2026 13:12:30 +0000
+Message-ID: <580048.patch.d6c59339a2b1@nixpkgs.nixlore.dev>
+In-Reply-To: <580048@nixpkgs.nixlore.dev>
+References: <580048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580048/commits/d6c59339a2b11f452befb6243e94b1111d57e885
 X-GitHub-Login: hz2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `esp-rust-bin`, the prebuilt esp-rs Rust fork with Xtensa support (ESP32, ESP32-S2, ESP32-S3). It repackages the `rust-build` release that espup installs, with `rustc` and `rust-src` pinned by hash. Upstream rustc has no Xtensa target, so bare-metal `esp-hal` projects need this compiler.
-
-Depends on the `maintainers: add hz2` commit, which is also in a separate draft PR. The first commit here is that one.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/` (`rustc --version`, `xtensa-esp32-none-elf` in the target list).
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## Disclosure
-
-This package was drafted with the help of Claude Code (claude-opus-5-5). I reviewed the derivation myself, built it locally on x86_64-linux, and ran the installed `rustc`. The aarch64 hashes come from the upstream release assets and are not built locally yet. The package is marked as draft until those are checked and the remaining items are done.
-
-The binaries are upstream prebuilt code, so the meta includes `sourceTypes.binaryNativeCode`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580048
-base-commit: 248039a143920ba093e9cbd070ea9b57e4e63512
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 92caec80f7f6..0410c12b5bd9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12024,6 +12024,11 @@
+     githubId = 2051507;
+     name = "Joris Masson";
+   };
++  hz2 = {
++    github = "hz2";
++    githubId = 190673749;
++    name = "hz2";
++  };
+   hzeller = {
+     email = "h.zeller@acm.org";
+     github = "hzeller";
