@@ -1,35 +1,80 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.tinygrad: relax the z3-solver dependency
-Date: Wed, 28 Oct 2026 08:09:17 +0000
-Message-ID: <579961.patch.728c5a2e0c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] z3-tptp: remove
+Date: Wed, 28 Oct 2026 08:09:18 +0000
+Message-ID: <579961.patch.272dc1af6160@nixpkgs.nixlore.dev>
 In-Reply-To: <579961@nixpkgs.nixlore.dev>
 References: <579961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579961/commits/728c5a2e0c5c00f8ffb918144f2fb04d18560529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579961/commits/272dc1af616038ebd8a852dd40a60a78f1755d78
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the z3-solver distribution metadata now supplied by Z3.
-Relax the optional test dependency to use the packaged Z3 version.
+Upstream integrated TPTP support into the main Z3 executable and removed
+the separate examples/tptp frontend. Users can run z3 -tptp instead.
 
-Assisted-by: OpenAI Codex (GPT-6)
+Add a throwing alias with the migration command.
+
+https://github.com/Z3Prover/z3/pull/9483
+https://github.com/Z3Prover/z3/commit/3631d1b85c8e0b6873e6b8087f72bfccff7f5e72
 ---
- pkgs/development/python-modules/tinygrad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/z3/z3-tptp/package.nix | 35 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/z3/z3-tptp/package.nix
 
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index 16557b917f80..29fb281bdc6e 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -129,6 +129,8 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [ "z3-solver" ];
-+
-   optional-dependencies = lib.fix (self: {
-     testing_minimal = [
-       hypothesis
+diff --git a/pkgs/by-name/z3/z3-tptp/package.nix b/pkgs/by-name/z3/z3-tptp/package.nix
+deleted file mode 100644
+index dc8c43362fb2..000000000000
+--- a/pkgs/by-name/z3/z3-tptp/package.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  z3,
+-  cmake,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "z3-tptp";
+-  version = z3.version;
+-
+-  src = z3.src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/examples/tptp";
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ z3 ];
+-
+-  preConfigure = ''
+-    echo 'set(Z3_LIBRARIES "-lz3")' >> CMakeLists.new
+-    cat CMakeLists.txt | grep -E 'add_executable|project|link_libraries' >> CMakeLists.new
+-    mv CMakeLists.new CMakeLists.txt
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    cp "z3_tptp5" "$out/bin/"
+-    ln -s "z3_tptp5" "$out/bin/z3-tptp"
+-  '';
+-
+-  meta = {
+-    inherit (z3.meta) license homepage platforms;
+-    description = "TPTP wrapper for Z3 prover";
+-    maintainers = z3.meta.maintainers ++ [ lib.maintainers.raskin ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6afd54a8733c..8bcc09cec9b4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -3276,6 +3276,7 @@ mapAliases {
+   youtube-music = lib.warnOnInstantiate "'youtube-music' has been renamed to 'pear-desktop'" pear-desktop; # Added 2025-12-23
+   yubikey-manager-qt = throw "'yubikey-manager-qt' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
+   yubikey-personalization-gui = throw "'yubikey-personalization-gui' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
++  z3-tptp = throw "z3-tptp has been removed because Z3 now has built-in TPTP support; use 'z3 -tptp' instead."; # Added 2026-10-29
+   zabbix72 = throw "'zabbix72' was removed as it has reached its end of life"; # Added 2026-02-11
+   zabbix-agent2-plugin-postgresql = throw "'zabbix-agent2-plugin-postgresql' is moved to 'zabbix74.plugins.postgresql'"; # Added 2026-09-27
+   zandronum-alpha = throw "'zandronum-alpha' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
