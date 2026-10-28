@@ -1,50 +1,36 @@
 From: "Jonas Gloning" <34194370+jonasgloning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] duckdb: fix unittest progress output exceeding Hydra log limit
-Date: Wed, 28 Oct 2026 09:50:52 +0000
-Message-ID: <579992.patch.4eb94438d0df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] duckdb: stop discarding unittest output on x86_64
+Date: Wed, 28 Oct 2026 09:50:53 +0000
+Message-ID: <579992.patch.f6d7b941369d@nixpkgs.nixlore.dev>
 In-Reply-To: <579992@nixpkgs.nixlore.dev>
 References: <579992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992/commits/4eb94438d0dfbb671334bd56c3c6cc36cc4f317d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992/commits/f6d7b941369d044fcd550ee5351df1e1a5190056
 X-GitHub-Login: jonasgloning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/duckdb/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/du/duckdb/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index 6958e97117f3..1618a8b0c8ec 100644
+index 1618a8b0c8ec..69ad24df70a8 100644
 --- a/pkgs/by-name/du/duckdb/package.nix
 +++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   ninja,
-   openssl,
-@@ -47,6 +48,19 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-   };
+@@ -185,12 +185,11 @@ stdenv.mkDerivation (finalAttrs: {
+       );
+       LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isDarwin "DY" + "LD_LIBRARY_PATH";
+     in
+-    # FIXME: do something about the excessive logging on x86_64-linux (> 250 MiB).
+     ''
+       runHook preInstallCheck
+       (($(ulimit -n) < 1024)) && ulimit -n 1024
  
-+  patches = [
-+    # Fix uninitialized terminal width in the unittest progress reporter.
-+    # It padded every progress line to a garbage width when stdin is not a TTY and
-+    # blew up the build log past Hydra's limit.
-+    # Patch is merged upstream and should be in DuckDB >=2.0.1
-+    # https://github.com/NixOS/nixpkgs/issues/570642
-+    # https://github.com/duckdb/duckdb/pull/27894
-+    (fetchpatch2 {
-+      url = "https://github.com/duckdb/duckdb/commit/95e44bf80b7306eac421a16b87507bdec5aa3321.patch?full_index=1";
-+      hash = "sha256-aDGSpXsvOTz8ywsboSeeDDeKtEUOlt+CPsiJq6jrY70=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "lib"
+-      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}${lib.optionalString stdenv.hostPlatform.isx86_64 " >/dev/null"}
++      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}
+ 
+       runHook postInstallCheck
+     '';
