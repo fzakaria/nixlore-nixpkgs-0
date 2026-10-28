@@ -1,56 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manim: fix
-Date: Wed, 28 Oct 2026 20:19:04 +0000
-Message-ID: <579645.c6479673601@nixpkgs.nixlore.dev>
-In-Reply-To: <579645@nixpkgs.nixlore.dev>
-References: <579645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dawarich: 1.16.0 -> 1.19.0
+Date: Wed, 28 Oct 2026 21:47:53 +0000
+Message-ID: <579621.c6481502258@nixpkgs.nixlore.dev>
+In-Reply-To: <579621@nixpkgs.nixlore.dev>
+References: <579621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579645#issuecomment-6479673601
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579621#issuecomment-6481502258
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/Freika/dawarich/releases/tag/1.17.0
+https://github.com/Freika/dawarich/releases/tag/1.18.0
+https://github.com/Freika/dawarich/releases/tag/1.18.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579645`
-Commit: `fa5c292c50f8cde3b49ca49fdfa0d5eb7fae1efe`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.manim
-- git-sim
-- manim
-- manim-slides
-- python313Packages.manim
+Could you update to 1.19.0 too? Seems to have been released meanwhile: https://github.com/Freika/dawarich/releases/tag/1.19.0
 
 ---
-### `aarch64-linux`
 
-  ❌ 5 packages failed to build:
+I held off updating this because the 1.17.0 changelog mentions changes to sidekiq, but from what it seems we can still run it separately and tbh I think we should. We can revisit in the future if we want to give the option to run it "embedded" like upstream.
 
-- python314Packages.manim
-- manim
-- git-sim
-- manim-slides
-- python313Packages.manim
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- manim-slides
-
-  ✅ 4 packages built:
-
-- python314Packages.manim
-- manim
-- git-sim
-- python313Packages.manim
+@hesiod what do you think regarding the breaking changes? My experience with past NixOS releases is that we can be more lenient for leaf packages as is the case. I'm also not sure the irreversible migration would be enough of a "breaking change" as afaict no manual action is needed and no features are removed.
