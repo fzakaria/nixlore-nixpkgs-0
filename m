@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cleboost" <clement.balarot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] craft-fonts: init at 0.1.0
-Date: Wed, 28 Oct 2026 14:52:05 +0000
-Message-ID: <580083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cleboost
+Date: Wed, 28 Oct 2026 14:52:06 +0000
+Message-ID: <580083.patch.737580a41e68@nixpkgs.nixlore.dev>
+In-Reply-To: <580083@nixpkgs.nixlore.dev>
+References: <580083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580083/commits/737580a41e68581689b6ba9bb1e914088095d61f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #572622.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 329c4b6229e558a06b16e5a8e9b6f44350a41ac8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580083
-base-commit: 9eedd2d8fe2046835689211b59e9a3216eff5231
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 90789314b31a..a6066a2d7b27 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5202,6 +5202,12 @@
+       }
+     ];
+   };
++  cleboost = {
++    email = "clement.balarot@gmail.com";
++    github = "Cleboost";
++    githubId = 61158869;
++    name = "Clément Balarot";
++  };
+   clebs = {
+     email = "borja.clemente@gmail.com";
+     github = "clebs";
