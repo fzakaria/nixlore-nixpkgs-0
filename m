@@ -1,17 +1,17 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle-components.isabelle-linter: update to latest
-Date: Wed, 28 Oct 2026 04:37:19 +0000
-Message-ID: <577821.r5677843816@nixpkgs.nixlore.dev>
-In-Reply-To: <577821@nixpkgs.nixlore.dev>
-References: <577821@nixpkgs.nixlore.dev>
+Subject: Re: python314Packages.authlib: security issues < 1.9.1
+Date: Wed, 28 Oct 2026 06:35:12 +0000
+Message-ID: <577778.c6462431264@nixpkgs.nixlore.dev>
+In-Reply-To: <577778@nixpkgs.nixlore.dev>
+References: <577778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577821#pullrequestreview-5677843816
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577778#issuecomment-6462431264
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+authlib has been bumped to 1.9.1 in both master and stable:
+https://github.com/NixOS/nixpkgs/pull/577861
+https://github.com/NixOS/nixpkgs/pull/577964
