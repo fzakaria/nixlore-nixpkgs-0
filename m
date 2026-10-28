@@ -1,145 +1,87 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.conda: 26.5.2 -> 26.9.4
-Date: Wed, 28 Oct 2026 17:30:44 +0000
-Message-ID: <580147.patch.d40d5544ae80@nixpkgs.nixlore.dev>
-In-Reply-To: <580147@nixpkgs.nixlore.dev>
-References: <580147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sigstore: 4.2.0 -> 4.5.1
+Date: Wed, 28 Oct 2026 17:32:38 +0000
+Message-ID: <580140.c6476056060@nixpkgs.nixlore.dev>
+In-Reply-To: <580140@nixpkgs.nixlore.dev>
+References: <580140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580147/commits/d40d5544ae808b35325e7d6507529fbeedd6e1dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580140#issuecomment-6476056060
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/conda/conda/compare/26.5.2...26.9.4
----
- .../python-modules/conda/0001-conda_exe.patch | 59 +++++++++++--------
- .../python-modules/conda/default.nix          |  9 ++-
- 2 files changed, 40 insertions(+), 28 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/conda/0001-conda_exe.patch b/pkgs/development/python-modules/conda/0001-conda_exe.patch
-index 9746ae970b42..2c175c1febb3 100644
---- a/pkgs/development/python-modules/conda/0001-conda_exe.patch
-+++ b/pkgs/development/python-modules/conda/0001-conda_exe.patch
-@@ -1,8 +1,8 @@
--diff --git i/conda/base/context.py w/conda/base/context.py
--index adf6d6e89..82f2c77f9 100644
----- i/conda/base/context.py
--+++ w/conda/base/context.py
--@@ -832,7 +832,7 @@ class Context(Configuration):
-+diff --git a/conda/base/context.py b/conda/base/context.py
-+index ebbe9a763..0dab019ec 100644
-+--- a/conda/base/context.py
-++++ b/conda/base/context.py
-+@@ -901,7 +901,7 @@ class Context(Configuration):
-  
-      @property
-      def conda_prefix(self) -> PathType:
-@@ -10,12 +10,19 @@ index adf6d6e89..82f2c77f9 100644
- +        return expand("~/.conda")
-  
-      @property
--     @deprecated(
--@@ -864,35 +864,20 @@ class Context(Configuration):
-+     def av_data_dir(self) -> PathType:
-+@@ -923,46 +923,21 @@ class Context(Configuration):
-          The vars can refer to each other if necessary since the dict is ordered.
-          None means unset it.
-          """
---        if context.dev:
-+-        if self._dev:
-+-            deprecated.topic(
-+-                "27.3",
-+-                "27.9",
-+-                topic="`conda.base.context.Context.dev`",
-+-                addendum="Set `PYTHONPATH` to the conda source root instead.",
-+-                deprecation_type=FutureWarning,
-+-            )
- -            if pythonpath := os.environ.get("PYTHONPATH", ""):
- -                pythonpath = os.pathsep.join((CONDA_SOURCE_ROOT, pythonpath))
- -            else:
-@@ -30,22 +37,22 @@ index adf6d6e89..82f2c77f9 100644
- -                "CONDA_PYTHON_EXE": sys.executable,
- -                "_CONDA_ROOT": self.conda_prefix,
- -            }
---        else:
---            exe = os.path.join(
---                self.conda_prefix,
---                BIN_DIRECTORY,
---                "conda.exe" if on_win else "conda",
---            )
---            return {
---                "CONDA_EXE": exe,
---                "_CONDA_EXE": exe,
---                "_CE_M": None,
---                "_CE_CONDA": None,
---                "CONDA_PYTHON_EXE": sys.executable,
---                "_CONDA_ROOT": self.conda_prefix,
---            }
--+        import sys
--+        return {
-+-
-+-        exe = os.path.join(
-+-            self.conda_prefix,
-+-            BIN_DIRECTORY,
-+-            "conda.exe" if on_win else "conda",
-+-        )
-+         return {
-+-            "CONDA_EXE": exe,
-+-            "_CONDA_EXE": exe,
-+-            # Shell wrappers expand `"$CONDA_EXE" $_CE_M $_CE_CONDA` (`python -m conda`
-+-            # when set). None unsets leftovers; keep the keys while wrappers expand them.
-+-            # https://github.com/conda/conda/issues/14142
-+-            "_CE_M": None,
-+-            "_CE_CONDA": None,
-+-            "CONDA_PYTHON_EXE": sys.executable,
-+-            "_CONDA_ROOT": self.conda_prefix,
- +            "CONDA_EXE": sys.executable,
- +            "_CONDA_EXE": sys.executable,
- +             # do not confuse with os.path.join, we are joining paths with ; or : delimiters
-@@ -57,7 +64,9 @@ index adf6d6e89..82f2c77f9 100644
- +              "_CE_CONDA": "conda",
- +              "CONDA_PYTHON_EXE": sys.executable,
- +              "_CONDA_ROOT": self.conda_prefix,
--+        }
-+         }
-  
-++
-      @memoizedproperty
-      def channel_alias(self) -> Channel:
-+         from ..models.channel import Channel
-diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-index 8264c4fe5d84..2d52d02e4574 100644
---- a/pkgs/development/python-modules/conda/default.nix
-+++ b/pkgs/development/python-modules/conda/default.nix
-@@ -28,7 +28,7 @@
- buildPythonPackage rec {
-   __structuredAttrs = true;
-   pname = "conda";
--  version = "26.5.2";
-+  version = "26.9.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "conda";
-     repo = "conda";
-     tag = version;
--    hash = "sha256-hiH25EcybtyEuks496VgiP4TPwNKI3x1URfwuefJRls=";
-+    hash = "sha256-Wc/hAhazJu8xfqp1p+wlpQXkFlybefbfom0Rkc7JV2M=";
-   };
- 
-   build-system = [
-@@ -44,7 +44,10 @@ buildPythonPackage rec {
-     hatch-vcs
-   ];
- 
--  pythonRelaxDeps = [ "ruamel-yaml" ];
-+  pythonRelaxDeps = [
-+    "certifi"
-+    "ruamel-yaml"
-+  ];
- 
-   dependencies = [
-     archspec
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580140`
+Commit: `018fddc9b21745800c836c14056af9d3d293065a`
+
+---
+### `x86_64-linux`
+
+  ❌ 4 packages failed to build:
+
+- python313Packages.model-signing
+- python313Packages.kagglehub
+- python314Packages.model-signing
+- python314Packages.kagglehub
+
+  ✅ 8 packages built:
+
+- python313Packages.kernels
+- python313Packages.sigstore
+- ggshield
+- python314Packages.sigstore
+- python314Packages.kernels
+- python314Packages.heretic-llm
+- python313Packages.heretic-llm
+- heretic
+
+---
+
+python313Packages.model-signing
+<pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/4168xqs4l5jbfc7xyi9zrhdhszx0pnlb-python3-3.13.16/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1404, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1369, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1340, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1027, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/gb93r7a1m5d2dgl2si1m42na2n3vkpd1-python3.13-model-signing-1.1.1/lib/python3.13/site-packages/model_signing/__init__.py&quot;, line 124, in &lt;module&gt;
+    from model_signing import signing
+  File &quot;/nix/store/gb93r7a1m5d2dgl2si1m42na2n3vkpd1-python3.13-model-signing-1.1.1/lib/python3.13/site-packages/model_signing/signing.py&quot;, line 51, in &lt;module&gt;
+    from model_signing._signing import sign_certificate as certificate
+  File &quot;/nix/store/gb93r7a1m5d2dgl2si1m42na2n3vkpd1-python3.13-model-signing-1.1.1/lib/python3.13/site-packages/model_signing/_signing/sign_certificate.py&quot;, line 29, in &lt;module&gt;
+    from OpenSSL import crypto
+ModuleNotFoundError: No module named &#x27;OpenSSL&#x27;</pre>
+
+python314Packages.model-signing
+<pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/lib/python3.14/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1406, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1371, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1342, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 938, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 763, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 491, in _call_with_frames_removed
+  File &quot;/nix/store/far9gaifacsis1p97v8z6d45cc2mjdgz-python3.14-model-signing-1.1.1/lib/python3.14/site-packages/model_signing/__init__.py&quot;, line 124, in &lt;module&gt;
+    from model_signing import signing
+  File &quot;/nix/store/far9gaifacsis1p97v8z6d45cc2mjdgz-python3.14-model-signing-1.1.1/lib/python3.14/site-packages/model_signing/signing.py&quot;, line 51, in &lt;module&gt;
+    from model_signing._signing import sign_certificate as certificate
+  File &quot;/nix/store/far9gaifacsis1p97v8z6d45cc2mjdgz-python3.14-model-signing-1.1.1/lib/python3.14/site-packages/model_signing/_signing/sign_certificate.py&quot;, line 29, in &lt;module&gt;
+    from OpenSSL import crypto
+ModuleNotFoundError: No module named &#x27;OpenSSL&#x27;</pre>
