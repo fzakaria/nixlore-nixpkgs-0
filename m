@@ -1,15 +1,18 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "rvveber" <rvveber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-bin: init at 10.0.6
-Date: Wed, 28 Oct 2026 08:26:51 +0000
-Message-ID: <545027.closed.1793176011@nixpkgs.nixlore.dev>
-In-Reply-To: <545027@nixpkgs.nixlore.dev>
-References: <545027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] _3code: init at 0.8.4
+Date: Wed, 28 Oct 2026 12:24:24 +0000
+Message-ID: <544676.c6468897593@nixpkgs.nixlore.dev>
+In-Reply-To: <544676@nixpkgs.nixlore.dev>
+References: <544676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545027
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544676#issuecomment-6468897593
+X-GitHub-Login: rvveber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the Review!
+I've been somewhat busy recently, sorry.
+
+I'll update the package to the newest version while at it
