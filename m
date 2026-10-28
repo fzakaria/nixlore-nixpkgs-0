@@ -1,39 +1,33 @@
 From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] prettier: Add official plugins
-Date: Wed, 28 Oct 2026 22:00:48 +0000
-Message-ID: <442943.rc4406527925@nixpkgs.nixlore.dev>
-In-Reply-To: <442943.rc4401562942@nixpkgs.nixlore.dev>
-References: <442943@nixpkgs.nixlore.dev> <442943.rc4401562942@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 22:21:47 +0000
+Message-ID: <442943.rc4406698989@nixpkgs.nixlore.dev>
+In-Reply-To: <442943.rc4401612265@nixpkgs.nixlore.dev>
+References: <442943@nixpkgs.nixlore.dev> <442943.rc4401612265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943#discussion_r4406527925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943#discussion_r4406698989
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix
-> @@ -29,12 +30,29 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +        syntax_tree-haml
-> +        syntax_tree-rbs
-> +      ];
 > +
-> +      rubyEnv = ruby_4_0.withPackages (ps: rubyDeps);
-> +    in
-> +    ''
-> +      sed -i '/default: "ruby"/ {
+> +  - https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm
+> +  - https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion
+> +*/
+> +{
+> +  fetchFromGitHub,
+> +  nodejs,
+> +  pnpm_9,
 
-Thanks!
+Hmm, rebuild didn't take kindly to that;
 
-Looks like `substituteStream` is where it does the argument parsing, and it doesn't have an equivalent to `/default: "ruby"/` that `sed` has for restricting find/replace.  So it would end up something like the following?
+> `/nix/store/rbljmkclprah99s0p3c59h318pb08rjj-prettier-plugin-pug-3.4.2`
+> ...
+> `       >  ERR_PNPM_NO_OFFLINE_TARBALL  A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/pug-lexer/-/pug-lexer-5.0.1.tgz.`
 
-```nix
-    ''
-      substituteInPlace \
-        ./src/plugin.js \
-        --replace-fail \
-        'default: "ruby"' \
-        'default: "${lib.getExe rubyEnv}"';
-    '';
-```
+... for the next force push I'll be moving version specific stuff into the `passthru.plugins` of `pkgs/by-name/pr/prettier/package.nix` so potential for surprises are consolidated x-]
