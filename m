@@ -1,38 +1,37 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freenect2: Init at 0.2.1
-Date: Wed, 28 Oct 2026 13:47:01 +0000
-Message-ID: <576303.c6470709911@nixpkgs.nixlore.dev>
-In-Reply-To: <576303@nixpkgs.nixlore.dev>
-References: <576303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.simple-swipe-card: init at 3.1.0
+Date: Wed, 28 Oct 2026 15:11:54 +0000
+Message-ID: <576100.c6472767149@nixpkgs.nixlore.dev>
+In-Reply-To: <576100@nixpkgs.nixlore.dev>
+References: <576100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576303#issuecomment-6470709911
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576100#issuecomment-6472767149
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-Command: `nixpkgs-review pr 576303`
-Commit: [`6165746ea8da65b099e2121dbbd93602ba2ae17d`](https://github.com/NixOS/nixpkgs/commit/6165746ea8da65b099e2121dbbd93602ba2ae17d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6165746ea8da65b099e2121dbbd93602ba2ae17d..pull/576303/head))
-Merge: [`bf3db48d606b03d9ce17df344a7aac8ff294648c`](https://github.com/NixOS/nixpkgs/commit/bf3db48d606b03d9ce17df344a7aac8ff294648c)
+Command: `nixpkgs-review pr 576100`
+Commit: [`453357f50605d5682939c5bf157f3f4732fddf4b`](https://github.com/NixOS/nixpkgs/commit/453357f50605d5682939c5bf157f3f4732fddf4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/453357f50605d5682939c5bf157f3f4732fddf4b..pull/576100/head))
+Merge: [`b5beaf2c4f14005e3cc7dc18acc9d718fbf18d51`](https://github.com/NixOS/nixpkgs/commit/b5beaf2c4f14005e3cc7dc18acc9d718fbf18d51)
 
-Triggered by @acmdf (233685277)
-Logs: https://github.com/acmdf/nixpkgs-review-gha/actions/runs/40691713421/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40712978951/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- freenect2
-- rtabmap
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.simple-swipe-card
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- freenect2
-- rtabmap
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.simple-swipe-card
