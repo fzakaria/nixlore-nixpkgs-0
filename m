@@ -1,17 +1,17 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: default to darwin system certificate bundle
-Date: Wed, 28 Oct 2026 06:29:34 +0000
-Message-ID: <579756.c6462351252@nixpkgs.nixlore.dev>
-In-Reply-To: <579756@nixpkgs.nixlore.dev>
-References: <579756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: 6.13.2 -> 7.0.1
+Date: Wed, 28 Oct 2026 10:22:01 +0000
+Message-ID: <579758.c6466468846@nixpkgs.nixlore.dev>
+In-Reply-To: <579758@nixpkgs.nixlore.dev>
+References: <579758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579756#issuecomment-6462351252
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579758#issuecomment-6466468846
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For users of nix-darwin that should already give the current cacert: https://github.com/nix-darwin/nix-darwin/blob/bb0b90dbd54e207100de72b5dcbe3188c98a4b69/modules/security/pki/default.nix#L99
+> Can cef binary be updated to the latest version and use that instead? The one from nixpkgs itself..
 
-AFAIK Apple's own certificates are stored at `/etc/ssl/cert.pem`
+all done
