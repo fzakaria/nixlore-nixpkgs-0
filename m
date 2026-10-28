@@ -1,53 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiohttp-sse: use finalAttrs
-Date: Wed, 28 Oct 2026 04:49:41 +0000
-Message-ID: <579924.patch.ff2a049683a6@nixpkgs.nixlore.dev>
-In-Reply-To: <579924@nixpkgs.nixlore.dev>
-References: <579924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioimaplib: 2.0.1 -> 2.0.3
+Date: Wed, 28 Oct 2026 04:53:46 +0000
+Message-ID: <579925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579924/commits/ff2a049683a6c7b185b90ba3fd318c67fbecf00f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579925
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohttp-sse/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/iroco-co/aioimaplib/compare/2.0.1...2.0.3
 
-diff --git a/pkgs/development/python-modules/aiohttp-sse/default.nix b/pkgs/development/python-modules/aiohttp-sse/default.nix
-index fa397f2ac443..03f45343aa2a 100644
---- a/pkgs/development/python-modules/aiohttp-sse/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-sse/default.nix
-@@ -9,7 +9,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiohttp-sse";
-   version = "3.0";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp-sse";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5Q5k2R0kE1U8IvT9sidezpUYKSjRwSzzMJA4EDMIWfo=";
-   };
- 
-@@ -38,10 +38,10 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
--    changelog = "https://github.com/aio-libs/aiohttp-sse/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/aio-libs/aiohttp-sse/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     description = "Server-sent events support for aiohttp";
-     homepage = "https://github.com/aio-libs/aiohttp-sse";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+Changelog: https://github.com/iroco-co/aioimaplib/blob/2.0.3/CHANGES.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579925
+base-commit: 8e9aa5e9d162f155566d845f11603192c03cc224
