@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli-unwrapped: 2.31.1 -> 2.35.1
-Date: Wed, 28 Oct 2026 15:30:22 +0000
-Message-ID: <579939.c6473214334@nixpkgs.nixlore.dev>
-In-Reply-To: <579939@nixpkgs.nixlore.dev>
-References: <579939@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages whose upstream repository is gone
+Date: Wed, 28 Oct 2026 15:33:24 +0000
+Message-ID: <579930.c6473288218@nixpkgs.nixlore.dev>
+In-Reply-To: <579930@nixpkgs.nixlore.dev>
+References: <579930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579939#issuecomment-6473214334
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579930#issuecomment-6473288218
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+* `alcove`: Appeareantly they no longer use GitHub Releases to disturibute?, sadly on their homepage https://tryalcove.com looks like you can't download a specific version, I recommended contacting https://x.com/henrikruscon
+* `batticonplus`, `python313Packages.iometer`, `python313Packages.python-creole`, `python313Packages.whois`, `tree-sitter-grammars.tree-sitter-gemini`, `vimPlugins.inlay-hints-nvi`: User doesn't exist
+* `emplace`: User moved, project's new upstream is likely https://codeberg.org/fosk/emplace
+* `nixmate`: I'd like to ask @daskladas for what happened
+* `python313Packages.pycketcasts`: User moved, project's new upstream is likely https://codeberg.org/nwithan8/pycketcasts
+* `vimdoc-language-server`: I'd like to ask @barrettruth for what happened
+* `wtwitch`: Moved to https://codeberg.org/krathalan/wtwitch
+* `python313Packages.jsondate`: I'd like to ask @1pakch for what happened
+* `moxnotify`: https://github.com/NixOS/nixpkgs/pull/520860
+* `python313Packages.data-grand-lyon-ha`: New upstream at https://github.com/Crocmagnon/data_grand_lyon_ha
+* `python313Packages.jsonxs`: I'd like to ask @fboender for what happened
+* `dra-cla`, `git-ps-rs`, `hackedbox`, `hednsextractor`, `mcaimi-st`, `nixops-dns`, `recapp`, `steghide`, `tcpkali`, `ttylog`: https://github.com/NixOS/nixpkgs/pull/523922
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+*More infomation might be added in the future.*
