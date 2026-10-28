@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-cpu: 0.40.6 -> 0.40.11
-Date: Wed, 28 Oct 2026 20:49:27 +0000
-Message-ID: <579812.merged.1793220567@nixpkgs.nixlore.dev>
-In-Reply-To: <579812@nixpkgs.nixlore.dev>
-References: <579812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bintools-wrapper: speed up the rpath search and resolve library directories as the kernel does
+Date: Wed, 28 Oct 2026 21:29:58 +0000
+Message-ID: <579802.merged.1793222998@nixpkgs.nixlore.dev>
+In-Reply-To: <579802@nixpkgs.nixlore.dev>
+References: <579802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579812
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579802
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9de5caaab51238cadb2e8d2dbe2d56b703bba6e0.
+Merged into staging as 75b4a62c028546383036bc3fb5ec6543cb11a570.
