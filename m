@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aiohttp-sse: 2.2.0 -> 3.0
-Date: Wed, 28 Oct 2026 04:49:39 +0000
-Message-ID: <579924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiohttp-sse: 2.2.0 -> 3.0
+Date: Wed, 28 Oct 2026 04:49:40 +0000
+Message-ID: <579924.patch.9e282946c771@nixpkgs.nixlore.dev>
+In-Reply-To: <579924@nixpkgs.nixlore.dev>
+References: <579924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579924/commits/9e282946c771aab2c2da7efa663f1258ba58157e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aio-libs/aiohttp-sse/compare/v2.2.0...v3.0
 
 Changelog: https://github.com/aio-libs/aiohttp-sse/blob/v3.0/CHANGES.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579924
-base-commit: 8e9aa5e9d162f155566d845f11603192c03cc224
+ .../python-modules/aiohttp-sse/default.nix     | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp-sse/default.nix b/pkgs/development/python-modules/aiohttp-sse/default.nix
+index 95985be62618..fa397f2ac443 100644
+--- a/pkgs/development/python-modules/aiohttp-sse/default.nix
++++ b/pkgs/development/python-modules/aiohttp-sse/default.nix
+@@ -2,7 +2,6 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   lib,
+   pytest-aiohttp,
+   pytest-cov-stub,
+@@ -12,29 +11,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp-sse";
+-  version = "2.2.0";
++  version = "3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+     repo = "aiohttp-sse";
+     tag = "v${version}";
+-    hash = "sha256-iCjWuECUQukCtlQPjztEwawqSzd3LvvWRGXnhZem22w=";
++    hash = "sha256-5Q5k2R0kE1U8IvT9sidezpUYKSjRwSzzMJA4EDMIWfo=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "pytest-asyncio-compat.patch";
+-      url = "https://github.com/aio-libs/aiohttp-sse/commit/22c8041f5f737f76bdba2f2fded58abacf04c913.patch";
+-      hash = "sha256-CZjXgDKbm3XmS0tn3MGZMnZ84ZLt4o6v9boAYXYa6A4=";
+-    })
+-    # Fix build with python 3.14
+-    (fetchpatch {
+-      url = "https://github.com/aio-libs/aiohttp-sse/commit/9eec5f5b0355bb3853d0e4f2af6486c9a5887e38.patch";
+-      hash = "sha256-KDMhKxomfrHOOUHSkaZCr3+FUod+N2YRR+33VsrjtYM=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
