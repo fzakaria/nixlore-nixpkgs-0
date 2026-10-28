@@ -1,17 +1,17 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "silikeite" <silikeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lulu: 4.5.1 -> 4.5.4
-Date: Wed, 28 Oct 2026 06:28:06 +0000
-Message-ID: <579780.r5678667159@nixpkgs.nixlore.dev>
-In-Reply-To: <579780@nixpkgs.nixlore.dev>
-References: <579780@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Wed, 28 Oct 2026 06:38:59 +0000
+Message-ID: <579810.c6462485166@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579780#pullrequestreview-5678667159
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6462485166
+X-GitHub-Login: silikeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please post a full traceback, or a core dump file. 
 
-Reviewed-by: philocalyst <philocalyst@users.noreply.github.com>
+Any instructions for this on NixOS? (Not used to debugging non-debug builds so yeah)
