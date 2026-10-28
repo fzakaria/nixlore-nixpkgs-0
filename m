@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs: enable structuredAttrs
-Date: Wed, 28 Oct 2026 14:43:56 +0000
-Message-ID: <579466.merged.1793198636@nixpkgs.nixlore.dev>
-In-Reply-To: <579466@nixpkgs.nixlore.dev>
-References: <579466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert rec to finalAttrs
+Date: Wed, 28 Oct 2026 14:48:46 +0000
+Message-ID: <579243.r5684611190@nixpkgs.nixlore.dev>
+In-Reply-To: <579243@nixpkgs.nixlore.dev>
+References: <579243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579466
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579243#pullrequestreview-5684611190
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfcafeeddf4a757152aa6954fed836533eb542a5.
+The PR's base branch is set to `master`, but this PR causes 25974 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
