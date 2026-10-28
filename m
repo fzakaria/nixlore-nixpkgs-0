@@ -1,15 +1,18 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: add logLevel option
-Date: Wed, 28 Oct 2026 18:01:56 +0000
-Message-ID: <580166.c6476690193@nixpkgs.nixlore.dev>
-In-Reply-To: <580166@nixpkgs.nixlore.dev>
-References: <580166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] perlPackages: bulk security updates
+Date: Wed, 28 Oct 2026 18:02:03 +0000
+Message-ID: <580162.r5687379819@nixpkgs.nixlore.dev>
+In-Reply-To: <580162@nixpkgs.nixlore.dev>
+References: <580162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580166#issuecomment-6476690193
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580162#pullrequestreview-5687379819
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs review for all arches running https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/40741202074 , it will post the resutls on completion.
+The PR's base branch is set to `master`, and this PR causes 550 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
