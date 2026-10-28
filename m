@@ -1,13 +1,13 @@
-From: "fabianhm-cicada" <fabianhm-cicada@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oasdiff: init at 1.35.0
-Date: Wed, 28 Oct 2026 22:50:07 +0000
-Message-ID: <580200.c6482722650@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 22:52:42 +0000
+Message-ID: <580200.c6482769771@nixpkgs.nixlore.dev>
 In-Reply-To: <580200@nixpkgs.nixlore.dev>
 References: <580200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580200#issuecomment-6482722650
-X-GitHub-Login: fabianhm-cicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580200#issuecomment-6482769771
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 580200`
 Commit: `e0c1661c332c9a3d9ca04c66feb655ce176c7d03`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   ✅ 1 package built:
 
