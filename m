@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.asn1ate: migrate to pyproject
-Date: Fri, 23 Oct 2026 18:13:45 +0000
-Message-ID: <527557.merged.1792779225@nixpkgs.nixlore.dev>
-In-Reply-To: <527557@nixpkgs.nixlore.dev>
-References: <527557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installIconsHook: init
+Date: Wed, 28 Oct 2026 15:35:34 +0000
+Message-ID: <527753.r5685344843@nixpkgs.nixlore.dev>
+In-Reply-To: <527753@nixpkgs.nixlore.dev>
+References: <527753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527557
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#pullrequestreview-5685344843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a37f38011897e1b324bd6282218d760e19b63a6.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
