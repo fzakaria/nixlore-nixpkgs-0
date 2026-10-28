@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "haku" <haku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] osquery: 5.23.1 -> 5.24.0
-Date: Wed, 28 Oct 2026 13:50:58 +0000
-Message-ID: <580042.merged.1793195458@nixpkgs.nixlore.dev>
-In-Reply-To: <580042@nixpkgs.nixlore.dev>
-References: <580042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] [26.05] tailscale: 1.98.10 -> 1.104.4
+Date: Wed, 28 Oct 2026 13:55:55 +0000
+Message-ID: <580040.c6470912649@nixpkgs.nixlore.dev>
+In-Reply-To: <580040@nixpkgs.nixlore.dev>
+References: <580040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580042
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040#issuecomment-6470912649
+X-GitHub-Login: haku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a47af7fc69bc76d4557055f06885830323c9ac23.
+thanks for making this PR!
+but yea, if 1.104.4 is breaking things i am perhaps less enthusiastic to rush merging it into stable and might be better to wait a day or two, given it appears the recent security issues are all for opt-in features?
+(i guess opinions here might vary a bit depending on use cases)
