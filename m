@@ -1,55 +1,51 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] obsidian: backport changes
-Date: Wed, 28 Oct 2026 08:06:05 +0000
-Message-ID: <579960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] obsidian: drop `x86_64-darwin` support
+Date: Wed, 28 Oct 2026 08:06:06 +0000
+Message-ID: <579960.patch.747c14c15ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <579960@nixpkgs.nixlore.dev>
+References: <579960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579960/commits/747c14c15ec25e47858fa38bc2dabef5cd511861
 X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cherry-picked the following commits, bringing the stable version in line with unstable:
-1. 7fb2d061dac1169ef2af753ef52f8019d5ede96e
-2. 53e853e52716e577f390a892e04d0c8f44f25924
-3. 76ff714fa1b71bacbf2d3f01e31ca5617d679b0e
-4. bd3be15c1ab9b9cb5049ccf45df2c93d00fae14f
-
-did **not** build/test this yet because it seems that i'll need to compile electron for that which i currently don't have the capacity to do
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7fb2d061dac1169ef2af753ef52f8019d5ede96e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579960
-base-commit: 91ec4d7d18925d7bf855b85e80929ddc5af7a749
+ pkgs/by-name/ob/obsidian/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 56a8854c3404..e4982edfa1aa 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -33,12 +33,11 @@ let
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
+-      "x86_64-darwin"
+       "aarch64-darwin"
+     ];
+   };
+ 
+-  srcs = rec {
++  srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+       hash = "sha256-08vjdcv6QCTbGRC5gZFkn0E0xcSK7l5gtudxOYfc2yg=";
+@@ -49,12 +48,10 @@ let
+       hash = "sha256-mKrDTR8TKjXPUG/D+hltWV3N7v3r1EsMxfqqehohDeI=";
+     };
+ 
+-    x86_64-darwin = fetchurl {
++    aarch64-darwin = fetchurl {
+       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
+       hash = "sha256-BdqlT14aRFj3XaKfj6qhfo43rhaZhDJTf2dMYm25m84=";
+     };
+-
+-    aarch64-darwin = x86_64-darwin;
+   };
+ 
+   src =
