@@ -1,26 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: modernize and adopt
-Date: Wed, 28 Oct 2026 21:25:28 +0000
-Message-ID: <577731.rc4406247289@nixpkgs.nixlore.dev>
-In-Reply-To: <577731.rc4406052492@nixpkgs.nixlore.dev>
-References: <577731@nixpkgs.nixlore.dev> <577731.rc4406052492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313: 3.13.16 -> 3.13.17
+Date: Wed, 28 Oct 2026 23:28:13 +0000
+Message-ID: <577702.c6483407027@nixpkgs.nixlore.dev>
+In-Reply-To: <577702@nixpkgs.nixlore.dev>
+References: <577702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577731#discussion_r4406247289
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577702#issuecomment-6483407027
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-> @@ -21,22 +21,28 @@
->    memcached,
->    iana-etc,
->    nix-update-script,
-> -}:
->  
-> -stdenv.mkDerivation rec {
-> +  doCheck ? true,
-
-Found it: https://github.com/NixOS/nixpkgs/issues/272978
-Will change it tomorrow.
+They grow up so fast...
