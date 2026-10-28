@@ -1,10 +1,12 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buttercup-desktop: use finalAttrs
-Date: Wed, 28 Oct 2026 19:12:16 +0000
-Message-ID: <580199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buttercup-desktop: use finalAttrs
+Date: Wed, 28 Oct 2026 19:12:17 +0000
+Message-ID: <580199.patch.ef8b2acebe81@nixpkgs.nixlore.dev>
+In-Reply-To: <580199@nixpkgs.nixlore.dev>
+References: <580199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580199/commits/ef8b2acebe81cab45264fa78080c869273df8f9d
 X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Part of https://github.com/NixOS/nixpkgs/issues/578068
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: omp:openai-codex/gpt-6-luna
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580199
-base-commit: bd4e8bb1d681d65165696857983924ff959d6311
+ pkgs/by-name/bu/buttercup-desktop/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buttercup-desktop/package.nix b/pkgs/by-name/bu/buttercup-desktop/package.nix
+index c79762cd6dfa..6a5da3abd576 100644
+--- a/pkgs/by-name/bu/buttercup-desktop/package.nix
++++ b/pkgs/by-name/bu/buttercup-desktop/package.nix
+@@ -4,26 +4,22 @@
+   appimageTools,
+ }:
+ 
+-let
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "buttercup-desktop";
+   version = "2.28.1";
++
+   src = fetchurl {
+-    url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${version}/Buttercup-linux-x86_64.AppImage";
++    url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${finalAttrs.version}/Buttercup-linux-x86_64.AppImage";
+     sha256 = "sha256-iCuvs+FisYPvCmPVg1dhYMX+Lw3WmrMSRytdy6TLrxg=";
+   };
+-  appimageContents = appimageTools.extract { inherit pname src version; };
+-
+-in
+-appimageTools.wrapType2 {
+-  inherit pname src version;
+ 
+   extraPkgs = pkgs: [ pkgs.libsecret ];
+ 
+   extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/buttercup.desktop -t $out/share/applications
++    install -m 444 -D ${finalAttrs.contents}/buttercup.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/buttercup.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++      --replace 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
++    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
+   '';
+ 
+   meta = {
+@@ -34,4 +30,4 @@ appimageTools.wrapType2 {
+     maintainers = [ ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
