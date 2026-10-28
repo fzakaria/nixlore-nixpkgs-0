@@ -1,27 +1,29 @@
 From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] prettier: Add official plugins
-Date: Wed, 28 Oct 2026 21:32:09 +0000
-Message-ID: <442943.rc4406300943@nixpkgs.nixlore.dev>
-In-Reply-To: <442943.rc4401593036@nixpkgs.nixlore.dev>
-References: <442943@nixpkgs.nixlore.dev> <442943.rc4401593036@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 21:39:02 +0000
+Message-ID: <442943.rc4406355679@nixpkgs.nixlore.dev>
+In-Reply-To: <442943.rc4401680082@nixpkgs.nixlore.dev>
+References: <442943@nixpkgs.nixlore.dev> <442943.rc4401680082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943#discussion_r4406300943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943#discussion_r4406355679
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -46,10 +84,37 @@ let
 > [...]
-> +*/
-> +{
-> +  fetchFromGitHub,
-> +  fetchYarnDeps,
-> +  lib,
-> +  nodejs,
-> +  rubyPackages_4_0,
-> +  ruby_4_0,
+> 
+> +  /**
+> +    # Example
+> +
+> +    ```nix
+> +    nodeEntryPointOf pkgs.nodePackages.prettier-plugin-toml
+> +    =>
+> +    /nix/store/<NAR_HASH>-prettier-plugin-toml-<VERSION>/lib/node_modules/prettier-plugin-toml/./lib/index.cjs
 
-Defaulting it would probably be wiser as I think I remember my past self ran into issues when not being sufficiently explicit
+If I remember correctly, then yes it is difficult to avoid the redundant `./` in output
+
+The `## Blame NodeJS` comment, if I remember correctly, is a hint to my future self of inconsistencies that are allowed for defining paths
