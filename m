@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.conda: 26.5.2 -> 26.9.4
-Date: Wed, 28 Oct 2026 23:40:42 +0000
-Message-ID: <580147.c6483622294@nixpkgs.nixlore.dev>
-In-Reply-To: <580147@nixpkgs.nixlore.dev>
-References: <580147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ltex-ls,vscode-extensions.valentjn.vscode-ltex}: drop
+Date: Wed, 28 Oct 2026 23:53:11 +0000
+Message-ID: <580126.r5691195642@nixpkgs.nixlore.dev>
+In-Reply-To: <580126@nixpkgs.nixlore.dev>
+References: <580126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580147#issuecomment-6483622294
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580126#pullrequestreview-5691195642
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-580147-to-release-26.05 origin/release-26.05
-cd .worktree/backport-580147-to-release-26.05
-git switch --create backport-580147-to-release-26.05
-git cherry-pick -x d40d5544ae808b35325e7d6507529fbeedd6e1dc
-```
+Reviewed-by: qweered <qweered@users.noreply.github.com>
