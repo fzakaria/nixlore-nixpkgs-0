@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zenoh: 1.10.1 -> 1.10.2
-Date: Wed, 28 Oct 2026 23:30:01 +0000
-Message-ID: <580286.r5691035880@nixpkgs.nixlore.dev>
-In-Reply-To: <580286@nixpkgs.nixlore.dev>
-References: <580286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: make the vendored botocore prefer the system CA bundle
+Date: Wed, 28 Oct 2026 23:33:05 +0000
+Message-ID: <580294.closed.1793230385@nixpkgs.nixlore.dev>
+In-Reply-To: <580294@nixpkgs.nixlore.dev>
+References: <580294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580286#pullrequestreview-5691035880
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580294
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Closed without merging.
