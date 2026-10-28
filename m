@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] duckdb: 1.5.5 -> 2.0.1
-Date: Wed, 28 Oct 2026 23:56:57 +0000
-Message-ID: <579495.closed.1793231817@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 23:56:59 +0000
+Message-ID: <579495.reopened.1793231819@nixpkgs.nixlore.dev>
 In-Reply-To: <579495@nixpkgs.nixlore.dev>
 References: <579495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
