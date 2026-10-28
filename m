@@ -1,24 +1,70 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.6 -> 1.23.7
-Date: Wed, 28 Oct 2026 19:10:50 +0000
-Message-ID: <580196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caido-desktop: use finalAttrs
+Date: Wed, 28 Oct 2026 19:10:51 +0000
+Message-ID: <580195.patch.85943e0f9944@nixpkgs.nixlore.dev>
+In-Reply-To: <580195@nixpkgs.nixlore.dev>
+References: <580195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580196
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580195/commits/85943e0f994485c971e70506a3f16fa86b3fd2d4
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #579995.
+Part of https://github.com/NixOS/nixpkgs/issues/578068
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: omp:openai-codex/gpt-6-luna
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580196
-base-commit: 6082548bb64c6732d15203831930e11c0c16a037
+ pkgs/by-name/ca/caido-desktop/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ca/caido-desktop/package.nix b/pkgs/by-name/ca/caido-desktop/package.nix
+index 3f3742728815..91c4ae80c617 100644
+--- a/pkgs/by-name/ca/caido-desktop/package.nix
++++ b/pkgs/by-name/ca/caido-desktop/package.nix
+@@ -50,9 +50,7 @@ let
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+-
+-  linux = appimageTools.wrapType2 {
++  linux = appimageTools.wrapType2 (finalAttrs: {
+     inherit
+       pname
+       version
+@@ -64,16 +62,16 @@ let
+     extraPkgs = pkgs: [ pkgs.libthai ];
+ 
+     extraInstallCommands = ''
+-      install -m 444 -D ${appimageContents}/caido.desktop \
++      install -m 444 -D ${finalAttrs.contents}/caido.desktop \
+         -t $out/share/applications
+       substituteInPlace $out/share/applications/caido.desktop \
+         --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=caido-desktop %U"
+-      cp -r ${appimageContents}/usr/share/icons $out/share
+-      wrapProgram $out/bin/${pname} \
++      cp -r ${finalAttrs.contents}/usr/share/icons $out/share
++      wrapProgram $out/bin/${finalAttrs.pname} \
+         --set WEBKIT_DISABLE_COMPOSITING_MODE 1 \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+     '';
+-  };
++  });
+ 
+   darwin = stdenv.mkDerivation {
+     inherit
+@@ -101,11 +99,10 @@ let
+       mkdir -p $out/Applications/Caido.app $out/bin
+       cp -R . $out/Applications/Caido.app/
+       makeWrapper $out/Applications/Caido.app/Contents/MacOS/Caido \
+-        $out/bin/${pname}
++        $out/bin/caido-desktop
+       runHook postInstall
+     '';
+   };
+-
+ in
+ if stdenv.hostPlatform.isLinux then
+   linux
