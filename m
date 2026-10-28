@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min-ed-launcher: 0.13.0 -> 0.14.0
-Date: Tue, 27 Oct 2026 23:46:57 +0000
-Message-ID: <576431.merged.1793144817@nixpkgs.nixlore.dev>
-In-Reply-To: <576431@nixpkgs.nixlore.dev>
-References: <576431@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: open-webui
+Date: Wed, 28 Oct 2026 00:48:02 +0000
+Message-ID: <576478.c6457629159@nixpkgs.nixlore.dev>
+In-Reply-To: <576478@nixpkgs.nixlore.dev>
+References: <576478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576431
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576478#issuecomment-6457629159
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26670fc2480e85b8fbd54e7527baf28df35bd813.
+https://github.com/NixOS/nixpkgs/commit/f985be327fad21a14147820a926468ca1024032b
