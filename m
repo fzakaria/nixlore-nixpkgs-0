@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libloot: 0.29.6 -> 0.29.8
-Date: Wed, 28 Oct 2026 06:45:15 +0000
-Message-ID: <579945.patch.e9c2e4f35bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <579945@nixpkgs.nixlore.dev>
-References: <579945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.311 -> 2.1.312
+Date: Wed, 28 Oct 2026 06:48:26 +0000
+Message-ID: <579943.c6462624312@nixpkgs.nixlore.dev>
+In-Reply-To: <579943@nixpkgs.nixlore.dev>
+References: <579943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579945/commits/e9c2e4f35bd5cb6d87243ba3bc1b961283f562ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579943#issuecomment-6462624312
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libloot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libloot/package.nix b/pkgs/by-name/li/libloot/package.nix
-index f41c9f180573..74957edf8af2 100644
---- a/pkgs/by-name/li/libloot/package.nix
-+++ b/pkgs/by-name/li/libloot/package.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libloot";
--  version = "0.29.6";
-+  version = "0.29.8";
- 
-   outputs = [
-     "out"
-@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "loot";
-     repo = "libloot";
-     tag = finalAttrs.version;
--    hash = "sha256-Pz13z0uQfTeo47NJORfZ8n8ucqZdoLVGNIsrf2+OOGA=";
-+    hash = "sha256-zJ9KZViuo5TdmgQP99V+4Ext0wIP68KWC3jsXe3a3Gk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-IQowGdrol/JFoh+hGfhwoJ2FumkvbuZsp8Xx/V2hFdw=";
-+    hash = "sha256-PLxZWuCfmBX1gsYDSyiX//MfLOxmpk3DEnl2jY6mw98=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 579943`
+Commit: [`7a03a92509677bab7538c5d50cf05970a9e31f4c`](https://github.com/NixOS/nixpkgs/commit/7a03a92509677bab7538c5d50cf05970a9e31f4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a03a92509677bab7538c5d50cf05970a9e31f4c..pull/579943/head))
+Merge: [`02694c4a647b478333d2b302d4257f3f88af284b`](https://github.com/NixOS/nixpkgs/commit/02694c4a647b478333d2b302d4257f3f88af284b)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/40645456073/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
