@@ -1,17 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop dgonyeo
-Date: Wed, 28 Oct 2026 07:11:25 +0000
-Message-ID: <576974.r5679035423@nixpkgs.nixlore.dev>
-In-Reply-To: <576974@nixpkgs.nixlore.dev>
-References: <576974@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Wed, 28 Oct 2026 19:04:36 +0000
+Message-ID: <576945.c6478042973@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576974#pullrequestreview-5679035423
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6478042973
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can't be dropped right now due to breaking changes being restricted:
+> 
+>     * `apfs-fuse`: [Abandoned? sgan81/apfs-fuse#217](https://github.com/sgan81/apfs-fuse/issues/217)
+> 
+>     * `python3Packages.mkdocs-drawio-exporter`: Archived on 2025-08-25
+> 
+>     * `wash-cli`: Archived on 2026-10-16
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+If they are leaf packages, [dropping them is allowed](https://github.com/NixOS/nixpkgs/pull/578188#issuecomment-6383548490).
