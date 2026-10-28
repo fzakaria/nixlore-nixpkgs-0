@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nightconcept" <nightconcept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare-gui: update patch
-Date: Wed, 28 Oct 2026 15:47:32 +0000
-Message-ID: <580017.merged.1793202452@nixpkgs.nixlore.dev>
-In-Reply-To: <580017@nixpkgs.nixlore.dev>
-References: <580017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 2.1.15 -> 2.2.2
+Date: Wed, 28 Oct 2026 16:06:01 +0000
+Message-ID: <580015.c6474086711@nixpkgs.nixlore.dev>
+In-Reply-To: <580015@nixpkgs.nixlore.dev>
+References: <580015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580017
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580015#issuecomment-6474086711
+X-GitHub-Login: nightconcept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81a9759f400e8917fd058f6418008acda78dee00.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580015`
+Commit: `d5636dc01f256512b10f419504669b0596769a7c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lefthook
