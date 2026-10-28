@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gh: 2.103.2 -> 2.103.3
-Date: Wed, 28 Oct 2026 00:32:32 +0000
-Message-ID: <579863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh: 2.103.2 -> 2.103.3
+Date: Wed, 28 Oct 2026 00:32:33 +0000
+Message-ID: <579863.patch.303882baf71e@nixpkgs.nixlore.dev>
+In-Reply-To: <579863@nixpkgs.nixlore.dev>
+References: <579863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579863/commits/303882baf71ec8957c7032c9cd7186fbeacf1603
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #579825.
+Diff: https://github.com/cli/cli/compare/v2.103.2...v2.103.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/cli/cli/releases/tag/v2.103.3
+(cherry picked from commit 12e6c8423f3a8388ac49e435b15dd891a17f61af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579863
-base-commit: 9e4d0714b566ecde1c870654d5d76c9d65277dd7
+ pkgs/by-name/gh/gh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
+index d69610fc00b9..291ac3c6931d 100644
+--- a/pkgs/by-name/gh/gh/package.nix
++++ b/pkgs/by-name/gh/gh/package.nix
+@@ -14,7 +14,7 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "gh";
+-  version = "2.103.2";
++  version = "2.103.3";
+ 
+   __structuredAttrs = true;
+   separateDebugInfo = true;
+@@ -23,7 +23,7 @@ buildGo127Module (finalAttrs: {
+     owner = "cli";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g79A0s6PZdALB9aWVZV12Om/2uKVE1Zac2aFkqwa7MQ=";
++    hash = "sha256-Wg8m6G5DbDk//nw7IEbR+ZcVG9TTFSzJ5cYJkGjhHMw=";
+ 
+     postCheckout = ''
+       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
