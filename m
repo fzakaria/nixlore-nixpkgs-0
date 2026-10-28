@@ -1,19 +1,37 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
-Date: Wed, 28 Oct 2026 13:54:13 +0000
-Message-ID: <575985.c6470873397@nixpkgs.nixlore.dev>
-In-Reply-To: <575985@nixpkgs.nixlore.dev>
-References: <575985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: fix remaining asset paths
+Date: Wed, 28 Oct 2026 14:11:45 +0000
+Message-ID: <575975.c6471283798@nixpkgs.nixlore.dev>
+In-Reply-To: <575975@nixpkgs.nixlore.dev>
+References: <575975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#issuecomment-6470873397
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575975#issuecomment-6471283798
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blokyk I'm fine with leaving it as `jq` I just wanted to float `yq-go` as an option as it did what the shell script was trying to do, but as an ini parser. I'm not opposed to the shell script, it's just parsing ini felt safer long-term. Up to you.
+## :white_check_mark: `nixpkgs-review` result
 
---edit--
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-To further clarify, these were suggestions/questions not requirements.
+Command: `nixpkgs-review pr 575975`
+Commit: [`8642d9d9b9d6f745924981171163372329ff4e05`](https://github.com/NixOS/nixpkgs/commit/8642d9d9b9d6f745924981171163372329ff4e05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8642d9d9b9d6f745924981171163372329ff4e05..pull/575975/head))
+Merge: [`57f1223cafb364c7fbdb7212f8e706c61b8001d8`](https://github.com/NixOS/nixpkgs/commit/57f1223cafb364c7fbdb7212f8e706c61b8001d8)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40703046619/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.weather-radar-card
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.weather-radar-card
