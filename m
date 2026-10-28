@@ -1,19 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: install bundled themes
-Date: Wed, 28 Oct 2026 20:23:07 +0000
-Message-ID: <578820.r5689182364@nixpkgs.nixlore.dev>
-In-Reply-To: <578820@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: use llvmPackages_23
+Date: Wed, 28 Oct 2026 21:16:05 +0000
+Message-ID: <578990.c6480882599@nixpkgs.nixlore.dev>
+In-Reply-To: <578990@nixpkgs.nixlore.dev>
+References: <578990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#pullrequestreview-5689182364
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578990#issuecomment-6480882599
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+Merging now: I'd really like this to be included in the next staging cycle, which will begin shortly.
