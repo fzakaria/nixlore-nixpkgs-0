@@ -1,12 +1,12 @@
 From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] easyrpg-player, liblcf: modernize & cleanup
-Date: Wed, 28 Oct 2026 17:18:37 +0000
-Message-ID: <578992.r5686807851@nixpkgs.nixlore.dev>
-In-Reply-To: <578992@nixpkgs.nixlore.dev>
-References: <578992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiver-launcher{,-unwrapped}: init at 3.5.1
+Date: Wed, 28 Oct 2026 17:28:15 +0000
+Message-ID: <579055.r5686935328@nixpkgs.nixlore.dev>
+In-Reply-To: <579055@nixpkgs.nixlore.dev>
+References: <579055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578992#pullrequestreview-5686807851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055#pullrequestreview-5686935328
 X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-```sh
-❯ nix run github:NixOS/nixpkgs/pull/578992/head#easyrpg-player
-Debug: EasyRPG Player 0.8.1.1 started
-Debug: ==============================
-Debug: CLI: 
-Debug: Clock: StdSteady steady=true period=ns (1 / 1000000000)
-Debug: Seeded the RNG with 1793207845.
-Debug: SDL3: Selected Pixel Format SDL_PIXELFORMAT_ABGR8888
-```
-Looks good to me. ;)
+It works on my machine! :)
+https://github.com/user-attachments/assets/908cffb2-a209-4752-969c-41670b64f48f
+
+---
+_I'm still in my learning phase and don't understand every line of code in this PR :)_
 
 Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
