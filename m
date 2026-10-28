@@ -1,42 +1,39 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] perlPackages.DBI: 1.653 -> 1.656
-Date: Wed, 28 Oct 2026 17:55:51 +0000
-Message-ID: <580162.patch.a22484d148af@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] perlPackages.Imager: 1.036 -> 1.040
+Date: Wed, 28 Oct 2026 17:55:52 +0000
+Message-ID: <580162.patch.92db891dbed5@nixpkgs.nixlore.dev>
 In-Reply-To: <580162@nixpkgs.nixlore.dev>
 References: <580162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580162/commits/a22484d148af1d493b49db8258aac2d2721fed39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580162/commits/92db891dbed50baa04f3dc2bf08824b143cf2ce2
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-88815, CVE-2026-88816, CVE-2026-108518 and
-CVE-2026-111879.
+Fixes CVE-2026-102504 and CVE-2026-102505.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 Signed-off-by: Stig Palmquist <git@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 623cc605ea60..c68e20e78ffe 100644
+index c68e20e78ffe..4de3da5cd52e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10239,11 +10239,11 @@ with self;
+@@ -17419,10 +17419,10 @@ with self;
  
-   DBI = buildPerlPackage {
-     pname = "DBI";
--    version = "1.653";
-+    version = "1.656";
- 
+   Imager = buildPerlPackage rec {
+     pname = "Imager";
+-    version = "1.036";
++    version = "1.040";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.653.tgz";
--      hash = "sha256-qYwh/Tfu2PhBFyh10XXZcv6H8GPX0NKjt3ZZCLsl61g=";
-+      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.656.tgz";
-+      hash = "sha256-q18rmu8AlR7UWYcj1hMaALA+aBk0eN1eXyEQFVIKbvA=";
+       url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-${version}.tar.gz";
+-      hash = "sha256-bxUkz7feTkzmmo9pmetXqujALsliIM/dd0/vtufF3Vw=";
++      hash = "sha256-cv8RRx2G9OgOl1aThS0K7QB4IchaWyJ92vIWIpUUO3g=";
      };
- 
-     env = lib.optionalAttrs stdenv.cc.isGNU {
+     buildInputs = [
+       pkgs.freetype
