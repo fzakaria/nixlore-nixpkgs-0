@@ -1,27 +1,15 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma_7, prisma-engines_7: 7.10.0 -> 7.10.1
-Date: Wed, 28 Oct 2026 17:49:11 +0000
-Message-ID: <579739.rc4404121119@nixpkgs.nixlore.dev>
-In-Reply-To: <579739.rc4404048296@nixpkgs.nixlore.dev>
-References: <579739@nixpkgs.nixlore.dev> <579739.rc4404048296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-reader: 1.3.0 -> 1.3.1
+Date: Wed, 28 Oct 2026 17:51:22 +0000
+Message-ID: <579747.merged.1793209882@nixpkgs.nixlore.dev>
+In-Reply-To: <579747@nixpkgs.nixlore.dev>
+References: <579747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579739#discussion_r4404121119
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579747
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
-> @@ -15,13 +15,13 @@
-> [...]
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "prisma_7";
-> -  version = "7.10.0";
-> +  version = "7.10.1";
->  
->    src = fetchFromGitHub {
->      owner = "prisma";
->      repo = "prisma";
-
-Didn't notice that. Thanks!
+Merged into master as 825257bda4230ed669162d5e40930ef1d1091e57.
