@@ -1,70 +1,42 @@
-From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caido-desktop: use finalAttrs
+Subject: [PATCH 1/1] libheif: 1.23.6 -> 1.23.7
 Date: Wed, 28 Oct 2026 19:10:51 +0000
-Message-ID: <580195.patch.85943e0f9944@nixpkgs.nixlore.dev>
-In-Reply-To: <580195@nixpkgs.nixlore.dev>
-References: <580195@nixpkgs.nixlore.dev>
+Message-ID: <580196.patch.3ea73137b3ad@nixpkgs.nixlore.dev>
+In-Reply-To: <580196@nixpkgs.nixlore.dev>
+References: <580196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580195/commits/85943e0f994485c971e70506a3f16fa86b3fd2d4
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580196/commits/3ea73137b3adbd161e8ade4e157fee539c8f2c49
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-Assisted-by: omp:openai-codex/gpt-6-luna
+Diff: https://github.com/strukturag/libheif/compare/v1.23.6...v1.23.7
+(cherry picked from commit 1f276247b3f694cd98342eff59f8ce5c66fe17e3)
 ---
- pkgs/by-name/ca/caido-desktop/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/li/libheif/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/caido-desktop/package.nix b/pkgs/by-name/ca/caido-desktop/package.nix
-index 3f3742728815..91c4ae80c617 100644
---- a/pkgs/by-name/ca/caido-desktop/package.nix
-+++ b/pkgs/by-name/ca/caido-desktop/package.nix
-@@ -50,9 +50,7 @@ let
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 592510d94101..89222dcb3e7b 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.23.6";
++  version = "1.23.7";
+ 
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-pZuVZWnk/gIvjZQ8G7k5HMMC3E4vGuLNID96KT7Qo7c=";
++    hash = "sha256-cC7a+xeEbWTw748+gYzpj0H9MGGgExXUndZrpFMoH40=";
    };
  
--  appimageContents = appimageTools.extract { inherit pname version src; };
--
--  linux = appimageTools.wrapType2 {
-+  linux = appimageTools.wrapType2 (finalAttrs: {
-     inherit
-       pname
-       version
-@@ -64,16 +62,16 @@ let
-     extraPkgs = pkgs: [ pkgs.libthai ];
- 
-     extraInstallCommands = ''
--      install -m 444 -D ${appimageContents}/caido.desktop \
-+      install -m 444 -D ${finalAttrs.contents}/caido.desktop \
-         -t $out/share/applications
-       substituteInPlace $out/share/applications/caido.desktop \
-         --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=caido-desktop %U"
--      cp -r ${appimageContents}/usr/share/icons $out/share
--      wrapProgram $out/bin/${pname} \
-+      cp -r ${finalAttrs.contents}/usr/share/icons $out/share
-+      wrapProgram $out/bin/${finalAttrs.pname} \
-         --set WEBKIT_DISABLE_COMPOSITING_MODE 1 \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-     '';
--  };
-+  });
- 
-   darwin = stdenv.mkDerivation {
-     inherit
-@@ -101,11 +99,10 @@ let
-       mkdir -p $out/Applications/Caido.app $out/bin
-       cp -R . $out/Applications/Caido.app/
-       makeWrapper $out/Applications/Caido.app/Contents/MacOS/Caido \
--        $out/bin/${pname}
-+        $out/bin/caido-desktop
-       runHook postInstall
-     '';
-   };
--
- in
- if stdenv.hostPlatform.isLinux then
-   linux
+   nativeBuildInputs = [
