@@ -1,23 +1,44 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
-Date: Wed, 28 Oct 2026 01:21:38 +0000
-Message-ID: <575985.rc4395982368@nixpkgs.nixlore.dev>
-In-Reply-To: <575985.rc4380844026@nixpkgs.nixlore.dev>
-References: <575985@nixpkgs.nixlore.dev> <575985.rc4380844026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rill: init at 0.7.0
+Date: Wed, 28 Oct 2026 04:29:56 +0000
+Message-ID: <575637.c6460691580@nixpkgs.nixlore.dev>
+In-Reply-To: <575637@nixpkgs.nixlore.dev>
+References: <575637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#discussion_r4395982368
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#issuecomment-6460691580
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter_webrtc/default.nix
-> @@ -21,10 +21,10 @@ let
->      let
->        info =
->          libwebrtc-info.${version} or (throw ''
-> -          Unsupported version of pub package 'flutter_webrtc': ${version}
-> +            Unsupported version of pub package 'flutter_webrtc': ${version}
+## :white_check_mark: `nixpkgs-review` result
 
-uh, maybe i messed up while threading the treefmt through the rebase? i'll rerun it when i update the pr next
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 575637`
+Commit: [`31baf6873fa1786bffb30990e992f197757e9689`](https://github.com/NixOS/nixpkgs/commit/31baf6873fa1786bffb30990e992f197757e9689) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31baf6873fa1786bffb30990e992f197757e9689..pull/575637/head))
+Merge: [`cb9ba0d94e33c77b38494d80eed2670e1f1b6029`](https://github.com/NixOS/nixpkgs/commit/cb9ba0d94e33c77b38494d80eed2670e1f1b6029)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/40632021915/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rill
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rill
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
