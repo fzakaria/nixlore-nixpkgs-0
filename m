@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bintools-wrapper: speed up the rpath search and resolve library directories as the kernel does
-Date: Wed, 28 Oct 2026 21:30:35 +0000
-Message-ID: <579802.c6481159589@nixpkgs.nixlore.dev>
-In-Reply-To: <579802@nixpkgs.nixlore.dev>
-References: <579802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.{dash-to-dock,unite}: remove rhoriguchi from maintainers
+Date: Wed, 28 Oct 2026 21:37:47 +0000
+Message-ID: <579799.c6481300260@nixpkgs.nixlore.dev>
+In-Reply-To: <579799@nixpkgs.nixlore.dev>
+References: <579799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579802#issuecomment-6481159589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579799#issuecomment-6481300260
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #580240
+Merge conflict should be resolved.
