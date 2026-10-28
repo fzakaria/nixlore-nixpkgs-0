@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: explicitly configure value of x11 support
-Date: Wed, 28 Oct 2026 18:08:21 +0000
-Message-ID: <575358.merged.1793210901@nixpkgs.nixlore.dev>
-In-Reply-To: <575358@nixpkgs.nixlore.dev>
-References: <575358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 3.0.17 -> 3.0.21
+Date: Wed, 28 Oct 2026 18:21:22 +0000
+Message-ID: <575242.merged.1793211682@nixpkgs.nixlore.dev>
+In-Reply-To: <575242@nixpkgs.nixlore.dev>
+References: <575242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575358
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 78974dfa41e56e838e76b0a28ecffb693166ef48.
+Merged into master as 1051c852d8ce618398067e1ba607b9c2826d188a.
