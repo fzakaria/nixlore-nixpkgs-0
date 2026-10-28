@@ -1,27 +1,21 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sizelint: 0.1.5 -> 0.1.6
-Date: Wed, 28 Oct 2026 07:08:55 +0000
-Message-ID: <579905.c6462959482@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 07:10:35 +0000
+Message-ID: <579905.r5679025380@nixpkgs.nixlore.dev>
 In-Reply-To: <579905@nixpkgs.nixlore.dev>
 References: <579905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579905#issuecomment-6462959482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579905#pullrequestreview-5679025380
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested manually. Works well.
 
-Command: `nixpkgs-review pr 579905`
-Commit: `d558581c0fcd51d37047da709eebac55612a326f`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sizelint
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
