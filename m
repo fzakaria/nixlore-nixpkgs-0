@@ -1,52 +1,176 @@
-From: "KubaZ2" <KubaZ2@users.noreply.github.com>
+From: "KubaZ2" <jazloty@o2.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roslyn-ls: Bundle roslyn-language-server with roslyn-ls
-Date: Wed, 28 Oct 2026 19:32:15 +0000
-Message-ID: <580209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roslyn-ls: add roslyn-language-server
+Date: Wed, 28 Oct 2026 19:32:16 +0000
+Message-ID: <580209.patch.ed8e2fa7debf@nixpkgs.nixlore.dev>
+In-Reply-To: <580209@nixpkgs.nixlore.dev>
+References: <580209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580209/commits/ed8e2fa7debf2779813a360cf355deca32f2c066
 X-GitHub-Login: KubaZ2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Roslyn has recently introduced [roslyn-language-server](https://github.com/dotnet/roslyn/tree/main/src/LanguageServer/roslyn-language-server):
-> This tool is a lightweight entry point that relays LSP traffic to the Roslyn language server. It bundles the `Microsoft.CodeAnalysis.LanguageServer` executable and launches it on demand.
-
-This PR adds it to the roslyn-ls package.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580209
-base-commit: 9a4e9184a201f4ee0b9c4a57b293c15980edfbb8
+ pkgs/by-name/ro/roslyn-ls/package.nix | 98 +++++++++++++++++----------
+ 1 file changed, 63 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
+index bf90bb01811d..5df8fd992190 100644
+--- a/pkgs/by-name/ro/roslyn-ls/package.nix
++++ b/pkgs/by-name/ro/roslyn-ls/package.nix
+@@ -33,7 +33,14 @@ let
+ 
+   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.targetPlatform.system;
+ 
+-  project = "Microsoft.CodeAnalysis.LanguageServer";
++  microsoftCodeAnalysisLanguageServer = "Microsoft.CodeAnalysis.LanguageServer";
++
++  roslynLanguageServer = "roslyn-language-server";
++
++  projects = [
++    microsoftCodeAnalysisLanguageServer
++    roslynLanguageServer
++  ];
+ in
+ buildDotnetModule (finalAttrs: {
+   inherit pname dotnet-sdk dotnet-runtime;
+@@ -50,7 +57,7 @@ buildDotnetModule (finalAttrs: {
+   # "roslyn" in here:
+   # https://github.com/dotnet/vscode-csharp/blob/main/package.json
+   version = "5.13.0-1.26513.11";
+-  projectFile = "src/LanguageServer/${project}/${project}.csproj";
++  projectFile = map (project: "src/LanguageServer/${project}/${project}.csproj") projects;
+   useDotnetFromEnv = true;
+   nugetDeps = ./deps.json;
+ 
+@@ -84,12 +91,14 @@ buildDotnetModule (finalAttrs: {
+     "-p:EnableRuntimePackDownload=false"
+   ];
+ 
+-  executables = [ project ];
++  executables = projects;
+ 
+   postInstall = ''
+-    # fake executable that we substitute in postFixup
+-    touch $out/lib/$pname/${project}
+-    chmod +x $out/lib/$pname/${project}
++    # fake executables that we substitute in postFixup
++    for project in ${toString projects}; do
++      touch $out/lib/$pname/$project
++      chmod +x $out/lib/$pname/$project
++    done
+   '';
+ 
+   # problem and solution:
+@@ -97,29 +106,37 @@ buildDotnetModule (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    env dotnet publish $dotnetProjectFiles \
+-        -p:ContinuousIntegrationBuild=true \
+-        -p:Deterministic=true \
+-        -p:InformationalVersion=$version \
+-        -p:PublishTrimmed=false \
+-        -p:OverwriteReadOnlyFiles=true \
+-        --configuration Release \
+-        --no-self-contained \
+-        --output "$out/lib/$pname" \
+-        --no-restore \
+-        --runtime ${rid} \
+-        ''${dotnetInstallFlags[@]}  \
+-        ''${dotnetFlags[@]}
++    for project in $dotnetProjectFiles; do
++      env dotnet publish $project \
++          -p:ContinuousIntegrationBuild=true \
++          -p:Deterministic=true \
++          -p:InformationalVersion=$version \
++          -p:PublishTrimmed=false \
++          -p:OverwriteReadOnlyFiles=true \
++          --configuration Release \
++          --no-self-contained \
++          --output "$out/lib/$pname" \
++          --no-restore \
++          --runtime ${rid} \
++          ''${dotnetInstallFlags[@]}  \
++          ''${dotnetFlags[@]}
++    done
+ 
+     runHook postInstall
+   '';
+ 
+-  # force dotnet-runtime to run the dll
+-  # but keep the wrapper created with useDotnetFromEnv to allow LS to work properly on codebases
+   postFixup = ''
+-    rm -f $out/lib/$pname/${project}
+-    substituteInPlace $out/bin/${project} \
+-      --replace-fail "$out/lib/$pname/${project}" "${lib.getExe dotnet-runtime}\" \"$out/lib/$pname/${project}.dll"
++    # force dotnet-runtime to run the dll
++    # but keep the wrapper created with useDotnetFromEnv to allow LS to work properly on codebases
++    for project in ${toString projects}; do
++      rm -f $out/lib/$pname/$project
++      substituteInPlace $out/bin/$project \
++        --replace-fail "$out/lib/$pname/$project" "${lib.getExe dotnet-runtime}\" \"$out/lib/$pname/$project.dll"
++    done
++
++    # roslyn-language-server requires Microsoft.CodeAnalysis.LanguageServer
++    # to be available in AppContext.BaseDirectory, which is $out/lib/$pname
++    ln -s $out/bin/${microsoftCodeAnalysisLanguageServer} $out/lib/$pname/${microsoftCodeAnalysisLanguageServer}
+   '';
+ 
+   passthru = {
+@@ -144,16 +161,20 @@ buildDotnetModule (finalAttrs: {
+                 set timeout 60
+                 set req "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"processId\":null,\"rootUri\":null,\"capabilities\":{}}}"
+ 
+-                set chan [open "|${finalAttrs.meta.mainProgram} --stdio --extensionLogDirectory log 2>@stderr" r+]
+-                fconfigure $chan -translation binary -buffering none
+-                spawn -open $chan
+-                match_max 100000
++                set programs { "${lib.join "\" \"" projects}" }
++
++                foreach program $programs {
++                  set chan [open "|$program --stdio --extensionLogDirectory log 2>@stderr" r+]
++                  fconfigure $chan -translation binary -buffering none
++                  spawn -open $chan
++                  match_max 100000
+ 
+-                send -- "Content-Length: [string length $req]\r\n\r\n$req"
+-                expect {
+-                  -ex {"id":1,"result"} { }
+-                  timeout { send_error "\ntimeout!\n"; exit 1 }
+-                  eof { send_error "\nserver exited!\n"; exit 1 }
++                  send -- "Content-Length: [string length $req]\r\n\r\n$req"
++                  expect {
++                    -ex {"id":1,"result"} { }
++                    timeout { send_error "\ntimeout!\n"; exit 1 }
++                    eof { send_error "\nserver exited!\n"; exit 1 }
++                  }
+                 }
+               EOF
+               touch $out
+@@ -166,7 +187,14 @@ buildDotnetModule (finalAttrs: {
+         with-net10-sdk = with-sdk dotnetCorePackages.sdk_10_0;
+         with-net11-sdk = with-sdk dotnetCorePackages.sdk_11_0;
+         no-sdk = with-sdk null;
+-        version = testers.testVersion { package = finalAttrs.finalPackage; };
++        version-microsoft-codeanalysis-languageserver = testers.testVersion {
++          package = finalAttrs.finalPackage;
++          command = "${microsoftCodeAnalysisLanguageServer} --version";
++        };
++        version-roslyn-language-server = testers.testVersion {
++          package = finalAttrs.finalPackage;
++          command = "${roslynLanguageServer} --stdio --version";
++        };
+       };
+     updateScript = ./update.sh;
+   };
+@@ -177,6 +205,6 @@ buildDotnetModule (finalAttrs: {
+     changelog = "https://github.com/dotnet/vscode-csharp/releases/tag/v${finalAttrs.vsVersion}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ konradmalik ];
+-    mainProgram = "Microsoft.CodeAnalysis.LanguageServer";
++    mainProgram = microsoftCodeAnalysisLanguageServer;
+   };
+ })
