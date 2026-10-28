@@ -1,42 +1,664 @@
-From: "icewithcola" <me@kagurach.uk>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whistle: 2.10.2 -> 2.10.13
-Date: Wed, 28 Oct 2026 04:45:01 +0000
-Message-ID: <579922.patch.b0e6466af464@nixpkgs.nixlore.dev>
-In-Reply-To: <579922@nixpkgs.nixlore.dev>
-References: <579922@nixpkgs.nixlore.dev>
+Subject: Tracking: Packages whose repository is archived
+Date: Wed, 28 Oct 2026 04:48:50 +0000
+Message-ID: <579923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579922/commits/b0e6466af464f30afe6da1f9a39dd0a94f87c10f
-X-GitHub-Login: icewithcola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579923
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whistle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+643 nixpkgs packages (624 repositories) fetch their source from a repository its owner has archived.
 
-diff --git a/pkgs/by-name/wh/whistle/package.nix b/pkgs/by-name/wh/whistle/package.nix
-index 55cdb6698a9b..3bd15aa851c8 100644
---- a/pkgs/by-name/wh/whistle/package.nix
-+++ b/pkgs/by-name/wh/whistle/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "whistle";
--  version = "2.10.2";
-+  version = "2.10.13";
- 
-   src = fetchFromGitHub {
-     owner = "avwo";
-     repo = "whistle";
-     rev = "v${version}";
--    hash = "sha256-Rql8aSUVZiKbLOZFpIN8GCadloeNcab84mrRJzopV6k=";
-+    hash = "sha256-k7GgOy/shHa/iyUn0QsyODuULdNAkFoCtAyO4HuSIrU=";
-   };
- 
--  npmDepsHash = "sha256-uY6a4suEPSwWtZTs4gutd38gwm+9Tef6LX+GPoqUQrA=";
-+  npmDepsHash = "sha256-wV4iOe9nXrJx+1tYF0zYF+VsnHdq0ZHiSsC6D9zhvvY=";
- 
-   dontNpmBuild = true;
- 
+Each may need a new upstream (a maintained fork), or to be marked unmaintained or removed.
+
+_If removing a non-leaf package, please pay attention to breaking changes restrictions, please mark as draft for now: #567567_
+
+- [ ] `_4d-minesweeper` 2.0: https://github.com/Alzager/4D-Minesweeper-Archived
+- [ ] `_7kaa` 2.15.6: https://github.com/the3dfxdude/7kaa
+- [ ] `aces-container` 1.0.2: https://github.com/aces-aswf/aces_container
+- [ ] `adapta-gtk-theme` 3.95.0.11: https://github.com/adapta-project/adapta-gtk-theme
+- [ ] `adapta-kde-theme` 20180828: https://github.com/PapirusDevelopmentTeam/adapta-kde
+- [ ] `adminerevo` 4.8.4: https://github.com/adminerevo/adminerevo
+- [ ] `adwaita-qt` 1.4.2: https://github.com/FedoraQt/adwaita-qt
+- [ ] `airsonic` 10.6.2: https://github.com/airsonic/airsonic
+- [ ] `aitrack` 0.6.5: https://github.com/mdk97/aitrack-linux
+- [ ] `alterware-launcher` 0.11.6: https://github.com/alterware/alterware-launcher
+- [ ] `apksigcopier` 1.1.1: https://github.com/obfusk/apksigcopier
+- [ ] `aptdec` 1.8.0: https://github.com/Xerbo/aptdec
+- [ ] `arashi` 25.10: https://github.com/0hStormy/Arashi
+- [ ] `atomic-operator` 0.8.5: https://github.com/swimlane/atomic-operator
+- [ ] `atomic-swap` 0.4.3: https://github.com/AthanorLabs/atomic-swap
+- [ ] `badvpn` 1.999.130: https://github.com/ambrop72/badvpn #480535
+- [ ] `balatro-mod-manager` 0.4.1: https://github.com/skyline69/balatro-mod-manager
+- [ ] `battery-toolkit` 1.8: https://github.com/mhaeuser/Battery-Toolkit
+- [x] `bazaar` 0.9.1: https://github.com/bazaar-org/bazaar #563589
+- [ ] `beam27Packages.rebar` 2.6.4: https://github.com/rebar/rebar
+- [ ] `biliup-rs` 0.2.4: https://github.com/biliup/biliup-rs #580073
+- [ ] `blackmagic` 2.0.0: https://github.com/blackmagic-debug/blackmagic
+- [ ] `bloomrpc` 1.5.3: https://github.com/uw-labs/bloomrpc → https://github.com/bloomrpc/bloomrpc
+- [x] `bluejay` 1.0.3: https://github.com/EbonJaeger/bluejay #580116
+- [ ] `bold` 0.2.0: https://github.com/kubkon/bold
+- [ ] `boolector` 3.2.4: https://github.com/boolector/boolector
+- [ ] `boot` 2.7.2: https://github.com/boot-clj/boot-bin
+- [ ] `bootiso` 4.2.0: https://github.com/jsamr/bootiso
+- [ ] `borealis-cursors` 2.0: https://github.com/alvatip/Borealis-cursors
+- [ ] `buildkite-test-collector-rust` 0.1.3: https://github.com/buildkite/test-collector-rust
+- [ ] `bukubrow` 5.4.0: https://github.com/SamHH/bukubrow-host
+- [ ] `bulwark-plugins.openpgp` 1.1.6: https://github.com/samuelmiller36/bulwark-gpg
+- [ ] `bunyan-rs` 0.1.9: https://github.com/LukeMathWalker/bunyan
+- [ ] `buttercup-desktop` 2.28.1: https://github.com/buttercup/buttercup-desktop
+- [ ] `cargo-espmonitor` 0.10.0: https://github.com/esp-rs/espmonitor
+- [ ] `cargo-shuttle` 0.57.3: https://github.com/shuttle-hq/shuttle
+- [ ] `cargo-watch` 8.5.3: https://github.com/watchexec/cargo-watch
+- [ ] `carto` 1.2.0: https://github.com/mapbox/carto
+- [ ] `cartridges` 2.12.1: https://github.com/kra-mo/cartridges
+- [ ] `cask-server` 0.6.0: https://github.com/Nitrux/cask-server
+- [ ] `castnow` 0.6.0: https://github.com/xat/castnow
+- [ ] `catppuccin-gtk` 1.0.3: https://github.com/catppuccin/gtk
+- [ ] `cfdyndns` 0.2.1: https://github.com/nrdxp/cfdyndns
+- [ ] `cfm` 0.6.6: https://github.com/sophec/cfm
+- [ ] `cgminer` 4.11.1: https://github.com/ckolivas/cgminer
+- [ ] `charliecloud` 0.38: https://github.com/hpc/charliecloud
+- [ ] `charm` 0.12.6: https://github.com/charmbracelet/charm
+- [ ] `chickenPackages_4.egg2nix` 0.5: https://github.com/the-kenny/egg2nix
+- [ ] `chrome-token-signing` 1.1.5: https://github.com/open-eid/chrome-token-signing
+- [ ] `cie-middleware-linux` 1.5.9: https://github.com/M0rf30/cie-middleware-linux
+- [ ] `clarity-city` 1.0.0: https://github.com/vmware-archive/clarity-city
+- [ ] `clipper2` 2.0.1: https://github.com/AngusJohnson/Clipper2
+- [ ] `cmrt` 1.0.6: https://github.com/intel/cmrt
+- [ ] `coc-stylelint` 1.2.0: https://github.com/neoclide/coc-stylelint
+- [ ] `codecov-cli` 11.2.8: https://github.com/getsentry/prevent-cli
+- [ ] `codeium` 2.12.5: https://github.com/Exafunction/codeium
+- [ ] `codux` 15.42.0: https://github.com/wixplosives/codux-versions
+- [ ] `cointop` 1.6.10: https://github.com/cointop-sh/cointop
+- [ ] `copilot-node-server` 1.41.0: https://github.com/jfcherng/copilot-node-server
+- [ ] `cpu-x` 5.4.0: https://github.com/TheTumultuousUnicornOfDarkness/CPU-X
+- [ ] `crd2pulumi` 1.6.2: https://github.com/pulumi/crd2pulumi
+- [ ] `cronutils` 1.10: https://github.com/google/cronutils
+- [ ] `crosspatch` 1.1.5: https://github.com/nockcs/CrossPatch
+- [ ] `csv2parquet` 0.6.1: https://github.com/domoritz/csv2parquet
+- [ ] `cuelsp` 0.3.4: https://github.com/dagger/cuelsp
+- [ ] `cuetsy` 0.1.11: https://github.com/grafana-cold-storage/cuetsy
+- [ ] `cvc4` 1.8: https://github.com/cvc4/cvc4-archived
+- [ ] `dapper` 0.6.0: https://github.com/rancher-archives/dapper
+- [ ] `datree` 1.9.19: https://github.com/datreeio/datree
+- [ ] `deadbeefPlugins.mpris2` 1.16: https://github.com/DeaDBeeF-Player/deadbeef-mpris2-plugin
+- [ ] `deps-fnl` 0.2.6: https://gitlab.com/andreyorst/deps.fnl
+- [ ] `detox` 3.0.1: https://github.com/dharple/detox
+- [ ] `digitalbitbox` 3.0.0: https://github.com/BitBoxSwiss/dbb-app
+- [ ] `dm-sans` 1.002: https://github.com/googlefonts/dm-fonts
+- [ ] `dnsname-cni` 1.3.1: https://github.com/containers/dnsname
+- [ ] `docker-compose-language-service` 0.2.0: https://github.com/microsoft/compose-language-service
+- [ ] `docker-ls` 0.5.1: https://github.com/mayflower/docker-ls
+- [ ] `docker-sbom` 0.7.0: https://github.com/docker/sbom-cli-plugin
+- [ ] `doge` 3.9.2: https://github.com/Olivia5k/doge
+- [ ] `emulsion-palette` 3.3.9: https://github.com/lainsce/emulsion
+- [ ] `enjarify` 1.0.3: https://github.com/google/enjarify
+- [ ] `evtest` 1.36: https://gitlab.freedesktop.org/libevdev/evtest
+- [ ] `exatorrent` 1.3.0: https://github.com/varbhat/exatorrent
+- [ ] `exercise-timer` 1.9.1: https://github.com/mfep/exercise-timer #580170
+- [ ] `experienced-pixel-dungeon` 2.19: https://github.com/TrashboxBobylev/Experienced-Pixel-Dungeon-Redone
+- [ ] `faba-icon-theme` 4.3: https://github.com/snwh/faba-icon-theme
+- [ ] `facedetect` 0.1: https://github.com/wavexx/facedetect
+- [ ] `fasttrackml` 0.6.0: https://github.com/G-Research/fasttrackml
+- [ ] `fetch-scm` 0.1.6: https://github.com/KikyTokamuro/fetch.scm
+- [ ] `fff` 2.2: https://github.com/dylanaraps/fff
+- [ ] `filebrowser` 2.63.23: https://github.com/filebrowser/filebrowser
+- [ ] `fingerprintx` 1.1.19: https://github.com/praetorian-inc/fingerprintx
+- [ ] `fishPlugins.github-copilot-cli-fish` 0.1.33.1: https://github.com/z11i/github-copilot-cli.fish
+- [ ] `fjo` 0.3.5: https://codeberg.org/VoiDD/fjo
+- [ ] `flottbot` 0.15.1: https://github.com/target/flottbot
+- [ ] `font-config-info` 1.0.0: https://github.com/derat/font-config-info
+- [ ] `fork-cleaner` 2.4.0: https://github.com/caarlos0/fork-cleaner
+- [ ] `freeze` 1.3: https://github.com/optiv/Freeze
+- [ ] `fsharp` 4.0.1.1: https://github.com/fsharp/fsharp
+- [ ] `fuse-archive` 1.24: https://github.com/google/fuse-archive
+- [ ] `fusee-interfacee-tk` 1.0.1: https://github.com/nh-server/fusee-interfacee-tk
+- [ ] `gandom-fonts` 0.8: https://github.com/rastikerdar/gandom-font
+- [ ] `gato` 1.6: https://github.com/praetorian-inc/gato
+- [ ] `gdrive` 2.1.1: https://github.com/prasmussen/gdrive
+- [ ] `geoip` 1.6.12: https://github.com/maxmind/geoip-api-c
+- [ ] `geoipWithDatabase` 1.6.12: https://github.com/maxmind/geoip-api-c
+- [ ] `gerrit-queue` 0.0.1: https://github.com/flokli/gerrit-queue
+- [ ] `gfxtablet` 1.4: https://github.com/rfc2822/GfxTablet
+- [ ] `gh-classroom` 0.1.17: https://github.com/github/gh-classroom
+- [ ] `ghbackup` 1.13.0: https://github.com/qvl/ghbackup
+- [ ] `gif-for-cli` 1.1.2: https://github.com/google/gif-for-cli
+- [ ] `git-bug-migration` 0.3.4: https://github.com/git-bug/git-bug-migration
+- [ ] `git-chglog` 0.15.4: https://github.com/git-chglog/git-chglog
+- [ ] `git-dive` 0.1.6: https://github.com/gitext-rs/git-dive
+- [ ] `git-octopus` 1.4: https://github.com/lesfurets/git-octopus
+- [ ] `git-releaser` 0.1.7: https://github.com/git-releaser/git-releaser
+- [ ] `git-test` 1.0.4: https://github.com/spotify/git-test
+- [ ] `gitflow` 1.12.3: https://github.com/petervanderdoes/gitflow-avh
+- [ ] `gitls` 1.0.4: https://github.com/hahwul/gitls
+- [ ] `glasskube` 0.26.1: https://github.com/glasskube/glasskube
+- [ ] `glog` 0.7.1: https://github.com/google/glog
+- [ ] `glslls` 0.5.0: https://github.com/svenstaro/glsl-language-server
+- [ ] `gmap` 0.4.0: https://github.com/marawny/gmap → https://github.com/pimarawan/gmap
+- [ ] `gnss-share` 0.8.1: https://gitlab.com/postmarketOS/gnss-share
+- [ ] `go-exploitdb` 0.7.2: https://github.com/vulsio/go-exploitdb
+- [ ] `go-import-lint` 1.2.0: https://github.com/hedhyw/go-import-lint
+- [ ] `gocode-gomod` 1.0.0: https://github.com/stamblerre/gocode
+- [ ] `goflow` 3.5.0: https://github.com/cloudflare/goflow
+- [ ] `gokart` 0.5.1: https://github.com/praetorian-inc/gokart
+- [ ] `google-compute-engine` 20190124: https://github.com/GoogleCloudPlatform/compute-image-packages
+- [ ] `goose-lang` 0.9.2: https://github.com/goose-lang/goose
+- [ ] `gopacked` 0.4.1: https://github.com/tulir/gopacked
+- [ ] `gopher64-netplay-server` 1.0.39: https://github.com/gopher64/gopher64-netplay-server
+- [ ] `gopro` 1.0: https://github.com/KonradIT/gopro-linux
+- [ ] `gortr` 0.15.0: https://github.com/cloudflare/gortr
+- [ ] `gox` 1.0.1: https://github.com/mitchellh/gox
+- [ ] `gptscript` 0.9.9: https://github.com/gptscript-ai/gptscript
+- [ ] `graylogPlugins.auth_sso` 3.3.0: https://github.com/Graylog2/graylog-plugin-auth-sso
+- [ ] `graylogPlugins.pagerduty` 2.0.0: https://github.com/graylog-labs/graylog-plugin-pagerduty
+- [ ] `gridtracker` 1.24.0922: https://gitlab.com/gridtracker.org/gridtracker
+- [ ] `grizzly` 0.7.1: https://github.com/grafana-cold-storage/grizzly
+- [ ] `gruut` 2.4.0: https://github.com/rhasspy/gruut
+- [ ] `gruut-ipa` 0.13.0: https://github.com/rhasspy/gruut-ipa
+- [ ] `gsctl` 1.1.6: https://github.com/giantswarm/gsctl
+- [ ] `gsd` 3.0.0: https://github.com/gsd-build/gsd-2
+- [ ] `guetzli` 1.0.1: https://github.com/google/guetzli
+- [ ] `guile-git` 0.10.0: https://gitlab.com/guile-git/guile-git
+- [ ] `gwe` 0.15.9: https://gitlab.com/leinardi/gwe
+- [ ] `halfempty` 0.40: https://github.com/googleprojectzero/halfempty
+- [ ] `happy-coder` 0.11.2: https://github.com/slopus/happy-cli
+- [ ] `hashi-ui` 1.3.8: https://github.com/jippi/hashi-ui
+- [ ] `helm` 0.9.0: https://github.com/mtytel/helm
+- [ ] `hiredis-vip` 0.3.0: https://github.com/vipshop/hiredis-vip
+- [ ] `home-assistant-custom-components.awtrix` 0.3.21: https://github.com/10der/homeassistant-custom_components-awtrix
+- [ ] `home-assistant-custom-components.climate_group` 1.0.8: https://github.com/bjrnptrsn/climate_group
+- [ ] `home-assistant-custom-components.volvo_cars` 1.5.7: https://github.com/thomasddn/ha-volvo-cars
+- [ ] `honeyvent` 1.1.3: https://github.com/honeycombio/honeyvent
+- [ ] `http-parser` 2.9.4: https://github.com/nodejs/http-parser
+- [ ] `humblebundle-downloader` 0.4.3: https://github.com/xtream1101/humblebundle-downloader
+- [ ] `hydra-ant-logger` 2010.2: https://github.com/NixOS/hydra-ant-logger
+- [ ] `hydroxide` 0.2.32: https://github.com/emersion/hydroxide
+- [ ] `hyp2mat` 0.0.18: https://github.com/koendv/hyp2mat
+- [ ] `hyprkeys` 1.0.3: https://github.com/hyprland-community/Hyprkeys
+- [ ] `hyprland-qtutils` 0.1.5: https://github.com/hyprwm/hyprland-qtutils
+- [ ] `hyprls` 0.14.0: https://github.com/hyprland-community/hyprls
+- [ ] `i3blocks-gaps` 1.4: https://github.com/Airblader/i3blocks-gaps
+- [ ] `ideogram` 1.3.3: https://github.com/cassidyjames/ideogram
+- [ ] `imgur-screenshot` 2.0.0: https://github.com/jomo/imgur-screenshot
+- [ ] `inadyn` 2.13.0: https://github.com/troglobit/inadyn
+- [ ] `input-leap` 3.0.3: https://github.com/input-leap/input-leap
+- [ ] `intel-media-sdk` 23.2.2: https://github.com/Intel-Media-SDK/MediaSDK
+- [ ] `ipget` 0.13.2: https://github.com/ipfs/ipget
+- [ ] `irccloud` 0.16.0: https://github.com/irccloud/irccloud-desktop
+- [ ] `javascript-typescript-langserver` 2.11.3: https://github.com/sourcegraph/javascript-typescript-langserver
+- [ ] `jiq` 0.7.2: https://github.com/fiatjaf/jiq
+- [ ] `journalist` 1.0.1: https://github.com/mrusme/journalist
+- [ ] `json2hcl` 0.2.0: https://github.com/kvz/json2hcl
+- [ ] `jsonfmt` 0.5.2: https://github.com/caarlos0/jsonfmt
+- [ ] `jxscout` 0.9.5: https://github.com/francisconeves97/jxscout
+- [ ] `karla` 2.004: https://github.com/googlefonts/karla
+- [ ] `kbdlight` 1.3: https://github.com/WhyNotHugo/kbdlight
+- [ ] `kbs2` 0.7.3: https://github.com/woodruffw/kbs2
+- [ ] `kbst` 0.2.1: https://github.com/kbst/kbst
+- [ ] `kdePackages.qodeassist-plugin` 0.9.11: https://github.com/Palm1r/QodeAssist
+- [ ] `khronos` 4.0.1: https://github.com/lainsce/khronos
+- [ ] `kittycad-kcl-lsp` 0.1.71: https://github.com/KittyCAD/kcl-lsp
+- [ ] `klipper-estimator` 3.7.3: https://github.com/Annex-Engineering/klipper_estimator
+- [ ] `ksh` 2020.0.0: https://github.com/att/ast
+- [ ] `ktls-utils` 1.3.0: https://github.com/oracle/ktls-utils
+- [ ] `kubeaudit` 0.22.2: https://github.com/Shopify/kubeaudit
+- [ ] `kubeclarity` 2.23.3: https://github.com/openclarity/kubeclarity
+- [ ] `kuzu` 0.11.3: https://github.com/kuzudb/kuzu
+- [ ] `labelImg` 1.8.6: https://github.com/HumanSignal/labelImg
+- [ ] `lambdock` 0.6.7: https://codeberg.org/jjba23/lambdock
+- [ ] `levant` 0.4.0: https://github.com/hashicorp/levant
+- [ ] `lexido` 1.4.3: https://github.com/micr0-dev/lexido
+- [ ] `libbase58` 0.1.4: https://github.com/bitcoin/libbase58
+- [ ] `libevdevc` 2.0.1: https://github.com/hugegreenbug/libevdevc
+- [ ] `libgdstk` 1.0.0: https://github.com/heitzmann/gdstk
+- [ ] `libnick` 2025.10.0: https://github.com/NickvisionApps/libnick
+- [ ] `libnss-mysql` 1.7.2: https://github.com/saknopper/libnss-mysql
+- [ ] `libprom` 0.1.1: https://github.com/digitalocean/prometheus-client-c
+- [ ] `librem` 2.12.0: https://github.com/baresip/rem
+- [ ] `libsass` 3.6.6: https://github.com/sass/libsass
+- [ ] `libsForQt5.qjson` 0.9.0: https://github.com/flavio/qjson
+- [ ] `libsForQt5.qtmpris` 1.0.6: https://github.com/sailfishos/qtmpris
+- [ ] `libsignal-protocol-c` 2.3.3: https://github.com/signalapp/libsignal-protocol-c
+- [ ] `libsixel` 1.10.5: https://github.com/libsixel/libsixel
+- [ ] `linuxKernel.packages.linux_6_1.isgx` 2.14: https://github.com/intel/linux-sgx-driver
+- [ ] `linuxPackages.isgx` 2.14: https://github.com/intel/linux-sgx-driver
+- [ ] `localstack` 4.13.0: https://github.com/localstack/localstack
+- [ ] `lock` 1.9.3: https://github.com/konstantintutsch/Lock
+- [ ] `longview` 1.1.5: https://github.com/linode/longview
+- [ ] `ltex-ls` 16.0.0: https://github.com/valentjn/ltex-ls #580126
+- [ ] `luneta` 0.7.4: https://github.com/fbeline/luneta
+- [ ] `lxgw-fusionkai` 24.134: https://github.com/lxgw/FusionKai
+- [ ] `lxqt.compton-conf` 0.16.0: https://github.com/lxqt/compton-conf
+- [ ] `lyrebird` 1.2.0: https://github.com/lyrebird-voice-changer/lyrebird
+- [ ] `maestral` 1.9.6: https://github.com/SamSchott/maestral
+- [ ] `maestral-gui` 1.9.5: https://github.com/SamSchott/maestral-qt
+- [ ] `magnetic-catppuccin-gtk` 1.0.1: https://github.com/Fausto-Korpsvart/Catppuccin-GTK-Theme
+- [ ] `major-mono-display` 2.000: https://github.com/googlefonts/majormono
+- [ ] `mangal` 4.0.6: https://github.com/metafates/mangal
+- [ ] `marathonctl` 0.0.7: https://github.com/shoenig/marathonctl
+- [ ] `marl` 1.0.0: https://github.com/google/marl
+- [ ] `matrix-synapse-plugins.matrix-http-rendezvous-synapse` 0.1.12: https://github.com/matrix-org/rust-http-rendezvous-server
+- [ ] `mbutil` 0.3.0: https://github.com/mapbox/mbutil
+- [ ] `mdserve` 1.1.0: https://github.com/jfernandez/mdserve
+- [ ] `mesonlsp` 5.0.4: https://github.com/JCWasmx86/mesonlsp
+- [ ] `metal-cli` 0.26.1: https://github.com/equinix/metal-cli
+- [ ] `minesweep-rs` 6.0.54: https://github.com/cpcloud/minesweep-rs
+- [ ] `mistral-inference` 1.6.0: https://github.com/mistralai/mistral-inference
+- [ ] `mkjson` 0.4.0: https://github.com/mfussenegger/mkjson
+- [ ] `modern-cpp-kafka` 2023.03.07: https://github.com/morganstanley/modern-cpp-kafka
+- [ ] `mods` 1.8.1: https://github.com/charmbracelet/mods
+- [ ] `monophony` 4.4.6: https://gitlab.com/zehkira/monophony
+- [ ] `mopidy-musicbox-webclient` 3.1.0: https://github.com/pimusicbox/mopidy-musicbox-webclient
+- [ ] `mopidyPackages.mopidy-musicbox-webclient` 3.1.0: https://github.com/pimusicbox/mopidy-musicbox-webclient
+- [ ] `mount-zip` 1.16: https://github.com/google/mount-zip
+- [ ] `mpvScripts.mpv-discord` 1.6.1: https://github.com/tnychn/mpv-discord
+- [ ] `msgpuck` 2.0: https://github.com/rtsisyk/msgpuck
+- [ ] `msgraph-cli` 1.9.0: https://github.com/microsoftgraph/msgraph-cli
+- [ ] `multilockscreen` 1.2.0: https://github.com/jeffmhubbard/multilockscreen
+- [ ] `nagiosPlugins.check_openvpn` 0.0.1: https://github.com/liquidat/nagios-icinga-openvpn
+- [ ] `nagiosPlugins.check_wmi_plus` 1.65: https://github.com/speartail/checkwmiplus
+- [ ] `nahid-fonts` 0.3.0: https://github.com/rastikerdar/nahid-font
+- [ ] `nexusmods-app` 0.21.1: https://github.com/Nexus-Mods/NexusMods.App
+- [ ] `nexusmods-app-unfree` 0.21.1: https://github.com/Nexus-Mods/NexusMods.App
+- [ ] `niff` 0.1: https://github.com/FRidh/niff
+- [ ] `ninjas2` 0.2.0: https://github.com/clearly-broken-software/ninjas2
+- [ ] `niriswitcher` 0.7.1: https://github.com/isaksamsten/niriswitcher
+- [ ] `nixos-generators` 1.8.0: https://github.com/nix-community/nixos-generators
+- [ ] `nixpkgs-fmt` 1.3.0: https://github.com/nix-community/nixpkgs-fmt
+- [ ] `noseyparker` 0.24.0: https://github.com/praetorian-inc/noseyparker
+- [ ] `notejot` 3.5.1: https://github.com/lainsce/notejot
+- [ ] `noto-fonts-emoji-blob-bin` 15.0: https://github.com/C1710/blobmoji
+- [ ] `nvdtools` 0.1.5: https://github.com/facebookincubator/nvdtools
+- [ ] `nvidiaCtkPackages.nvidia-docker-unwrapped` 2.5.0: https://github.com/NVIDIA/nvidia-docker
+- [ ] `ocamlPackages.bigstring` 0.3: https://github.com/c-cube/ocaml-bigstring
+- [ ] `ocamlPackages.bytestring` 0.0.8: https://github.com/riot-ml/riot → https://github.com/leostera/riot-lib
+- [ ] `ocamlPackages.colors` 0.0.1: https://github.com/leostera/colors → https://github.com/ocaml-tui/colors
+- [ ] `ocamlPackages.config` 0.0.3: https://github.com/ocaml-sys/config.ml
+- [ ] `ocamlPackages.data-encoding` 1.0.1: https://gitlab.com/nomadic-labs/data-encoding
+- [ ] `ocamlPackages.dtoa` 0.3.3: https://github.com/flowtype/ocaml-dtoa → https://github.com/flow/ocaml-dtoa
+- [ ] `ocamlPackages.dtools` 0.4.6: https://github.com/savonet/ocaml-dtools
+- [ ] `ocamlPackages.duppy` 0.9.5: https://github.com/savonet/ocaml-duppy
+- [ ] `ocamlPackages.dypgen` 0.2: https://github.com/grain-lang/dypgen
+- [ ] `ocamlPackages.gluon` 0.0.9: https://github.com/riot-ml/gluon
+- [ ] `ocamlPackages.hkdf` 2.0.0: https://github.com/hannesm/ocaml-hkdf
+- [ ] `ocamlPackages.janeStreet.ppx_python` 0.17.0: https://github.com/janestreet/ppx_python
+- [ ] `ocamlPackages.json-data-encoding` 1.0.1: https://gitlab.com/nomadic-labs/data-encoding
+- [ ] `ocamlPackages.json-data-encoding-bson` 1.0.1: https://gitlab.com/nomadic-labs/data-encoding
+- [ ] `ocamlPackages.kqueue` 0.4.0: https://github.com/anuragsoni/kqueue-ml
+- [ ] `ocamlPackages.lastfm` 0.3.4: https://github.com/savonet/ocaml-lastfm
+- [ ] `ocamlPackages.libc` 0.0.1: https://github.com/ocaml-sys/libc.ml
+- [ ] `ocamlPackages.mirage-console` 5.1.0: https://github.com/mirage/mirage-console
+- [ ] `ocamlPackages.mirage-device` 2.0.0: https://github.com/mirage/mirage-device
+- [ ] `ocamlPackages.mirage-profile` 0.9.1: https://github.com/mirage/mirage-profile
+- [ ] `ocamlPackages.mirage-protocols` 8.0.0: https://github.com/mirage/mirage-protocols
+- [ ] `ocamlPackages.mirage-random` 3.0.0: https://github.com/mirage/mirage-random
+- [ ] `ocamlPackages.mirage-random-test` 0.1.0: https://github.com/mirage/mirage-random-test
+- [ ] `ocamlPackages.ocaml-protoc-plugin` 4.5.0: https://github.com/issuu/ocaml-protoc-plugin → https://github.com/IssuuArchive/ocaml-protoc-plugin
+- [ ] `ocamlPackages.parse-argv` 0.2.0: https://github.com/mirage/parse-argv
+- [ ] `ocamlPackages.ppx_derivers` 1.2.1: https://github.com/diml/ppx_derivers → https://github.com/ocaml-ppx/ppx_derivers
+- [ ] `ocamlPackages.ppx_gen_rec` 2.0.0: https://github.com/flowtype/ocaml-ppx_gen_rec → https://github.com/flow/ocaml-ppx_gen_rec
+- [ ] `ocamlPackages.ppx_monad` 0.2.0: https://github.com/niols/ppx_monad
+- [ ] `ocamlPackages.taglib` 0.3.10: https://github.com/savonet/ocaml-taglib
+- [ ] `ocamlPackages.tty` 0.0.2: https://github.com/leostera/tty → https://github.com/ocaml-tui/tty
+- [ ] `ocamlPackages.vlq` 0.2.1: https://github.com/flowtype/ocaml-vlq → https://github.com/flow/ocaml-vlq
+- [ ] `ocamlPackages.wtf8` 1.0.2: https://github.com/flowtype/ocaml-wtf8 → https://github.com/flow/ocaml-wtf8
+- [ ] `ocamlPackages.xmlplaylist` 0.1.5: https://github.com/savonet/ocaml-xmlplaylist
+- [ ] `ocamlPackages.zmq` 5.3.0: https://github.com/issuu/ocaml-zmq → https://github.com/IssuuArchive/ocaml-zmq
+- [ ] `ocamlPackages.zmq-lwt` 5.3.0: https://github.com/issuu/ocaml-zmq → https://github.com/IssuuArchive/ocaml-zmq
+- [ ] `ocamlPackages_latest.dypgen` 0.2: https://github.com/grain-lang/dypgen
+- [ ] `odo` 3.16.1: https://github.com/redhat-developer/odo
+- [ ] `offensive-azure` 0.4.10: https://github.com/blacklanternsecurity/offensive-azure
+- [ ] `oldsindhi` 1.0: https://github.com/MihailJP/oldsindhi
+- [ ] `oniguruma` 6.9.10: https://github.com/kkos/oniguruma
+- [ ] `onmetal-image` 0.1.1: https://github.com/onmetal/onmetal-image
+- [ ] `open-dyslexic` 0.91.12: https://github.com/antijingoist/opendyslexic
+- [ ] `openrussian-cli` 1.0.0: https://github.com/rhaberkorn/openrussian-cli
+- [ ] `openscreen` 1.4.0: https://github.com/siddharthvaddem/openscreen
+- [ ] `orbvis` 0.3.4: https://github.com/wojciech-graj/orbvis
+- [ ] `org-stats` 1.12.2: https://github.com/caarlos0/org-stats
+- [ ] `osc-cli` 1.11.0: https://github.com/outscale/osc-cli
+- [x] `oscclip` 0.4.1: https://github.com/rumpelsepp/oscclip upstream cut a new release
+- [ ] `oshka` 0.4.1: https://github.com/k1LoW/oshka
+- [ ] `ostinato` 1.3.0: https://github.com/pstavirs/ostinato
+- [ ] `ostree-rs-ext` 0.10.6: https://github.com/ostreedev/ostree-rs-ext
+- [ ] `oswald` 4.103: https://github.com/googlefonts/OswaldFont
+- [ ] `otfcc` 0.10.4: https://github.com/caryll/otfcc
+- [ ] `outguess` 0.4: https://github.com/resurrecting-open-source-projects/outguess
+- [ ] `p910nd` 0.97: https://github.com/kenyapcomau/p910nd
+- [ ] `packet-sd` 0.0.3: https://github.com/packethost/prometheus-packet-sd
+- [ ] `pantalaimon` 0.10.6: https://github.com/matrix-org/pantalaimon
+- [ ] `pantheon.elementary-print-shim` 0.1.3: https://github.com/elementary/print
+- [ ] `pantheon.pantheon-agent-geoclue2` 1.0.6: https://github.com/elementary/pantheon-agent-geoclue2
+- [ ] `pantheon.wingpanel-indicator-a11y` 1.0.2: https://github.com/elementary/wingpanel-indicator-a11y
+- [ ] `papirus-nord` 3.2.0: https://github.com/adapta-projects/papirus-nord
+- [ ] `parastoo-fonts` 2.0.1: https://github.com/rastikerdar/parastoo-font
+- [ ] `parse-cli-bin` 3.0.5: https://github.com/ParsePlatform/parse-cli → https://github.com/parse-community/parse-cli
+- [ ] `passExtensions.pass-checkup` 0.2.2: https://github.com/etu/pass-checkup
+- [ ] `pc-ble-driver` 4.1.4: https://github.com/NordicSemiconductor/pc-ble-driver
+- [ ] `pdftitle` 0.20: https://github.com/metebalci/pdftitle
+- [ ] `peek` 1.5.1: https://github.com/phw/peek
+- [ ] `pekwm` 0.3.2: https://github.com/pekwm/pekwm
+- [ ] `periphery` 3.8.0: https://github.com/peripheryapp/periphery
+- [ ] `php83Extensions.couchbase` 3.2.2: https://github.com/couchbase/php-couchbase
+- [ ] `physlock` 13: https://github.com/xyb3rt/physlock
+- [ ] `pianobar` 2024.12.21: https://github.com/PromyLOPh/pianobar
+- [ ] `picocrypt` 1.49: https://github.com/Picocrypt/Picocrypt
+- [ ] `picocrypt-cli` 1.49: https://github.com/Picocrypt/CLI
+- [ ] `pinentry-dmenu` 0.2.2: https://github.com/ritze/pinentry-dmenu
+- [ ] `piper-phonemize` 2023.11.14-4: https://github.com/rhasspy/piper-phonemize
+- [ ] `piston-cli` 1.5.0: https://github.com/Shivansh-007/piston-cli
+- [ ] `pkger` 0.17.1: https://github.com/markbates/pkger
+- [ ] `platformsh` 5.9.0: https://github.com/platformsh/cli
+- [ ] `pocketbase` 0.39.11: https://github.com/pocketbase/pocketbase
+- [ ] `podman-bootc` 0.1.2: https://github.com/bootc-dev/podman-bootc
+- [ ] `postgresql14Packages.h3-pg` 4.2.3: https://github.com/zachasme/h3-pg
+- [ ] `prometheus-domain-exporter` 1.25.0: https://github.com/caarlos0/domain_exporter
+- [ ] `prometheus-haproxy-exporter` 0.15.0: https://github.com/prometheus/haproxy_exporter
+- [ ] `prometheus-libvirt-exporter` 2.3.3: https://github.com/Tinkoff/libvirt-exporter
+- [ ] `prometheus-rabbitmq-exporter` 1.0.0: https://github.com/kbudde/rabbitmq_exporter
+- [ ] `prometheus-rtl_433-exporter` 0.1: https://github.com/mhansen/rtl_433_prometheus
+- [ ] `promql-cli` 0.3.0: https://github.com/nalbury/promql-cli
+- [ ] `promscale` 0.17.0: https://github.com/timescale/promscale
+- [ ] `protoc-gen-validate` 1.3.3: https://github.com/bufbuild/protoc-gen-validate
+- [ ] `pulumi-esc` 0.26.0: https://github.com/pulumi/esc
+- [ ] `pw-volume` 0.5.0: https://github.com/smasher164/pw-volume
+- [ ] `python-matter-server` 8.1.2: https://github.com/matter-js/python-matter-server
+- [ ] `python313Packages.acunetix` 0.0.7: https://github.com/hikariatama/acunetix
+- [ ] `python313Packages.adal` 1.2.7: https://github.com/AzureAD/azure-activedirectory-library-for-python
+- [ ] `python313Packages.aioazuredevops` 2.2.2: https://github.com/timmo001/aioazuredevops
+- [ ] `python313Packages.aiohwenergy` 0.8.0: https://github.com/DCSBL/aiohwenergy
+- [ ] `python313Packages.aiooncue` 0.3.9: https://github.com/bdraco/aiooncue
+- [ ] `python313Packages.algebraic-data-types` 0.2.1: https://github.com/jspahrsummers/adt
+- [ ] `python313Packages.amarna` 0.1.5: https://github.com/crytic/amarna
+- [ ] `python313Packages.apksigcopier` 1.1.1: https://github.com/obfusk/apksigcopier
+- [ ] `python313Packages.apksigtool` 0.1.0: https://github.com/obfusk/apksigtool
+- [ ] `python313Packages.astropy-helpers` 4.0.1: https://github.com/astropy/astropy-helpers
+- [ ] `python313Packages.async-timeout` 5.0.1: https://github.com/aio-libs/async-timeout → https://github.com/aio-libs-abandoned/async-timeout
+- [ ] `python313Packages.asyncserial` 1.0: https://github.com/m-labs/asyncserial
+- [ ] `python313Packages.atc-ble` 0.1.0: https://github.com/Bluetooth-Devices/atc-ble
+- [ ] `python313Packages.attrs-strict` 1.0.1: https://github.com/bloomberg/attrs-strict
+- [ ] `python313Packages.awsipranges` 0.3.3: https://github.com/aws-samples/awsipranges
+- [ ] `python313Packages.backoff` 2.2.1: https://github.com/litl/backoff
+- [ ] `python313Packages.bleach` 6.4.0: https://github.com/mozilla/bleach
+- [ ] `python313Packages.canals` 0.11.0: https://github.com/deepset-ai/canals
+- [ ] `python313Packages.cemm` 0.5.1: https://github.com/klaasnicolaas/python-cemm
+- [ ] `python313Packages.cfn-flip` 1.3.0: https://github.com/awslabs/aws-cfn-template-flip
+- [ ] `python313Packages.cli-ui` 0.19.0: https://github.com/your-tools/python-cli-ui
+- [ ] `python313Packages.cmsdials` 1.5.0: https://github.com/cms-DQM/dials-py
+- [ ] `python313Packages.collidoscope` 0.6.5: https://github.com/googlefonts/collidoscope
+- [ ] `python313Packages.commonmark` 0.9.2: https://github.com/readthedocs/commonmark.py
+- [ ] `python313Packages.coreapi` 2.3.3: https://github.com/core-api/python-client
+- [ ] `python313Packages.coreschema` 0.0.4: https://github.com/core-api/python-coreschema
+- [ ] `python313Packages.databases` 0.9.0: https://github.com/encode/databases
+- [ ] `python313Packages.dbt-bigquery` 1.9.1: https://github.com/dbt-labs/dbt-bigquery
+- [ ] `python313Packages.dbt-postgres` 1.9.0: https://github.com/dbt-labs/dbt-postgres
+- [ ] `python313Packages.dbt-redshift` 1.9.0: https://github.com/dbt-labs/dbt-redshift
+- [ ] `python313Packages.diskcache-stubs` 5.6.3.6: https://github.com/phi-friday/diskcache-stubs
+- [ ] `python313Packages.dissect-esedb` 3.18: https://github.com/fox-it/dissect.esedb
+- [ ] `python313Packages.dissect-sql` 3.13: https://github.com/fox-it/dissect.sql
+- [ ] `python313Packages.dj-static` 0.0.6: https://github.com/heroku-python/dj-static
+- [ ] `python313Packages.django-celery-email` 3.0.0: https://github.com/pmclanahan/django-celery-email
+- [ ] `python313Packages.django-money` 3.6.1: https://github.com/django-money/django-money
+- [ ] `python313Packages.django-stdimage` 6.0.2: https://github.com/codingjoe/django-stdimage
+- [ ] `python313Packages.dufte` 0.2.29: https://github.com/nschloe/dufte
+- [ ] `python313Packages.editdistance` 0.8.1: https://github.com/roy-ht/editdistance
+- [ ] `python313Packages.espeak-phonemizer` 1.3.1: https://github.com/rhasspy/espeak-phonemizer
+- [ ] `python313Packages.everett` 3.5.0: https://github.com/willkg/everett
+- [ ] `python313Packages.fairseq` 0.12.3: https://github.com/pytorch/fairseq → https://github.com/facebookresearch/fairseq
+- [ ] `python313Packages.fake-useragent` 2.2.0: https://github.com/fake-useragent/fake-useragent
+- [ ] `python313Packages.fastmri` 0.3.0: https://github.com/facebookresearch/fastMRI
+- [ ] `python313Packages.fastpbkdf2` 0.2: https://github.com/Ayrx/python-fastpbkdf2
+- [ ] `python313Packages.flickrapi` 2.4: https://github.com/sybrenstuvel/flickrapi
+- [ ] `python313Packages.flipr-api` 1.6.1: https://github.com/cnico/flipr-api
+- [ ] `python313Packages.flowlogs-reader` 5.0.1: https://github.com/obsrvbl/flowlogs-reader → https://github.com/obsrvbl-oss/flowlogs-reader
+- [ ] `python313Packages.fortiosapi` 1.0.5: https://github.com/fortinet-solutions-cse/fortiosapi
+- [ ] `python313Packages.gdstk` 1.0.0: https://github.com/heitzmann/gdstk
+- [ ] `python313Packages.gekitchen` 0.2.19: https://github.com/ajmarks/gekitchen
+- [ ] `python313Packages.georss-tfs-incidents-client` 0.4: https://github.com/exxamalte/python-georss-tfs-incidents-client
+- [ ] `python313Packages.google-api-core` 2.29.0: https://github.com/googleapis/python-api-core
+- [ ] `python313Packages.google-auth-httplib2` 0.3.0: https://github.com/googleapis/google-auth-library-python-httplib2
+- [ ] `python313Packages.google-cloud-bigtable` 2.35.0: https://github.com/googleapis/python-bigtable
+- [ ] `python313Packages.google-cloud-core` 2.5.0: https://github.com/googleapis/python-cloud-core
+- [ ] `python313Packages.google-cloud-error-reporting` 1.14.0: https://github.com/googleapis/python-error-reporting
+- [ ] `python313Packages.google-cloud-spanner` 3.63.0: https://github.com/googleapis/python-spanner
+- [ ] `python313Packages.google-cloud-testutils` 1.7.0: https://github.com/googleapis/python-test-utils
+- [ ] `python313Packages.google-compute-engine` 20190124: https://github.com/GoogleCloudPlatform/compute-image-packages
+- [ ] `python313Packages.google-crc32c` 1.8.0: https://github.com/googleapis/python-crc32c
+- [ ] `python313Packages.google-generativeai` 0.8.6: https://github.com/google/generative-ai-python → https://github.com/google-gemini/deprecated-generative-ai-python
+- [ ] `python313Packages.gruut` 2.4.0: https://github.com/rhasspy/gruut
+- [ ] `python313Packages.gruut-ipa` 0.13.0: https://github.com/rhasspy/gruut-ipa
+- [ ] `python313Packages.gym` 0.26.2: https://github.com/openai/gym
+- [ ] `python313Packages.hawkauthlib` 2.0.0: https://github.com/mozilla-services/hawkauthlib
+- [ ] `python313Packages.helper` 2.5.0: https://github.com/gmr/helper
+- [ ] `python313Packages.home-assistant-chip-wheels` 2025.7.0: https://github.com/home-assistant-libs/chip-wheels
+- [ ] `python313Packages.http-sfv` 0.9.9: https://github.com/mnot/http_sfv
+- [ ] `python313Packages.httplib2shim` 0.0.2: https://github.com/GoogleCloudPlatform/httplib2shim
+- [ ] `python313Packages.idstools` 0.6.5: https://github.com/jasonish/py-idstools
+- [ ] `python313Packages.itypes` 1.2.0: https://github.com/tomchristie/itypes → https://github.com/PavanTatikonda/itypes
+- [ ] `python313Packages.jschon` 0.11.1: https://github.com/marksparkza/jschon
+- [ ] `python313Packages.justbackoff` 0.6.0: https://github.com/alexferl/justbackoff
+- [ ] `python313Packages.langchain-community` 0.4.2: https://github.com/langchain-ai/langchain-community
+- [ ] `python313Packages.langsmith` 0.12.4: https://github.com/langchain-ai/langsmith-sdk
+- [ ] `python313Packages.latexify-py` 0.4.4: https://github.com/google/latexify_py
+- [ ] `python313Packages.libsass` 0.23.0: https://github.com/sass/libsass-python
+- [ ] `python313Packages.libsixel` 1.10.5: https://github.com/libsixel/libsixel
+- [ ] `python313Packages.maestral` 1.9.6: https://github.com/SamSchott/maestral
+- [ ] `python313Packages.mistral-inference` 1.6.0: https://github.com/mistralai/mistral-inference
+- [ ] `python313Packages.mkdocs-custom-tags-attributes` 0.3.3: https://github.com/Mara-Li/mkdocs-custom-tags-attributes → https://github.com/Enveloppe/mkdocs-custom-tags-attributes
+- [ ] `python313Packages.monero` 1.1.1: https://github.com/monero-ecosystem/monero-python
+- [ ] `python313Packages.mprisify` 1.0.1: https://gitlab.com/zehkira/mprisify
+- [ ] `python313Packages.msrest` 0.7.1: https://github.com/Azure/msrest-for-python
+- [ ] `python313Packages.msrestazure` 0.6.4: https://github.com/Azure/msrestazure-for-python
+- [ ] `python313Packages.napari-plugin-engine` 0.2.1: https://github.com/napari/napari-plugin-engine
+- [ ] `python313Packages.nest-asyncio` 1.6.0: https://github.com/erdewit/nest_asyncio
+- [ ] `python313Packages.netifaces2` 0.0.22: https://github.com/SamuelYvon/netifaces-2
+- [ ] `python313Packages.newick` 1.9.0: https://github.com/dlce-eva/python-newick
+- [ ] `python313Packages.opencensus-ext-azure` 1.1.15: https://github.com/census-instrumentation/opencensus-python
+- [ ] `python313Packages.osadl-matrix` 2024.05.23.010555: https://github.com/priv-kweihmann/osadl-matrix
+- [ ] `python313Packages.ospd` 21.4.4: https://github.com/greenbone/ospd
+- [ ] `python313Packages.paypalhttp` 1.0.0: https://github.com/paypal/paypalhttp_python
+- [ ] `python313Packages.picologging` 0.9.4: https://github.com/microsoft/picologging
+- [ ] `python313Packages.piper-phonemize` 2023.11.14-4: https://github.com/rhasspy/piper-phonemize
+- [ ] `python313Packages.prisma` 0.15.0: https://github.com/RobertCraigie/prisma-client-py
+- [ ] `python313Packages.proto-plus` 1.27.1: https://github.com/googleapis/proto-plus-python
+- [ ] `python313Packages.protoletariat` 3.3.10: https://github.com/cpcloud/protoletariat
+- [ ] `python313Packages.psautohint` 2.4.0: https://github.com/adobe-type-tools/psautohint
+- [ ] `python313Packages.py-expression-eval` 0.3.14: https://github.com/axiacore/py-expression-eval
+- [ ] `python313Packages.py-melissa-climate` 3.0.3: https://github.com/kennedyshead/py-melissa-climate
+- [ ] `python313Packages.pyarlo` 0.2.4: https://github.com/tchellomello/python-arlo
+- [ ] `python313Packages.pycodec2` 4.1.1: https://github.com/gregorias/pycodec2
+- [ ] `python313Packages.pycomfoconnect` 0.5.1: https://github.com/michaelarnauts/comfoconnect
+- [ ] `python313Packages.pydevccu` 0.2.6: https://github.com/SukramJ/pydevccu
+- [ ] `python313Packages.pydocstyle` 6.3.0: https://github.com/PyCQA/pydocstyle
+- [ ] `python313Packages.pyduke-energy` 1.0.6: https://github.com/mjmeli/pyduke-energy
+- [ ] `python313Packages.pyeight` 0.3.2: https://github.com/mezz64/pyEight
+- [ ] `python313Packages.pygame-sdl2` 8.5.3.26051504: https://github.com/renpy/pygame_sdl2
+- [ ] `python313Packages.pygatt` 5.0.0: https://github.com/peplin/pygatt
+- [ ] `python313Packages.pymata-express` 1.21: https://github.com/MrYsLab/pymata-express
+- [ ] `python313Packages.pymfy` 0.11.0: https://github.com/tetienne/somfy-open-api
+- [ ] `python313Packages.pynello` 2.0.3: https://github.com/pschmitt/pynello
+- [ ] `python313Packages.pyparted` 3.13.0: https://github.com/dcantrell/pyparted
+- [ ] `python313Packages.pyps4-2ndscreen` 1.3.1: https://github.com/ktnrg45/pyps4-2ndscreen
+- [ ] `python313Packages.pysolcast` 2.0.7: https://github.com/mcaulifn/solcast
+- [ ] `python313Packages.pysonos` 0.0.54: https://github.com/amelchio/pysonos
+- [ ] `python313Packages.pytap2` 2.3.0: https://github.com/johnthagen/pytap2
+- [ ] `python313Packages.pytest-parallel` 0.1.1: https://github.com/kevlened/pytest-parallel
+- [ ] `python313Packages.pytest-pytestrail` 0.10.5: https://github.com/tolstislon/pytest-pytestrail
+- [ ] `python313Packages.pytest-subtests` 0.15.0: https://github.com/pytest-dev/pytest-subtests
+- [ ] `python313Packages.python-duco-client` 0.6.2: https://github.com/ronaldvdmeer/python-duco-client
+- [ ] `python313Packages.python-juicenet` 1.1.0: https://github.com/jesserockz/python-juicenet
+- [ ] `python313Packages.python-lzf` 0.2.6: https://github.com/teepark/python-lzf
+- [ ] `python313Packages.python-matter-server` 8.1.2: https://github.com/matter-js/python-matter-server
+- [ ] `python313Packages.python-twitter` 3.5: https://github.com/bear/python-twitter
+- [ ] `python313Packages.pythonegardia` 1.0.52: https://github.com/jeroenterheerdt/python-egardia
+- [ ] `python313Packages.pyuv` 1.4.0: https://github.com/saghul/pyuv
+- [ ] `python313Packages.pyxl3` 1.4: https://github.com/gvanrossum/pyxl3
+- [ ] `python313Packages.qiskit-finance` 0.4.1: https://github.com/qiskit/qiskit-finance
+- [ ] `python313Packages.qiskit-optimization` 0.7.0: https://github.com/qiskit/qiskit-optimization → https://github.com/qiskit-community/qiskit-optimization
+- [ ] `python313Packages.quickjs` 1.19.4: https://github.com/PetterS/quickjs
+- [ ] `python313Packages.rapidfuzz-capi` 1.0.5: https://github.com/maxbachmann/rapidfuzz_capi → https://github.com/rapidfuzz/rapidfuzz_capi
+- [ ] `python313Packages.raven` 6.10.0: https://github.com/getsentry/raven-python
+- [ ] `python313Packages.recommonmark` 0.7.1: https://github.com/rtfd/recommonmark → https://github.com/readthedocs/recommonmark
+- [ ] `python313Packages.reolink` 0.0.64: https://github.com/fwestenberg/reolink
+- [ ] `python313Packages.requests-file` 2.1.0: https://github.com/dashea/requests-file
+- [ ] `python313Packages.result` 0.17.0: https://github.com/rustedpy/result
+- [ ] `python313Packages.rfc6555` 0.1.0: https://github.com/sethmlarson/rfc6555
+- [ ] `python313Packages.riscof` 1.25.3: https://github.com/riscv-software-src/riscof
+- [ ] `python313Packages.riscv-config` 3.18.3: https://github.com/riscv-software-src/riscv-config
+- [ ] `python313Packages.riscv-isac` 0.18.0: https://github.com/riscv-software-src/riscv-isac → https://github.com/riscvarchive/riscv-isac
+- [ ] `python313Packages.rrdtool` 0.1.16: https://github.com/commx/python-rrdtool
+- [ ] `python313Packages.rsa` 4.9: https://github.com/sybrenstuvel/python-rsa
+- [ ] `python313Packages.salmon-mail` 3.3.0: https://github.com/moggers87/salmon
+- [ ] `python313Packages.selenium-wire` 5.1.0: https://github.com/wkeeling/selenium-wire
+- [ ] `python313Packages.sentence-splitter` 1.4: https://github.com/mediacloud/sentence-splitter
+- [ ] `python313Packages.sipyco` 1.10: https://github.com/m-labs/sipyco
+- [ ] `python313Packages.skodaconnect` 1.3.11: https://github.com/lendy007/skodaconnect → https://github.com/skodaconnect/skodaconnect
+- [ ] `python313Packages.spdx` 2.5: https://github.com/bbqsrc/spdx-python
+- [ ] `python313Packages.spiderpy` 1.7.2: https://github.com/peternijssen/spiderpy → https://github.com/peter-mdf/spiderpy
+- [ ] `python313Packages.sqlite-migrate` 0.2: https://github.com/simonw/sqlite-migrate
+- [ ] `python313Packages.stups-fullstop` 1.1.31: https://github.com/zalando-stups/fullstop-cli
+- [ ] `python313Packages.stups-pierone` 1.1.51: https://github.com/zalando-stups/pierone-cli
+- [ ] `python313Packages.svgwrite` 1.4.3: https://github.com/mozman/svgwrite
+- [x] `python313Packages.systembridgeconnector` 5.4.3: https://github.com/timmo001/system-bridge-connector #579851
+- [ ] `python313Packages.systembridgemodels` 5.1.1: https://github.com/timmo001/system-bridge-models
+- [ ] `python313Packages.toml-adapt` 0.3.4: https://github.com/firefly-cpp/toml-adapt
+- [ ] `python313Packages.torchsde` 0.2.6: https://github.com/google-research/torchsde
+- [ ] `python313Packages.tunigo` 1.0.0: https://github.com/trygveaa/python-tunigo
+- [ ] `python313Packages.tuyaha` 0.0.11: https://github.com/PaulAnnekov/tuyaha
+- [ ] `python313Packages.uc-micro-py` 1.0.3: https://github.com/tsutsu3/uc.micro-py
+- [ ] `python313Packages.unstructured-api-tools` 0.10.11: https://github.com/Unstructured-IO/unstructured-api-tools
+- [ ] `python313Packages.upass` 0.3.0: https://github.com/Kwpolska/upass
+- [ ] `python313Packages.usbtmc` 0.8: https://github.com/python-ivi/python-usbtmc
+- [ ] `python313Packages.versiontag` 1.2.0: https://github.com/thelabnyc/python-versiontag
+- [ ] `python313Packages.wifi` 0.3.5: https://github.com/rockymeza/wifi
+- [ ] `python313Packages.youtokentome` 1.0.7: https://github.com/VKCOM/YouTokenToMe
+- [ ] `qgnomeplatform` 0.8.4: https://github.com/FedoraQt/QGnomePlatform
+- [ ] `qsudo` 2020.03.27: https://github.com/project-trident/qsudo
+- [ ] `qtwebapp` 1.9.1: https://github.com/fffaraz/QtWebApp
+- [ ] `quantomatic` 0.7: https://github.com/Quantomatic/quantomatic → https://github.com/zxcalc/quantomatic
+- [ ] `quick-lint-js` 3.2.0: https://github.com/quick-lint/quick-lint-js
+- [ ] `rain` 1.24.4: https://github.com/aws-cloudformation/rain
+- [ ] `rainloop-community` 1.16.0: https://github.com/RainLoop/rainloop-webmail
+- [ ] `raven-reader` 1.0.80: https://github.com/hello-efficiency-inc/raven-reader
+- [ ] `readarr` 0.4.18.2805: https://github.com/Readarr/Readarr
+- [ ] `rebar` 2.6.4: https://github.com/rebar/rebar
+- [ ] `redshift` 1.12: https://github.com/sharpbracket/redshift
+- [ ] `repro-get` 0.4.1: https://github.com/reproducible-containers/repro-get
+- [ ] `reveal-md` 6.1.4: https://github.com/webpro/reveal-md
+- [ ] `riff` 1.0.3: https://github.com/DeterminateSystems/riff
+- [ ] `rke` 1.8.14: https://github.com/rancher/rke → https://github.com/rancher-archives/rke
+- [ ] `roboto-slab` 2.000: https://github.com/googlefonts/robotoslab
+- [ ] `rofi-mpd` 2.2.1: https://github.com/JakeStanger/Rofi_MPD
+- [ ] `rubik` 2.200: https://github.com/googlefonts/rubik
+- [ ] `ruplacer` 0.10.0: https://github.com/your-tools/ruplacer
+- [ ] `rxvt-unicode-plugins.perls` 2.3: https://github.com/muennich/urxvt-perls → https://github.com/xyb3rt/urxvt-perls
+- [ ] `samim-fonts` 4.0.5: https://github.com/rastikerdar/samim-font
+- [ ] `sassc` 3.6.2: https://github.com/sass/sassc
+- [ ] `schemamap` 0.4.3: https://github.com/schemamap/schemamap
+- [ ] `seilfahrt` 2.1.1: https://github.com/Nerdbergev/seilfahrt
+- [ ] `sfizz` 1.2.3: https://github.com/sfztools/sfizz
+- [ ] `sfizz-ui` 1.2.3: https://github.com/sfztools/sfizz-ui
+- [ ] `sfz` 0.7.1: https://github.com/weihanglo/sfz
+- [ ] `shabnam-fonts` 5.0.1: https://github.com/rastikerdar/shabnam-font
+- [ ] `shaq` 0.0.1: https://github.com/woodruffw/shaq
+- [ ] `shfm` 0.4.2: https://github.com/dylanaraps/shfm
+- [ ] `shira` 1.8.5: https://github.com/KraXen72/shira
+- [ ] `shocco` 1.0: https://github.com/rtomayko/shocco
+- [ ] `shod` 2.6.2: https://github.com/phillbush/shod
+- [ ] `simple64` 2024.12.1: https://github.com/simple64/simple64
+- [ ] `simplehttp2server` 3.1.3: https://github.com/GoogleChromeLabs/simplehttp2server
+- [ ] `singularity` 4.4.1: https://github.com/sylabs/singularity
+- [ ] `sipsak` 4.5.12.1: https://github.com/sipwise/sipsak
+- [ ] `snippetpixie` 1.5.3: https://github.com/ianmjones/snippetpixie
+- [ ] `soft-serve` 0.12.4: https://github.com/charmbracelet/soft-serve
+- [ ] `solo2-cli` 0.2.2: https://github.com/solokeys/solo2-cli #578605
+- [ ] `sonixd` 0.15.5: https://github.com/jeffvli/sonixd #580785
+- [ ] `sony-headphones-client` 1.3.2: https://github.com/Plutoberth/SonyHeadphonesClient
+- [ ] `sqlpkg-cli` 0.2.3: https://github.com/nalgeon/sqlpkg-cli
+- [ ] `stacs` 0.5.1: https://github.com/stacscan/stacs
+- [ ] `stalwart-webadmin` 0.1.37: https://github.com/stalwartlabs/webadmin
+- [ ] `structurizr-cli` 2025.05.28: https://github.com/structurizr/cli
+- [ ] `supergfxctl` 5.2.7: https://gitlab.com/asus-linux/supergfxctl
+- [ ] `surrealdb-migrations` 2.4.0: https://github.com/Odonno/surrealdb-migrations
+- [ ] `svg2pdf` 0.13.0: https://github.com/typst/svg2pdf #580382
+- [ ] `svix-cli` 0.21.1: https://github.com/svix/svix-cli
+- [ ] `sxiv` 26: https://github.com/xyb3rt/sxiv
+- [ ] `talhelper` 3.1.17: https://github.com/budimanjojo/talhelper
+- [ ] `tartufo` 6.0.1: https://github.com/godaddy/tartufo
+- [ ] `tasktimer` 1.12.0: https://github.com/caarlos0/tasktimer
+- [ ] `tbump` 6.11.0: https://github.com/your-tools/tbump
+- [ ] `tcl8Packages.tcl-opencl` 0.8: https://github.com/ray2501/tcl-opencl
+- [ ] `teler` 2.0.0: https://github.com/teler-sh/teler
+- [ ] `terraform-providers.cloudfoundry-community_cloudfoundry` 0.52.0: https://github.com/cloudfoundry-community/terraform-provider-cloudfoundry
+- [ ] `terraform-providers.cullenmcdermott_porkbun` 0.3.0: https://github.com/cullenmcdermott/terraform-provider-porkbun
+- [ ] `terraform-providers.determinatesystems_hydra` 0.1.2: https://github.com/DeterminateSystems/terraform-provider-hydra
+- [ ] `terraform-providers.kislerdm_neon` 0.18.0: https://github.com/kislerdm/terraform-provider-neon
+- [ ] `terraform-providers.oktadeveloper_oktaasa` 1.0.1: https://github.com/oktadeveloper/terraform-provider-oktaasa → https://github.com/oktadev/terraform-provider-oktaasa
+- [ ] `terraform-providers.pablovarela_slack` 1.2.2: https://github.com/pablovarela/terraform-provider-slack
+- [ ] `terraform-providers.vmware_wavefront` 5.1.0: https://github.com/vmware/terraform-provider-wavefront → https://github.com/vmware-archive/terraform-provider-wavefront
+- [ ] `terraformer` 0.8.30: https://github.com/GoogleCloudPlatform/terraformer
+- [ ] `terrascan` 1.19.9: https://github.com/tenable/terrascan
+- [ ] `texture-synthesis` 0.8.2: https://github.com/embarkstudios/texture-synthesis
+- [ ] `thicket` 0.1.6: https://github.com/taylorthurlow/thicket
+- [ ] `thunderbolt` 0.9.3: https://github.com/intel/thunderbolt-software-user-space
+- [ ] `ticketbooth` 1.2.0: https://github.com/aleiepure/ticketbooth
+- [ ] `timer` 1.4.6: https://github.com/caarlos0/timer
+- [ ] `todds` 0.4.1: https://github.com/todds-encoder/todds
+- [ ] `toluapp` 1.0.93: https://github.com/LuaDist/toluapp
+- [ ] `topfew-rs` 0.2.3: https://github.com/djc/topfew-rs
+- [ ] `toss` 1.1: https://github.com/zerotier/toss
+- [ ] `tree-sitter-grammars.tree-sitter-bqn` 0.3.2: https://github.com/shnarazk/tree-sitter-bqn
+- [ ] `tree-sitter-grammars.tree-sitter-inko` 0.9.0: https://github.com/inko-lang/tree-sitter-inko
+- [ ] `tree-sitter-grammars.tree-sitter-uiua` 0.13.0: https://github.com/shnarazk/tree-sitter-uiua
+- [ ] `tydra` 1.0.3: https://github.com/Mange/tydra
+- [x] `typ2docx` 0.8.0: https://github.com/sghng/typ2docx upstream cut a new release
+- [ ] `u2ps` 1.2: https://github.com/arsv/u2ps
+- [ ] `unoconv` 0.9.0: https://github.com/unoconv/unoconv
+- [ ] `vaapi-intel-hybrid` 1.0.2: https://github.com/intel/intel-hybrid-driver
+- [ ] `vapoursynth-nnedi3cl` 8: https://github.com/HomeOfVapourSynthEvolution/VapourSynth-NNEDI3CL
+- [ ] `vazir-code-font` 1.1.2: https://github.com/rastikerdar/vazir-code-font
+- [ ] `vercel-pkg` 5.8.1: https://github.com/vercel/pkg
+- [ ] `vimPlugins.aider-nvim` 0.7.0: https://github.com/joshuavial/aider.nvim
+- [ ] `vimPlugins.dressing-nvim` 3.1.1: https://github.com/stevearc/dressing.nvim
+- [ ] `vimPlugins.kenjutu-nvim` 0.2.4: https://github.com/Yuki-bun/kenjutu
+- [ ] `vimPlugins.lazydocker-nvim` 2.3.0: https://github.com/crnvl96/lazydocker.nvim
+- [ ] `vimPlugins.legendary-nvim` 2.13.13: https://github.com/mrjones2014/legendary.nvim
+- [ ] `vimPlugins.lsp-colors-nvim` 1.0.0: https://github.com/folke/lsp-colors.nvim
+- [ ] `vimPlugins.neodev-nvim` 3.0.0: https://github.com/folke/neodev.nvim
+- [ ] `vimPlugins.nvim-java-core` 2.0.0: https://github.com/nvim-java/nvim-java-core
+- [ ] `vimPlugins.nvim-java-refactor` 1.8.0: https://github.com/nvim-java/nvim-java-refactor
+- [ ] `vimPlugins.nvim-java-test` 1.0.1: https://github.com/nvim-java/nvim-java-test
+- [ ] `vimPlugins.remote-nvim-nvim` 0.3.12: https://github.com/amitds1997/remote-nvim.nvim
+- [ ] `vk-cli` 0.7.6: https://github.com/vk-cli/vk
+- [ ] `vkbasalt-cli` 3.1.1: https://gitlab.com/TheEvilSkeleton/vkbasalt-cli
+- [ ] `volatility2-bin` 2.6.1: https://github.com/volatilityfoundation/volatility
+- [ ] `volt` 1.5.1: https://github.com/hqnna/volt
+- [ ] `volumeicon` 0.5.1: https://github.com/Maato/volumeicon
+- [ ] `vscode-extensions.valentjn.vscode-ltex` 13.1.0: https://github.com/valentjn/vscode-ltex #580126
+- [ ] `wapm` 0.5.9: https://github.com/wasmerio/wapm-cli #580778
+- [ ] `whisky` 2.3.5: https://github.com/IsaacMarovitz/Whisky → https://github.com/Whisky-App/Whisky
+- [ ] `wiki-tui` 0.9.2: https://github.com/Builditluc/wiki-tui
+- [ ] `wire` 0.7.0: https://github.com/google/wire
+- [ ] `wkhtmltopdf` 0.12.6.1-3: https://github.com/wkhtmltopdf/packaging
+- [ ] `wl-clipboard-x11` 5: https://github.com/brunelli/wl-clipboard-x11
+- [ ] `wlinhibit` 0.1.2: https://github.com/einetuer/wlinhibit
+- [ ] `wyoming-satellite` 1.4.1: https://github.com/rhasspy/wyoming-satellite
+- [ ] `x-create-mouse-void` 0.1: https://github.com/cas--/XCreateMouseVoid
+- [ ] `xits-math` 1.302: https://github.com/aliftype/xits
+- [ ] `xsecurelock` 1.9.0: https://github.com/google/xsecurelock
+- [ ] `xsettingsd` 1.0.2: https://github.com/derat/xsettingsd
+- [ ] `yai` 0.6.0: https://github.com/ekkinox/yai
+- [ ] `yandex-music` 5.63.1: https://github.com/cucumber-sp/yandex-music-linux
+- [ ] `yaziPlugins.recycle-bin` 1.1.1: https://github.com/uhs-robert/recycle-bin.yazi
+- [ ] `yubico-pam` 2.27: https://github.com/Yubico/yubico-pam
+- [ ] `zcash` 5.4.2: https://github.com/zcash/zcash
+- [ ] `zcool-qingke-huangyou` 1.000: https://github.com/googlefonts/zcool-qingke-huangyou
+- [ ] `zecwallet-lite` 1.8.8: https://github.com/adityapk00/zecwallet-lite
+- [ ] `zld` 1.3.4: https://github.com/michaeleisel/zld
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/579923
