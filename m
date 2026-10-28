@@ -1,50 +1,53 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.311 -> 2.1.312
-Date: Wed, 28 Oct 2026 06:48:26 +0000
-Message-ID: <579943.c6462624312@nixpkgs.nixlore.dev>
-In-Reply-To: <579943@nixpkgs.nixlore.dev>
-References: <579943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
+Date: Wed, 28 Oct 2026 07:00:13 +0000
+Message-ID: <579946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579943#issuecomment-6462624312
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579946
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Uniffi-bindgen is a tool from Mozilla that helps exposing Rust functionality to other languages (e.g. Swift). This commit adds it to nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Link: https://mozilla.github.io/uniffi-rs
 
-Command: `nixpkgs-review pr 579943`
-Commit: [`7a03a92509677bab7538c5d50cf05970a9e31f4c`](https://github.com/NixOS/nixpkgs/commit/7a03a92509677bab7538c5d50cf05970a9e31f4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a03a92509677bab7538c5d50cf05970a9e31f4c..pull/579943/head))
-Merge: [`02694c4a647b478333d2b302d4257f3f88af284b`](https://github.com/NixOS/nixpkgs/commit/02694c4a647b478333d2b302d4257f3f88af284b)
+I used claude to assist me, but I reviewed everything by hand.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/40645456073/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/579946
+base-commit: e7b217598d1919455d62863619e4c8bf251e53f0
