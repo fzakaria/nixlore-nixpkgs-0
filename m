@@ -1,15 +1,27 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.55.0 -> 1.57.0
-Date: Tue, 27 Oct 2026 17:23:05 +0000
-Message-ID: <578652.c6448714621@nixpkgs.nixlore.dev>
-In-Reply-To: <578652@nixpkgs.nixlore.dev>
-References: <578652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afew: fix build
+Date: Wed, 28 Oct 2026 06:58:42 +0000
+Message-ID: <578744.c6462796402@nixpkgs.nixlore.dev>
+In-Reply-To: <578744@nixpkgs.nixlore.dev>
+References: <578744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578652#issuecomment-6448714621
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578744#issuecomment-6462796402
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same change in a draft (#578469) and get the same result; closing mine in favour of this one.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578744`
+Commit: `2ca2f23bd403caadec3099df42c68bcb5c1a209e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- afew
