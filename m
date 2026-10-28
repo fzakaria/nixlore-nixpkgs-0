@@ -1,51 +1,111 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.manim: 0.22.0 -> 0.22.1
-Date: Wed, 28 Oct 2026 19:06:52 +0000
-Message-ID: <580193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.manim: fix
+Date: Wed, 28 Oct 2026 19:06:53 +0000
+Message-ID: <580193.patch.fa5c292c50f8@nixpkgs.nixlore.dev>
+In-Reply-To: <580193@nixpkgs.nixlore.dev>
+References: <580193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580193/commits/fa5c292c50f8cde3b49ca49fdfa0d5eb7fae1efe
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changelog:
-* Manim: https://github.com/ManimCommunity/manim/releases/tag/v0.22.1
-* Manimpango: https://github.com/ManimCommunity/ManimPango/releases/tag/v0.7.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580193
-base-commit: 46b7f83b5398603a08d5dcc426e85a61896a072a
+ .../python-modules/manim/default.nix          | 15 ++++++++-
+ .../python-modules/manim/failing_tests.nix    |  2 ++
+ .../python-modules/manim/svg-parse-race.patch | 33 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/manim/svg-parse-race.patch
+
+diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
+index 8047fd04e5a7..2cc8290f6810 100644
+--- a/pkgs/development/python-modules/manim/default.nix
++++ b/pkgs/development/python-modules/manim/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   texliveInfraOnly,
+@@ -199,7 +200,13 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-/CGwhRef6e+BRcodoXd95GwjaPtfC4nM1xvhiz95fNc=";
+   };
+ 
+-  patches = [ ./pytest-report-header.patch ];
++  patches = [
++    ./pytest-report-header.patch
++
++    # Parse modified SVGs from memory instead of a fixed temp file next to the source, which races
++    # when tests load the same SVG in parallel
++    ./svg-parse-race.patch
++  ];
+ 
+   postPatch =
+     # nixpkgs still ships uv-build < 0.12.1
+@@ -285,6 +292,12 @@ buildPythonPackage (finalAttrs: {
+   # about 45 of ~1050 tests failing mostly due to demand for display
+   disabledTests = import ./failing_tests.nix;
+ 
++  __impureHostDeps = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Without system fonts, CoreText falls back to LastResort (which draws a box for every glyph,
++    # whitespace included) and text-related tests fail
++    "/System/Library/Fonts"
++  ];
++
+   pythonImportsCheck = [ "manim" ];
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/manim/failing_tests.nix b/pkgs/development/python-modules/manim/failing_tests.nix
+index 136b928916c2..ee8006c9f4d9 100644
+--- a/pkgs/development/python-modules/manim/failing_tests.nix
++++ b/pkgs/development/python-modules/manim/failing_tests.nix
+@@ -81,4 +81,6 @@
+   # E         ...Full output truncated (9 lines hidden), use '-vv' to show
+   "test_manim_cfg_subcommand"
+ 
++  # Help text changed with click 8.4: `COMMAND` is now rendered as `[COMMAND]`
++  "test_manim_init_subcommand"
+ ]
+diff --git a/pkgs/development/python-modules/manim/svg-parse-race.patch b/pkgs/development/python-modules/manim/svg-parse-race.patch
+new file mode 100644
+index 000000000000..53b18ee550b9
+--- /dev/null
++++ b/pkgs/development/python-modules/manim/svg-parse-race.patch
+@@ -0,0 +1,33 @@
++diff --git a/manim/mobject/svg/svg_mobject.py b/manim/mobject/svg/svg_mobject.py
++index 722efb29..66e99377 100644
++--- a/manim/mobject/svg/svg_mobject.py
+++++ b/manim/mobject/svg/svg_mobject.py
++@@ -2,6 +2,7 @@
++ 
++ from __future__ import annotations
++ 
+++import io
++ import os
++ from pathlib import Path
++ from typing import Any, Self
++@@ -199,12 +200,14 @@ class SVGMobject(VMobject, metaclass=ConvertToOpenGL):
++         file_path = self.get_file_path()
++         element_tree = ET.parse(file_path)
++         new_tree = self.modify_xml_tree(element_tree)  # type: ignore[arg-type]
++-        # Create a temporary svg file to dump modified svg to be parsed
++-        modified_file_path = file_path.with_name(f"{file_path.stem}_{file_path.suffix}")
++-        new_tree.write(modified_file_path)
++-
++-        svg = se.SVG.parse(modified_file_path)
++-        modified_file_path.unlink()
+++        # Dump the modified svg to an in-memory buffer to be parsed.
+++        # Writing it next to the original file races when the same svg is
+++        # loaded concurrently (e.g. by parallel test workers).
+++        buffer = io.BytesIO()
+++        new_tree.write(buffer)
+++        buffer.seek(0)
+++
+++        svg = se.SVG.parse(buffer)
++ 
++         mobjects, mobject_dict = self.get_mobjects_from(svg)
++         self.add(*mobjects)
