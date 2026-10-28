@@ -1,27 +1,37 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.9.14 -> 0.4.9.15
-Date: Wed, 28 Oct 2026 14:18:57 +0000
-Message-ID: <580068.rc4401706276@nixpkgs.nixlore.dev>
-In-Reply-To: <580068.rc4401550470@nixpkgs.nixlore.dev>
-References: <580068@nixpkgs.nixlore.dev> <580068.rc4401550470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.13.0 -> 0.14.0
+Date: Wed, 28 Oct 2026 14:24:32 +0000
+Message-ID: <580072.c6471591145@nixpkgs.nixlore.dev>
+In-Reply-To: <580072@nixpkgs.nixlore.dev>
+References: <580072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580068#discussion_r4401706276
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580072#issuecomment-6471591145
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-> @@ -46,11 +46,11 @@ in
-> [...]
->    pname = "tor";
-> -  version = "0.4.9.14";
-> +  version = "0.4.9.15";
->  
->    src = fetchurl {
->      url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-GCRJrByP9DJ42ie2mwIEDhHQPQMn222RJuQZDsYjXko=";
-> +    hash = "sha256-GRH1shamgU7RQ6CLvP8cbcltLKO1Bd+aIYdggKkpY/M=";
+## :white_check_mark: `nixpkgs-review` result
 
-the update script is admittedly fairly old and a bit janky, it will spit a `gnupg` directory and the tor tarball right into your cwd. i will get around to cleaning it up eventually…
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 580072`
+Commit: [`d56a68823f0d844ddbf0917562f6f7d8b70d6a1b`](https://github.com/NixOS/nixpkgs/commit/d56a68823f0d844ddbf0917562f6f7d8b70d6a1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d56a68823f0d844ddbf0917562f6f7d8b70d6a1b..pull/580072/head))
+Merge: [`aad70248ff6698cd2e2808d62f9d706801325219`](https://github.com/NixOS/nixpkgs/commit/aad70248ff6698cd2e2808d62f9d706801325219)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/40704914548/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miru
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miru
