@@ -1,63 +1,38 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topcoat-cli: 0.10.0 -> 0.11.0
-Date: Wed, 28 Oct 2026 17:46:44 +0000
-Message-ID: <580156.patch.708eca9fa69a@nixpkgs.nixlore.dev>
-In-Reply-To: <580156@nixpkgs.nixlore.dev>
-References: <580156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sigstore: 4.2.0 -> 4.5.1
+Date: Wed, 28 Oct 2026 17:47:01 +0000
+Message-ID: <580140.c6476371011@nixpkgs.nixlore.dev>
+In-Reply-To: <580140@nixpkgs.nixlore.dev>
+References: <580140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580156/commits/708eca9fa69a0086fbcc12d4879a2cbe767b4893
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580140#issuecomment-6476371011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topcoat-cli/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topcoat-cli/package.nix b/pkgs/by-name/to/topcoat-cli/package.nix
-index 55eca55e3053..2a1dbb0f0631 100644
---- a/pkgs/by-name/to/topcoat-cli/package.nix
-+++ b/pkgs/by-name/to/topcoat-cli/package.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitHub,
-+  git,
-   lib,
-   rustPlatform,
-   rustfmt,
-@@ -7,7 +8,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topcoat-cli";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "tokio-rs";
-     repo = "topcoat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rbZlsfBHwVqzlzI0TRD7Uq8ril3guyFPCj6UNUnaz68=";
-+    hash = "sha256-4zyzziMw1VNG333QwBos9hAQqeNRB4zUSqbQe23F3MU=";
-   };
- 
--  cargoHash = "sha256-1DHepVBNTPAC/fcxMwUGNXJm4ue5cWsczt14gSHUITc=";
-+  cargoHash = "sha256-ALeX5Sr3w7TRWiwx28hFbwc8feLn27T6X8Wlo8QYj6Q=";
- 
-   cargoBuildFlags = [
-     "-p"
-@@ -29,7 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "topcoat-cli"
-   ];
- 
--  nativeCheckInputs = [ rustfmt ];
-+  nativeCheckInputs = [
-+    git
-+    rustfmt
-+  ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580140`
+Commit: `ec108e3a47dc0839baef21a938231eadbc2844df`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- ggshield
+- python313Packages.model-signing
+- python313Packages.kernels
+- python313Packages.kagglehub
+- python314Packages.kagglehub
+- python314Packages.model-signing
+- python314Packages.sigstore
+- python313Packages.sigstore
+- python314Packages.kernels
+- heretic
+- python313Packages.heretic-llm
+- python314Packages.heretic-llm
