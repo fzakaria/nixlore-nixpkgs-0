@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport release-26.05] python3Packages.fpdf2: 2.8.5 -> 2.8.9
-Date: Wed, 28 Oct 2026 14:09:39 +0000
-Message-ID: <578038.merged.1793196579@nixpkgs.nixlore.dev>
-In-Reply-To: <578038@nixpkgs.nixlore.dev>
-References: <578038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.uix: init
+Date: Wed, 28 Oct 2026 15:11:12 +0000
+Message-ID: <577766.rc4402339038@nixpkgs.nixlore.dev>
+In-Reply-To: <577766.patch.7021d3713fb1@nixpkgs.nixlore.dev>
+References: <577766@nixpkgs.nixlore.dev> <577766.patch.7021d3713fb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766#discussion_r4402339038
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d7c2d6b93ca0662c7a0feebb5b40e33ebbff0cd8.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6996,6 +6996,9 @@ with pkgs;
+>          inherit callPackage;
+>          directory = ../servers/home-assistant/custom-lovelace-modules;
+>        }
+> +      // lib.optionalAttrs config.allowAliases {
+> +        card-mod = throw "home-assistant-custom-lovelace-modules.card-mod has been removed in favor of its successor UIX. Remove it from `services.home-assistant.customLovelaceModules` and add `home-assistant-custom-components.uix` to `services.home-assistant.customComponents` instead; existing `card_mod:` configuration keeps working."; # Added 2026-10-23
+> +      }
+
+How do other packagesFromDirectoryRecursive do this? I don't think we want to colelct aliases in all-packages.nix, but inside home-assistant directory itself.
