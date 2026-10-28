@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: move upstream repo
-Date: Wed, 28 Oct 2026 16:08:01 +0000
-Message-ID: <580096.closed.1793203681@nixpkgs.nixlore.dev>
-In-Reply-To: <580096@nixpkgs.nixlore.dev>
-References: <580096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] craft-fonts: init at 0.1.0
+Date: Wed, 28 Oct 2026 16:09:48 +0000
+Message-ID: <580083.merged.1793203788@nixpkgs.nixlore.dev>
+In-Reply-To: <580083@nixpkgs.nixlore.dev>
+References: <580083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580083
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as b80b56f1e661de7cc0857b7f8bb28d8949789616.
