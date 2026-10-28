@@ -1,34 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.31.6 -> 1.32.0
-Date: Wed, 28 Oct 2026 11:57:05 +0000
-Message-ID: <580025.patch.f52c887f7c34@nixpkgs.nixlore.dev>
-In-Reply-To: <580025@nixpkgs.nixlore.dev>
-References: <580025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.0.0 -> 6.0.5
+Date: Wed, 28 Oct 2026 12:01:29 +0000
+Message-ID: <580019.c6468441727@nixpkgs.nixlore.dev>
+In-Reply-To: <580019@nixpkgs.nixlore.dev>
+References: <580019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580025/commits/f52c887f7c34dabea7f6168cd48377c9e67e86fd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580019#issuecomment-6468441727
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10148fa043bf737df6be2de1069bf8fa625e3542)
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 9fe5294c2e58..e6c8eed550c7 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.31.6";
--  hash = "sha256-kk5OGfOP259BGkhrin9oQDkDBrb/6h2aGSNpLWfoIVQ=";
--  npmDepsHash = "sha256-dwsxvCpRM04lY5PK0kWHkRE9JtLHcqYuES504e4wV4U=";
--  vendorHash = "sha256-Blim2ekjovEQXdiRBOavTWGo5TVzokvrQMQS5Y9fyFU=";
-+  version = "1.32.0";
-+  hash = "sha256-JqxeEizBeokpWy6C5dpPfhzcyopO9hnpQ7FZPtahpPk=";
-+  npmDepsHash = "sha256-9GwUOIOEMnyaPrsTK4SJhsqsxtBoKoRWaatNonaf8Og=";
-+  vendorHash = "sha256-fMnggC4klFjpbY6bpbJxIwtzKiTGetiwSDHBd1sciZQ=";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 580019`
+Commit: [`5d57776163cc5790884a8d0995ed397e66505fd1`](https://github.com/NixOS/nixpkgs/commit/5d57776163cc5790884a8d0995ed397e66505fd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d57776163cc5790884a8d0995ed397e66505fd1..pull/580019/head))
+Merge: [`afa5868dee4af24fb710d8d5330d9223b4ae1aab`](https://github.com/NixOS/nixpkgs/commit/afa5868dee4af24fb710d8d5330d9223b4ae1aab)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/40684047553/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
