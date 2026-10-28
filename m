@@ -1,27 +1,15 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.4.1 -> 1.5.0
-Date: Wed, 28 Oct 2026 14:40:37 +0000
-Message-ID: <580005.rc4401961622@nixpkgs.nixlore.dev>
-In-Reply-To: <580005.rc4401750281@nixpkgs.nixlore.dev>
-References: <580005@nixpkgs.nixlore.dev> <580005.rc4401750281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hyprland: 0.56.2 -> 0.57.0
+Date: Wed, 28 Oct 2026 14:43:08 +0000
+Message-ID: <580006.c6472061391@nixpkgs.nixlore.dev>
+In-Reply-To: <580006@nixpkgs.nixlore.dev>
+References: <580006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580005#discussion_r4401961622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580006#issuecomment-6472061391
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-> @@ -1,40 +1,41 @@
-> [...]
->    pkg-config,
-> -  wrapQtAppsHook,
->    nix-update-script,
-> +  aquamarine,
-> +  cairo,
->    grim,
-> +  hyprgraphics,
->    hyprland,
-
-I think it's fine though, since it will find it in PATH either through uwsm or systemd.
+@fxzzi Done. I wasn't sure about this but xdph will find hyprctl through path which is exported either by hyprland with systemd, or with uwsm.
