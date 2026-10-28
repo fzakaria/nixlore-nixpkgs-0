@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbaoPlugins.secrets-gcpkms: 0.21.0 -> 0.21.1
-Date: Wed, 28 Oct 2026 23:15:19 +0000
-Message-ID: <580288.patch.cf7c6a658cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <580288@nixpkgs.nixlore.dev>
-References: <580288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] convertx: 0.19.0 -> 0.20.0
+Date: Wed, 28 Oct 2026 23:18:31 +0000
+Message-ID: <580289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580288/commits/cf7c6a658cdcaa7517cc5c513136daa88f5f7643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580289
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[v0.20.0 changelog](https://github.com/C4illin/ConvertX/releases/tag/v0.20.0)
 
-diff --git a/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
-index 25a793cf9f50..dfbe09bb0803 100644
---- a/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
-+++ b/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
-@@ -8,19 +8,19 @@ mkOpenbaoPlugin (finalAttrs: {
-   plugin = "secrets-gcpkms";
-   pluginType = "secret";
-   pluginName = "gcpkms";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao-plugins";
-     tag = "secrets-gcpkms-v${finalAttrs.version}";
--    hash = "sha256-TSNCoV3jkMA/ArpG4wWsl8/qv7kFRArip6soHIfrTu0=";
-+    hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
-     # The vendored tree has paths that only differ in case, which
-     # collide on case-insensitive filesystems.
-     postFetch = "rm -rf $out/vendor";
-   };
- 
--  vendorHash = "sha256-O9+a+th8AyMuWR+mk3sAu+Dowx+UVBYrPdzjO75ZIMk=";
-+  vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
- 
-   meta = {
-     description = "OpenBao secrets plugin to encrypt data and manage keys via GCP KMS";
+DjVu support was added, and this also follows upstream's new `bun build` deployment strategy.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580289
+base-commit: aa2e5e3000755ebaf8c574d2c2966477d1d73a6a
