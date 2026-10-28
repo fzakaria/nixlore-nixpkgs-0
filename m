@@ -1,36 +1,34 @@
 From: "Jonas Gloning" <34194370+jonasgloning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] duckdb: stop discarding unittest output on x86_64
-Date: Wed, 28 Oct 2026 09:50:53 +0000
-Message-ID: <579992.patch.f6d7b941369d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "duckdb: prevent excessive log spam"
+Date: Wed, 28 Oct 2026 09:50:54 +0000
+Message-ID: <579992.patch.21deba1e09b3@nixpkgs.nixlore.dev>
 In-Reply-To: <579992@nixpkgs.nixlore.dev>
 References: <579992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992/commits/f6d7b941369d044fcd550ee5351df1e1a5190056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992/commits/21deba1e09b3294b5784bd7fde6292bae16bf24a
 X-GitHub-Login: jonasgloning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 881112e13ed52bc288bcf5ef981a2e11d53ef701.
 ---
- pkgs/by-name/du/duckdb/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/du/duckdb/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index 1618a8b0c8ec..69ad24df70a8 100644
+index 69ad24df70a8..5985ccc6f280 100644
 --- a/pkgs/by-name/du/duckdb/package.nix
 +++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -185,12 +185,11 @@ stdenv.mkDerivation (finalAttrs: {
-       );
-       LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isDarwin "DY" + "LD_LIBRARY_PATH";
-     in
--    # FIXME: do something about the excessive logging on x86_64-linux (> 250 MiB).
-     ''
-       runHook preInstallCheck
-       (($(ulimit -n) < 1024)) && ulimit -n 1024
+@@ -82,10 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!canExecute) [
+     (lib.cmakeFeature "DUCKDB_EXPLICIT_PLATFORM" duckdbPlatform)
+-  ]
+-  ++ lib.optionals stdenv.cc.isGNU [
+-    # causes massive amounts of logs, exceeding hydra's limits on some platforms
+-    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-sfinae-incomplete")
+   ];
  
--      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}${lib.optionalString stdenv.hostPlatform.isx86_64 " >/dev/null"}
-+      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}
- 
-       runHook postInstallCheck
-     '';
+   doInstallCheck = canExecute;
