@@ -1,49 +1,59 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owofetch: add ambossmann as maintainer, use finalAttrs
-Date: Wed, 28 Oct 2026 11:53:56 +0000
-Message-ID: <580022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owofetch: add ambossmann as maintainer, use finalAttrs
+Date: Wed, 28 Oct 2026 11:53:57 +0000
+Message-ID: <580022.patch.10dd0a766cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <580022@nixpkgs.nixlore.dev>
+References: <580022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580022/commits/10dd0a766cd8513c8bd5acfab67bbc861ba56718
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580022
-base-commit: fc992ac053a621b453506462a036229c5f80f6fb
+ pkgs/by-name/ow/owofetch/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ow/owofetch/package.nix b/pkgs/by-name/ow/owofetch/package.nix
+index c7f44358c8e4..148da1f0729a 100644
+--- a/pkgs/by-name/ow/owofetch/package.nix
++++ b/pkgs/by-name/ow/owofetch/package.nix
+@@ -1,11 +1,10 @@
+ {
+   lib,
+-  stdenvNoCC,
+   rustPlatform,
+   fetchFromGitHub,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "owofetch";
+ 
+   version = "0.3.1";
+@@ -13,8 +12,8 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "netthier";
+     repo = "owofetch-rs";
+-    rev = "v${version}";
+-    sha256 = "sha256-I8mzOUvm72KLLBumpgn9gNyx9FKvUrB4ze1iM1+OA18=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-I8mzOUvm72KLLBumpgn9gNyx9FKvUrB4ze1iM1+OA18=";
+   };
+ 
+   cargoHash = "sha256-0ON1h8+ruLOvBR7Q/hOIW6j+BjfPAAuYA2wrUYj59Ow=";
+@@ -24,7 +23,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/netthier/owofetch-rs";
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.x86_64;
+-    maintainers = with lib.maintainers; [ nullishamy ];
++    maintainers = with lib.maintainers; [
++      nullishamy
++      ambossmann
++    ];
+     mainProgram = "owofetch";
+   };
+-}
++})
