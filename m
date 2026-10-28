@@ -1,27 +1,15 @@
-From: "georgkrause" <georgkrause@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tine-outliner: init at 0.8.1
-Date: Wed, 28 Oct 2026 08:58:59 +0000
-Message-ID: <579655.rc4398635946@nixpkgs.nixlore.dev>
-In-Reply-To: <579655.rc4390826418@nixpkgs.nixlore.dev>
-References: <579655@nixpkgs.nixlore.dev> <579655.rc4390826418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.flower-card: 2026.8.0 -> 2026.10.0
+Date: Wed, 28 Oct 2026 09:09:51 +0000
+Message-ID: <579698.merged.1793178591@nixpkgs.nixlore.dev>
+In-Reply-To: <579698@nixpkgs.nixlore.dev>
+References: <579698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579655#discussion_r4398635946
-X-GitHub-Login: georgkrause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579698
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tine/package.nix b/pkgs/by-name/ti/tine/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +  tauriBuildFlags = [ "--no-bundle" ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/tine $out/bin/
-
-I worked myself into this and with your comments I was able to understand it. Thank you a lot, I guess without the custom install phase this is much better.
+Merged into master as fdb92209408a80f1defc303a6aabde2e09f017f0.
