@@ -1,101 +1,53 @@
-From: "ManUtopiK" <emmanuel.salomon@gmail.com>
+From: "Himura2la" <Himura2la@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skillshare: init at 0.37.1
-Date: Wed, 28 Oct 2026 20:07:33 +0000
-Message-ID: <580216.patch.ff5f8b3742d4@nixpkgs.nixlore.dev>
-In-Reply-To: <580216@nixpkgs.nixlore.dev>
-References: <580216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coin3d: add required library dependencies (GLU, FreeType, and Fontconfig)
+Date: Wed, 28 Oct 2026 20:07:46 +0000
+Message-ID: <580217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580216/commits/ff5f8b3742d402c5414083eefab160aaf3896d31
-X-GitHub-Login: ManUtopiK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580217
+X-GitHub-Login: Himura2la
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/sk/skillshare/package.nix | 75 ++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/sk/skillshare/package.nix
+Coin3D dynamically loads GLU, FreeType, and Fontconfig for 3D text rendering, but their library paths are not provided by the FreeCAD package wrapper. As a result, Coin3D may fail to initialize FreeType and fall back to its built-in font, causing Draft/BIM dimension annotations to ignore the configured font and potentially render Unicode characters, including Cyrillic, incorrectly or not at all.
 
-diff --git a/pkgs/by-name/sk/skillshare/package.nix b/pkgs/by-name/sk/skillshare/package.nix
-new file mode 100644
-index 000000000000..5e327d9c19ae
---- /dev/null
-+++ b/pkgs/by-name/sk/skillshare/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  makeWrapper,
-+  versionCheckHook,
-+  gitMinimal,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "skillshare";
-+  version = "0.37.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "runkids";
-+    repo = "skillshare";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bjpSZUqmmME9KItYhQHGpjwwtXQraU9bjk2pvaDXSwc=";
-+  };
-+
-+  vendorHash = "sha256-5iibokVMQSfNcy2TlS2tQlGYFk4jZihpwOuvraKIw5w=";
-+
-+  subPackages = [ "cmd/skillshare" ];
-+
-+  # Same flags as upstream's .goreleaser.yaml. The web UI is not embedded:
-+  # the binary downloads it to its cache on first `skillshare ui`.
-+  env.CGO_ENABLED = 0;
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  # Several tests shell out to `git init` / `git commit` in a temp HOME.
-+  nativeCheckInputs = [ gitMinimal ];
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    git config --global user.name nixbld
-+    git config --global user.email nixbld@localhost
-+  '';
-+
-+  # Installing, syncing, pushing and pulling skills all shell out to git.
-+  postInstall = ''
-+    wrapProgram $out/bin/skillshare \
-+      --suffix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd skillshare \
-+      --bash <($out/bin/skillshare completion bash) \
-+      --fish <($out/bin/skillshare completion fish) \
-+      --zsh <($out/bin/skillshare completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+
-+  meta = {
-+    description = "Sync skills, agents, MCP servers and plugins across AI CLI tools from a single source";
-+    homepage = "https://github.com/runkids/skillshare";
-+    changelog = "https://github.com/runkids/skillshare/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ManUtopiK ];
-+    mainProgram = "skillshare";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Similar issues: https://github.com/FreeCAD/FreeCAD/issues/17996, https://github.com/flathub/org.freecad.FreeCAD/issues/23
+
+## Things done
+
+- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)], [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)], [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)] and other READMEs.
+- [x] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
+  - [x] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
+  - [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)].
+  - [ ] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)] or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+`Assisted-by: Copilot <223556219+Copilot@users.noreply.github.com> (GPT-6.1 Sol)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580217
+base-commit: 6a5a26ad8d8c9344215311ed3899ffeea491af38
