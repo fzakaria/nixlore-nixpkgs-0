@@ -1,48 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust-rs: init at 0.9.7
-Date: Tue, 27 Oct 2026 23:33:39 +0000
-Message-ID: <579730.c6456212438@nixpkgs.nixlore.dev>
-In-Reply-To: <579730@nixpkgs.nixlore.dev>
-References: <579730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pegasus-frontend: 0-unstable-2026-10-02 -> 0-unstable-2026-10-26
+Date: Wed, 28 Oct 2026 01:38:55 +0000
+Message-ID: <579700.c6458344647@nixpkgs.nixlore.dev>
+In-Reply-To: <579700@nixpkgs.nixlore.dev>
+References: <579700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579730#issuecomment-6456212438
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579700#issuecomment-6458344647
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 579730`
-Commit: [`ae29fdfc6ff133718a1d3ee157fba86d5b32c2bd`](https://github.com/NixOS/nixpkgs/commit/ae29fdfc6ff133718a1d3ee157fba86d5b32c2bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae29fdfc6ff133718a1d3ee157fba86d5b32c2bd..pull/579730/head))
-Merge: [`37db25c966fb3faeab5c3773db19035e51284d95`](https://github.com/NixOS/nixpkgs/commit/37db25c966fb3faeab5c3773db19035e51284d95)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/40600746761/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faust-rs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faust-rs
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- faust-rs
+only 2 CI-related commits
+no functionality changed
+https://github.com/user-attachments/assets/8f7a47d8-b6eb-4ab4-babe-f6aafc22410b
