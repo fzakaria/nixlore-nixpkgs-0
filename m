@@ -1,19 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.05] rhash: disable compile-time SHA-NI for x86_64 compatibility
-Date: Wed, 28 Oct 2026 06:35:07 +0000
-Message-ID: <579897.r5678717501@nixpkgs.nixlore.dev>
-In-Reply-To: <579897@nixpkgs.nixlore.dev>
-References: <579897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sizelint: 0.1.5 -> 0.1.6
+Date: Wed, 28 Oct 2026 07:08:55 +0000
+Message-ID: <579905.c6462959482@nixpkgs.nixlore.dev>
+In-Reply-To: <579905@nixpkgs.nixlore.dev>
+References: <579905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579897#pullrequestreview-5678717501
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579905#issuecomment-6462959482
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Aside from that
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+Command: `nixpkgs-review pr 579905`
+Commit: `d558581c0fcd51d37047da709eebac55612a326f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sizelint
