@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bvcxza" <bvcxza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: 2.0.10 -> 2.0.12
-Date: Wed, 28 Oct 2026 15:00:25 +0000
-Message-ID: <580088.patch.4554c408f211@nixpkgs.nixlore.dev>
-In-Reply-To: <580088@nixpkgs.nixlore.dev>
-References: <580088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero-cli: 0.18.5.1 -> 0.18.5.4 & monero-gui: 0.18.5.2 -> 0.18.5.4
+Date: Wed, 28 Oct 2026 15:09:39 +0000
+Message-ID: <580089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580088/commits/4554c408f211de0556077e5ecef389f6490dd538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580089
+X-GitHub-Login: bvcxza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sbt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/monero-project/monero/releases/tag/v0.18.5.3 
+https://github.com/monero-project/monero/releases/tag/v0.18.5.4
 
-diff --git a/pkgs/by-name/sb/sbt/package.nix b/pkgs/by-name/sb/sbt/package.nix
-index 0d3f89699171..e8e11f074ac5 100644
---- a/pkgs/by-name/sb/sbt/package.nix
-+++ b/pkgs/by-name/sb/sbt/package.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sbt";
--  version = "2.0.10";
-+  version = "2.0.12";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
--    hash = "sha256-eD/gwnhWTmf70U7KqazmuUM8+OzgrY9QrUNsskYiEFw=";
-+    hash = "sha256-p5fh2UAmDJ1uigpDT/j8MkfBtxHSzzArrmKuJDKT/lU=";
-   };
- 
-   # This is baked into conf/sbtopts below, so it is the JDK every sbt
+https://github.com/monero-project/monero-gui/releases/tag/v0.18.5.3
+https://github.com/monero-project/monero-gui/releases/tag/v0.18.5.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580089
+base-commit: 0fb9b63eea6aac82767ef23820a20f5c49e2a35f
