@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flux9s: 1.3.0 -> 1.4.5
-Date: Wed, 28 Oct 2026 05:49:02 +0000
-Message-ID: <579935.patch.b99025d4f8cc@nixpkgs.nixlore.dev>
-In-Reply-To: <579935@nixpkgs.nixlore.dev>
-References: <579935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-10-10 -> 0-unstable-2026-10-26
+Date: Wed, 28 Oct 2026 05:49:34 +0000
+Message-ID: <579918.c6461767543@nixpkgs.nixlore.dev>
+In-Reply-To: <579918@nixpkgs.nixlore.dev>
+References: <579918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579935/commits/b99025d4f8cc350f6171666ce7df8dfcd4546942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579918#issuecomment-6461767543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flux9s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@yvnth wants to merge this PR.
 
-diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
-index 4e46e0d0813f..70ac1a9f82a4 100644
---- a/pkgs/by-name/fl/flux9s/package.nix
-+++ b/pkgs/by-name/fl/flux9s/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flux9s";
--  version = "1.3.0";
-+  version = "1.4.5";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "dgunzy";
-     repo = "flux9s";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-atlPQsDkE/9esZC3feMe0o8j1RgkM4zF1W9H8GMB5DY=";
-+    hash = "sha256-Y1hj2zsIfTuqSS0mS2Zk4MOpU9LBM1uycY+9zHNPgdM=";
-   };
- 
--  cargoHash = "sha256-j9ayJzqEURKmmhbpSnNAgeJM4PgEw0K07/hTNo64Teo=";
-+  cargoHash = "sha256-jh+vzDufuF7dteDIuMF/8gRp5jIZy4m0HHSwJBAyJLE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yvnth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yvnth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
