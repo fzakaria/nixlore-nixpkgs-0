@@ -1,59 +1,79 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wesnoth-devel: 1.19.28 -> 1.19.29
-Date: Wed, 28 Oct 2026 13:57:26 +0000
-Message-ID: <580067.patch.ef7c41730829@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wesnoth{,-devel}: clean up dependencies
+Date: Wed, 28 Oct 2026 13:57:27 +0000
+Message-ID: <580067.patch.1d93af891cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <580067@nixpkgs.nixlore.dev>
 References: <580067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580067/commits/ef7c4173082925d363498c0bff098f0620b2ccd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580067/commits/1d93af891cfcd7ad77e41ad6d717598d8a6d0d55
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wesnoth/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/we/wesnoth/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
-index 13c9e8a9aa44..a3e817a7538d 100644
+index a3e817a7538d..1e95e0f562dc 100644
 --- a/pkgs/by-name/we/wesnoth/package.nix
 +++ b/pkgs/by-name/we/wesnoth/package.nix
-@@ -59,7 +59,7 @@ in
+@@ -7,30 +7,26 @@
+   SDL2,
+   SDL2_image,
+   SDL2_mixer,
+-  SDL2_net,
+   makeBinaryWrapper,
+-  SDL2_ttf,
+   sdl3,
+   sdl3-image,
+   sdl3-mixer,
+   pango,
+   gettext,
+-  boost186,
++  boost,
+   libvorbis,
+-  fribidi,
+   dbus,
+-  libpng,
+   openssl,
+   icu,
+   lua5_4,
+   curl,
++  readline,
+   nix-update-script,
+   versionCheckHook,
+   enableDevel ? false,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wesnoth${suffix}";
--  version = if enableDevel then "1.19.28" else "1.18.8";
-+  version = if enableDevel then "1.19.29" else "1.18.8";
+ let
+-  boost = boost186;
+   suffix = lib.optionalString enableDevel "-devel";
  
-   src = fetchFromGitHub {
-     owner = "wesnoth";
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = finalAttrs.version;
-     hash =
-       if enableDevel then
--        "sha256-5S2kgqn+HZIPguQP+FYaK79Cvx0IRnmcGSeWPQflt/g="
-+        "sha256-z2z0CZUMAwOiPgin69aEWXQkSqJHg9Y5pzSsTYUtSGo="
-       else
-         "sha256-Tgp3y120j5nqoBrDo7D9C0FcVO3TH5lf+/SoCjR+ikc=";
-   };
-@@ -110,8 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+   sdl =
+@@ -45,8 +41,6 @@ let
+         SDL2
+         SDL2_image
+         SDL2_mixer
+-        SDL2_net
+-        SDL2_ttf
+       ];
  
-     substituteInPlace packaging/org.wesnoth.Wesnoth${suffix}.desktop \
-       --replace-fail "Name=Battle for Wesnoth" "Name=Battle for Wesnoth${suffix}" \
--      --replace-fail "Exec=sh -c \"wesnoth >/dev/null 2>&1\"" "Exec=sh -c \"wesnoth${suffix} >/dev/null 2>&1\"" \
--      --replace-fail "Exec=sh -c \"wesnoth -e  >/dev/null 2>&1\"" "Exec=sh -c \"wesnoth${suffix} -e  >/dev/null 2>&1\""
-+      --replace-fail "Exec=wesnoth" "Exec=wesnoth${suffix}"
+   # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
+@@ -89,13 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+     boost
+     libvorbis
+-    fribidi
+     dbus
+-    libpng
+     openssl
+     icu
+     lua
+     curl
++    readline
+   ]
+   ++ sdl;
  
-     substituteInPlace packaging/org.wesnoth.Wesnoth${suffix}.appdata.xml \
-       --replace-fail "<name>Battle for Wesnoth</name>" "<name>Battle for Wesnoth${suffix}</name>" \
-@@ -147,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p "$out/bin"
-     ln -s "$app_contents/MacOS/wesnothd${suffix}" "$out/bin/wesnothd${suffix}"
- 
--    # Symlinking the game binary is unsifficient as it would be unable to
-+    # Symlinking the game binary is insufficient as it would be unable to
-     # find the bundle resources
-     makeBinaryWrapper "$app_bundle/Contents/MacOS/wesnoth${suffix}" "$out/bin/wesnoth${suffix}"
-   '';
