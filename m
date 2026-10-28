@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.580.1 -> 2.580.2
-Date: Wed, 28 Oct 2026 17:52:35 +0000
-Message-ID: <580145.c6476491839@nixpkgs.nixlore.dev>
-In-Reply-To: <580145@nixpkgs.nixlore.dev>
-References: <580145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: enable structuredAttrs
+Date: Wed, 28 Oct 2026 17:53:35 +0000
+Message-ID: <580133.merged.1793210015@nixpkgs.nixlore.dev>
+In-Reply-To: <580133@nixpkgs.nixlore.dev>
+References: <580133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580145#issuecomment-6476491839
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580133
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The jenkins-jobs-builder package is broken, so the tests don't work. It's not needed for Jenkins itself though.
+Merged into master as a578ca56827f01e97a5b05b54b5fde20e1d06d20.
