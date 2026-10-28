@@ -1,17 +1,17 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "theraspb3rry" <theraspb3rry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publii: init at 0.48.1
-Date: Wed, 28 Oct 2026 04:53:29 +0000
-Message-ID: <576230.c6460987769@nixpkgs.nixlore.dev>
-In-Reply-To: <576230@nixpkgs.nixlore.dev>
-References: <576230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sprite: 0.0.1-rc48 -> 2026-10-20-hotfix.1
+Date: Wed, 28 Oct 2026 07:31:55 +0000
+Message-ID: <576253.c6463339242@nixpkgs.nixlore.dev>
+In-Reply-To: <576253@nixpkgs.nixlore.dev>
+References: <576253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576230#issuecomment-6460987769
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576253#issuecomment-6463339242
+X-GitHub-Login: theraspb3rry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is quite unfortunate that you did not try to devendor electron from it, as it will most likely just become out of date again.
+Yep @jonstacks has got it right! Our docs are out of date here (we've moved our docs recently and this hasn't been updated since it seems). I've asked our docs team to have a look at updating this.
 
-I don't see a problem if we attempt it on the next update. :)
+The current latest version is `2026-10-20-hotfix.1`
