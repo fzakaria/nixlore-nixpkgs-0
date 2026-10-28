@@ -1,119 +1,63 @@
-From: "Leonard Vincent Simon Pahlke" <leonardpahlke@pm.me>
+From: "knikou01" <knikou01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.omsdk: init at 1.2.519
-Date: Wed, 28 Oct 2026 17:07:29 +0000
-Message-ID: <580135.patch.6b603bae94e0@nixpkgs.nixlore.dev>
-In-Reply-To: <580135@nixpkgs.nixlore.dev>
-References: <580135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyprkbm: init at 0.1.0
+Date: Wed, 28 Oct 2026 17:08:34 +0000
+Message-ID: <580136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580135/commits/6b603bae94e08a9e7cd19d8d0ffbdd72c4c10562
-X-GitHub-Login: leonardpahlke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580136
+X-GitHub-Login: knikou01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dell OpenManage Python SDK, required by the dellemc.openmanage Ansible
-collection (bundled in python3Packages.ansible) for its iDRAC modules.
+hyprKBM is a keybind manager for Hyprland's Lua configuration (Hyprland 0.55+). It shows every bind from `hyprland.lua` and its own on a keyboard. It adds, overrides or removes binds without editing `hyprland.lua`, and a user service keeps them applied across reloads.
 
-PyPI only ships a wheel. The `future` dependency is dropped because it is
-only used for `past.builtins.long` and python3Packages.future is disabled
-on Python >= 3.13; the two imports are replaced with `long = int`.
+Homepage: https://github.com/phos-org/hyprKBM
+Release: https://github.com/phos-org/hyprKBM/releases/tag/v0.1.0
 
-Assisted-by: Claude (Claude Opus 5.5, claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+The tools are Python (standard library only) and are wrapped with Lua 5.4 (it reads `hyprland.lua`), Quickshell (the panel and the cheatsheet) and libnotify on their PATH. `hyprctl` comes from the user's running Hyprland. The package ships a systemd user unit, `hyprkbm-watch.service`.
+
+**Automation/AI disclosure:** the package expression, both commits and this description were drafted with Claude Code (Claude Opus 5.5), and both commits carry an `Assisted-by:` trailer. Claude Code also ran the build and the tests below. I have read the expression and this description, I understand them, and I'm responsible for them. I'm one of hyprKBM's upstream developers and will maintain the package.
+
+**Testing** (x86_64-linux, run by Claude Code in a `nixos/nix` container against this branch): `nix-build -A hyprkbm` succeeds. Then every binary in `result/bin`:
+- `hyprkbm` runs `--version`, `--help`, `--binds`, `--export md` and `--status` against a sample `hyprland.lua`, which exercises the wrapped Lua 5.4.
+- `hyprkbm-apply --preview` validates its input and reports the error as JSON.
+- `hyprkbm-watch` exits cleanly with "not inside a Hyprland session".
+
+All three wrappers put Lua, Quickshell and `notify-send` on PATH, and the unit's `ExecStart` points into the store. The panel and the cheatsheet need a running Hyprland session, so they weren't exercised in the container.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/omsdk/default.nix          | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/omsdk/default.nix
-
-diff --git a/pkgs/development/python-modules/omsdk/default.nix b/pkgs/development/python-modules/omsdk/default.nix
-new file mode 100644
-index 000000000000..666b64888a12
---- /dev/null
-+++ b/pkgs/development/python-modules/omsdk/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  python,
-+  pysnmp,
-+  pyyaml,
-+  requests,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "omsdk";
-+  version = "1.2.519";
-+  # PyPI only ships a wheel and the upstream GitHub repository is gone
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    format = "wheel";
-+    hash = "sha256-w3GXhYce4oJszi315+b90Zmj2OpFyhITqkpZVD/U5EQ=";
-+  };
-+
-+  dependencies = [
-+    pysnmp
-+    pyyaml
-+    requests
-+  ];
-+
-+  pythonRemoveDeps = [
-+    # only used for `past.builtins.long`, which is replaced below;
-+    # python3Packages.future is disabled on Python >= 3.13
-+    "future"
-+    # backport of a module that is part of the standard library
-+    "ipaddress"
-+    # not packaged and never imported
-+    "pysnmp_mibs"
-+  ];
-+
-+  postInstall = ''
-+    for f in omdrivers/lifecycle/iDRAC/iDRAC{Config,Streaming}.py; do
-+      substituteInPlace "$out/${python.sitePackages}/$f" \
-+        --replace-fail "from past.builtins import long" "long = int"
-+    done
-+  '';
-+
-+  pythonImportsCheck = [
-+    "omsdk"
-+    "omsdk.sdkinfra"
-+    "omsdk.sdkcreds"
-+    "omsdk.sdkfile"
-+    "omsdk.sdkprotopref"
-+    "omsdk.http.sdkwsmanbase"
-+    "omdrivers"
-+    "omdrivers.enums.iDRAC.iDRAC"
-+    "omdrivers.types.iDRAC.RAID"
-+    "omdrivers.lifecycle.iDRAC.iDRACConfig"
-+    "omdrivers.lifecycle.iDRAC.iDRACStreaming"
-+  ];
-+
-+  meta = {
-+    description = "Dell OpenManage Python SDK for managing PowerEdge servers and chassis";
-+    longDescription = ''
-+      Python library to automate the lifecycle management of Dell PowerEdge
-+      servers through the iDRAC's Redfish and WS-Man interfaces. It is used by
-+      the dellemc.openmanage Ansible collection.
-+    '';
-+    homepage = "https://pypi.org/project/omsdk/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ leonardpahlke ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fae408a16c86..aee6a657ff5f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12595,6 +12595,8 @@ self: super: with self; {
- 
-   omrdatasettools = callPackage ../development/python-modules/omrdatasettools { };
- 
-+  omsdk = callPackage ../development/python-modules/omsdk { };
-+
-   oncalendar = callPackage ../development/python-modules/oncalendar { };
- 
-   ondilo = callPackage ../development/python-modules/ondilo { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/580136
+base-commit: f6ac658dfec979a07e284885288fa55cbf9f5172
