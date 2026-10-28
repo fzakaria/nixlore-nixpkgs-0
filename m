@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kossLAN" <kossLAN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.browser-mod: 3.4.0 -> 3.4.1
-Date: Wed, 28 Oct 2026 12:51:44 +0000
-Message-ID: <579822.merged.1793191904@nixpkgs.nixlore.dev>
-In-Reply-To: <579822@nixpkgs.nixlore.dev>
-References: <579822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtengine: 0.2.2 -> 0.2.3
+Date: Wed, 28 Oct 2026 12:56:34 +0000
+Message-ID: <579880.r5682906174@nixpkgs.nixlore.dev>
+In-Reply-To: <579880@nixpkgs.nixlore.dev>
+References: <579880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579880#pullrequestreview-5682906174
+X-GitHub-Login: kossLAN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95900dc91ec5502e4e6ede8cf8aaee3250a42e32.
+Looks good
