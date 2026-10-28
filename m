@@ -1,15 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modrinth-app: stuck compiling and build cache doesnt exist on hydra server
-Date: Wed, 28 Oct 2026 12:02:32 +0000
-Message-ID: <579149.c6468461625@nixpkgs.nixlore.dev>
-In-Reply-To: <579149@nixpkgs.nixlore.dev>
-References: <579149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-freeze: 2.1.0 -> 2.2.0
+Date: Wed, 28 Oct 2026 12:03:47 +0000
+Message-ID: <579215.merged.1793189027@nixpkgs.nixlore.dev>
+In-Reply-To: <579215@nixpkgs.nixlore.dev>
+References: <579215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579149#issuecomment-6468461625
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579215
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@encode42 the branding is considered unfree due to https://github.com/modrinth/code/blob/main/COPYING.md
+Merged into master as 8b86b8fde6172ec28136ad6ba9901d2b66f9c082.
