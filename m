@@ -1,63 +1,81 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cloudflare-warp: add logLevel option
-Date: Wed, 28 Oct 2026 17:59:50 +0000
-Message-ID: <580166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cloudflare-warp: add logLevel option
+Date: Wed, 28 Oct 2026 17:59:51 +0000
+Message-ID: <580166.patch.5a19abf32596@nixpkgs.nixlore.dev>
+In-Reply-To: <580166@nixpkgs.nixlore.dev>
+References: <580166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580166/commits/5a19abf32596b5130d30438613c3960ca969ac25
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- warp-svc writes its debug-level output to stdout without syslog priorities and has no way to configure it.
-- journald stores every line at priority `info`.
-- `LogLevelMax=` cannot separate the levels: every line has priority `info`. `LogLevelMax=warning` (as in #507309) drops warnings and errors along with the noise.
-- on one of my always-connected clients this came to about 130k lines (40 MB) per day, mostly DEBUG and INFO. Users have reported the daemon filling disks since 2023, with no response from Cloudflare.
-  - https://community.cloudflare.com/t/warp-svc-fill-my-server-disk-with-log/561281
-  - https://community.cloudflare.com/t/warp-client-logging-configuration/777324
-
-This PR adds a configurable option `services.cloudflare-warp.logLevel` (`info`, `warn`, `error`; default `null`)
-
-notes:
-
-- Continuation lines and stderr (panics included) have no level prefix and are always kept.
-- `NO_COLOR=1` is now always set. warp-svc emits ANSI colors even when stdout is not a TTY.
-- The daemon's own logs under `/var/log/cloudflare-warp`, which `warp-diag` collects, are unaffected.
-
-Tested with cloudflare-warp 2026.8.2115.0 in a local NixOS VM test with `logLevel = "warn"`: all DEBUG and INFO lines were dropped; WARN, ERROR, a backtrace, and systemd's messages about the unit were kept. The test is not included because warp-svc is unfree.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- warp-svc logs all levels at journal priority 'info'. It can't be
+  filtered with LogLevelMax=.
+- Continuation lines and stderr (panics included) have no level prefix
+  and are always kept.
+- warp-svc emits ANSI colors even when stdout is not a TTY; NO_COLOR=1
+  disables them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580166
-base-commit: 47d29a47656cd746e0e151068198430f77ad9830
+ .../services/networking/cloudflare-warp.nix   | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/cloudflare-warp.nix b/nixos/modules/services/networking/cloudflare-warp.nix
+index 0d7a1a987b51..1e96b4bde306 100644
+--- a/nixos/modules/services/networking/cloudflare-warp.nix
++++ b/nixos/modules/services/networking/cloudflare-warp.nix
+@@ -6,6 +6,15 @@
+ }:
+ let
+   cfg = config.services.cloudflare-warp;
++
++  logFilterPattern = "~^[0-9-]+T[0-9:.]+Z +(${
++    {
++      info = "TRACE|DEBUG";
++      warn = "TRACE|DEBUG|INFO";
++      error = "TRACE|DEBUG|INFO|WARN";
++    }
++    .${cfg.logLevel}
++  })";
+ in
+ {
+   options.services.cloudflare-warp = {
+@@ -34,6 +43,22 @@ in
+     openFirewall = lib.mkEnableOption "opening UDP ports in the firewall" // {
+       default = true;
+     };
++
++    logLevel = lib.mkOption {
++      type = lib.types.nullOr (
++        lib.types.enum [
++          "info"
++          "warn"
++          "error"
++        ]
++      );
++      default = null;
++      example = "warn";
++      description = ''
++        Minimum level of warp-svc events to keep in the journal, or `null` to
++        keep all of them.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -79,7 +104,12 @@ in
+           AmbientCapabilities = caps;
+           Restart = "always";
+           RestartSec = 5;
+-          Environment = [ "RUST_BACKTRACE=full" ];
++          Environment = [
++            "RUST_BACKTRACE=full"
++            # Keep ANSI color codes out of the journal.
++            "NO_COLOR=1"
++          ];
++          LogFilterPatterns = lib.mkIf (cfg.logLevel != null) logFilterPattern;
+           WorkingDirectory = cfg.rootDir;
+ 
+           # See the systemd.exec docs for the canonicalized paths, the service
