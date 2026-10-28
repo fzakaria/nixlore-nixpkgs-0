@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: remove knarkzel
-Date: Wed, 28 Oct 2026 09:36:38 +0000
-Message-ID: <579984.patch.fa81c232072e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maintainers: remove vonixxx
+Date: Wed, 28 Oct 2026 09:36:39 +0000
+Message-ID: <579984.patch.cedbb815cceb@nixpkgs.nixlore.dev>
 In-Reply-To: <579984@nixpkgs.nixlore.dev>
 References: <579984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984/commits/fa81c232072eeb9a76f465e117778d6e6fdc6901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984/commits/cedbb815ccebde2eddab67cc021d9a14cefe3fa2
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- maintainers/maintainer-list.nix                | 6 ------
- pkgs/by-name/he/headphones-toolbox/package.nix | 1 -
- 2 files changed, 7 deletions(-)
+ maintainers/maintainer-list.nix  | 6 ------
+ pkgs/by-name/wh/when/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 09a576f9a1b8..f6edafc4cc9b 100644
+index f6edafc4cc9b..d6e06d95f5b3 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -15561,12 +15561,6 @@
-     github = "KnairdA";
-     githubId = 498373;
+@@ -31200,12 +31200,6 @@
+     githubId = 3413119;
+     name = "Vonfry";
    };
--  knarkzel = {
--    email = "knarkzel@gmail.com";
--    name = "Knarkzel";
--    github = "svelterust";
--    githubId = 85593302;
+-  vonixxx = {
+-    email = "vonixxx@tuta.io";
+-    github = "vonixxx";
+-    githubId = 144771550;
+-    name = "Luca Uricariu";
 -  };
-   knightfemale = {
-     email = "2067834160@qq.com";
-     github = "knightfemale";
-diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
-index d5e6b9565523..28787c3bc3b3 100644
---- a/pkgs/by-name/he/headphones-toolbox/package.nix
-+++ b/pkgs/by-name/he/headphones-toolbox/package.nix
-@@ -52,7 +52,6 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "headphones-toolbox";
-     maintainers = with lib.maintainers; [
-       flacks
--      knarkzel
-       nyabinary
-     ];
-     platforms = lib.platforms.linux;
+   voronind = {
+     email = "hi@voronind.com";
+     name = "Dmitry Voronin";
+diff --git a/pkgs/by-name/wh/when/package.nix b/pkgs/by-name/wh/when/package.nix
+index 4554caff5b97..a25b78b9a884 100644
+--- a/pkgs/by-name/wh/when/package.nix
++++ b/pkgs/by-name/wh/when/package.nix
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://www.lightandmatter.com/when/when.html";
+     license = lib.licenses.gpl2Only;
+     mainProgram = "when";
+-    maintainers = with lib.maintainers; [ vonixxx ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+ })
