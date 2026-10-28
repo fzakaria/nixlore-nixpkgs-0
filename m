@@ -1,27 +1,19 @@
-From: "fabianhm-cicada" <fabianhm-cicada@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] context-mapper-cli: init at 6.12.0
-Date: Wed, 28 Oct 2026 03:32:02 +0000
-Message-ID: <579808.c6459955219@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 03:35:41 +0000
+Message-ID: <579808.r5677487564@nixpkgs.nixlore.dev>
 In-Reply-To: <579808@nixpkgs.nixlore.dev>
 References: <579808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579808#issuecomment-6459955219
-X-GitHub-Login: fabianhm-cicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579808#pullrequestreview-5677487564
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Self-approval to link both accounts (vouch for adding myself as maintainer of this package)
 
-Command: `nixpkgs-review pr 579808`
-Commit: `6c0d27528121234288d12a27e979e9776fa86ed5`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- context-mapper-cli
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
