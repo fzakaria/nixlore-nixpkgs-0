@@ -1,29 +1,36 @@
 From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresql: fix purl
-Date: Wed, 28 Oct 2026 21:43:50 +0000
-Message-ID: <580245.patch.1b666b7f8645@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libpq: fix purl
+Date: Wed, 28 Oct 2026 21:43:51 +0000
+Message-ID: <580245.patch.ad4abb1f71d0@nixpkgs.nixlore.dev>
 In-Reply-To: <580245@nixpkgs.nixlore.dev>
 References: <580245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580245/commits/1b666b7f864597aecc4572e0922657f9f7ba2766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580245/commits/ad4abb1f71d00c7596024cfbeb5ab4eb7d79f5c5
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/sql/postgresql/libpq.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 38e5730f9ba3..9d2215e2be96 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -150,6 +150,11 @@ stdenv'.mkDerivation (finalAttrs: {
-     # rev, not tag, on purpose: allows updating when new versions
-     # are "stamped" a few days before release (tag).
-     inherit hash rev;
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 96c05fdf54c6..42b4212f31ba 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -42,12 +42,17 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+   version = "18.6";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitHub rec {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+     rev = "refs/tags/REL_18_6";
+     hash = "sha256-ySffxlG7jlNyzx++BmIN+WuaQ9TMAJt/qER9wIjd6B8=";
 +    # rev might be "refs/tags/REL_x_y" which is not a valid tag
 +    meta.identifiers.purlParts = {
 +      type = "github";
