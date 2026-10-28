@@ -1,52 +1,57 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bintools-wrapper: speed up the rpath search and resolve library directories as the kernel does
-Date: Wed, 28 Oct 2026 14:00:13 +0000
-Message-ID: <579802.c6471011088@nixpkgs.nixlore.dev>
-In-Reply-To: <579802@nixpkgs.nixlore.dev>
-References: <579802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.mypy-boto3-*: updates
+Date: Wed, 28 Oct 2026 14:10:30 +0000
+Message-ID: <579771.c6471254430@nixpkgs.nixlore.dev>
+In-Reply-To: <579771@nixpkgs.nixlore.dev>
+References: <579771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579802#issuecomment-6471011088
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579771#issuecomment-6471254430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making these fixes. Your component-by-component walk fits my mental model of what should happen, and the tests and write-up make it easy to follow.
+## `nixpkgs-review` result
 
-I fuzzed `resolveLibDir` in the following cases:
-- fake store reached through a symlinked parent
-- store→store links, both absolute and relative
-- outside→store links
-- chains
-- dangling links
-- loops
-- `..` everywhere
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For every path that exists, the result was the same directory as `realpath -e`, with no `.` or `..` left.
+Command: `nixpkgs-review pr 579771`
+Commit: `66c7c3078096296a45470a6f943c048c5d9656dd`
 
-The only store/non-store differences came from reaching the store through its real name instead of `$NIX_STORE`, and staging doesn't recognize those either. Maybe it should.
+---
+### `x86_64-linux`
 
-I did find one regression, though. `resolveLibDir` assumes an absolute path, but the separate `-L <dir>` form adds its argument to `libDirs` unchanged:
+  ✅ 31 packages built:
 
-https://github.com/NixOS/nixpkgs/blob/b39c2026393d561a7da43e9747991d94dfec004b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh#L131-L132
-
-So a relative directory is resolved against `/` instead of `$PWD`.
-
-| `-L` | this PR | staging (`realpath -s`) |
-|---|---|---|
-| `.` | `/` | `/nix/store/…-bash-interactive-5.3p20` |
-| `lib` | `/lib` | `/nix/store/…-bash-interactive-5.3p20/lib` |
-| `./lib` | `/lib` | `/nix/store/…-bash-interactive-5.3p20/lib` |
-
-The `[ -d "$dir" ]` check before it, by contrast, is relative to `$PWD`. This only matters for direct `ld -L <relative>` calls with the working directory in the store. I assume this is rare, but IDK.
-
-Something like this before the call would fix it:
-```bash
-[[ "$dir" == /* ]] || dir="$PWD/$dir"
-```
-Alternatively, skip relative directories outside the store, as the wrapper before #472652 effectively did for a bare `lib`. I don't like this option very much.
-
-In every case we should add a test case in `cc-wrapper` for this edge.
-
-With that fixed, this looks good to me.
+- python313Packages.botocore-stubs
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-appstream
+- python313Packages.mypy-boto3-kms
+- python313Packages.mypy-boto3-lightsail
+- python313Packages.mypy-boto3-marketplace-catalog
+- python313Packages.mypy-boto3-ivs
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-sso-admin
+- python313Packages.types-aiobotocore
+- python314Packages.boto3-stubs
+- python314Packages.botocore-stubs
+- python313Packages.mypy-boto3-ecr
+- python313Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-ecr
+- python314Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-eks
+- python314Packages.mypy-boto3-kms
+- python314Packages.mypy-boto3-lightsail
+- python314Packages.mypy-boto3-marketplace-catalog
+- python314Packages.mypy-boto3-appstream
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-sso-admin
+- python314Packages.types-aiobotocore
+- python314Packages.mypy-boto3-eks
+- aws-sam-cli
+- python314Packages.mypy-boto3-mediaconnect
+- python313Packages.mypy-boto3-mediaconnect
+- python314Packages.mypy-boto3-ivs
