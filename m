@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlogue: 0.12.0 -> 0.12.1
-Date: Wed, 28 Oct 2026 12:10:07 +0000
-Message-ID: <580026.patch.3914128eba2e@nixpkgs.nixlore.dev>
-In-Reply-To: <580026@nixpkgs.nixlore.dev>
-References: <580026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cpython: 3.11.17 -> 3.11.18; 3.12.15 -> 3.12.16; 3.13.17 -> 3.13.18; 3.14.8 -> 3.14.10; 3.15.0 -> 3.15.2
+Date: Wed, 28 Oct 2026 12:10:52 +0000
+Message-ID: <580027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580026/commits/3914128eba2e2734ba546b4029c0b84a1932e108
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580027
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlogue/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://docs.python.org/release/3.11.18/whatsnew/changelog.html
+https://docs.python.org/release/3.12.16/whatsnew/changelog.html
+https://docs.python.org/release/3.13.18/whatsnew/changelog.html
+https://docs.python.org/release/3.14.10/whatsnew/changelog.html
+https://docs.python.org/release/3.15.2/whatsnew/changelog.html
 
-diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
-index e3d3b09a75e2..44a32426e66e 100644
---- a/pkgs/by-name/gi/gitlogue/package.nix
-+++ b/pkgs/by-name/gi/gitlogue/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitlogue";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   __structuredAttrs = true;
- 
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "unhappychoice";
-     repo = "gitlogue";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CqaZFng7TTWIGaQbhTYCl+wRdOs0TN4f+thkV8K9Bf8=";
-+    hash = "sha256-aG/q97qbIctQGXgAeAXUSyCG6wtUxRYAKc3TM0NLNOo=";
-   };
- 
--  cargoHash = "sha256-upeILLWszjVa2HhMP05b5C1HrLE5EknV2OXXxizVz/c=";
-+  cargoHash = "sha256-pA8i0bQcMRnmcU7YjkZpM/3zneVKE+DDLY2aTto40wQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Fixes: CVE-2026-114583, CVE-2026-115557, CVE-2026-12345
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580027
+base-commit: a074ad62f605602dce553a39f157b41aa64f4532
