@@ -1,47 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hyperscan: fix eval
-Date: Wed, 28 Oct 2026 16:04:59 +0000
-Message-ID: <580108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hyperscan: fix eval
+Date: Wed, 28 Oct 2026 16:05:00 +0000
+Message-ID: <580108.patch.27e0bab5f665@nixpkgs.nixlore.dev>
+In-Reply-To: <580108@nixpkgs.nixlore.dev>
+References: <580108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580108/commits/27e0bab5f665faabf7aaa5437f054f091a501bea
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580108
-base-commit: 61e26c4c9a18304e4b2e9d3cf184b7fa92895300
+ pkgs/development/python-modules/hyperscan/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
+index 5fcdb14b8e81..747ca37bc0dd 100644
+--- a/pkgs/development/python-modules/hyperscan/default.nix
++++ b/pkgs/development/python-modules/hyperscan/default.nix
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   env.CMAKE_ARGS = lib.toString [
+-    (lib.cmakeFeature "HS_SRC_ROOT" pkgs.hyperscan.src.outPath)
++    (lib.cmakeFeature "HS_SRC_ROOT" pkgs.vectorscan.src.outPath)
+     (lib.cmakeFeature "HS_BUILD_LIB_ROOT" "${lib-deps}/lib")
+   ];
+ 
