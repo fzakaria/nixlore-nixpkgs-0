@@ -1,46 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcporter: 0.15.0 -> 0.17.1
-Date: Wed, 28 Oct 2026 17:57:44 +0000
-Message-ID: <580164.patch.b3c61a7205f9@nixpkgs.nixlore.dev>
-In-Reply-To: <580164@nixpkgs.nixlore.dev>
-References: <580164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update baksa
+Date: Wed, 28 Oct 2026 17:59:48 +0000
+Message-ID: <580165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580164/commits/b3c61a7205f9b8ce6b2de3383fd59e9d0e75588a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580165
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+SC voting link arrived to my old email as this is the first time I'm eligible for voting, so this PR updates my email and matrix contacts.
+## Things done
 
-diff --git a/pkgs/by-name/mc/mcporter/package.nix b/pkgs/by-name/mc/mcporter/package.nix
-index 2b541a8d92a4..b1f0e8a50111 100644
---- a/pkgs/by-name/mc/mcporter/package.nix
-+++ b/pkgs/by-name/mc/mcporter/package.nix
-@@ -15,20 +15,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcporter";
--  version = "0.15.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "openclaw";
-     repo = "mcporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ilTScTb1vE5V4Qzh4aLa3bPGbv/khx1abvZs1rNvDsM=";
-+    hash = "sha256-iocO27hi4q23pOpYql70qO8OTWTTDGDkEaVm/Q8AYwA=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-9sY8rfXf/y+XI8Jl+zIN0B3tq7FxBhYcejKx1yMcKj4=";
-+    hash = "sha256-cusO172/2xDB4LR93Eag+PWJUAaT5Cgx5eI+KXFgccw=";
-   };
- 
-   nativeBuildInputs = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580165
+base-commit: 47d29a47656cd746e0e151068198430f77ad9830
