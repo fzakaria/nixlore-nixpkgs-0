@@ -1,30 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "silikeite" <silikeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Wed, 28 Oct 2026 23:37:21 +0000
-Message-ID: <579760.rc4407213931@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Wed, 28 Oct 2026 23:50:18 +0000
+Message-ID: <579810.c6483785280@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4407213931
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6483785280
+X-GitHub-Login: silikeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
-> @@ -52,9 +94,173 @@ let
-> [...]
-> +    unsupported here, and is caught by testIdentityUnsupportedNull.
-> +  */
-> +  userSupport =
-> +    let
-> +      svc = evalResult.config.identity-plain or { };
-> +      v = if svc ? identity then svc.identity.user else null;
-> +    in
-> +    (builtins.tryEval v).success && v != null;
+> Can you please try building it with older patchelf?
 
-Try not to use `tryEval`. Falling back like that is convenient but too magical.
-If for some unrelated reason the probe fails, it won't be caught by the suite.
-
-If you were to require that the caller provides a `userSupport` bool themselves, then it will blow up in exactly the way that a test should, showing clearly that something is wrong instead of failing silently.
+Is there a way to downgrade only patchelf and not the entire nixpkgs for a given package? Right now all I can prove is that we don't get the segfault with the latest nixos-unstable prior to the patchelf upgrade.
