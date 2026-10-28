@@ -1,38 +1,65 @@
-From: "Evert Provoost" <evert@eprovst.net>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] multiviewer-for-f1: 2.12.0 -> 2.16.1
+Subject: [PATCH 0/1] [Backport release-26.05] asterisk: drop 21, 20.18.2 -> 20.21.0, 22.8.2 -> 22.11.0, 23.2.2 -> 23.5.0
 Date: Wed, 28 Oct 2026 09:42:52 +0000
-Message-ID: <579987.patch.585fc3f800f7@nixpkgs.nixlore.dev>
-In-Reply-To: <579987@nixpkgs.nixlore.dev>
-References: <579987@nixpkgs.nixlore.dev>
+Message-ID: <579988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579987/commits/585fc3f800f7ee5094575083c3539bc19b5a1fbd
-X-GitHub-Login: eprovst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579988
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://multiviewer.app/changelog#version-2.16.1
----
- pkgs/by-name/mu/multiviewer-for-f1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of #577687 to release-26.05.
 
-diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-index 1e58e5612a47..7dbb59ab88a8 100644
---- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-+++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-@@ -34,11 +34,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "multiviewer-for-f1";
--  version = "2.12.0";
-+  version = "2.16.1";
- 
-   src = fetchurl {
--    url = "https://releases.multiviewer.app/v/2.12.0/1/96R-0C1s8UqDUXq5RCvEsGVBneRwcCF0/multiviewer_2.12.0_amd64.deb";
--    hash = "sha256-eppdmS5ZdZDwwSvMDB3TZbXbbns0NvlSbCj0ydnR36A=";
-+    url = "https://releases.multiviewer.app/v/2.16.1/1/lFlUvRVZ-9vBGAVOVI_zQctDOEkAQjYC/multiviewer_2.16.1_amd64.deb";
-+    hash = "sha256-XzGK/buBvZ0YhEIa8WMbw8cB9CENekPMhcIxfaT1rO4=";
-   };
- 
-   nativeBuildInputs = [
+Fixes #579709 (CVE-2026-57193, LDAP filter injection in `res_config_ldap`, GHSA-r6c2-hwc2-j4mp). Upstream fixed it in 20.20.1, 21.12.3, 22.10.1 and 23.4.1; release-26.05 currently ships 20.18.2, 22.8.2 and 23.2.2, which are all vulnerable. master is already fixed by #577687.
+
+Changes (cherry-picked as-is with `-x`):
+- asterisk_20: 20.18.2 -> 20.21.0 (`asterisk-stable`)
+- asterisk_22: 22.8.2 -> 22.11.0 (`asterisk`, `asterisk-lts`, `asterisk-ldap`)
+- asterisk_23: 23.2.2 -> 23.5.0
+- bundled pjproject: 2.15.1 -> 2.17
+- asterisk 21 (EOL 2026-10-18) dropped from the version set. On release-26.05 it was never exposed in `all-packages.nix`, so I wouldn't consider this a breaking change. Keeping it would require another pjsip version.
+
+Changelogs:
+- https://github.com/asterisk/asterisk/releases/tag/20.21.0
+- https://github.com/asterisk/asterisk/releases/tag/22.11.0
+- https://github.com/asterisk/asterisk/releases/tag/23.5.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579988
+base-commit: 91ec4d7d18925d7bf855b85e80929ddc5af7a749
