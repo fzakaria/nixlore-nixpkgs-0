@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] services.xray: add settingsExtension option for YAML and TOML config support
-Date: Sun, 25 Oct 2026 11:17:13 +0000
-Message-ID: <449561.c6396953259@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 17:10:33 +0000
+Message-ID: <449561.c6475567163@nixpkgs.nixlore.dev>
 In-Reply-To: <449561@nixpkgs.nixlore.dev>
 References: <449561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561#issuecomment-6396953259
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561#issuecomment-6475567163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7849
+Why do we need to support 3 settings formats if one has disadvantages and others are seemingly equal?
