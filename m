@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbaoPlugins.kms-aws: 0.1.0 -> 0.1.1
-Date: Wed, 28 Oct 2026 23:00:36 +0000
-Message-ID: <580279.patch.5a05a0c8cc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <580279@nixpkgs.nixlore.dev>
-References: <580279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pikepdf: 10.16.0 -> 10.17.0
+Date: Wed, 28 Oct 2026 23:03:31 +0000
+Message-ID: <580280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580279/commits/5a05a0c8cc4c4dae210737090c81cc86982cdba8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580280
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbao/plugins/kms-aws/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.16.0...v10.17.0
 
-diff --git a/pkgs/by-name/op/openbao/plugins/kms-aws/package.nix b/pkgs/by-name/op/openbao/plugins/kms-aws/package.nix
-index 0e1aa97782ca..ef8c47cf2499 100644
---- a/pkgs/by-name/op/openbao/plugins/kms-aws/package.nix
-+++ b/pkgs/by-name/op/openbao/plugins/kms-aws/package.nix
-@@ -8,16 +8,16 @@ mkOpenbaoPlugin (finalAttrs: {
-   plugin = "kms-aws";
-   pluginType = "kms";
-   pluginName = "awskms";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao-plugins";
-     tag = "kms-aws-v${finalAttrs.version}";
--    hash = "sha256-TD2xQQEOOLS9yUtoRyVt61auOpNh+zUv/CrRRplYTB4=";
-+    hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
-   };
- 
--  vendorHash = "sha256-bgFfpT1CElxt3FyZoMRYc1M2UAXa/4iow42DUrP7x2E=";
-+  vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
- 
-   meta = {
-     description = "OpenBao KMS plugin for Auto Unseal via AWS";
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.17.0/docs/releasenotes/version10.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580280
+base-commit: bc4166fd4a4852bd7d86127f4940eabb3f82d67d
