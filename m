@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vermouth: 2.6.1 -> 2.7.0
-Date: Wed, 28 Oct 2026 13:13:32 +0000
-Message-ID: <580051.patch.ddccb85c8e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <580051@nixpkgs.nixlore.dev>
-References: <580051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocron: 0.13.3 -> 0.14.1
+Date: Wed, 28 Oct 2026 13:17:01 +0000
+Message-ID: <580039.c6470003561@nixpkgs.nixlore.dev>
+In-Reply-To: <580039@nixpkgs.nixlore.dev>
+References: <580039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580051/commits/ddccb85c8e6c834ef34356556b02070aeec0e351
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580039#issuecomment-6470003561
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vermouth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@JuliusFreudenberger wants to merge this PR.
 
-diff --git a/pkgs/by-name/ve/vermouth/package.nix b/pkgs/by-name/ve/vermouth/package.nix
-index bf9fff6f1af1..3d3cf765b351 100644
---- a/pkgs/by-name/ve/vermouth/package.nix
-+++ b/pkgs/by-name/ve/vermouth/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vermouth";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "dekomote";
-     repo = "vermouth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jQvt4IMpqyM/fxjFT/pm5skgSuHhBShOWTgTXcGC6cs=";
-+    hash = "sha256-lLdTmZCPSFU9GRMABKPXOXuAKO4rkALWF2rPpyMSW2Y=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
