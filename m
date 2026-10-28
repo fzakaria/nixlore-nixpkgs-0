@@ -1,21 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireless: add support for setting wireless regdom
-Date: Wed, 28 Oct 2026 01:45:17 +0000
-Message-ID: <528908.c6458430070@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 14:26:28 +0000
+Message-ID: <528908.c6471643488@nixpkgs.nixlore.dev>
 In-Reply-To: <528908@nixpkgs.nixlore.dev>
 References: <528908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528908#issuecomment-6458430070
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528908#issuecomment-6471643488
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also interested in this for the valve wireless dongle.
+@corngood
 
-> with regdom at 00 the 6 GHz band is PASSIVE-SCAN, so the link is degraded.
+> I'm also interested in this for the valve wireless dongle.
 
-Not sure what you mean by degraded, but for me it completely fails to connect, and `iw reg set CA` fixes it.
+yeah that's my use case too :)
 
-This PR seems to work fine for me.
+so i think the plan going forward is to have a unified regdom option for everything (wpa_supplicant, hostapd, iwd, etc.) and fallback to `iw reg set` in case none of the above are used. i don't really have time right now to do that, if someone wants to take over, feel free.
