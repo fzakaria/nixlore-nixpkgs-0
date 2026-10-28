@@ -1,61 +1,50 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "0x4bs3nt" <hi@4bs3nt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: 0.1.2 -> 0.1.3
-Date: Wed, 28 Oct 2026 22:52:59 +0000
-Message-ID: <580274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: 0.1.2 -> 0.1.3
+Date: Wed, 28 Oct 2026 22:53:00 +0000
+Message-ID: <580274.patch.0f81cde80956@nixpkgs.nixlore.dev>
+In-Reply-To: <580274@nixpkgs.nixlore.dev>
+References: <580274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580274/commits/0f81cde80956e7900bdf4b1dc891bcea6ba0e379
 X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates t3code from 0.1.2 to 0.1.3 and refreshes the source and pnpm dependency hashes.
-
-Release notes: https://github.com/pingdotgg/t3code/releases/tag/v0.1.3
-
-Validation on x86_64-linux:
-- Full package build passed with system configured sandboxing enabled.
-- `nixpkgs-review wip` passed against upstream master: one package built, `t3code`.
-- CLI reports `t3 v0.1.3`.
-- All 18 resource-monitor Rust unit tests passed during the build.
-- Desktop resource monitoring works.
-- PDF preview rendering, zoom, search, and reopening work.
-
-## Things done
-
-Updates t3code from 0.1.2 to 0.1.3 and refreshes the source and pnpm dependency hashes.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580274
-base-commit: 22dd0e6914ee307bdd1f8aa2e7fa09c022f87e85
+ pkgs/by-name/t3/t3code/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 4e49291c4658..d8ca4fb1c502 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.1.2";
++    version = "0.1.3";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-C5l7541kanlsukhswrAEu8GFpr/YpWDnofJ5dlg7+LM=";
++      hash = "sha256-xxmwaHPkXzR0CAtknCc6raAzcnPtmw8wxF3YO3WcbE4=";
+     };
+ 
+     postPatch = ''
+@@ -107,7 +107,7 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 5;
+-      hash = "sha256-SvNUylZW3EgFF44kRZY8YEAMPidP8/OhrSvX3aYNcfA=";
++      hash = "sha256-ZLWw3MSdx0nnK88cm2asDvDXG4vCJOY+1NKF3ugMEGc=";
+     };
+ 
+     preBuild = ''
