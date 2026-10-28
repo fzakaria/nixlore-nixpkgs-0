@@ -1,46 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squawk: 2.67.0 -> 2.70.0
-Date: Wed, 28 Oct 2026 11:25:14 +0000
-Message-ID: <579857.c6467740261@nixpkgs.nixlore.dev>
-In-Reply-To: <579857@nixpkgs.nixlore.dev>
-References: <579857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.31.6 -> 1.32.0
+Date: Wed, 28 Oct 2026 11:41:49 +0000
+Message-ID: <579891.c6468059453@nixpkgs.nixlore.dev>
+In-Reply-To: <579891@nixpkgs.nixlore.dev>
+References: <579891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579857#issuecomment-6467740261
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579891#issuecomment-6468059453
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 579857`
-Commit: [`7a3339defbc5351e6897a69a90991de69519068f`](https://github.com/NixOS/nixpkgs/commit/7a3339defbc5351e6897a69a90991de69519068f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a3339defbc5351e6897a69a90991de69519068f..pull/579857/head))
-Merge: [`c4b351ce00d7e1a3367c9526f2863efe6b925dad`](https://github.com/NixOS/nixpkgs/commit/c4b351ce00d7e1a3367c9526f2863efe6b925dad)
+Command: `nixpkgs-review pr 579891 -a mailpit.passthru.tests`
+Commit: [`10148fa043bf737df6be2de1069bf8fa625e3542`](https://github.com/NixOS/nixpkgs/commit/10148fa043bf737df6be2de1069bf8fa625e3542) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10148fa043bf737df6be2de1069bf8fa625e3542..pull/579891/head))
+Merge: [`bd0b909802fbfae3a4c5edbba300f56e46bbce56`](https://github.com/NixOS/nixpkgs/commit/bd0b909802fbfae3a4c5edbba300f56e46bbce56)
 
-Triggered by @dibenzepin (87488715)
-Logs: https://github.com/dibenzepin/nixpkgs-review-gha/actions/runs/40678291545/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40680610177/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- squawk
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- squawk
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- squawk
+- mailpit
+- mailpit.passthru.tests.version
