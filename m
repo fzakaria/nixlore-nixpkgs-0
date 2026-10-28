@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cataclysm-dda-git: Either remove or update
-Date: Wed, 28 Oct 2026 06:30:00 +0000
-Message-ID: <579261.c6462357383@nixpkgs.nixlore.dev>
-In-Reply-To: <579261@nixpkgs.nixlore.dev>
-References: <579261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-app: 1.1.29 -> 1.1.32
+Date: Wed, 28 Oct 2026 07:06:54 +0000
+Message-ID: <579269.c6462926875@nixpkgs.nixlore.dev>
+In-Reply-To: <579269@nixpkgs.nixlore.dev>
+References: <579269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579261#issuecomment-6462357383
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579269#issuecomment-6462926875
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I concur, although I'd be happy to review a pickup of that dead-PR if you have time @skyethepinkcat !
+@NixOS/nixpkgs-merge-bot merge
