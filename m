@@ -1,47 +1,63 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lavacli: add versionCheckHook, use python3Packages
-Date: Wed, 28 Oct 2026 13:52:13 +0000
-Message-ID: <580065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lavacli: add versionCheckHook, use python3Packages
+Date: Wed, 28 Oct 2026 13:52:14 +0000
+Message-ID: <580065.patch.57d8210fe67d@nixpkgs.nixlore.dev>
+In-Reply-To: <580065@nixpkgs.nixlore.dev>
+References: <580065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580065/commits/57d8210fe67d7cf45e49d3c48333f7cf663db33e
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580065
-base-commit: 3e80146184cb3453db3423c422665335e9361e2f
+ pkgs/by-name/la/lavacli/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/la/lavacli/package.nix b/pkgs/by-name/la/lavacli/package.nix
+index 72eddcb6fc2c..7ad749a76a22 100644
+--- a/pkgs/by-name/la/lavacli/package.nix
++++ b/pkgs/by-name/la/lavacli/package.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+   fetchFromGitLab,
+-  python3,
++  python3Packages,
++  versionCheckHook,
+ }:
+ 
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "lavacli";
+   version = "3.1.0";
+   pyproject = true;
+@@ -16,11 +17,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-llvJGiUWeXuwia7KkeQgGBunFMNuNughYAEj7KTlIjM=";
+   };
+ 
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     aiohttp
+     jinja2
+     requests
+@@ -28,9 +29,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     voluptuous
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     pyzmq
++    versionCheckHook
+   ];
+ 
+   meta = {
