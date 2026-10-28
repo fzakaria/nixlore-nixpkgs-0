@@ -1,19 +1,37 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gcc checksum fixes
-Date: Wed, 28 Oct 2026 03:04:44 +0000
-Message-ID: <553534.r5677274056@nixpkgs.nixlore.dev>
-In-Reply-To: <553534@nixpkgs.nixlore.dev>
-References: <553534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
+Date: Wed, 28 Oct 2026 17:09:47 +0000
+Message-ID: <553148.c6475550016@nixpkgs.nixlore.dev>
+In-Reply-To: <553148@nixpkgs.nixlore.dev>
+References: <553148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553534#pullrequestreview-5677274056
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148#issuecomment-6475550016
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is correct. Regardless of whether two versions of bash should be built at this time, I believe `runtimeShell` is the correct thing to be used here. The main problem with using `stdenv.shell` is that (I believe) this is a shell that runs on the `buildPlatform`, not the `hostPlatform`, while `runtimeShell` runs on the latter.
+## :white_check_mark: `nixpkgs-review` result
 
-This means that this could cause breakages while cross compiling, especially `pkgs.pkgsCross.aarch64-multiplatform.gcc`, which is build in `x86_64-linux` (most commonly, depending on what devices you use), but built to run on `aarch64-linux`, so if we reference `stdenv.shell`, we'd be trying to use a x86_64 binary bash anytime someone calls this checksum function.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-Have you tested this cross compilation? This is the main thing I'm worried about with this PR. Otherwise, it looks good. If this does break cross compilation, maybe it should be more of a question of what differs in these two versions of bash. Accessing `stdenv.__bootPackages` should allow you to crawl up the chain to reach the nix derivations supplying these builds, and if there's no cross compilation, it might be good to inspect the derivations of each to see what is actually different, and why these two copies are build separately.
+Command: `nixpkgs-review pr 553148`
+Commit: [`7f00858a49c4c580b2544ade2d090528a6ba030a`](https://github.com/NixOS/nixpkgs/commit/7f00858a49c4c580b2544ade2d090528a6ba030a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f00858a49c4c580b2544ade2d090528a6ba030a..pull/553148/head))
+Merge: [`2da3833158bd94c733ace03a38290fdd361eac48`](https://github.com/NixOS/nixpkgs/commit/2da3833158bd94c733ace03a38290fdd361eac48)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40732678224/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- widevine-cdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- widevine-cdm
