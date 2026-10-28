@@ -1,269 +1,52 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdg-desktop-portal-hyprland: 1.4.1 -> 1.5.0
-Date: Wed, 28 Oct 2026 11:12:56 +0000
-Message-ID: <580005.patch.1b4b92c3af3e@nixpkgs.nixlore.dev>
-In-Reply-To: <580005@nixpkgs.nixlore.dev>
-References: <580005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] hyprland: 0.56.2 -> 0.57.0
+Date: Wed, 28 Oct 2026 11:12:57 +0000
+Message-ID: <580006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580005/commits/1b4b92c3af3ec1bff53c1a91d8db6d20a9a54b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580006
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xdg-desktop-portal-hyprland/default.nix   | 107 ------------------
- .../xdg-desktop-portal-hyprland/package.nix   | 105 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  12 --
- 3 files changed, 105 insertions(+), 119 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
+The security wrapper was removed since Hyprland now uses rtkit to upgrade to realtime scheduling.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-deleted file mode 100644
-index bcac2762781f..000000000000
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  makeWrapper,
--  pkg-config,
--  wrapQtAppsHook,
--  nix-update-script,
--  grim,
--  hyprland,
--  hyprland-protocols,
--  hyprlang,
--  hyprutils,
--  hyprwayland-scanner,
--  libdrm,
--  libgbm,
--  pipewire,
--  qtbase,
--  qttools,
--  qtwayland,
--  sdbus-cpp_2,
--  slurp,
--  wayland,
--  wayland-protocols,
--  wayland-scanner,
--  debug ? false,
--}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "xdg-desktop-portal-hyprland";
--  version = "1.4.1";
--
--  src = fetchFromGitHub {
--    owner = "hyprwm";
--    repo = "xdg-desktop-portal-hyprland";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-sRAGZVUPgwxpx19uZwaSERa86g1AbsBUQ3SxhaRPgeg=";
--  };
--
--  depsBuildBuild = [
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    makeWrapper
--    pkg-config
--    wrapQtAppsHook
--    hyprwayland-scanner
--  ];
--
--  buildInputs = [
--    hyprland-protocols
--    hyprlang
--    hyprutils
--    libdrm
--    libgbm
--    pipewire
--    qtbase
--    qttools
--    qtwayland
--    sdbus-cpp_2
--    wayland
--    wayland-protocols
--    wayland-scanner
--  ];
--
--  cmakeBuildType = if debug then "Debug" else "RelWithDebInfo";
--
--  dontStrip = debug;
--  separateDebugInfo = !debug;
--
--  dontWrapQtApps = true;
--
--  postInstall = ''
--    wrapProgramShell $out/bin/hyprland-share-picker \
--      "''${qtWrapperArgs[@]}" \
--      --prefix PATH ":" ${
--        lib.makeBinPath [
--          slurp
--          hyprland
--        ]
--      }
--
--    wrapProgramShell $out/libexec/xdg-desktop-portal-hyprland \
--      --prefix PATH ":" ${
--        lib.makeBinPath [
--          (placeholder "out")
--          grim
--        ]
--      }
--  '';
--
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "xdg-desktop-portal backend for Hyprland";
--    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
--    changelog = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v${finalAttrs.version}";
--    mainProgram = "hyprland-share-picker";
--    license = lib.licenses.bsd3;
--    teams = [ lib.teams.hyprland ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-new file mode 100644
-index 000000000000..1a9f1539a4f6
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-hyprland/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  gcc16Stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  makeWrapper,
-+  pkg-config,
-+  nix-update-script,
-+  aquamarine,
-+  cairo,
-+  grim,
-+  hyprgraphics,
-+  hyprland,
-+  hyprland-protocols,
-+  hyprlang,
-+  hyprtoolkit,
-+  hyprutils,
-+  hyprwayland-scanner,
-+  libdrm,
-+  libgbm,
-+  libuuid,
-+  pipewire,
-+  sdbus-cpp_2,
-+  slurp,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  debug ? false,
-+}:
-+gcc16Stdenv.mkDerivation (finalAttrs: {
-+  pname = "xdg-desktop-portal-hyprland";
-+  version = "1.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hyprwm";
-+    repo = "xdg-desktop-portal-hyprland";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uyd3OAvtB2TJ9Y1RooCyLr6dlFUZKDmac5QtMbbPq4c=";
-+  };
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    pkg-config
-+    hyprwayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    aquamarine
-+    cairo
-+    hyprgraphics
-+    hyprland-protocols
-+    hyprlang
-+    hyprtoolkit
-+    hyprutils
-+    libdrm
-+    libgbm
-+    libuuid
-+    pipewire
-+    sdbus-cpp_2
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+  ];
-+
-+  cmakeBuildType = if debug then "Debug" else "RelWithDebInfo";
-+
-+  dontStrip = debug;
-+  separateDebugInfo = !debug;
-+
-+  doCheck = true;
-+
-+  postInstall = ''
-+    wrapProgramShell $out/bin/hyprland-share-picker \
-+      --prefix PATH ":" ${lib.makeBinPath [ slurp ]}
-+
-+    wrapProgramShell $out/libexec/xdg-desktop-portal-hyprland \
-+      --prefix PATH ":" ${
-+        lib.makeBinPath [
-+          (placeholder "out")
-+          grim
-+          hyprland
-+          slurp
-+        ]
-+      }
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "xdg-desktop-portal backend for Hyprland";
-+    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
-+    changelog = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "hyprland-share-picker";
-+    license = lib.licenses.bsd3;
-+    teams = [ lib.teams.hyprland ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 208af0a788d0..180ff72792f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9195,18 +9195,6 @@ with pkgs;
-     gbmSupport = true;
-   };
- 
--  xdg-desktop-portal-hyprland =
--    callPackage ../applications/window-managers/hyprwm/xdg-desktop-portal-hyprland
--      {
--        stdenv = gcc16Stdenv;
--        inherit (qt6)
--          qtbase
--          qttools
--          qtwayland
--          wrapQtAppsHook
--          ;
--      };
--
-   xpdf = qt6.callPackage ../applications/misc/xpdf { };
- 
-   xmobar = haskellPackages.xmobar.bin;
+Closes #571665.
+Closes https://github.com/NixOS/nixpkgs/issues/526193.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580006
+base-commit: 9caf824d4d80c4a4a6d70bbe93d8e9e5cd3cb2e3
