@@ -1,49 +1,76 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkmanager: fix dead links
-Date: Wed, 28 Oct 2026 21:09:37 +0000
-Message-ID: <580232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkmanager: fix dead links
+Date: Wed, 28 Oct 2026 21:09:38 +0000
+Message-ID: <580232.patch.694d2ee10805@nixpkgs.nixlore.dev>
+In-Reply-To: <580232@nixpkgs.nixlore.dev>
+References: <580232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580232/commits/694d2ee1080555dc9323eea365b431f8524b19e9
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://developer.gnome.org/NetworkManager redirects to https://networkmanager.dev/docs/api/latest/, and does not redirect to the correct page. Updated all links and verified that the hash fragments still work.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+developer.gnome.org/NetworkManager redirects to networkmanager.dev, and does not redirect to the correct page. Updated all links and verified that the hash fragments still work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580232
-base-commit: fabeab7f4ccbf4e55ce28b3e59c7f7cc1f438eac
+ .../services/networking/networkmanager.nix     | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 4a4eb003f22f..0808a79cf445 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -183,9 +183,7 @@ in
+         description = ''
+           Configuration for the [connection] section of NetworkManager.conf.
+           Refer to
+-          [
+-            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#id-1.2.3.11
+-          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
++            <https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html#id-1.2.3.11>
+           or
+           {manpage}`NetworkManager.conf(5)`
+           for more information.
+@@ -198,9 +196,7 @@ in
+         description = ''
+           Configuration added to the generated NetworkManager.conf, note that you can overwrite settings with this.
+           Refer to
+-          [
+-            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
+-          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
++            <https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html>
+           or
+           {manpage}`NetworkManager.conf(5)`
+           for more information.
+@@ -214,9 +210,7 @@ in
+           List of interfaces that will not be managed by NetworkManager.
+           Interface name can be specified here, but if you need more fidelity,
+           refer to
+-          [
+-            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec
+-          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec)
++            <https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html#device-spec>
+           or the "Device List Format" Appendix of
+           {manpage}`NetworkManager.conf(5)`.
+         '';
+@@ -350,9 +344,7 @@ in
+           Set the DNS ({file}`resolv.conf`) processing mode.
+ 
+           A description of these modes can be found in the main section of
+-          [
+-            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
+-          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
++            <https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html>
+           or in
+           {manpage}`NetworkManager.conf(5)`.
+         '';
+@@ -374,7 +366,7 @@ in
+                 default = "basic";
+                 description = ''
+                   Dispatcher hook type. Look up the hooks described at
+-                  [https://developer.gnome.org/NetworkManager/stable/NetworkManager.html](https://developer.gnome.org/NetworkManager/stable/NetworkManager.html)
++                    <https://networkmanager.dev/docs/api/latest/NetworkManager-dispatcher.html>
+                   and choose the type depending on the output folder.
+                   You should then filter the event type (e.g., "up"/"down") from within your script.
+                 '';
