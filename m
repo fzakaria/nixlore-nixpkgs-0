@@ -1,24 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.uix: init
-Date: Wed, 28 Oct 2026 15:11:12 +0000
-Message-ID: <577766.rc4402339038@nixpkgs.nixlore.dev>
-In-Reply-To: <577766.patch.7021d3713fb1@nixpkgs.nixlore.dev>
-References: <577766@nixpkgs.nixlore.dev> <577766.patch.7021d3713fb1@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 15:11:32 +0000
+Message-ID: <577766.c6472758401@nixpkgs.nixlore.dev>
+In-Reply-To: <577766@nixpkgs.nixlore.dev>
+References: <577766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766#discussion_r4402339038
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766#issuecomment-6472758401
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6996,6 +6996,9 @@ with pkgs;
->          inherit callPackage;
->          directory = ../servers/home-assistant/custom-lovelace-modules;
->        }
-> +      // lib.optionalAttrs config.allowAliases {
-> +        card-mod = throw "home-assistant-custom-lovelace-modules.card-mod has been removed in favor of its successor UIX. Remove it from `services.home-assistant.customLovelaceModules` and add `home-assistant-custom-components.uix` to `services.home-assistant.customComponents` instead; existing `card_mod:` configuration keeps working."; # Added 2026-10-23
-> +      }
+## :white_check_mark: `nixpkgs-review` result
 
-How do other packagesFromDirectoryRecursive do this? I don't think we want to colelct aliases in all-packages.nix, but inside home-assistant directory itself.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+
+Command: `nixpkgs-review pr 577766`
+Commit: [`dadaafdcfeecf726b66ed374497bc18b1a70a751`](https://github.com/NixOS/nixpkgs/commit/dadaafdcfeecf726b66ed374497bc18b1a70a751) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dadaafdcfeecf726b66ed374497bc18b1a70a751..pull/577766/head))
+Merge: [`d9ed098614eed4ba5128ee709aa39bda4b2a2ba8`](https://github.com/NixOS/nixpkgs/commit/d9ed098614eed4ba5128ee709aa39bda4b2a2ba8)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40712930490/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- home-assistant-custom-lovelace-modules.card-mod
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-components.uix
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- home-assistant-custom-lovelace-modules.card-mod
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-components.uix
+- nixpkgs-manual
