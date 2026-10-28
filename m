@@ -1,37 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroku: 11.11.0 -> 11.14.0
-Date: Wed, 28 Oct 2026 13:52:01 +0000
-Message-ID: <580064.patch.ea7bbc6d5f24@nixpkgs.nixlore.dev>
-In-Reply-To: <580064@nixpkgs.nixlore.dev>
-References: <580064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lavacli: add versionCheckHook, use python3Packages
+Date: Wed, 28 Oct 2026 13:52:13 +0000
+Message-ID: <580065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580064/commits/ea7bbc6d5f24399a61cf9ce2e0ab630e6dd495c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580065
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heroku/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/he/heroku/package.nix b/pkgs/by-name/he/heroku/package.nix
-index bb4c95a14c25..bd18edfad0b5 100644
---- a/pkgs/by-name/he/heroku/package.nix
-+++ b/pkgs/by-name/he/heroku/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation {
-   pname = "heroku";
--  version = "11.11.0";
-+  version = "11.14.0";
- 
-   src = fetchzip {
--    url = "https://cli-assets.heroku.com/versions/11.11.0/052296c/heroku-v11.11.0-052296c-linux-x64.tar.xz";
--    hash = "sha256-p+TqmTh+Dyb71zf1eO0llVopn/Fof4r5cNWMj8yIUto=";
-+    url = "https://cli-assets.heroku.com/versions/11.14.0/847d18e/heroku-v11.14.0-847d18e-linux-x64.tar.xz";
-+    hash = "sha256-o+LK7wDbpwa/F/wBuQ2u+/RMnhHOni7IqXnFxYfedBU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580065
+base-commit: 3e80146184cb3453db3423c422665335e9361e2f
