@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioimaplib: 2.0.1 -> 2.0.3
-Date: Wed, 28 Oct 2026 18:48:18 +0000
-Message-ID: <579925.c6477667546@nixpkgs.nixlore.dev>
-In-Reply-To: <579925@nixpkgs.nixlore.dev>
-References: <579925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-izone: 1.3.11 -> 1.3.12
+Date: Wed, 28 Oct 2026 18:48:23 +0000
+Message-ID: <579929.c6477669282@nixpkgs.nixlore.dev>
+In-Reply-To: <579929@nixpkgs.nixlore.dev>
+References: <579929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579925#issuecomment-6477667546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579929#issuecomment-6477669282
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579925`
-Commit: `9a713f3efb0a45f5dcfa9e91bd94eef37a2bfa36`
+Command: `nixpkgs-review pr 579929`
+Commit: `0749fdd86048f1f2cd6ef715df8fdd044a1a7635`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 2 packages built:
 
-- python314Packages.aioimaplib
-- python313Packages.aioimaplib
-- tests.home-assistant-components.imap
+- python314Packages.python-izone
+- tests.home-assistant-components.izone
