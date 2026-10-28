@@ -1,19 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zotero-mcp: init at 0.15.1
-Date: Wed, 28 Oct 2026 14:14:16 +0000
-Message-ID: <563759.c6471342983@nixpkgs.nixlore.dev>
-In-Reply-To: <563759@nixpkgs.nixlore.dev>
-References: <563759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] zeek: 7.2.2 -> 8.0.10
+Date: Wed, 28 Oct 2026 23:22:06 +0000
+Message-ID: <563636.c6483297686@nixpkgs.nixlore.dev>
+In-Reply-To: <563636@nixpkgs.nixlore.dev>
+References: <563636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563759#issuecomment-6471342983
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563636#issuecomment-6483297686
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add the skills from zotero-mcp to opencode, since the skills directory gets shipped with the project:
-```
-programs.opencode.skills.zotero-cli = pkgs.zotero-mcp/lib/python/${pkgs.python3.pythonVersion}/site-packages/zotero_mcp/skills/zotero-cli
-```
-(see my config here: https://github.com/axodentally/nixodentally/blob/main/modules/programs/ai/mcp-servers/zotero-mcp.nix)
+Zeek 8.0.11 is now available and includes additional security fixes. How do you think we should proceed here?
