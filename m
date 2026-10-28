@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheSast" <TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-kadmin-rs: 0.7.4 -> 0.7.5
-Date: Wed, 28 Oct 2026 20:47:55 +0000
-Message-ID: <580228.patch.032eb7bfce56@nixpkgs.nixlore.dev>
-In-Reply-To: <580228@nixpkgs.nixlore.dev>
-References: <580228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/less: refactor PAGER out of nixos/environment
+Date: Wed, 28 Oct 2026 20:58:13 +0000
+Message-ID: <580229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580228/commits/032eb7bfce56fa84d5a3c3926ac475f2b8b399ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580229
+X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-kadmin-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Moved the line setting `PAGER` to `less` out of nixos/environment into nixos/less so that it is only set when it's available on the system. Tried to stay consistent with nixos/vim, like in https://github.com/NixOS/nixpkgs/pull/463568.
+`less.defaultPager` defaults to `less.enable` instead of `true` so that there won't be an error in current configs if `less.enable` is `false` while still throwing an error if the former is explicitly set to `true` while the latter to `false`.
 
-diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
-index ea518e4be8bc..06231ff2af78 100644
---- a/pkgs/development/python-modules/python-kadmin-rs/default.nix
-+++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
-@@ -9,19 +9,19 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "python-kadmin-rs";
--  version = "0.7.4";
-+  version = "0.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "authentik-community";
-     repo = "kadmin-rs";
-     tag = "kadmin/version/${finalAttrs.version}";
--    hash = "sha256-IEQ7j3GoSMUD1ySaGTLmznN+5BttOzm0+VwYHuwdayQ=";
-+    hash = "sha256-+PHTtVWN7tU1VnInXl7sMEy/Bpd+pTZU+rIKZssxiPk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ZVJrPb6iH5KhS7jD8QLSD4iibUKjyhc8oD6ogi3F+rk=";
-+    hash = "sha256-EkzG7Y+BZUjil/kMTGnCtCesySxGtCfRjLLuGUqEN8s=";
-   };
- 
-   # The include directories of krb5 and heimdal contain overlapping paths.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580229
+base-commit: 294fd7a700803a2b6a4ed56b94a1bbff6e02367f
