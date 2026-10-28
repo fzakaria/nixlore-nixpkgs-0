@@ -1,15 +1,18 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta36 -> 4.0.0.beta37
-Date: Wed, 28 Oct 2026 10:01:20 +0000
-Message-ID: <579982.merged.1793181680@nixpkgs.nixlore.dev>
-In-Reply-To: <579982@nixpkgs.nixlore.dev>
-References: <579982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: fix unittest progress output exceeding Hydra log limit
+Date: Wed, 28 Oct 2026 10:03:50 +0000
+Message-ID: <579992.r5680867041@nixpkgs.nixlore.dev>
+In-Reply-To: <579992@nixpkgs.nixlore.dev>
+References: <579992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579982
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992#pullrequestreview-5680867041
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccb1099962708fca671b942c57fe158804a2008d.
+The PR's base branch is set to `master`, and this PR causes 801 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
