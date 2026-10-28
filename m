@@ -1,21 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Wed, 28 Oct 2026 22:27:27 +0000
-Message-ID: <569784.c6482273730@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
+Date: Wed, 28 Oct 2026 22:58:20 +0000
+Message-ID: <569846.c6482870561@nixpkgs.nixlore.dev>
+In-Reply-To: <569846@nixpkgs.nixlore.dev>
+References: <569846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6482273730
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#issuecomment-6482870561
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.42.0 is out now, but it requires a `filelock` update at least on `master`:
+I ended up squashing all the packages into one, that was the best solution I could see to reduce build and fetch overhead while still keeping the package easily overidable.
 
-```
-filelock>=4.2.1 not satisfied by version 3.32.4
-```
-
-This is already in `staging`, but instead of re-targeting, I'd rather just wait for `master` to catch up before I squash the update into this PR. `filelock` is a dependency of Cargo bootstrap, causing a stdenv rebuild.
+Haven't rebased the commits yet to make the review a bit easier but other than that I think I managed to incorporate all your feedback
