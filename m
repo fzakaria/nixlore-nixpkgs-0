@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libknot: 3.6.1 -> 3.6.2
-Date: Wed, 28 Oct 2026 09:17:40 +0000
-Message-ID: <579974.merged.1793179060@nixpkgs.nixlore.dev>
-In-Reply-To: <579974@nixpkgs.nixlore.dev>
-References: <579974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.154.1 -> 1.155.0
+Date: Wed, 28 Oct 2026 09:22:52 +0000
+Message-ID: <579981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579974
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95f14b57642a9b385a2fbf1f0702604fda8f38ef.
+Bot-based backport to `release-26.05`, triggered by a label in #579715.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579981
+base-commit: 91ec4d7d18925d7bf855b85e80929ddc5af7a749
