@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.4.0 -> 7.5.1
-Date: Wed, 28 Oct 2026 15:47:17 +0000
-Message-ID: <580097.merged.1793202437@nixpkgs.nixlore.dev>
-In-Reply-To: <580097@nixpkgs.nixlore.dev>
-References: <580097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 2.0.10 -> 2.0.12
+Date: Wed, 28 Oct 2026 15:48:18 +0000
+Message-ID: <580088.r5685538342@nixpkgs.nixlore.dev>
+In-Reply-To: <580088@nixpkgs.nixlore.dev>
+References: <580088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580088#pullrequestreview-5685538342
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5df0611eed0981b4e0a0f64c77378bceea43c839.
+Approved.
+
+Reviewed-by: agilesteel <agilesteel@users.noreply.github.com>
