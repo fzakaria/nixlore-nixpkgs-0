@@ -1,46 +1,45 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] tailscale: drop skips for tests that no longer exist
+Subject: [PATCH 1/1] gitlab-container-registry: 4.42.0 -> 4.43.0
 Date: Wed, 28 Oct 2026 12:56:18 +0000
-Message-ID: <580040.patch.8b70b07bb7a7@nixpkgs.nixlore.dev>
-In-Reply-To: <580040@nixpkgs.nixlore.dev>
-References: <580040@nixpkgs.nixlore.dev>
+Message-ID: <580041.patch.2590fcaac991@nixpkgs.nixlore.dev>
+In-Reply-To: <580041@nixpkgs.nixlore.dev>
+References: <580041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/8b70b07bb7a7d167eef08c411ec2f0f3304dbdf3
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580041/commits/2590fcaac99162fd6d62661dead23f58595f2202
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test_generate and TestSafeFuncHappyPath have been removed upstream.
-
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit eb4609020372da69745088d3119f7eff3c492801)
+https://gitlab.com/gitlab-org/container-registry/-/blob/v4.43.0-gitlab/CHANGELOG.md
 ---
- pkgs/by-name/ta/tailscale/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 6d226f86479c..f7b334eb3d72 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -107,9 +107,6 @@ buildGo127Module (finalAttrs: {
-         # tries to start tailscaled
-         "TestContainerBoot" # cmd/containerboot
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index 40d12561fe54..9db39e875c3d 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -6,7 +6,7 @@
  
--        # just part of a tool which generates yaml for k8s CRDs
--        # requires helm
--        "Test_generate" # cmd/k8s-operator/generate
-         # self reported potentially flakey test
-         "TestConnMemoryOverhead" # control/controlbase
+ buildGoModule rec {
+   pname = "gitlab-container-registry";
+-  version = "4.42.0";
++  version = "4.43.0";
+   rev = "v${version}-gitlab";
  
-@@ -174,9 +171,6 @@ buildGo127Module (finalAttrs: {
-         "TestListenUnspecifiedAddr" # tsnet
-         "TestListenMultipleEphemeralPorts" # tsnet
+   # nixpkgs-update: no auto update
+@@ -14,10 +14,10 @@ buildGoModule rec {
+     owner = "gitlab-org";
+     repo = "container-registry";
+     inherit rev;
+-    hash = "sha256-PUyQRdDD+0YeHGqol5E7hg9rYZIWIV+APGdmJnlbwtg=";
++    hash = "sha256-0PApwoqo2VrDhVOB5dVLLOlJiO6Y7I3HH5IueN8uAH0=";
+   };
  
--        # flaky: https://github.com/tailscale/tailscale/issues/15348
--        "TestSafeFuncHappyPath"
--
-         # Requires `go` to be installed with the `go tool` system which we don't use
-         "TestGoVersion"
+-  vendorHash = "sha256-RH3x6Zc1S3U4iFxA7rAgYwm1f5lShlBmSvV0IAVo0c4=";
++  vendorHash = "sha256-hJ/LUeaQkybW1ZGbCyv7rcC0WpOw6aHF1l8x6yVsNLo=";
  
+   excludedPackages = [
+     "devvm/*"
