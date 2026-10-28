@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: remove daneads
-Date: Wed, 28 Oct 2026 09:36:37 +0000
-Message-ID: <579984.patch.b8154c7e783e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: remove knarkzel
+Date: Wed, 28 Oct 2026 09:36:38 +0000
+Message-ID: <579984.patch.fa81c232072e@nixpkgs.nixlore.dev>
 In-Reply-To: <579984@nixpkgs.nixlore.dev>
 References: <579984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984/commits/b8154c7e783e545f8eb809901da71afe38b9c256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984/commits/fa81c232072eeb9a76f465e117778d6e6fdc6901
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- maintainers/maintainer-list.nix            | 6 ------
- pkgs/applications/audio/mopidy/podcast.nix | 4 +---
- 2 files changed, 1 insertion(+), 9 deletions(-)
+ maintainers/maintainer-list.nix                | 6 ------
+ pkgs/by-name/he/headphones-toolbox/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cf04d826b0e0..09a576f9a1b8 100644
+index 09a576f9a1b8..f6edafc4cc9b 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -6422,12 +6422,6 @@
-     githubId = 990767;
-     name = "Daniel Olsen";
+@@ -15561,12 +15561,6 @@
+     github = "KnairdA";
+     githubId = 498373;
    };
--  daneads = {
--    email = "me@daneads.com";
--    github = "daneads";
--    githubId = 24708079;
--    name = "Dan Eads";
+-  knarkzel = {
+-    email = "knarkzel@gmail.com";
+-    name = "Knarkzel";
+-    github = "svelterust";
+-    githubId = 85593302;
 -  };
-   daneov = {
-     github = "daneov";
-     githubId = 7900887;
-diff --git a/pkgs/applications/audio/mopidy/podcast.nix b/pkgs/applications/audio/mopidy/podcast.nix
-index 26452f95c585..7c0ef7e2fbc5 100644
---- a/pkgs/applications/audio/mopidy/podcast.nix
-+++ b/pkgs/applications/audio/mopidy/podcast.nix
-@@ -36,8 +36,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     homepage = "https://github.com/tkem/mopidy-podcast";
-     description = "Mopidy extension for browsing and playing podcasts";
-     license = lib.licenses.asl20;
--    maintainers = [
--      lib.maintainers.daneads
--    ];
-+    maintainers = [ ];
-   };
- })
+   knightfemale = {
+     email = "2067834160@qq.com";
+     github = "knightfemale";
+diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
+index d5e6b9565523..28787c3bc3b3 100644
+--- a/pkgs/by-name/he/headphones-toolbox/package.nix
++++ b/pkgs/by-name/he/headphones-toolbox/package.nix
+@@ -52,7 +52,6 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "headphones-toolbox";
+     maintainers = with lib.maintainers; [
+       flacks
+-      knarkzel
+       nyabinary
+     ];
+     platforms = lib.platforms.linux;
