@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qucsator-rf: 1.0.7 -> 1.0.8
-Date: Thu, 10 Dec 2026 01:56:46 +0000
-Message-ID: <600123.patch.58212e468644@nixpkgs.nixlore.dev>
-In-Reply-To: <600123@nixpkgs.nixlore.dev>
-References: <600123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Wed, 28 Oct 2026 14:20:01 +0000
+Message-ID: <580073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600123/commits/58212e468644d6922adc8382046f2b077f14709d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261028142001.afm5hJoQKd9OaGvSWhRu2zeZZjQDs6ikc2NWmFEzDgo@z>
+
+Tracks https://github.com/NixOS/nixpkgs/issues/579923
+
+The development of the original [biliup-rs](https://github.com/biliup/biliup-rs) has been moved to the [biliup](https://github.com/biliup/biliup) repository.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/qu/qucsator-rf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qu/qucsator-rf/package.nix b/pkgs/by-name/qu/qucsator-rf/package.nix
-index c6712b77777d..55462959e7be 100644
---- a/pkgs/by-name/qu/qucsator-rf/package.nix
-+++ b/pkgs/by-name/qu/qucsator-rf/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qucsator-rf";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "ra3xdh";
-     repo = "qucsator_rf";
-     rev = finalAttrs.version;
--    hash = "sha256-ZH26+FOiBaf20Od9HVHMG8ey0z6XKBnmzUyCjAKB0eM=";
-+    hash = "sha256-ebgCoIHp4SzpEzF2dKxB66wbA6XDNdQArAsps2zxHS0=";
-   };
- 
-   # Upstream forces NO_DEFAULT_PATH on APPLE
+GitHub: https://github.com/NixOS/nixpkgs/pull/580073
+base-commit: 44b42c080980615056496e8f753f3a6211e3a9f0
