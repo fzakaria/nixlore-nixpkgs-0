@@ -1,19 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.154.1 -> 1.155.0
-Date: Wed, 28 Oct 2026 09:30:04 +0000
-Message-ID: <579981.r5680463142@nixpkgs.nixlore.dev>
-In-Reply-To: <579981@nixpkgs.nixlore.dev>
-References: <579981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-10-07 -> 0-unstable-2026-10-28
+Date: Wed, 28 Oct 2026 09:33:23 +0000
+Message-ID: <579962.r5680499948@nixpkgs.nixlore.dev>
+In-Reply-To: <579962@nixpkgs.nixlore.dev>
+References: <579962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579981#pullrequestreview-5680463142
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579962#pullrequestreview-5680499948
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
