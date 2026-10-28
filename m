@@ -1,55 +1,66 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] isabelle: revert patchelf to fix rpath problems
-Date: Wed, 28 Oct 2026 10:17:06 +0000
-Message-ID: <579996.patch.77514b9c3a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] veriT: 2021.06.2 -> 2026.05
+Date: Wed, 28 Oct 2026 10:17:07 +0000
+Message-ID: <579996.patch.c9aae3745e85@nixpkgs.nixlore.dev>
 In-Reply-To: <579996@nixpkgs.nixlore.dev>
 References: <579996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996/commits/77514b9c3a87bf484b4c045115bfea2ca17b7529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996/commits/c9aae3745e85680e6255c2ab46617bb6037e2674
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #577820
 ---
- pkgs/by-name/is/isabelle/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/by-name/ve/verit/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 4e0f08cffbe3..d9e65910baa0 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -28,11 +28,23 @@
-   fetchhg,
-   electron,
-   writableTmpDirAsHomeHook,
-+  patchelf,
+diff --git a/pkgs/by-name/ve/verit/package.nix b/pkgs/by-name/ve/verit/package.nix
+index 72d82b4c9250..e7a4c8e95b6e 100644
+--- a/pkgs/by-name/ve/verit/package.nix
++++ b/pkgs/by-name/ve/verit/package.nix
+@@ -2,23 +2,21 @@
+   lib,
+   gccStdenv,
+   fetchurl,
+-  autoreconfHook,
+   gmp,
+   flex,
+   bison,
  }:
  
- let
-   java = openjdk21;
+-gccStdenv.mkDerivation {
++gccStdenv.mkDerivation (finalAttrs: {
+   pname = "veriT";
+-  version = "2021.06.2";
++  version = "2026.05";
  
-+  #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-+  patchelf' = patchelf.overrideAttrs (
-+    finalAttrs: previousAttrs: {
-+      version = "0.15.2";
-+      src = fetchurl {
-+        url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
-+        hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-+      };
-+    }
-+  );
-+
-   platforms = {
-     x86_64-linux = "x86_64-linux";
-     aarch64-linux = "arm64-linux";
-@@ -161,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
-       };
+   src = fetchurl {
+-    url = "https://verit.loria.fr/download/2021.06.2/verit-2021.06.2-rmx.tar.gz";
+-    sha256 = "1yjvvxnsix0rhilc81ycx1s85dymq366c6zh1hwwd8qxp7k1zca2";
++    url = "https://www.verit-solver.org/download/${finalAttrs.version}/verit-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-wNN1S1mdAsBENZBkDs770t31YDt63Nj737MbhOWcwvE=";
+   };
  
    nativeBuildInputs = [
-+    patchelf'
-     java
-     copyDesktopItems
-     writableTmpDirAsHomeHook
+-    autoreconfHook
+     flex
+     bison
+   ];
+@@ -35,9 +33,12 @@ gccStdenv.mkDerivation {
+ 
+   meta = {
+     description = "Open, trustable and efficient SMT-solver";
+-    homepage = "https://verit.loria.fr/";
++    homepage = "https://www.verit-solver.org/";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      jvanbruegge
++      sempiternal-aurora
++    ];
+   };
+-}
++})
