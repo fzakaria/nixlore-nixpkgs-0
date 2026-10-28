@@ -1,41 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtk: 1.0.1 -> 1.1.0
-Date: Wed, 28 Oct 2026 21:18:36 +0000
-Message-ID: <580203.c6480931419@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 21:25:17 +0000
+Message-ID: <580203.merged.1793222717@nixpkgs.nixlore.dev>
 In-Reply-To: <580203@nixpkgs.nixlore.dev>
 References: <580203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580203#issuecomment-6480931419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580203
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580203`
-Commit: `fab311db23353bca9ba7996acb17b190b35663fe`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rtk
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- rtk
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rtk
+Merged into master as 689b43a09775973dd0d3b649f2346f46f25aa3ca.
