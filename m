@@ -1,52 +1,42 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-rig: init at 0-unstable-2025-10-12
-Date: Wed, 28 Oct 2026 00:11:55 +0000
-Message-ID: <579858.patch.166b873445cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-rig: init at 0-unstable-2025-10-12
+Date: Wed, 28 Oct 2026 00:18:13 +0000
+Message-ID: <579858.c6457175192@nixpkgs.nixlore.dev>
 In-Reply-To: <579858@nixpkgs.nixlore.dev>
 References: <579858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579858/commits/166b873445cf08a6c051c6ab25866464e0376646
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579858#issuecomment-6457175192
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-rig/package.nix | 27 ++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ma/matrix-rig/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-rig/package.nix b/pkgs/by-name/ma/matrix-rig/package.nix
-new file mode 100644
-index 000000000000..d3b722d3624f
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-rig/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "matrix-rig";
-+  version = "0-unstable-2025-10-12";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tulir";
-+    repo = "matrix-rig";
-+    rev = "db4f5bbbac3bc7132d1dc35c09350b5360b180d4";
-+    hash = "sha256-1o17wOv20GefUMeZBafAaX9/nvqMwbMcW8kutwYFe7A=";
-+  };
-+
-+  vendorHash = "sha256-Ovpb2exTFWP7BuQIo+e/CPqgYOE/SYL1K7gUygZVK8A=";
-+
-+  meta = {
-+    description = "Vanity room ID generator for Matrix room v12 (MSC4291)";
-+    homepage = "https://github.com/tulir/matrix-rig";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ logn ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 579858`
+Commit: [`166b873445cf08a6c051c6ab25866464e0376646`](https://github.com/NixOS/nixpkgs/commit/166b873445cf08a6c051c6ab25866464e0376646) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/166b873445cf08a6c051c6ab25866464e0376646..pull/579858/head))
+Merge: [`65233cc5edf6e780087225404993c09b34176707`](https://github.com/NixOS/nixpkgs/commit/65233cc5edf6e780087225404993c09b34176707)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/40607534091/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-rig
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-rig
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- matrix-rig
