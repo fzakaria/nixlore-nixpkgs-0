@@ -1,40 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "trnila" <trnila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.model-signing: update dependencies
-Date: Wed, 28 Oct 2026 17:14:50 +0000
-Message-ID: <580140.patch.ec108e3a47dc@nixpkgs.nixlore.dev>
-In-Reply-To: <580140@nixpkgs.nixlore.dev>
-References: <580140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] part-db: 2.13.1 -> 2.20.4
+Date: Wed, 28 Oct 2026 17:15:45 +0000
+Message-ID: <580141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580140/commits/ec108e3a47dc0839baef21a938231eadbc2844df
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580141
+X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/model-signing/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/Part-DB/Part-DB-server/compare/v2.13.1...v2.20.4
 
-diff --git a/pkgs/development/python-modules/model-signing/default.nix b/pkgs/development/python-modules/model-signing/default.nix
-index 40204283a06d..54de58e2bd79 100644
---- a/pkgs/development/python-modules/model-signing/default.nix
-+++ b/pkgs/development/python-modules/model-signing/default.nix
-@@ -12,6 +12,8 @@
-   click,
-   cryptography,
-   in-toto-attestation,
-+  pyopenssl,
-+  rfc3161-client,
-   sigstore,
-   sigstore-models,
-   typing-extensions,
-@@ -52,6 +54,8 @@ buildPythonPackage rec {
-     click
-     cryptography
-     in-toto-attestation
-+    pyopenssl
-+    rfc3161-client
-     sigstore
-     sigstore-models
-     typing-extensions
+Changelog: https://github.com/Part-DB/Part-DB-server/releases/tag/v2.20.4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580141
+base-commit: 46337987f8fb15bc3b4a934b4ae2dc0af49fc2ad
