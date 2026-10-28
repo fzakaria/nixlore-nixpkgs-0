@@ -1,15 +1,16 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "daniel-jakob" <daniel-jakob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyphanet: rename from `freenet`
-Date: Thu, 10 Sep 2026 23:49:16 +0000
-Message-ID: <429858.closed.1789084156@nixpkgs.nixlore.dev>
-In-Reply-To: <429858@nixpkgs.nixlore.dev>
-References: <429858@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich-public-proxy: Add `publicBaseUrl` setting
+Date: Wed, 28 Oct 2026 15:29:32 +0000
+Message-ID: <429753.c6473194498@nixpkgs.nixlore.dev>
+In-Reply-To: <429753@nixpkgs.nixlore.dev>
+References: <429753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429858
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429753#issuecomment-6473194498
+X-GitHub-Login: daniel-jakob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Has any work been done on this? 
+This also affects the Back to gallery link in the new IPP upload screen.
