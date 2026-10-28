@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.23.6 -> 1.23.7
-Date: Wed, 28 Oct 2026 19:10:54 +0000
-Message-ID: <579995.c6478178355@nixpkgs.nixlore.dev>
-In-Reply-To: <579995@nixpkgs.nixlore.dev>
-References: <579995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.concurrent-log-handler: 0.9.30 -> 0.9.31
+Date: Wed, 28 Oct 2026 19:13:14 +0000
+Message-ID: <579971.merged.1793214794@nixpkgs.nixlore.dev>
+In-Reply-To: <579971@nixpkgs.nixlore.dev>
+References: <579971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579995#issuecomment-6478178355
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579971
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #580196
+Merged into master as ccdf09e22aaeedb23247f60dd27c499cfcd347e5.
