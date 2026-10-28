@@ -1,17 +1,27 @@
-From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mapillary_tools, mapillary-desktop-uploader: init
-Date: Tue, 27 Oct 2026 12:39:16 +0000
-Message-ID: <500152.c6442091226@nixpkgs.nixlore.dev>
-In-Reply-To: <500152@nixpkgs.nixlore.dev>
-References: <500152@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 13:34:43 +0000
+Message-ID: <500152.rc4401211499@nixpkgs.nixlore.dev>
+In-Reply-To: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
+References: <500152@nixpkgs.nixlore.dev> <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#issuecomment-6442091226
-X-GitHub-Login: StrangeGirlMurph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#discussion_r4401211499
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst @Sigmanificient @sikmir 
+> diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  version = "5.0.3";
+> +
+> +  src = fetchurl {
+> +    url = "https://tools.mapillary.com/uploader/download/mapillary-uploader-${version}.AppImage";
+> +    hash = "sha256-hpWdfeuhYylO+SFD3BsKI0s/xtObCDd5OcuJ6i/aEuI=";
+> +  };
+> +
+> +  appimageContents = appimageTools.extractType2 {
 
-pinging anyone who was once evolved again to hopefully finally move this along now...
+You need to migrate to `appimageTools.extract`, this function is deprecated.
