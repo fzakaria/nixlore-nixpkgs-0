@@ -1,23 +1,23 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiver-launcher{,-unwrapped}: init at 3.5.1
-Date: Wed, 28 Oct 2026 17:28:15 +0000
-Message-ID: <579055.r5686935328@nixpkgs.nixlore.dev>
-In-Reply-To: <579055@nixpkgs.nixlore.dev>
-References: <579055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: fix vermin test dependency
+Date: Wed, 28 Oct 2026 17:55:59 +0000
+Message-ID: <578842.rc4404190616@nixpkgs.nixlore.dev>
+In-Reply-To: <578842.rc4388846720@nixpkgs.nixlore.dev>
+References: <578842@nixpkgs.nixlore.dev> <578842.rc4388846720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055#pullrequestreview-5686935328
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578842#discussion_r4404190616
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
+> @@ -44,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+>    nativeCheckInputs = [
+>      pytest-mock
+>      pytestCheckHook
+> -    vermin
+> +    (toPythonModule (vermin.override { python3Packages = python.pkgs; }))
 
-It works on my machine! :)
-https://github.com/user-attachments/assets/908cffb2-a209-4752-969c-41670b64f48f
-
----
-_I'm still in my learning phase and don't understand every line of code in this PR :)_
-
-Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
+I also think that would be better.
