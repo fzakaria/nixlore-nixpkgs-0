@@ -1,54 +1,39 @@
-From: "Emiliaaah" <Emiliaaah@users.noreply.github.com>
+From: "Emilia" <emilia@emilia.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] finalmouse-udev-rules: 2026-01-27 -> 2026-10-16
-Date: Wed, 28 Oct 2026 21:32:09 +0000
-Message-ID: <580241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] finalmouse-udev-rules: 2026-01-27 -> 2026-10-16
+Date: Wed, 28 Oct 2026 21:32:10 +0000
+Message-ID: <580241.patch.79802e759295@nixpkgs.nixlore.dev>
+In-Reply-To: <580241@nixpkgs.nixlore.dev>
+References: <580241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580241/commits/79802e759295a4882f6cb6553cc5fdeb0c03a830
 X-GitHub-Login: Emiliaaah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/teamfinalmouse/xpanel-linux-permissions/compare/49ba1bf..153b463
-
-- bump package `2026-01-27` -> `2026-10-16`
-- reword package description to make it more generic (finalmouse no longer only makes mice)
-- add udevCheckHook
-- add updateScript
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580241
-base-commit: 0ff36d06b4a32a8d5948dba447e354005f291917
+ pkgs/by-name/fi/finalmouse-udev-rules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
+index ef6e1ee4b15b..37d98a69a51a 100644
+--- a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
++++ b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "finalmouse-udev-rules";
+-  version = "0-unstable-2026-01-27";
++  version = "0-unstable-2026-10-16";
+ 
+   src = fetchFromGitHub {
+     owner = "teamfinalmouse";
+     repo = "xpanel-linux-permissions";
+-    rev = "49ba1bf19e7d1f05306baaf72e4514c1f12f139a";
+-    hash = "sha256-+tStBzGrPop0zKNf0qIp2PCrVRy2CcFpIrvgft9YkbE=";
++    rev = "153b46312ef4cd2775d7e0c8b3e256f2c0398265";
++    hash = "sha256-oDufIqFVW2rRRB8oWc36BZMYkeZvW5phJsbL9Ai7JaU=";
+   };
+ 
+   dontUnpack = true;
