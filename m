@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.05] rhash: disable compile-time SHA-NI for x86_64 compatibility
-Date: Wed, 28 Oct 2026 05:01:46 +0000
-Message-ID: <579897.reopened.1793163706@nixpkgs.nixlore.dev>
-In-Reply-To: <579897@nixpkgs.nixlore.dev>
-References: <579897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: 2.27.3 -> 2.27.4
+Date: Wed, 28 Oct 2026 05:06:06 +0000
+Message-ID: <579898.merged.1793163966@nixpkgs.nixlore.dev>
+In-Reply-To: <579898@nixpkgs.nixlore.dev>
+References: <579898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579897
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 456eb59b67c6b88fce47b6d4dc2b79471cbb47f6.
