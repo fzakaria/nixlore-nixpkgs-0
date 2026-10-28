@@ -1,30 +1,42 @@
-From: "ADoyle" <adoyle.h@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtk: fix license
-Date: Wed, 28 Oct 2026 08:17:30 +0000
-Message-ID: <579964.patch.df54bfafd3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <579964@nixpkgs.nixlore.dev>
-References: <579964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 7.0.1 -> 7.1.3
+Date: Wed, 28 Oct 2026 08:21:33 +0000
+Message-ID: <579954.c6464171742@nixpkgs.nixlore.dev>
+In-Reply-To: <579954@nixpkgs.nixlore.dev>
+References: <579954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579964/commits/df54bfafd3e241de6ea26ec98e7146591052600f
-X-GitHub-Login: adoyle-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579954#issuecomment-6464171742
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtk/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-index 1d28d4f71d90..c8989601f38e 100644
---- a/pkgs/by-name/rt/rtk/package.nix
-+++ b/pkgs/by-name/rt/rtk/package.nix
-@@ -89,7 +89,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/rtk-ai/rtk/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = with lib.licenses; [
-       asl20
--      bsl11
-     ];
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "rtk";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 579954`
+Commit: [`6cddb492f482dd1f32830105f14369fbec7a294f`](https://github.com/NixOS/nixpkgs/commit/6cddb492f482dd1f32830105f14369fbec7a294f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6cddb492f482dd1f32830105f14369fbec7a294f..pull/579954/head))
+Merge: [`9f02bddaeac13e70028192e6b15ec18124a3b5d2`](https://github.com/NixOS/nixpkgs/commit/9f02bddaeac13e70028192e6b15ec18124a3b5d2)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/40654812459/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- usage
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- usage
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- usage
