@@ -1,58 +1,59 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wesnoth-devel: 1.19.28 -> 1.19.29, clean up dependencies & build translations
-Date: Wed, 28 Oct 2026 13:57:25 +0000
-Message-ID: <580067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wesnoth-devel: 1.19.28 -> 1.19.29
+Date: Wed, 28 Oct 2026 13:57:26 +0000
+Message-ID: <580067.patch.ef7c41730829@nixpkgs.nixlore.dev>
+In-Reply-To: <580067@nixpkgs.nixlore.dev>
+References: <580067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580067/commits/ef7c4173082925d363498c0bff098f0620b2ccd3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/wesnoth/wesnoth/releases/tag/1.19.29
-Diff: https://github.com/wesnoth/wesnoth/compare/1.19.28...1.19.29
-
-- Fixes `packaging/org.wesnoth.Wesnoth.desktop` exec changes from https://github.com/wesnoth/wesnoth/pull/11589
-- Drop the boost186 pin, upstream builds with the default boost
-- Drop SDL2_net, SDL2_ttf, fribidi and libpng, which CMake never looks up
-- Add readline so the Lua console command history is enabled
-- CMake only builds the translations when both gettext and Python are found. Switching the game language had no effect, after this change any language can be choosen in the main menu
-
-Tested build and gameplay on `x86_64-linux` and `aarch64-darwin` for `wesnoth` and `wesnoth-devel`, went through the first part of a campaign on both systems and both versions testing pt-BR and jp translations and other changes, works as expected.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580067
-base-commit: d0e51ec93d06e66e991e7637bd919caabddf05f3
+ pkgs/by-name/we/wesnoth/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+index 13c9e8a9aa44..a3e817a7538d 100644
+--- a/pkgs/by-name/we/wesnoth/package.nix
++++ b/pkgs/by-name/we/wesnoth/package.nix
+@@ -59,7 +59,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wesnoth${suffix}";
+-  version = if enableDevel then "1.19.28" else "1.18.8";
++  version = if enableDevel then "1.19.29" else "1.18.8";
+ 
+   src = fetchFromGitHub {
+     owner = "wesnoth";
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = finalAttrs.version;
+     hash =
+       if enableDevel then
+-        "sha256-5S2kgqn+HZIPguQP+FYaK79Cvx0IRnmcGSeWPQflt/g="
++        "sha256-z2z0CZUMAwOiPgin69aEWXQkSqJHg9Y5pzSsTYUtSGo="
+       else
+         "sha256-Tgp3y120j5nqoBrDo7D9C0FcVO3TH5lf+/SoCjR+ikc=";
+   };
+@@ -110,8 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace packaging/org.wesnoth.Wesnoth${suffix}.desktop \
+       --replace-fail "Name=Battle for Wesnoth" "Name=Battle for Wesnoth${suffix}" \
+-      --replace-fail "Exec=sh -c \"wesnoth >/dev/null 2>&1\"" "Exec=sh -c \"wesnoth${suffix} >/dev/null 2>&1\"" \
+-      --replace-fail "Exec=sh -c \"wesnoth -e  >/dev/null 2>&1\"" "Exec=sh -c \"wesnoth${suffix} -e  >/dev/null 2>&1\""
++      --replace-fail "Exec=wesnoth" "Exec=wesnoth${suffix}"
+ 
+     substituteInPlace packaging/org.wesnoth.Wesnoth${suffix}.appdata.xml \
+       --replace-fail "<name>Battle for Wesnoth</name>" "<name>Battle for Wesnoth${suffix}</name>" \
+@@ -147,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p "$out/bin"
+     ln -s "$app_contents/MacOS/wesnothd${suffix}" "$out/bin/wesnothd${suffix}"
+ 
+-    # Symlinking the game binary is unsifficient as it would be unable to
++    # Symlinking the game binary is insufficient as it would be unable to
+     # find the bundle resources
+     makeBinaryWrapper "$app_bundle/Contents/MacOS/wesnoth${suffix}" "$out/bin/wesnoth${suffix}"
+   '';
