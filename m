@@ -1,38 +1,45 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/25] tailscale: enable TestTwoDevicePing
-Date: Wed, 28 Oct 2026 12:56:30 +0000
-Message-ID: <580040.patch.b22d13206b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/25] tailscale: 1.104.1 -> 1.104.2
+Date: Wed, 28 Oct 2026 12:56:31 +0000
+Message-ID: <580040.patch.a085c948c628@nixpkgs.nixlore.dev>
 In-Reply-To: <580040@nixpkgs.nixlore.dev>
 References: <580040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/b22d13206b5a3727afed3b57ca91f7a13c24c42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040/commits/a085c948c6281e2aaea5952f1775c9d6cca54be5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The flake it was skipped for
-(https://github.com/tailscale/tailscale/issues/11762) was fixed upstream;
-the test passed ten runs in a row in the sandbox.
-
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 9f0b4347033d00d77c03a2e313cc5cc807e02e1b)
+(cherry picked from commit 28427eef571bbb085812d3c1457bf2b4e85f5272)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index fab07b11188a..1399f435a4fb 100644
+index 1399f435a4fb..5a6ba747c343 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -111,9 +111,6 @@ buildGo127Module (finalAttrs: {
-         # not necessary and fails to match
-         "TestSyncedToUpstream" # tempfork/acme
+@@ -27,7 +27,7 @@
  
--        # flaky: https://github.com/tailscale/tailscale/issues/11762
--        "TestTwoDevicePing"
--
-         # Requires `go` to be installed with the `go tool` system which we don't use
-         "TestGoVersion"
-       ]
+ buildGo127Module (finalAttrs: {
+   pname = "tailscale";
+-  version = "1.104.1";
++  version = "1.104.2";
+ 
+   outputs = [
+     "out"
+@@ -38,10 +38,10 @@ buildGo127Module (finalAttrs: {
+     owner = "tailscale";
+     repo = "tailscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-f80GVxstQrr8ENP1bseoIpLflQ+QYEisDF8PHzTs7Lg=";
++    hash = "sha256-vMkNFJSwf/UPCUnMZiFd+cfOspdvHMU4GPs/LAqxib0=";
+   };
+ 
+-  vendorHash = "sha256-f9abuyk1qvVr6MPpfmHay6p/U/+8flm1SBmHGjZa1aU=";
++  vendorHash = "sha256-VxuDS8QKZ82W/MOlfng0+ZCPSPl5KnK3FYW1puDiNe4=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
