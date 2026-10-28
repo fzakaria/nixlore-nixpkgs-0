@@ -1,135 +1,75 @@
 From: =?utf-8?q?Kry=C5=A1tof_Baksa?= <git@baksa.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.kde-material-you-colors: move to pkgs/by-name
-Date: Wed, 28 Oct 2026 19:57:05 +0000
-Message-ID: <580213.patch.f30f17632d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.kde-material-you-colors: Install required plasmoid and patch the warning
+Date: Wed, 28 Oct 2026 19:57:06 +0000
+Message-ID: <580213.patch.a99cd0c5b416@nixpkgs.nixlore.dev>
 In-Reply-To: <580213@nixpkgs.nixlore.dev>
 References: <580213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580213/commits/f30f17632d1572e999f6160c853f4639bb3b7ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580213/commits/a99cd0c5b41653556787b169f49068ffe485407c
 X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kd/kde-material-you-colors/package.nix    | 40 ++++++++++++++++
- .../kde-material-you-colors/default.nix       | 48 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 40 insertions(+), 50 deletions(-)
- create mode 100644 pkgs/by-name/kd/kde-material-you-colors/package.nix
- delete mode 100644 pkgs/development/python-modules/kde-material-you-colors/default.nix
+ .../kde-material-you-colors/fix-warning.patch | 22 +++++++++++++++++++
+ .../kd/kde-material-you-colors/package.nix    |  9 ++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/kd/kde-material-you-colors/fix-warning.patch
 
-diff --git a/pkgs/by-name/kd/kde-material-you-colors/package.nix b/pkgs/by-name/kd/kde-material-you-colors/package.nix
+diff --git a/pkgs/by-name/kd/kde-material-you-colors/fix-warning.patch b/pkgs/by-name/kd/kde-material-you-colors/fix-warning.patch
 new file mode 100644
-index 000000000000..e92312593ea2
+index 000000000000..a598ac045749
 --- /dev/null
++++ b/pkgs/by-name/kd/kde-material-you-colors/fix-warning.patch
+@@ -0,0 +1,22 @@
++diff --git a/src/plasmoid/package/contents/ui/FullRepresentation.qml b/src/plasmoid/package/contents/ui/FullRepresentation.qml
++index 1b321c0..17e777e 100644
++--- a/src/plasmoid/package/contents/ui/FullRepresentation.qml
+++++ b/src/plasmoid/package/contents/ui/FullRepresentation.qml
++@@ -29,7 +29,7 @@ ColumnLayout {
++ 
++     property string execName: 'kde-material-you-colors'
++     property string execPath: ""
++-    property string checkBackendCommand: 'ps -o user:256,pid,cmd -C ' + execName + ' --no-headers | grep -e "' + username + '" | grep -v "<defunct>" | grep -ve "--version" | awk \'{print $2}\''
+++    property string checkBackendCommand: 'ps -o user:256,pid,cmd -C .kde-material-you-colors-wrapped --no-headers | grep -e "' + username + '" | grep -v "<defunct>" | grep -ve "--version" | awk \'{print $2}\''
++     property string startBackendCommand: execPath
++     property string autoStartBackendCommand: execPath + ' --autostart;' + execPath
++     property string backendVersionCommand: execPath + ' --version'
++@@ -644,7 +644,7 @@ ColumnLayout {
++                             type: Kirigami.MessageType.Error
++                             visible: !backendRunning
++ 
++-                            text: qsTr("Backend is not running. This Plasmoid requires <a href=\"https://github.com/luisbocanegra/kde-material-you-colors\">kde-material-you-colors</a> to be installed and running to work.")
+++                            text: qsTr("Backend is not running.")
++ 
++                             onLinkActivated: link => Qt.openUrlExternally(link)
++ 
+diff --git a/pkgs/by-name/kd/kde-material-you-colors/package.nix b/pkgs/by-name/kd/kde-material-you-colors/package.nix
+index e92312593ea2..10d478e171a4 100644
+--- a/pkgs/by-name/kd/kde-material-you-colors/package.nix
 +++ b/pkgs/by-name/kd/kde-material-you-colors/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+}:
-+
-+python3.pkgs.buildPythonPackage (finalAttrs: {
-+  pname = "kde-material-you-colors";
-+  version = "2.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "luisbocanegra";
-+    repo = "kde-material-you-colors";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sN7u3jePevJnTHhQL6eAYKU2AD2QNW7VYuEHLN5RsK8=";
-+  };
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+  dependencies = with python3.pkgs; [
-+    dbus-python
-+    numpy
-+    pillow
-+    materialyoucolor
-+    python-magic
-+    pywal16
+@@ -16,6 +16,10 @@ python3.pkgs.buildPythonPackage (finalAttrs: {
+     hash = "sha256-sN7u3jePevJnTHhQL6eAYKU2AD2QNW7VYuEHLN5RsK8=";
+   };
+ 
++  patches = [
++    ./fix-warning.patch
 +  ];
 +
-+  pythonImportsCheck = [ "kde_material_you_colors" ];
+   build-system = with python3.pkgs; [ setuptools ];
+   dependencies = with python3.pkgs; [
+     dbus-python
+@@ -26,6 +30,11 @@ python3.pkgs.buildPythonPackage (finalAttrs: {
+     pywal16
+   ];
+ 
++  postInstall = ''
++    mkdir -p $out/share/plasma/plasmoids/luisbocanegra.kdematerialyou.colors
++    cp -r src/plasmoid/package/* $out/share/plasma/plasmoids/luisbocanegra.kdematerialyou.colors
++  '';
 +
-+  doCheck = false; # no unittests, and would require KDE desktop environment
-+
-+  meta = {
-+    homepage = "https://store.kde.org/p/2136963";
-+    description = "Automatic color scheme generator from your wallpaper for KDE Plasma powered by Material You";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ issai ];
-+    mainProgram = "kde-material-you-colors";
-+  };
-+})
-diff --git a/pkgs/development/python-modules/kde-material-you-colors/default.nix b/pkgs/development/python-modules/kde-material-you-colors/default.nix
-deleted file mode 100644
-index 9caf8df9b57a..000000000000
---- a/pkgs/development/python-modules/kde-material-you-colors/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--
--  dbus-python,
--  numpy,
--  pillow,
--  materialyoucolor,
--  python-magic,
--  pywal16,
--}:
--
--buildPythonPackage (finalAttrs: {
--  pname = "kde-material-you-colors";
--  version = "2.2.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "luisbocanegra";
--    repo = "kde-material-you-colors";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-sN7u3jePevJnTHhQL6eAYKU2AD2QNW7VYuEHLN5RsK8=";
--  };
--
--  build-system = [ setuptools ];
--  dependencies = [
--    dbus-python
--    numpy
--    pillow
--    materialyoucolor
--    python-magic
--    pywal16
--  ];
--
--  pythonImportsCheck = [ "kde_material_you_colors" ];
--
--  doCheck = false; # no unittests, and would require KDE desktop environment
--
--  meta = {
--    homepage = "https://store.kde.org/p/2136963";
--    description = "Automatic color scheme generator from your wallpaper for KDE Plasma powered by Material You";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ issai ];
--    mainProgram = "kde-material-you-colors";
--  };
--})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fae408a16c86..2878f2a43922 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9212,8 +9212,6 @@ self: super: with self; {
+   pythonImportsCheck = [ "kde_material_you_colors" ];
  
-   kconfiglib = callPackage ../development/python-modules/kconfiglib { };
- 
--  kde-material-you-colors = callPackage ../development/python-modules/kde-material-you-colors { };
--
-   kdl-py = callPackage ../development/python-modules/kdl-py { };
- 
-   keba-kecontact = callPackage ../development/python-modules/keba-kecontact { };
+   doCheck = false; # no unittests, and would require KDE desktop environment
