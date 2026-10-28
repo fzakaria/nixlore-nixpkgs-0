@@ -1,49 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Backport 579239 to release 26.05
-Date: Wed, 28 Oct 2026 16:14:02 +0000
-Message-ID: <580113@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] dotnet: add riscv64-linux to rid map
+Date: Wed, 28 Oct 2026 16:14:03 +0000
+Message-ID: <580113.patch.6ef3c71019d5@nixpkgs.nixlore.dev>
+In-Reply-To: <580113@nixpkgs.nixlore.dev>
+References: <580113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580113/commits/6ef3c71019d59f40b66163e0883024d531203b01
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #579239
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5a3353b59a2dc253b0d2d15bb4468ecddbf906c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580113
-base-commit: b80b56f1e661de7cc0857b7f8bb28d8949789616
+ pkgs/development/compilers/dotnet/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 3eadb90bfa24..6657e0d96e73 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -39,6 +39,7 @@ makeScopeWithSplicing' {
+       runtimeIdentifierMap = {
+         "x86_64-linux" = "linux-x64";
+         "aarch64-linux" = "linux-arm64";
++        "riscv64-linux" = "linux-riscv64";
+         "x86_64-darwin" = "osx-x64";
+         "aarch64-darwin" = "osx-arm64";
+         "x86_64-windows" = "win-x64";
