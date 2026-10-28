@@ -1,27 +1,19 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.5.1 -> 2.5.4
-Date: Wed, 28 Oct 2026 16:10:03 +0000
-Message-ID: <580105.c6474192606@nixpkgs.nixlore.dev>
-In-Reply-To: <580105@nixpkgs.nixlore.dev>
-References: <580105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] rhash: disable compile-time SHA-NI for x86_64 compatibility
+Date: Wed, 28 Oct 2026 16:15:12 +0000
+Message-ID: <580092.r5685938337@nixpkgs.nixlore.dev>
+In-Reply-To: <580092@nixpkgs.nixlore.dev>
+References: <580092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580105#issuecomment-6474192606
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580092#pullrequestreview-5685938337
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Absolute brainfart, sigh..
 
-Command: `nixpkgs-review pr 580105`
-Commit: `598ea09dc5f4531468255678f255b9e1eb2574f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faugus-launcher
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
