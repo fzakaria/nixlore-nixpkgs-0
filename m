@@ -1,15 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comigo: 1.3.4 -> 1.3.10
-Date: Wed, 28 Oct 2026 08:54:59 +0000
-Message-ID: <579861.c6464768270@nixpkgs.nixlore.dev>
-In-Reply-To: <579861@nixpkgs.nixlore.dev>
-References: <579861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: fix typo in description
+Date: Wed, 28 Oct 2026 09:06:33 +0000
+Message-ID: <579848.r5680162042@nixpkgs.nixlore.dev>
+In-Reply-To: <579848@nixpkgs.nixlore.dev>
+References: <579848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579861#issuecomment-6464768270
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579848#pullrequestreview-5680162042
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #561471
+Approved.
+
+oops. thanks
+
+Reviewed-by: zimward <zimward@users.noreply.github.com>
