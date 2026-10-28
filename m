@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comigo: 1.3.4 -> 1.3.10
-Date: Wed, 28 Oct 2026 07:41:58 +0000
-Message-ID: <579861.reopened.1793173318@nixpkgs.nixlore.dev>
-In-Reply-To: <579861@nixpkgs.nixlore.dev>
-References: <579861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namecoind: 31.1 -> 32.0
+Date: Wed, 28 Oct 2026 08:09:31 +0000
+Message-ID: <579876.r5679573505@nixpkgs.nixlore.dev>
+In-Reply-To: <579876@nixpkgs.nixlore.dev>
+References: <579876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579861
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579876#pullrequestreview-5679573505
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: lukas-sgx <lukas-sgx@users.noreply.github.com>
