@@ -1,49 +1,61 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crosswords: Update together with libipuz
-Date: Wed, 28 Oct 2026 17:49:28 +0000
-Message-ID: <580157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crosswords: Update together with libipuz
+Date: Wed, 28 Oct 2026 17:49:29 +0000
+Message-ID: <580157.patch.27b1fda37084@nixpkgs.nixlore.dev>
+In-Reply-To: <580157@nixpkgs.nixlore.dev>
+References: <580157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580157/commits/27b1fda37084f52c962dee55f91fbe02036b4380
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 For now, these packages cannot be updated independently.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580157
-base-commit: 1960fe394ffbf34b703f142f4c8fe780354256e9
+ pkgs/by-name/cr/crosswords/package.nix | 10 +++++++++-
+ pkgs/by-name/li/libipuz/package.nix    |  2 --
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
+index abd1b225d4de..2380642d24c5 100644
+--- a/pkgs/by-name/cr/crosswords/package.nix
++++ b/pkgs/by-name/cr/crosswords/package.nix
+@@ -14,6 +14,7 @@
+   pkg-config,
+   shared-mime-info,
+   wrapGAppsHook4,
++  _experimental-update-script-combinators,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -58,7 +59,14 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "Exec=crosswords-thumbnailer" "Exec=$out/bin/crosswords-thumbnailer"
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script {
++      attrPath = "libipuz";
++    })
++    (nix-update-script {
++      attrPath = "crosswords";
++    })
++  ];
+ 
+   meta = {
+     description = "Crossword player and editor for GNOME";
+diff --git a/pkgs/by-name/li/libipuz/package.nix b/pkgs/by-name/li/libipuz/package.nix
+index a7bb22e51311..ac381f505ac8 100644
+--- a/pkgs/by-name/li/libipuz/package.nix
++++ b/pkgs/by-name/li/libipuz/package.nix
+@@ -53,8 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+     json-glib
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Library for parsing .ipuz puzzle files";
+     homepage = "https://gitlab.gnome.org/jrb/libipuz";
