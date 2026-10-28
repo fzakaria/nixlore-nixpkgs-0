@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 1.0.1 -> 1.1.0
-Date: Wed, 28 Oct 2026 21:25:17 +0000
-Message-ID: <580203.merged.1793222717@nixpkgs.nixlore.dev>
-In-Reply-To: <580203@nixpkgs.nixlore.dev>
-References: <580203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rootlesskit: enable structuredAttrs
+Date: Wed, 28 Oct 2026 21:28:30 +0000
+Message-ID: <580189.r5689929660@nixpkgs.nixlore.dev>
+In-Reply-To: <580189@nixpkgs.nixlore.dev>
+References: <580189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580203
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580189#pullrequestreview-5689929660
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 689b43a09775973dd0d3b649f2346f46f25aa3ca.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
