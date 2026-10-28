@@ -1,60 +1,15 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.580.1 -> 2.580.2
-Date: Wed, 28 Oct 2026 17:24:19 +0000
-Message-ID: <580145.patch.37209ebf4020@nixpkgs.nixlore.dev>
-In-Reply-To: <580145@nixpkgs.nixlore.dev>
-References: <580145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.86.0 -> 3.93.0
+Date: Wed, 28 Oct 2026 17:24:54 +0000
+Message-ID: <580137.merged.1793208294@nixpkgs.nixlore.dev>
+In-Reply-To: <580137@nixpkgs.nixlore.dev>
+References: <580137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580145/commits/37209ebf4020c1cb63e6ad306f2eda5a5ef8f120
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.jenkins.io/changelog-stable/#v2.580.2
-
-Fixes 15 CVEs:
-
-- CVE-2026-117612
-- CVE-2026-117613
-- CVE-2026-117614
-- CVE-2026-117615
-- CVE-2026-117616
-- CVE-2026-117617
-- CVE-2026-117621
-- CVE-2026-117622
-- CVE-2026-117623
-- CVE-2026-117618
-- CVE-2026-117619
-- CVE-2026-117620
-- CVE-2026-117624
-- CVE-2026-117625
-- CVE-2026-117626
-
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/je/jenkins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
-index ddebf75132c3..f4975210c591 100644
---- a/pkgs/by-name/je/jenkins/package.nix
-+++ b/pkgs/by-name/je/jenkins/package.nix
-@@ -18,14 +18,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "jenkins";
--  version = "2.580.1";
-+  version = "2.580.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
--    hash = "sha256-OTvyR2NS3XJlGf0fks5m6sfSPAk25pZ0ILcXBgxMQNA=";
-+    hash = "sha256-2YAy0kAcVAo1YTqC7TWJIfzzFm1ebqqvYKeUGEW+MlE=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into release-26.05 as 8c95cec20a93ef14a3c039fa366ed8b6cbd47d55.
