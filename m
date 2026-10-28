@@ -1,18 +1,19 @@
-From: "rokokol" <rokokol@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_201310w: keep the resource file name relative in the PPD
-Date: Wed, 28 Oct 2026 21:11:18 +0000
-Message-ID: <568735.c6480788131@nixpkgs.nixlore.dev>
-In-Reply-To: <568735@nixpkgs.nixlore.dev>
-References: <568735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geant4: 11.4.2 -> 11.4.3
+Date: Wed, 28 Oct 2026 22:42:50 +0000
+Message-ID: <569029.r5690669825@nixpkgs.nixlore.dev>
+In-Reply-To: <569029@nixpkgs.nixlore.dev>
+References: <569029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568735#issuecomment-6480788131
-X-GitHub-Login: rokokol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569029#pullrequestreview-5690669825
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx, done in 7f1ce11
+Approved.
 
-One note on `stdenv.cc.cc.lib`
-Alone it does not change the output, because only a hook sets the RUNPATH of a prebuilt library. I added `autoPatchelfHook` with it, and now `libEpson_201310w.so` finds `libstdc++` itself. Before, it loaded only because the C++ filter already had `libstdc++` in its process
+Confirmed there were no updates to data files.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
