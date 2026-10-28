@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jrg1k" <jrg1k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpx-aiohttp: 0.1.12 -> 0.2.0
-Date: Wed, 28 Oct 2026 17:50:46 +0000
-Message-ID: <575779.reopened.1793209846@nixpkgs.nixlore.dev>
-In-Reply-To: <575779@nixpkgs.nixlore.dev>
-References: <575779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/immich: grant postgres superuser to immich role
+Date: Wed, 28 Oct 2026 21:50:36 +0000
+Message-ID: <575596.c6481553896@nixpkgs.nixlore.dev>
+In-Reply-To: <575596@nixpkgs.nixlore.dev>
+References: <575596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575596#issuecomment-6481553896
+X-GitHub-Login: jrg1k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I feel like backups and installing extensions is something that should be handled externally. I find it odd that immich even has features that require superuser access.
