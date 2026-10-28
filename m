@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetbb: fix musl build
-Date: Tue, 27 Oct 2026 20:05:35 +0000
-Message-ID: <546113.merged.1793131535@nixpkgs.nixlore.dev>
-In-Reply-To: <546113@nixpkgs.nixlore.dev>
-References: <546113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: add check for invalid configuration
+Date: Wed, 28 Oct 2026 00:51:32 +0000
+Message-ID: <546421.r5676450475@nixpkgs.nixlore.dev>
+In-Reply-To: <546421@nixpkgs.nixlore.dev>
+References: <546421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546113
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#pullrequestreview-5676450475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec04c8e679d57c167999a82f5974e9870ab2db3.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
