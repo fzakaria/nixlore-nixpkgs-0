@@ -1,24 +1,26 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy: remove redundant user creation
-Date: Thu, 17 Sep 2026 16:32:46 +0000
-Message-ID: <492803.c5717865321@nixpkgs.nixlore.dev>
-In-Reply-To: <492803@nixpkgs.nixlore.dev>
-References: <492803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
+Date: Wed, 28 Oct 2026 18:48:53 +0000
+Message-ID: <492722.r5687973881@nixpkgs.nixlore.dev>
+In-Reply-To: <492722@nixpkgs.nixlore.dev>
+References: <492722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492803#issuecomment-5717865321
-X-GitHub-Login: oynqr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#pullrequestreview-5687973881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just chiming in to report that this broke my spacebar heating workflow. I was using the following to allow nginx to access ntfy's Unix socket:
-```nix
-users.users.nginx.extraGroups = [ config.services.ntfy-sh.user ];
-```
+Thanks for contributing to the documentation.
 
-Worked around it by using:
-```nix
-systemd.services.ntfy-sh.serviceConfig.Group = "ntfy-sh-socket";
-users.groups.ntfy-sh-socket.members = [ config.services.nginx.user ];
-```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
