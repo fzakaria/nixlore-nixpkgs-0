@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mapillary_tools, mapillary-desktop-uploader: init
-Date: Wed, 28 Oct 2026 13:34:43 +0000
-Message-ID: <500152.rc4401211499@nixpkgs.nixlore.dev>
-In-Reply-To: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
-References: <500152@nixpkgs.nixlore.dev> <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: fix "error while reading yaml file"
+Date: Wed, 28 Oct 2026 17:24:11 +0000
+Message-ID: <500515.c6475869467@nixpkgs.nixlore.dev>
+In-Reply-To: <500515@nixpkgs.nixlore.dev>
+References: <500515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#discussion_r4401211499
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500515#issuecomment-6475869467
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  version = "5.0.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://tools.mapillary.com/uploader/download/mapillary-uploader-${version}.AppImage";
-> +    hash = "sha256-hpWdfeuhYylO+SFD3BsKI0s/xtObCDd5OcuJ6i/aEuI=";
-> +  };
-> +
-> +  appimageContents = appimageTools.extractType2 {
-
-You need to migrate to `appimageTools.extract`, this function is deprecated.
+Closing as no longer relevant after recent refactors in https://github.com/NixOS/nixpkgs/pull/446307 and https://github.com/NixOS/nixpkgs/pull/535319
