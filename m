@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.http-message-signatures: 2.0.1 -> 2.2.0
-Date: Wed, 28 Oct 2026 22:58:06 +0000
-Message-ID: <578443.merged.1793228286@nixpkgs.nixlore.dev>
-In-Reply-To: <578443@nixpkgs.nixlore.dev>
-References: <578443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rin-chat: init at 0.9.5
+Date: Wed, 28 Oct 2026 23:19:19 +0000
+Message-ID: <578195.c6483248822@nixpkgs.nixlore.dev>
+In-Reply-To: <578195@nixpkgs.nixlore.dev>
+References: <578195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578443
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578195#issuecomment-6483248822
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ff36d06b4a32a8d5948dba447e354005f291917.
+> > Heads up, I am init'ing this package with myself as the maintainer. When it comes to init, I forgot if you can do this or if you must explicitly split it across two commits.
+> 
+> The standard is that you split it across two commits by using the commit msg; "maintainers: [your handle]"
+
+I didn't add myself as a maintainer in general. I already am a maintainer. I added myself as a maintainer for this package on init.
