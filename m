@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbaoPlugins.secrets-nomad: 0.1.6 -> 0.1.7
-Date: Wed, 28 Oct 2026 23:12:50 +0000
-Message-ID: <580285.patch.38b317a81a10@nixpkgs.nixlore.dev>
-In-Reply-To: <580285@nixpkgs.nixlore.dev>
-References: <580285@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] zenoh: 1.10.1 -> 1.10.2
+Date: Wed, 28 Oct 2026 23:14:24 +0000
+Message-ID: <580286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580285/commits/38b317a81a10826aa5659edf357496118d467038
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580286
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbao/plugins/secrets-nomad/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/eclipse-zenoh/zenoh/releases/tag/1.10.2
 
-diff --git a/pkgs/by-name/op/openbao/plugins/secrets-nomad/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-nomad/package.nix
-index 3dd615d4a224..7bc0df413049 100644
---- a/pkgs/by-name/op/openbao/plugins/secrets-nomad/package.nix
-+++ b/pkgs/by-name/op/openbao/plugins/secrets-nomad/package.nix
-@@ -8,16 +8,16 @@ mkOpenbaoPlugin (finalAttrs: {
-   plugin = "secrets-nomad";
-   pluginType = "secret";
-   pluginName = "nomad";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao-plugins";
-     tag = "secrets-nomad-v${finalAttrs.version}";
--    hash = "sha256-4tmwAeMCOswUwip5eESgbU1duKf5lRcM2Y4Bn1oSGF0=";
-+    hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
-   };
- 
--  vendorHash = "sha256-eR4f+T5zDxpLp5oPqfKe8QUe2w9T0zM3E0vOQIRhsm8=";
-+  vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
- 
-   meta = {
-     description = "OpenBao secrets plugin to generate Nomad ACL tokens";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580286
+base-commit: aa2e5e3000755ebaf8c574d2c2966477d1d73a6a
