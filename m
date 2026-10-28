@@ -1,13 +1,13 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "0david0mp" <0david0mp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.5.1 -> 19.5.3
-Date: Wed, 28 Oct 2026 12:29:27 +0000
-Message-ID: <580018.c6469002020@nixpkgs.nixlore.dev>
-In-Reply-To: <580018@nixpkgs.nixlore.dev>
-References: <580018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clockenstein: init at 2.0.2
+Date: Wed, 28 Oct 2026 12:33:30 +0000
+Message-ID: <580024.c6469082787@nixpkgs.nixlore.dev>
+In-Reply-To: <580024@nixpkgs.nixlore.dev>
+References: <580024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580018#issuecomment-6469002020
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580024#issuecomment-6469082787
+X-GitHub-Login: 0david0mp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580018`
-Commit: `830ee12f3b8a17fb135e5ac0d9c652b0f9ecdc07`
+Command: `nixpkgs-review pr 580024`
+Commit: `8968ef5b442e25dd0db1b471e3e8167fd1c3e22f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 1 package built:
 
-- gitaly
-- gitlab-pages
-- gitlab-workhorse
-- gitlab
-- gitlab-ee
+- clockenstein
