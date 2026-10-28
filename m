@@ -1,47 +1,63 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topcoat-cli: 0.10.0 -> 0.11.0
-Date: Wed, 28 Oct 2026 17:46:43 +0000
-Message-ID: <580156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topcoat-cli: 0.10.0 -> 0.11.0
+Date: Wed, 28 Oct 2026 17:46:44 +0000
+Message-ID: <580156.patch.708eca9fa69a@nixpkgs.nixlore.dev>
+In-Reply-To: <580156@nixpkgs.nixlore.dev>
+References: <580156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580156/commits/708eca9fa69a0086fbcc12d4879a2cbe767b4893
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580156
-base-commit: aee15ab3bd4347e2a0e66041008b510f9a965a48
+ pkgs/by-name/to/topcoat-cli/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/to/topcoat-cli/package.nix b/pkgs/by-name/to/topcoat-cli/package.nix
+index 55eca55e3053..2a1dbb0f0631 100644
+--- a/pkgs/by-name/to/topcoat-cli/package.nix
++++ b/pkgs/by-name/to/topcoat-cli/package.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchFromGitHub,
++  git,
+   lib,
+   rustPlatform,
+   rustfmt,
+@@ -7,7 +8,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "topcoat-cli";
+-  version = "0.10.0";
++  version = "0.11.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -15,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "tokio-rs";
+     repo = "topcoat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rbZlsfBHwVqzlzI0TRD7Uq8ril3guyFPCj6UNUnaz68=";
++    hash = "sha256-4zyzziMw1VNG333QwBos9hAQqeNRB4zUSqbQe23F3MU=";
+   };
+ 
+-  cargoHash = "sha256-1DHepVBNTPAC/fcxMwUGNXJm4ue5cWsczt14gSHUITc=";
++  cargoHash = "sha256-ALeX5Sr3w7TRWiwx28hFbwc8feLn27T6X8Wlo8QYj6Q=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -29,7 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "topcoat-cli"
+   ];
+ 
+-  nativeCheckInputs = [ rustfmt ];
++  nativeCheckInputs = [
++    git
++    rustfmt
++  ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
