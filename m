@@ -1,17 +1,23 @@
-From: "silikeite" <silikeite@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: patchelf failures caused by 0.19.2
-Date: Wed, 28 Oct 2026 09:44:44 +0000
-Message-ID: <577387.c6465707889@nixpkgs.nixlore.dev>
-In-Reply-To: <577387@nixpkgs.nixlore.dev>
-References: <577387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-bin: generate cacerts from cacert
+Date: Wed, 28 Oct 2026 10:30:27 +0000
+Message-ID: <577094.r5681197325@nixpkgs.nixlore.dev>
+In-Reply-To: <577094@nixpkgs.nixlore.dev>
+References: <577094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387#issuecomment-6465707889
-X-GitHub-Login: silikeite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577094#pullrequestreview-5681197325
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/579810 (for packages attempting to connect via JACK) might also be caused by this, reverting the affected packages to unstable prior to the patchelf upgrade fixes the affected packages.
+Approved.
 
-Not skilled enough myself though to prove prove if the issue is due to patchelf or if it's a problem in JACK/ALSA/Pipewire so putting that disclaimer ahead.
+LGTM.
+
+- `nixpkgs-review` builds `temurin-bin*` and `temurin-jre-bin*` but not `semeru-bin*` nor `openjdk` as expected.
+- `lib/security/cacerts` is different to the file from `master` branch.
+- `bin/java -version` and `bin/javac -version` works.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
