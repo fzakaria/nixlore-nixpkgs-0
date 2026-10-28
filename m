@@ -1,27 +1,17 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Wed, 28 Oct 2026 14:10:38 +0000
-Message-ID: <570118.c6471257628@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
+Date: Wed, 28 Oct 2026 17:52:33 +0000
+Message-ID: <570230.rc4404155751@nixpkgs.nixlore.dev>
+In-Reply-To: <570230@nixpkgs.nixlore.dev>
+References: <570230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-6471257628
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#discussion_r4404155751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for making the pull request.
-> 
-> Could we create one commit for each logical unit?
-> 
-> I think we should have two commits only in this pull request.
-> 
-> - `maintainers: add Shangshui0302`
-> - `strata: init at 1.1.1`
-> 
-> See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions for more information.
+> diff --git a/pkgs/by-name/op/openvino-intel-npu-compiler/fix-install-layout.patch b/pkgs/by-name/op/openvino-intel-npu-compiler/fix-install-layout.patch
 
-
-Thanks for the review! Updated the changelog to use `finalAttrs.src.tag` and squashed the history into the two commits you suggested.
+We should try to upstream this, as this is generally wrong
