@@ -1,34 +1,55 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] isabelle: only run checkPhase on platforms with z3
-Date: Wed, 28 Oct 2026 10:17:05 +0000
-Message-ID: <579996.patch.9ba53aaac2f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] isabelle: revert patchelf to fix rpath problems
+Date: Wed, 28 Oct 2026 10:17:06 +0000
+Message-ID: <579996.patch.77514b9c3a87@nixpkgs.nixlore.dev>
 In-Reply-To: <579996@nixpkgs.nixlore.dev>
 References: <579996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996/commits/9ba53aaac2f46f7b6e794528603c61982e33a088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996/commits/77514b9c3a87bf484b4c045115bfea2ca17b7529
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #577820 (on darwin)
+Fixes: #577820
 ---
- pkgs/by-name/is/isabelle/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/is/isabelle/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 086a72328e23..4e0f08cffbe3 100644
+index 4e0f08cffbe3..d9e65910baa0 100644
 --- a/pkgs/by-name/is/isabelle/package.nix
 +++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -189,7 +189,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -28,11 +28,23 @@
+   fetchhg,
+   electron,
+   writableTmpDirAsHomeHook,
++  patchelf,
+ }:
  
-   sourceRoot = "${finalAttrs.dirname}${lib.optionalString stdenv.hostPlatform.isDarwin ".app"}";
+ let
+   java = openjdk21;
  
--  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
-+  # The z3 version isabelle uses is only built for x86_64
-+  # even though it can work on apple-silicon with rosetta, leave this up to the user
-+  doCheck = stdenv.hostPlatform.isx86_64;
-   checkPhase = "bin/isabelle build -v HOL-SMT_Examples";
++  #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
++  patchelf' = patchelf.overrideAttrs (
++    finalAttrs: previousAttrs: {
++      version = "0.15.2";
++      src = fetchurl {
++        url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
++        hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
++      };
++    }
++  );
++
+   platforms = {
+     x86_64-linux = "x86_64-linux";
+     aarch64-linux = "arm64-linux";
+@@ -161,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+       };
  
-   postUnpack = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   nativeBuildInputs = [
++    patchelf'
+     java
+     copyDesktopItems
+     writableTmpDirAsHomeHook
