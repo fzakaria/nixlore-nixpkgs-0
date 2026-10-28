@@ -1,17 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rhash: configure uses -msse4 -msha by default
-Date: Wed, 28 Oct 2026 01:47:50 +0000
-Message-ID: <579843.c6458464028@nixpkgs.nixlore.dev>
-In-Reply-To: <579843@nixpkgs.nixlore.dev>
-References: <579843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: drop, rustdesk-flutter: rename to rustdesk, libsciter: drop
+Date: Wed, 28 Oct 2026 01:49:55 +0000
+Message-ID: <579827.rc4396120827@nixpkgs.nixlore.dev>
+In-Reply-To: <579827.rc4395762988@nixpkgs.nixlore.dev>
+References: <579827@nixpkgs.nixlore.dev> <579827.rc4395762988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579843#issuecomment-6458464028
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579827#discussion_r4396120827
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed on unstable (#523125) and then I... closed the backport? I have no clue why I did that honestly, I'll look into it and try to get the bot to make a new one.
+> diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
+> @@ -1,158 +1,274 @@
+> [...]
+> +    tag = version;
+>      fetchSubmodules = true;
+>      hash = "sha256-1xa7X+swBIb8Lz3c6m8SeNZAiJWNCUpw+UbdSsMkeSk=";
+>    };
+>  
+> -  cargoHash = "sha256-Ym4USlB1NJO0bm0cr2l/yZhoUBfxtd2uTkkjrR7iD3o=";
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
 
-P.S. please ping maintainers next time, I only saw this by chance
+Anny reason to remove this?
