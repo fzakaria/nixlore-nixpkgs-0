@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport staging-26.05] bintools-wrapper: speed up the rpath search and resolve library directories as the kernel does
-Date: Wed, 28 Oct 2026 21:30:32 +0000
-Message-ID: <580240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgx: 0.14.2 -> 0.14.3
+Date: Wed, 28 Oct 2026 21:30:33 +0000
+Message-ID: <580239.patch.b25bcd16120c@nixpkgs.nixlore.dev>
+In-Reply-To: <580239@nixpkgs.nixlore.dev>
+References: <580239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580239/commits/b25bcd16120c9a3506e045405bd8de2b045f5ec2
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #579802.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580240
-base-commit: 6082548bb64c6732d15203831930e11c0c16a037
+ pkgs/by-name/rg/rgx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+index b4dad4b3061f..d152f24c5aad 100644
+--- a/pkgs/by-name/rg/rgx/package.nix
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -8,7 +8,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rgx";
+-  version = "0.14.2";
++  version = "0.14.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "brevity1swos";
+     repo = "rgx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lg5jKadvaoOWTrwQ6Hm44wUmdSHNivpYLHhCNS7J2Gs=";
++    hash = "sha256-CSW+Ksi5478mxmaHgEGj1gS9OdtRkfq903PYjKVUNDc=";
+   };
+ 
+-  cargoHash = "sha256-bdqf24P4Q5jdNjr9CEN+QQpwvtdM2dTb1BHPxAQKrio=";
++  cargoHash = "sha256-IdizRSd6g0ODw1ELK8uXUorEff6DqtdFquCMPoGTrug=";
+ 
+   buildInputs = [ pcre2 ];
+ 
