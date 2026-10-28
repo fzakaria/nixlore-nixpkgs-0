@@ -1,10 +1,12 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cables: use finalAttrs
-Date: Wed, 28 Oct 2026 19:07:26 +0000
-Message-ID: <580194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cables: use finalAttrs
+Date: Wed, 28 Oct 2026 19:07:27 +0000
+Message-ID: <580194.patch.55fe02870793@nixpkgs.nixlore.dev>
+In-Reply-To: <580194@nixpkgs.nixlore.dev>
+References: <580194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580194/commits/55fe02870793b1f42497df2c188ecfa045cdf876
 X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Part of https://github.com/NixOS/nixpkgs/issues/578068
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: omp:openai-codex/gpt-6-luna
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580194
-base-commit: 46b7f83b5398603a08d5dcc426e85a61896a072a
+ pkgs/by-name/ca/cables/package.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
+index ea241c78ca5a..fc2055c9cb95 100644
+--- a/pkgs/by-name/ca/cables/package.nix
++++ b/pkgs/by-name/ca/cables/package.nix
+@@ -5,29 +5,19 @@
+   stdenv,
+ }:
+ 
+-let
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "cables";
+   version = "0.10.6";
+ 
+   src = fetchurl {
+-    url = "https://github.com/cables-gl/cables_electron/releases/download/v${version}/cables-${version}-linux-x64.AppImage";
++    url = "https://github.com/cables-gl/cables_electron/releases/download/v${finalAttrs.version}/cables-${finalAttrs.version}-linux-x64.AppImage";
+     sha256 = "sha256-Pk6rtWzIWzAlp5WwI7cKAjAlhjqLZJUO+39v44ZD93k=";
+   };
+ 
+-  appimageContents = appimageTools.extract {
+-    inherit pname version src;
+-    postExtract = ''
+-      substituteInPlace $out/cables-${version}.desktop --replace 'Exec=AppRun' 'Exec=cables'
+-    '';
+-  };
+-
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
+-
+   extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/cables-${version}.desktop $out/share/applications/cables.desktop
+-    install -m 444 -D ${appimageContents}/cables-${version}.png $out/share/icons/hicolor/512x512/apps/cables.png
++    install -m 444 -D ${finalAttrs.contents}/cables-${finalAttrs.version}.desktop $out/share/applications/cables.desktop
++    substituteInPlace $out/share/applications/cables.desktop --replace 'Exec=AppRun' 'Exec=cables'
++    install -m 444 -D ${finalAttrs.contents}/cables-${finalAttrs.version}.png $out/share/icons/hicolor/512x512/apps/cables.png
+   '';
+ 
+   meta = {
+@@ -40,4 +30,4 @@ appimageTools.wrapType2 {
+     broken = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
+     mainProgram = "cables";
+   };
+-}
++})
