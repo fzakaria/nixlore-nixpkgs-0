@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.puae: 0-unstable-2026-10-07 -> 0-unstable-2026-10-28
-Date: Wed, 28 Oct 2026 08:10:27 +0000
-Message-ID: <579962.patch.fbc7ace386da@nixpkgs.nixlore.dev>
-In-Reply-To: <579962@nixpkgs.nixlore.dev>
-References: <579962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] android-file-transfer: fix build on darwin
+Date: Wed, 28 Oct 2026 08:15:10 +0000
+Message-ID: <579963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579962/commits/fbc7ace386daeb440bc77d8fcc9ced62df0f91d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579963
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/puae.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Version 4.6 on Darwin still needs darwin-dont-vendor-dependencies.patch
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/puae.nix b/pkgs/by-name/li/libretroPackages/cores/puae.nix
-index b20b31c14119..211a3827f017 100644
---- a/pkgs/by-name/li/libretroPackages/cores/puae.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/puae.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "puae";
--  version = "0-unstable-2026-10-07";
-+  version = "0-unstable-2026-10-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-uae";
--    rev = "7387937066b1b693816c3b4e2b7a0c601d41363d";
--    hash = "sha256-cU8J5/av8H7cGKmIx09w1yHPGkX01CEF9CNBWFCn6wI=";
-+    rev = "e2e31c73368c0b9be814a6e6ff09751aa8fb494e";
-+    hash = "sha256-0m4xBr7eG8oSQ5uIhuYIyTnbNkbxdIbzHVuxJvecBzQ=";
-   };
- 
-   makefile = "Makefile";
+Hydra fail log https://hydra.nixos.org/build/350179000
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/579963
+base-commit: 4a104e2e7339d568063358ed566ae963d3defb1c
