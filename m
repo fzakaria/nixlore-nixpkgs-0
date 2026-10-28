@@ -1,17 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.0.0 -> 6.0.5
-Date: Wed, 28 Oct 2026 11:56:27 +0000
-Message-ID: <580019.r5682191283@nixpkgs.nixlore.dev>
-In-Reply-To: <580019@nixpkgs.nixlore.dev>
-References: <580019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hyprland: 0.56.2 -> 0.57.0
+Date: Wed, 28 Oct 2026 11:56:32 +0000
+Message-ID: <580006.c6468345718@nixpkgs.nixlore.dev>
+In-Reply-To: <580006@nixpkgs.nixlore.dev>
+References: <580006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580019#pullrequestreview-5682191283
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580006#issuecomment-6468345718
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+Just pushed the `v0.57.0` tag for hyprland-plugins if you want to update those as well.
