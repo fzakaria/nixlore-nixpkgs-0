@@ -1,51 +1,30 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.163.2 -> 1.164.2
-Date: Wed, 28 Oct 2026 20:39:16 +0000
-Message-ID: <580226.patch.0437330afa8c@nixpkgs.nixlore.dev>
-In-Reply-To: <580226@nixpkgs.nixlore.dev>
-References: <580226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.89 -> 0.2.92
+Date: Wed, 28 Oct 2026 20:40:17 +0000
+Message-ID: <580222.c6480170943@nixpkgs.nixlore.dev>
+In-Reply-To: <580222@nixpkgs.nixlore.dev>
+References: <580222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580226/commits/0437330afa8c4997aaa8ab539e54b76bf6ebf5e0
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580222#issuecomment-6480170943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/synapse/compare/v1.163.2...v1.164.2
+@MiniHarinn wants to merge this PR.
 
-Changelog: https://github.com/element-hq/synapse/blob/v1.164.2/CHANGES.md
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index eb62eab96f4a..0b76d1ad6f3f 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.163.2";
-+  version = "1.164.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-G3LT2hoI77hShiB8bfL9AqC2mPeput6YSk50cTTzn88=";
-+    hash = "sha256-66wozKGD2/C2zypRWCw3NyiSC0K1RB7XqzSV84b5l54=";
-   };
- 
-   patches = [
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-QDzrfP/tZFFOUgbBepQH8e8CKxtw7/VJOmfW5txWPI8=";
-+    hash = "sha256-zs6nvOvCh45GDyEIsqMn9PwqibjEx2f91sXqqmQVZRQ=";
-   };
- 
-   build-system =
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
