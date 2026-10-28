@@ -1,17 +1,19 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dump1090-fa: remove PrivateNetwork
-Date: Wed, 28 Oct 2026 15:40:20 +0000
-Message-ID: <579790.r5685418217@nixpkgs.nixlore.dev>
-In-Reply-To: <579790@nixpkgs.nixlore.dev>
-References: <579790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xh: 0.26.2 -> 0.26.3, use system `aws-lc` and `oniguruma`
+Date: Wed, 28 Oct 2026 15:40:28 +0000
+Message-ID: <579787.r5685420259@nixpkgs.nixlore.dev>
+In-Reply-To: <579787@nixpkgs.nixlore.dev>
+References: <579787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579790#pullrequestreview-5685418217
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579787#pullrequestreview-5685420259
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: leo60228 <leo60228@users.noreply.github.com>
+Thank you! Built successfully in combination with #537108
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
