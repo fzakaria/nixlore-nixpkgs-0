@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "silikeite" <silikeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport 26.05] Firefox: 158.0.1 -> 159.0; 153.5.1esr -> 153.6.0esr
-Date: Wed, 28 Oct 2026 07:15:00 +0000
-Message-ID: <579813.merged.1793171700@nixpkgs.nixlore.dev>
-In-Reply-To: <579813@nixpkgs.nixlore.dev>
-References: <579813@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Wed, 28 Oct 2026 07:30:26 +0000
+Message-ID: <579810.c6463317129@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579813
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6463317129
+X-GitHub-Login: silikeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as 48f95dac9cf7f387b1b51f4dd31a00f4c3f69bda.
+> 16\. OK, that's not very informative. Just to make sure there's no disk corruption nonsense, can you try running `nix-store --verify --check-contents`?
+
+Nope, no disk corruption nonsense
+```
+❯ nix-store --verify --check-contents 
+reading the Nix store...
+checking path existence...
+checking link hashes...
+checking store hashes...
+kei@substrate:~ took 30m43s  
+```
