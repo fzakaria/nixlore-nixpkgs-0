@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghostty{,-bin}: 1.3.1 -> 1.4.0
-Date: Wed, 28 Oct 2026 18:31:50 +0000
-Message-ID: <579717.c6477318404@nixpkgs.nixlore.dev>
-In-Reply-To: <579717@nixpkgs.nixlore.dev>
-References: <579717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhomee: 1.4.6 -> 1.4.7
+Date: Wed, 28 Oct 2026 18:52:57 +0000
+Message-ID: <579740.c6477771465@nixpkgs.nixlore.dev>
+In-Reply-To: <579740@nixpkgs.nixlore.dev>
+References: <579740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579717#issuecomment-6477318404
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579740#issuecomment-6477771465
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-579717-to-release-26.05 origin/release-26.05
-cd .worktree/backport-579717-to-release-26.05
-git switch --create backport-579717-to-release-26.05
-git cherry-pick -x 53989381a3603d4c724187448f8377130e0c6717 1e7c32be679206bee7f4ae90f54e8c16b924a4ac 539f911780217ea2a8f694271b68e2e2aae9c7cc b5dcd1400bc6214da100d70195abebc61ade3ac7
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579740`
+Commit: `83bbae3777608887a03921870ccf7f626e71cd2c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.pyhomee
+- python313Packages.pyhomee
+- tests.home-assistant-components.homee
