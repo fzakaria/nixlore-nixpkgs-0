@@ -1,45 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uefisettings: 0-unstable-2026-10-13 -> 0-unstable-2026-10-24
-Date: Wed, 28 Oct 2026 16:08:54 +0000
-Message-ID: <580110.patch.b9537371b0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <580110@nixpkgs.nixlore.dev>
-References: <580110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] music-assistant: update option format of Avahi module
+Date: Wed, 28 Oct 2026 16:10:37 +0000
+Message-ID: <580111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580110/commits/b9537371b0c33ca92e12f247c17c2b6b61f99009
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580111
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ue/uefisettings/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Replace the music-assistant module's deprecated Avahi publishing options with `services.avahi.settings.publish`, following #521552. Enabling the `airplay_receiver` provider currently produces two evaluation warnings:
+```
+The option `services.avahi.publish.enable` is obsolete. Use
+`services.avahi.settings.publish."disable-publishing" = false;` instead.
+The option `services.avahi.publish.userServices` is obsolete. Use
+`services.avahi.settings.publish.disable-user-service-publishing = false;`
+and `services.avahi.settings.publish.publish-addresses = true;` instead.
+```
+`publish-addresses` is set explicitly, because `publish.userServices = true` used to turn it on implicitly. The new values use `mkDefault`, so users can still override them.
 
-diff --git a/pkgs/by-name/ue/uefisettings/package.nix b/pkgs/by-name/ue/uefisettings/package.nix
-index ce39957e8afc..111938ed04f4 100644
---- a/pkgs/by-name/ue/uefisettings/package.nix
-+++ b/pkgs/by-name/ue/uefisettings/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "uefisettings";
--  version = "0-unstable-2026-10-13";
-+  version = "0-unstable-2026-10-24";
- 
-   src = fetchFromGitHub {
-     owner = "linuxboot";
-     repo = "uefisettings";
--    rev = "a568f5420894ec4884ffce84d8e377aaf83f0639";
--    hash = "sha256-boRqHFU/UpNdFgHIoRTIlx79rMapZ8RGcuqGFNysXKI=";
-+    rev = "9622a6aaecfab83392e9776060e09f09ca7cafce";
-+    hash = "sha256-vR+LcwrLSY8+/Sw1CGPjzzUtLSPD1TqZebQPlNuXKMs=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
- 
--  cargoHash = "sha256-6aCCOyHuyp/cZXOZZnmDTcw+rB8bfcUNg/uhjEWfFPM=";
-+  cargoHash = "sha256-t45qw4VZ002qsiwlZ/kkdqiiGypKeWQMIRtkXTTK73k=";
- 
-   checkFlags = [
-     # Expects filesystem access to /proc and rootfs
+Validation on x86_64-linux, evaluating a minimal configuration with `services.music-assistant.providers = [ "airplay_receiver" ]` against this branch and its merge base:
+
+- Both warnings appear on the merge base, and neither appears with this change.
+- The generated `avahi-daemon.conf` is the same store path before and after, so the effective daemon configuration is unchanged.
+- A user override (`services.avahi.settings.publish.publish-addresses = false`) gives the same result before and after.
+- `nixosTests.music-assistant` evaluates. I didn't run it, because it doesn't enable `airplay_receiver` and so never reaches this code.
+- `nixfmt --check` and `git diff --check` pass.
+
+This description was drafted with Claude Code, which also ran the validation above. I wrote the code change and reviewed the description.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580111
+base-commit: ae265f144f5b54a391e136f976ec7de2cb42af6d
