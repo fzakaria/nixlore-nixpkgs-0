@@ -1,57 +1,133 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] garage-ui: init at 0.14.0
-Date: Wed, 28 Oct 2026 18:43:53 +0000
-Message-ID: <580190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garage-ui: init at 0.14.0
+Date: Wed, 28 Oct 2026 18:43:54 +0000
+Message-ID: <580190.patch.d1ab63ede384@nixpkgs.nixlore.dev>
+In-Reply-To: <580190@nixpkgs.nixlore.dev>
+References: <580190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580190/commits/d1ab63ede384d95074f7e8a7b29f84515a2111d9
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Garage UI is a web dashboard for [Garage](https://garagehq.deuxfleurs.fr/) clusters: buckets, objects, access keys and the cluster layout, with optional OIDC login. Homepage: https://github.com/Noooste/garage-ui
+https://github.com/Noooste/garage-ui
 
-It fills the gap `garage-webui` left when it was dropped as unmaintained (#534446).
-
-The Vite frontend is built separately and installed to `share/garage-ui`. The server looks for it in `./frontend/dist`, relative to the working directory, so the wrapper sets `GARAGE_UI_SERVER_FRONTEND_PATH`. As an env var it also overrides `server.frontend_path` from a config file. I asked upstream to find the frontend next to the binary (Noooste/garage-ui#145), which would let the wrapper go. There's no `versionCheckHook` because the binary has no `--version` flag yet (Noooste/garage-ui#146). The upstream unit tests run in `checkPhase`; the Docker-based smoke tests are excluded.
-
-I run it with a single-node Garage 2.x and OIDC login: the dashboard, buckets, cluster and access pages work.
-
-AI disclosure: Claude Code (claude-opus-5-5) drafted the package, the commit and this description; I review everything before marking it ready.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580190
-base-commit: c5d77902c4aece9cd21a4fb1f5000930a81a666e
+ pkgs/by-name/ga/garage-ui/package.nix | 105 ++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/ga/garage-ui/package.nix
+
+diff --git a/pkgs/by-name/ga/garage-ui/package.nix b/pkgs/by-name/ga/garage-ui/package.nix
+new file mode 100644
+index 000000000000..02842d035176
+--- /dev/null
++++ b/pkgs/by-name/ga/garage-ui/package.nix
+@@ -0,0 +1,105 @@
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  go-swag,
++  makeBinaryWrapper,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "garage-ui";
++  version = "0.14.0";
++
++  src = fetchFromGitHub {
++    owner = "Noooste";
++    repo = "garage-ui";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XlzNHTSHr8jJUPHmbyxy71hbjHt46fLPk8n8J0oAfLc=";
++  };
++
++  frontend = buildNpmPackage {
++    pname = "garage-ui-frontend";
++    inherit (finalAttrs) version src;
++    sourceRoot = "${finalAttrs.src.name}/frontend";
++
++    npmDepsHash = "sha256-5WCijC0b8iXKupE/6n9CqWtD+sfK4pgi4MnOOI1XqJA=";
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    installPhase = ''
++      runHook preInstall
++      cp -r dist $out
++      runHook postInstall
++    '';
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  modRoot = "backend";
++  vendorHash = "sha256-HSDpfmNbV0a2hNC0TytrzcDjJZpnUFbSZ1mtnt60JRw=";
++
++  excludedPackages = [
++    # Fills a development cluster with sample data.
++    "cmd/seed"
++    # Needs Docker Compose and a running Garage (build tag `smoke`).
++    "tests/smoke"
++  ];
++
++  nativeBuildInputs = [
++    go-swag
++    makeBinaryWrapper
++  ];
++
++  # The Swagger docs package is generated, not checked in.
++  postConfigure = ''
++    swag init
++  '';
++
++  # The tests start local HTTP servers.
++  __darwinAllowLocalNetworking = true;
++
++  ldflags = [
++    "-s"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  # No versionCheckHook: the binary has no --version flag yet.
++  # https://github.com/Noooste/garage-ui/issues/146
++
++  # The server looks for the frontend in ./frontend/dist, relative to the working directory.
++  # GARAGE_UI_SERVER_FRONTEND_PATH points it at the store instead; as an env var it also
++  # overrides `server.frontend_path` from a config file, so set the variable to use another
++  # frontend. Drop the wrapper once upstream finds the frontend next to the binary:
++  # https://github.com/Noooste/garage-ui/issues/145
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r ${finalAttrs.frontend} $out/share/garage-ui
++    wrapProgram $out/bin/garage-ui \
++      --set-default GARAGE_UI_SERVER_FRONTEND_PATH $out/share/garage-ui
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--subpackage"
++      "frontend"
++    ];
++  };
++
++  meta = {
++    description = "Web interface for managing Garage object storage clusters";
++    homepage = "https://github.com/Noooste/garage-ui";
++    changelog = "https://github.com/Noooste/garage-ui/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      mit
++      # The bundled Geist fonts
++      ofl
++    ];
++    maintainers = with lib.maintainers; [ kleinbem ];
++    platforms = lib.platforms.unix;
++    mainProgram = "garage-ui";
++  };
++})
