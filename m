@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidandenlinger" <aidandenlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 5.7.2 -> 5.8.0
-Date: Wed, 28 Oct 2026 16:47:44 +0000
-Message-ID: <580125.patch.75f4922b2c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <580125@nixpkgs.nixlore.dev>
-References: <580125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {ltex-ls,vscode-extensions.valentjn.vscode-ltex}: drop
+Date: Wed, 28 Oct 2026 16:48:27 +0000
+Message-ID: <580126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580125/commits/75f4922b2c2bbeae3e199a86515c7a9d6c62b706
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580126
+X-GitHub-Login: aidandenlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #579923
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index ae5026cc5685..79ee1a7b9822 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -18,16 +18,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "5.7.2";
-+  version = "5.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-atLfSkOw6nga8PY3rqEmUu4KZxPnmg3R+ocXuKYRs7s=";
-+    hash = "sha256-W7P2G6sjiuw1sCY3H/TwlVel3CErXqteulJszxGK4Tc=";
-   };
- 
--  npmDepsHash = "sha256-k6sVocmdDqKae9yEar1S3hOQlYkz6pAEcJzwbsyV/g0=";
-+  npmDepsHash = "sha256-1QN5YZx6GCs+eKZmXdyqarvubSpDjh4ID63P339gIdQ=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+`ltex-ls` and its vscode extension were both archived upstream on 2026-04-12 ([ltex-ls](https://github.com/valentjn/ltex-ls), [vscode-ltex](https://github.com/valentjn/vscode-ltex)). `ltex-ls-plus` is a community fork that has replaced them and is already in nixpkgs ([ltex-ls-plus](https://github.com/ltex-plus/ltex-ls-plus), [vscode-ltex-plus](https://github.com/ltex-plus/vscode-ltex-plus)). Drop `ltex-ls` and point to `ltex-ls-plus`.
+
+Both of these are leaf packages, ~~as far as I can tell by grepping for their package names, but I'm not sure if there's a more thorough check I should be doing to verify that.~~ confirmed by eval.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580126
+base-commit: bf88c85cfade8f83061a9d3f90efdb580e83116f
