@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: use llvmPackages_23
-Date: Wed, 28 Oct 2026 21:22:57 +0000
-Message-ID: <578990.merged.1793222577@nixpkgs.nixlore.dev>
-In-Reply-To: <578990@nixpkgs.nixlore.dev>
-References: <578990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit: 1.13.10 -> 1.13.11
+Date: Wed, 28 Oct 2026 21:37:02 +0000
+Message-ID: <578804.r5690018148@nixpkgs.nixlore.dev>
+In-Reply-To: <578804@nixpkgs.nixlore.dev>
+References: <578804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578990
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578804#pullrequestreview-5690018148
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as af7d40097fd91bb31e682f28052a450a0c17e972.
+Approved.
+
+Thx for addressing, looks good now!
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
