@@ -1,13 +1,13 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: modernize and adopt
-Date: Wed, 28 Oct 2026 21:02:49 +0000
-Message-ID: <577731.rc4406052492@nixpkgs.nixlore.dev>
-In-Reply-To: <577731.patch.fe1e1d78aa74@nixpkgs.nixlore.dev>
-References: <577731@nixpkgs.nixlore.dev> <577731.patch.fe1e1d78aa74@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 21:09:47 +0000
+Message-ID: <577731.rc4406113523@nixpkgs.nixlore.dev>
+In-Reply-To: <577731.rc4406052492@nixpkgs.nixlore.dev>
+References: <577731@nixpkgs.nixlore.dev> <577731.rc4406052492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577731#discussion_r4406052492
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577731#discussion_r4406113523
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > -stdenv.mkDerivation rec {
 > +  doCheck ? true,
 
-Is there a reason we make this overridable here instead of having end-users `overrideAttrs` if they choose to do so?
+I wanted to remove the recursion and first had the doCheck in an let in block, but then found multiple other packages that had it as a top level attribute like in this PR currently.
+So I went with that convention. Be it recursive or like this it can easily be overridden by a user.
