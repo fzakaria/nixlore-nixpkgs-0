@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qnapstats: 0.6.0 -> 0.6.2
-Date: Wed, 28 Oct 2026 18:54:41 +0000
-Message-ID: <579855.merged.1793213681@nixpkgs.nixlore.dev>
-In-Reply-To: <579855@nixpkgs.nixlore.dev>
-References: <579855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.39.0 -> 0.40.0
+Date: Wed, 28 Oct 2026 18:56:09 +0000
+Message-ID: <579899.r5688069472@nixpkgs.nixlore.dev>
+In-Reply-To: <579899@nixpkgs.nixlore.dev>
+References: <579899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579855
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579899#pullrequestreview-5688069472
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f0d63ad89a3285e0ff4144d2783adc6ba76125.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
