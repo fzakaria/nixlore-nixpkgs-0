@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.311 -> 2.1.312
-Date: Wed, 28 Oct 2026 11:38:08 +0000
-Message-ID: <579943.r5681987721@nixpkgs.nixlore.dev>
-In-Reply-To: <579943@nixpkgs.nixlore.dev>
-References: <579943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: 2025-2 -> 2026
+Date: Wed, 28 Oct 2026 11:38:59 +0000
+Message-ID: <579996.c6468007860@nixpkgs.nixlore.dev>
+In-Reply-To: <579996@nixpkgs.nixlore.dev>
+References: <579996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579943#pullrequestreview-5681987721
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996#issuecomment-6468007860
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+Ah, I just realised, the z3 problems may be patchelf issues. See if first applying these patches helps fix it: https://github.com/NixOS/nixpkgs/pull/578078
