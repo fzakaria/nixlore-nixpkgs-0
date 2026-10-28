@@ -1,116 +1,183 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duplicati: remove WindowsDesktop dependency
-Date: Wed, 28 Oct 2026 16:07:08 +0000
-Message-ID: <580109.patch.53468771abc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slsk-batchdl: use runtime packages from nixpkg
+Date: Wed, 28 Oct 2026 16:07:09 +0000
+Message-ID: <580109.patch.3dddb2e3065a@nixpkgs.nixlore.dev>
 In-Reply-To: <580109@nixpkgs.nixlore.dev>
 References: <580109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580109/commits/53468771abc6b14a7b69c4ca84ce323ae0916aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580109/commits/3dddb2e3065a894a37d6a1d9a87dd1f51871b2f5
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b15c34ba6b452dd4d42767e804eedeec449b596b)
+(cherry picked from commit 391e503101b1ead66b5645f634461f2ed20e8a80)
 ---
- pkgs/by-name/du/duplicati/deps.json   | 50 ---------------------------
- pkgs/by-name/du/duplicati/package.nix |  2 +-
- 2 files changed, 1 insertion(+), 51 deletions(-)
+ pkgs/by-name/sl/slsk-batchdl/deps.json   | 115 -----------------------
+ pkgs/by-name/sl/slsk-batchdl/package.nix |  14 ++-
+ 2 files changed, 13 insertions(+), 116 deletions(-)
 
-diff --git a/pkgs/by-name/du/duplicati/deps.json b/pkgs/by-name/du/duplicati/deps.json
-index 72e5400097aa..d66dbfb05b52 100644
---- a/pkgs/by-name/du/duplicati/deps.json
-+++ b/pkgs/by-name/du/duplicati/deps.json
-@@ -1094,11 +1094,6 @@
-     "version": "10.0.0",
-     "hash": "sha256-pN3tld926Fp0n5ZNjjzIJviUQrynlOAB0vhc1aoso6E="
+diff --git a/pkgs/by-name/sl/slsk-batchdl/deps.json b/pkgs/by-name/sl/slsk-batchdl/deps.json
+index ac04a5fced0a..e540e206db66 100644
+--- a/pkgs/by-name/sl/slsk-batchdl/deps.json
++++ b/pkgs/by-name/sl/slsk-batchdl/deps.json
+@@ -39,91 +39,6 @@
+     "version": "1.11.72",
+     "hash": "sha256-MRt7yj6+/ORmr2WBERpQ+1gMRzIaPFKddHoB4zZmv2k="
    },
 -  {
--    "pname": "System.DirectoryServices",
--    "version": "9.0.7",
--    "hash": "sha256-xp5ldf1KFEytrvlGKbk3Oe39I1y/nJJdF0dv9tj/iKU="
+-    "pname": "Microsoft.AspNetCore.App.Ref",
+-    "version": "8.0.23",
+-    "hash": "sha256-MhWoomc6BwUta7PxbnGC3Fno+GQx3aUEtg/LBDAEi38="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-tG2pcAzeiDBouBrMVaYrCD2M2jCXJ4wk2sNOF2KQILk="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-PGtAymoWt5+PBLjt+krej6KruhWy+D+dUE4PgVZSx88="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-fZQKWvYkS/fXUK8BIWD4dSOo1jltO0fDSy0TT+U3H9c="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.osx-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-HsEhlsBgaDkIDgVz3oPkFe3dRcYFqrHEnikKaTqqWpo="
+-  },
+-  {
+-    "pname": "Microsoft.Bcl.AsyncInterfaces",
+-    "version": "9.0.1",
+-    "hash": "sha256-A3W2Hvhlf1ODx1NYWHwUyziZOGMaDPvXHZ/ubgNLYJA="
+-  },
+-  {
+-    "pname": "Microsoft.CSharp",
+-    "version": "4.7.0",
+-    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
+-  },
+-  {
+-    "pname": "Microsoft.NET.ILLink.Tasks",
+-    "version": "8.0.23",
+-    "hash": "sha256-CZRiTLcHzhuitBOdeGnLZbVrzh6qwwhTbd7ET4yxVJU="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-C7fkJ6CSrORo8ST27oN1bvApyFD/3P5G40LEJHan8dQ="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-QSyUAyYwlDbFdWXKMD+Gm+2gkwjEZu+JyxpTIuIHl5w="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.osx-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-7ztl28l8zPNREGKvR9IcrVDm13/Fi2xSqD8fjxE6yLM="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.osx-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-/eDywkBIggw2lt65yf1HFs8wSc1IgrTpEg/aKIz1y7g="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Ref",
+-    "version": "8.0.23",
+-    "hash": "sha256-Vevn8gsO4gCnGo0ns6B7i0MedAnEq3nBgnqx/E7aI44="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-DyEbaM692s4YBvufr3ebhFH9j2miUAisTIXT5E3fCYg="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-s5iFeWfR2RebcBVPJcxxs2ceDdyol6ut2+g2kRCGIJs="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.osx-arm64",
+-    "version": "8.0.23",
+-    "hash": "sha256-IN/OdsXuwiuJG7gu/Gh7nVoL8rgUyMlK+LOkrHoyo+s="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.osx-x64",
+-    "version": "8.0.23",
+-    "hash": "sha256-86dZZBxKLtaQH17UBBIu1nO8CNfxT64ZBL+HRf1kd4A="
 -  },
    {
-     "pname": "System.Drawing.Common",
-     "version": "10.0.0",
-@@ -1229,66 +1224,21 @@
-     "version": "2.14.3623",
-     "hash": "sha256-Rv5/hVXKrSOOCn9aHbaH6TmB9H2Xvq1kyJv5sQRygRo="
+     "pname": "Newtonsoft.Json",
+     "version": "13.0.3",
+@@ -154,41 +69,11 @@
+     "version": "7.0.0",
+     "hash": "sha256-7IPt39cY+0j0ZcRr/J45xPtEjnSXdUJ/5ai3ebaYQiE="
    },
 -  {
--    "pname": "Vanara.Core",
--    "version": "4.1.2",
--    "hash": "sha256-nZQ2GV1Uv1hpmjj5MBOhz0A+RULCHyns1xiXaMy2UsY="
+-    "pname": "System.IO.Pipelines",
+-    "version": "9.0.1",
+-    "hash": "sha256-CnmDanknCGbNnoDjgZw62M/Grg8IMTJDa8x3P07UR2A="
 -  },
    {
-     "pname": "Vanara.Core",
-     "version": "5.0.0",
-     "hash": "sha256-jv9TBQ8KkkrLWPC2F6XwBdrLj5bN1rovLFoIORFAUew="
+     "pname": "System.Management",
+     "version": "7.0.2",
+     "hash": "sha256-bJ21ILQfbHb8mX2wnVh7WP/Ip7gdVPIw+BamQuifTVY="
    },
 -  {
--    "pname": "Vanara.PInvoke.Cryptography",
--    "version": "5.0.0",
--    "hash": "sha256-lwRGaswib9H6sw6vmF0GEaDl3KqrcikVisjzYvNwbuU="
+-    "pname": "System.Memory",
+-    "version": "4.6.0",
+-    "hash": "sha256-OhAEKzUM6eEaH99DcGaMz2pFLG/q/N4KVWqqiBYUOFo="
 -  },
 -  {
--    "pname": "Vanara.PInvoke.Gdi32",
--    "version": "5.0.0",
--    "hash": "sha256-iewIEufCyCBKWx4Lpj2m7HwQgOYwP2ZEdt/wtRw4KBM="
+-    "pname": "System.Text.Encodings.Web",
+-    "version": "9.0.1",
+-    "hash": "sha256-iuAVcTiiZQLCZjDfDqdLLPHqZdZqvFabwLFHiVYdRJo="
+-  },
+-  {
+-    "pname": "System.Text.Json",
+-    "version": "9.0.1",
+-    "hash": "sha256-2dqE+Mx5eJZ8db74ofUiUXHOSxDCmXw5n9VC9w4fUr0="
+-  },
+-  {
+-    "pname": "System.Threading.Tasks.Extensions",
+-    "version": "4.6.0",
+-    "hash": "sha256-OwIB0dpcdnyfvTUUj6gQfKW2XF2pWsQhykwM1HNCHqY="
+-  },
+-  {
+-    "pname": "System.ValueTuple",
+-    "version": "4.5.0",
+-    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
 -  },
    {
-     "pname": "Vanara.PInvoke.Kernel32",
-     "version": "5.0.0",
-     "hash": "sha256-sF4VLD+XvzIpjP5S1GG92SQRzfH20Lum2ljmqQkZWQ4="
-   },
--  {
--    "pname": "Vanara.PInvoke.NTDSApi",
--    "version": "5.0.0",
--    "hash": "sha256-wB73Dt7fQ1z89jLZ93PP6khwWQYSlPKRN2G8DIQO+sc="
--  },
--  {
--    "pname": "Vanara.PInvoke.Security",
--    "version": "5.0.0",
--    "hash": "sha256-tkQy3OZ+IW8Qoq1aLbTWFjTts6ZV0sjngtnbBR/6jz0="
--  },
--  {
--    "pname": "Vanara.PInvoke.Shared",
--    "version": "4.1.2",
--    "hash": "sha256-kmcBNcn98sfWtmLrFcuxiyxa6BJLacl5uNHaRBGmc8k="
--  },
-   {
-     "pname": "Vanara.PInvoke.Shared",
-     "version": "5.0.0",
-     "hash": "sha256-GmYvYTQspfDPtJOG8d4M6Hy2vHtCc10pVXraSsmy26s="
-   },
--  {
--    "pname": "Vanara.PInvoke.User32",
--    "version": "5.0.0",
--    "hash": "sha256-HTj/KpzsppERmSewriiSmGPnZXdpOIAcYC6buPTLyyo="
--  },
--  {
--    "pname": "Vanara.PInvoke.VssApi",
--    "version": "5.0.0",
--    "hash": "sha256-L4xkuHHKP8FPkLs+F00via2mBYHGcqzNG9rpS0VDsk0="
--  },
--  {
--    "pname": "Vanara.Security",
--    "version": "5.0.0",
--    "hash": "sha256-Zd3s9PVMFOo3QKBWiS1RbrcaNNJEY23wBIndYbXTTyQ="
--  },
-   {
-     "pname": "VaultSharp",
-     "version": "1.17.5.1",
-diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-index 04a6d33e7e31..8c387788d84e 100644
---- a/pkgs/by-name/du/duplicati/package.nix
-+++ b/pkgs/by-name/du/duplicati/package.nix
-@@ -111,7 +111,7 @@ buildDotnetModule rec {
-   ];
+     "pname": "TagLibSharp",
+     "version": "2.3.0",
+diff --git a/pkgs/by-name/sl/slsk-batchdl/package.nix b/pkgs/by-name/sl/slsk-batchdl/package.nix
+index 9613149b46c7..e113dd3bb771 100644
+--- a/pkgs/by-name/sl/slsk-batchdl/package.nix
++++ b/pkgs/by-name/sl/slsk-batchdl/package.nix
+@@ -31,7 +31,19 @@ buildDotnetModule (finalAttrs: {
+   # See: https://github.com/fiso64/slsk-batchdl/issues/111
+   # testProjectFile = "slsk-batchdl.Tests/slsk-batchdl.Tests.csproj";
  
-   postPatch = ''
--    sed -i '/Duplicati.ShellExtension.csproj/d' Duplicati.slnx
-+    sed -i '/\(Duplicati.ShellExtension\|Duplicati.Library.WindowsModules\|Duplicati.WindowsModulesLoader\).csproj/d' Duplicati.slnx
+-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-sdk =
++    with dotnetCorePackages;
++    sdk_10_0
++    // {
++      inherit
++        (combinePackages [
++          sdk_10_0
++          sdk_8_0
++        ])
++        packages
++        targetPackages
++        ;
++    };
+   nugetDeps = ./deps.json;
+   executables = [ "sldl" ];
  
-     rm -rf Duplicati/Server/webroot/ngclient
-     ln -s ${ngclient}/browser Duplicati/Server/webroot/ngclient
