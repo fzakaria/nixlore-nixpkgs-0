@@ -1,133 +1,15 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garage-ui: init at 0.14.0
-Date: Wed, 28 Oct 2026 18:43:54 +0000
-Message-ID: <580190.patch.d1ab63ede384@nixpkgs.nixlore.dev>
-In-Reply-To: <580190@nixpkgs.nixlore.dev>
-References: <580190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.22.1 -> 24.22.2
+Date: Wed, 28 Oct 2026 18:46:42 +0000
+Message-ID: <580183.merged.1793213202@nixpkgs.nixlore.dev>
+In-Reply-To: <580183@nixpkgs.nixlore.dev>
+References: <580183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580190/commits/d1ab63ede384d95074f7e8a7b29f84515a2111d9
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580183
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Noooste/garage-ui
-
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ga/garage-ui/package.nix | 105 ++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/ga/garage-ui/package.nix
-
-diff --git a/pkgs/by-name/ga/garage-ui/package.nix b/pkgs/by-name/ga/garage-ui/package.nix
-new file mode 100644
-index 000000000000..02842d035176
---- /dev/null
-+++ b/pkgs/by-name/ga/garage-ui/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  go-swag,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "garage-ui";
-+  version = "0.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Noooste";
-+    repo = "garage-ui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XlzNHTSHr8jJUPHmbyxy71hbjHt46fLPk8n8J0oAfLc=";
-+  };
-+
-+  frontend = buildNpmPackage {
-+    pname = "garage-ui-frontend";
-+    inherit (finalAttrs) version src;
-+    sourceRoot = "${finalAttrs.src.name}/frontend";
-+
-+    npmDepsHash = "sha256-5WCijC0b8iXKupE/6n9CqWtD+sfK4pgi4MnOOI1XqJA=";
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r dist $out
-+      runHook postInstall
-+    '';
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  modRoot = "backend";
-+  vendorHash = "sha256-HSDpfmNbV0a2hNC0TytrzcDjJZpnUFbSZ1mtnt60JRw=";
-+
-+  excludedPackages = [
-+    # Fills a development cluster with sample data.
-+    "cmd/seed"
-+    # Needs Docker Compose and a running Garage (build tag `smoke`).
-+    "tests/smoke"
-+  ];
-+
-+  nativeBuildInputs = [
-+    go-swag
-+    makeBinaryWrapper
-+  ];
-+
-+  # The Swagger docs package is generated, not checked in.
-+  postConfigure = ''
-+    swag init
-+  '';
-+
-+  # The tests start local HTTP servers.
-+  __darwinAllowLocalNetworking = true;
-+
-+  ldflags = [
-+    "-s"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  # No versionCheckHook: the binary has no --version flag yet.
-+  # https://github.com/Noooste/garage-ui/issues/146
-+
-+  # The server looks for the frontend in ./frontend/dist, relative to the working directory.
-+  # GARAGE_UI_SERVER_FRONTEND_PATH points it at the store instead; as an env var it also
-+  # overrides `server.frontend_path` from a config file, so set the variable to use another
-+  # frontend. Drop the wrapper once upstream finds the frontend next to the binary:
-+  # https://github.com/Noooste/garage-ui/issues/145
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -r ${finalAttrs.frontend} $out/share/garage-ui
-+    wrapProgram $out/bin/garage-ui \
-+      --set-default GARAGE_UI_SERVER_FRONTEND_PATH $out/share/garage-ui
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--subpackage"
-+      "frontend"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Web interface for managing Garage object storage clusters";
-+    homepage = "https://github.com/Noooste/garage-ui";
-+    changelog = "https://github.com/Noooste/garage-ui/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      # The bundled Geist fonts
-+      ofl
-+    ];
-+    maintainers = with lib.maintainers; [ kleinbem ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "garage-ui";
-+  };
-+})
+Merged into staging as 2486754ae6ac7c38b6efe3137f41a1fc0f02db30.
