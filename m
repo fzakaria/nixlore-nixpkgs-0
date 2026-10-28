@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openhue-cli: 0.24 -> 0.25
-Date: Wed, 28 Oct 2026 16:31:38 +0000
-Message-ID: <580119.patch.de1311286f51@nixpkgs.nixlore.dev>
-In-Reply-To: <580119@nixpkgs.nixlore.dev>
-References: <580119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cuda-cccl: 1.2.1 -> 1.3.0
+Date: Wed, 28 Oct 2026 16:37:14 +0000
+Message-ID: <580120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580119/commits/de1311286f51c8ea9128dc30cddc75127f9c6a10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openhue-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openhue-cli/package.nix b/pkgs/by-name/op/openhue-cli/package.nix
-index 4938324559b9..9c09b00bc291 100644
---- a/pkgs/by-name/op/openhue-cli/package.nix
-+++ b/pkgs/by-name/op/openhue-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openhue-cli";
--  version = "0.24";
-+  version = "0.25";
- 
-   src = fetchFromGitHub {
-     owner = "openhue";
-     repo = "openhue-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-E1SKaHBWw6I8OycH+XiGvdzjYP9YHnTUCUeRC5J8+bw=";
-+    hash = "sha256-2Bp07/FJZlAgeIxLjhlGunq+5/GCXWG1QuK/1J+2uCE=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-HJ5GdCMVeO3Ve1U9j/GKmwN5VqPmeabQL9MhaSFPsSI=";
-+  vendorHash = "sha256-3nKSlJ+EiAiW/UhHRminZ0QIqMqKv7UBjsNBBR8uY1M=";
- 
-   env.CGO_ENABLED = 0;
- 
+Diff: https://github.com/NVIDIA/cccl/compare/python-1.2.1...python-1.3.0
+Changelog: https://github.com/NVIDIA/cccl/releases/tag/python-1.3.0
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580120
+base-commit: bf88c85cfade8f83061a9d3f90efdb580e83116f
