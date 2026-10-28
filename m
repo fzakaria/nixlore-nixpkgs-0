@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apk-info: init at 1.0.13
-Date: Wed, 28 Oct 2026 14:06:23 +0000
-Message-ID: <580003.c6471156166@nixpkgs.nixlore.dev>
-In-Reply-To: <580003@nixpkgs.nixlore.dev>
-References: <580003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.datatypes: 1.5.0 -> 1.6.0
+Date: Wed, 28 Oct 2026 14:13:17 +0000
+Message-ID: <580000.r5684058028@nixpkgs.nixlore.dev>
+In-Reply-To: <580000@nixpkgs.nixlore.dev>
+References: <580000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580003#issuecomment-6471156166
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580000#pullrequestreview-5684058028
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+Summary:
 
-Command: `nixpkgs-review pr 580003`
-Commit: `31b3a62063c3e55ac701fe07210337a5bcded492`
+  PASS                            10697
+  FAIL                                0
 
----
-### `x86_64-linux`
+See the file fntests.log for additional details.
+```
 
-  ✅ 1 package built:
-
-- apk-info
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
