@@ -1,78 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nschloe meshio VTK Reader _vtk_42.py memory allocation
-Date: Thu, 29 Oct 2026 14:21:56 +0000
-Message-ID: <580529@nixpkgs.nixlore.dev>
+Subject: Joker linter executed project-local .jokerd/linter.* files during linting
+Date: Thu, 29 Oct 2026 14:21:58 +0000
+Message-ID: <580530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580530
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3212)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3213)
 
-## [CVE-2026-118589](https://tracker.security.nixos.org/suggestions/by-id/63055) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118589))
+## [CVE-2026-59172](https://tracker.security.nixos.org/suggestions/by-id/63059) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-59172))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): Not Defined (X)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**nschloe meshio VTK Reader _vtk_42.py memory allocation**
-A weakness has been identified in nschloe meshio up to 5.3.5. Impacted is an unknown function of the file meshio/_vtk_42.py of the component VTK Reader. Executing a manipulation of the argument DIMENSIONS can lead to uncontrolled memory allocation. The attack can be executed remotely. The project was informed of the problem early through an issue report but has not responded yet.
+**Joker linter executed project-local .jokerd/linter.* files during linting**
+Joker is a small Clojure interpreter, linter and formatter written in Go. Prior to 1.8.2, `joker --lint <file>` walks upward from the linted file to locate a `.jokerd/` directory and executes matching `linter.*` files before linting. Those files contain executable Joker/Clojure code, so linting a file inside an untrusted repository can execute repository-supplied code with the linter user's privileges. Editor integrations and CI jobs that automatically lint checked-out source can trigger this behavior. The patch stops executing project-local linter customizations and loads executable customization only from the user's home directory. This issue is fixed in version 1.8.2.
 
 ### References
 
-- [VDB-428027 | nschloe meshio VTK Reader _vtk_42.py memory allocation](https://vuldb.com/vuln/428027) (`vdb-entry`, `technical-description`)
-- [VDB-428027 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/428027/cti) (`permissions-required`, `signature`)
-- [CVE-2026-118589 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-118589) (`third-party-advisory`)
-- [Submit #1026207 | nschloe meshio 5.3.5 Uncontrolled Memory Allocation](https://vuldb.com/submit/1026207) (`third-party-advisory`)
-- https://github.com/nschloe/meshio/issues/1576 (`issue-tracking`)
-- https://github.com/nschloe/meshio/ (`product`)
+- [https://github.com/candid82/joker/security/advisories/GHSA-m835-3cm9-rggg](https://github.com/candid82/joker/security/advisories/GHSA-m835-3cm9-rggg) (`x_refsource_CONFIRM`)
+- [https://github.com/candid82/joker/commit/f207521ef8abc22f30740591c3de5062c1aa628c](https://github.com/candid82/joker/commit/f207521ef8abc22f30740591c3de5062c1aa628c) (`x_refsource_MISC`)
+- [https://github.com/candid82/joker/tree/v1.8.2](https://github.com/candid82/joker/tree/v1.8.2) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `python313Packages.meshio` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.meshio+in%3Atitle+-%3E+in%3Atitle))
-  - 5.3.5@master
-  - 5.3.5@release-26.05
-- `python314Packages.meshio` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.meshio+in%3Atitle+-%3E+in%3Atitle))
-  - 5.3.5@master
-  - 5.3.5@release-26.05
+- `joker` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+joker+in%3Atitle+-%3E+in%3Atitle))
+  - 1.5.8@master
+  - 1.5.8@release-26.05
 
 ## Affected package maintainers
 
-@wd15
+@andrestylianos
 
 # Next steps
 
@@ -80,4 +58,4 @@ A weakness has been identified in nschloe meshio up to 5.3.5. Impacted is an unk
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580529
+GitHub: https://github.com/NixOS/nixpkgs/issues/580530
