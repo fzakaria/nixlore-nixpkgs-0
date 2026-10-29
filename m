@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claude-code: CLAUDE_CODE_CERT_STORE=system breaks TLS on darwin (UNABLE_TO_GET_ISSUER_CERT_LOCALLY)
-Date: Thu, 29 Oct 2026 18:44:46 +0000
-Message-ID: <579204.closed.1793299486@nixpkgs.nixlore.dev>
-In-Reply-To: <579204@nixpkgs.nixlore.dev>
-References: <579204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 2.7.0 -> 2.7.1
+Date: Thu, 29 Oct 2026 19:13:55 +0000
+Message-ID: <579059.c6506037522@nixpkgs.nixlore.dev>
+In-Reply-To: <579059@nixpkgs.nixlore.dev>
+References: <579059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579204
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579059#issuecomment-6506037522
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+backport #580639
