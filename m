@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlit-tui: 1.6.4 -> 1.6.5
-Date: Thu, 29 Oct 2026 19:18:04 +0000
-Message-ID: <580643.patch.0b8312ebd8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <580643@nixpkgs.nixlore.dev>
-References: <580643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysodium: 0.7.18 -> 0.7.19
+Date: Thu, 29 Oct 2026 19:22:16 +0000
+Message-ID: <580641.c6506215530@nixpkgs.nixlore.dev>
+In-Reply-To: <580641@nixpkgs.nixlore.dev>
+References: <580641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580643/commits/0b8312ebd8e73860e63b3616ca42678269767ef0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580641#issuecomment-6506215530
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlit-tui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
-index 6fbc4d230f83..766d6ea2a257 100644
---- a/pkgs/by-name/sq/sqlit-tui/package.nix
-+++ b/pkgs/by-name/sq/sqlit-tui/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sqlit-tui";
--  version = "1.6.4";
-+  version = "1.6.5";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "Maxteabag";
-     repo = "sqlit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MI0auJSRllAGzV0y8t8cg1wbuoHab3JfxlqKFyXwZyQ=";
-+    hash = "sha256-pHKK4JKVSZWZ93k99MqKSZk5PZiPm6KfvopbrY5yfWI=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580641 --tests`
+Commit: `8d0870c473d6b346d3be52a99cee282f6ee17f03`
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python313Packages.opaque
+- python313Packages.pyoprf
+- python313Packages.pysodium
+- python314Packages.opaque
+- python314Packages.pyoprf
+- python314Packages.pysodium
