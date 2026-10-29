@@ -1,46 +1,76 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?GNU_mtools_through_4.0.49_has_an_out-of-bounds_write_in_parse?= =?utf-8?q?=5Fvses_=E2=80=A6?=
-Date: Thu, 29 Oct 2026 14:22:10 +0000
-Message-ID: <580534@nixpkgs.nixlore.dev>
+Subject: OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client
+Date: Thu, 29 Oct 2026 14:22:16 +0000
+Message-ID: <580535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580535
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3217)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3218)
 
-## [CVE-2026-118384](https://tracker.security.nixos.org/suggestions/by-id/63267) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118384))
+## [CVE-2026-118669](https://tracker.security.nixos.org/suggestions/by-id/63296) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118669))
 
-**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**8.4 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**GNU mtools through 4.0.49 has an out-of-bounds write in parse_vses …**
-GNU mtools through 4.0.49 has an out-of-bounds write in parse_vses in vfat.c.
+**OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client**
+OAuthLib is an implementation of the OAuth request-signing logic for Python 3.6+. Prior to 4.0.0, the client_credentials and Resource Owner Password Credentials token grant handlers can authenticate request.client as one confidential client while retaining an attacker-supplied request.client_id for validate_grant_type and validate_scopes. A lower-privilege authenticated client can therefore cause grant and scope authorization to use another client's identity when an application validator relies on the documented client_id argument, potentially issuing tokens with unauthorized grants or scopes. Validators that authorize exclusively from request.client may not be affected. This issue is fixed in version 4.0.0.
+
+### References
+
+- [https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c](https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c) (`x_refsource_CONFIRM`)
+- [https://github.com/oauthlib/oauthlib/pull/920](https://github.com/oauthlib/oauthlib/pull/920) (`x_refsource_MISC`)
+- [https://github.com/oauthlib/oauthlib/commit/c951a1d09f99f14e3240973fa83c4f4287d4753d](https://github.com/oauthlib/oauthlib/commit/c951a1d09f99f14e3240973fa83c4f4287d4753d) (`x_refsource_MISC`)
+- [https://github.com/oauthlib/oauthlib/releases/tag/v4.0.0](https://github.com/oauthlib/oauthlib/releases/tag/v4.0.0) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `mtools` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mtools+in%3Atitle+-%3E+in%3Atitle))
-  - 4.0.49@master
-  - 4.0.49@release-26.05
+- `python313Packages.oauthlib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.oauthlib+in%3Atitle+-%3E+in%3Atitle))
+  - 3.3.1@master
+  - 3.3.1@release-26.05
+- `python314Packages.oauthlib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.oauthlib+in%3Atitle+-%3E+in%3Atitle))
+  - 3.3.1@master
+  - 3.3.1@release-26.05
+
+## Affected package maintainers
+
+@prikhi
 
 # Next steps
 
@@ -48,4 +78,4 @@ GNU mtools through 4.0.49 has an out-of-bounds write in parse_vses in vfat.c.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580534
+GitHub: https://github.com/NixOS/nixpkgs/issues/580535
