@@ -1,22 +1,29 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alacritty{,-graphics}: migrate override to by-name, use strictDeps and structuredAttrs, fix failing darwin test
-Date: Thu, 29 Oct 2026 11:42:40 +0000
-Message-ID: <580264.rc4411877368@nixpkgs.nixlore.dev>
-In-Reply-To: <580264.patch.ccb80d7b4b3c@nixpkgs.nixlore.dev>
-References: <580264@nixpkgs.nixlore.dev> <580264.patch.ccb80d7b4b3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] actionlint: switch to maintained fork, 1.7.12 -> 1.17.0, add maintainer
+Date: Thu, 29 Oct 2026 12:49:07 +0000
+Message-ID: <580257.rc4412497453@nixpkgs.nixlore.dev>
+In-Reply-To: <580257.patch.f17de54389f0@nixpkgs.nixlore.dev>
+References: <580257@nixpkgs.nixlore.dev> <580257.patch.f17de54389f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580264#discussion_r4411877368
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580257#discussion_r4412497453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-> @@ -51,6 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "alacritty${lib.optionalString withGraphics "-graphics"}";
->    version = "0.17.0";
+> diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
+> @@ -45,15 +47,15 @@ buildGoModule (finalAttrs: {
+> [...]
+>    ];
 >  
-> +  strictDeps = true;
+>    meta = {
+> -    homepage = "https://rhysd.github.io/actionlint/";
+> +    homepage = "https://actionlint.kjanat.dev/";
+>      description = "Static checker for GitHub Actions workflow files";
+> -    changelog = "https://github.com/rhysd/actionlint/raw/v${finalAttrs.version}/CHANGELOG.md";
+> +    changelog = "https://github.com/kjanat/actionlint/blob/HEAD/CHANGELOG.md";
 
-`buildRustPackage` always enables `strictDeps`, this is unnecessary.
+```suggestion
+    changelog = "https://github.com/kjanat/actionlint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+```
