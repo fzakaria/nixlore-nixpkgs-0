@@ -1,49 +1,42 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] element-call: 0.20.3 -> 0.22.0
-Date: Thu, 29 Oct 2026 21:14:24 +0000
-Message-ID: <580679.patch.5af56f49d8d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] element-call: 0.22.0 -> 0.23.0
+Date: Thu, 29 Oct 2026 21:14:25 +0000
+Message-ID: <580679.patch.7d844a237b96@nixpkgs.nixlore.dev>
 In-Reply-To: <580679@nixpkgs.nixlore.dev>
 References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/5af56f49d8d554ccb618751f7f38248f9e3383cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/7d844a237b962a1aed57fc5255664d7e2bdfab65
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/element-call/compare/v0.20.3...v0.22.0
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.21.0
-(cherry picked from commit 889c98a5a59aa473bc01d73c327bad3cd7e2f1fe)
+Diff: https://github.com/element-hq/element-call/compare/v0.22.0...v0.23.0
+
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.23.0
+(cherry picked from commit e9f70d4a8e8c718123f1d8762deb40bd0fd07579)
 ---
- pkgs/by-name/el/element-call/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-call/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 192f7083d5ad..a5085fb6c267 100644
+index a5085fb6c267..9ebaf4596707 100644
 --- a/pkgs/by-name/el/element-call/package.nix
 +++ b/pkgs/by-name/el/element-call/package.nix
-@@ -58,20 +58,20 @@ let
+@@ -58,13 +58,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "element-call";
--  version = "0.20.3";
-+  version = "0.22.0";
+-  version = "0.22.0";
++  version = "0.23.0";
  
    src = fetchFromGitHub {
      owner = "element-hq";
      repo = "element-call";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-H+In5fsX82eMDGk5kaS5ulqU1U5S67auEPc24rtCkuA=";
-+    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
+-    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
++    hash = "sha256-xDhU8y480MXZ9Zo5C6b7ykL73D9faouI95df0CEMaBM=";
    };
  
    pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-JOpKxtElmNKepx3W+1LIolcrYrevsCEq7+Aoh0kwZEw=";
-+    hash = "sha256-J4h+eawTXz40/X4kTVRB5f3ikvM8qId6idz1f8wKtLQ=";
-   };
- 
-   inherit matrix-js-sdk;
