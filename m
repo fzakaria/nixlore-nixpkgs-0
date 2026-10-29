@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.4.4 -> 0.4.10
-Date: Wed, 28 Oct 2026 19:19:11 +0000
-Message-ID: <566545.merged.1793215151@nixpkgs.nixlore.dev>
-In-Reply-To: <566545@nixpkgs.nixlore.dev>
-References: <566545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Thu, 29 Oct 2026 00:05:48 +0000
+Message-ID: <566470.c6484038013@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566545
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#issuecomment-6484038013
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74c318fed14e02f678a7d2ffbbde03a94bc40dfe.
+slightly related: https://github.com/nix-community/home-manager/pull/9695
