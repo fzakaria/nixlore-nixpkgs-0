@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensubdiv: backport fix for CUDA 13 build; adopt
-Date: Thu, 29 Oct 2026 11:52:29 +0000
-Message-ID: <565893.closed.1793274749@nixpkgs.nixlore.dev>
-In-Reply-To: <565893@nixpkgs.nixlore.dev>
-References: <565893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.colcon-metadata: 0.2.5 -> 0.3.1
+Date: Thu, 29 Oct 2026 16:47:18 +0000
+Message-ID: <565599.merged.1793292438@nixpkgs.nixlore.dev>
+In-Reply-To: <565599@nixpkgs.nixlore.dev>
+References: <565599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565893
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565599
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 19b8420574dff520913fc7e3ab7a27f2d1a45f43.
