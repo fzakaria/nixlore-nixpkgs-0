@@ -1,40 +1,78 @@
-From: "Morgan Jones" <me@numin.it>
+From: "rafael-arkhe" <rafael-arkhe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mattermostLatest: 11.11.1 -> 12.0.1
-Date: Thu, 29 Oct 2026 21:26:27 +0000
-Message-ID: <580689.patch.09db73f52b2e@nixpkgs.nixlore.dev>
-In-Reply-To: <580689@nixpkgs.nixlore.dev>
-References: <580689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Arkhe/nix packages integration
+Date: Thu, 29 Oct 2026 21:26:38 +0000
+Message-ID: <580690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580689/commits/09db73f52b2e622ceddf4f24b1fba6a40cf6022d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580690
+X-GitHub-Login: rafael-arkhe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28e1ebd9b7409c14288a0244c89d77e454463c48)
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Adds `arkhe-verify`, the offline Arkhe artifact and attestation verifier. The
+Cargo crate is named `arkhe-verify-cli`; the installed executable is
+`arkhe-verify`.
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 41f5bf428e6d..f3c2b5683453 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -14,11 +14,11 @@ mattermost.override (
-       # See https://docs.mattermost.com/about/mattermost-server-releases.html
-       # and make sure the version regex is up to date here.
-       # Ensure you also check ../mattermost/package.nix for ESR releases.
--      regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
--      version = "11.11.1";
--      srcHash = "sha256-kbupWQe7pN9D01gpPcuc6sPfElcQZMZ39JClHqoaNG0=";
--      vendorHash = "sha256-qSU9pRoyv1c50+hc1a9qSAu7BOKGkRSuyn+G1PbNkmw=";
--      npmDepsHash = "sha256-dB1+Idlnn+A/OIDPZtz8LlNyZM4K4AT20Ul/ndZcvL0=";
-+      regex = "^v(12\\.[0-9]+\\.[0-9]+)$";
-+      version = "12.0.1";
-+      srcHash = "sha256-369VbCXv0tB3PYDuPrGEBRj40eZfMaPg8iWQ5JcwpLA=";
-+      vendorHash = "sha256-1cBMtVPS4JMxQsF7vDNRY+eR6A75LIf//JNYYwfACJ8=";
-+      npmDepsHash = "sha256-n31nZ36c6RCp3c8lajjrHYEppnUU65DtpTwI6KCPSUc=";
-       autoUpdate = ./package.nix;
-     };
-   }
+The source is the validated Arkhe workspace snapshot, published with its original
+Cargo.lock as an immutable, source-only commit in rafael-arkhe/nixpkgs-arkhe.
+That repository is a Nixpkgs fork, but the pinned source commit has only the
+Arkhe workspace at its root, rather than a Nixpkgs checkout. This is an unstable
+snapshot, not a published v0.1.0 release.
+
+Uses Nixpkgs' standard rustPlatform and fixed-output hashes for both source and
+vendored dependencies. Build and tests run offline with `--frozen`. Includes the
+CLI, verifier core and kernel core test suites, explicit nonempty golden-vector
+and golden-contract tests, and a passthru BLAKE3 known-answer test.
+
+The separate maintainer commit registers @rafael-arkhe, who has agreed to maintain
+the package. WASM and the other Arkhe packages remain in the existing overlay;
+this initial upstream contribution is limited to the native verifier.
+
+Automation disclosure: OpenAI Codex (GPT-6) assisted with packaging, this summary
+and verification scripts. The commits include `Assisted-by:` trailers. Human
+self-review is required before submitting this proposal.
+
+Validation on WSL Ubuntu x86_64-linux, against Nixpkgs
+`0470df609861fede4cec47148a001f04513bdabc` with its standard Rust 1.99.0:
+`nix-build -A arkhe-verify`, `nix-build -A arkhe-verify.tests`,
+`nix-build -A arkhe-verify --check`, the maintainer schema test, nixfmt and
+`git diff --check` all passed. The rebuild was bit-identical, with output NAR hash
+`sha256-aVjRxtMiLJv/rvdYT+qPMMWF3zDMCaCeWbEN3cK5ak8=`.
+This recipe has not been tested on another machine, aarch64 or Darwin.
+`nixpkgs-review` was not run.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests]. Not applicable; no NixOS module.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. Maintainer schema validation passed.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580690
+base-commit: d33fa92e1d4938c63c44854f34839900bb3e464d
