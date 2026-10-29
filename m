@@ -1,68 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pykdebugparser: 1.2.7 -> 1.10.0
-Date: Thu, 29 Oct 2026 04:18:53 +0000
-Message-ID: <580378.patch.d672ab49ecde@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pykdebugparser: use finalAttrs
+Date: Thu, 29 Oct 2026 04:18:54 +0000
+Message-ID: <580378.patch.a88a1ed95b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <580378@nixpkgs.nixlore.dev>
 References: <580378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580378/commits/d672ab49ecde4a84d3e1ef48d87bb380fabe02f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580378/commits/a88a1ed95b8a9491b16c1cf4d8e75bf2d93589b7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matan1008/pykdebugparser/compare/v1.2.7...v1.10.0
-
-Changelog: https://github.com/matan1008/pykdebugparser/releases/tag/v1.10.0
 ---
- .../python-modules/pykdebugparser/default.nix    | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../development/python-modules/pykdebugparser/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pykdebugparser/default.nix b/pkgs/development/python-modules/pykdebugparser/default.nix
-index d4bf97311283..d35774093871 100644
+index d35774093871..3203936ec1e0 100644
 --- a/pkgs/development/python-modules/pykdebugparser/default.nix
 +++ b/pkgs/development/python-modules/pykdebugparser/default.nix
-@@ -1,33 +1,35 @@
- {
-   buildPythonPackage,
-+  bytestruct,
-   click,
--  construct,
-   fetchFromGitHub,
-   lib,
--  pygments,
-   pytestCheckHook,
-   setuptools,
-+  setuptools-scm,
+@@ -10,7 +10,7 @@
    termcolor,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pykdebugparser";
--  version = "1.2.7";
-+  version = "1.10.0";
+   version = "1.10.0";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "matan1008";
      repo = "pykdebugparser";
-     tag = "v${version}";
--    hash = "sha256-V6WyFsPcjiBUJ+Amc3xk0GwdHzwakRizB/dPnSXT6vo=";
-+    hash = "sha256-yu0QOZVwRnY/aA4Q6eWqgr1y3QuIRuUEfjXLC7jIKPk=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-yu0QOZVwRnY/aA4Q6eWqgr1y3QuIRuUEfjXLC7jIKPk=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-+    bytestruct
-     click
--    construct
--    pygments
-     termcolor
+@@ -40,11 +40,11 @@ buildPythonPackage rec {
    ];
  
+   meta = {
+-    changelog = "https://github.com/matan1008/pykdebugparser/releases/tag/${src.tag}";
++    changelog = "https://github.com/matan1008/pykdebugparser/releases/tag/${finalAttrs.src.tag}";
+     description = "Kdebug events and ktraces parser";
+     homepage = "https://github.com/matan1008/pykdebugparser";
+     license = lib.licenses.mit;
+     mainProgram = "pykdebugparser";
+     maintainers = [ lib.maintainers.dotlambda ];
+   };
+-}
++})
