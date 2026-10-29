@@ -1,52 +1,77 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crlite: init at 1.0.45-unstable-2026-11-30
-Date: Thu, 29 Oct 2026 17:17:52 +0000
-Message-ID: <580602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crlite: init at 1.0.45-unstable-2026-11-30
+Date: Thu, 29 Oct 2026 17:17:53 +0000
+Message-ID: <580602.patch.c57c42305570@nixpkgs.nixlore.dev>
+In-Reply-To: <580602@nixpkgs.nixlore.dev>
+References: <580602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602/commits/c57c42305570ab3f7295feecc15ea94f4d6fe526
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the `rust-create-cascade` binary from the [mozilla/crlite](https://github.com/mozilla/crlite) repo.
-The binary is used to create CRLite databases: I intend to use this to create files for use in a upki NixOS VM test.
-
-Note: I am accepting suggestions for the name of this package. The main repo is `mozilla/crlite`, but it contains both Rust and Golang helper programs. I'm not sure how best to name them.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580602
-base-commit: 7019f3a605b7a8d4c87d446350475144389b6104
+ pkgs/by-name/cr/crlite/package.nix | 52 ++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crlite/package.nix
+
+diff --git a/pkgs/by-name/cr/crlite/package.nix b/pkgs/by-name/cr/crlite/package.nix
+new file mode 100644
+index 000000000000..7d0f2e48ca6b
+--- /dev/null
++++ b/pkgs/by-name/cr/crlite/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  openssl,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "crlite";
++  version = "1.0.45-unstable-2026-11-30";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = "crlite";
++    # tag = "v${finalAttrs.version}";
++    rev = "eb3b488875466f47d57dce10bc7a5fe1cce297e3";
++    hash = "sha256-HwwKvFv9pTgfVup9HhIRumyUA9s7F632CpkN4cD+H/E=";
++  };
++
++  cargoHash = "sha256-6mKc2WzfOPpM78p2nwBYPHLkDXXaiDUNyu6s6rWestc=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/rust-create-cascade --help > /dev/null
++    $out/bin/rust-query-crlite   --help > /dev/null
++    $out/bin/transcode-clubcard  --help > /dev/null
++
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "Tools for building and querying CRLite certificate revocation filters";
++    homepage = "https://github.com/mozilla/crlite";
++    changelog = "https://github.com/mozilla/crlite/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mpl20;
++    maintainers = [
++      lib.maintainers.skyesoss
++      lib.maintainers.cpu
++    ];
++  };
++})
