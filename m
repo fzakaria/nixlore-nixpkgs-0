@@ -1,51 +1,43 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qui: fix macOS builds
-Date: Thu, 29 Oct 2026 12:18:22 +0000
-Message-ID: <580491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qui: fix macOS builds
+Date: Thu, 29 Oct 2026 12:18:23 +0000
+Message-ID: <580491.patch.2b98b417f774@nixpkgs.nixlore.dev>
+In-Reply-To: <580491@nixpkgs.nixlore.dev>
+References: <580491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580491/commits/2b98b417f774ea0828243c4fb3de0ce737821c2e
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macOS, the /tmp dir is symlinked to /private/tmp inside the sandbox. Some tests were resolving the symlink of /tmp and comparing the value to what it was before the symlink got applied.
+On macOS, the /tmp dir is symlinked to /private/tmp inside the sandbox.
+Some tests were resolving the symlink of /tmp and comparing the value to
+what it was before the symlink got applied.
 
-Since we were the ones exporting TMPDIR to /tmp, the fix is to simply export it to $(realpath /tmp). I've confirmed that this builds fine on macOS now.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since we were the ones exporting TMPDIR to /tmp, the fix is to simply
+export it to $(realpath /tmp). I've confirmed that this builds fine on
+macOS now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580491
-base-commit: 9f494b8096fe655d0a604ddb10f39172d8c79bc9
+ pkgs/by-name/qu/qui/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index 4d57d274430a..01a55fbcd74f 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -73,9 +73,11 @@ buildGo127Module (finalAttrs: {
+   # some season-pack tests use non-existent source paths (e.g. /media/...) and
+   # assert on a same-filesystem check that resolves them up to /. go's
+   # t.TempDir honours $TMPDIR, which defaults to /build. so just point it to
+-  # something sane
++  # something sane. We use realpath, because on macOS it's symliked to
++  # /private/tmp during the build, and tests were failing when comparing
++  # non-resolved paths to resolved paths.
+   preCheck = ''
+-    export TMPDIR=/tmp
++    export TMPDIR="$(realpath /tmp)"
+   '';
+ 
+   checkFlags = [
