@@ -1,60 +1,51 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/44] python3Packages.stevedore: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:36 +0000
-Message-ID: <580416.patch.917470bbd748@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/44] python3Packages.swift: build from source
+Date: Thu, 29 Oct 2026 07:39:37 +0000
+Message-ID: <580416.patch.2a24e96cbe3d@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/917470bbd748aae64b8f96dee81a3a4fae7e7389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/2a24e96cbe3df200d9b39825694ec81a97e5f57c
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stevedore/default.nix        | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/swift/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index ffec2927429b..25278c2d8a97 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -2,21 +2,26 @@
+diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
+index e7232823d722..cd5c8c327050 100644
+--- a/pkgs/development/python-modules/swift/default.nix
++++ b/pkgs/development/python-modules/swift/default.nix
+@@ -1,7 +1,7 @@
+ {
    lib,
    buildPythonPackage,
-   callPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-   pbr,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "stevedore";
-   version = "5.9.1";
+   boto3,
+   cryptography,
+   eventlet,
+@@ -27,11 +27,16 @@ buildPythonPackage (finalAttrs: {
+   version = "2.38.3";
    pyproject = true;
  
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-6XomZ5I+/akm6HE/3mpzYW32ghCjy8bwK0iWe2dv2L8=";
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-Vhsvisxc6DSgorrCAOjM2HhMtcSp43MYgdLmbexLYAY=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "stevedore";
++    repo = "swift";
 +    tag = finalAttrs.version;
-+    hash = "sha256-peKMn3Oa9B+HlvLYKIyFzVpS5h65tYg5MKCgjnr0s6M=";
++    hash = "sha256-EzG3P6If2Rjj6ufEbOQFKe8LOterWef+C1xRJEwM4tg=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
 +
+   nativeBuildInputs = [ installShellFiles ];
+ 
    build-system = [
-     pbr
-     setuptools
-@@ -37,4 +42,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.openstack ];
-   };
--}
-+})
