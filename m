@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sysstat: 12.7.7 -> 12.8.0
-Date: Thu, 29 Oct 2026 21:35:29 +0000
-Message-ID: <580692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysstat: 12.7.7 -> 12.8.0
+Date: Thu, 29 Oct 2026 21:35:30 +0000
+Message-ID: <580692.patch.9d4e0a5652a4@nixpkgs.nixlore.dev>
+In-Reply-To: <580692@nixpkgs.nixlore.dev>
+References: <580692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580692/commits/9d4e0a5652a4ed70ac6d59170ef3d70b75d38222
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #560055.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dcccc9fc3c351e1bc04f6dc75bdcd775ccc12eaa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580692
-base-commit: e420f3be1f4bd5d7ad2a2334d4271a7c88f451e9
+ pkgs/by-name/sy/sysstat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sy/sysstat/package.nix b/pkgs/by-name/sy/sysstat/package.nix
+index 12388a29bb87..55c2ce695183 100644
+--- a/pkgs/by-name/sy/sysstat/package.nix
++++ b/pkgs/by-name/sy/sysstat/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sysstat";
+-  version = "12.7.7";
++  version = "12.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sysstat";
+     repo = "sysstat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A0ja5/AtRNaXRXCXG2sJsvWrHPePgIIy/+rF+F7RvqI=";
++    hash = "sha256-iBGxggoA6x0VYWgF0QiPnmyjyTSetA1BZwFRBU55s4I=";
+   };
+ 
+   buildInputs = [ gettext ];
