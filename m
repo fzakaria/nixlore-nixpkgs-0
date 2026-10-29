@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport release-26.05] wordpress_7_1: 7.1.3 -> 7.1.4
-Date: Thu, 29 Oct 2026 15:07:12 +0000
-Message-ID: <580178.closed.1793286432@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 15:07:17 +0000
+Message-ID: <580178.reopened.1793286437@nixpkgs.nixlore.dev>
 In-Reply-To: <580178@nixpkgs.nixlore.dev>
 References: <580178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
