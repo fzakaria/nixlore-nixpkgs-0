@@ -1,35 +1,61 @@
 From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] zsh-vi-mode: add starryreverie to maintainer list
-Date: Thu, 29 Oct 2026 01:02:27 +0000
-Message-ID: <580329.patch.82cf66b4e39e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] zsh-vi-mode: modernize and use stdenvNoCC
+Date: Thu, 29 Oct 2026 01:02:28 +0000
+Message-ID: <580329.patch.dd78a3705257@nixpkgs.nixlore.dev>
 In-Reply-To: <580329@nixpkgs.nixlore.dev>
 References: <580329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580329/commits/82cf66b4e39e181980ab98916157cd91d84eaf19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580329/commits/dd78a3705257a6494a8d3a26e3f40af58e9ea693
 X-GitHub-Login: OscarLezcano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85777734f608e0b922bdabf04a5cf98f91f26b5c)
+(cherry picked from commit 5ca7dff4299e16c9140e6594070496833df94482)
 ---
- pkgs/by-name/zs/zsh-vi-mode/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/zs/zsh-vi-mode/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/zs/zsh-vi-mode/package.nix b/pkgs/by-name/zs/zsh-vi-mode/package.nix
-index 41c8e00dc9e3..37575a88b1bc 100644
+index 37575a88b1bc..fd97462ac115 100644
 --- a/pkgs/by-name/zs/zsh-vi-mode/package.nix
 +++ b/pkgs/by-name/zs/zsh-vi-mode/package.nix
-@@ -27,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/jeffreytse/zsh-vi-mode";
-     license = lib.licenses.mit;
-     description = "Better and friendly vi(vim) mode plugin for ZSH";
--    maintainers = with lib.maintainers; [ kyleondy ];
-+    maintainers = with lib.maintainers; [
-+      kyleondy
-+      starryreverie
-+    ];
-     platforms = lib.platforms.all;
+@@ -1,20 +1,21 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "zsh-vi-mode";
+   version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jeffreytse";
+     repo = "zsh-vi-mode";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=";
    };
- })
+ 
++  __structuredAttrs = true;
+   strictDeps = true;
+   dontBuild = true;
+ 
+@@ -24,9 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
++    description = "Better and friendly vi(vim) mode plugin for ZSH";
+     homepage = "https://github.com/jeffreytse/zsh-vi-mode";
++    changelog = "https://github.com/jeffreytse/zsh-vi-mode/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    description = "Better and friendly vi(vim) mode plugin for ZSH";
+     maintainers = with lib.maintainers; [
+       kyleondy
+       starryreverie
