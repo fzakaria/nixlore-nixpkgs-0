@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpegthumbnailer: 2.3.1 -> 2.4.0
-Date: Thu, 29 Oct 2026 12:42:34 +0000
-Message-ID: <580498.patch.eb17a5802c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <580498@nixpkgs.nixlore.dev>
-References: <580498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-cloud-kms: 3.14.0 -> 3.18.0
+Date: Thu, 29 Oct 2026 12:44:07 +0000
+Message-ID: <580499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580498/commits/eb17a5802c8d21136fc4fdafb7d64402e4009fd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580499
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/ffmpegthumbnailer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/googleapis/google-cloud-python/blob/google-cloud-kms-v3.18.0/packages/google-cloud-kms/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-index e1b652a3d4ee..c1a24da004ff 100644
---- a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-+++ b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ffmpegthumbnailer";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "dirkvdb";
-     repo = "ffmpegthumbnailer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1FM0jMzCdLLi91B4Vtcfa9Yiz23DPXRHi12lzgTurr0=";
-+    hash = "sha256-LTmQmVExEsY1hy88sMmGS1h0nX+mF9Euafd5k1HTj38=";
-   };
- 
-   nativeBuildInputs = [
+Some tests were failing in the previous version
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580499
+base-commit: b61f26916850e889470e2c21a91faa11b18077c2
