@@ -1,13 +1,13 @@
-From: "Ladas552" <Ladas552@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/watt: add extraFlags option
-Date: Thu, 29 Oct 2026 14:04:16 +0000
-Message-ID: <577192.rc4413310395@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 17:27:22 +0000
+Message-ID: <577192.rc4415682420@nixpkgs.nixlore.dev>
 In-Reply-To: <577192.rc4413091250@nixpkgs.nixlore.dev>
 References: <577192@nixpkgs.nixlore.dev> <577192.rc4413091250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577192#discussion_r4413310395
-X-GitHub-Login: Ladas552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577192#discussion_r4415682420
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -        ExecStart = getExe cfg.package;
 > +        ExecStart = "${getExe cfg.package} ${concatStringsSep " " cfg.extraFlags}";
 
-Didn't know. I took this from syncthing module, so they have the same issue. If you may spend your time, please make a treewide change for using escapeSystemdExecArgs in services. This is greatly appreciated. Cheers
+This is no argument, just because another module has the same issue.
+
+Also doing such things treewide is always risky, as there are always 5% of things that are slightly more complicated and that maybe create regressions, etc. pp., hence it is always preferred that people familiar with the software and that can really test it carry out such changes and do that before treewide clean ups hit the tree.
