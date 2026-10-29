@@ -1,17 +1,62 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.26 -> 0.1.27
-Date: Thu, 29 Oct 2026 06:58:53 +0000
-Message-ID: <580403.r5693964186@nixpkgs.nixlore.dev>
-In-Reply-To: <580403@nixpkgs.nixlore.dev>
-References: <580403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] visidata: 3.4 -> 3.5, fix tests, build man pages
+Date: Thu, 29 Oct 2026 07:03:50 +0000
+Message-ID: <580408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580403#pullrequestreview-5693964186
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580408
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update to 3.5 and fix three long-standing packaging problems the bump surfaced. One commit each; every commit builds on its own.
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Changelog: https://github.com/saulpw/visidata/blob/v3.5/CHANGELOG.md
+
+Fixes #559848 (upstream fix saulpw/visidata#3218 ships in 3.5; checkPhase restored as suggested there).
+
+1. **visidata: 3.4 -> 3.5**
+2. **visidata: fix checkPhase, add missing dependencies**: since 40e5b8c6053f the upstream test suite has not run. Restoring it surfaced 11 failures on 3.5 which we fixed
+3. **visidata: build man pages**: only needed some shebang patching
+
+Known gaps:
+- `pyxlsb`: upstream pins a fork (`saulpw/pyxlsb@visidata`),imports fine for me, but I have no `.xlsb` file to test.
+
+This PR was prepared with Claude Code (claude-opus-5-5); commits carry `Assisted-by:` trailers.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580408
+base-commit: e82e2f9c0649ca051efda5c304403897cc0d26d0
