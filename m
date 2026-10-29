@@ -1,55 +1,61 @@
-From: "bernelius" <bernelius@users.noreply.github.com>
+From: "bernelius" <bob@bernelius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] decent-sampler: 1.38.0 -> 1.40.1.
-Date: Thu, 29 Oct 2026 12:32:05 +0000
-Message-ID: <580492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] decent-sampler: 1.38.0 -> 1.40.1
+Date: Thu, 29 Oct 2026 12:32:06 +0000
+Message-ID: <580492.patch.bcb7b99c56bc@nixpkgs.nixlore.dev>
+In-Reply-To: <580492@nixpkgs.nixlore.dev>
+References: <580492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580492/commits/bcb7b99c56bc54ecc8ae4cdc647c2d09d6ed1655
 X-GitHub-Login: bernelius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump, and also adds meta.changelog pointing to the versions page. Adds me to the list of maintainers.
-
-adds myself to maintainer-list.nix in a separate commit as per the [maintainers readme](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)
+- version bump + add meta.changelog pointing to the versions page.
+- adds myself as maintainer
 
 features, bugfixes, improvements.
 changelog can be found here:
 https://store.decentsamples.com/downloads/decent-sampler/versions
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580492
-base-commit: afc75c90ad3041c8c7d9379c7f99589d63f42a94
+ pkgs/by-name/de/decent-sampler/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+index 2b48cce99618..8d98e49a7abb 100644
+--- a/pkgs/by-name/de/decent-sampler/package.nix
++++ b/pkgs/by-name/de/decent-sampler/package.nix
+@@ -17,7 +17,7 @@
+ 
+ let
+   pname = "decent-sampler";
+-  version = "1.38.0";
++  version = "1.40.1";
+ 
+   icon = fetchurl {
+     url = "https://www.decentsamples.com/wp-content/uploads/2018/09/cropped-Favicon_512x512.png";
+@@ -30,7 +30,7 @@ let
+     src = fetchzip {
+       # Download page: https://store.decentsamples.com/downloads/decent-sampler/versions
+       url = "https://cdn.decentsamples.com/production/builds/ds/${version}/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
+-      hash = "sha256-96VFC4ulD7auvX8vC202HrmZ5evXI7oOpJOG0ERUcXI=";
++      hash = "sha256-9cN5J9HXycZjyr+CNf5aeJu0iwPtxpIS4MAgvznWdVE=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -101,12 +101,14 @@ buildFHSEnv {
+     homepage = "https://www.decentsamples.com/product/decent-sampler-plugin/";
+     # It claims to be free but we currently cannot find any license
+     # that it is released under.
++    changelog = "https://store.decentsamples.com/downloads/decent-sampler/versions";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     platforms = [ "x86_64-linux" ];
+     maintainers = with lib.maintainers; [
+       adam248
+       kaptcha0
++      bernelius
+     ];
+   };
+ }
