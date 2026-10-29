@@ -1,77 +1,40 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crlite: init at 1.0.45-unstable-2026-11-30
-Date: Thu, 29 Oct 2026 17:17:53 +0000
-Message-ID: <580602.patch.c57c42305570@nixpkgs.nixlore.dev>
-In-Reply-To: <580602@nixpkgs.nixlore.dev>
-References: <580602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xdg-desktop-portal-wlr: 0.8.4 -> 0.8.5, some refactors
+Date: Thu, 29 Oct 2026 17:19:02 +0000
+Message-ID: <580598.c6503532896@nixpkgs.nixlore.dev>
+In-Reply-To: <580598@nixpkgs.nixlore.dev>
+References: <580598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602/commits/c57c42305570ab3f7295feecc15ea94f4d6fe526
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580598#issuecomment-6503532896
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crlite/package.nix | 52 ++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/cr/crlite/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crlite/package.nix b/pkgs/by-name/cr/crlite/package.nix
-new file mode 100644
-index 000000000000..7d0f2e48ca6b
---- /dev/null
-+++ b/pkgs/by-name/cr/crlite/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "crlite";
-+  version = "1.0.45-unstable-2026-11-30";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mozilla";
-+    repo = "crlite";
-+    # tag = "v${finalAttrs.version}";
-+    rev = "eb3b488875466f47d57dce10bc7a5fe1cce297e3";
-+    hash = "sha256-HwwKvFv9pTgfVup9HhIRumyUA9s7F632CpkN4cD+H/E=";
-+  };
-+
-+  cargoHash = "sha256-6mKc2WzfOPpM78p2nwBYPHLkDXXaiDUNyu6s6rWestc=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/rust-create-cascade --help > /dev/null
-+    $out/bin/rust-query-crlite   --help > /dev/null
-+    $out/bin/transcode-clubcard  --help > /dev/null
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Tools for building and querying CRLite certificate revocation filters";
-+    homepage = "https://github.com/mozilla/crlite";
-+    changelog = "https://github.com/mozilla/crlite/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mpl20;
-+    maintainers = [
-+      lib.maintainers.skyesoss
-+      lib.maintainers.cpu
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 580598`
+Commit: [`cbb4ac044ca6a1649aee5280f439309e808628aa`](https://github.com/NixOS/nixpkgs/commit/cbb4ac044ca6a1649aee5280f439309e808628aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbb4ac044ca6a1649aee5280f439309e808628aa..pull/580598/head))
+Merge: [`134d6aba816cef23237224820811a1b10f9a109b`](https://github.com/NixOS/nixpkgs/commit/134d6aba816cef23237224820811a1b10f9a109b)
+
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/40918717019/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xdg-desktop-portal-wlr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xdg-desktop-portal-wlr
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
