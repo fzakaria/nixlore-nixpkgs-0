@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ChanningHe" <ChanningHe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] promptfoo: 0.118.14 -> 0.125.1
-Date: Thu, 29 Oct 2026 05:35:41 +0000
-Message-ID: <580390.patch.fca85704db0f@nixpkgs.nixlore.dev>
-In-Reply-To: <580390@nixpkgs.nixlore.dev>
-References: <580390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komodo: 2.3.3 -> 2.3.4
+Date: Thu, 29 Oct 2026 05:48:01 +0000
+Message-ID: <580391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580390/commits/fca85704db0f36ad32e36062b76d42e6416cee2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580391
+X-GitHub-Login: ChanningHe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/promptfoo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/moghtech/komodo/compare/v2.3.3...v2.3.4
 
-diff --git a/pkgs/by-name/pr/promptfoo/package.nix b/pkgs/by-name/pr/promptfoo/package.nix
-index d8e0ef7e37fa..9cc087317007 100644
---- a/pkgs/by-name/pr/promptfoo/package.nix
-+++ b/pkgs/by-name/pr/promptfoo/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "promptfoo";
--  version = "0.118.14";
-+  version = "0.125.1";
- 
-   src = fetchFromGitHub {
-     owner = "promptfoo";
-     repo = "promptfoo";
-     tag = finalAttrs.version;
--    hash = "sha256-MyK533JOVCuO613XWFc2tHLdc4v4IEF8H1xCpS/XxUE=";
-+    hash = "sha256-fQYnzVK1qeMYV21tK/S3VJeBtcHj0HwqLqwJgJyMPoM=";
-   };
- 
--  npmDepsHash = "sha256-mpe00J5iRwaH7hJIDP3fDuJSUOKk01COpOOvF1YJMyg=";
-+  npmDepsHash = "sha256-gq0va/1TXDKoxbeyiehdhSfksWD0LjpH3mc/KRdJiME=";
- 
-   # don't fetch playwright binary
-   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+Changelog: https://github.com/moghtech/komodo/releases/tag/v2.3.4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580391
+base-commit: ac73398a61e77338314bcb63fc425efc73fb3b2e
