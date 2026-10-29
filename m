@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asirois-dimonoff" <asirois-dimonoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2026-10-17 -> 0-unstable-2026-10-27
-Date: Thu, 29 Oct 2026 18:32:42 +0000
-Message-ID: <580631.patch.519485519d32@nixpkgs.nixlore.dev>
-In-Reply-To: <580631@nixpkgs.nixlore.dev>
-References: <580631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_eas-cli_24.8.0_=E2=86=92_27.1.0?=
+Date: Thu, 29 Oct 2026 18:34:21 +0000
+Message-ID: <580632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580631/commits/519485519d32ece79e40e30bb68b3355b42af23b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580632
+X-GitHub-Login: asirois-dimonoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-index cecd7d10137a..0fcbde225089 100644
---- a/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-10-17";
-+  version = "0-unstable-2026-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "6bb0fc3e18dac4b01694f488c7a71f5930e8a648";
--    hash = "sha256-eMODbgbTHS35iTTBGy6ldgILkvGVibQ/HvfZlXDxDLI=";
-+    rev = "1b63c8a3677cc8eb1292863c4fe8fc8f94674fc8";
-+    hash = "sha256-B99wtCuHJGtTj0bD24XzvGbUY0baaEUHrmZU2FNHStk=";
-     fetchSubmodules = true;
-   };
- 
+- Unstable (26.11)
+
+### Package name
+
+eas-cli
+
+### Upstream version
+
+27.1.0
+
+### Nixpkgs version
+
+24.8.0
+
+### Changelog
+
+https://github.com/expo/eas-cli/releases/tag/v27.1.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@zestsystem 
+@fabaff 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/580632
