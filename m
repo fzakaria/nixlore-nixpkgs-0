@@ -1,50 +1,66 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/44] python3Packages.python-designateclient: use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:22 +0000
-Message-ID: <580416.patch.67095d75d3b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/44] python3Packages.python-glanceclient: build from source, use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:23 +0000
+Message-ID: <580416.patch.4903625e445a@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/67095d75d3b2fdedd576c3ddd357b2738c7e940b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/4903625e445ad4213df86071b06167f1169441fc
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-designateclient/default.nix    | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-glanceclient/default.nix           | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-designateclient/default.nix b/pkgs/development/python-modules/python-designateclient/default.nix
-index c54f8df9985a..f717a9b23c4c 100644
---- a/pkgs/development/python-modules/python-designateclient/default.nix
-+++ b/pkgs/development/python-modules/python-designateclient/default.nix
-@@ -19,7 +19,7 @@
-   stestrCheckHook,
+diff --git a/pkgs/development/python-modules/python-glanceclient/default.nix b/pkgs/development/python-modules/python-glanceclient/default.nix
+index 527f2233a51c..bb86bcbeff3d 100644
+--- a/pkgs/development/python-modules/python-glanceclient/default.nix
++++ b/pkgs/development/python-modules/python-glanceclient/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   coreutils,
+   setuptools,
+   pbr,
+@@ -19,20 +19,22 @@
+   ddt,
+   requests-mock,
  }:
- 
--buildPythonPackage rec {
+-let
++
 +buildPythonPackage (finalAttrs: {
-   pname = "python-designateclient";
-   version = "6.4.0";
+   pname = "python-glanceclient";
+   version = "4.13.0";
+-in
+-buildPythonPackage {
+-  inherit pname version;
    pyproject = true;
-@@ -27,11 +27,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "openstack";
-     repo = "python-designateclient";
--    tag = version;
+ 
+-  src = fetchPypi {
+-    pname = "python_glanceclient";
+-    inherit version;
+-    hash = "sha256-+jNZvIvZPnrryjctr+yOGQA7TB9kSZ4uuCsncdqPpBw=";
++  src = fetchFromGitHub {
++    owner = "openstack";
++    repo = "python-glanceclient";
 +    tag = finalAttrs.version;
-     hash = "sha256-OBvPdulj2lg2FCyMDOp1iw12MxLre0/jkMdc7syJatc=";
++    hash = "sha256-5KwZ5XVosCUFObXaraVPWOO6ZdeMYWO+n2IsUwojFJg=";
    };
  
--  env.PBR_VERSION = version;
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
- 
-   nativeBuildInputs = [
-     openstackdocstheme
-@@ -70,4 +71,4 @@ buildPythonPackage rec {
++
+   postPatch = ''
+     substituteInPlace glanceclient/tests/unit/v1/test_shell.py \
+       --replace-fail "/bin/echo" "${lib.getExe' coreutils "echo"}"
+@@ -78,4 +80,4 @@ buildPythonPackage {
      license = lib.licenses.asl20;
      teams = [ lib.teams.openstack ];
    };
