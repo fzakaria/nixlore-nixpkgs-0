@@ -1,17 +1,27 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: 1.2.7 -> 1.6.5
-Date: Thu, 29 Oct 2026 08:59:57 +0000
-Message-ID: <578785.r5695139344@nixpkgs.nixlore.dev>
-In-Reply-To: <578785@nixpkgs.nixlore.dev>
-References: <578785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] losslesscut: 3.69.0 -> 3.70.1; fix update script; use dynamic patching
+Date: Thu, 29 Oct 2026 13:53:58 +0000
+Message-ID: <578801.rc4413191000@nixpkgs.nixlore.dev>
+In-Reply-To: <578801.rc4372492218@nixpkgs.nixlore.dev>
+References: <578801@nixpkgs.nixlore.dev> <578801.rc4372492218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578785#pullrequestreview-5695139344
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578801#discussion_r4413191000
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -57,10 +38,51 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    postPatch = ''
+> +    # Catch unreplaced files
+> +    catchUnreplacedFiles() {
+> +      local _pattern="$1"
+> +      shift
+> +      local _status=0
+> +      local _unreplacedFiles
 
-Reviewed-by: nolith <nolith@users.noreply.github.com>
+Addressed.
