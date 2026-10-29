@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vet: 0.10.2 -> 0.10.3
-Date: Thu, 29 Oct 2026 22:05:47 +0000
-Message-ID: <580468.merged.1793311547@nixpkgs.nixlore.dev>
-In-Reply-To: <580468@nixpkgs.nixlore.dev>
-References: <580468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.11 -> 1.15.13
+Date: Thu, 29 Oct 2026 22:06:35 +0000
+Message-ID: <580459.c6509418507@nixpkgs.nixlore.dev>
+In-Reply-To: <580459@nixpkgs.nixlore.dev>
+References: <580459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580468
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580459#issuecomment-6509418507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a104e427da25c2387b8d20c04754f7cf9cc3d930.
+Successfully created backport PR for `release-26.05`:
+- #580703
