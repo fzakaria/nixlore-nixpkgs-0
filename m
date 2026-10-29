@@ -1,19 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coin3d: add required library dependencies (GLU, FreeType, and Fontconfig)
-Date: Thu, 29 Oct 2026 21:57:18 +0000
-Message-ID: <580217.c6509259152@nixpkgs.nixlore.dev>
-In-Reply-To: <580217@nixpkgs.nixlore.dev>
-References: <580217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recordly: fix missing wallpaper thumbnails
+Date: Thu, 29 Oct 2026 22:42:40 +0000
+Message-ID: <580246.c6510217190@nixpkgs.nixlore.dev>
+In-Reply-To: <580246@nixpkgs.nixlore.dev>
+References: <580246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580217#issuecomment-6509259152
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580246#issuecomment-6510217190
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean any consumer of `coin3d` will run into similar issues. For glu, coin has this logic for example:
-https://github.com/coin3d/coin/blob/cd6377b1c796522ec18ef0e4cbc2240bb8a83c25/src/glue/GLUWrapper.cpp#L384-L391
-What we could do is add `${lib.getLib libGLU}/lib/libGLU.so` in via patch as a possible lib name, then it'd automatically work for all consumers of coin3d. Similar for the other two env vars.
+## `nixpkgs-review` result
 
-(A patch is probably the wrong approach, `rpath` could be preferable if that works)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580246`
+Commit: `b948a5cd0a05dfbebeb4cdfd9784b92fd574409b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- recordly
