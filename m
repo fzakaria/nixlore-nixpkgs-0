@@ -1,38 +1,44 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tzdata: 2026.5 -> 2026.6
-Date: Thu, 29 Oct 2026 02:52:22 +0000
-Message-ID: <580355.patch.fff6cf6fe4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <580355@nixpkgs.nixlore.dev>
-References: <580355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimb: 3.7.1 -> 4.0.0
+Date: Thu, 29 Oct 2026 02:56:00 +0000
+Message-ID: <580354.c6486616006@nixpkgs.nixlore.dev>
+In-Reply-To: <580354@nixpkgs.nixlore.dev>
+References: <580354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580355/commits/fff6cf6fe4b7b871c023da27ad0276fa5d28338f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580354#issuecomment-6486616006
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python/tzdata/blob/2026.6/NEWS.md
----
- pkgs/development/python-modules/tzdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
-index e5927eacb5ba..a0f9636f0221 100644
---- a/pkgs/development/python-modules/tzdata/default.nix
-+++ b/pkgs/development/python-modules/tzdata/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "tzdata";
--  version = "2026.5";
-+  version = "2026.6";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jMc8Cgv8p9v6WSNdYLLv+CIx3uM/U9IG2xrNkXPPwKc=";
-+    hash = "sha256-hdLNnAn4HwuynbJ3WfyDr08eYg77gU+MW/i0zE/uzm0=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 580354`
+Commit: [`d816ccea4087f7a8b840ecd9c65d01c76afb1ffc`](https://github.com/NixOS/nixpkgs/commit/d816ccea4087f7a8b840ecd9c65d01c76afb1ffc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d816ccea4087f7a8b840ecd9c65d01c76afb1ffc..pull/580354/head))
+Merge: [`f89dcea0cdbc3ea266d04fae0c8c5c7acfa7f369`](https://github.com/NixOS/nixpkgs/commit/f89dcea0cdbc3ea266d04fae0c8c5c7acfa7f369)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/40808659154/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- vimb-unwrapped
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- vimb-unwrapped
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
