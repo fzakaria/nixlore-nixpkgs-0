@@ -1,53 +1,52 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] python3Packages.cliff: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:38:57 +0000
-Message-ID: <580416.patch.fd52b1192fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/44] python3Packages.debtcollector: build from source, use finalAttrs
+Date: Thu, 29 Oct 2026 07:38:58 +0000
+Message-ID: <580416.patch.8a5b8a0dea73@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/fd52b1192fb422dfbfdeabe5496917acae3b1b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/8a5b8a0dea739ff8ac9b77dfa32720c55b89b9be
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cliff/default.nix          | 27 ++++++++++++++-----
- .../python-modules/cliff/tests.nix            |  6 -----
- 2 files changed, 20 insertions(+), 13 deletions(-)
+ .../python-modules/debtcollector/default.nix  | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index 9453f5266399..fb65f4c628ff 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
+diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+index bdf9049c95e3..137a69a87cc4 100644
+--- a/pkgs/development/python-modules/debtcollector/default.nix
++++ b/pkgs/development/python-modules/debtcollector/default.nix
 @@ -1,7 +1,7 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-   autopage,
-   cmd2_4,
    openstackdocstheme,
-@@ -13,16 +13,26 @@
+   pbr,
+   setuptools,
+@@ -10,16 +10,26 @@
    callPackage,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "cliff";
-   version = "4.16.0";
+   pname = "debtcollector";
+   version = "3.1.0";
    pyproject = true;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-hTFK1JvWL5ClEJTU4xsctNO5L7g8s5Ne66AjbDKDnnU=";
+-    hash = "sha256-J4pFYIzxbnnArhCFHYaRhca3j4ZhDfjyekUaGMH+xzI=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "cliff";
++    repo = "debtcollector";
 +    tag = finalAttrs.version;
-+    hash = "sha256-YADr4oT2u/CavqD0Se7IvdHwPlbiGFNbhlnph/Vy5uQ=";
++    hash = "sha256-q5A7ZIPMELEIyK7TYL+Eipy1R/h8S6RwIYwgn/Vbzc8=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
@@ -55,44 +54,27 @@ index 9453f5266399..fb65f4c628ff 100644
 +
 +  postPatch = ''
 +    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include cliff *" > MANIFEST.in
++    echo "recursive-include debtcollector *" > MANIFEST.in
 +  '';
 +
    build-system = [
      openstackdocstheme
      pbr
-@@ -42,7 +52,10 @@ buildPythonPackage rec {
-   # check in passthru.tests.pytest to escape infinite recursion with stestr
-   doCheck = false;
+@@ -40,7 +50,10 @@ buildPythonPackage rec {
+     tests = callPackage ./tests.nix { };
+   };
  
--  pythonImportsCheck = [ "cliff" ];
+-  pythonImportsCheck = [ "debtcollector" ];
 +  pythonImportsCheck = [
-+    "cliff"
-+    "cliff.formatters"
++    "debtcollector"
++    "debtcollector.fixtures"
 +  ];
  
-   passthru.tests = {
-     pytest = callPackage ./tests.nix { };
-@@ -54,4 +67,4 @@ buildPythonPackage rec {
+   meta = {
+     description = "Collection of Python deprecation patterns and strategies that help you collect your technical debt in a non-destructive manner";
+@@ -48,4 +61,4 @@ buildPythonPackage rec {
      license = lib.licenses.asl20;
      teams = [ lib.teams.openstack ];
    };
 -}
 +})
-diff --git a/pkgs/development/python-modules/cliff/tests.nix b/pkgs/development/python-modules/cliff/tests.nix
-index c085f459b28e..6a41a952225b 100644
---- a/pkgs/development/python-modules/cliff/tests.nix
-+++ b/pkgs/development/python-modules/cliff/tests.nix
-@@ -10,12 +10,6 @@ buildPythonPackage {
-   inherit (cliff) version src;
-   pyproject = false;
- 
--  postPatch = ''
--    # only a small portion of the listed packages are actually needed for running the tests
--    # so instead of removing them one by one remove everything
--    rm test-requirements.txt
--  '';
--
-   dontBuild = true;
-   dontInstall = true;
- 
