@@ -1,44 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamtype: 0.9.2 -> 0.9.3
-Date: Thu, 29 Oct 2026 22:53:33 +0000
-Message-ID: <580714.patch.9d8f476f9042@nixpkgs.nixlore.dev>
-In-Reply-To: <580714@nixpkgs.nixlore.dev>
-References: <580714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 156.0.8078.73 -> 156.0.8078.79
+Date: Thu, 29 Oct 2026 22:53:57 +0000
+Message-ID: <580704.merged.1793314437@nixpkgs.nixlore.dev>
+In-Reply-To: <580704@nixpkgs.nixlore.dev>
+References: <580704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580714/commits/9d8f476f9042d0beecfe0392a01879a8d8afb3d4
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580704
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/teamtype/teamtype/releases/tag/v0.9.3
-Diff: https://github.com/teamtype/teamtype/compare/v0.9.2...v0.9.3
----
- pkgs/by-name/te/teamtype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-index 00ed60400419..b9d9c7d0891f 100644
---- a/pkgs/by-name/te/teamtype/package.nix
-+++ b/pkgs/by-name/te/teamtype/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "teamtype";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "teamtype";
-     repo = "teamtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FsT1ako/3EIPynWuBqCSiwaZtMnsd7ypJnrh+4EDRwM=";
-+    hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
-   };
- 
--  cargoHash = "sha256-gphTpVKbmfYJSUasOCtNgyMKI9JU/if8KcH7Lu3Svjs=";
-+  cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as fb79054f148745d60fb89e2040eebf54b6b51695.
