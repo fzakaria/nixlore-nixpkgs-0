@@ -1,42 +1,64 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] element-call: 0.22.0 -> 0.23.0
-Date: Thu, 29 Oct 2026 21:14:25 +0000
-Message-ID: <580679.patch.7d844a237b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] element-*: unify descriptions
+Date: Thu, 29 Oct 2026 21:14:26 +0000
+Message-ID: <580679.patch.7cb770a59724@nixpkgs.nixlore.dev>
 In-Reply-To: <580679@nixpkgs.nixlore.dev>
 References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/7d844a237b962a1aed57fc5255664d7e2bdfab65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/7cb770a59724ba74b83a18dc4fff262d7e1960cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/element-call/compare/v0.22.0...v0.23.0
+I found the existence of element-desktop and element-call confusing
+(thought "Do I need both?"). Change the descriptions to hopefully
+make things clearer.
 
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.23.0
-(cherry picked from commit e9f70d4a8e8c718123f1d8762deb40bd0fd07579)
+(cherry picked from commit de65fb49471f27ce7584415cbe48f71e1bc7cf1e)
 ---
- pkgs/by-name/el/element-call/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/element-call/package.nix          | 2 +-
+ pkgs/by-name/el/element-desktop/package.nix       | 2 +-
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index a5085fb6c267..9ebaf4596707 100644
+index 9ebaf4596707..577faea2ada1 100644
 --- a/pkgs/by-name/el/element-call/package.nix
 +++ b/pkgs/by-name/el/element-call/package.nix
-@@ -58,13 +58,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.22.0";
-+  version = "0.23.0";
+@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     changelog = "https://github.com/element-hq/element-call/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/element-hq/element-call";
+-    description = "Group calls powered by Matrix";
++    description = "Matrix client for group calls on the web";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+       bartoostveen
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 5bc24b283187..8ecf282b3a1c 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -189,7 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
-+    hash = "sha256-xDhU8y480MXZ9Zo5C6b7ykL73D9faouI95df0CEMaBM=";
-   };
+   meta = {
+-    description = "Feature-rich client for Matrix.org";
++    description = "Matrix client for desktop";
+     homepage = "https://element.io/";
+     changelog = "https://github.com/element-hq/element-web/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.agpl3Plus;
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index 601628ed64f3..b4f402715efb 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = { inherit element-call-component; };
  
-   pnpmDeps = fetchPnpmDeps {
+   meta = {
+-    description = "Glossy Matrix collaboration client for the web";
++    description = "Matrix client for the web";
+     homepage = "https://element.io/";
+     changelog = "https://github.com/element-hq/element-web/blob/v${finalAttrs.version}/CHANGELOG.md";
+     teams = [ lib.teams.matrix ];
