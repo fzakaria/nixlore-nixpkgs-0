@@ -1,15 +1,17 @@
-From: "knikou01" <knikou01@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprkbm: init at 0.1.0
-Date: Thu, 29 Oct 2026 14:42:42 +0000
-Message-ID: <580136.c6499775507@nixpkgs.nixlore.dev>
-In-Reply-To: <580136@nixpkgs.nixlore.dev>
-References: <580136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ltex-ls,vscode-extensions.valentjn.vscode-ltex}: drop
+Date: Thu, 29 Oct 2026 15:09:08 +0000
+Message-ID: <580126.r5700062362@nixpkgs.nixlore.dev>
+In-Reply-To: <580126@nixpkgs.nixlore.dev>
+References: <580126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580136#issuecomment-6499775507
-X-GitHub-Login: knikou01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580126#pullrequestreview-5700062362
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I read the automation policy, and I'm confident that I follow all the guidelines now.  I'm sorry for the inconvenience I caused.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
