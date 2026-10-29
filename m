@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop ashalkhakov
-Date: Thu, 29 Oct 2026 13:59:13 +0000
-Message-ID: <576973.r5698930215@nixpkgs.nixlore.dev>
-In-Reply-To: <576973@nixpkgs.nixlore.dev>
-References: <576973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop akc
+Date: Thu, 29 Oct 2026 14:01:05 +0000
+Message-ID: <576999.r5698957267@nixpkgs.nixlore.dev>
+In-Reply-To: <576999@nixpkgs.nixlore.dev>
+References: <576999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576973#pullrequestreview-5698930215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576999#pullrequestreview-5698957267
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
