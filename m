@@ -1,26 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbaoPlugins.secrets-ldap: init at 0.1.1
+Subject: [PATCH 1/1] openbaoPlugins.kms-securosys: init at 0.0.2
 Date: Thu, 29 Oct 2026 00:58:21 +0000
-Message-ID: <580325.r5691609616@nixpkgs.nixlore.dev>
-In-Reply-To: <580325@nixpkgs.nixlore.dev>
-References: <580325@nixpkgs.nixlore.dev>
+Message-ID: <580327.patch.7b1d6a1a8bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <580327@nixpkgs.nixlore.dev>
+References: <580327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580325#pullrequestreview-5691609616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580327/commits/7b1d6a1a8bfc45745c49e44e0442d7f51bfd5121
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Assisted-by: Claude:claude-opus-5-5
+---
+ .../openbao/plugins/kms-securosys/package.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/op/openbao/plugins/kms-securosys/package.nix
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/by-name/op/openbao/plugins/kms-securosys/package.nix b/pkgs/by-name/op/openbao/plugins/kms-securosys/package.nix
+new file mode 100644
+index 000000000000..539ae904f9fd
+--- /dev/null
++++ b/pkgs/by-name/op/openbao/plugins/kms-securosys/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkOpenbaoPlugin,
++}:
++
++mkOpenbaoPlugin (finalAttrs: {
++  plugin = "kms-securosys";
++  pluginType = "kms";
++  pluginName = "securosys-hsm";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "openbao";
++    repo = "openbao-plugins";
++    tag = "kms-securosys-v${finalAttrs.version}";
++    hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
++  };
++
++  vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
++
++  meta = {
++    description = "OpenBao KMS plugin for Auto Unseal and External Keys via Securosys Primus HSM";
++    maintainers = with lib.maintainers; [ kranzes ];
++  };
++})
