@@ -1,51 +1,56 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] grafana: 13.0.11 -> 13.0.12; fixes CVE-2026-100105, CVE-2026-88858, CVE-2026-88967
-Date: Thu, 29 Oct 2026 14:47:16 +0000
-Message-ID: <580545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 13.0.11 -> 13.0.12; fixes CVE-2026-100105, CVE-2026-88858, CVE-2026-88967
+Date: Thu, 29 Oct 2026 14:47:17 +0000
+Message-ID: <580545.patch.b0135405f733@nixpkgs.nixlore.dev>
+In-Reply-To: <580545@nixpkgs.nixlore.dev>
+References: <580545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580545/commits/b0135405f7335dcf061dc6779e242b85b1ca7a04
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.0.12
-
-PR against unstable: #580518
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580545
-base-commit: f4d5d0f363836cb57a85cd4167421cd8a3467398
+ pkgs/by-name/gr/grafana/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
+index 74c833800e2e..8d98fe18a377 100644
+--- a/pkgs/by-name/gr/grafana/package.nix
++++ b/pkgs/by-name/gr/grafana/package.nix
+@@ -21,7 +21,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "grafana";
+-  version = "13.0.11";
++  version = "13.0.12";
+ 
+   subPackages = [
+     "pkg/cmd/grafana"
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+     owner = "grafana";
+     repo = "grafana";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mPs6kU+SuTDtBzpBqm3od/wRJ1ZlNyPCBBnfH0c9Y0w=";
++    hash = "sha256-umpXzGVT+8QZE34X2R/fqWM7sMjdYfw4rFLSkzzHivg=";
+   };
+ 
+   patches = [
+@@ -55,12 +55,12 @@ buildGoModule (finalAttrs: {
+   # Since this is not a dependency attribute the buildPackages has to be specified.
+   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes patches;
+-    hash = "sha256-e/8klQG1870hvLm8JGX3NLHv5lI9bjPgMss1X8FK1Uc=";
++    hash = "sha256-qrwG1FXSW3DWJWTmZnxVsC+2z6vrFPKQ4BQW6fOlRWQ=";
+   };
+ 
+   disallowedRequisites = [ finalAttrs.offlineCache ];
+ 
+-  vendorHash = "sha256-cfA6QMSYDdKhxsi3ovrPmjsodoVd9hZxtwwzNM8QZ9U=";
++  vendorHash = "sha256-0eADuuVlNGNJw8embj9aWrMEFCerVXaMYsiJRb13v4g=";
+ 
+   # Grafana seems to just set it to the latest version available
+   # nowadays.
