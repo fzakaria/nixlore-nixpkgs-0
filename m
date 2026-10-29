@@ -1,17 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: 2026e -> 2026f
-Date: Thu, 29 Oct 2026 20:55:53 +0000
-Message-ID: <580455.r5704845387@nixpkgs.nixlore.dev>
-In-Reply-To: <580455@nixpkgs.nixlore.dev>
-References: <580455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: only wrap postgres when extensions need it
+Date: Thu, 29 Oct 2026 20:59:29 +0000
+Message-ID: <580435.c6508193111@nixpkgs.nixlore.dev>
+In-Reply-To: <580435@nixpkgs.nixlore.dev>
+References: <580435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580455#pullrequestreview-5704845387
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580435#issuecomment-6508193111
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Clearly generated with an LLM:
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+> 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Claims to follow the policy:
+
+>  [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+Yet, it doesn't.
