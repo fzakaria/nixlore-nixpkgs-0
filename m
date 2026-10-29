@@ -1,43 +1,30 @@
-From: "ajs124" <git@ajs124.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2026e -> 2026f
-Date: Thu, 29 Oct 2026 10:28:36 +0000
-Message-ID: <580455.patch.2cae0dd7567e@nixpkgs.nixlore.dev>
-In-Reply-To: <580455@nixpkgs.nixlore.dev>
-References: <580455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 156.0.4314.42 -> 156.0.4314.50
+Date: Thu, 29 Oct 2026 10:31:03 +0000
+Message-ID: <580448.c6494264907@nixpkgs.nixlore.dev>
+In-Reply-To: <580448@nixpkgs.nixlore.dev>
+References: <580448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580455/commits/2cae0dd7567e318a2c82ca1705436389d9fe29ae
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580448#issuecomment-6494264907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/LPANPBYMCHJI4WKAII4J6BVXLCFVGRHM/
----
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 4b4675a81fd0..ab57261f5d35 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -9,16 +9,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026e";
-+  version = "2026f";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-smiCgF8mqsWdWyIpeOZYBIS4NMzcmL6J3y8FptxTplI=";
-+      hash = "sha256-AbSpHOxRZ+1IwR6Kt48gSM6teM6UsMr8rQroxaMETT0=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-zD0nyioNg5lQRVG5IJcNgK+Dv7nCFugIKhVJGSGTXVQ=";
-+      hash = "sha256-WhjaATk2ee8lWSFNxodWP389BWkfb1i3+8AWbz55bNY=";
-     })
-   ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
