@@ -1,34 +1,54 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libfilezilla: unbreak on darwin
-Date: Thu, 29 Oct 2026 10:16:29 +0000
-Message-ID: <580451.patch.3dd8c8d3d8e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fzssh: 1.4.0 -> 1.5.0
+Date: Thu, 29 Oct 2026 10:16:30 +0000
+Message-ID: <580451.patch.ac94456d4a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <580451@nixpkgs.nixlore.dev>
 References: <580451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580451/commits/3dd8c8d3d8e4559bcc7dce1613b1e6a156f3e424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580451/commits/ac94456d4a9c88c3feede383940ead848be417a8
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked broken in #420458 after Hydra failures on 0.49.0 (the build logs
-are no longer available). 0.57.0 and 0.58.0 both build fine on
-aarch64-darwin now, and so does the dependent fzssh.
+Changelog: https://lib.filezilla-project.org/ (NEWS in tarball)
+
+Requires libfilezilla >= 0.58.0. Also drop unused autotools-era inputs.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/li/libfilezilla/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/fz/fzssh/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/libfilezilla/package.nix b/pkgs/by-name/li/libfilezilla/package.nix
-index 27e96d3b684a..bf6e24388f2f 100644
---- a/pkgs/by-name/li/libfilezilla/package.nix
-+++ b/pkgs/by-name/li/libfilezilla/package.nix
-@@ -48,6 +48,5 @@ stdenv.mkDerivation (finalAttrs: {
-       pSub
-     ];
-     platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
+diff --git a/pkgs/by-name/fz/fzssh/package.nix b/pkgs/by-name/fz/fzssh/package.nix
+index 482ab10f5a1d..d2ab5d4d3ccb 100644
+--- a/pkgs/by-name/fz/fzssh/package.nix
++++ b/pkgs/by-name/fz/fzssh/package.nix
+@@ -9,24 +9,18 @@
+   pkg-config,
+   stdenv,
+   testers,
+-
+-  autoreconfHook,
+-  gettext,
+-  gnutls,
+-  libiconv,
+-  libxcrypt,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fzssh";
+-  version = "1.4.0";
++  version = "1.5.0";
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     # Upstream download link was made unstable on purpose
+     # See https://trac.filezilla-project.org/ticket/13186
+     url = "https://sources.archlinux.org/other/packages/fzssh/fzssh-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-DFMXgpg2RATh/kzj1QJnzxI45StBSmpTNWvEOzeBEzg=";
++    hash = "sha256-Ionh58P8EdNyC2nua+5ASQwLPVvKIdfQYV38odgzeG0=";
    };
- })
+ 
+   strictDeps = true;
