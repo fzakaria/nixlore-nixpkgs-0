@@ -1,56 +1,49 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] b4: 0.15.2 -> 0.16.0
-Date: Thu, 29 Oct 2026 09:44:46 +0000
-Message-ID: <580432.c6493342945@nixpkgs.nixlore.dev>
-In-Reply-To: <580432@nixpkgs.nixlore.dev>
-References: <580432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mactrix: 0.3.0 -> 0.5.0
+Date: Thu, 29 Oct 2026 09:44:51 +0000
+Message-ID: <580438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580432#issuecomment-6493342945
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580438
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I was hoping the ryantm bot could make the update for me (and make the PR for me so I could just review it and merge it directly), but it turns out it cannot make the update because it is not on darwin :( https://nixpkgs-update-logs.nixos.org/mactrix/2026-10-19.log
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 580432`
-Commit: `c138fcfb8743f4b47d3ce9b7274eb06305bab272`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python313Packages.ezgb
-- python313Packages.liblore
-- python314Packages.ezgb
-- python314Packages.liblore
-- vimPlugins.b4-review-vim
-- b4
-
----
-### `aarch64-linux`
-
-  ✅ 6 packages built:
-
-- b4
-- python313Packages.liblore
-- python314Packages.ezgb
-- python314Packages.liblore
-- python313Packages.ezgb
-- vimPlugins.b4-review-vim
-
----
-### `aarch64-darwin`
-
-  ✅ 6 packages built:
-
-- python313Packages.ezgb
-- python313Packages.liblore
-- python314Packages.ezgb
-- python314Packages.liblore
-- vimPlugins.b4-review-vim
-- b4
+GitHub: https://github.com/NixOS/nixpkgs/pull/580438
+base-commit: aa8366813edf87eff06995a4baa67495695ba866
