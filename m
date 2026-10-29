@@ -1,94 +1,51 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oasdiff: modernize
-Date: Thu, 29 Oct 2026 03:06:39 +0000
-Message-ID: <580360.patch.b7945f1d0baa@nixpkgs.nixlore.dev>
-In-Reply-To: <580360@nixpkgs.nixlore.dev>
-References: <580360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pycketcasts: 1.0.1 -> 0-unstable-2022-07-12, switch upstream to codeberg
+Date: Thu, 29 Oct 2026 03:10:10 +0000
+Message-ID: <580361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580360/commits/b7945f1d0baa5de760108ab6acd27b2d64408c86
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580361
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/oa/oasdiff/package.nix | 34 ++++++++++-------------------
- 1 file changed, 11 insertions(+), 23 deletions(-)
+Part of https://github.com/NixOS/nixpkgs/issues/579930
 
-diff --git a/pkgs/by-name/oa/oasdiff/package.nix b/pkgs/by-name/oa/oasdiff/package.nix
-index a7daa48c5449..6b5e4d8851be 100644
---- a/pkgs/by-name/oa/oasdiff/package.nix
-+++ b/pkgs/by-name/oa/oasdiff/package.nix
-@@ -7,14 +7,14 @@
-   makeWrapper,
-   nix-update-script,
-   stdenv,
--  testers,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "oasdiff";
-   version = "1.35.0";
- 
--  strictDeps = true;
-+  __darwinAllowLocalNetworking = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -27,11 +27,14 @@ buildGoModule (finalAttrs: {
-   vendorHash = "sha256-ShHiN3pmMwZTc9Ai51CwWSXOKkxuUugbR9KOYZd4JIo=";
- 
-   subPackages = [ "." ];
--  env.CGO_ENABLED = 0;
-+
-+  env = {
-+    CGO_ENABLED = 0;
-+    GOFLAGS = "-trimpath";
-+  };
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X github.com/oasdiff/oasdiff/build.Version=${finalAttrs.version}"
-   ];
- 
-@@ -41,19 +44,6 @@ buildGoModule (finalAttrs: {
-   ];
-   nativeCheckInputs = [ gitMinimal ];
- 
--  # The test suite starts local HTTP servers.
--  __darwinAllowLocalNetworking = true;
--
--  # subPackages selects only the executable, but tests live throughout the module.
--  checkPhase = ''
--    runHook preCheck
--
--    export GOFLAGS=''${GOFLAGS//-trimpath/}
--    go test -p "$NIX_BUILD_CORES" ./...
--
--    runHook postCheck
--  '';
--
-   postInstall = ''
-     wrapProgram $out/bin/oasdiff \
-       --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
-@@ -65,12 +55,10 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/oasdiff completion zsh)
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--    };
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Find breaking changes in OpenAPI specifications";
+Due to the new upstream have no tags, base version was reseted to 0.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580361
+base-commit: 056b97f22b14e493164dbe763ced4614dbc67201
