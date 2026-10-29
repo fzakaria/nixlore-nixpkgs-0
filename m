@@ -1,51 +1,47 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] cosmic-store: use system aws-lc and zstd
-Date: Thu, 29 Oct 2026 06:09:55 +0000
-Message-ID: <580394.patch.1f8940cb5d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] iocaine: use system zstd
+Date: Thu, 29 Oct 2026 06:09:56 +0000
+Message-ID: <580394.patch.ce86abd1b9f4@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/1f8940cb5d73f3d984045a154a5ea56723a5a8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/ce86abd1b9f4bd460bf9225353aabb37d9c3c84d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, including aws-lc and zstd.
-this fixes the build on current staging-next.
+our system versions of some common libraries, including zstd. this fixes
+the build on current staging-next.
 
-https://hydra.nixos.org/build/351789654
+https://hydra.nixos.org/build/351639397
 ---
- pkgs/by-name/co/cosmic-store/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/io/iocaine/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
-index 59d50c4393d0..9e692f06e384 100644
---- a/pkgs/by-name/co/cosmic-store/package.nix
-+++ b/pkgs/by-name/co/cosmic-store/package.nix
-@@ -6,9 +6,11 @@
-   libcosmicAppHook,
-   pkg-config,
-   just,
-+  aws-lc,
-   glib,
-   flatpak,
-   openssl,
+diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
+index 1f9837580d72..506a33ce60a8 100644
+--- a/pkgs/by-name/io/iocaine/package.nix
++++ b/pkgs/by-name/io/iocaine/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   fetchFromGitea,
+   nftables,
 +  zstd,
-   nix-update-script,
    nixosTests,
+   pkg-config,
+   rustPlatform,
+-  ...
  }:
-@@ -39,9 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iocaine";
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    buildInputs = [
-+    aws-lc
-     glib
-     flatpak
-     openssl
+     nftables
 +    zstd
    ];
  
-   dontUseJustBuild = true;
+   passthru = {
