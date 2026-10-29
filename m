@@ -1,19 +1,19 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prettier-plugin-jinja-template: Cannot find module 'prettier/doc'
-Date: Wed, 28 Oct 2026 22:59:50 +0000
-Message-ID: <545304.c6482897232@nixpkgs.nixlore.dev>
-In-Reply-To: <545304@nixpkgs.nixlore.dev>
-References: <545304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
+Date: Thu, 29 Oct 2026 11:39:51 +0000
+Message-ID: <545066.c6495659210@nixpkgs.nixlore.dev>
+In-Reply-To: <545066@nixpkgs.nixlore.dev>
+References: <545066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545304#issuecomment-6482897232
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#issuecomment-6495659210
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After looking into it, I discovered that prettier-plugin-jinja-template does not list prettier as a full dependency, only as a peer dependency.
+> I used `meta.problems.broken` because that gives an evaluation error whereas `meta.problems.removal` only prints a warning and cannot be used in Nixpkgs due to CI issues.
 
-[`prettier/plugin-php` → `v0.24.0` `package.json`](https://github.com/prettier/plugin-php/blob/v0.24.0/package.json#L58-L60) also lists `prettier` within the `peerDependencies` so I doubt that's the source of issues
-
-I've a hunch that `yarnBuildHook` and `pnpm` install helpers may be helping things for official plugins, and perhaps `pkgs/by-name/pr/prettier-plugin-jinja-template/package.nix` may need `buildNpmPackage` adjustments. However, skimming your fix I could be wrong
+Could you please elaborate the CI issues?
+IIUC, PR #533376 is meant to allow Nixpkgs packages to use the `removal` problem.
+If there are still issues, they need to be fixed.
