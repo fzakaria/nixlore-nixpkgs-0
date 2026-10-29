@@ -1,72 +1,80 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/44] python3Packages.oslo-utils: build from source
-Date: Thu, 29 Oct 2026 07:39:14 +0000
-Message-ID: <580416.patch.c659e644dada@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/44] python3Packages.osprofiler: build from source, use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:15 +0000
+Message-ID: <580416.patch.aebdfd484af5@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/c659e644dada9095d13ac522f01462bcf7adee02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/aebdfd484af5e6acdcec71c9d7d05227dee0e907
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-utils/default.nix     | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../python-modules/osprofiler/default.nix     | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
-index 69a859300793..70cce4de6805 100644
---- a/pkgs/development/python-modules/oslo-utils/default.nix
-+++ b/pkgs/development/python-modules/oslo-utils/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/osprofiler/default.nix b/pkgs/development/python-modules/osprofiler/default.nix
+index 8e480eabcc73..bf99b6fcbade 100644
+--- a/pkgs/development/python-modules/osprofiler/default.nix
++++ b/pkgs/development/python-modules/osprofiler/default.nix
+@@ -4,7 +4,7 @@
+   ddt,
+   docutils,
+   elasticsearch,
 -  fetchPypi,
 +  fetchFromGitHub,
+   netaddr,
+   opentelemetry-exporter-otlp,
+   opentelemetry-sdk,
+@@ -21,16 +21,26 @@
+   webob,
+ }:
  
-   # build-system
-   pbr,
-@@ -39,17 +39,24 @@ buildPythonPackage (finalAttrs: {
-   version = "10.2.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "osprofiler";
+   version = "4.4.0";
    pyproject = true;
  
 -  src = fetchPypi {
--    pname = "oslo_utils";
--    inherit (finalAttrs) version;
--    hash = "sha256-uoOd6iwetBXj7hUcTMaI9S4oP1m8H3fMhnchkKizQlk=";
+-    inherit pname version;
+-    hash = "sha256-bgjffu9q/A0tAngT1A5DyyKPDrPrNEHWFJXCgA6/oyA=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "oslo.utils";
++    repo = "osprofiler";
 +    tag = finalAttrs.version;
-+    hash = "sha256-0Q8gKL7h9IF9K6wH8yF4J+g6KYqS9tAcXLkIJSkmbG8=";
++    hash = "sha256-igWYNdGusfEPagzmmoh0lnO1bHn63loxGXm76UVWJZs=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
 +
-   postPatch =
-     let
-       soext = stdenv.hostPlatform.extensions.sharedLibrary;
-     in
-     ''
-+      # pbr needs git to ship subpackages and package data
-+      echo "recursive-include oslo_utils *" > MANIFEST.in
++  postPatch = ''
++    # pbr needs git to ship subpackages and package data
++    echo "recursive-include osprofiler *" > MANIFEST.in
++  '';
 +
-       substituteInPlace oslo_utils/secretutils.py \
-         --replace-fail "ctypes.util.find_library(\"crypt\")" '"${lib.getLib libxcrypt-legacy}/lib/libcrypt${soext}"'
+   build-system = [ setuptools ];
  
-@@ -101,7 +108,10 @@ buildPythonPackage (finalAttrs: {
-     "oslo_utils.tests.test_eventletutils.EventletUtilsTest.test_event_set_clear_timeout"
+   dependencies = [
+@@ -55,7 +65,10 @@ buildPythonPackage rec {
+     stestrCheckHook
    ];
  
--  pythonImportsCheck = [ "oslo_utils" ];
+-  pythonImportsCheck = [ "osprofiler" ];
 +  pythonImportsCheck = [
-+    "oslo_utils"
-+    "oslo_utils.imageutils"
++    "osprofiler"
++    "osprofiler.drivers"
 +  ];
  
    meta = {
-     description = "Oslo Utility library";
+     description = "OpenStack Library to profile request between all involved services";
+@@ -64,4 +77,4 @@ buildPythonPackage rec {
+     mainProgram = "osprofiler";
+     teams = [ lib.teams.openstack ];
+   };
+-}
++})
