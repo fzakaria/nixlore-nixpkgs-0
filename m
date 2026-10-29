@@ -1,58 +1,51 @@
-From: "Hongri Cui" <hongri.cui@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herdr: point notify-send at libnotify store path
-Date: Thu, 29 Oct 2026 08:14:50 +0000
-Message-ID: <580423.patch.273322aac23b@nixpkgs.nixlore.dev>
-In-Reply-To: <580423@nixpkgs.nixlore.dev>
-References: <580423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markdownlint-cli2: 0.23.3 -> 0.24.0
+Date: Thu, 29 Oct 2026 08:16:25 +0000
+Message-ID: <580424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580423/commits/273322aac23bec462d9af956078493ee3ebce0ec
-X-GitHub-Login: sun617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580424
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-herdr spawns `notify-send` by name for `ui.toast.delivery = "system"`, and a
-missing binary is not an error: `run_notification_command` maps
-`ErrorKind::NotFound` to `Ok(false)`, and the caller only warns on `Err`. So
-with the current package, system toasts silently do nothing unless the user
-happens to have libnotify on `PATH` — the failure mode has no log line to
-find.
+Diff: https://github.com/DavidAnson/markdownlint-cli2/compare/v0.23.3...v0.24.0
 
-Patch the program name to the libnotify output, the same step
-numtide/llm-agents.nix applies (numtide/llm-agents.nix#8325). Linux only:
-macOS tries `terminal-notifier` and falls back to `osascript`, both from the
-system.
+Changelog: https://github.com/DavidAnson/markdownlint-cli2/blob/v0.24.0/CHANGELOG.md
 
-This is not free: libnotify pulls in glib, gdk-pixbuf and their image
-libraries, so the closure grows from 77 MB to 110 MB.
+## Things done
 
-Assisted-by: Pi (deepseek-v4.1-flash)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/he/herdr/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
-index 9eeb4c8a8e43..64d8a6e80303 100644
---- a/pkgs/by-name/he/herdr/package.nix
-+++ b/pkgs/by-name/he/herdr/package.nix
-@@ -6,6 +6,7 @@
-   zig_0_16,
-   installAgentSkills,
-   installShellFiles,
-+  libnotify,
-   cctools,
-   xcbuild,
-   versionCheckHook,
-@@ -45,6 +46,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postPatch =
-     lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # `ui.toast.delivery = "system"` silently no-ops when notify-send is not on PATH.
-+      substituteInPlace src/platform/linux.rs \
-+        --replace-fail 'let mut cmd = command("notify-send");' \
-+          'let mut cmd = command("${lib.getExe' libnotify "notify-send"}");'
-+
-       substituteInPlace vendor/libghostty-vt/src/build/GhosttyLibVt.zig \
-         --replace-fail 'lib.bundle_compiler_rt = true;' 'lib.bundle_compiler_rt = false;' \
-         --replace-fail 'lib.bundle_ubsan_rt = true;' 'lib.bundle_ubsan_rt = false;'
+GitHub: https://github.com/NixOS/nixpkgs/pull/580424
+base-commit: 47112e1d098f332867ea310cf5515e8381ba8f7a
