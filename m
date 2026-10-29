@@ -1,17 +1,15 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckdb: 1.5.5 -> 2.0.1
-Date: Thu, 29 Oct 2026 09:10:17 +0000
-Message-ID: <579495.c6492612649@nixpkgs.nixlore.dev>
-In-Reply-To: <579495@nixpkgs.nixlore.dev>
-References: <579495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 156.0.4314.42 -> 156.0.4314.50
+Date: Thu, 29 Oct 2026 09:16:23 +0000
+Message-ID: <579354.c6492755999@nixpkgs.nixlore.dev>
+In-Reply-To: <579354@nixpkgs.nixlore.dev>
+References: <579354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579495#issuecomment-6492612649
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579354#issuecomment-6492755999
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #579992 proposes to fix the excessive logging output issue prior to duckdb 2.0. However, if @jonasgloning agrees, we could consider reviewing this PR instead.
-
-https://github.com/NixOS/nixpkgs/pull/579992#discussion_r4409429983
+@ulrikstrid Could I get a hand getting this over the finish line, please? The update bot actually tried this package today and skipped it. I would have closed this PR if I had noticed earlier, but at this point, I'm not sure it's reasonable to just rely on the bot for a security-critical package.
