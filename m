@@ -1,8 +1,8 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: 2.2.0 -> 2.3.0
-Date: Thu, 29 Oct 2026 03:37:06 +0000
-Message-ID: <580364.closed.1793245026@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 03:37:11 +0000
+Message-ID: <580364.reopened.1793245031@nixpkgs.nixlore.dev>
 In-Reply-To: <580364@nixpkgs.nixlore.dev>
 References: <580364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
