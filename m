@@ -1,15 +1,1083 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openhue-cli: 0.24 -> 0.25
-Date: Wed, 28 Oct 2026 20:22:24 +0000
-Message-ID: <580119.merged.1793218944@nixpkgs.nixlore.dev>
-In-Reply-To: <580119@nixpkgs.nixlore.dev>
-References: <580119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Backport 579239 to release 26.05
+Date: Thu, 29 Oct 2026 01:41:27 +0000
+Message-ID: <580113.c6485529312@nixpkgs.nixlore.dev>
+In-Reply-To: <580113@nixpkgs.nixlore.dev>
+References: <580113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580119
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580113#issuecomment-6485529312
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cfcbbae352e695e2d4a07937b8d044425287884.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580113 --tests`
+Commit: `cfc537c996c94feb928e2322201bebd94b6efb02`
+
+---
+### `x86_64-linux`
+
+  ⏩ 5 packages marked as broken and skipped:
+
+- immichframe.tests.immichframe
+- nexusmods-app
+- nexusmods-app-unfree
+- nexusmods-app-unfree.tests.app
+- nexusmods-app.tests.app
+
+  ⏩ 1 package blacklisted:
+
+- tests.writers.simple.fsharpNoNugetDeps
+
+  ❌ 3 packages failed to build:
+
+- recyclarr.tests.version
+- tt-system-tools
+- tt-smi
+
+  ✅ 734 tests built:
+
+- dafny.tests.verify
+- discordchatexporter-cli.tests.version
+- dotnet-aspnetcore.tests.version (dotnet-aspnetcore_8.tests.version, dotnetCorePackages.aspnetcore_8_0.tests.version, dotnetCorePackages.dotnet_8.aspnetcore.tests.version)
+- dotnet-aspnetcore_10.tests.version (dotnetCorePackages.aspnetcore_10_0.tests.version, dotnetCorePackages.dotnet_10_0_4xx.aspnetcore.tests.version)
+- dotnet-aspnetcore_9.tests.version (dotnetCorePackages.aspnetcore_9_0.tests.version, dotnetCorePackages.dotnet_9.aspnetcore.tests.version)
+- dotnet-aspnetcore_11.tests.version (dotnetCorePackages.aspnetcore_11_0.tests.version, dotnetCorePackages.dotnet_11.aspnetcore.tests.version)
+- dotnet-runtime.tests.version (dotnet-runtime_8.tests.version, dotnetCorePackages.dotnet_8.runtime.tests.version, dotnetCorePackages.runtime_8_0.tests.version)
+- dotnet-runtime_10.tests.version (dotnetCorePackages.dotnet_10_0_4xx.runtime.tests.version, dotnetCorePackages.runtime_10_0.tests.version)
+- dotnet-runtime_11.tests.version (dotnetCorePackages.dotnet_11.runtime.tests.version, dotnetCorePackages.runtime_11_0.tests.version)
+- dotnet-runtime_9.tests.version (dotnetCorePackages.dotnet_9.runtime.tests.version, dotnetCorePackages.runtime_9_0.tests.version)
+- dotnet-sdk.tests.console.cs.aot (dotnet-sdk_8.tests.console.cs.aot, dotnetCorePackages.sdk_8_0.tests.console.cs.aot, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.aot)
+- dotnet-sdk.tests.console.cs.publish (dotnet-sdk_8.tests.console.cs.publish, dotnetCorePackages.sdk_8_0.tests.console.cs.publish, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.publish)
+- dotnet-sdk.tests.console.cs.run (dotnet-sdk_8.tests.console.cs.run, dotnetCorePackages.sdk_8_0.tests.console.cs.run, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.run)
+- dotnet-sdk.tests.console.cs.ready-to-run (dotnet-sdk_8.tests.console.cs.ready-to-run, dotnetCorePackages.sdk_8_0.tests.console.cs.ready-to-run, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.ready-to-run)
+- dotnet-sdk.tests.console.cs.single-file (dotnet-sdk_8.tests.console.cs.single-file, dotnetCorePackages.sdk_8_0.tests.console.cs.single-file, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.single-file)
+- dotnet-sdk.tests.console.cs.self-contained (dotnet-sdk_8.tests.console.cs.self-contained, dotnetCorePackages.sdk_8_0.tests.console.cs.self-contained, dotnetCorePackages.sdk_8_0_4xx.tests.console.cs.self-contained)
+- dotnet-sdk.tests.console.fs.publish (dotnet-sdk_8.tests.console.fs.publish, dotnetCorePackages.sdk_8_0.tests.console.fs.publish, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.publish)
+- dotnet-sdk.tests.console.fs.aot (dotnet-sdk_8.tests.console.fs.aot, dotnetCorePackages.sdk_8_0.tests.console.fs.aot, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.aot)
+- dotnet-sdk.tests.console.fs.run (dotnet-sdk_8.tests.console.fs.run, dotnetCorePackages.sdk_8_0.tests.console.fs.run, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.run)
+- dotnet-sdk.tests.console.fs.ready-to-run (dotnet-sdk_8.tests.console.fs.ready-to-run, dotnetCorePackages.sdk_8_0.tests.console.fs.ready-to-run, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.ready-to-run)
+- dotnet-sdk.tests.console.fs.self-contained (dotnet-sdk_8.tests.console.fs.self-contained, dotnetCorePackages.sdk_8_0.tests.console.fs.self-contained, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.self-contained)
+- dotnet-sdk.tests.console.fs.single-file (dotnet-sdk_8.tests.console.fs.single-file, dotnetCorePackages.sdk_8_0.tests.console.fs.single-file, dotnetCorePackages.sdk_8_0_4xx.tests.console.fs.single-file)
+- dotnet-sdk.tests.console.vb.aot (dotnet-sdk_8.tests.console.vb.aot, dotnetCorePackages.sdk_8_0.tests.console.vb.aot, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.aot)
+- dotnet-sdk.tests.console.vb.publish (dotnet-sdk_8.tests.console.vb.publish, dotnetCorePackages.sdk_8_0.tests.console.vb.publish, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.publish)
+- dotnet-sdk.tests.console.vb.run (dotnet-sdk_8.tests.console.vb.run, dotnetCorePackages.sdk_8_0.tests.console.vb.run, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.run)
+- dotnet-sdk.tests.console.vb.ready-to-run (dotnet-sdk_8.tests.console.vb.ready-to-run, dotnetCorePackages.sdk_8_0.tests.console.vb.ready-to-run, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.ready-to-run)
+- dotnet-sdk.tests.console.vb.self-contained (dotnet-sdk_8.tests.console.vb.self-contained, dotnetCorePackages.sdk_8_0.tests.console.vb.self-contained, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.self-contained)
+- dotnet-sdk.tests.console.vb.single-file (dotnet-sdk_8.tests.console.vb.single-file, dotnetCorePackages.sdk_8_0.tests.console.vb.single-file, dotnetCorePackages.sdk_8_0_4xx.tests.console.vb.single-file)
+- dotnet-sdk.tests.version (dotnet-sdk_8.tests.version, dotnetCorePackages.sdk_8_0.tests.version, dotnetCorePackages.sdk_8_0_4xx.tests.version)
+- dotnet-sdk.tests.web.cs (dotnet-sdk_8.tests.web.cs, dotnetCorePackages.sdk_8_0.tests.web.cs, dotnetCorePackages.sdk_8_0_4xx.tests.web.cs)
+- dotnet-sdk.tests.web.fs (dotnet-sdk_8.tests.web.fs, dotnetCorePackages.sdk_8_0.tests.web.fs, dotnetCorePackages.sdk_8_0_4xx.tests.web.fs)
+- dotnet-sdk_10.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnet-sdk_10.tests.buildDotnetModule.cross-target.sdk_9_0 (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.cross-target.sdk_9_0)
+- dotnet-sdk_10.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.nuget-deps.derivation, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnet-sdk_10.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.nuget-deps.json-file, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnet-sdk_10.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.nuget-deps.list, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.nuget-deps.list)
+- dotnet-sdk_10.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.nuget-deps.nix-file, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnet-sdk_10.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.nuget-deps.null, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.nuget-deps.null)
+- dotnet-sdk_10.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.project-references, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.project-references)
+- dependency-track.tests.dependency-track
+- dotnet-sdk_10.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.structured-attrs.no-structured-attrs, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnet-sdk_10.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.final-attrs.check-output, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.final-attrs.check-output)
+- dotnet-sdk_10.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.final-attrs.override-modifies-output, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnet-sdk_10.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnet-sdk_10.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnet-sdk_10.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.use-dotnet-from-env.without-fallback, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnet-sdk_10.tests.console.cs.aot (dotnetCorePackages.sdk_10_0.tests.console.cs.aot, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.aot)
+- dotnet-sdk_10.tests.console.cs.publish (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.publish, dotnetCorePackages.sdk_10_0-source.tests.console.cs.publish, dotnetCorePackages.sdk_10_0.tests.console.cs.publish, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.publish)
+- dotnet-sdk_10.tests.console.cs.run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.run, dotnetCorePackages.sdk_10_0-source.tests.console.cs.run, dotnetCorePackages.sdk_10_0.tests.console.cs.run, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.run)
+- dotnet-sdk_10.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_10_0.tests.console.cs.ready-to-run, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.ready-to-run)
+- dotnet-sdk_10.tests.console.cs.self-contained (dotnetCorePackages.sdk_10_0.tests.console.cs.self-contained, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.self-contained)
+- dotnet-sdk_10.tests.console.cs.single-file (dotnetCorePackages.sdk_10_0.tests.console.cs.single-file, dotnetCorePackages.sdk_10_0_4xx.tests.console.cs.single-file)
+- dotnet-sdk_10.tests.console.fs.aot (dotnetCorePackages.sdk_10_0.tests.console.fs.aot, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.aot)
+- dotnet-sdk_10.tests.console.fs.publish (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.publish, dotnetCorePackages.sdk_10_0-source.tests.console.fs.publish, dotnetCorePackages.sdk_10_0.tests.console.fs.publish, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.publish)
+- dotnet-sdk_10.tests.console.fs.run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.run, dotnetCorePackages.sdk_10_0-source.tests.console.fs.run, dotnetCorePackages.sdk_10_0.tests.console.fs.run, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.run)
+- dotnet-sdk_10.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_10_0.tests.console.fs.ready-to-run, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.ready-to-run)
+- dotnet-sdk_10.tests.console.fs.single-file (dotnetCorePackages.sdk_10_0.tests.console.fs.single-file, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.single-file)
+- dotnet-sdk_10.tests.console.fs.self-contained (dotnetCorePackages.sdk_10_0.tests.console.fs.self-contained, dotnetCorePackages.sdk_10_0_4xx.tests.console.fs.self-contained)
+- dotnet-sdk_10.tests.console.vb.aot (dotnetCorePackages.sdk_10_0.tests.console.vb.aot, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.aot)
+- dotnet-sdk_10.tests.console.vb.publish (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.publish, dotnetCorePackages.sdk_10_0-source.tests.console.vb.publish, dotnetCorePackages.sdk_10_0.tests.console.vb.publish, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.publish)
+- dotnet-sdk_10.tests.console.vb.run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.run, dotnetCorePackages.sdk_10_0-source.tests.console.vb.run, dotnetCorePackages.sdk_10_0.tests.console.vb.run, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.run)
+- dotnet-sdk_10.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_10_0.tests.console.vb.ready-to-run, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.ready-to-run)
+- dotnet-sdk_10.tests.console.vb.self-contained (dotnetCorePackages.sdk_10_0.tests.console.vb.self-contained, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.self-contained)
+- dotnet-sdk_10.tests.console.vb.single-file (dotnetCorePackages.sdk_10_0.tests.console.vb.single-file, dotnetCorePackages.sdk_10_0_4xx.tests.console.vb.single-file)
+- dotnet-sdk_10.tests.version (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.version, dotnetCorePackages.sdk_10_0-source.tests.version, dotnetCorePackages.sdk_10_0.tests.version, dotnetCorePackages.sdk_10_0_4xx.tests.version)
+- dotnet-sdk_10.tests.web.cs (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.web.cs, dotnetCorePackages.sdk_10_0-source.tests.web.cs, dotnetCorePackages.sdk_10_0.tests.web.cs, dotnetCorePackages.sdk_10_0_4xx.tests.web.cs)
+- dotnet-sdk_10.tests.web.fs (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.web.fs, dotnetCorePackages.sdk_10_0-source.tests.web.fs, dotnetCorePackages.sdk_10_0.tests.web.fs, dotnetCorePackages.sdk_10_0_4xx.tests.web.fs)
+- dotnet-sdk_10.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.structured-attrs.check-output, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnet-sdk_10.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.final-attrs.output-matches-const, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnet-sdk_10.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.final-attrs.override-has-no-effect, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnet-sdk_10.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_10_0.tests.buildDotnetModule.use-dotnet-from-env.fallback, dotnetCorePackages.sdk_10_0_4xx.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnet-sdk_11.tests.buildDotnetModule.cross-target.sdk_10_0 (dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.cross-target.sdk_10_0, dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.cross-target.sdk_10_0, dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.cross-target.sdk_10_0, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.cross-target.sdk_10_0)
+- dotnet-sdk_11.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnet-sdk_11.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.nuget-deps.derivation, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnet-sdk_11.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.nuget-deps.json-file, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnet-sdk_11.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.nuget-deps.list, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.nuget-deps.list)
+- dotnet-sdk_11.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.nuget-deps.nix-file, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnet-sdk_11.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.nuget-deps.null, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.nuget-deps.null)
+- dotnet-sdk_11.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.project-references, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.project-references)
+- dotnet-sdk_11.tests.buildDotnetModule.cross-target.sdk_9_0 (dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.cross-target.sdk_9_0, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.cross-target.sdk_9_0)
+- dotnet-sdk_11.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.structured-attrs.no-structured-attrs, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnet-sdk_11.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.final-attrs.override-modifies-output, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnet-sdk_11.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnet-sdk_11.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnet-sdk_11.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.use-dotnet-from-env.without-fallback, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnet-sdk_11.tests.console.cs.aot (dotnetCorePackages.sdk_11_0.tests.console.cs.aot, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.aot)
+- dotnet-sdk_11.tests.console.cs.publish (dotnetCorePackages.dotnet_11.sdk.tests.console.cs.publish, dotnetCorePackages.sdk_11_0-source.tests.console.cs.publish, dotnetCorePackages.sdk_11_0.tests.console.cs.publish, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.publish)
+- dotnet-sdk_11.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_11_0.tests.console.cs.ready-to-run, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.ready-to-run)
+- dotnet-sdk_11.tests.console.cs.run (dotnetCorePackages.dotnet_11.sdk.tests.console.cs.run, dotnetCorePackages.sdk_11_0-source.tests.console.cs.run, dotnetCorePackages.sdk_11_0.tests.console.cs.run, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.run)
+- dotnet-sdk_11.tests.console.cs.self-contained (dotnetCorePackages.sdk_11_0.tests.console.cs.self-contained, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.self-contained)
+- dotnet-sdk_11.tests.console.cs.single-file (dotnetCorePackages.sdk_11_0.tests.console.cs.single-file, dotnetCorePackages.sdk_11_0_1xx.tests.console.cs.single-file)
+- dotnet-sdk_11.tests.console.fs.aot (dotnetCorePackages.sdk_11_0.tests.console.fs.aot, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.aot)
+- dotnet-sdk_11.tests.console.fs.publish (dotnetCorePackages.dotnet_11.sdk.tests.console.fs.publish, dotnetCorePackages.sdk_11_0-source.tests.console.fs.publish, dotnetCorePackages.sdk_11_0.tests.console.fs.publish, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.publish)
+- dotnet-sdk_11.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_11_0.tests.console.fs.ready-to-run, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.ready-to-run)
+- dotnet-sdk_11.tests.console.fs.run (dotnetCorePackages.dotnet_11.sdk.tests.console.fs.run, dotnetCorePackages.sdk_11_0-source.tests.console.fs.run, dotnetCorePackages.sdk_11_0.tests.console.fs.run, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.run)
+- dotnet-sdk_11.tests.console.fs.self-contained (dotnetCorePackages.sdk_11_0.tests.console.fs.self-contained, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.self-contained)
+- dotnet-sdk_11.tests.console.fs.single-file (dotnetCorePackages.sdk_11_0.tests.console.fs.single-file, dotnetCorePackages.sdk_11_0_1xx.tests.console.fs.single-file)
+- dotnet-sdk_11.tests.console.vb.aot (dotnetCorePackages.sdk_11_0.tests.console.vb.aot, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.aot)
+- dotnet-sdk_11.tests.console.vb.publish (dotnetCorePackages.dotnet_11.sdk.tests.console.vb.publish, dotnetCorePackages.sdk_11_0-source.tests.console.vb.publish, dotnetCorePackages.sdk_11_0.tests.console.vb.publish, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.publish)
+- dotnet-sdk_11.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_11_0.tests.console.vb.ready-to-run, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.ready-to-run)
+- dotnet-sdk_11.tests.console.vb.run (dotnetCorePackages.dotnet_11.sdk.tests.console.vb.run, dotnetCorePackages.sdk_11_0-source.tests.console.vb.run, dotnetCorePackages.sdk_11_0.tests.console.vb.run, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.run)
+- dotnet-sdk_11.tests.console.vb.self-contained (dotnetCorePackages.sdk_11_0.tests.console.vb.self-contained, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.self-contained)
+- dotnet-sdk_11.tests.console.vb.single-file (dotnetCorePackages.sdk_11_0.tests.console.vb.single-file, dotnetCorePackages.sdk_11_0_1xx.tests.console.vb.single-file)
+- dotnet-sdk_11.tests.version (dotnetCorePackages.dotnet_11.sdk.tests.version, dotnetCorePackages.sdk_11_0-source.tests.version, dotnetCorePackages.sdk_11_0.tests.version, dotnetCorePackages.sdk_11_0_1xx.tests.version)
+- dotnet-sdk_11.tests.web.cs (dotnetCorePackages.dotnet_11.sdk.tests.web.cs, dotnetCorePackages.sdk_11_0-source.tests.web.cs, dotnetCorePackages.sdk_11_0.tests.web.cs, dotnetCorePackages.sdk_11_0_1xx.tests.web.cs)
+- dotnet-sdk_11.tests.web.fs (dotnetCorePackages.dotnet_11.sdk.tests.web.fs, dotnetCorePackages.sdk_11_0-source.tests.web.fs, dotnetCorePackages.sdk_11_0.tests.web.fs, dotnetCorePackages.sdk_11_0_1xx.tests.web.fs)
+- dotnet-sdk_11.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.structured-attrs.check-output, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnet-sdk_11.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.use-dotnet-from-env.fallback, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnet-sdk_11.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.final-attrs.check-output, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.final-attrs.check-output)
+- dotnet-sdk_11.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.final-attrs.output-matches-const, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnet-sdk_11.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_11_0.tests.buildDotnetModule.final-attrs.override-has-no-effect, dotnetCorePackages.sdk_11_0_1xx.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnet-sdk_9.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.cross-target.sdk_8_0, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnet-sdk_9.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.nuget-deps.derivation, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnet-sdk_9.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.nuget-deps.json-file, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnet-sdk_9.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.nuget-deps.list, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.nuget-deps.list)
+- dotnet-sdk_9.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.nuget-deps.nix-file, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnet-sdk_9.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.nuget-deps.null, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.nuget-deps.null)
+- dotnet-sdk_9.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.project-references, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.project-references)
+- dotnet-sdk_9.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.final-attrs.check-output, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.final-attrs.check-output)
+- dotnet-sdk_9.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.use-dotnet-from-env.fallback, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnet-sdk_9.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnet-sdk_9.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnet-sdk_9.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.use-dotnet-from-env.without-fallback, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnet-sdk_9.tests.console.cs.aot (dotnetCorePackages.sdk_9_0.tests.console.cs.aot, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.aot)
+- dotnet-sdk_9.tests.console.cs.publish (dotnetCorePackages.sdk_9_0.tests.console.cs.publish, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.publish)
+- dotnet-sdk_9.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_9_0.tests.console.cs.ready-to-run, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.ready-to-run)
+- dotnet-sdk_9.tests.console.cs.run (dotnetCorePackages.sdk_9_0.tests.console.cs.run, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.run)
+- dotnet-sdk_9.tests.console.cs.self-contained (dotnetCorePackages.sdk_9_0.tests.console.cs.self-contained, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.self-contained)
+- dotnet-sdk_9.tests.console.cs.single-file (dotnetCorePackages.sdk_9_0.tests.console.cs.single-file, dotnetCorePackages.sdk_9_0_3xx.tests.console.cs.single-file)
+- dotnet-sdk_9.tests.console.fs.aot (dotnetCorePackages.sdk_9_0.tests.console.fs.aot, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.aot)
+- dotnet-sdk_9.tests.console.fs.publish (dotnetCorePackages.sdk_9_0.tests.console.fs.publish, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.publish)
+- dotnet-sdk_9.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_9_0.tests.console.fs.ready-to-run, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.ready-to-run)
+- dotnet-sdk_9.tests.console.fs.run (dotnetCorePackages.sdk_9_0.tests.console.fs.run, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.run)
+- dotnet-sdk_9.tests.console.fs.self-contained (dotnetCorePackages.sdk_9_0.tests.console.fs.self-contained, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.self-contained)
+- dotnet-sdk_9.tests.console.fs.single-file (dotnetCorePackages.sdk_9_0.tests.console.fs.single-file, dotnetCorePackages.sdk_9_0_3xx.tests.console.fs.single-file)
+- dotnet-sdk_9.tests.console.vb.aot (dotnetCorePackages.sdk_9_0.tests.console.vb.aot, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.aot)
+- dotnet-sdk_9.tests.console.vb.publish (dotnetCorePackages.sdk_9_0.tests.console.vb.publish, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.publish)
+- dotnet-sdk_9.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_9_0.tests.console.vb.ready-to-run, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.ready-to-run)
+- dotnet-sdk_9.tests.console.vb.run (dotnetCorePackages.sdk_9_0.tests.console.vb.run, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.run)
+- dotnet-sdk_9.tests.console.vb.self-contained (dotnetCorePackages.sdk_9_0.tests.console.vb.self-contained, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.self-contained)
+- dotnet-sdk_9.tests.console.vb.single-file (dotnetCorePackages.sdk_9_0.tests.console.vb.single-file, dotnetCorePackages.sdk_9_0_3xx.tests.console.vb.single-file)
+- dotnet-sdk_9.tests.version (dotnetCorePackages.sdk_9_0.tests.version, dotnetCorePackages.sdk_9_0_3xx.tests.version)
+- dotnet-sdk_9.tests.web.cs (dotnetCorePackages.sdk_9_0.tests.web.cs, dotnetCorePackages.sdk_9_0_3xx.tests.web.cs)
+- dotnet-sdk_9.tests.web.fs (dotnetCorePackages.sdk_9_0.tests.web.fs, dotnetCorePackages.sdk_9_0_3xx.tests.web.fs)
+- dotnetCorePackages.aspnetcore_10_0-bin.tests.version
+- dotnetCorePackages.aspnetcore_11_0-bin.tests.version
+- dotnetCorePackages.aspnetcore_8_0-bin.tests.version
+- dotnetCorePackages.aspnetcore_9_0-bin.tests.version
+- dotnetCorePackages.dotnet_10.aspnetcore.tests.version
+- dotnetCorePackages.dotnet_10.runtime.tests.version
+- dotnet-sdk_9.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.final-attrs.output-matches-const, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnet-sdk_9.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.final-attrs.override-has-no-effect, dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnet-sdk_9.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.final-attrs.override-modifies-output, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnet-sdk_9.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.structured-attrs.check-output, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.cross-target.sdk_9_0 (dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.cross-target.sdk_9_0)
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.project-references
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.dotnet_10.sdk.tests.console.cs.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.publish (dotnetCorePackages.dotnet_10.sdk.tests.console.cs.publish)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.run (dotnetCorePackages.dotnet_10.sdk.tests.console.cs.run)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.cs.self-contained
+- dotnetCorePackages.dotnet_10.sdk.tests.console.cs.single-file
+- dotnetCorePackages.dotnet_10.sdk.tests.console.fs.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.publish (dotnetCorePackages.dotnet_10.sdk.tests.console.fs.publish)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.run (dotnetCorePackages.dotnet_10.sdk.tests.console.fs.run)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.fs.self-contained
+- dotnetCorePackages.dotnet_10.sdk.tests.console.fs.single-file
+- dotnetCorePackages.dotnet_10.sdk.tests.console.vb.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.publish (dotnetCorePackages.dotnet_10.sdk.tests.console.vb.publish)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.run (dotnetCorePackages.dotnet_10.sdk.tests.console.vb.run)
+- dotnetCorePackages.dotnet_10.sdk.tests.console.vb.self-contained
+- dotnetCorePackages.dotnet_10.sdk.tests.console.vb.single-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.version (dotnetCorePackages.dotnet_10.sdk.tests.version)
+- dotnetCorePackages.sdk_10_0_1xx.tests.web.cs (dotnetCorePackages.dotnet_10.sdk.tests.web.cs)
+- dotnetCorePackages.sdk_10_0_1xx.tests.web.fs (dotnetCorePackages.dotnet_10.sdk.tests.web.fs)
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.final-attrs.override-modifies-output
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.dotnet_10.sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.project-references (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_10_0-source.tests.console.cs.aot (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.aot)
+- dotnetCorePackages.sdk_10_0-source.tests.console.cs.ready-to-run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_10_0-source.tests.console.cs.self-contained (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_10_0-source.tests.console.cs.single-file (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_10_0-source.tests.console.fs.aot (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.aot)
+- dotnetCorePackages.sdk_10_0-source.tests.console.fs.ready-to-run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_10_0-source.tests.console.fs.self-contained (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_10_0-source.tests.console.fs.single-file (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_10_0-source.tests.console.vb.aot (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.aot)
+- dotnetCorePackages.sdk_10_0-source.tests.console.vb.ready-to-run (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_10_0-source.tests.console.vb.self-contained (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_10_0-source.tests.console.vb.single-file (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_10_0-source.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.dotnet_10_0_4xx.sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.dotnet_11.sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_11_0-source.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.cs.aot (dotnetCorePackages.sdk_11_0-source.tests.console.cs.aot)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_11_0-source.tests.console.cs.ready-to-run)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.cs.self-contained (dotnetCorePackages.sdk_11_0-source.tests.console.cs.self-contained)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.cs.single-file (dotnetCorePackages.sdk_11_0-source.tests.console.cs.single-file)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.fs.aot (dotnetCorePackages.sdk_11_0-source.tests.console.fs.aot)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_11_0-source.tests.console.fs.ready-to-run)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.fs.self-contained (dotnetCorePackages.sdk_11_0-source.tests.console.fs.self-contained)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.fs.single-file (dotnetCorePackages.sdk_11_0-source.tests.console.fs.single-file)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.vb.aot (dotnetCorePackages.sdk_11_0-source.tests.console.vb.aot)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_11_0-source.tests.console.vb.ready-to-run)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.vb.self-contained (dotnetCorePackages.sdk_11_0-source.tests.console.vb.self-contained)
+- dotnetCorePackages.dotnet_11.sdk.tests.console.vb.single-file (dotnetCorePackages.sdk_11_0-source.tests.console.vb.single-file)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnet-sdk_9.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_9_0.tests.buildDotnetModule.structured-attrs.no-structured-attrs, dotnetCorePackages.sdk_9_0_3xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.cs.publish (dotnetCorePackages.dotnet_8.sdk.tests.console.cs.publish)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.cs.run (dotnetCorePackages.dotnet_8.sdk.tests.console.cs.run)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_8_0-source.tests.console.cs.ready-to-run)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.cs.single-file (dotnetCorePackages.sdk_8_0-source.tests.console.cs.single-file)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.cs.self-contained (dotnetCorePackages.sdk_8_0-source.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.fs.publish (dotnetCorePackages.dotnet_8.sdk.tests.console.fs.publish)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_8_0-source.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.fs.run (dotnetCorePackages.dotnet_8.sdk.tests.console.fs.run)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.fs.self-contained (dotnetCorePackages.sdk_8_0-source.tests.console.fs.self-contained)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.fs.single-file (dotnetCorePackages.sdk_8_0-source.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.vb.publish (dotnetCorePackages.dotnet_8.sdk.tests.console.vb.publish)
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.vb.run (dotnetCorePackages.dotnet_8.sdk.tests.console.vb.run)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_8_0-source.tests.console.vb.ready-to-run)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.vb.self-contained (dotnetCorePackages.sdk_8_0-source.tests.console.vb.self-contained)
+- dotnetCorePackages.dotnet_8.sdk.tests.console.vb.single-file (dotnetCorePackages.sdk_8_0-source.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_8_0_1xx.tests.version (dotnetCorePackages.dotnet_8.sdk.tests.version)
+- dotnetCorePackages.sdk_8_0_1xx.tests.web.cs (dotnetCorePackages.dotnet_8.sdk.tests.web.cs)
+- dotnetCorePackages.sdk_8_0_1xx.tests.web.fs (dotnetCorePackages.dotnet_8.sdk.tests.web.fs)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.project-references (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.dotnet_8.sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_8_0-source.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.aot (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.aot)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.publish (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.publish)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.ready-to-run (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.run (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.self-contained (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.cs.single-file (dotnetCorePackages.dotnet_9.sdk.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.aot (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.aot)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.publish (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.publish)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.ready-to-run (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.run (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.self-contained (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.fs.single-file (dotnetCorePackages.dotnet_9.sdk.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.aot (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.aot)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.publish (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.publish)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.ready-to-run (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.run (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.run)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.self-contained (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_9_0_1xx.tests.console.vb.single-file (dotnetCorePackages.dotnet_9.sdk.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_9_0_1xx.tests.version (dotnetCorePackages.dotnet_9.sdk.tests.version)
+- dotnetCorePackages.sdk_9_0_1xx.tests.web.cs (dotnetCorePackages.dotnet_9.sdk.tests.web.cs)
+- dotnetCorePackages.sdk_9_0_1xx.tests.web.fs (dotnetCorePackages.dotnet_9.sdk.tests.web.fs)
+- dotnetCorePackages.runtime_10_0-bin.tests.version
+- dotnetCorePackages.runtime_11_0-bin.tests.version
+- dotnetCorePackages.runtime_8_0-bin.tests.version
+- dotnetCorePackages.runtime_9_0-bin.tests.version
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_10_0-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_10_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.aot (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.aot)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.publish (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.publish)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.self-contained (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.cs.single-file (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.aot (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.aot)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.publish (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.publish)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.self-contained (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.fs.single-file (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.aot (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.aot)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.publish (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.publish)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.run (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.run)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.self-contained (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_10_0-bin.tests.console.vb.single-file (dotnetCorePackages.sdk_10_0_4xx-bin.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_10_0-bin.tests.version (dotnetCorePackages.sdk_10_0_4xx-bin.tests.version)
+- dotnetCorePackages.sdk_10_0-bin.tests.web.cs (dotnetCorePackages.sdk_10_0_4xx-bin.tests.web.cs)
+- dotnetCorePackages.sdk_10_0-bin.tests.web.fs (dotnetCorePackages.sdk_10_0_4xx-bin.tests.web.fs)
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.project-references
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.aot
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.publish
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.self-contained
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.cs.single-file
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.aot
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.publish
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.self-contained
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.fs.single-file
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.aot
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.publish
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.run
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.self-contained
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.console.vb.single-file
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.version
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.web.cs
+- dotnetCorePackages.sdk_10_0_1xx-bin.tests.web.fs
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.project-references
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.self-contained
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.cs.single-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.self-contained
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.fs.single-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.aot
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.self-contained
+- dotnetCorePackages.sdk_10_0_1xx.tests.console.vb.single-file
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.sdk_9_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.dotnet_9.sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.final-attrs.override-modifies-output
+- dotnetCorePackages.sdk_10_0_1xx.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.aot (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.aot)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.publish (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.publish)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.self-contained (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.cs.single-file (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.aot (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.aot)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.publish (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.publish)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.self-contained (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.fs.single-file (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.aot (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.aot)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.publish (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.publish)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.run (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.run)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.self-contained (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_11_0-bin.tests.console.vb.single-file (dotnetCorePackages.sdk_11_0_1xx-bin.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_11_0-bin.tests.version (dotnetCorePackages.sdk_11_0_1xx-bin.tests.version)
+- dotnetCorePackages.sdk_11_0-bin.tests.web.fs (dotnetCorePackages.sdk_11_0_1xx-bin.tests.web.fs)
+- dotnetCorePackages.sdk_11_0-bin.tests.web.cs (dotnetCorePackages.sdk_11_0_1xx-bin.tests.web.cs)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_11_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_11_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.aot (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.aot)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.publish (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.publish)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.self-contained (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.cs.single-file (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.aot (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.aot)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.publish (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.publish)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.self-contained (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.fs.single-file (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.aot (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.aot)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.publish (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.publish)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.run (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.run)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.self-contained (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_8_0-bin.tests.console.vb.single-file (dotnetCorePackages.sdk_8_0_4xx-bin.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_8_0-bin.tests.version (dotnetCorePackages.sdk_8_0_4xx-bin.tests.version)
+- dotnetCorePackages.sdk_8_0-bin.tests.web.cs (dotnetCorePackages.sdk_8_0_4xx-bin.tests.web.cs)
+- dotnetCorePackages.sdk_8_0-bin.tests.web.fs (dotnetCorePackages.sdk_8_0_4xx-bin.tests.web.fs)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.project-references
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.aot
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.publish
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.self-contained
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.cs.single-file
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.aot
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.publish
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.self-contained
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.fs.single-file
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.aot
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.publish
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.run
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.self-contained
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.console.vb.single-file
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.version
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.web.cs
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.web.fs
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_8_0-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_8_0_4xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.final-attrs.override-modifies-output
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.project-references
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.cs.self-contained
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.cs.single-file
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.fs.self-contained
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.fs.single-file
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.vb.self-contained
+- dotnetCorePackages.sdk_8_0_1xx.tests.console.vb.single-file
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.sdk_8_0_1xx.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.cross-target.sdk_8_0 (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.cross-target.sdk_8_0)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.final-attrs.check-output (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.final-attrs.check-output)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.final-attrs.output-matches-const (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.nuget-deps.derivation (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.nuget-deps.json-file (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.nuget-deps.json-file)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.nuget-deps.list (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.nuget-deps.list)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.nuget-deps.nix-file (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.nuget-deps.nix-file)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.nuget-deps.null (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.nuget-deps.null)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.project-references (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.project-references)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.structured-attrs.check-output (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.structured-attrs.check-output)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.aot (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.aot)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.publish (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.publish)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.ready-to-run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.ready-to-run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.single-file (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.single-file)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.cs.self-contained (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.cs.self-contained)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.aot (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.aot)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.publish (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.publish)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.ready-to-run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.ready-to-run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.self-contained (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.self-contained)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.fs.single-file (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.fs.single-file)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.aot (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.aot)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.publish (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.publish)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.ready-to-run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.ready-to-run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.run (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.run)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.self-contained (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.self-contained)
+- dotnetCorePackages.sdk_9_0-bin.tests.console.vb.single-file (dotnetCorePackages.sdk_9_0_3xx-bin.tests.console.vb.single-file)
+- dotnetCorePackages.sdk_9_0-bin.tests.version (dotnetCorePackages.sdk_9_0_3xx-bin.tests.version)
+- dotnetCorePackages.sdk_9_0-bin.tests.web.cs (dotnetCorePackages.sdk_9_0_3xx-bin.tests.web.cs)
+- dotnetCorePackages.sdk_9_0-bin.tests.web.fs (dotnetCorePackages.sdk_9_0_3xx-bin.tests.web.fs)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.final-attrs.override-modifies-output (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- dotnetCorePackages.sdk_8_0_1xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.sdk_9_0-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback (dotnetCorePackages.sdk_9_0_3xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.cross-target.sdk_8_0
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.nuget-deps.derivation
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.nuget-deps.json-file
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.nuget-deps.list
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.nuget-deps.nix-file
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.nuget-deps.null
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.project-references
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.structured-attrs.check-output
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.structured-attrs.no-structured-attrs
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.fallback
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.use-dotnet-from-env.without-fallback
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.aot
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.publish
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.ready-to-run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.self-contained
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.cs.single-file
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.aot
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.publish
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.ready-to-run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.final-attrs.check-output
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.self-contained
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.fs.single-file
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.aot
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.publish
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.ready-to-run
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.self-contained
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.console.vb.single-file
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.version
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.web.cs
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.web.fs
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.final-attrs.output-matches-const
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-has-no-effect
+- dotnetCorePackages.sdk_9_0_1xx-bin.tests.buildDotnetModule.final-attrs.override-modifies-output
+- empire-compiler.tests.version
+- fable.tests
+- fsautocomplete.tests.version
+- git-credential-manager.tests.version
+- godot-mono.tests.export-bin-runs (godotPackages.godot-mono.tests.export-bin-runs, godotPackages_4.godot-mono.tests.export-bin-runs, godotPackages_4_6.godot-mono.tests.export-bin-runs, godot_4-mono.tests.export-bin-runs, godot_4_6-mono.tests.export-bin-runs)
+- godot-mono.tests.export-runs (godotPackages.godot-mono.tests.export-runs, godotPackages_4.godot-mono.tests.export-runs, godotPackages_4_6.godot-mono.tests.export-runs, godot_4-mono.tests.export-runs, godot_4_6-mono.tests.export-runs)
+- godot-mono.tests.sdk-override.export-bin-runs (godotPackages.godot-mono.tests.sdk-override.export-bin-runs, godotPackages_4.godot-mono.tests.sdk-override.export-bin-runs, godotPackages_4_6.godot-mono.tests.sdk-override.export-bin-runs, godot_4-mono.tests.sdk-override.export-bin-runs, godot_4_6-mono.tests.sdk-override.export-bin-runs)
+- godot-mono.tests.sdk-override.export-runs (godotPackages.godot-mono.tests.sdk-override.export-runs, godotPackages_4.godot-mono.tests.sdk-override.export-runs, godotPackages_4_6.godot-mono.tests.sdk-override.export-runs, godot_4-mono.tests.sdk-override.export-runs, godot_4_6-mono.tests.sdk-override.export-runs)
+- godot-mono.tests.sdk-override.version (godotPackages.godot-mono.tests.sdk-override.version, godotPackages_4.godot-mono.tests.sdk-override.version, godotPackages_4_6.godot-mono.tests.sdk-override.version, godot_4-mono.tests.sdk-override.version, godot_4_6-mono.tests.sdk-override.version)
+- godot-mono.tests.unwrapped.export-bin-runs (godotPackages.godot-mono.tests.unwrapped.export-bin-runs, godotPackages_4.godot-mono.tests.unwrapped.export-bin-runs, godotPackages_4_6.godot-mono.tests.unwrapped.export-bin-runs, godot_4-mono.tests.unwrapped.export-bin-runs, godot_4_6-mono.tests.unwrapped.export-bin-runs)
+- godot-mono.tests.unwrapped.export-runs (godotPackages.godot-mono.tests.unwrapped.export-runs, godotPackages_4.godot-mono.tests.unwrapped.export-runs, godotPackages_4_6.godot-mono.tests.unwrapped.export-runs, godot_4-mono.tests.unwrapped.export-runs, godot_4_6-mono.tests.unwrapped.export-runs)
+- godot-mono.tests.unwrapped.sdk-override.export-bin-runs (godotPackages.godot-mono.tests.unwrapped.sdk-override.export-bin-runs, godotPackages_4.godot-mono.tests.unwrapped.sdk-override.export-bin-runs, godotPackages_4_6.godot-mono.tests.unwrapped.sdk-override.export-bin-runs, godot_4-mono.tests.unwrapped.sdk-override.export-bin-runs, godot_4_6-mono.tests.unwrapped.sdk-override.export-bin-runs)
+- godot-mono.tests.unwrapped.sdk-override.export-runs (godotPackages.godot-mono.tests.unwrapped.sdk-override.export-runs, godotPackages_4.godot-mono.tests.unwrapped.sdk-override.export-runs, godotPackages_4_6.godot-mono.tests.unwrapped.sdk-override.export-runs, godot_4-mono.tests.unwrapped.sdk-override.export-runs, godot_4_6-mono.tests.unwrapped.sdk-override.export-runs)
+- godot-mono.tests.unwrapped.version (godot-mono.tests.unwrapped.sdk-override.version, godotPackages.godot-mono.tests.unwrapped.version, godotPackages.godot-mono.tests.unwrapped.sdk-override.version, godotPackages_4.godot-mono.tests.unwrapped.sdk-override.version, godotPackages_4.godot-mono.tests.unwrapped.version, godotPackages_4_6.godot-mono.tests.unwrapped.sdk-override.version, godotPackages_4_6.godot-mono.tests.unwrapped.version, godot_4-mono.tests.unwrapped.sdk-override.version, godot_4-mono.tests.unwrapped.version, godot_4_6-mono.tests.unwrapped.sdk-override.version, godot_4_6-mono.tests.unwrapped.version)
+- godot-mono.tests.version (godotPackages.godot-mono.tests.version, godotPackages_4.godot-mono.tests.version, godotPackages_4_6.godot-mono.tests.version, godot_4-mono.tests.version, godot_4_6-mono.tests.version)
+- godot_4_3-mono.tests.export-bin-runs (godotPackages_4_3.godot-mono.tests.export-bin-runs)
+- godot_4_3-mono.tests.sdk-override.export-bin-runs (godotPackages_4_3.godot-mono.tests.sdk-override.export-bin-runs)
+- godot_4_3-mono.tests.sdk-override.export-runs (godotPackages_4_3.godot-mono.tests.sdk-override.export-runs)
+- godot_4_3-mono.tests.sdk-override.version (godotPackages_4_3.godot-mono.tests.sdk-override.version)
+- godot_4_3-mono.tests.unwrapped.export-bin-runs (godotPackages_4_3.godot-mono.tests.unwrapped.export-bin-runs)
+- godot_4_3-mono.tests.export-runs (godotPackages_4_3.godot-mono.tests.export-runs)
+- godot_4_3-mono.tests.unwrapped.sdk-override.export-bin-runs (godotPackages_4_3.godot-mono.tests.unwrapped.sdk-override.export-bin-runs)
+- godot_4_3-mono.tests.unwrapped.export-runs (godotPackages_4_3.godot-mono.tests.unwrapped.export-runs)
+- godot_4_3-mono.tests.unwrapped.version (godotPackages_4_3.godot-mono.tests.unwrapped.version, godot_4_3-mono.tests.unwrapped.sdk-override.version)
+- godot_4_3-mono.tests.unwrapped.sdk-override.export-runs (godotPackages_4_3.godot-mono.tests.unwrapped.sdk-override.export-runs)
+- godot_4_3-mono.tests.version (godotPackages_4_3.godot-mono.tests.version)
+- godot_4_4-mono.tests.export-bin-runs (godotPackages_4_4.godot-mono.tests.export-bin-runs)
+- godot_4_4-mono.tests.sdk-override.export-bin-runs (godotPackages_4_4.godot-mono.tests.sdk-override.export-bin-runs)
+- godot_4_4-mono.tests.sdk-override.export-runs (godotPackages_4_4.godot-mono.tests.sdk-override.export-runs)
+- godot_4_4-mono.tests.sdk-override.version (godotPackages_4_4.godot-mono.tests.sdk-override.version)
+- godot_4_4-mono.tests.unwrapped.export-bin-runs (godotPackages_4_4.godot-mono.tests.unwrapped.export-bin-runs)
+- godot_4_4-mono.tests.unwrapped.export-runs (godotPackages_4_4.godot-mono.tests.unwrapped.export-runs)
+- godot_4_4-mono.tests.unwrapped.sdk-override.export-bin-runs (godotPackages_4_4.godot-mono.tests.unwrapped.sdk-override.export-bin-runs)
+- godot_4_4-mono.tests.unwrapped.sdk-override.export-runs (godotPackages_4_4.godot-mono.tests.unwrapped.sdk-override.export-runs)
+- godot_4_4-mono.tests.unwrapped.version (godot_4_4-mono.tests.unwrapped.sdk-override.version)
+- godot_4_4-mono.tests.version (godotPackages_4_4.godot-mono.tests.version)
+- godot_4_4-mono.tests.export-runs (godotPackages_4_4.godot-mono.tests.export-runs)
+- godot_4_5-mono.tests.export-bin-runs (godotPackages_4_5.godot-mono.tests.export-bin-runs)
+- github-runner.tests.smoke-test
+- godot_4_5-mono.tests.export-runs (godotPackages_4_5.godot-mono.tests.export-runs)
+- godot_4_5-mono.tests.sdk-override.export-bin-runs (godotPackages_4_5.godot-mono.tests.sdk-override.export-bin-runs)
+- godot_4_5-mono.tests.sdk-override.export-runs (godotPackages_4_5.godot-mono.tests.sdk-override.export-runs)
+- godot_4_5-mono.tests.unwrapped.export-bin-runs (godotPackages_4_5.godot-mono.tests.unwrapped.export-bin-runs)
+- godot_4_5-mono.tests.unwrapped.export-runs (godotPackages_4_5.godot-mono.tests.unwrapped.export-runs)
+- godot_4_5-mono.tests.unwrapped.sdk-override.export-runs (godotPackages_4_5.godot-mono.tests.unwrapped.sdk-override.export-runs)
+- godot_4_5-mono.tests.unwrapped.sdk-override.export-bin-runs (godotPackages_4_5.godot-mono.tests.unwrapped.sdk-override.export-bin-runs)
+- godot_4_5-mono.tests.unwrapped.version (godot_4_5-mono.tests.unwrapped.sdk-override.version)
+- godot_4_5-mono.tests.version (godotPackages_4_5.godot-mono.tests.version)
+- godot_4_7-mono.tests.export-bin-runs (godotPackages_4_7.godot-mono.tests.export-bin-runs)
+- godot_4_7-mono.tests.sdk-override.export-bin-runs (godotPackages_4_7.godot-mono.tests.sdk-override.export-bin-runs)
+- godot_4_7-mono.tests.sdk-override.version (godotPackages_4_7.godot-mono.tests.sdk-override.version)
+- godot_4_7-mono.tests.sdk-override.export-runs (godotPackages_4_7.godot-mono.tests.sdk-override.export-runs)
+- godot_4_7-mono.tests.unwrapped.export-bin-runs (godotPackages_4_7.godot-mono.tests.unwrapped.export-bin-runs)
+- godot_4_7-mono.tests.unwrapped.export-runs (godotPackages_4_7.godot-mono.tests.unwrapped.export-runs)
+- godot_4_7-mono.tests.unwrapped.sdk-override.export-runs (godotPackages_4_7.godot-mono.tests.unwrapped.sdk-override.export-runs)
+- godot_4_7-mono.tests.unwrapped.sdk-override.export-bin-runs (godotPackages_4_7.godot-mono.tests.unwrapped.sdk-override.export-bin-runs)
+- godot_4_7-mono.tests.unwrapped.version (godot_4_7-mono.tests.unwrapped.sdk-override.version)
+- godot_4_7-mono.tests.version (godotPackages_4_7.godot-mono.tests.version)
+- godot_4_5-mono.tests.sdk-override.version (godotPackages_4_5.godot-mono.tests.sdk-override.version)
+- godot_4_7-mono.tests.export-runs (godotPackages_4_7.godot-mono.tests.export-runs)
+- eddie.tests.version
+- jackett.tests.jackett
+- jetbrains.clion.tests.plugins.stored-correctly
+- jetbrains.clion.tests.plugins.empty
+- jetbrains.rider.tests.plugins.empty
+- jetbrains.rider.tests.plugins.stored-correctly
+- jellyfin.tests.smoke-test
+- kavita.tests.kavita
+- lidarr.tests.lidarr
+- netcoredbg.tests.version
+- omnisharp-roslyn.tests.with-net8-sdk
+- omnisharp-roslyn.tests.with-net9-sdk
+- omnisharp-roslyn.tests.no-sdk
+- pre-commit.tests.version
+- pre-commit.tests.check-meta-hooks
+- readarr.tests.smoke-test
+- opentabletdriver.tests.otd-runs
+- roslyn-ls.tests.no-sdk
+- roslyn-ls.tests.version
+- roslyn-ls.tests.with-net10-sdk
+- roslyn-ls.tests.with-net8-sdk
+- roslyn-ls.tests.with-net9-sdk
+- radarr.tests.radarr
+- seq-cli.tests.version
+- prowlarr.tests.prowlarr
+- slskd.tests.version
+- shoko.tests.shoko.withPlugins
+- shoko.tests.shoko.default
+- technitium-dns-server.tests.technitium-dns-server
+- sonarr.tests.sonarr
+- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
+- wasabibackend.tests.wasabibackend
+- windmill.tests.apiIntegration
+- whisparr_3.tests.whisparr_3
+
+  ✅ 299 packages built:
+
+- alttpr-opentracker
+- avalonia
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- binary-object-scanner
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- changedetection-io
+- ciderpress2
+- clps2c-compiler
+- crossmacro
+- crossmacro-daemon
+- crosspatch
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- depotdownloader
+- discordchatexporter-cli
+- audiothekar
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- discordchatexporter-desktop
+- archisteamfarm
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10_0_4xx.aspnetcore)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_11 (dotnetCorePackages.aspnetcore_11_0, dotnetCorePackages.dotnet_11.aspnetcore)
+- dotnet-ef
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10_0_4xx.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_11 (dotnetCorePackages.dotnet_11.runtime, dotnetCorePackages.runtime_11_0)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-outdated
+- dotnet-repl
+- assetripper
+- arcdps-log-manager
+- tests.dotnet.final-attrs.check-output (dotnet-sdk.tests.buildDotnetModule.final-attrs.check-output)
+- tests.dotnet.final-attrs.output-matches-const (dotnet-sdk.tests.buildDotnetModule.final-attrs.output-matches-const)
+- tests.dotnet.nuget-deps.json-file (dotnet-sdk.tests.buildDotnetModule.nuget-deps.json-file)
+- tests.dotnet.nuget-deps.list (dotnet-sdk.tests.buildDotnetModule.nuget-deps.list)
+- tests.dotnet.nuget-deps.nix-file (dotnet-sdk.tests.buildDotnetModule.nuget-deps.nix-file)
+- tests.dotnet.nuget-deps.null (dotnet-sdk.tests.buildDotnetModule.nuget-deps.null)
+- tests.dotnet.structured-attrs.check-output (dotnet-sdk.tests.buildDotnetModule.structured-attrs.check-output)
+- tests.dotnet.project-references (dotnet-sdk.tests.buildDotnetModule.project-references)
+- tests.dotnet.structured-attrs.no-structured-attrs (dotnet-sdk.tests.buildDotnetModule.structured-attrs.no-structured-attrs)
+- tests.dotnet.use-dotnet-from-env.fallback (dotnet-sdk.tests.buildDotnetModule.use-dotnet-from-env.fallback)
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env (dotnet-sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-root-env)
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env (dotnet-sdk.tests.buildDotnetModule.use-dotnet-from-env.use-dotnet-path-env)
+- tests.dotnet.use-dotnet-from-env.without-fallback (dotnet-sdk.tests.buildDotnetModule.use-dotnet-from-env.without-fallback)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10_0_4xx.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_4xx)
+- tests.dotnet.final-attrs.override-has-no-effect (dotnet-sdk.tests.buildDotnetModule.final-attrs.override-has-no-effect)
+- tests.dotnet.final-attrs.override-modifies-output (dotnet-sdk.tests.buildDotnetModule.final-attrs.override-modifies-output)
+- tests.dotnet.nuget-deps.derivation (dotnet-sdk.tests.buildDotnetModule.nuget-deps.derivation)
+- dotnet-sdk_11 (dotnetCorePackages.dotnet_11.sdk, dotnetCorePackages.sdk_11_0, dotnetCorePackages.sdk_11_0-source, dotnetCorePackages.sdk_11_0_1xx)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_11_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.dotnet_10.aspnetcore
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.runtime
+- dotnetCorePackages.sdk_10_0_1xx (dotnetCorePackages.dotnet_10.sdk)
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10_0_4xx.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10_0_4xx.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10_0_4xx.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10_0_4xx.vmr
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.vmr
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_8.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.runtime_11_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_4xx-bin)
+- dotnetCorePackages.sdk_10_0_1xx-bin
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.sdk_11_0-bin (dotnetCorePackages.sdk_11_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- eddie
+- empire-compiler
+- downkyicore
+- eventstore
+- fable
+- famistudio
+- fantomas
+- everest
+- formula
+- fsautocomplete
+- garnet
+- gh-gei
+- git-credential-manager
+- ersatztv
+- galaxy-buds-client
+- github-runner
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
+- godot3-mono
+- godot3-mono-export-templates
+- godot3-mono-debug-server
+- godot3-mono-headless
+- godot3-mono-server
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_4-mono (godotPackages_4_4.godot-mono)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_7-mono (godotPackages_4_7.godot-mono)
+- grooveauthor
+- grayjay
+- hedgemodmanager
+- imewlconverter
+- ilspycmd
+- immichframe
+- inklecate
+- interlude
+- jackett
+- jellyfin
+- duplicati
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- jj-pre-push
+- knossosnet
+- kryptor
+- legendsviewer-next
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- luarenamer
+- lubelogger
+- lumafly
+- melonloader-installer
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild
+- msbuild-structured-log-viewer
+- n-m3u8dl-re
+- netcoredbg
+- networkminer
+- naps2
+- obj2tiles
+- msgraph-cli
+- officecli
+- omnisharp-roslyn
+- opentabletdriver
+- olympus
+- openra
+- osu-lazer
+- pablodraw
+- patchcil
+- pbm
+- openutau
+- pinta
+- pixieditor
+- olympus-unwrapped
+- prowlarr
+- ps2patchelf
+- ps3-disc-dumper
+- pupdate
+- python313Packages.clr-loader
+- python313Packages.pyppeteer-ng
+- python313Packages.pythonnet
+- pre-commit
+- qbittorrent-cli
+- radarr
+- python314Packages.pyppeteer-ng
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- renode-unstable-bin
+- retrospy
+- rockstarlang
+- roslyn
+- roslyn-ls
+- rzls
+- ryubing
+- sbom-tool
+- seq-cli
+- scarab
+- shoko
+- skeditor
+- slsk-batchdl
+- slskd
+- smtp4dev
+- marksman
+- source2viewer-cli
+- sourcegit
+- spotlight-downloader
+- steam-lancache-prefill
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- sonarr
+- tkmm
+- nbxplorer
+- torrentstream
+- tshock
+- tone
+- ultimate-doom-builder
+- undercut-f1
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- vrcvideocacher
+- vrcx
+- wasabibackend
+- vscode-extensions.ms-azuretools.vscode-bicep
+- wheelwizard
+- whisparr (whisparr_2)
+- renode-bin
+- whisparr_3
+- wiseunpacker
+- xivlauncher
+- space-station-14-launcher
+- vintagestory
+- windmill
+- yafc-ce
+
+---
+WARNING: Some logs were not included in this report: there were too many.
