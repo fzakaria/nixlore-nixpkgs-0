@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-discovery: fix vermin test dependency
-Date: Thu, 29 Oct 2026 12:11:07 +0000
-Message-ID: <578842.closed.1793275867@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 12:11:10 +0000
+Message-ID: <578842.reopened.1793275870@nixpkgs.nixlore.dev>
 In-Reply-To: <578842@nixpkgs.nixlore.dev>
 References: <578842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
