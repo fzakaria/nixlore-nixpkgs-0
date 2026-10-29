@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gitlab-container-registry: 4.42.0 -> 4.43.0
-Date: Thu, 29 Oct 2026 18:12:14 +0000
-Message-ID: <580621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-container-registry: 4.42.0 -> 4.43.0
+Date: Thu, 29 Oct 2026 18:12:15 +0000
+Message-ID: <580621.patch.38e3deceb113@nixpkgs.nixlore.dev>
+In-Reply-To: <580621@nixpkgs.nixlore.dev>
+References: <580621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580621/commits/38e3deceb11373de8c5859308bc8ae1036799d5d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #580041.
+https://gitlab.com/gitlab-org/container-registry/-/blob/v4.43.0-gitlab/CHANGELOG.md
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2590fcaac99162fd6d62661dead23f58595f2202)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580621
-base-commit: 6f06d204d8f2d8761d9da78778745974a3216381
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index 0d7b8bee8190..7f764b3171e6 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGo125Module rec {
+   pname = "gitlab-container-registry";
+-  version = "4.42.0";
++  version = "4.43.0";
+   rev = "v${version}-gitlab";
+ 
+   # nixpkgs-update: no auto update
+@@ -14,10 +14,10 @@ buildGo125Module rec {
+     owner = "gitlab-org";
+     repo = "container-registry";
+     inherit rev;
+-    hash = "sha256-PUyQRdDD+0YeHGqol5E7hg9rYZIWIV+APGdmJnlbwtg=";
++    hash = "sha256-0PApwoqo2VrDhVOB5dVLLOlJiO6Y7I3HH5IueN8uAH0=";
+   };
+ 
+-  vendorHash = "sha256-RH3x6Zc1S3U4iFxA7rAgYwm1f5lShlBmSvV0IAVo0c4=";
++  vendorHash = "sha256-hJ/LUeaQkybW1ZGbCyv7rcC0WpOw6aHF1l8x6yVsNLo=";
+ 
+   excludedPackages = [
+     "devvm/*"
