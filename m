@@ -1,17 +1,29 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esp-rust-bin: init at 1.99.0.0, flipperzero-tools: init at 0.15.0
-Date: Wed, 28 Oct 2026 14:58:14 +0000
-Message-ID: <580047.r5684762811@nixpkgs.nixlore.dev>
-In-Reply-To: <580047@nixpkgs.nixlore.dev>
-References: <580047@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 08:46:44 +0000
+Message-ID: <580047.rc4410293816@nixpkgs.nixlore.dev>
+In-Reply-To: <580047.patch.dd274f53ae36@nixpkgs.nixlore.dev>
+References: <580047@nixpkgs.nixlore.dev> <580047.patch.dd274f53ae36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580047#pullrequestreview-5684762811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580047#discussion_r4410293816
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fl/flipperzero-tools/package.nix b/pkgs/by-name/fl/flipperzero-tools/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "flipperzero-tools";
+> +  __structuredAttrs = true;
+> +  version = "0.15.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flipperzero-rs";
+> +    repo = "flipperzero";
 
-Add the packages that you intend to maintain as separate commits in this PR, as per the contribution guidelines
+```suggestion
+    repo = "flipperzero-rs";
+```
