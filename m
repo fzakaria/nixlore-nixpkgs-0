@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: fix forced system libraries
-Date: Thu, 29 Oct 2026 14:00:04 +0000
-Message-ID: <578922.merged.1793282404@nixpkgs.nixlore.dev>
-In-Reply-To: <578922@nixpkgs.nixlore.dev>
-References: <578922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rke2: fix import of airgap core image tarballs
+Date: Thu, 29 Oct 2026 15:34:43 +0000
+Message-ID: <578936.rc4414407700@nixpkgs.nixlore.dev>
+In-Reply-To: <578936.patch.b13fe0520b17@nixpkgs.nixlore.dev>
+References: <578936@nixpkgs.nixlore.dev> <578936.patch.b13fe0520b17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578922
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578936#discussion_r4414407700
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4538d991f68020df37d2dd9d9b01451b1b28b9a1.
+> diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
+> @@ -57,6 +57,17 @@ buildGoModule (finalAttrs: {
+> [...]
+> +    dontFixup = false;
+> +    fixupPhase = ''
+> +      runHook preFixup
+> +
+> +      patch --directory $out/github.com/rancher/wharfie -p1 < ${./find-image-follow-symlinks.patch}
+> +
+> +      runHook postFixup
+> +    '';
+
+Nitpick, but AFAIK if there's a pending upstream PR patches are usually `fetchpatch2`'d rather than being included as a file
