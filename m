@@ -1,211 +1,151 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixosTests.gpu-screen-recorder: init
-Date: Thu, 29 Oct 2026 00:51:19 +0000
-Message-ID: <580322.patch.820ce922055d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] gpu-screen-recorder: use upstream's NVENC patch on a private ffmpeg
+Date: Thu, 29 Oct 2026 00:51:20 +0000
+Message-ID: <580322.patch.2ed23967f26b@nixpkgs.nixlore.dev>
 In-Reply-To: <580322@nixpkgs.nixlore.dev>
 References: <580322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580322/commits/820ce922055d8fbbd97c61b9c2962c51c09e6671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580322/commits/2ed23967f26b23c77a8381155fe9b8497fa506a7
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream guesses the NVENC API ffmpeg needs from its version, assuming the
+newest nv-codec-headers. nixpkgs builds ffmpeg against 12.1, so gsr refuses
+NVENC on ffmpeg 9 with drivers below 610, even though ffmpeg would accept them.
+
+Build ffmpeg with the patch and headers upstream uses for its static builds.
+This negotiates the API at runtime, lowers the minimum driver to 470 and
+enables newer NVENC features. Defining GSR_FFMPEG_STATIC turns off gsr's check.
+
+Replace gitUpdater with update.sh, which also follows the ffmpeg and
+nv-codec-headers versions in upstream's wrap files.
+
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/gpu-screen-recorder.nix           | 72 +++++++++++++++++++
- .../gp/gpu-screen-recorder-gtk/package.nix    |  6 +-
- .../package.nix                               |  6 +-
- .../gp/gpu-screen-recorder-ui/package.nix     |  6 +-
- .../gp/gpu-screen-recorder/package.nix        |  6 +-
- 6 files changed, 93 insertions(+), 4 deletions(-)
- create mode 100644 nixos/tests/gpu-screen-recorder.nix
+ .../gp/gpu-screen-recorder/package.nix        | 33 ++++++++++++++---
+ pkgs/by-name/gp/gpu-screen-recorder/update.sh | 36 +++++++++++++++++++
+ 2 files changed, 65 insertions(+), 4 deletions(-)
+ create mode 100755 pkgs/by-name/gp/gpu-screen-recorder/update.sh
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2a8a0124cfad..b03195a646a7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -787,6 +787,7 @@ in
-   gotosocial = runTest ./web-apps/gotosocial.nix;
-   goupile = runTest ./web-apps/goupile;
-   gpauth-tls = runTest ./gpauth-tls.nix;
-+  gpu-screen-recorder = runTest ./gpu-screen-recorder.nix;
-   grafana = import ./grafana {
-     inherit runTest;
-   };
-diff --git a/nixos/tests/gpu-screen-recorder.nix b/nixos/tests/gpu-screen-recorder.nix
-new file mode 100644
-index 000000000000..ad61579593dd
---- /dev/null
-+++ b/nixos/tests/gpu-screen-recorder.nix
-@@ -0,0 +1,72 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "gpu-screen-recorder";
-+  meta.maintainers = with lib.maintainers; [ keenanweaver ];
-+
-+  enableOCR = true;
-+
-+  nodes.machine = {
-+    imports = [
-+      ./common/user-account.nix
-+      ./common/x11.nix
-+    ];
-+
-+    test-support.displayManager.auto.user = "alice";
-+
-+    programs.gpu-screen-recorder = {
-+      ui.enable = true;
-+      gtk.enable = true;
-+    };
-+
-+    services.pipewire = {
-+      enable = true;
-+      pulse.enable = true;
-+    };
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      user = nodes.machine.users.users.alice;
-+      asUser =
-+        cmd: "su - ${user.name} -c 'DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/${toString user.uid} ${cmd}'";
-+    in
-+    ''
-+      machine.wait_for_x()
-+
-+      with subtest("setcap wrappers"):
-+          machine.succeed("${lib.getExe' pkgs.libcap "getcap"} /run/wrappers/bin/gsr-kms-server | grep -q cap_sys_admin")
-+          machine.succeed("${lib.getExe' pkgs.libcap "getcap"} /run/wrappers/bin/gsr-global-hotkeys | grep -q cap_setuid")
-+
-+      with subtest("gsr-global-hotkeys gets root through its wrapper"):
-+          machine.fail("${asUser ''${lib.getExe' pkgs.gpu-screen-recorder-ui "gsr-global-hotkeys"} --set-led \"Scroll Lock\" on''}")
-+          machine.fail("grep -q 1 /sys/class/leds/*::scrolllock/brightness")
-+          machine.succeed("${asUser ''gsr-global-hotkeys --set-led \"Scroll Lock\" on''}")
-+          machine.succeed("grep -q 1 /sys/class/leds/*::scrolllock/brightness")
-+
-+      with subtest("user service"):
-+          machine.succeed("grep -q '^ExecStart=/nix/store/.*/bin/gpu-screen-recorder ' /etc/systemd/user/gpu-screen-recorder.service")
-+
-+      with subtest("frontends are installed"):
-+          machine.succeed("${asUser "command -v gpu-screen-recorder gpu-screen-recorder-gtk gsr-ui gsr-notify gsr-ui-cli"}")
-+
-+      with subtest("audio devices and applications are listed"):
-+          machine.wait_for_unit("pipewire-pulse.socket", "${user.name}")
-+          machine.succeed("${asUser "gpu-screen-recorder --list-audio-devices"} | grep -q '^default_output|'")
-+          machine.succeed("${asUser "gpu-screen-recorder --list-application-audio"}")
-+
-+      with subtest("dlopened libraries resolve through RUNPATH"):
-+          machine.succeed("(${asUser "LD_DEBUG=libs gpu-screen-recorder --info 2>&1"} || true) | grep -q 'calling init: ${pkgs.libglvnd}/lib/libEGL.so.1'")
-+          machine.succeed("(${asUser "LD_DEBUG=libs gsr-notify --text test --timeout 1 2>&1"} || true) | grep -q 'calling init: ${pkgs.libglvnd}/lib/libGL'")
-+
-+      with subtest("notification renders"):
-+          machine.execute("${asUser ''gsr-notify --text \"Recording has started\" --timeout 60 >/dev/null 2>&1 &''}")
-+          machine.wait_for_text("Recording has started")
-+
-+      with subtest("GTK frontend starts and runs gpu-screen-recorder"):
-+          machine.execute("${asUser "gpu-screen-recorder-gtk >/dev/null 2>&1 &"}")
-+          machine.wait_for_text("Failed to get OpenGL information")
-+
-+      # Actual recording is not tested, gsr refuses to run on llvmpipe
-+    '';
-+}
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-index 606376bc4789..8246da746943 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-@@ -16,6 +16,7 @@
-   makeWrapper,
-   meson,
-   ninja,
-+  nixosTests,
-   pkg-config,
-   wayland,
-   wrapGAppsHook3,
-@@ -72,7 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
-     addDriverRunpath $out/bin/.gpu-screen-recorder-gtk-wrapped
-   '';
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    tests.nixos = nixosTests.gpu-screen-recorder;
-+    updateScript = gitUpdater { };
-+  };
- 
-   meta = {
-     description = "GTK frontend for gpu-screen-recorder";
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-index 2d54343f2dbd..8fbc6740a933 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-@@ -13,6 +13,7 @@
-   makeWrapper,
-   meson,
-   ninja,
-+  nixosTests,
-   pango,
-   pkg-config,
-   wayland,
-@@ -63,7 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
-     patchelf --add-rpath ${lib.makeLibraryPath [ libglvnd ]} $out/bin/.gsr-notify-wrapped
-   '';
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    tests.nixos = nixosTests.gpu-screen-recorder;
-+    updateScript = gitUpdater { };
-+  };
- 
-   meta = {
-     description = "Notification in the style of ShadowPlay";
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-index f8fefa37abc8..fda6469a8d19 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-@@ -25,6 +25,7 @@
-   makeWrapper,
-   meson,
-   ninja,
-+  nixosTests,
-   pango,
-   pkg-config,
-   wayland,
-@@ -103,7 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
-     patchelf --add-rpath ${lib.makeLibraryPath [ libglvnd ]} $out/bin/.gsr-ui-wrapped
-   '';
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    tests.nixos = nixosTests.gpu-screen-recorder;
-+    updateScript = gitUpdater { };
-+  };
- 
-   meta = {
-     description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
 diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index 37cc564c99a7..26853ea6fb64 100644
+index 26853ea6fb64..019172488ff6 100644
 --- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
 +++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -19,6 +19,7 @@
-   makeWrapper,
+@@ -3,9 +3,9 @@
+   stdenv,
+   addDriverRunpath,
+   dbus,
++  fetchFromGitHub,
+   fetchgit,
+-  ffmpeg,
+-  gitUpdater,
++  ffmpeg_9,
+   libdrm,
+   libglvnd,
+   libjpeg_turbo,
+@@ -20,6 +20,7 @@
    meson,
    ninja,
-+  nixosTests,
+   nixosTests,
++  nv-codec-headers-13,
    pipewire,
    pkg-config,
    versionCheckHook,
-@@ -104,7 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
-     addDriverRunpath $out/bin/.wrapped/gpu-screen-recorder
+@@ -57,10 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-scanner
+   ];
+   buildInputs = [
++    finalAttrs.passthru.ffmpeg
+     libxcomposite
+     libpulseaudio
+     dbus
+-    ffmpeg
+     pipewire
+     wayland
+     vulkan-headers
+@@ -72,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libxfixes
+   ];
+ 
++  # Turns off the driver check, the patched ffmpeg negotiates the NVENC API at runtime
++  env.NIX_CFLAGS_COMPILE = "-DGSR_FFMPEG_STATIC";
++
+   mesonBuildType = "release";
+   mesonFlags = [
+     # Install the upstream systemd unit
+@@ -106,8 +110,29 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    tests.nixos = nixosTests.gpu-screen-recorder;
-+    updateScript = gitUpdater { };
-+  };
+   passthru = {
++    # Upstream's NVENC patch expects the versions in subprojects/{ffmpeg,nv-codec-headers}.wrap
++    nv-codec-headers = nv-codec-headers-13.overrideAttrs (
++      final: _: {
++        version = "13.0.19.0";
++        src = fetchFromGitHub {
++          owner = "FFmpeg";
++          repo = "nv-codec-headers";
++          tag = "n${final.version}";
++          hash = "sha256-nDlRBedssEiQ7WGtswFxER531jAcAmd1YA6a+pZc5gY=";
++        };
++      }
++    );
++    ffmpeg =
++      (ffmpeg_9.override {
++        nv-codec-headers-12 = finalAttrs.passthru.nv-codec-headers;
++      }).overrideAttrs
++        (old: {
++          patches = (old.patches or [ ]) ++ [
++            "${finalAttrs.src}/subprojects/packagefiles/ffmpeg-nvenc-runtime-api-version.patch"
++          ];
++        });
+     tests.nixos = nixosTests.gpu-screen-recorder;
+-    updateScript = gitUpdater { };
++    updateScript = ./update.sh;
+   };
  
    meta = {
-     description = "Screen recorder that has minimal impact on system performance by recording a window using the GPU only";
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder/update.sh b/pkgs/by-name/gp/gpu-screen-recorder/update.sh
+new file mode 100755
+index 000000000000..57364c1750f9
+--- /dev/null
++++ b/pkgs/by-name/gp/gpu-screen-recorder/update.sh
+@@ -0,0 +1,36 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts gnused nix
++
++set -euo pipefail
++
++attr=$UPDATE_NIX_ATTR_PATH
++
++latest=$(list-git-tags --url=https://repo.dec05eba.com/gpu-screen-recorder | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
++update-source-version "$attr" "$latest"
++
++src=$(nix-build --no-out-link -A "$attr.src")
++file=$(nix-instantiate --eval -A "$attr.meta.position" | sed -E 's/^"(.*):[0-9]+"$/\1/')
++
++pinned=$(nix-instantiate --eval -A "$attr.ffmpeg.version" | sed -E 's/^"([0-9]+).*/\1/')
++wanted=$(sed -nE 's/^directory = ffmpeg-([0-9]+).*/\1/p' "$src/subprojects/ffmpeg.wrap")
++if [ -z "$wanted" ]; then
++  echo "$attr: could not read the ffmpeg version from upstream" >&2
++  exit 1
++fi
++if [ "$pinned" != "$wanted" ]; then
++  if ! nix-instantiate --eval -A "ffmpeg_$wanted.version" >/dev/null 2>&1; then
++    echo "$attr: upstream uses ffmpeg $wanted, but ffmpeg_$wanted is not in nixpkgs" >&2
++    exit 1
++  fi
++  sed -i "s/\bffmpeg_$pinned\b/ffmpeg_$wanted/g" "$file"
++fi
++
++pinned=$(nix-instantiate --eval -A "$attr.nv-codec-headers.version" | tr -d '"')
++wanted=$(sed -n 's/^directory = nv-codec-headers-n//p' "$src/subprojects/nv-codec-headers.wrap")
++if [ -z "$wanted" ]; then
++  echo "$attr: could not read the nv-codec-headers version from upstream" >&2
++  exit 1
++fi
++if [ "$pinned" != "$wanted" ]; then
++  update-source-version "$attr.nv-codec-headers" "$wanted" --file="$file"
++fi
