@@ -1,30 +1,17 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esp-rust-bin: init at 1.99.0.0, flipperzero-tools: init at 0.15.0
-Date: Thu, 29 Oct 2026 08:50:34 +0000
-Message-ID: <580047.rc4410324795@nixpkgs.nixlore.dev>
-In-Reply-To: <580047.patch.dd274f53ae36@nixpkgs.nixlore.dev>
-References: <580047@nixpkgs.nixlore.dev> <580047.patch.dd274f53ae36@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 08:56:59 +0000
+Message-ID: <580047.r5694995471@nixpkgs.nixlore.dev>
+In-Reply-To: <580047@nixpkgs.nixlore.dev>
+References: <580047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580047#discussion_r4410324795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580047#pullrequestreview-5694995471
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/esp-rust-bin/package.nix b/pkgs/by-name/es/esp-rust-bin/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +      work with the regular rustc.
-> +    '';
-> +    homepage = "https://github.com/esp-rs/rust-build";
-> +    changelog = "https://github.com/esp-rs/rust-build/releases/tag/v${version}";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
+Changes requested.
 
-The repo only advertises an MIT license.
-```suggestion
-    license = lib.licenses.mit;
-```
+The PR should be renamed to "esp-rust-bin: init at 1.99.0.0, flipperzero-tools: init at 0.15.0"
