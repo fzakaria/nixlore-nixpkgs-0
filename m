@@ -1,15 +1,17 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.31.6 -> 1.32.0
-Date: Thu, 29 Oct 2026 03:20:22 +0000
-Message-ID: <580025.c6486963326@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 03:20:40 +0000
+Message-ID: <580025.r5692459598@nixpkgs.nixlore.dev>
 In-Reply-To: <580025@nixpkgs.nixlore.dev>
 References: <580025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580025#issuecomment-6486963326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580025#pullrequestreview-5692459598
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
