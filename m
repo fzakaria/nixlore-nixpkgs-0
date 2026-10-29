@@ -1,31 +1,37 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh: `whence -S` resolve `/run/current-system` as a symlink to `/nix`
-Date: Thu, 29 Oct 2026 18:14:44 +0000
-Message-ID: <580497.c6504745386@nixpkgs.nixlore.dev>
-In-Reply-To: <580497@nixpkgs.nixlore.dev>
-References: <580497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.msgpack: 1.2.1 -> 1.2.4
+Date: Thu, 29 Oct 2026 20:16:28 +0000
+Message-ID: <580500.c6507330583@nixpkgs.nixlore.dev>
+In-Reply-To: <580500@nixpkgs.nixlore.dev>
+References: <580500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580497#issuecomment-6504745386
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580500#issuecomment-6507330583
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can repro in a CachyOS vm, not a NixOS bug.
+## :x: `nixpkgs-review` result
 
-```sh
-sudo mkdir -p /test/random/test/bin
-sudo mkdir -p /random/current-system
-sudo touch /test/random/test/bin/aexe
-sudo chmod +x /test/random/test/bin/aexe
-sudo ln -s /test/random/test /random/current-system/
-PATH=/random/current-system/test/bin:$PATH
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-> whence -S aexe
-/random/current-system/test/bin/aexe -> /test/random/test
+Command: `nixpkgs-review pr 580500 -p borgbackup`
+Commit: [`1e23328d93813d6335dccef7cb930bb2ef078cd9`](https://github.com/NixOS/nixpkgs/commit/1e23328d93813d6335dccef7cb930bb2ef078cd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e23328d93813d6335dccef7cb930bb2ef078cd9..pull/580500/head))
+Merge: [`9188fea89af5718f1060bddada93b8b06956acb6`](https://github.com/NixOS/nixpkgs/commit/9188fea89af5718f1060bddada93b8b06956acb6)
 
-> whence -s aexe
-/random/current-systen/test/bin/aexe -> /test/random/test/bin/aexe
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40901335055/attempts/1
 
-```
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- borgbackup
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- borgbackup
