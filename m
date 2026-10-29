@@ -1,51 +1,45 @@
-From: "bomba5" <bomba5@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl: downloads with `curlOpts = "--data ..."` fail with curl 8.23.0 ("HTTP upload cannot be resumed")
-Date: Thu, 29 Oct 2026 09:22:35 +0000
-Message-ID: <580434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql.withPackages: only wrap postgres when extensions need it
+Date: Thu, 29 Oct 2026 09:28:48 +0000
+Message-ID: <580435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580434
-X-GitHub-Login: bomba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580435
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+`postgresql.withPackages` (and so `withJIT`/`withoutJIT`, which the NixOS module uses by default) always added `makeBinaryWrapper` and ran `wrapProgram` on `bin/postgres`, although only `plperl`, `plpython3`, `pltcl` and `plr` set `wrapperArgs`. Every other environment compiled a flag-less C wrapper for nothing.
 
-Since curl 8.23.0 reached `release-26.05` (backport #574255), any `fetchurl` that passes POST data through `curlOpts` fails. The fetchurl builder always adds `--continue-at -` (and `-C -` on the download call), and curl 8.23.0 rejects a resume together with `--data`:
-```
-trying https://www.segger.com/downloads/jlink/JLink_Linux_V874_x86_64.tgz
-curl: (43) HTTP upload cannot be resumed
-error checking the existence of https://tarballs.nixos.org//sha256-7Ny7G0DXhYTf6MYLmEUT7meYPNMrGLPDdvrVuYyETWA=:
-error: cannot download JLink_Linux_V874_x86_64.tgz from any mirror
-```
-`segger-jlink` is one affected package (`curlOpts = "--data accept_license_agreement=accepted"`); it fails whenever its source tarball is not already in the store.
+Now both are conditional on there being wrapper args. Otherwise the environment is a pure symlink `buildEnv`, which also means it can be assembled on any build platform. `postgres` still finds the environment's extensions because `relative-to-symlinks` makes it resolve its share/lib dirs relative to the symlink location, not the realpath. The wrapper was added for `PYTHONPATH` (b6773ad79eb3) and nothing else relies on it.
 
-### Steps to reproduce
+Evaluated locally: `withPackages (ps: [ ps.pgvector ])` and `withoutJIT` have no wrapper in `nativeBuildInputs`; `withPackages (ps: [ ps.plpython3 ])` still does.
 
-On `nixos-26.05` (08d3a97):
-```
-NIXPKGS_ALLOW_UNFREE=1 nix-build '<nixpkgs>' -A segger-jlink.src --arg config '{ segger-jlink.acceptLicense = true; }'
-```
-Minimal, curl only:
-```
-curl --continue-at - --data a=b -o out https://httpbin.org/post   # curl 8.23.0: exit 43; curl 8.22.0: exit 0
-```
-### Expected behaviour
+## Things done
 
-The source downloads as it did with curl 8.22.0.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
 
-### Notes
+On x86_64-linux (merge with master), the `postgresql_18` NixOS tests `postgresql`, `postgresql-backup-all`, `postgresql-clauses` and `postgresql-wal-receiver` pass, as do `postgresql18Packages.pgvector`, `plpython3.tests.extension` and `postgis.tests.extension`: https://github.com/caniko/nixpkgs-review-gha/actions/runs/41020240400
 
-- `pkgs/build-support/fetchurl/builder.sh` and `segger-jlink/package.nix` are unchanged between the two revisions; only curl moved (8.22.0 -> 8.23.0).
-- master is still on curl 8.22.0, but staging and staging-next carry 8.23.0, so master will hit this next.
-- Possible fixes: drop `--continue-at -` / `-C -` in the builder when `curlOpts` carries `--data`/`-d`, or let a fetcher opt out of resuming.
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
-### Metadata
-
-- nixpkgs: release-26.05 / nixos-26.05 08d3a97
-- curl: 8.23.0
-- system: x86_64-linux
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580434
+GitHub: https://github.com/NixOS/nixpkgs/pull/580435
+base-commit: 42644200ecce03a1e92c1d27e79b19de269fbfed
