@@ -1,64 +1,46 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gopass before 1.17.0 Path Traversal via fs Storage Prune and IsDir
-Date: Thu, 29 Oct 2026 14:21:40 +0000
-Message-ID: <580526@nixpkgs.nixlore.dev>
+Subject: Gearboy advisory / Gearsystem body: Unauthenticated network exposure of MCP HTTP tools
+Date: Thu, 29 Oct 2026 14:21:46 +0000
+Message-ID: <580527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580527
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3209)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3210)
 
-## [CVE-2026-118756](https://tracker.security.nixos.org/suggestions/by-id/62601) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118756))
+## [CVE-2026-61542](https://tracker.security.nixos.org/suggestions/by-id/62811) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-61542))
 
-**6.7 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): Low (L)
 
-**gopass before 1.17.0 Path Traversal via fs Storage Prune and IsDir**
-gopass before 1.17.0 contains a path traversal vulnerability in the filesystem storage backend that allows attackers to delete directories outside the password store via ../ entry names in Prune and IsDir. Collaborators with write access to a shared git-synced store can introduce crafted entries, causing a victim's recursive gopass rm -r to delete arbitrary directory trees.
+**Gearboy advisory / Gearsystem body: Unauthenticated network exposure of MCP HTTP tools**
+Gearboy is a Game Boy, Game Boy Color, and Super Game Boy emulator and debugger with an embedded MCP server. Gearsystem, the affected component, has an optional `--mcp-http` mode that accepts unauthenticated MCP requests from any reachable network peer despite localhost-only documentation and logging. In the described `platforms/shared/desktop/mcp/mcp_transport.h` transport, the socket binds `INADDR_ANY`, normally on port 7777, and POST requests to `/mcp` reach dispatch without `Authorization`, `Host`, or `Origin` checks. Responses and OPTIONS advertise `Access-Control-Allow-Origin: *`. A peer can initialize an MCP session and invoke exposed emulator/debugging operations; even a garbage bearer token does not block dispatch, while a loopback-bind negative control prevents network access. The reported impact is bounded to the emulator process, debugging state, and local files accepted as media, rather than demonstrated host code execution. Gearboy 3.8.7 contains a patch.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-rw43-4vhf-hcvj)](https://github.com/gopasspw/gopass/security/advisories/GHSA-rw43-4vhf-hcvj) (`vendor-advisory`)
-- https://github.com/gopasspw/gopass/commit/4f76ed537d8293ab88959a31a932dd9b3112a0a2 (`patch`)
-- [gopass v1.17.0 Release Notes](https://github.com/gopasspw/gopass/releases/tag/v1.17.0) (`release-notes`)
-- https://github.com/gopasspw/gopass/blob/v1.16.1/internal/backend/storage/fs/store.go#L207-L226 (`technical-description`)
-- [VulnCheck Advisory: gopass before 1.17.0 Path Traversal via fs Storage Prune and IsDir](https://www.vulncheck.com/advisories/gopass-before-1.17.0-path-traversal-via-fs-storage-prune-and-isdir) (`third-party-advisory`)
+- [https://github.com/drhelius/Gearboy/security/advisories/GHSA-fmvx-487g-mrww](https://github.com/drhelius/Gearboy/security/advisories/GHSA-fmvx-487g-mrww) (`x_refsource_CONFIRM`)
+- [https://github.com/drhelius/Gearboy/commit/e2ead98e2fac41e9df5a499e9e421c6a0e73f1bc](https://github.com/drhelius/Gearboy/commit/e2ead98e2fac41e9df5a499e9e421c6a0e73f1bc) (`x_refsource_MISC`)
+- [https://github.com/drhelius/Gearboy/releases/tag/3.8.7](https://github.com/drhelius/Gearboy/releases/tag/3.8.7) (`x_refsource_MISC`)
 
 ### Additional comment
 ```
@@ -66,13 +48,13 @@ Needs something for stable
 ```
 ## Affected packages
 
-- `gopass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gopass+in%3Atitle+-%3E+in%3Atitle))
-  - 1.17.4@master
-  - 1.16.1@release-26.05
+- `gearboy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gearboy+in%3Atitle+-%3E+in%3Atitle))
+  - 3.8.18@master
+  - 3.8.6@release-26.05
 
 ## Affected package maintainers
 
-@rvolosatovs, @yzx9, @sikmir
+@nekowinston
 
 # Next steps
 
@@ -80,4 +62,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580526
+GitHub: https://github.com/NixOS/nixpkgs/issues/580527
