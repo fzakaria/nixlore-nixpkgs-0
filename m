@@ -1,15 +1,15 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afew: fix build
-Date: Wed, 28 Oct 2026 22:41:36 +0000
-Message-ID: <578744.c6482561035@nixpkgs.nixlore.dev>
-In-Reply-To: <578744@nixpkgs.nixlore.dev>
-References: <578744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: disable more tests
+Date: Thu, 29 Oct 2026 01:45:51 +0000
+Message-ID: <578792.c6485592831@nixpkgs.nixlore.dev>
+In-Reply-To: <578792@nixpkgs.nixlore.dev>
+References: <578792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578744#issuecomment-6482561035
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578792#issuecomment-6485592831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Done!, split into two commits and added the comment.
+sigh ... I would guess we need to disable more tests
