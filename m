@@ -1,35 +1,55 @@
-From: "bernelius" <bob@bernelius.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add bernelius
-Date: Thu, 29 Oct 2026 12:32:07 +0000
-Message-ID: <580492.patch.5317bfc48be3@nixpkgs.nixlore.dev>
-In-Reply-To: <580492@nixpkgs.nixlore.dev>
-References: <580492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yggdrasil: 0.5.14 -> 0.5.15
+Date: Thu, 29 Oct 2026 12:36:23 +0000
+Message-ID: <580493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580492/commits/5317bfc48be343a36749cb8e03baa5bc762b7f44
-X-GitHub-Login: bernelius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580493
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Update Yggdrasil from 0.5.14 to 0.5.15, incorporating the update from #578426.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1cf84e92dcf8..bdafdc6ce015 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3713,6 +3713,12 @@
-     githubId = 410028;
-     name = "Tobias Bergkvist";
-   };
-+  bernelius = {
-+    name = "Bob Hegdal";
-+    matrix = "@bernelius:matrix.org";
-+    github = "bernelius";
-+    githubId = 54585616;
-+  };
-   berquist = {
-     name = "Eric Berquist";
-     email = "eric.berquist@gmail.com";
+Release notes: https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.15
+
+Skip `TestCurrentUserid` and `TestCommonUsername` on Darwin. These tests require root but call `user.Current()` before checking whether to skip. Sandboxed Darwin build UIDs may have no corresponding account entry, so the lookup fails before reaching the intended skip. Darwin execution remains unverified due to lack of local apple devices, will see if it passes the CI.
+
+Codex (gpt-sol-6.1) assisted with the change, this description, and verification commands. The commit includes an `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580493
+base-commit: ceb48b970d5e3c98492ae6386187600c43ff2014
