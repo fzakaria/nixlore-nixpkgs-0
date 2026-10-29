@@ -1,33 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.wmaurer.change-case: 1.0.0 -> 2.1.1
-Date: Thu, 29 Oct 2026 10:04:38 +0000
-Message-ID: <580445.patch.50f3fd6cf2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <580445@nixpkgs.nixlore.dev>
-References: <580445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: bundle new roslyn-lanugage-server
+Date: Thu, 29 Oct 2026 10:06:43 +0000
+Message-ID: <580439.c6493784133@nixpkgs.nixlore.dev>
+In-Reply-To: <580439@nixpkgs.nixlore.dev>
+References: <580439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580445/commits/50f3fd6cf2ce81f66e4dd522421230ba7c70140e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580439#issuecomment-6493784133
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 08b8f7d47e7f..103b0cf1a7e8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5437,8 +5437,8 @@ let
-         mktplcRef = {
-           name = "change-case";
-           publisher = "wmaurer";
--          version = "1.0.0";
--          hash = "sha256-tN/jlG2PzuiCeERpgQvdqDoa3UgrUaM7fKHv6KFqujc=";
-+          version = "2.1.1";
-+          hash = "sha256-OzdBIR3bchZWMXrNJfhaNhVgoTzpTPZT2HV6Jjyn1m0=";
-         };
-         meta = {
-           description = "VSCode extension for quickly changing the case (camelCase, CONSTANT_CASE, snake_case, etc) of the current selection or current word";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 580439`
+Commit: [`390f47c4c41c312fb69c65c5eec270bada1f074c`](https://github.com/NixOS/nixpkgs/commit/390f47c4c41c312fb69c65c5eec270bada1f074c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/390f47c4c41c312fb69c65c5eec270bada1f074c..pull/580439/head))
+Merge: [`e3c0dcb11014351b86d1750458b0f43e2c5c6ab2`](https://github.com/NixOS/nixpkgs/commit/e3c0dcb11014351b86d1750458b0f43e2c5c6ab2)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/40853654957/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- roslyn-ls
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- roslyn-ls
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- roslyn-ls
