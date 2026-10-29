@@ -1,45 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.114.0 -> 1.126.0
-Date: Thu, 29 Oct 2026 03:18:29 +0000
-Message-ID: <580346.c6486937001@nixpkgs.nixlore.dev>
-In-Reply-To: <580346@nixpkgs.nixlore.dev>
-References: <580346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wtwitch: switch upstream to codeberg
+Date: Thu, 29 Oct 2026 03:19:21 +0000
+Message-ID: <580363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580346#issuecomment-6486937001
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580363
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Part of https://github.com/NixOS/nixpkgs/issues/579930
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 580346`
-Commit: [`f2f3fff3f850b40a5eb2061fd95a53fe8293517b`](https://github.com/NixOS/nixpkgs/commit/f2f3fff3f850b40a5eb2061fd95a53fe8293517b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2f3fff3f850b40a5eb2061fd95a53fe8293517b..pull/580346/head))
-Merge: [`518bd9aa284342f17f904bd032de8d649fa02ac6`](https://github.com/NixOS/nixpkgs/commit/518bd9aa284342f17f904bd032de8d649fa02ac6)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/40810065988/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- glab
-- glab-tui
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- glab
-- glab-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- glab
-- glab-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/580363
+base-commit: bc81305be8b95b08d9b31e49f51235da538e993a
