@@ -1,15 +1,21 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rke2: fix import of airgap core image tarballs
-Date: Thu, 29 Oct 2026 18:32:48 +0000
-Message-ID: <578936.merged.1793298768@nixpkgs.nixlore.dev>
-In-Reply-To: <578936@nixpkgs.nixlore.dev>
-References: <578936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-{desktop,unwrapped}: 4.12.7 -> 4.12.8
+Date: Thu, 29 Oct 2026 19:31:15 +0000
+Message-ID: <578827.r5703805798@nixpkgs.nixlore.dev>
+In-Reply-To: <578827@nixpkgs.nixlore.dev>
+References: <578827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578936
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578827#pullrequestreview-5703805798
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dae28bb932801a6a114dfbc7ee0e3d72a2126ef5.
+Approved.
+
+Simple version bump that seemingly builds, is marked as tested by the author and has three approvals. Looks good :)
+
+Thanks!
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
