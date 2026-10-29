@@ -1,89 +1,41 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk,-notification,-ui}: modernize
-Date: Thu, 29 Oct 2026 12:10:03 +0000
-Message-ID: <580322.c6496269792@nixpkgs.nixlore.dev>
-In-Reply-To: <580322@nixpkgs.nixlore.dev>
-References: <580322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyppeteer-ng: reduce test dependencies
+Date: Thu, 29 Oct 2026 12:52:21 +0000
+Message-ID: <580312.c6497186256@nixpkgs.nixlore.dev>
+In-Reply-To: <580312@nixpkgs.nixlore.dev>
+References: <580312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580322#issuecomment-6496269792
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580312#issuecomment-6497186256
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-Command: `nixpkgs-review pr 580322 --tests`
-Commit: `88eb36ca50ee0bc19f76d8c0516bb7210815dee6`
+Command: `nixpkgs-review pr 580312`
+Commit: [`3f2ed6e2f33b76399e0428fe92ff8304cccb96cf`](https://github.com/NixOS/nixpkgs/commit/3f2ed6e2f33b76399e0428fe92ff8304cccb96cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f2ed6e2f33b76399e0428fe92ff8304cccb96cf..pull/580312/head))
+Merge: [`f17442a59f647000bed4487a50f0430fa60e15f3`](https://github.com/NixOS/nixpkgs/commit/f17442a59f647000bed4487a50f0430fa60e15f3)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40876509054/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 2 packages marked as broken and skipped:
+  :white_check_mark: 3 packages built:
 
-- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
-- nixos-install-tools.tests.nixos-tests.switchToByAttr
+- python314Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng
+- changedetection-io
 
-  ⏩ 45 packages blacklisted:
+---
+### `aarch64-linux`
 
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.bcache
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
-- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
-- nixos-install-tools.tests.nixos-tests.bcachefsSimple
-- nixos-install-tools.tests.nixos-tests.bcachefsMulti
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
-- nixos-install-tools.tests.nixos-tests.btrfsSubvols
-- nixos-install-tools.tests.nixos-tests.btrfsSimple
-- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
-- nixos-install-tools.tests.nixos-tests.clevisBcachefs
-- nixos-install-tools.tests.nixos-tests.clevisLuks
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
-- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfs
-- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
-- nixos-install-tools.tests.nixos-tests.luksroot
-- nixos-install-tools.tests.nixos-tests.luksroot-format1
-- nixos-install-tools.tests.nixos-tests.luksroot-format2
-- nixos-install-tools.tests.nixos-tests.lvm
-- nixos-install-tools.tests.nixos-tests.separateBoot
-- nixos-install-tools.tests.nixos-tests.separateBootFat
-- nixos-install-tools.tests.nixos-tests.simple
-- nixos-install-tools.tests.nixos-tests.separateBootZfs
-- nixos-install-tools.tests.nixos-tests.simpleLabels
-- nixos-install-tools.tests.nixos-tests.simpleProvided
-- nixos-install-tools.tests.nixos-tests.simpleSpecialised
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.switchToFlake
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-- nixos-install-tools.tests.nixos-tests.swraid
-- nixos-install-tools.tests.nixos-tests.zfsroot
-- tests.nixos-functions.nixos-test
+  :white_check_mark: 3 packages built:
 
-  ✅ 1 test built:
-
-- gpu-screen-recorder.tests.nixos (gpu-screen-recorder-ui.tests.nixos, gpu-screen-recorder-gtk.tests.nixos)
-
-  ✅ 6 packages built:
-
-- caelestia-cli
-- gpu-screen-recorder-ui
-- gpu-screen-recorder-notification
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- caelestia-shell
+- python313Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng
+- changedetection-io
