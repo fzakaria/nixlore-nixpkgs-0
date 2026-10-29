@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.3.1 -> 2.3.2
-Date: Thu, 29 Oct 2026 20:57:33 +0000
-Message-ID: <578529.merged.1793307453@nixpkgs.nixlore.dev>
-In-Reply-To: <578529@nixpkgs.nixlore.dev>
-References: <578529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: parameterise sql setup script
+Date: Thu, 29 Oct 2026 21:12:48 +0000
+Message-ID: <578260.r5705037065@nixpkgs.nixlore.dev>
+In-Reply-To: <578260@nixpkgs.nixlore.dev>
+References: <578260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578529
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578260#pullrequestreview-5705037065
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69b53022281b47d06d8907b4f0327229ec222114.
+Approved.
+
+I don't have strong opinions on this tbh. It's not particularly elegant, but I can see the use case.
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
