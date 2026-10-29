@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: enable structuredAttrs
-Date: Thu, 29 Oct 2026 15:59:51 +0000
-Message-ID: <578418.merged.1793289591@nixpkgs.nixlore.dev>
-In-Reply-To: <578418@nixpkgs.nixlore.dev>
-References: <578418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] twenty: init at 2.65.0
+Date: Thu, 29 Oct 2026 16:00:20 +0000
+Message-ID: <578427.c6501728883@nixpkgs.nixlore.dev>
+In-Reply-To: <578427@nixpkgs.nixlore.dev>
+References: <578427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578418
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578427#issuecomment-6501728883
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87996c5bd0e782e44f804a1989705250184bd317.
+@irgolic that's great to hear! twenty is a pretty fast moving project (they've done like 5 releases in the time I've been working on packaging it, and a few of them have required changes to the package recipe). For example, the v2.53.1 (which came out yesterday) [dropped NodeJS 24 support](https://github.com/twentyhq/twenty/commit/00117f64ef1a825bd819c34ce438fe762ccded8b).
+
+Help in the form of testing and maintaining would be very appreciated =)
