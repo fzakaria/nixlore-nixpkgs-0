@@ -1,34 +1,49 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dnspython: relax uv_build dependency
+Subject: [PATCH 0/1] html-tidy: Change homepage url to a subdomain supporting https
 Date: Thu, 29 Oct 2026 15:11:57 +0000
-Message-ID: <580551.patch.904d6509f33e@nixpkgs.nixlore.dev>
-In-Reply-To: <580551@nixpkgs.nixlore.dev>
-References: <580551@nixpkgs.nixlore.dev>
+Message-ID: <580552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580551/commits/904d6509f33eb000ec6afb419d2ead4468ee9140
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580552
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dnspython/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index 9eece529b0a5..a14fa6fc7f25 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-     "test_misc_good_WKS_text"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.9.21,<0.13.0' "uv_build"
-+  '';
-+
-   # disable network on all builds (including darwin)
-   # see https://github.com/NixOS/nixpkgs/issues/356803
-   preCheck = ''
+I've updated the homepage URL from http://html-tidy.org to https://www.html-tidy.org. This should significantly reduce the risk of a MitM attack on anyone following the homepage URL.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580552
+base-commit: 457b604e16880455208219ef3843a3955db28b56
