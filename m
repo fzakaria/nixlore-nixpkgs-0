@@ -1,62 +1,81 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3: patch bundled pip
-Date: Thu, 29 Oct 2026 23:24:45 +0000
-Message-ID: <580722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.certifi: Add more fallback paths
+Date: Thu, 29 Oct 2026 23:24:46 +0000
+Message-ID: <580722.patch.5576602e918d@nixpkgs.nixlore.dev>
+In-Reply-To: <580722@nixpkgs.nixlore.dev>
+References: <580722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580722/commits/5576602e918d61368af84110686deebd866c8ccb
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- certifi: Add more fallback paths
-- python3: Patch pip bundled by ensurepip to use system ca cert store
-
-Note we cannot replace cacert.pem in the wheel with our own, since cacert depends on python to build.
-
-Tested with
-```bash
-python -m venv .vtest
-. .vtest/bin/activate
-pip install numpy
-```
-I only tested with #580719 since I am unable to rebuild it without on my setup.
-
-Alternative to and in part inspired by #576524
-Related to #576542
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+NIX_SSL_CERT_FILE is not always set, add more fallbacks in this case
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580722
-base-commit: bc4166fd4a4852bd7d86127f4940eabb3f82d67d
+ .../python-modules/certifi/env.patch          | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certifi/env.patch b/pkgs/development/python-modules/certifi/env.patch
+index 2577cba63c72..25ce632be9c6 100644
+--- a/pkgs/development/python-modules/certifi/env.patch
++++ b/pkgs/development/python-modules/certifi/env.patch
+@@ -10,17 +10,24 @@ index 1c9661c..d904382 100644
+  import sys
+  import atexit
+  
+-@@ -11,12 +12,21 @@ def exit_cacert_ctx() -> None:
++@@ -11,12 +12,28 @@ def exit_cacert_ctx() -> None:
+      _CACERT_CTX.__exit__(None, None, None)  # type: ignore[union-attr]
+  
+  
+ +def get_cacert_path_from_environ():
+-+    path = os.environ.get("NIX_SSL_CERT_FILE", None)
+++    paths = [
+++        os.environ.get("NIX_SSL_CERT_FILE"),
+++        os.environ.get("SSL_CERT_FILE"),
+++        "/etc/ssl/certs/ca-certificates.crt",
+++        "/etc/ssl/cert.pem",
+++    ]
+ +
+-+    if path == "/no-cert-file.crt":
+-+        return None
+-+
+-+    return path
+++    for path in paths:
+++        if path == "/no-cert-file.crt":
+++            return None
+++        if path is not None and os.path.isfile(path):
+++            return path
+++    return None
+ +
+ +
+  if sys.version_info >= (3, 11):
+@@ -33,7 +40,7 @@ index 1c9661c..d904382 100644
+  
+      def where() -> str:
+          # This is slightly terrible, but we want to delay extracting the file
+-@@ -44,6 +54,8 @@ if sys.version_info >= (3, 11):
++@@ -44,6 +61,8 @@ if sys.version_info >= (3, 11):
+          return _CACERT_PATH
+  
+      def contents() -> str:
+@@ -42,7 +49,7 @@ index 1c9661c..d904382 100644
+          return files("certifi").joinpath("cacert.pem").read_text(encoding="ascii")
+  
+  else:
+-@@ -51,7 +63,7 @@ else:
++@@ -51,7 +70,7 @@ else:
+      from importlib.resources import path as get_path, read_text
+  
+      _CACERT_CTX = None
+@@ -51,7 +58,7 @@ index 1c9661c..d904382 100644
+  
+      def where() -> str:
+          # This is slightly terrible, but we want to delay extracting the
+-@@ -80,4 +92,6 @@ else:
++@@ -80,4 +99,6 @@ else:
+          return _CACERT_PATH
+  
+      def contents() -> str:
