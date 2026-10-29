@@ -1,15 +1,17 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: fix static builds
-Date: Thu, 29 Oct 2026 01:23:36 +0000
-Message-ID: <576043.c6485264590@nixpkgs.nixlore.dev>
-In-Reply-To: <576043@nixpkgs.nixlore.dev>
-References: <576043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins: generate source metadata from the Grafana API
+Date: Thu, 29 Oct 2026 02:30:10 +0000
+Message-ID: <575835.c6486241105@nixpkgs.nixlore.dev>
+In-Reply-To: <575835@nixpkgs.nixlore.dev>
+References: <575835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576043#issuecomment-6485264590
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575835#issuecomment-6486241105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so everybody's on the same page, I'm good with merging this, but I'm not a committer, so I can't actually do it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3455
