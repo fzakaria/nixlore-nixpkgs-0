@@ -1,15 +1,47 @@
-From: "mserajnik" <mserajnik@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo-rs: 0.3.1 -> 0.3.2
-Date: Thu, 29 Oct 2026 08:16:28 +0000
-Message-ID: <578782.c6491560812@nixpkgs.nixlore.dev>
-In-Reply-To: <578782@nixpkgs.nixlore.dev>
-References: <578782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: 1.2.7 -> 1.6.5
+Date: Thu, 29 Oct 2026 08:59:40 +0000
+Message-ID: <578785.c6492392224@nixpkgs.nixlore.dev>
+In-Reply-To: <578785@nixpkgs.nixlore.dev>
+References: <578785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578782#issuecomment-6491560812
-X-GitHub-Login: mserajnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578785#issuecomment-6492392224
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient, would you have time to review this? `tuxedo-drivers` currently fails to build (for every kernel on nixos-unstable, and for `linuxPackages_latest` on 26.05, see #576266), and the fix for that in #577948 is waiting for this PR, because without it the CPU on the InfinityBook Pro AMD Gen9 and Gen10 gets throttled under load (see PR description).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578785`
+Commit: `670544a47c84277854570544de63dd2bbac11785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bump-my-version
+- python313Packages.bump-my-version
+- python314Packages.bump-my-version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bump-my-version
+- python313Packages.bump-my-version
+- python314Packages.bump-my-version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- bump-my-version
+- python313Packages.bump-my-version
+- python314Packages.bump-my-version
