@@ -1,25 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
-Date: Thu, 29 Oct 2026 15:16:36 +0000
-Message-ID: <580470.rc4414188323@nixpkgs.nixlore.dev>
-In-Reply-To: <580470.patch.da5a5a7bb9a1@nixpkgs.nixlore.dev>
-References: <580470@nixpkgs.nixlore.dev> <580470.patch.da5a5a7bb9a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.79 -> 0.3.2
+Date: Thu, 29 Oct 2026 15:18:10 +0000
+Message-ID: <580437.c6500670159@nixpkgs.nixlore.dev>
+In-Reply-To: <580437@nixpkgs.nixlore.dev>
+References: <580437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#discussion_r4414188323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580437#issuecomment-6500670159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-> @@ -165,13 +166,16 @@ stdenv.mkDerivation {
->        kernel_dev=${kernel.dev}
->        kernel_dev=''${kernel_dev#${builtins.storeDir}/}
->        kernel_dev=''${kernel_dev%%-linux*dev*}
-> +      # sign after patching; aggregateModules needs scap.ko.cer
->        if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
->            sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
-> +          ${lib.getExe buildPackages.kmodigest} $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+@kachick wants to merge this PR.
 
-Please place this in nativeBuildInputs instead
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
