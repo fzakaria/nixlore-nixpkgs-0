@@ -1,39 +1,44 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] xdg-desktop-portal-wlr: add updateScript
-Date: Thu, 29 Oct 2026 17:09:28 +0000
-Message-ID: <580598.patch.348b977fae4e@nixpkgs.nixlore.dev>
-In-Reply-To: <580598@nixpkgs.nixlore.dev>
-References: <580598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: 0.13.2 -> 0.14.0
+Date: Thu, 29 Oct 2026 17:09:38 +0000
+Message-ID: <580592.c6503327046@nixpkgs.nixlore.dev>
+In-Reply-To: <580592@nixpkgs.nixlore.dev>
+References: <580592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580598/commits/348b977fae4e5c6dc75bfc8412deb98ac103ff5d
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580592#issuecomment-6503327046
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-index d2f0f6e0ccbb..79592fb0b9a3 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-@@ -18,6 +18,7 @@
-   slurp,
-   systemdLibs,
-   wayland,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -67,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
-     }
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://github.com/emersion/xdg-desktop-portal-wlr";
-     description = "xdg-desktop-portal backend for wlroots";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580592`
+Commit: `8db224aba64c49bbc6330c6a2f7e0f6274116ad6`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- paseo
+- paseo-desktop
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- paseo
+- paseo-desktop
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- paseo-desktop
+- paseo
