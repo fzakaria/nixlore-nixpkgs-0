@@ -1,19 +1,20 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.5.1 -> 2.5.4
-Date: Thu, 29 Oct 2026 05:52:07 +0000
-Message-ID: <580105.r5693431603@nixpkgs.nixlore.dev>
-In-Reply-To: <580105@nixpkgs.nixlore.dev>
-References: <580105@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_beszel_0.21.0_=E2=86=92_0.21.1?=
+Date: Thu, 29 Oct 2026 09:08:27 +0000
+Message-ID: <580060.c6492570314@nixpkgs.nixlore.dev>
+In-Reply-To: <580060@nixpkgs.nixlore.dev>
+References: <580060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580105#pullrequestreview-5693431603
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580060#issuecomment-6492570314
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Last update check was on 22.10.: https://nixpkgs-update-logs.nixos.org/beszel/
+>         I guess tomorrow we will have another check and an auto-PR will be opened :)
 
-Approved automatically following the successful run of `nixpkgs-review`.
+The update bot is going slower than usual right now, so the next attempt is expected in 5 days: https://nixkeeper.com/?pkg=beszel
 
-Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
+But that's still reasonable and faster than a manual PR for a simple version bump.
