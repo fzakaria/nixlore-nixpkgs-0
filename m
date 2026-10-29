@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
-Date: Thu, 29 Oct 2026 02:17:19 +0000
-Message-ID: <570679.rc4408056822@nixpkgs.nixlore.dev>
-In-Reply-To: <570679.patch.40abf336ba85@nixpkgs.nixlore.dev>
-References: <570679@nixpkgs.nixlore.dev> <570679.patch.40abf336ba85@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 03:06:31 +0000
+Message-ID: <570679.rc4408301434@nixpkgs.nixlore.dev>
+In-Reply-To: <570679.rc4408056822@nixpkgs.nixlore.dev>
+References: <570679@nixpkgs.nixlore.dev> <570679.rc4408056822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4408056822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4408301434
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          echo "Aborting, paperless-manage must be run as `root` or user `${cfg.user}`!" >&2
 > +          echo "You may wish to rerun this with `sudo`" >&2
 
-Please remove the subshells in ` here
+I do not think that means what you think it means. This is substituting `cfg.user` from the nix config, not running a bash shell to evaluate a command
