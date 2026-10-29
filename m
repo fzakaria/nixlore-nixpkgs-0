@@ -1,19 +1,27 @@
-From: "TureBentzin" <TureBentzin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.114.0 -> 1.126.0
-Date: Thu, 29 Oct 2026 06:15:03 +0000
-Message-ID: <580346.r5693608325@nixpkgs.nixlore.dev>
-In-Reply-To: <580346@nixpkgs.nixlore.dev>
-References: <580346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oasdiff: modernize
+Date: Thu, 29 Oct 2026 06:22:04 +0000
+Message-ID: <580360.c6489552936@nixpkgs.nixlore.dev>
+In-Reply-To: <580360@nixpkgs.nixlore.dev>
+References: <580360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580346#pullrequestreview-5693608325
-X-GitHub-Login: TureBentzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580360#issuecomment-6489552936
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Since when does glab have telemetry... did not know that
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: TureBentzin <TureBentzin@users.noreply.github.com>
+Command: `nixpkgs-review pr 580360 --tests`
+Commit: `b7945f1d0baa5de760108ab6acd27b2d64408c86`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- oasdiff
