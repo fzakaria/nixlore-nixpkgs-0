@@ -1,49 +1,49 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wtwitch: switch upstream to codeberg
-Date: Thu, 29 Oct 2026 03:19:21 +0000
-Message-ID: <580363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wtwitch: switch upstream to codeberg
+Date: Thu, 29 Oct 2026 03:19:22 +0000
+Message-ID: <580363.patch.a2dd6610f8a0@nixpkgs.nixlore.dev>
+In-Reply-To: <580363@nixpkgs.nixlore.dev>
+References: <580363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580363/commits/a2dd6610f8a01e9e6881b39ed8c6af9725b9e086
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/579930
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580363
-base-commit: bc81305be8b95b08d9b31e49f51235da538e993a
+ pkgs/by-name/wt/wtwitch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wt/wtwitch/package.nix b/pkgs/by-name/wt/wtwitch/package.nix
+index 2de0d03a473f..5ed33e44d2b8 100644
+--- a/pkgs/by-name/wt/wtwitch/package.nix
++++ b/pkgs/by-name/wt/wtwitch/package.nix
+@@ -2,7 +2,7 @@
+   bash,
+   coreutils-prefixed,
+   curl,
+-  fetchFromGitHub,
++  fetchFromCodeberg,
+   gnused,
+   gnugrep,
+   installShellFiles,
+@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "wtwitch";
+   version = "2.6.3";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromCodeberg {
+     owner = "krathalan";
+     repo = "wtwitch";
+     tag = finalAttrs.version;
+@@ -86,7 +86,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Terminal user interface for Twitch";
+-    homepage = "https://github.com/krathalan/wtwitch";
++    homepage = "https://codeberg.org/krathalan/wtwitch";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
