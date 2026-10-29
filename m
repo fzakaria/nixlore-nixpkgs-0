@@ -1,25 +1,21 @@
-From: "wdoeland" <wdoeland@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/linux-kernel: resuming from suspend triggers shutdown/poweroff
-Date: Thu, 29 Oct 2026 13:26:59 +0000
-Message-ID: <577729.c6497958646@nixpkgs.nixlore.dev>
-In-Reply-To: <577729@nixpkgs.nixlore.dev>
-References: <577729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] linuxPackages: add kernelModuleInstallHook, apply hook to appropriate packages
+Date: Thu, 29 Oct 2026 13:50:07 +0000
+Message-ID: <578004.c6498482457@nixpkgs.nixlore.dev>
+In-Reply-To: <578004@nixpkgs.nixlore.dev>
+References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577729#issuecomment-6497958646
-X-GitHub-Login: wdoeland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004#issuecomment-6498482457
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue on my Thinkpad P14s gen3 with AMD Ryzen but running Nixos 26.05
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.57, NixOS, 26.05 (Yarara), 26.05.12658.1f607aa79b63`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/store/4fn5q60vi29f6rxmq27rln0y4zdjcc2a-nixos-26.05/nixos`
-
-Blacklisting the tiny_power_button module seems to have fixed it for me.
+**Rebase fixes**
+- `gcadapter-oc-kmod`: reconciled upstream's new `installTargets`-based signing conversion with the hook version.
+- `yt6801`: dropped the commit; upstream already passes `kernelModuleMakeFlags`, so the remaining change was unnecessary.
+- `lttng-modules`: added `kernelModuleDirs = [ "src" ]`.
+- `tp_smapi`: preserved upstream's `hdapsd.ko` rename by renaming `hdaps.ko` and updating `modules.order` in `preInstall`. The module is now signed under its final name, so the certificate has `CN=hdapsd.ko`.
+- `openafs`: resolved `src/libafs/MODLOAD-*-MP`/`-SP` at build time instead of hardcoding `-MP`; the hook fails if no directory matches.
+- All package commit subjects now use the `linuxPackages.<attr>:` prefix (`vmware-modules` → `linuxPackages.vmware`, `linux-gpib-kernel` → `linuxPackages.linux-gpib`).
