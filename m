@@ -1,47 +1,49 @@
-From: "yaya" <github@uwu.is>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-container-registry: 4.42.0 -> 4.43.0
-Date: Thu, 29 Oct 2026 18:12:15 +0000
-Message-ID: <580621.patch.38e3deceb113@nixpkgs.nixlore.dev>
-In-Reply-To: <580621@nixpkgs.nixlore.dev>
-References: <580621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpp: 26.02 -> 26.10
+Date: Thu, 29 Oct 2026 18:15:41 +0000
+Message-ID: <580622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580621/commits/38e3deceb11373de8c5859308bc8ae1036799d5d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580622
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/container-registry/-/blob/v4.43.0-gitlab/CHANGELOG.md
+Blocked by #574412, since 26.10 requires DPDK 26.07
 
-(cherry picked from commit 2590fcaac99162fd6d62661dead23f58595f2202)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gi/gitlab-container-registry/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-index 0d7b8bee8190..7f764b3171e6 100644
---- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
-+++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGo125Module rec {
-   pname = "gitlab-container-registry";
--  version = "4.42.0";
-+  version = "4.43.0";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -14,10 +14,10 @@ buildGo125Module rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-PUyQRdDD+0YeHGqol5E7hg9rYZIWIV+APGdmJnlbwtg=";
-+    hash = "sha256-0PApwoqo2VrDhVOB5dVLLOlJiO6Y7I3HH5IueN8uAH0=";
-   };
- 
--  vendorHash = "sha256-RH3x6Zc1S3U4iFxA7rAgYwm1f5lShlBmSvV0IAVo0c4=";
-+  vendorHash = "sha256-hJ/LUeaQkybW1ZGbCyv7rcC0WpOw6aHF1l8x6yVsNLo=";
- 
-   excludedPackages = [
-     "devvm/*"
+GitHub: https://github.com/NixOS/nixpkgs/pull/580622
+base-commit: db02eb3e6d14618ec345c01cee34a9dc0f3e6438
