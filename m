@@ -1,53 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "larkery" <larkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.awscrt: depends on libcrypto
-Date: Thu, 10 Dec 2026 05:25:46 +0000
-Message-ID: <600168.patch.9dedbba16bce@nixpkgs.nixlore.dev>
-In-Reply-To: <600168@nixpkgs.nixlore.dev>
-References: <600168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metis: fix rpath for output binaries
+Date: Thu, 29 Oct 2026 12:07:22 +0000
+Message-ID: <580487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600168/commits/9dedbba16bcef5d26cb42d8794e291b69049ee77
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580487
+X-GitHub-Login: larkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without openssl or aws-lc the build fails with
+Without this the binaries don't have libmetis on the rpath and won't run.
 
-    /nix/store/zmgigwj6svrmkhjf5xz91ggrz2dc5f34-binutils-2.46.1/bin/ld.bfd: cannot find -lcrypto: No such file or directory
+I have closed and reopened to try and align with the rules on PR / branch naming for the linter.
+```
+$ nix-shell -p metis --run gpmetis
+gpmetis: error while loading shared libraries: libmetis.so: cannot open shared object file: No such file or directory
+
+# ^^^ wrong rpath
+
+$ nix-build -E 'with import <nixpkgs> {}; metis.overrideAttrs (o: {
+    cmakeFlags = o.cmakeFlags ++ [ (lib.cmakeFeature "CMAKE_INSTALL_RPATH" "${placeholder "out"}/lib") ];})'
+# log messages
+/nix/store/d04lj2n3izch5lq0lafcis4bh8dlkqap-metis-5.2.1
+$ /nix/store/d04lj2n3izch5lq0lafcis4bh8dlkqap-metis-5.2.1/bin/gpmetis
+Missing parameters.
+   Usage: gpmetis [options] <filename> <nparts>
+          use 'gpmetis -help' for a summary of the options.
+
+# ^^^ expected output
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/awscrt/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index c7fa3e5abce6..2f67adbb6f9a 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -13,6 +13,7 @@
-   aws-c-mqtt,
-   aws-c-s3,
-   aws-checksums,
-+  aws-lc,
-   s2n-tls,
- }:
- 
-@@ -26,6 +27,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "libname='crypto'" "libname='crypto-awslc'"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   buildInputs = [
-@@ -39,6 +45,7 @@ buildPythonPackage (finalAttrs: {
-     aws-c-mqtt
-     aws-c-s3
-     aws-checksums
-+    aws-lc
-     s2n-tls
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/580487
+base-commit: ceb48b970d5e3c98492ae6386187600c43ff2014
