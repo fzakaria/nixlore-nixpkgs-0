@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.polars: fix forced system dependencies
-Date: Thu, 29 Oct 2026 21:12:53 +0000
-Message-ID: <580676.closed.1793308373@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 21:12:55 +0000
+Message-ID: <580676.reopened.1793308375@nixpkgs.nixlore.dev>
 In-Reply-To: <580676@nixpkgs.nixlore.dev>
 References: <580676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
