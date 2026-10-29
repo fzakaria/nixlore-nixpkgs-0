@@ -1,33 +1,17 @@
 From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-compute-runtime: add intel-graphics-compiler to the ocloc rpath
-Date: Thu, 29 Oct 2026 07:09:24 +0000
-Message-ID: <580150.c6490354607@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 07:28:17 +0000
+Message-ID: <580150.c6490694779@nixpkgs.nixlore.dev>
 In-Reply-To: <580150@nixpkgs.nixlore.dev>
 References: <580150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580150#issuecomment-6490354607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580150#issuecomment-6490694779
 X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SuperSandro2000 The review failures (unified-memory-framework tests, intel-llvm docs) also happen on master. With both disabled everything builds, so this should be ready to merge.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580150 --extra-nixpkgs-config '{ packageOverrides = pkgs: { unified-memory-framework = pkgs.unified-memory-framework.overrideAttrs { doCheck = false; }; intel-llvm = pkgs.intel-llvm.overrideScope (final: prev: { unwrapped = prev.unwrapped.override { enableManpages = false; }; }); }; }'`
-Commit: `17aef22a5388e67326caa70bcd869a6065e4aa8a`
-
----
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- intel-compute-runtime
-- oneMath
-- onedpl
-- generic-sycl-components
-- intel-llvm
-- intelLlvmStdenv
-- blender-oneapi
+UMF fails on Hydra (https://hydra.nixos.org/build/350713869). The intel-llvm docs failure is hidden there behind UMF, and I reproduced it locally on master.
