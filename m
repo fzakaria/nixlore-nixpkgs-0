@@ -1,15 +1,25 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.2.79 -> 0.3.2
-Date: Thu, 29 Oct 2026 15:16:22 +0000
-Message-ID: <580437.c6500625999@nixpkgs.nixlore.dev>
-In-Reply-To: <580437@nixpkgs.nixlore.dev>
-References: <580437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
+Date: Thu, 29 Oct 2026 15:16:36 +0000
+Message-ID: <580470.rc4414188323@nixpkgs.nixlore.dev>
+In-Reply-To: <580470.patch.da5a5a7bb9a1@nixpkgs.nixlore.dev>
+References: <580470@nixpkgs.nixlore.dev> <580470.patch.da5a5a7bb9a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580437#issuecomment-6500625999
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#discussion_r4414188323
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+> @@ -165,13 +166,16 @@ stdenv.mkDerivation {
+>        kernel_dev=${kernel.dev}
+>        kernel_dev=''${kernel_dev#${builtins.storeDir}/}
+>        kernel_dev=''${kernel_dev%%-linux*dev*}
+> +      # sign after patching; aggregateModules needs scap.ko.cer
+>        if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
+>            sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+> +          ${lib.getExe buildPackages.kmodigest} $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+
+Please place this in nativeBuildInputs instead
