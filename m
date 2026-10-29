@@ -1,69 +1,58 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ovhcloud-cli: 0.15.0 -> 0.16.0
-Date: Thu, 29 Oct 2026 01:49:54 +0000
-Message-ID: <580344.patch.5952e16b2ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ovhcloud-cli: enable _structuredAttrs, use versionCheckHook
+Date: Thu, 29 Oct 2026 01:49:55 +0000
+Message-ID: <580344.patch.b8e329985781@nixpkgs.nixlore.dev>
 In-Reply-To: <580344@nixpkgs.nixlore.dev>
 References: <580344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580344/commits/5952e16b2ad8295bcfcf549a9e10e9f5551f2429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580344/commits/b8e329985781a096967a6b24976ad6de041fccc9
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ovh/ovhcloud-cli/compare/v0.15.0...v0.16.0
-
-Changelog: https://github.com/ovh/ovhcloud-cli/releases/tag/v0.16.0
 ---
- pkgs/by-name/ov/ovhcloud-cli/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/by-name/ov/ovhcloud-cli/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ov/ovhcloud-cli/package.nix b/pkgs/by-name/ov/ovhcloud-cli/package.nix
-index a9d5964c09a6..223f75c59bf9 100644
+index 223f75c59bf9..74e2d4c1a7af 100644
 --- a/pkgs/by-name/ov/ovhcloud-cli/package.nix
 +++ b/pkgs/by-name/ov/ovhcloud-cli/package.nix
-@@ -1,23 +1,24 @@
- {
-   lib,
--  buildGo126Module,
-+  stdenv,
-+  buildGo127Module,
+@@ -4,13 +4,15 @@
+   buildGo127Module,
    fetchFromGitHub,
    installShellFiles,
-   testers,
+-  testers,
++  versionCheckHook,
  }:
  
--buildGo126Module (finalAttrs: {
-+buildGo127Module (finalAttrs: {
+ buildGo127Module (finalAttrs: {
    pname = "ovhcloud-cli";
--  version = "0.15.0";
-+  version = "0.16.0";
+   version = "0.16.0";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "ovh";
      repo = "ovhcloud-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XP2wvmPj5LzyMSofC8Wz3Q7pXXXz3U+7/1m+39nQHjI=";
-+    hash = "sha256-oo2/OUysEMptnrgqkciKbN/eYbZCf8DU7R+TSsD/m7g=";
-   };
+@@ -39,14 +41,13 @@ buildGo127Module (finalAttrs: {
+       --zsh <($out/bin/ovhcloud completion zsh)
+   '';
  
--  vendorHash = "sha256-x5tYdKFBznd1jnFgHlDojD8aSuWWCi0CY4YoOpwvNz4=";
-+  vendorHash = "sha256-DdoWi2Ica8LvHHDLkjJNo+3yeLIYwtvX//YQZpfoVa0=";
+-  passthru.tests.version = testers.testVersion {
+-    package = finalAttrs.finalPackage;
+-    command = "ovhcloud version";
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++  doInstallCheck = true;
  
-   env.CGO_ENABLED = 0;
- 
-@@ -31,6 +32,13 @@ buildGo126Module (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd ovhcloud \
-+      --bash <($out/bin/ovhcloud completion bash) \
-+      --fish <($out/bin/ovhcloud completion fish) \
-+      --zsh <($out/bin/ovhcloud completion zsh)
-+  '';
-+
-   passthru.tests.version = testers.testVersion {
-     package = finalAttrs.finalPackage;
-     command = "ovhcloud version";
+   meta = {
+     homepage = "https://github.com/ovh/ovhcloud-cli";
+-    changelog = "https://github.com/ovh/ovhcloud-cli/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/ovh/ovhcloud-cli/releases/tag/${finalAttrs.src.tag}";
+     description = "Command Line Interface to manage your OVHcloud services";
+     mainProgram = "ovhcloud";
+     license = lib.licenses.asl20;
