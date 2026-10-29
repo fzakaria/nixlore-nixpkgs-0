@@ -1,102 +1,24 @@
-From: "lethargii" <l.sevault@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laser: init at 0.5.0
-Date: Thu, 29 Oct 2026 10:08:35 +0000
-Message-ID: <580447.patch.b4c342e807e8@nixpkgs.nixlore.dev>
-In-Reply-To: <580447@nixpkgs.nixlore.dev>
-References: <580447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 156.0.4314.42 -> 156.0.4314.50
+Date: Thu, 29 Oct 2026 10:08:48 +0000
+Message-ID: <580448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580447/commits/b4c342e807e8ec3ba6ccdea0d59517e9825c50c9
-X-GitHub-Login: lethargii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/laser/package.nix | 77 +++++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/la/laser/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #579354.
 
-diff --git a/pkgs/by-name/la/laser/package.nix b/pkgs/by-name/la/laser/package.nix
-new file mode 100644
-index 000000000000..7833586e86e0
---- /dev/null
-+++ b/pkgs/by-name/la/laser/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  fetchFromCodeberg,
-+  wrapGAppsHook4,
-+  meson,
-+  ninja,
-+  desktop-file-utils,
-+  blueprint-compiler,
-+  libadwaita,
-+  gst_all_1,
-+  gobject-introspection,
-+  python3,
-+  python3Packages,
-+}:
-+
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "laser";
-+  version = "0.5.0";
-+  pyproject = false;
-+
-+  src = fetchFromCodeberg {
-+    owner = "andreasknoben";
-+    repo = "Laser";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-i/wBWyStp2TpqCFEZS59ORgMiAM8gXANp23macuTUFk=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  buildInputs = [
-+    libadwaita
-+    gst_all_1.gst-plugins-base
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    blueprint-compiler
-+    desktop-file-utils
-+    wrapGAppsHook4
-+    gobject-introspection
-+  ];
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-+    discid
-+    musicbrainzngs
-+    pycdio
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/laser --help > /dev/null
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "A simple CD ripper for the GNOME desktop";
-+    homepage = "https://codeberg.org/andreasknoben/Laser";
-+    maintainers = with lib.maintainers; [ lethargii ];
-+    changelog = "https://codeberg.org/andreasknoben/Laser/releases";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "laser";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580448
+base-commit: 554a3f4ab0f0f510d34d517f0656ac350c57ff94
