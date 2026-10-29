@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: 0.4.0 -> 0.5.0
-Date: Wed, 28 Oct 2026 12:33:01 +0000
-Message-ID: <498584.c6469073295@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 17:26:50 +0000
+Message-ID: <498584.c6503701278@nixpkgs.nixlore.dev>
 In-Reply-To: <498584@nixpkgs.nixlore.dev>
 References: <498584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498584#issuecomment-6469073295
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498584#issuecomment-6503701278
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mahyarmirrashed is this PR relevant now?
+@GaetanLepage Yes, it's relevant now. Good to merge.
