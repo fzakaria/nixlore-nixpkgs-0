@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-compute-runtime: add intel-graphics-compiler to the ocloc rpath
-Date: Thu, 29 Oct 2026 05:05:27 +0000
-Message-ID: <580150.rc4408873320@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 05:08:26 +0000
+Message-ID: <580150.rc4408889619@nixpkgs.nixlore.dev>
 In-Reply-To: <580150.rc4408862072@nixpkgs.nixlore.dev>
 References: <580150@nixpkgs.nixlore.dev> <580150.rc4408862072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580150#discussion_r4408873320
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580150#discussion_r4408889619
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    patchelf --add-rpath ${lib.makeLibraryPath [ intel-graphics-compiler ]} $out/lib/libocloc.so
 
-Okay, though it doesn't dlopen any of the other libraries listed there
+I went back and forth on this too, but the package seems to be designed so that one RUNPATH list covers all of its libraries, so I'd rather keep it in `--set-rpath`.
