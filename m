@@ -1,17 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-csp-collector: 0.0.24 -> 0.0.27
-Date: Wed, 28 Oct 2026 20:42:09 +0000
-Message-ID: <579608.c6480207934@nixpkgs.nixlore.dev>
-In-Reply-To: <579608@nixpkgs.nixlore.dev>
-References: <579608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hister: 0.20.0 -> 0.21.0
+Date: Thu, 29 Oct 2026 05:58:46 +0000
+Message-ID: <579605.r5693483220@nixpkgs.nixlore.dev>
+In-Reply-To: <579605@nixpkgs.nixlore.dev>
+References: <579605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579608#issuecomment-6480207934
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579605#pullrequestreview-5693483220
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-need darwin allow local networking
+Approved.
 
-i’ll fix this tmrw
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
