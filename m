@@ -1,42 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm: use system aws-lc
-Date: Thu, 29 Oct 2026 22:32:31 +0000
-Message-ID: <580709.patch.5873f6a48039@nixpkgs.nixlore.dev>
-In-Reply-To: <580709@nixpkgs.nixlore.dev>
-References: <580709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ziglint: 0.7.0 -> 0.7.1
+Date: Thu, 29 Oct 2026 22:32:59 +0000
+Message-ID: <580710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580709/commits/5873f6a48039b81c51635f0a148bf9685b98fcc4
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kanidm uses rustls with the aws-lc crypto backend for tls. we now force
-a set of widely used system libraries to use our nixpkgs versions
-instead of being vendored by their respective -sys crates, so make it
-available for kanidm.
----
- pkgs/servers/kanidm/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #578977.
 
-diff --git a/pkgs/servers/kanidm/generic.nix b/pkgs/servers/kanidm/generic.nix
-index 6709f3d0a60a..101558ac7b8f 100644
---- a/pkgs/servers/kanidm/generic.nix
-+++ b/pkgs/servers/kanidm/generic.nix
-@@ -18,6 +18,7 @@
-   nix-update-script,
-   pkg-config,
-   udev,
-+  aws-lc,
-   sqlite,
-   pam,
-   bashInteractive,
-@@ -96,6 +97,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     sqlite
-     pam
-     rust-jemalloc-sys
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580710
+base-commit: 4b914391e046f526b6690e8bb87003d3f603fd60
