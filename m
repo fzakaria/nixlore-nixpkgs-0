@@ -1,12 +1,12 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] gleam: use system aws-lc
-Date: Thu, 29 Oct 2026 06:09:59 +0000
-Message-ID: <580394.patch.16fa2e582079@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] upki: use system aws-lc
+Date: Thu, 29 Oct 2026 06:10:00 +0000
+Message-ID: <580394.patch.3b77b9fa7dd5@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/16fa2e5820792ed2194a269c6f3aad663fe6f06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/3b77b9fa7dd5aa57ae9e0c6683466bf8c884aa4d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,32 @@ we now force rust packages/anything using the cargo setup hook to use
 our system versions of some common libraries, including aws-lc. this
 fixes the build on current staging-next.
 
-https://hydra.nixos.org/build/351870378
+https://hydra.nixos.org/build/351743983
 ---
- pkgs/by-name/gl/gleam/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/up/upki/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 5c23929799e4..32537f95839b 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   git,
+diff --git a/pkgs/by-name/up/upki/package.nix b/pkgs/by-name/up/upki/package.nix
+index 1f8a81a24726..d240a1d42956 100644
+--- a/pkgs/by-name/up/upki/package.nix
++++ b/pkgs/by-name/up/upki/package.nix
+@@ -9,6 +9,7 @@
+   rustc,
+   cacert,
    pkg-config,
 +  aws-lc,
-   beamPackages,
-   nodejs,
-   bun,
-@@ -31,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   openssl,
+   cargo-c,
+   validatePkgConfig,
+@@ -42,7 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cargo-c
      pkg-config
    ];
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    aws-lc
++    openssl
++  ];
  
-+  buildInputs = [ aws-lc ];
-+
-   nativeCheckInputs = [
-     # used by several tests
-     git
+   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
