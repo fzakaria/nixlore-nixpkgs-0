@@ -1,33 +1,27 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
-Date: Thu, 29 Oct 2026 17:26:33 +0000
-Message-ID: <578539.c6503695546@nixpkgs.nixlore.dev>
-In-Reply-To: <578539@nixpkgs.nixlore.dev>
-References: <578539@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 19:48:03 +0000
+Message-ID: <578539.rc4417147895@nixpkgs.nixlore.dev>
+In-Reply-To: <578539.rc4372324420@nixpkgs.nixlore.dev>
+References: <578539@nixpkgs.nixlore.dev> <578539.rc4372324420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#issuecomment-6503695546
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#discussion_r4417147895
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
+> @@ -182,6 +174,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +    # These unqualified calls also find the other ipc::*::put overloads through
+> +    # the friend declarations on ipc::handle, which GCC rejects as ambiguous in
+> +    # C++20 mode, breaking any host code that includes <sycl/sycl.hpp>.
+> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_event.hpp \
+> +      --replace-fail 'return put(IpcHandle, Ctx);' 'return ipc::event::put(IpcHandle, Ctx);'
+> +    substituteInPlace sycl/include/sycl/ext/oneapi/experimental/ipc_physical_memory.hpp \
+> +      --replace-fail 'return put(ipc_handle, Ctx);' 'return ipc::physical_memory::put(ipc_handle, Ctx);'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578539`
-Commit: `518ca91184a900d8b62473191587a6c7d9e372e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- blender-oneapi
-- generic-sycl-components
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
-- unified-memory-framework
+I think the "Upstream PR" link is wrong.
