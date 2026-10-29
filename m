@@ -1,38 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fyne: 1.7.3 -> 1.7.4
-Date: Thu, 29 Oct 2026 23:09:23 +0000
-Message-ID: <580718.patch.1f1aebb32484@nixpkgs.nixlore.dev>
-In-Reply-To: <580718@nixpkgs.nixlore.dev>
-References: <580718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl, openssl_3_5, openssl_4_1: deactivate test_afalg
+Date: Thu, 29 Oct 2026 23:14:21 +0000
+Message-ID: <580719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580718/commits/1f1aebb32484b5ab3bc6bb7aee7af1fd2eb122aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580719
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fy/fyne/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+- Deactivate test_afalg
 
-diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
-index 6a2802c4a77d..f781ddd7d44c 100644
---- a/pkgs/by-name/fy/fyne/package.nix
-+++ b/pkgs/by-name/fy/fyne/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fyne";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "fyne-io";
-     repo = "tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2N59UDuXDIIfxMX3m+MYCmBC/Zr5UmqvZkUAwe7oapU=";
-+    hash = "sha256-NY0YfqvM1JMtlYnO/yzQK4CsNPnmPigTMdNJ7bA4QWI=";
-   };
- 
-   vendorHash = "sha256-brLtfcKdsUg/X39ARPwbk/5QJQyOBUL2a7W2mvD9dtw=";
+On setup where afalg is not available the build fails.
+
+On my side running linux 7.3
+```
+30-test_afalg.t .........................
+# The results of this test will end up in test-runs/test_afalg
+1..1
+    # Subtest: ../../test/afalgtest
+    1..2
+        # Subtest: test_afalg_aes_cbc
+        1..3
+ALG_PERR: engines/e_afalg.c(462): Failed to bind socket : No such file or directory
+        # ERROR: (bool) 'EVP_CipherInit_ex(ctx, cipher, e, key, iv, 1) == true' failed @ test/afalgtest.c:79
+        # false
+        # 80B3FAF7FF7F0000:error:40000067:lib(128)::socket bind failed:engines/e_afalg.c:463:
+        # OPENSSL_TEST_RAND_SEED=1793310142
+        not ok 1 - iteration 1
+ALG_PERR: engines/e_afalg.c(462): Failed to bind socket : No such file or directory
+        # ERROR: (bool) 'EVP_CipherInit_ex(ctx, cipher, e, key, iv, 1) == true' failed @ test/afalgtest.c:79
+        # false
+        # 80B3FAF7FF7F0000:error:40000067:lib(128)::socket bind failed:engines/e_afalg.c:463:
+        # OPENSSL_TEST_RAND_SEED=1793310142
+        not ok 2 - iteration 2
+ALG_PERR: engines/e_afalg.c(462): Failed to bind socket : No such file or directory
+        # ERROR: (bool) 'EVP_CipherInit_ex(ctx, cipher, e, key, iv, 1) == true' failed @ test/afalgtest.c:79
+        # false
+        # 80B3FAF7FF7F0000:error:40000067:lib(128)::socket bind failed:engines/e_afalg.c:463:
+        # OPENSSL_TEST_RAND_SEED=1793310142
+        not ok 3 - iteration 3
+    # OPENSSL_TEST_RAND_SEED=1793310142
+    not ok 1 - test_afalg_aes_cbc
+    ok 2 - test_pr16743
+../../util/wrap.pl ../../test/afalgtest => 1
+not ok 1 - running afalgtest
+
+#   Failed test 'running afalgtest'
+#   at test/recipes/30-test_afalg.t line 21.
+# Looks like you failed 1 test of 1.
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/1 subtests
+```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580719
+base-commit: bc4166fd4a4852bd7d86127f4940eabb3f82d67d
