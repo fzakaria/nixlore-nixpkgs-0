@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.35.0 -> 0.36.0
-Date: Thu, 29 Oct 2026 13:38:49 +0000
-Message-ID: <580385.merged.1793281129@nixpkgs.nixlore.dev>
-In-Reply-To: <580385@nixpkgs.nixlore.dev>
-References: <580385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komodo: 2.3.3 -> 2.3.4
+Date: Thu, 29 Oct 2026 14:06:36 +0000
+Message-ID: <580391.r5699043398@nixpkgs.nixlore.dev>
+In-Reply-To: <580391@nixpkgs.nixlore.dev>
+References: <580391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580391#pullrequestreview-5699043398
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e1ddc7c1d4f898b9c41fa5f5aa47236cf91ba58.
+Approved.
+
+Reviewed-by: r17x <r17x@users.noreply.github.com>
