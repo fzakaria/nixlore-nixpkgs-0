@@ -1,25 +1,27 @@
-From: "tylerstyle" <tylerstyle@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: install bundled themes
-Date: Thu, 29 Oct 2026 16:01:15 +0000
-Message-ID: <578820.c6501750057@nixpkgs.nixlore.dev>
-In-Reply-To: <578820@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.172 -> 0.4.1
+Date: Thu, 29 Oct 2026 16:39:33 +0000
+Message-ID: <579020.c6502632073@nixpkgs.nixlore.dev>
+In-Reply-To: <579020@nixpkgs.nixlore.dev>
+References: <579020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#issuecomment-6501750057
-X-GitHub-Login: tylerstyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579020#issuecomment-6502632073
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing, and good catch! iamb only looks for themes in `$XDG_DATA_DIRS/iamb/themes` and `~/.config/iamb/themes`, and nothing put the package's `share` on `XDG_DATA_DIRS`:
+## `nixpkgs-review` result
 
-- nix-shell / nixpkgs-review shells don't add it;
-- on macOS `XDG_DATA_DIRS` is usually unset, so iamb falls back to `/usr/local/share:/usr/share`;
-- NixOS profiles don't even link it, since `share/iamb` isn't in `environment.pathsToLink`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The package now wraps `iamb` to append `$out/share` to `XDG_DATA_DIRS`, like `kibi` does for its syntax files.
+Command: `nixpkgs-review pr 579020`
+Commit: `af2fb0818de89c33fd2849d3db1cbca994064494`
 
-Since #579015 already bumped iamb to 0.13.1, I rebased onto master. The PR is now a single commit that installs the themes and adds the wrapper, which also takes care of the squash, and I retitled it.
+---
+### `aarch64-darwin`
 
-Tested on x86_64-linux with `theme = "ayu-dark"` in `config.toml`. Without the wrapper, iamb stops with `Could not find the "ayu-dark" theme`. With it, the theme loads both with `XDG_DATA_DIRS` unset and with a NixOS session's `XDG_DATA_DIRS`. The same list feeds `:theme` completion.
+  ✅ 1 package built:
+
+- release-plz
