@@ -1,48 +1,132 @@
-From: "asleepyskye" <asleepyskye@users.noreply.github.com>
+From: "asleepyskye" <skye@vixen.lgbt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bunny: init at 0.21.1
-Date: Thu, 29 Oct 2026 19:57:39 +0000
-Message-ID: <580657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bunny: init at 0.21.1
+Date: Thu, 29 Oct 2026 19:57:40 +0000
+Message-ID: <580657.patch.12aaad660af1@nixpkgs.nixlore.dev>
+In-Reply-To: <580657@nixpkgs.nixlore.dev>
+References: <580657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580657/commits/12aaad660af1c24f04c8ef3ee4cba91ad82a008a
 X-GitHub-Login: asleepyskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the CLI tool for [bunny.net](https://bunny.net/)
-https://github.com/BunnyWay/cli
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580657
-base-commit: 778ebc3bb01c1fafd713077699309c19db8e414a
+ pkgs/by-name/bu/bunny/package.nix | 107 ++++++++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bunny/package.nix
+
+diff --git a/pkgs/by-name/bu/bunny/package.nix b/pkgs/by-name/bu/bunny/package.nix
+new file mode 100644
+index 000000000000..6c51f0de7ee3
+--- /dev/null
++++ b/pkgs/by-name/bu/bunny/package.nix
+@@ -0,0 +1,107 @@
++{
++  bun,
++  lib,
++  fetchFromGitHub,
++  nodejs,
++  stdenv,
++  versionCheckHook,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bunny";
++  version = "0.21.1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "BunnyWay";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+AvtyONO8/TDDzSUHfBxIDj+vanP0FNsRBp+2tvUdII=";
++  };
++
++  node_modules = stdenv.mkDerivation {
++    inherit (finalAttrs) src version;
++    pname = "${finalAttrs.pname}-node_modules";
++
++    nativeBuildInputs = [
++      bun
++      nodejs
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++    dontFixup = true;
++
++    buildPhase = ''
++      runHook preBuild
++      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++      bun install --no-progress --frozen-lockfile --no-cache
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/node_modules
++      cp -R ./node_modules $out
++
++      runHook postInstall
++    '';
++
++    outputHash =
++      {
++        x86_64-linux = "sha256-KvLlAVwL1tvt0vsW7QIaZKDmUkw3ejbo3zN9qmT6ou8=";
++        aarch64-linux = "sha256-ojB0CwU1vyuewNXeC+g9y8O90EjeAFfnbfhRcSskSsE=";
++        aarch64-darwin = "sha256-p8zVVP2AFpCU0xzxEzixCsKPDddMaqTeoW0yTG2iWw8=";
++      }
++      .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++  };
++
++  nativeBuildInputs = [
++    bun
++    nodejs
++  ];
++
++  buildInputs = [
++    nodejs
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    cp -R ${finalAttrs.node_modules}/node_modules .
++    patchShebangs node_modules
++    bun run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bunny $out/bin/bunny
++    runHook postInstall
++  '';
++  dontStrip = true;
++
++  passthru.updateScript = nix-update-script { };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Command-line interface for bunny.net — manage databases, static sites, apps (Magic Containers), Edge Scripts, and more from your terminal.";
++    homepage = "https://github.com/BunnyWay/cli";
++    changelog = "https://github.com/BunnyWay/cli/blob/${finalAttrs.src.rev}/packages/cli/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      asleepyskye
++    ];
++    mainProgram = "bunny";
++  };
++})
