@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.2.79 -> 0.3.2
-Date: Thu, 29 Oct 2026 09:37:11 +0000
-Message-ID: <580437.patch.3f01a8586a01@nixpkgs.nixlore.dev>
-In-Reply-To: <580437@nixpkgs.nixlore.dev>
-References: <580437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] b4: 0.15.2 -> 0.16.0
+Date: Thu, 29 Oct 2026 09:44:46 +0000
+Message-ID: <580432.c6493342945@nixpkgs.nixlore.dev>
+In-Reply-To: <580432@nixpkgs.nixlore.dev>
+References: <580432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580437/commits/3f01a8586a012365a080cdf677b3ecba42fd590b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580432#issuecomment-6493342945
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 44a65c5ce9b6..544138aa0325 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.2.79";
-+  version = "0.3.2";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0eGnjlSLCM0/8pcNfIf4KF9hljtdR2LwaFbU944R12o=";
-+    hash = "sha256-uGULX/KI7usTAHubLZLgDUODDqinZseC3pzK9jI1Lr0=";
-   };
- 
--  cargoHash = "sha256-HMe/bQvLmZkcQbZv1U6eymxLWTVbhi+gbJueRsV8wu4=";
-+  cargoHash = "sha256-7mBWAe34DDZeBYShTNsdzmaxy29hmSUcL43i5q0t5Is=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580432`
+Commit: `c138fcfb8743f4b47d3ce9b7274eb06305bab272`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python313Packages.ezgb
+- python313Packages.liblore
+- python314Packages.ezgb
+- python314Packages.liblore
+- vimPlugins.b4-review-vim
+- b4
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- b4
+- python313Packages.liblore
+- python314Packages.ezgb
+- python314Packages.liblore
+- python313Packages.ezgb
+- vimPlugins.b4-review-vim
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python313Packages.ezgb
+- python313Packages.liblore
+- python314Packages.ezgb
+- python314Packages.liblore
+- vimPlugins.b4-review-vim
+- b4
