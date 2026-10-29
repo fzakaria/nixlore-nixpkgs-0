@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OscarLezcano" <OscarLezcano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenlight-stream: 2.4.2-unstable-2026-11-23 -> 2.4.2-unstable-2026-12-07
-Date: Thu, 10 Dec 2026 05:44:39 +0000
-Message-ID: <600174.patch.54c0fad0cf48@nixpkgs.nixlore.dev>
-In-Reply-To: <600174@nixpkgs.nixlore.dev>
-References: <600174@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.imageio: disable broken png tests
+Date: Thu, 29 Oct 2026 01:00:51 +0000
+Message-ID: <580329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600174/commits/54c0fad0cf481055cbfe6310e8ebbdac0c545d26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580329
+X-GitHub-Login: OscarLezcano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable `test_png_16bit` and `test_png` as they fail during pytest execution with `ValueError: Invalid mode for data type` under Python 3.13 and current Pillow versions.
 ---
- pkgs/by-name/gr/greenlight-stream/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**P.S.:** Updated `version = "2.38.1";` as well.
 
-diff --git a/pkgs/by-name/gr/greenlight-stream/package.nix b/pkgs/by-name/gr/greenlight-stream/package.nix
-index 0429fbdef150..a06414616bae 100644
---- a/pkgs/by-name/gr/greenlight-stream/package.nix
-+++ b/pkgs/by-name/gr/greenlight-stream/package.nix
-@@ -17,18 +17,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "greenlight-stream";
--  version = "2.4.2-unstable-2026-11-23";
-+  version = "2.4.2-unstable-2026-12-07";
- 
-   src = fetchFromGitHub {
-     owner = "unknownskl";
-     repo = "greenlight";
--    rev = "ea0f9ec3fbc6657ad1396f40fb5274d0096a90b6";
--    hash = "sha256-bQiQNh7TuyUkfepueGsMjGhwqvREPBUuLAPRt1Apxsk=";
-+    rev = "ed35a59dbf3ab600a57da480983bb681f5520ac9";
-+    hash = "sha256-LlkPe0PYA7ZIkVrzho/bsy138iGQXP9TkbWfN/jDGyM=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-COARtoHtl0mvBc3xDU3penziE4bpouODcZnogfbF4A8=";
-+    hash = "sha256-lRLKd7XV5VzdrlY2R65OdpWkSF9pRdHEriY810kSgI0=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580329
+base-commit: 35a249035ced9f9c4c79432703cd347c3083c1ca
