@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opa-envoy-plugin: 1.21.2-envoy-3 -> 1.22.0-envoy
-Date: Thu, 29 Oct 2026 16:30:51 +0000
-Message-ID: <580580.patch.a780734c2889@nixpkgs.nixlore.dev>
-In-Reply-To: <580580@nixpkgs.nixlore.dev>
-References: <580580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicati: 2.4.0.1 -> 2.4.1.0
+Date: Thu, 29 Oct 2026 16:31:51 +0000
+Message-ID: <580581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580580/commits/a780734c2889fc7dea1f36f18ad7867772d641f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580581
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opa-envoy-plugin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/duplicati/duplicati/releases/tag/v2.4.1.0_stable_2026-10-29
 
-diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-index d116167f240f..fc47169b270f 100644
---- a/pkgs/by-name/op/opa-envoy-plugin/package.nix
-+++ b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-@@ -14,16 +14,16 @@ assert
- 
- buildGoModule (finalAttrs: {
-   pname = "opa-envoy-plugin";
--  version = "1.21.2-envoy-3";
-+  version = "1.22.0-envoy";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa-envoy-plugin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SRxZUREiPMn+GVYt0qvZfCEDdCa90M8k+ZDNxOdpgMc=";
-+    hash = "sha256-mcW7uzZglK3CVu51NBfWIDVUtv6RIwIn7fzgLyKTNHk=";
-   };
- 
--  vendorHash = "sha256-lbnLMtrp6sjccJPla51czGvgtYihfEJsY06/kVPr2uk=";
-+  vendorHash = "sha256-WTuHVqCg5cBfv7EhBEt+Ems2/jKg4/gwymHAWkCCPBY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580581
+base-commit: bc55ca2970b483c8ce4952395e5aa24fa01c3c11
