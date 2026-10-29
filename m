@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "larsmoil" <larsmoil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] llvmPackages_git: 24.0.0-unstable-2026-07-26 -> 24.0.0-unstable-2026-08-23
-Date: Wed, 28 Oct 2026 23:11:24 +0000
-Message-ID: <558186.merged.1793229084@nixpkgs.nixlore.dev>
-In-Reply-To: <558186@nixpkgs.nixlore.dev>
-References: <558186@nixpkgs.nixlore.dev>
+Subject: Re: `cpython`: Runtime closure bloat: pulls in `apple-sdk` + `clang-wrapper`
+Date: Thu, 29 Oct 2026 19:00:15 +0000
+Message-ID: <558527.c6505747042@nixpkgs.nixlore.dev>
+In-Reply-To: <558527@nixpkgs.nixlore.dev>
+References: <558527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558186
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558527#issuecomment-6505747042
+X-GitHub-Login: larsmoil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d06206ddfc5c7d965354c30d8de92dee3c7e459a.
+I'm also experiencing this issue. It seems like someone created a pull request to fix it, but as far as I can tell they haven't gotten any response yet: https://github.com/NixOS/nixpkgs/pull/569465
