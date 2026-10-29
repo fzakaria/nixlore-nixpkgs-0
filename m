@@ -1,55 +1,64 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yggdrasil: 0.5.14 -> 0.5.15
-Date: Thu, 29 Oct 2026 12:36:23 +0000
-Message-ID: <580493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yggdrasil: 0.5.14 -> 0.5.15
+Date: Thu, 29 Oct 2026 12:36:24 +0000
+Message-ID: <580493.patch.bc5c872d6cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <580493@nixpkgs.nixlore.dev>
+References: <580493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580493/commits/bc5c872d6cd25462eaf360f5029dbd3195470c77
 X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Yggdrasil from 0.5.14 to 0.5.15, incorporating the update from #578426.
+Include the update from NixOS/nixpkgs#578426.
 
-Release notes: https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.15
+https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.15
 
-Skip `TestCurrentUserid` and `TestCommonUsername` on Darwin. These tests require root but call `user.Current()` before checking whether to skip. Sandboxed Darwin build UIDs may have no corresponding account entry, so the lookup fails before reaching the intended skip. Darwin execution remains unverified due to lack of local apple devices, will see if it passes the CI.
+Skip TestCurrentUserid and TestCommonUsername on Darwin. Both require
+root, but resolve the build user's account before their non-root skip.
+Sandboxed Darwin build UIDs may have no account database entry, causing
+these tests to fail before reaching the skip. Keep all other tests enabled.
 
-Codex (gpt-sol-6.1) assisted with the change, this description, and verification commands. The commit includes an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: R. Ryantm <ryantm-bot@ryantm.com>
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580493
-base-commit: ceb48b970d5e3c98492ae6386187600c43ff2014
+ pkgs/by-name/yg/yggdrasil/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
+index 7928a1c6ec87..a999565c94d4 100644
+--- a/pkgs/by-name/yg/yggdrasil/package.nix
++++ b/pkgs/by-name/yg/yggdrasil/package.nix
+@@ -3,20 +3,27 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nixosTests,
++  stdenv,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "yggdrasil";
+-  version = "0.5.14";
++  version = "0.5.15";
+ 
+   src = fetchFromGitHub {
+     owner = "yggdrasil-network";
+     repo = "yggdrasil-go";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-bjyn8p7hu1QYGjfB73g/1pbfaG65u/fBsBXdkq4xqgA=";
++    hash = "sha256-Z8niRksjOC6ZPx6Ot9QG9R3ZLWIJBTIjwGEa2EvBlg8=";
+   };
+ 
+-  vendorHash = "sha256-viQ70685CpvxK/lXu/2hQEebcX0Xu7g+tlSNXayArEM=";
++  vendorHash = "sha256-pZjyeDNZFpXhFUs50JzBmo46jQv66YghT6OzuOh6eDg=";
++
++  # These tests require root, but look up the build user before skipping.
++  # Sandboxed Darwin build UIDs may have no account database entry.
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "-skip=^(TestCurrentUserid|TestCommonUsername)$"
++  ];
+ 
+   subPackages = [
+     "cmd/genkeys"
