@@ -1,28 +1,26 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Thu, 29 Oct 2026 05:29:50 +0000
-Message-ID: <458881.c6488821295@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 05:31:01 +0000
+Message-ID: <458881.r5693283013@nixpkgs.nixlore.dev>
 In-Reply-To: <458881@nixpkgs.nixlore.dev>
 References: <458881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#issuecomment-6488821295
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#pullrequestreview-5693283013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After more thinking about this in the background, and usage with cargo-audit[able], I have come to a few conclusions:
+Thanks for contributing to the documentation.
 
-1. This can never ever block builds, there's too many false positives
-2. Should only be advisory.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Would be nice to use the cargo-auditable information we have. The best hopes I have for this are:
-1. Informing package maintainers of things they should think about when updating a package
-2. Give some data to scrape from Hydra logs for the security tracker
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-You can use this other tool I made recently to scan your systems today here https://github.com/RossSmyth/audit-nix-closure
-Just be warned most of the advisories are not useful.
-
-The new hook output
-https://gist.github.com/RossSmyth/5c70aa29e1170d2f9a89ce266119dd95
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
