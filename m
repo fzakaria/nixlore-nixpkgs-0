@@ -1,49 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspell: 0.60.8.2 -> 0.60.8.3
-Date: Thu, 29 Oct 2026 21:18:19 +0000
-Message-ID: <580681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspell: 0.60.8.2 -> 0.60.8.3
+Date: Thu, 29 Oct 2026 21:18:20 +0000
+Message-ID: <580681.patch.f27db16ad4ab@nixpkgs.nixlore.dev>
+In-Reply-To: <580681@nixpkgs.nixlore.dev>
+References: <580681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580681/commits/f27db16ad4ab63f11858f2e5a2f6a93c7d8e819a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: http://aspell.net/man-html/ChangeLog.html
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580681
-base-commit: bc4166fd4a4852bd7d86127f4940eabb3f82d67d
+ pkgs/development/libraries/aspell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+index bca638519896..db294c8325bd 100644
+--- a/pkgs/development/libraries/aspell/default.nix
++++ b/pkgs/development/libraries/aspell/default.nix
+@@ -28,11 +28,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "aspell";
+-  version = "0.60.8.2";
++  version = "0.60.8.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/aspell/aspell-${version}.tar.gz";
+-    hash = "sha256-V/5IY+rmBI9yJFqFdbRLcY+4XKFLn4wK/EGyVN/XaRk=";
++    hash = "sha256-BTTq4REyQFEg0R5Gv1lb1d0Ym8Ekunel3WquhhtIoWI=";
+   };
+ 
+   patches = lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
