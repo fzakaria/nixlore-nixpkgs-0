@@ -1,52 +1,71 @@
-From: "Sighery" <Sighery@users.noreply.github.com>
+From: "Sighery" <11218602+Sighery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.recline: 2025.12 -> 2026.5.1
-Date: Thu, 29 Oct 2026 19:53:16 +0000
-Message-ID: <580656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.recline: 2025.12 -> 2026.5.1
+Date: Thu, 29 Oct 2026 19:53:17 +0000
+Message-ID: <580656.patch.79ae2be8a4a1@nixpkgs.nixlore.dev>
+In-Reply-To: <580656@nixpkgs.nixlore.dev>
+References: <580656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580656/commits/79ae2be8a4a168aad35aba45d49bc59e20591d6c
 X-GitHub-Login: Sighery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of fixing the ZH fail build, I found it easier to update the package to the latest version.
-https://hydra.nixos.org/build/350423338
-
-For some reason the GitHub tag name is 2026.5.1 while the Python package version is 2026.5.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+For some reason the GitHub tag name is 2026.5.1 while the Python package
+version is 2026.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580656
-base-commit: ed2c4637bab5c5933127671128fd430876d0f551
+ .../python-modules/recline/default.nix        | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/recline/default.nix b/pkgs/development/python-modules/recline/default.nix
+index 4d8e3a29fb0d..4a0ab9a1f98b 100644
+--- a/pkgs/development/python-modules/recline/default.nix
++++ b/pkgs/development/python-modules/recline/default.nix
+@@ -1,28 +1,32 @@
+ {
+-  lib,
+   argcomplete,
+   buildPythonPackage,
++  docstring-parser,
+   fetchFromGitHub,
++  lib,
++  poetry-core,
+   pudb,
+   pytestCheckHook,
+-  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "recline";
+-  version = "2025.12";
++  version = "2026.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "NetApp";
+     repo = "recline";
+-    tag = "v${version}";
+-    hash = "sha256-xEH6fEq84nD3X6bPj1Yw36mjwHKlFKsVaMh4Iogzl18=";
++    tag = "v${finalAttrs.version}.1";
++    hash = "sha256-DQSLsMGS/YxchR4OfZGX2iPg7cqIJEoAScxYjKxOTFI=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
+ 
+-  dependencies = [ argcomplete ];
++  dependencies = [
++    argcomplete
++    docstring-parser
++  ];
+ 
+   nativeCheckInputs = [
+     pudb
+@@ -37,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
