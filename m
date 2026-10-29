@@ -1,37 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspell: 0.60.8.2 -> 0.60.8.3
-Date: Thu, 29 Oct 2026 21:18:20 +0000
-Message-ID: <580681.patch.f27db16ad4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <580681@nixpkgs.nixlore.dev>
-References: <580681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.imageio: disable broken png tests
+Date: Thu, 29 Oct 2026 21:18:28 +0000
+Message-ID: <580682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580681/commits/f27db16ad4ab63f11858f2e5a2f6a93c7d8e819a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: http://aspell.net/man-html/ChangeLog.html
----
- pkgs/development/libraries/aspell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #580338.
 
-diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index bca638519896..db294c8325bd 100644
---- a/pkgs/development/libraries/aspell/default.nix
-+++ b/pkgs/development/libraries/aspell/default.nix
-@@ -28,11 +28,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "aspell";
--  version = "0.60.8.2";
-+  version = "0.60.8.3";
- 
-   src = fetchurl {
-     url = "mirror://gnu/aspell/aspell-${version}.tar.gz";
--    hash = "sha256-V/5IY+rmBI9yJFqFdbRLcY+4XKFLn4wK/EGyVN/XaRk=";
-+    hash = "sha256-BTTq4REyQFEg0R5Gv1lb1d0Ym8Ekunel3WquhhtIoWI=";
-   };
- 
-   patches = lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580682
+base-commit: e420f3be1f4bd5d7ad2a2334d4271a7c88f451e9
