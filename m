@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.14.3 -> 1.14.5
-Date: Thu, 29 Oct 2026 08:07:40 +0000
-Message-ID: <579909.merged.1793261260@nixpkgs.nixlore.dev>
-In-Reply-To: <579909@nixpkgs.nixlore.dev>
-References: <579909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scooby: 0.12.0 -> 0.12.1
+Date: Thu, 29 Oct 2026 09:30:55 +0000
+Message-ID: <579830.merged.1793266255@nixpkgs.nixlore.dev>
+In-Reply-To: <579830@nixpkgs.nixlore.dev>
+References: <579830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579830
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 363f63414630c756850a25fd62b32f85c0a33092.
+Merged into master as 40093845d544418848ab44a54ecaa0a115702e88.
