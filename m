@@ -1,15 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop olcai
-Date: Thu, 29 Oct 2026 14:04:24 +0000
-Message-ID: <576972.merged.1793282664@nixpkgs.nixlore.dev>
-In-Reply-To: <576972@nixpkgs.nixlore.dev>
-References: <576972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop chrisrosset
+Date: Thu, 29 Oct 2026 14:04:41 +0000
+Message-ID: <577005.r5699013474@nixpkgs.nixlore.dev>
+In-Reply-To: <577005@nixpkgs.nixlore.dev>
+References: <577005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577005#pullrequestreview-5699013474
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a79b91314ace24837d722d8f46176553e2879f0.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
