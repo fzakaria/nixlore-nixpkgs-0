@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pretix: 2026.8.0 -> 2026.9.0
-Date: Thu, 29 Oct 2026 10:57:19 +0000
-Message-ID: <580463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pretix: 2026.8.0 -> 2026.9.0
+Date: Thu, 29 Oct 2026 10:57:20 +0000
+Message-ID: <580463.patch.85e051eb893e@nixpkgs.nixlore.dev>
+In-Reply-To: <580463@nixpkgs.nixlore.dev>
+References: <580463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580463/commits/85e051eb893ef0169e087f502aa3bbaf68148080
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 https://pretix.eu/about/en/blog/20261028-release-2026-8-1/
 https://pretix.eu/about/en/blog/20261029-release-2026-9-0/
-https://github.com/pretix/pretix@v2026.8.0...v2026.9.0
+https://github.com/pretix/pretix/compare/v2026.8.0...v2026.9.0
 
 Fixes: CVE-2026-101272, CVE-2026-101273, CVE-2026-101274
-Closes: #580443
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580463
-base-commit: e82e2f9c0649ca051efda5c304403897cc0d26d0
+ pkgs/by-name/pr/pretix/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 75d78d10403a..315d15a14667 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -19,7 +19,6 @@ let
+     packageOverrides = self: super: {
+       chardet = super.chardet_5;
+       django = super.django_5;
+-      djangorestframework = super.djangorestframework_3_17;
+       django-oauth-toolkit = super.django-oauth-toolkit_2;
+ 
+       stripe = super.stripe.overridePythonAttrs rec {
+@@ -42,14 +41,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "pretix";
+-  version = "2026.8.0";
++  version = "2026.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6/9Q8IxLdKb7p3LJUe+blLhETE0tI7zLUFdgrphieGo=";
++    hash = "sha256-PnCZbfGjp9aRrRld68KSqhawys0mynrNRdjfQPJ+iZA=";
+   };
+ 
+   patches = [
+@@ -63,9 +62,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    # unused
+-    sed -i "/setuptools-rust/d" pyproject.toml
+-
+     # unbreak dependency relaxation
+     substituteInPlace pyproject.toml \
+       --replace-fail '"backend"' '"setuptools.build_meta"' \
+@@ -79,7 +75,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-iHtQrZLqjz9RbcIAhFrY+mrIe5pqzE9vCOH0u7cC4MU=";
++    hash = "sha256-hh/VZCmM8PXsSnzueSaw4PcUrtSjMIQIqNhbl8tXbxQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -216,6 +212,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "pyjwt"
+     "pypdf"
+     "python-bidi"
++    "python-dateutil"
+     "qrcode"
+     "redis"
+     "reportlab"
