@@ -1,117 +1,86 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] deno: 2.9.3 -> 2.9.4
-Date: Thu, 29 Oct 2026 01:32:46 +0000
-Message-ID: <580339.patch.345c33a2747b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] deno: 2.9.4 -> 2.9.5; rusty-v8: 150.2.0 -> 150.4.0
+Date: Thu, 29 Oct 2026 01:32:47 +0000
+Message-ID: <580339.patch.8353a6b39689@nixpkgs.nixlore.dev>
 In-Reply-To: <580339@nixpkgs.nixlore.dev>
 References: <580339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580339/commits/345c33a2747b47c8c08208ee4369ea620973de2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580339/commits/8353a6b39689dce4cfe1c9c9a588a4dae58712b2
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also updates rusty-v8 from 149.4.0 to 150.2.0, and that required a
-new patch to make it build.
-And another deno test fails due to our build setup that we have to skip.
+This also required adding the deno build feature "v8" for it to actually
+build.
 
-(cherry picked from commit e2ee5d659c825f9ca4f91d2cc760ebd08312c807)
+(cherry picked from commit 1c47238221852445f3db3d8a44f2e7ca4bf9cf4d)
 ---
- pkgs/by-name/de/deno/package.nix                 |  8 +++++---
- .../de/deno/rusty-v8/c_additional_outputs.patch  | 16 ++++++++++++++++
- pkgs/by-name/de/deno/rusty-v8/default.nix        |  7 ++++---
- 3 files changed, 25 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/de/deno/rusty-v8/c_additional_outputs.patch
+ pkgs/by-name/de/deno/package.nix          | 7 ++++---
+ pkgs/by-name/de/deno/rusty-v8/default.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 9a419a7a2be0..6bb39823a69a 100644
+index 6bb39823a69a..300c4019d94c 100644
 --- a/pkgs/by-name/de/deno/package.nix
 +++ b/pkgs/by-name/de/deno/package.nix
 @@ -32,17 +32,17 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "deno";
--  version = "2.9.3";
-+  version = "2.9.4";
+-  version = "2.9.4";
++  version = "2.9.5";
  
    src = fetchFromGitHub {
      owner = "denoland";
      repo = "deno";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true; # required for tests
--    hash = "sha256-XMHlWK+lhyn1KO1CSxcuM3KzTjYviVrRw+FUL74bBPc=";
-+    hash = "sha256-ivch++yGRUyWtox/5QqomC4DlTvMBxK+gIcN9/7tt5E=";
+-    hash = "sha256-ivch++yGRUyWtox/5QqomC4DlTvMBxK+gIcN9/7tt5E=";
++    hash = "sha256-IEtUgjk0sYvHCRBH8JI4NVhT0J5qhmF0kJ5zq00n0ro=";
    };
  
--  cargoHash = "sha256-WZxyoD9WMnaLyD3/86R90KWC+9OA15fIMw8SjmovNHA=";
-+  cargoHash = "sha256-ynbHLZXkPPYpsC4dCu6jA6x8ftiTHWZ/uxzdbUcUaa0=";
+-  cargoHash = "sha256-ynbHLZXkPPYpsC4dCu6jA6x8ftiTHWZ/uxzdbUcUaa0=";
++  cargoHash = "sha256-b2RxrG2EEKRuEXQG818NwVQV7AgqZOyBYBW3/kGckZg=";
  
    patches = [
      ./patches/0002-tests-replace-hardcoded-paths.patch
-@@ -202,6 +202,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     # Wants to access /etc/resolv.conf: https://github.com/hickory-dns/hickory-dns/issues/2959
-     "--skip=tests::test_userspace_resolver"
-+    # We don't have a tmp dir with sticky bit during build
-+    "--skip=util::temp::test::test_ensure_secure_temp_parent_rejects_non_sticky_writable_dir"
+@@ -85,6 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildNoDefaultFeatures = true;
+   buildFeatures = [
+     "__vendored_zlib_ng"
++    "v8"
    ];
  
-   __darwinAllowLocalNetworking = true;
-diff --git a/pkgs/by-name/de/deno/rusty-v8/c_additional_outputs.patch b/pkgs/by-name/de/deno/rusty-v8/c_additional_outputs.patch
-new file mode 100644
-index 000000000000..ba9ad143ea40
---- /dev/null
-+++ b/pkgs/by-name/de/deno/rusty-v8/c_additional_outputs.patch
-@@ -0,0 +1,16 @@
-+Submodule build contains modified content
-+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-+index 11ddb4916..0bd001600 100644
-+--- a/build/config/compiler/BUILD.gn
-++++ b/build/config/compiler/BUILD.gn
-+@@ -2827,10 +2827,6 @@ config("split_dwarf") {
-+   # thinlto requires -gsplit-dwarf in ldflags.
-+   if (use_thin_lto && !is_apple) {
-+     ldflags = split_dwarf_flags
-+-  } else {
-+-    # .dwo files are generated when ThinLTO is not used.
-+-    c_additional_outputs =
-+-        [ "{{target_out_dir}}/{{label_name}}/{{source_name_part}}.dwo" ]
-+   }
-+ }
-+ 
+   # work around "error: unknown warning group '-Wunused-but-set-parameter'"
 diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
-index 5231d6c3aea7..adc8b18b5139 100644
+index adc8b18b5139..4c77f87983ac 100644
 --- a/pkgs/by-name/de/deno/rusty-v8/default.nix
 +++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
-@@ -70,26 +70,27 @@ let
+@@ -70,14 +70,14 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "rusty-v8";
--  version = "149.4.0";
-+  version = "150.2.0";
+-  version = "150.2.0";
++  version = "150.4.0";
  
    src = fetchFromGitHub {
      owner = "denoland";
      repo = "rusty_v8";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-n4dKtki9ov0lWBeLmMDI4Tpk8zQ8YYSf04QW6DTYisY=";
-+    hash = "sha256-Iwgc08bUHR4OiwqopJua6fkQYMOdC5k9TgoCmZQrWIw=";
+-    hash = "sha256-Iwgc08bUHR4OiwqopJua6fkQYMOdC5k9TgoCmZQrWIw=";
++    hash = "sha256-dzFIzoMgs5UmUcCnl2XiGBBjPnPuVhvT6JS56y+xvoo=";
    };
  
    patches = [
-     ./librusty_v8_no_downloads.patch
-     ./llvm22.patch
-     ./gn_inputs_fix.patch
-+    ./c_additional_outputs.patch
-   ]
-   ++ lib.optionals stdenv.targetPlatform.isDarwin [
+@@ -90,7 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      ./librusty_v8-darwin-fix-__rust_no_alloc_shim_is_unstable_v2.patch
    ];
  
--  cargoHash = "sha256-bGqg/6sfBaF/JpObgXyP4Mh+4P9zfuzd454m4wjluGw=";
-+  cargoHash = "sha256-M65ODvL+o3njO3SdbJaCvgRupoguCGCIoYY/dYiJPng=";
+-  cargoHash = "sha256-M65ODvL+o3njO3SdbJaCvgRupoguCGCIoYY/dYiJPng=";
++  cargoHash = "sha256-OSHGZLGO1UKf8HQVV9iH+XanCOJoc301UvoI8jXoygw=";
  
    nativeBuildInputs = [
      llvmPackages.clang
