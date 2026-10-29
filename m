@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 8.7.0 -> 8.9.0
-Date: Thu, 29 Oct 2026 21:35:45 +0000
-Message-ID: <580538.merged.1793309745@nixpkgs.nixlore.dev>
-In-Reply-To: <580538@nixpkgs.nixlore.dev>
-References: <580538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pshs: 0.4.3 -> 0.4.4
+Date: Thu, 29 Oct 2026 21:36:02 +0000
+Message-ID: <580542.r5705294665@nixpkgs.nixlore.dev>
+In-Reply-To: <580542@nixpkgs.nixlore.dev>
+References: <580542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580538
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580542#pullrequestreview-5705294665
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc7e67109c04d8cab18973544a9853caed8ad442.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
