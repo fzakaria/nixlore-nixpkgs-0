@@ -1,35 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime_36: 36.0.18 -> 36.0.19
-Date: Thu, 29 Oct 2026 06:10:30 +0000
-Message-ID: <580395.patch.fb531c9ea497@nixpkgs.nixlore.dev>
-In-Reply-To: <580395@nixpkgs.nixlore.dev>
-References: <580395@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.django_5: 5.2.18 -> 5.2.19
+Date: Thu, 29 Oct 2026 06:10:31 +0000
+Message-ID: <580394.patch.39b3e4ef5816@nixpkgs.nixlore.dev>
+In-Reply-To: <580394@nixpkgs.nixlore.dev>
+References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580395/commits/fb531c9ea497b83820bdf8d3e7ba1111c8383d30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/39b3e4ef581647d7e8430c6fdb457f4b1f742642
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://docs.djangoproject.com/en/5.2/releases/5.2.19/
+https://www.djangoproject.com/weblog/2026/nov/03/security-releases/
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 24c9d921014b..5482794a0699 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -17,9 +17,9 @@
- let
-   sources = {
-     lts-36 = {
--      version = "36.0.18";
--      hash = "sha256-HTWu8NI7SnaMR2dUzBAxVyWd9pbe51aPnYUoNkyHgKo=";
--      cargoHash = "sha256-r//pGU4r/GUPQSaRk001JPhuplNZEtRfeq7wqB6mn78=";
-+      version = "36.0.19";
-+      hash = "sha256-zp/BEh1uWaDEGeyqZUZ4PyNGzMDx1hUruMS499yEJA8=";
-+      cargoHash = "sha256-h5qEnyhIDxZIbvuiQ/kKZvxcRwynHm18X2jQcY/ChgE=";
-     };
-     main = {
-       version = "50.0.0";
+Fixes:
+CVE-2026-108147, CVE-2026-111211, CVE-2026-111362, CVE-2026-113593,
+CVE-2026-113733, CVE-2026-114582
+---
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 12424533b970..a47d599782a4 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -41,14 +41,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "django";
+-  version = "5.2.18";
++  version = "5.2.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "django";
+     repo = "django";
+     tag = finalAttrs.version;
+-    hash = "sha256-XoNmtE4gmpm/i9vfaQwHZw1q6ctxSvotu0I+02UZutk=";
++    hash = "sha256-XnSmncUWLnWLGRCvWC1AsBfNJnxg2dLnv5asLGXV3c0=";
+   };
+ 
+   patches = [
