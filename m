@@ -1,69 +1,67 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/44] python3Packages.oslo-log: use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:10 +0000
-Message-ID: <580416.patch.d1cb431badb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/44] python3Packages.oslo-metrics: use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:11 +0000
+Message-ID: <580416.patch.4a9d5d7ef594@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/d1cb431badb8ddec1ddeb9a89a19f745bfec45da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/4a9d5d7ef5948878f1e72daf5a0c4bc7525c12d0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-log/default.nix       | 19 ++++++++++++++-----
+ .../python-modules/oslo-metrics/default.nix   | 19 ++++++++++++++-----
  1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 50bb52bcb7cb..9c02b3186e1c 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -22,7 +22,7 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
+index 54080539e049..d2503d24cdd5 100644
+--- a/pkgs/development/python-modules/oslo-metrics/default.nix
++++ b/pkgs/development/python-modules/oslo-metrics/default.nix
+@@ -17,7 +17,7 @@
+   stestrCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "oslo-log";
-   version = "8.3.0";
+   pname = "oslo-metrics";
+   version = "0.16.0";
    pyproject = true;
-@@ -30,13 +30,19 @@ buildPythonPackage rec {
+@@ -25,11 +25,17 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "oslo.log";
+     repo = "oslo.metrics";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-teESuCQg8fxCWPMUWTTYyBIGSn9m916Uoy3UkWArVVs=";
+     hash = "sha256-LV4NGHs0lBtktjzboOsPOnA56QqjnaKwtGGdy5WlW6Q=";
    };
  
-   # Manually set version because prb wants to get it from the git upstream repository (and we are
-   # installing from tarball instead)
 -  env.PBR_VERSION = version;
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
 +
 +  postPatch = ''
 +    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include oslo_log *" > MANIFEST.in
++    echo "recursive-include oslo_metrics *" > MANIFEST.in
 +  '';
  
-   build-system = [ setuptools ];
- 
-@@ -64,7 +70,10 @@ buildPythonPackage rec {
-     "test_timed_rotate_log"
+   build-system = [
+     pbr
+@@ -47,7 +53,10 @@ buildPythonPackage rec {
+     stestrCheckHook
    ];
  
--  pythonImportsCheck = [ "oslo_log" ];
+-  pythonImportsCheck = [ "oslo_metrics" ];
 +  pythonImportsCheck = [
-+    "oslo_log"
-+    "oslo_log.cmds"
++    "oslo_metrics"
++    "oslo_metrics.metrics"
 +  ];
  
-   __darwinAllowLocalNetworking = true;
- 
-@@ -75,4 +84,4 @@ buildPythonPackage rec {
+   meta = {
+     description = "OpenStack library for collecting metrics from Oslo libraries";
+@@ -55,4 +64,4 @@ buildPythonPackage rec {
      license = lib.licenses.asl20;
      teams = [ lib.teams.openstack ];
    };
