@@ -1,34 +1,52 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Sighery" <Sighery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.osmnx: fix build
-Date: Thu, 29 Oct 2026 19:51:13 +0000
-Message-ID: <580655.patch.8b6470543b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <580655@nixpkgs.nixlore.dev>
-References: <580655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.recline: 2025.12 -> 2026.5.1
+Date: Thu, 29 Oct 2026 19:53:16 +0000
+Message-ID: <580656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580655/commits/8b6470543b1a83886dc5d1941b96d6c747f7770f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580656
+X-GitHub-Login: Sighery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osmnx/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+As part of fixing the ZH fail build, I found it easier to update the package to the latest version.
+https://hydra.nixos.org/build/350423338
 
-diff --git a/pkgs/development/python-modules/osmnx/default.nix b/pkgs/development/python-modules/osmnx/default.nix
-index 3c172224d708..7b04bd195b8e 100644
---- a/pkgs/development/python-modules/osmnx/default.nix
-+++ b/pkgs/development/python-modules/osmnx/default.nix
-@@ -32,6 +32,11 @@ buildPythonPackage rec {
- 
-   build-system = [ uv-build ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build==0.11.*" uv_build
-+  '';
-+
-   dependencies = [
-     geopandas
-     matplotlib
+For some reason the GitHub tag name is 2026.5.1 while the Python package version is 2026.5.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580656
+base-commit: ed2c4637bab5c5933127671128fd430876d0f551
