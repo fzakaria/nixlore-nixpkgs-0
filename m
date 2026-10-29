@@ -1,24 +1,78 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sebastian Kowalak" <contact+nix@skowalak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-26.05] element-{desktop,web-unwrapped}: 1.12.30 -> 1.12.33, use electron 44, element-call: 0.20.3 -> 0.28.0
-Date: Thu, 29 Oct 2026 21:14:21 +0000
-Message-ID: <580679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] element-desktop: 1.12.30 -> 1.12.33
+Date: Thu, 29 Oct 2026 21:14:22 +0000
+Message-ID: <580679.patch.279b572d8285@nixpkgs.nixlore.dev>
+In-Reply-To: <580679@nixpkgs.nixlore.dev>
+References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/279b572d8285322d739877563ff37fcfd7fe8464
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576521.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.33
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.32
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.31
+Diff: https://github.com/element-hq/element-web/compare/v1.12.30...v1.12.33
+(cherry picked from commit 5c02a4936acc1c486675941248a46c8e87230ba1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580679
-base-commit: e420f3be1f4bd5d7ad2a2334d4271a7c88f451e9
+ pkgs/by-name/el/element-desktop/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index ee26e09e31ce..5bc24b283187 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -5,7 +5,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   nodejs,
+-  electron_42,
++  electron_44,
+   element-web,
+   callPackage,
+   typescript,
+@@ -27,18 +27,18 @@
+ 
+ let
+   pnpm = pnpm_11;
+-  electron = electron_42;
++  electron = electron_44;
+   seshat = callPackage ./seshat { };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-desktop";
+-  version = "1.12.30";
++  version = "1.12.33";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4MdfIEfpWtYHmBGMX7d1S/PgUpHLTLIkVT28/LpeSm0=";
++    hash = "sha256-eNa91kkOPH4su4xp5Nejrd6Y1gnrNjHhjfoLRckpxAY=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-6Kyv9Hp6p04JVmDfAyMkb0AAbRqswthNvku0S42QzDA=";
++    hash = "sha256-x/fZlTMVrsYUzZJWZ6RTeDhrKh0Si+mnTbx0eESP/qM=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+@@ -104,8 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Not used here because we link element-web in installPhase, but electron-builder throws an error if it is not present
+     asar p ${element-web} apps/desktop/webapp.asar
+ 
+-    faketty pnpm -C apps/desktop exec nx build:ts
+-    faketty pnpm -C apps/desktop exec nx build:res
++    faketty pnpm -C apps/desktop exec nx build:ts --outputStyle=static
++    faketty pnpm -C apps/desktop exec nx build:res --outputStyle=static
+     pnpm -C apps/desktop exec electron-builder --dir -c.electronDist=electron-dist -c.electronVersion=${electron.version} -c.mac.identity=null
+ 
+     cd apps/desktop
