@@ -1,163 +1,52 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Darwin "Broken" packages
-Date: Thu, 29 Oct 2026 17:07:18 +0000
-Message-ID: <580596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] gst_all_1.gst-devtools: add missing zstd dependency
+Date: Thu, 29 Oct 2026 17:08:51 +0000
+Message-ID: <580597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580596
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580597
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…that aren't really broken
+Probably fallout from https://github.com/NixOS/nixpkgs/pull/537108.
 
-These were marked broken some time in the past and never revisited. They build with `NIXPKGS_ALLOW_BROKEN=1` and `--option sandbox false`. Note: Some of these may have a broken dependency that needs to be marked as unbroken.
+Hydra: https://hydra.nixos.org/build/351394412
+Tracking: https://github.com/NixOS/nixpkgs/issues/570944
 
-Remember to include `Tracking #580596` in your PR so we know which ones have been done.
+## Things done
 
-P.S. Some of these may be fine on aarch64 but marked broken on x86_64.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- acme-dns #582342
-- alcom
-- apacheHttpdPackages.mod_python
-- ~arrow-cpp~
-- azurehound
-- barrage
-- batmon
-- bettercap
-- bic
-- bigloo
-- cdk-go
-- chickenPackages_5.chickenEggs.glut
-- chickenPackages_5.chickenEggs.opengl
-- chickenPackages_5.chickenEggs.stty
-- chrony
-- ciftilib
-- coan
-- cod
-- conceal
-- coturn
-- csound
-- dapl
-- dapl-native
-- dnsmonster
-- docuseal
-- element
-- enigma
-- evebox
-- fastnlo-toolkit
-- fishPlugins.fzf
-- fjo
-- flex-ndax
-- flitter
-- freedroid
-- freenukum
-- gapcast
-- geoclue2
-- ghidra
-- git-chain
-- git-instafix
-- gittyup
-- go-mtpfs
-- gotify-desktop
-- grit
-- gwyddion
-- hof
-- homebridge-config-ui-x
-- http-scanner
-- i3lock-color
-- inav-blackbox-tools
-- jfsw
-- jp2a
-- jsign
-- jx
-- kea
-- klog-rs
-- kokkos
-- l8w8jwt
-- lc0
-- libaosd
-- libfilezilla #580451
-- libmpd
-- livedl
-- luaPackages.luxio
-- lxqt.compton-conf
-- lxqt.libdbusmenu-lxqt
-- lxqt.qtermwidget
-- magika-cli
-- maigret
-- minc_tools
-- mlton20210117Binary
-- mole
-- monosat
-- motion
-- mruby
-- mucommander
-- muso
-- mynewt-newtmgr
-- navidrome
-- nginxModules.zip
-- nix-serve
-- nncp
-- npush
-- ntpd-rs
-- ocamlPackages.superbol-studio-oss
-- octavePackages.strings
-- oculante
-- omorfi
-- openrefine
-- p2pool
-- packr
-- passes
-- perlPackages.ImagePNGLibpng
-- perlPackages.WWWMechanizeCGI
-- pict-rs
-- pithos
-- pmars
-- pomodoro
-- powermanga
-- python3Packages.hmmlearn
-- python3Packages.kestra
-- python3Packages.matplotlib-venn
-- python3Packages.pyhanko
-- python3Packages.pypass
-- python3Packages.pysmbc
-- python3Packages.simpful
-- python3Packages.trytond
-- ragelDev
-- rsop
-- rubyPackages.ovirt-engine-sdk
-- rust-synapse-compress-state
-- sanjuuni
-- sbcl
-- schleuder
-- signal-backup-deduplicator
-- slepc
-- slimevr-server
-- solanum
-- speedcrunch
-- stormlib
-- supertuxkart
-- swego
-- swt
-- tartan
-- tclPackages.rl_json
-- telepathy-mission-control
-- tipidee
-- unison
-- uppy-companion
-- vors
-- vpv
-- vsmartcard-pcsc-relay
-- wahay
-- x16.rom
-- xnec2c
-- xschem
-- yaegi
-- ytui-music
-- zim
-- zmap
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580596
+GitHub: https://github.com/NixOS/nixpkgs/pull/580597
+base-commit: 83075127840c6cf06b93b26acc82a383adc91133
