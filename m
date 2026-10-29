@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-y-icons: 1.9.7 -> 1.9.8
-Date: Thu, 29 Oct 2026 15:12:28 +0000
-Message-ID: <580332.merged.1793286748@nixpkgs.nixlore.dev>
-In-Reply-To: <580332@nixpkgs.nixlore.dev>
-References: <580332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.14.3 -> 0.14.4
+Date: Thu, 29 Oct 2026 15:56:37 +0000
+Message-ID: <580321.c6501641694@nixpkgs.nixlore.dev>
+In-Reply-To: <580321@nixpkgs.nixlore.dev>
+References: <580321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580332
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580321#issuecomment-6501641694
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7019de098d0f01cf08e87a5d90dec3275c289c64.
+@NixOS/nixpkgs-merge-bot merge
