@@ -1,15 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mcp-nixos: apply patch to fix flaky test
-Date: Thu, 29 Oct 2026 15:50:04 +0000
-Message-ID: <580563.c6501482283@nixpkgs.nixlore.dev>
-In-Reply-To: <580563@nixpkgs.nixlore.dev>
-References: <580563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: use system aws-lc and sqlite
+Date: Thu, 29 Oct 2026 15:51:11 +0000
+Message-ID: <580564.closed.1793289071@nixpkgs.nixlore.dev>
+In-Reply-To: <580564@nixpkgs.nixlore.dev>
+References: <580564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580563#issuecomment-6501482283
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580564
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
