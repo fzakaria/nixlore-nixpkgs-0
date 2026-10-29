@@ -1,27 +1,47 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.nvidia: add options for 4th gen NVSwitch config
-Date: Mon, 26 Oct 2026 16:11:39 +0000
-Message-ID: <570795.rc4379579819@nixpkgs.nixlore.dev>
-In-Reply-To: <570795.rc4209310113@nixpkgs.nixlore.dev>
-References: <570795@nixpkgs.nixlore.dev> <570795.rc4209310113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
+Date: Thu, 29 Oct 2026 02:17:02 +0000
+Message-ID: <570679.rc4408055482@nixpkgs.nixlore.dev>
+In-Reply-To: <570679.patch.40abf336ba85@nixpkgs.nixlore.dev>
+References: <570679@nixpkgs.nixlore.dev> <570679.patch.40abf336ba85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570795#discussion_r4379579819
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4408055482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -85,6 +88,88 @@ in
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -58,26 +58,38 @@ let
 > [...]
-> +          package set whose NSCQ/NVSDM version matches your driver:
-> +
-> +          - `pkgs.cudaPackages_13_1` for DC 590 drivers (NSCQ/NVSDM 590.x)
-> +          - `pkgs.cudaPackages_13_0` for DC 580 drivers (NSCQ/NVSDM 580.x)
-> +          - `pkgs.cudaPackages_12_9` for DC 575 drivers (NSCQ/NVSDM 575.x)
-> +
-> +          If left at the default (`pkgs.cudaPackages`, currently CUDA 12.9),
-> +          ensure it matches your driver, or override it explicitly.
+> +              user = cfg.user;
+> +              group = cfg.group;
+> +              supp-group = if enableRedis then redisServer.group else null;
+> +            }
+> +          } -- ${lib.getExe cfg.package} "$@";;
+> +        "${cfg.user}")
+> +          exec ${lib.getExe cfg.package} "$@";;
+> +        *)
 
-Removed the example combinations so that they don't age badly.
+We need to do the root user check earlier:
+
+```
+ ➜ paperless-manage
+/run/current-system/sw/bin/paperless-manage: line 46: /run/secrets/rendered/paperless/environment: Permission denied
+/run/current-system/sw/bin/paperless-manage: line 52: cd: /var/lib/paperless: Permission denied
+/run/current-system/sw/bin/paperless-manage: line 61: root: command not found
+/run/current-system/sw/bin/paperless-manage: line 61: paperless: command not found
+Aborting, paperless-manage must be run as  or user !
+usage: sudo -h | -K | -k | -V
+usage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]
+usage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user]
+            [-u user] [command [arg ...]]
+usage: sudo [-ABbEHkNnPS] [-C num] [-D directory]
+            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]
+            [-u user] [VAR=value] [-i | -s] [command [arg ...]]
+usage: sudo -e [-ABkNnS] [-C num] [-D directory]
+            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]
+            [-u user] file ...
+You may wish to rerun this with
+```
