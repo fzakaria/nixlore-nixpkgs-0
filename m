@@ -1,15 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 3.0.2 -> 3.0.3
-Date: Thu, 29 Oct 2026 23:35:55 +0000
-Message-ID: <580708.merged.1793316955@nixpkgs.nixlore.dev>
-In-Reply-To: <580708@nixpkgs.nixlore.dev>
-References: <580708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: fix forced system dependencies
+Date: Thu, 29 Oct 2026 23:39:54 +0000
+Message-ID: <580676.rc4419019748@nixpkgs.nixlore.dev>
+In-Reply-To: <580676.patch.38ed9802ed2a@nixpkgs.nixlore.dev>
+References: <580676@nixpkgs.nixlore.dev> <580676.patch.38ed9802ed2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580708
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580676#discussion_r4419019748
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd5f3a26e477499546422219119fe4b452ff42e5.
+> diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
+> @@ -20,8 +20,7 @@
+>    mimalloc,
+>    jemalloc,
+>    rust-jemalloc-sys,
+> -  # Another alternative is to try `mimalloc`
+> -  polarsMemoryAllocator ? mimalloc, # polarsJemalloc,
+> +  polarsMemoryAllocator ? polarsJemalloc, # polarsJemalloc,
+
+```suggestion
+  polarsMemoryAllocator ? polarsJemalloc, # mimalloc (cf. meta.problems),
+```
+
+But anycase, thanks for handling!..
