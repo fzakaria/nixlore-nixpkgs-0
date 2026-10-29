@@ -1,51 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.msgpack: 1.2.1 -> 1.2.4
-Date: Thu, 29 Oct 2026 12:46:03 +0000
-Message-ID: <580500.patch.37bdf2892452@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] borgbackup: relax msgpack version range
+Date: Thu, 29 Oct 2026 12:46:04 +0000
+Message-ID: <580500.patch.f45151c431b9@nixpkgs.nixlore.dev>
 In-Reply-To: <580500@nixpkgs.nixlore.dev>
 References: <580500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580500/commits/37bdf2892452300555a99201df581724cdd49377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580500/commits/f45151c431b9e7a869517ff609e057622b98f5f7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/msgpack/msgpack-python/compare/v1.2.1...v1.2.4
-
-Changelog: https://github.com/msgpack/msgpack-python/blob/v1.2.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/msgpack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bo/borgbackup/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
-index 3f519e329565..3b5c1a2822fc 100644
---- a/pkgs/development/python-modules/msgpack/default.nix
-+++ b/pkgs/development/python-modules/msgpack/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "msgpack";
--  version = "1.2.1";
-+  version = "1.2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "msgpack";
-     repo = "msgpack-python";
-     tag = "v${version}";
--    hash = "sha256-L8nU+n0M3NJvQzjRlWESXvzP6CxR5CTSu7UkeGfHHUs=";
-+    hash = "sha256-BLuQYb0ClT2t91vPgM/ObemWTtdIOaPLHRwDzXlGM/k=";
+diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+index 951989af214b..1bdf6d2087ab 100644
+--- a/pkgs/by-name/bo/borgbackup/package.nix
++++ b/pkgs/by-name/bo/borgbackup/package.nix
+@@ -33,6 +33,13 @@ python.pkgs.buildPythonApplication (finalAttrs: {
    };
  
-   build-system = [ setuptools ];
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "MessagePack serializer implementation";
-     homepage = "https://github.com/msgpack/msgpack-python";
--    changelog = "https://github.com/msgpack/msgpack-python/blob/${src.tag}/ChangeLog.rst";
-+    changelog = "https://github.com/msgpack/msgpack-python/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ nickcao ];
-   };
+   postPatch = ''
++    # Upstream is very sensible about msgpack versions, but the updates to here did not change any relevant code,
++    # so basically backport the essential changes from the bump commits, instead of relaxing the version freely.
++    substituteInPlace src/borg/helpers/msgpack.py \
++      --replace-fail "(1, 2, 1)" "(1, 2, 4)"
++    substituteInPlace pyproject.toml \
++      --replace-fail "<=1.2.1" "<=1.2.4"
++
+     # sandbox does not support setuid/setgid/sticky bits
+     substituteInPlace src/borg/testsuite/archiver.py \
+       --replace-fail "0o4755" "0o0755"
