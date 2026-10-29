@@ -1,26 +1,15 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 31.1 -> 32.1
-Date: Thu, 29 Oct 2026 13:57:10 +0000
-Message-ID: <580510.rc4413230140@nixpkgs.nixlore.dev>
-In-Reply-To: <580510.rc4413128384@nixpkgs.nixlore.dev>
-References: <580510@nixpkgs.nixlore.dev> <580510.rc4413128384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pip: unvendor dependencies
+Date: Thu, 29 Oct 2026 13:59:15 +0000
+Message-ID: <580509.closed.1793282355@nixpkgs.nixlore.dev>
+In-Reply-To: <580509@nixpkgs.nixlore.dev>
+References: <580509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580510#discussion_r4413230140
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitcoin/package.nix b/pkgs/by-name/bi/bitcoin/package.nix
-> @@ -27,8 +27,8 @@
->    # The list can be found at https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys
->    builderKeys ? [
->      "152812300785C96444D3334D17565732E08E5E41" # achow101.gpg
-> -    "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
-> -    "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
-> +    # "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg (not signed 32.1)
-> +    # "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg (not signed 32.1)
->      # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.1)
-
-laanwj didn't sign 32.1 (none of their 4 keys is among the 8 signatures on SHA256SUMS.asc), so I updated the comment to 32.1.
+Closed without merging.
