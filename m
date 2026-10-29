@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.objgraph: 3.6.2 -> 3.7.0
-Date: Thu, 29 Oct 2026 03:49:22 +0000
-Message-ID: <580369.closed.1793245762@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 03:49:24 +0000
+Message-ID: <580369.reopened.1793245764@nixpkgs.nixlore.dev>
 In-Reply-To: <580369@nixpkgs.nixlore.dev>
 References: <580369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
