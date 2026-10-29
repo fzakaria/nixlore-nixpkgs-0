@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-ld: 2.0.6 -> 2.0.7
-Date: Thu, 29 Oct 2026 15:29:21 +0000
-Message-ID: <579965.merged.1793287761@nixpkgs.nixlore.dev>
-In-Reply-To: <579965@nixpkgs.nixlore.dev>
-References: <579965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.311 -> 2.1.312
+Date: Thu, 29 Oct 2026 18:40:50 +0000
+Message-ID: <579943.merged.1793299250@nixpkgs.nixlore.dev>
+In-Reply-To: <579943@nixpkgs.nixlore.dev>
+References: <579943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579943
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7dc670d55acc8b09995f9e923c4796140affaf8.
+Merged into master as 48be08865df9654b45b01d77e6a1803f5c5de3c0.
