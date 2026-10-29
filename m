@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: fix hash for `yaehmop`
-Date: Thu, 29 Oct 2026 10:27:31 +0000
-Message-ID: <579551.merged.1793269651@nixpkgs.nixlore.dev>
-In-Reply-To: <579551@nixpkgs.nixlore.dev>
-References: <579551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.68 -> 1.8.70
+Date: Thu, 29 Oct 2026 11:01:46 +0000
+Message-ID: <579371.c6494895399@nixpkgs.nixlore.dev>
+In-Reply-To: <579371@nixpkgs.nixlore.dev>
+References: <579371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579551
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579371#issuecomment-6494895399
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d9ae42e3e5247f0d05a712316e9f1606baf66a8.
+telegram-desktop is failed to build. So I don't merge this now.
