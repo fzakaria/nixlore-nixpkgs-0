@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes-tui: 1.3.0 -> 1.3.2
-Date: Thu, 29 Oct 2026 11:43:23 +0000
-Message-ID: <580458.c6495730002@nixpkgs.nixlore.dev>
-In-Reply-To: <580458@nixpkgs.nixlore.dev>
-References: <580458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport 26.05] Revert "uv: use only the system CA store"
+Date: Thu, 29 Oct 2026 11:45:11 +0000
+Message-ID: <580472.merged.1793274311@nixpkgs.nixlore.dev>
+In-Reply-To: <580472@nixpkgs.nixlore.dev>
+References: <580472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580458#issuecomment-6495730002
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580472
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as b65cc898a1b74ba93a45b15f6884502bbfb8cf68.
