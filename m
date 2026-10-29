@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.1.4 -> 0.1.5
-Date: Thu, 29 Oct 2026 22:23:52 +0000
-Message-ID: <580543.merged.1793312632@nixpkgs.nixlore.dev>
-In-Reply-To: <580543@nixpkgs.nixlore.dev>
-References: <580543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-iam: 2.24.0 -> 2.26.0
+Date: Thu, 29 Oct 2026 23:03:12 +0000
+Message-ID: <580513.merged.1793314992@nixpkgs.nixlore.dev>
+In-Reply-To: <580513@nixpkgs.nixlore.dev>
+References: <580513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580543
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580513
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 389d75bf29a016543892e5eddaddedae3a05523e.
+Merged into staging-next as 510737e8925df062f81e0a6d209e305467035db4.
