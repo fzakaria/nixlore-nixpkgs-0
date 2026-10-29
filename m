@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code: default to darwin system certificate bundle
-Date: Thu, 29 Oct 2026 00:09:46 +0000
-Message-ID: <579756.rc4407400675@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 16:21:40 +0000
+Message-ID: <579756.rc4414954430@nixpkgs.nixlore.dev>
 In-Reply-To: <579756.rc4400731045@nixpkgs.nixlore.dev>
 References: <579756@nixpkgs.nixlore.dev> <579756.rc4400731045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579756#discussion_r4407400675
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579756#discussion_r4414954430
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
 > +        --set-default NODE_EXTRA_CA_CERTS /etc/ssl/certs/ca-certificates.crt \
 
-> apparently still generates a binary
-
-I don't think so. I see a shell script.
+yeah, i see why i misread this. you're right it's a shell script.
