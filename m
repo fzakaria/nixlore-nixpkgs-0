@@ -1,70 +1,49 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyopengl: enable checks on linux
-Date: Thu, 29 Oct 2026 16:50:31 +0000
-Message-ID: <580590.patch.75680aeff052@nixpkgs.nixlore.dev>
-In-Reply-To: <580590@nixpkgs.nixlore.dev>
-References: <580590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paseo: 0.13.2 -> 0.14.0
+Date: Thu, 29 Oct 2026 16:52:44 +0000
+Message-ID: <580592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580590/commits/75680aeff052d9468df226277265fb17087e1aaa
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580592
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyopengl/default.nix       | 34 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.14.0/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
-index b8c0547b3a30..2a7579fc8903 100644
---- a/pkgs/development/python-modules/pyopengl/default.nix
-+++ b/pkgs/development/python-modules/pyopengl/default.nix
-@@ -7,6 +7,10 @@
-   replaceVars,
-   setuptools,
-   stdenv,
-+  pytestCheckHook,
-+  pygame,
-+  psutil,
-+  xvfb,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -30,9 +34,33 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
--  # mosts tests fail in the nix sandbox with:
--  #  GLX is not supported
--  doCheck = false;
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+  nativeCheckInputs = [
-+    xvfb
-+    mesa.llvmpipeHook
-+    pytestCheckHook
-+    pygame
-+    psutil
-+  ];
-+
-+  # setup a virtual x11 display
-+  preCheck = ''
-+    export DISPLAY=:$((2000 + $RANDOM % 1000))
-+    Xvfb $DISPLAY -screen 5 1024x768x8 &
-+    xvfb_pid=$!
-+  '';
-+  postCheck = ''
-+    kill $xvfb_pid
-+  '';
-+
-+  disabledTests = [
-+    # undefined symbol: glutSolidTeapot
-+    "test_check_glut_load"
-+    # gbmdevice is None
-+    "test_egl_ext_enumerate"
-+    # failed assertion: assert depth in (1, (1,))
-+    "test_glCallLists_twice2"
-+  ];
- 
-   # PyOpenGL looks for libraries during import, making this a somewhat decent test of our patching
-   # (these are impure deps on darwin)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580592
+base-commit: a8a21d2dd68dac159a3cd59932a4628e1c94a326
