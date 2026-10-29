@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatus: 5.37.0 -> 5.38.0
-Date: Thu, 29 Oct 2026 02:22:20 +0000
-Message-ID: <580347.patch.fe3c74fa754d@nixpkgs.nixlore.dev>
-In-Reply-To: <580347@nixpkgs.nixlore.dev>
-References: <580347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.114.0 -> 1.126.0
+Date: Thu, 29 Oct 2026 02:29:33 +0000
+Message-ID: <580346.c6486232278@nixpkgs.nixlore.dev>
+In-Reply-To: <580346@nixpkgs.nixlore.dev>
+References: <580346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580347/commits/fe3c74fa754d3ee33d0a75437ed575bd317a3687
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580346#issuecomment-6486232278
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gatus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
-index 78336f1369f7..f35957864cc3 100644
---- a/pkgs/by-name/ga/gatus/package.nix
-+++ b/pkgs/by-name/ga/gatus/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gatus";
--  version = "5.37.0";
-+  version = "5.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "TwiN";
-     repo = "gatus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-t/XKrXBMf9r6Nrctyc4ZgB8elybhDh8dAV4ATjdNJpo=";
-+    hash = "sha256-ols3YIqrrpZk+aNc5o5mCtvS2YDkqhMsIrL57YA7pLo=";
-   };
- 
--  vendorHash = "sha256-W0m2lRyHW++XknHW/gn4Vye55hZY4BWsC5ZT9joufeA=";
-+  vendorHash = "sha256-/IfnwjAtBK0qlGQz7uqGzQ0nw7emW7jdptEMYoTMSoQ=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 580346`
+Commit: [`379552292f573db5e7416d6dea15f2b6e84011da`](https://github.com/NixOS/nixpkgs/commit/379552292f573db5e7416d6dea15f2b6e84011da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/379552292f573db5e7416d6dea15f2b6e84011da..pull/580346/head))
+Merge: [`612959f157301a5a2eb5f215f936800d30dde20b`](https://github.com/NixOS/nixpkgs/commit/612959f157301a5a2eb5f215f936800d30dde20b)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/40805537266/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- glab
+- glab-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- glab
+- glab-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- glab
+- glab-tui
