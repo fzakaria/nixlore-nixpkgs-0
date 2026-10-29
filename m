@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pcre: drop
-Date: Thu, 29 Oct 2026 00:32:30 +0000
-Message-ID: <578893.c6484483787@nixpkgs.nixlore.dev>
-In-Reply-To: <578893@nixpkgs.nixlore.dev>
-References: <578893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_5: disable afalg engine
+Date: Thu, 29 Oct 2026 00:50:04 +0000
+Message-ID: <579040.merged.1793235004@nixpkgs.nixlore.dev>
+In-Reply-To: <579040@nixpkgs.nixlore.dev>
+References: <579040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578893#issuecomment-6484483787
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579040
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskellPackages.regex-pcre-builtin` includes an even older bundled version of the same unmaintained library and should probably dropped too. 😢
-
-The upgrade path for Haskell users of `regex-pcre` and `regex-pcre-builtin` seems to be `regex-pcre2`, with just a few renames (e.g. `Text.Regex.PCRE` → `Text.Regex.PCRE2`, `compUTF8` → `compUTF`, `execBlank` → `matchBlank`).
+Merged into staging as 3ff7c94c708f2627d62ae12b3bcf16f8c7b0f72a.
