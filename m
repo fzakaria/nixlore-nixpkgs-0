@@ -1,19 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "knikou01" <knikou01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.98 -> 1.0.105
-Date: Thu, 29 Oct 2026 13:16:48 +0000
-Message-ID: <580161.c6497728295@nixpkgs.nixlore.dev>
-In-Reply-To: <580161@nixpkgs.nixlore.dev>
-References: <580161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprkbm: init at 0.1.0
+Date: Thu, 29 Oct 2026 14:42:42 +0000
+Message-ID: <580136.c6499775507@nixpkgs.nixlore.dev>
+In-Reply-To: <580136@nixpkgs.nixlore.dev>
+References: <580136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580161#issuecomment-6497728295
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580136#issuecomment-6499775507
+X-GitHub-Login: knikou01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@me-and thanks for starting that work, I didn't realize that's why the new libraries were required. I'll see if I can carve out some time today to try that out.
-
---edit--
-
-works on aarch64-darwin without changes. Other arches tbd
+Thanks. I read the automation policy, and I'm confident that I follow all the guidelines now.  I'm sorry for the inconvenience I caused.
