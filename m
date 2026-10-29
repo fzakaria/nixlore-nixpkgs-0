@@ -1,37 +1,47 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.7.3 -> 4.7.4
-Date: Thu, 29 Oct 2026 15:11:43 +0000
-Message-ID: <580519.c6500510368@nixpkgs.nixlore.dev>
-In-Reply-To: <580519@nixpkgs.nixlore.dev>
-References: <580519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dnspython: relax uv_build dependency
+Date: Thu, 29 Oct 2026 15:11:56 +0000
+Message-ID: <580551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580519#issuecomment-6500510368
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580551
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 580519`
-Commit: [`ec286b92cc8044f5fb65a1a6ed6201bcc78820dc`](https://github.com/NixOS/nixpkgs/commit/ec286b92cc8044f5fb65a1a6ed6201bcc78820dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec286b92cc8044f5fb65a1a6ed6201bcc78820dc..pull/580519/head))
-Merge: [`5e06d34d4ca194be1589632e5e9af401e9bfcaf9`](https://github.com/NixOS/nixpkgs/commit/5e06d34d4ca194be1589632e5e9af401e9bfcaf9)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/40898050384/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mastodon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mastodon
+GitHub: https://github.com/NixOS/nixpkgs/pull/580551
+base-commit: b61f26916850e889470e2c21a91faa11b18077c2
