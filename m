@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluesky-pds: 0.4.5037 -> 0.4.5051
-Date: Thu, 29 Oct 2026 20:33:33 +0000
-Message-ID: <580623.merged.1793306013@nixpkgs.nixlore.dev>
-In-Reply-To: <580623@nixpkgs.nixlore.dev>
-References: <580623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mjolnir: run tests
+Date: Thu, 29 Oct 2026 20:34:40 +0000
+Message-ID: <580627.c6507703703@nixpkgs.nixlore.dev>
+In-Reply-To: <580627@nixpkgs.nixlore.dev>
+References: <580627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580623
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580627#issuecomment-6507703703
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eefd1ec9508db57f932f062dce9c133f2981a670.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580627`
+Commit: `f2762faf88bfbdc484f80a70dcc0afbd64d33e27`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- mjolnir
