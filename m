@@ -1,38 +1,39 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xdg-desktop-portal-wlr: 0.8.4 -> 0.8.5
-Date: Thu, 29 Oct 2026 17:09:27 +0000
-Message-ID: <580598.patch.a9361c04eeb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xdg-desktop-portal-wlr: add updateScript
+Date: Thu, 29 Oct 2026 17:09:28 +0000
+Message-ID: <580598.patch.348b977fae4e@nixpkgs.nixlore.dev>
 In-Reply-To: <580598@nixpkgs.nixlore.dev>
 References: <580598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580598/commits/a9361c04eeb3a09026c797f155d9db79110bbe6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580598/commits/348b977fae4e5c6dc75bfc8412deb98ac103ff5d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-index 3626e6a1583e..d2f0f6e0ccbb 100644
+index d2f0f6e0ccbb..79592fb0b9a3 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-@@ -22,13 +22,13 @@
+@@ -18,6 +18,7 @@
+   slurp,
+   systemdLibs,
+   wayland,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-wlr";
--  version = "0.8.4";
-+  version = "0.8.5";
+@@ -67,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+     }
+   '';
  
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = "xdg-desktop-portal-wlr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8Ohgkz13FcG8ddjjgreXkvFD2Q+zUDZnAM4Oh+C9P/s=";
-+    hash = "sha256-4q3FdqNIh3f0rf+6JKl7NmFN8gMbPFL0U5jIwnvh1P0=";
-   };
- 
-   strictDeps = true;
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://github.com/emersion/xdg-desktop-portal-wlr";
+     description = "xdg-desktop-portal backend for wlroots";
