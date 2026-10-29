@@ -1,33 +1,28 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] isabelle: 2025-2 -> 2026
-Date: Thu, 29 Oct 2026 11:54:41 +0000
-Message-ID: <579996.c6495952370@nixpkgs.nixlore.dev>
-In-Reply-To: <579996@nixpkgs.nixlore.dev>
-References: <579996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setupmeta: 3.9.0 -> 4.0.0
+Date: Thu, 29 Oct 2026 11:59:41 +0000
+Message-ID: <579944.c6496051387@nixpkgs.nixlore.dev>
+In-Reply-To: <579944@nixpkgs.nixlore.dev>
+References: <579944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996#issuecomment-6495952370
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579944#issuecomment-6496051387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package needs sandbox=off on darwin.
-darwin, sandbox=relaxed
-```
-isabelle> Building HOL heap
-isabelle> Started at Thu Oct 29 11:23:41 GMT 2026 (polyml-for-isabelle-2026_aarch64-darwin on NixMac)
-isabelle> ISABELLE_TOOL_JAVA_OPTIONS="-Djava.awt.headless=true -Xms512m -Xmx4g -Xss16m"
-isabelle> ISABELLE_BUILD_OPTIONS=""
-isabelle> 
-isabelle> ML_PLATFORM="aarch64-darwin"
-isabelle> ML_HOME="/nix/store/25nvb9dj19qx56c40ijnckwhnfmvi00y-polyml-for-isabelle-2026/bin"
-isabelle> ML_SYSTEM="polyml-for-isabelle-2026"
-isabelle> ML_OPTIONS="--minheap 1000"
-isabelle> 
-isabelle> Session Pure/Pure
-isabelle> Session Misc/Tools
-isabelle> Session HOL/HOL (main)
-isabelle> Building Pure ...
-isabelle> *** I/O error: Operation not permitted
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579944`
+Commit: `d665beff72083c0ad79d724e644d36be8d2fc835`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.setupmeta
+- python314Packages.setupmeta
