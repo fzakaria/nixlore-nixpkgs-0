@@ -1,40 +1,50 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fend: swap openssl for aws-lc
-Date: Thu, 29 Oct 2026 17:15:19 +0000
-Message-ID: <580599.patch.c4fde1da20e4@nixpkgs.nixlore.dev>
-In-Reply-To: <580599@nixpkgs.nixlore.dev>
-References: <580599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.amdgpu-i2c: install module through modules_install
+Date: Thu, 29 Oct 2026 17:15:26 +0000
+Message-ID: <580556.c6503454659@nixpkgs.nixlore.dev>
+In-Reply-To: <580556@nixpkgs.nixlore.dev>
+References: <580556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580599/commits/c4fde1da20e45d0f197627382145c559edba1e98
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580556#issuecomment-6503454659
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/fend/package.nix b/pkgs/by-name/fe/fend/package.nix
-index 0ec32f02ec35..c0e5f42b4e5a 100644
---- a/pkgs/by-name/fe/fend/package.nix
-+++ b/pkgs/by-name/fe/fend/package.nix
-@@ -4,7 +4,7 @@
-   rustPlatform,
-   pandoc,
-   pkg-config,
--  openssl,
-+  aws-lc,
-   installShellFiles,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     pkg-config
--    openssl
-+    aws-lc
-   ];
- 
-   postBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+
+Command: `nixpkgs-review pr 580556`
+Commit: [`31e318b8c83248c9a56ca412ff33b98568c0d9fb`](https://github.com/NixOS/nixpkgs/commit/31e318b8c83248c9a56ca412ff33b98568c0d9fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31e318b8c83248c9a56ca412ff33b98568c0d9fb..pull/580556/head))
+Merge: [`aff22fab006dd6425076f70b3ef7d0437ad75647`](https://github.com/NixOS/nixpkgs/commit/aff22fab006dd6425076f70b3ef7d0437ad75647)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40918959448/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- linuxPackages.amdgpu-i2c (linuxKernel.packages.linux_6_18.amdgpu-i2c)
+- linuxKernel.packages.linux_6_1.amdgpu-i2c
+- linuxKernel.packages.linux_6_12.amdgpu-i2c
+- linuxKernel.packages.linux_7_2.amdgpu-i2c
+- linuxKernel.packages.linux_6_6.amdgpu-i2c
+- linuxPackages_latest.amdgpu-i2c (linuxKernel.packages.linux_7_3.amdgpu-i2c)
+- linuxPackages_xanmod.amdgpu-i2c (linuxKernel.packages.linux_xanmod.amdgpu-i2c)
+- linuxPackages_xanmod_stable.amdgpu-i2c (linuxKernel.packages.linux_xanmod_stable.amdgpu-i2c, linuxPackages_xanmod_latest.amdgpu-i2c)
+- linuxPackages_zen.amdgpu-i2c (linuxKernel.packages.linux_zen.amdgpu-i2c)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linuxKernel.packages.linux_6_1.amdgpu-i2c
+- linuxKernel.packages.linux_6_6.amdgpu-i2c
+- linuxPackages.amdgpu-i2c (linuxKernel.packages.linux_6_18.amdgpu-i2c)
+- linuxKernel.packages.linux_7_2.amdgpu-i2c
+- linuxKernel.packages.linux_6_12.amdgpu-i2c
+- linuxPackages_latest.amdgpu-i2c (linuxKernel.packages.linux_7_3.amdgpu-i2c)
