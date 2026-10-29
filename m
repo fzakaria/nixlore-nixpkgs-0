@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bencher-cli: 0.6.13 -> 0.6.14
-Date: Thu, 29 Oct 2026 12:16:29 +0000
-Message-ID: <580490.patch.699f8b9fdb82@nixpkgs.nixlore.dev>
-In-Reply-To: <580490@nixpkgs.nixlore.dev>
-References: <580490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qui: fix macOS builds
+Date: Thu, 29 Oct 2026 12:18:22 +0000
+Message-ID: <580491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580490/commits/699f8b9fdb82de6a9ba85e1b0e30aff37639c7c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580491
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/bencher-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On macOS, the /tmp dir is symlinked to /private/tmp inside the sandbox. Some tests were resolving the symlink of /tmp and comparing the value to what it was before the symlink got applied.
 
-diff --git a/pkgs/by-name/be/bencher-cli/package.nix b/pkgs/by-name/be/bencher-cli/package.nix
-index 05412feef6ec..d95c3b7c1a1b 100644
---- a/pkgs/by-name/be/bencher-cli/package.nix
-+++ b/pkgs/by-name/be/bencher-cli/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bencher-cli";
--  version = "0.6.13";
-+  version = "0.6.14";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "bencherdev";
-     repo = "bencher";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QvziTC/ju+rqNZEjtZagbNfy+PwjD+vRVa7UHDJ1gVY=";
-+    hash = "sha256-xs+NX589bI0ORTJCxvzGnK3DOWpKzKsDAalil6mSto4=";
-   };
- 
--  cargoHash = "sha256-i6OXpMYZXnQLO+oya1D5mikTTRGlxtqJu2DcMfhPlXc=";
-+  cargoHash = "sha256-BBBAeb3iOzH3o3mHnByYpWkHFsf193mDb2K/8VelMYw=";
- 
-   nativeBuildInputs = [ mold ];
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Since we were the ones exporting TMPDIR to /tmp, the fix is to simply export it to $(realpath /tmp). I've confirmed that this builds fine on macOS now.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580491
+base-commit: 9f494b8096fe655d0a604ddb10f39172d8c79bc9
