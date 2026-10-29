@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-vertical-canvas: 1.6.6 -> 1.6.7
-Date: Thu, 29 Oct 2026 06:07:22 +0000
-Message-ID: <580393.patch.9036d6bda41e@nixpkgs.nixlore.dev>
-In-Reply-To: <580393@nixpkgs.nixlore.dev>
-References: <580393@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-10-29
+Date: Thu, 29 Oct 2026 06:08:51 +0000
+Message-ID: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580393/commits/9036d6bda41e05787c85af032b77a2980695a090
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-vertical-canvas.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+26.11 release is coming near.  This iteration should be the last one with breaking changes, though DEs have a generic exception and particular changes may get one as well.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-index 0821e30bb937..7722f4c041bf 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-vertical-canvas";
--  version = "1.6.6";
-+  version = "1.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "Aitum";
-     repo = "obs-vertical-canvas";
-     rev = version;
--    hash = "sha256-FhO1jhD9AROEaXtEKOBPh7EfQ+Kkb4R7roGFyoqc+Ao=";
-+    hash = "sha256-lZ55FQru8uhxgv7E2iU1v51chpu9SgkNlW1HgfWMpLA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/571813
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580394
+base-commit: 8d22d6ae708a176eabf4bf5fc62c26418821f7f2
