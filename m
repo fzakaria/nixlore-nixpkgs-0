@@ -1,37 +1,47 @@
-From: "Felipe Duarte" <felipesdrs@hotmail.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/command-not-found: add Nushell hook
-Date: Thu, 29 Oct 2026 16:32:57 +0000
-Message-ID: <580582.patch.192d661355b2@nixpkgs.nixlore.dev>
-In-Reply-To: <580582@nixpkgs.nixlore.dev>
-References: <580582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harmonia: use system zstd and sqlite
+Date: Thu, 29 Oct 2026 16:34:08 +0000
+Message-ID: <580583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580582/commits/192d661355b2a5a033e007d66e8278bbe1208dbb
-X-GitHub-Login: MisterKartoffel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580583
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../programs/command-not-found/command-not-found.nix      | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-index 120feacc61b9..2e40fb10c283 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.nix
-+++ b/nixos/modules/programs/command-not-found/command-not-found.nix
-@@ -85,6 +85,14 @@ in
-       end
-     '';
- 
-+    programs.nushell.interactiveShellInit = ''
-+      $env.config.hooks.command_not_found = {
-+        |command_name|
-+        let result = (command-not-found $command_name | complete)
-+        $result.stdout + $result.stderr | str trim
-+      }
-+    '';
-+
-     environment.systemPackages = [ commandNotFound ];
-   };
- }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580583
+base-commit: 83075127840c6cf06b93b26acc82a383adc91133
