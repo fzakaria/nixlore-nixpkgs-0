@@ -1,52 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] attic-server: use system sqlite and zstd
-Date: Thu, 29 Oct 2026 06:09:43 +0000
-Message-ID: <580394.patch.ada56e923a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] merge master into staging-next
+Date: Thu, 29 Oct 2026 06:09:44 +0000
+Message-ID: <580394.patch.ed6e2a60c240@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/ada56e923a538e60e961e4e4a538e5f0b9e968c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/ed6e2a60c24094933b11c8665c8482af5a57f361
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, incl. sqlite and zstd.
-this fixes the build on current staging-next.
-
-https://hydra.nixos.org/build/351600317
----
- pkgs/by-name/at/attic-client/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
-index 38a5ca86c26e..d5bdff845577 100644
---- a/pkgs/by-name/at/attic-client/package.nix
-+++ b/pkgs/by-name/at/attic-client/package.nix
-@@ -5,6 +5,8 @@
-   nixVersions,
-   nixosTests,
-   boost,
-+  sqlite,
-+  zstd,
-   pkg-config,
-   stdenv,
-   installShellFiles,
-@@ -35,7 +37,14 @@ rustPlatform.buildRustPackage {
-     installShellFiles
-   ];
- 
--  buildInputs = lib.optional needNixInclude nix ++ [ boost ];
-+  buildInputs = [
-+    boost
-+  ]
-+  ++ lib.optionals needNixInclude [ nix ]
-+  ++ lib.optionals (lib.elem "attic-server" crates) [
-+    sqlite
-+    zstd
-+  ];
- 
-   cargoBuildFlags = lib.concatMapStrings (c: "-p ${c} ") crates;
-   cargoHash = "sha256-UGgM78QEWJ2QgbQhxEI+yLYXH6T4ey+1oenPTMlJ3GU=";
+[nixlore: commit ed6e2a60c24094933b11c8665c8482af5a57f361 is a merge and has no patch of its own.]
