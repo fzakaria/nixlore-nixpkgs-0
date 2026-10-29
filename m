@@ -1,15 +1,39 @@
-From: "OscarLezcano" <OscarLezcano@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] merge release-26.05 into staging-next-26.05
-Date: Thu, 29 Oct 2026 01:02:04 +0000
-Message-ID: <580329.patch.08c33d1762d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] man-db: disable tests on darwin
+Date: Thu, 29 Oct 2026 01:02:05 +0000
+Message-ID: <580329.patch.ebd9ce4018af@nixpkgs.nixlore.dev>
 In-Reply-To: <580329@nixpkgs.nixlore.dev>
 References: <580329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580329/commits/08c33d1762d3ad2ccbd445432fc0766ef98eb69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580329/commits/ebd9ce4018af006c8212e51187ad877e6aba5f3f
 X-GitHub-Login: OscarLezcano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 08c33d1762d3ad2ccbd445432fc0766ef98eb69e is a merge and has no patch of its own.]
+I'm very tired on having to restart it many times on every rebuild.
+We don't seem to have energy to really fix it,
+and it's surely not worth blocking everything on man tests.
+
+(cherry picked from commit 1ddaaca45833847a25e0344387b31953c9ae7570)
+---
+ pkgs/by-name/ma/man-db/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+index 0277e5e7e043..080978cc0302 100644
+--- a/pkgs/by-name/ma/man-db/package.nix
++++ b/pkgs/by-name/ma/man-db/package.nix
+@@ -129,8 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+ 
+   doCheck =
+-    !stdenv.hostPlatform.isMusl # iconv binary
+-  ;
++    with stdenv.hostPlatform;
++    !isMusl # iconv binary
++    && !isDarwin;
+ 
+   passthru = {
+     tests = {
