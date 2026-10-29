@@ -1,51 +1,36 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] Revert "khal: Fix build"
-Date: Thu, 29 Oct 2026 22:01:53 +0000
-Message-ID: <580701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "khal: Fix build"
+Date: Thu, 29 Oct 2026 22:01:54 +0000
+Message-ID: <580701.patch.1f2fffe3d8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <580701@nixpkgs.nixlore.dev>
+References: <580701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580701/commits/1f2fffe3d8c5d34e9ce52ad4a13fa915fb81c086
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit 8d96d132d1cfe14af26afff1c4e4811aa255c04b.
-
-since #573479 is on staging-next, this is no longer necessary.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580701
-base-commit: ee32f68633aed130b6713cdaa1cd84611711b046
+ pkgs/by-name/kh/khal/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
+index 2f471375bbae..95213d1d1a9b 100644
+--- a/pkgs/by-name/kh/khal/package.nix
++++ b/pkgs/by-name/kh/khal/package.nix
+@@ -63,10 +63,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "doc"
+     "man"
+   ];
+-
+-  # TODO: revert to [ "html" "man" ] once #573479 is on unstable
+   sphinxBuilders = [
+-    "html man"
++    "html"
++    "man"
+   ];
+ 
+   postInstall = ''
