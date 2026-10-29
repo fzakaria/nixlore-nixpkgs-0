@@ -1,51 +1,47 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ratty: add x11 dependencies
-Date: Thu, 29 Oct 2026 13:25:32 +0000
-Message-ID: <580505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ratty: add x11 dependencies
+Date: Thu, 29 Oct 2026 13:25:33 +0000
+Message-ID: <580505.patch.224358c2fa52@nixpkgs.nixlore.dev>
+In-Reply-To: <580505@nixpkgs.nixlore.dev>
+References: <580505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580505/commits/224358c2fa5204c4308acbf319395600b2befe19
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ratty currently doesn't work on x11, this fixes the issue
-
-tested by @Ceo-Of-Fish
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580505
-base-commit: 757a12d1c3df62d4423e41b72d5659788582c6a7
+ pkgs/by-name/ra/ratty/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ra/ratty/package.nix b/pkgs/by-name/ra/ratty/package.nix
+index 0eba2c9ac846..3b9748647829 100644
+--- a/pkgs/by-name/ra/ratty/package.nix
++++ b/pkgs/by-name/ra/ratty/package.nix
+@@ -2,8 +2,12 @@
+   fetchFromGitHub,
+   fontconfig,
+   lib,
++  libx11,
+   libxcb,
++  libxcursor,
++  libxi,
+   libxkbcommon,
++  libxrandr,
+   makeBinaryWrapper,
+   pkg-config,
+   rustPlatform,
+@@ -48,7 +52,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     wrapProgram $out/bin/ratty \
+       --set LD_LIBRARY_PATH "${
+         lib.makeLibraryPath [
++          libx11
++          libxcursor
++          libxi
+           libxkbcommon
++          libxrandr
+           vulkan-loader
+           wayland
+         ]
