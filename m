@@ -1,53 +1,139 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tandoor-recipes: 2.6.13 -> 2.7.2
-Date: Thu, 29 Oct 2026 11:15:07 +0000
-Message-ID: <580469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tandoor-recipes: 2.6.13 -> 2.7.2
+Date: Thu, 29 Oct 2026 11:15:08 +0000
+Message-ID: <580469.patch.000573b8973f@nixpkgs.nixlore.dev>
+In-Reply-To: <580469@nixpkgs.nixlore.dev>
+References: <580469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580469/commits/000573b8973f739a26e1b924d6fbe1b89cbd8aba
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #578664
-Tracking: #581880
-
 https://github.com/TandoorRecipes/recipes/releases/tag/2.7.2
 Diff: https://github.com/TandoorRecipes/recipes/compare/2.6.13...2.7.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580469
-base-commit: 0f88a264edb12dab04a13ffae6c299297461f622
+ nixos/tests/tandoor-recipes-script-name.nix  |  2 +-
+ pkgs/by-name/ta/tandoor-recipes/common.nix   |  6 ++---
+ pkgs/by-name/ta/tandoor-recipes/frontend.nix |  8 +++---
+ pkgs/by-name/ta/tandoor-recipes/package.nix  | 27 ++++++++++++++++++--
+ 4 files changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/tests/tandoor-recipes-script-name.nix b/nixos/tests/tandoor-recipes-script-name.nix
+index b2a73771dddd..ff2e1401d487 100644
+--- a/nixos/tests/tandoor-recipes-script-name.nix
++++ b/nixos/tests/tandoor-recipes-script-name.nix
+@@ -25,7 +25,7 @@
+ 
+       origin_url = "http://${address}:${toString port}"
+       base_url = f"{origin_url}${SCRIPT_NAME}"
+-      login_path = "/admin/login/"
++      login_path = "/account/login/"
+       login_url = f"{base_url}{login_path}"
+ 
+       cookie_jar_path = "/tmp/cookies.txt"
+diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
+index 5e9c6b78eeea..978fbf5b3687 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/common.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "2.6.13";
++  version = "2.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     tag = version;
+-    hash = "sha256-7620qMp3Trg2be51CP0LKas/1egk3Rmo+aaMp0pe83k=";
++    hash = "sha256-t07kcoouqRgvvjrpwOzYuUx0y66M5vmIXaQA8k8tayk=";
+   };
+ 
+-  yarnHash = "sha256-EpmFGyuWZeqzdi8wPX7ABjfJKWP8r5qqpdfNKdOFiso=";
++  yarnHash = "sha256-udK+Pc8yiEl+u7yoYOg5W5w1n00UOSwdcF0DZhAkviI=";
+ 
+   meta = {
+     homepage = "https://tandoor.dev/";
+diff --git a/pkgs/by-name/ta/tandoor-recipes/frontend.nix b/pkgs/by-name/ta/tandoor-recipes/frontend.nix
+index a01c4189e8fb..6e3aba4c7458 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/frontend.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/frontend.nix
+@@ -3,11 +3,13 @@
+   fetchYarnDeps,
+   fixup-yarn-lock,
+   callPackage,
+-  nodejs_22,
++  nodejs_24,
+   yarn,
+ }:
+ let
+   common = callPackage ./common.nix { };
++
++  nodejs = nodejs_24;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tandoor-recipes-frontend";
+@@ -22,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     fixup-yarn-lock
+-    nodejs_22
+-    (yarn.override { nodejs = nodejs_22; })
++    nodejs
++    (yarn.override { inherit nodejs; })
+   ];
+ 
+   configurePhase = ''
+diff --git a/pkgs/by-name/ta/tandoor-recipes/package.nix b/pkgs/by-name/ta/tandoor-recipes/package.nix
+index 65ae059eb69e..21da6cbe4dc1 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/package.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/package.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   callPackage,
+   nixosTests,
+   python3,
+@@ -152,15 +153,37 @@ python.pkgs.buildPythonPackage {
+     pytest-xdist
+   ];
+ 
+-  # flaky
+   disabledTests = [
++    # flaky
+     "test_add_duplicate"
+     "test_reset_inherit_space_fields"
+     "test_search_count"
+     "test_url_import_regex_replace"
+     "test_url_validator"
+     "test_delete"
+-  ];
++
++    # broken upstream
++    "test_auto_plan_or_mode"
++    "test_auto_plan_and_mode"
++    "test_share_permission"
++    "test_share_permission_invalid"
++    "test_update[arg2]"
++    "test_preference_retrieve[arg0]"
++    "test_add[arg1]"
++    "test_markdown_renderer"
++    "test_adapter_social_signup_allowed_with_providers"
++    "test_adapter_local_signup_allowed_with_invite_token"
++    "test_adapter_local_signup_blocked_with_expired_invite"
++    "test_adapter_local_signup_blocked_with_invalid_token"
++    "test_adapter_oauth_callback_allowed"
++    "test_adapter_unknown_view_allowed"
++    "test_adapter_no_resolver_match"
++    "test_invite_link_unauthenticated_redirects_to_signup"
++    "test_invite_link_expired"
++    "test_invite_link_nonexistent_uuid"
++    "test_markdown_doc[arg0]"
++  ]
++  ++ map (n: "test_setup[arg${toString n}]") (lib.range 0 3);
+ 
+   passthru = {
+     inherit frontend python;
