@@ -1,48 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 156.0.8078.73 -> 156.0.8078.79
-Date: Thu, 29 Oct 2026 22:47:24 +0000
-Message-ID: <580704.c6510305063@nixpkgs.nixlore.dev>
-In-Reply-To: <580704@nixpkgs.nixlore.dev>
-References: <580704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.27.1 -> 1.28.0
+Date: Thu, 29 Oct 2026 22:48:15 +0000
+Message-ID: <580688.c6510319246@nixpkgs.nixlore.dev>
+In-Reply-To: <580688@nixpkgs.nixlore.dev>
+References: <580688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580704#issuecomment-6510305063
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580688#issuecomment-6510319246
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · b96e451f14e23b40ab61ce867c42d2cd73bb5fe0 → 92e2e0e0c0f3a766b807d7a9eab69c7f1ad566a8
+## :x: `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base b96e451f14e23b40ab61ce867c42d2cd73bb5fe0 --head 19f620c474525f25fb2302bff6176c0952c6cd1f --patch 19f620c474525f25fb2302bff6176c0952c6cd1f...92e2e0e0c0f3a766b807d7a9eab69c7f1ad566a8 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
 
+Command: `nixpkgs-review pr 580688`
+Commit: [`5e26b68a16d89ea9cf99377dda4545c87a9d87a2`](https://github.com/NixOS/nixpkgs/commit/5e26b68a16d89ea9cf99377dda4545c87a9d87a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e26b68a16d89ea9cf99377dda4545c87a9d87a2..pull/580688/head))
+Merge: [`75dbf5267fee18f32fe32562aa61f441b7ce2aba`](https://github.com/NixOS/nixpkgs/commit/75dbf5267fee18f32fe32562aa61f441b7ce2aba)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/40966058950/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+- matrix-authentication-service
 
+---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+- matrix-authentication-service
 
-### `aarch64-darwin`
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+- matrix-authentication-service
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- matrix-authentication-service
