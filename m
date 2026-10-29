@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roadrunner: 3.1.0 -> 2025.1.15
-Date: Thu, 29 Oct 2026 03:37:51 +0000
-Message-ID: <580297.closed.1793245071@nixpkgs.nixlore.dev>
-In-Reply-To: <580297@nixpkgs.nixlore.dev>
-References: <580297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] healthchecks: 4.4 -> 5.0.3; healthchecks: add debtquity as maintainer
+Date: Thu, 29 Oct 2026 15:31:15 +0000
+Message-ID: <580302.merged.1793287875@nixpkgs.nixlore.dev>
+In-Reply-To: <580302@nixpkgs.nixlore.dev>
+References: <580302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580297
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a6c9ae63910bc991820b9eec71df55cee1a46d4c.
