@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oklch-color-picker: 2.4.2 -> 2.4.3
-Date: Wed, 28 Oct 2026 23:56:42 +0000
-Message-ID: <580305.patch.e763e83cc048@nixpkgs.nixlore.dev>
-In-Reply-To: <580305@nixpkgs.nixlore.dev>
-References: <580305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_llvmPackages=5Fgit:_24.0.0?= =?utf-8?q?-unstable-2026-10-11_->_24.0.0-unstable-2026-=E2=80=A6?=
+Date: Thu, 29 Oct 2026 00:03:07 +0000
+Message-ID: <580306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580305/commits/e763e83cc0481e7de02342fede64c6e0749d940e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/oklch-color-picker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #575700.
 
-diff --git a/pkgs/by-name/ok/oklch-color-picker/package.nix b/pkgs/by-name/ok/oklch-color-picker/package.nix
-index 9c22ffd5f7ca..da0169038d79 100644
---- a/pkgs/by-name/ok/oklch-color-picker/package.nix
-+++ b/pkgs/by-name/ok/oklch-color-picker/package.nix
-@@ -20,16 +20,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oklch-color-picker";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "eero-lehtinen";
-     repo = "oklch-color-picker";
-     tag = finalAttrs.version;
--    hash = "sha256-HPrI5NCQSNezqagM9HHMhNVY3s7F7emGEjmerIe7bLM=";
-+    hash = "sha256-ktgxOEg+Za9930bUjmapYR449q6f+bq+EpeKvjRVN8M=";
-   };
- 
--  cargoHash = "sha256-+HgTl+LH9hcgPxRCEG4j9gLvbsxGRWWbMoF6+4Nkt6I=";
-+  cargoHash = "sha256-EtPJ+TPQvpifIzYDgoyfw2yYFZ/USmCd1bh2//9r08c=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580306
+base-commit: ebe8e65d720cbc8ac478b352848e9e464347148e
