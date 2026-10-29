@@ -1,47 +1,55 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] iocaine: use system zstd
-Date: Thu, 29 Oct 2026 06:09:56 +0000
-Message-ID: <580394.patch.ce86abd1b9f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] lldap: use system sqlite and zstd
+Date: Thu, 29 Oct 2026 06:09:57 +0000
+Message-ID: <580394.patch.1fe4d1a42f95@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/ce86abd1b9f4bd460bf9225353aabb37d9c3c84d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/1fe4d1a42f958bac63e84e44807abf38e9c7906c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, including zstd. this fixes
-the build on current staging-next.
+our system versions of some common libraries, including sqlite and zstd.
+this fixes the build on current staging-next.
 
-https://hydra.nixos.org/build/351639397
+https://hydra.nixos.org/build/351649579
 ---
- pkgs/by-name/io/iocaine/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ll/lldap/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
-index 1f9837580d72..506a33ce60a8 100644
---- a/pkgs/by-name/io/iocaine/package.nix
-+++ b/pkgs/by-name/io/iocaine/package.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/by-name/ll/lldap/package.nix b/pkgs/by-name/ll/lldap/package.nix
+index 36b8a001853b..dc7c33ea1575 100644
+--- a/pkgs/by-name/ll/lldap/package.nix
++++ b/pkgs/by-name/ll/lldap/package.nix
+@@ -3,6 +3,9 @@
+   fetchFromGitHub,
    lib,
-   fetchFromGitea,
-   nftables,
+   makeWrapper,
++  pkg-config,
++  sqlite,
 +  zstd,
    nixosTests,
-   pkg-config,
    rustPlatform,
--  ...
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iocaine";
-@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     nftables
-+    zstd
+   rustc,
+@@ -43,7 +46,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "lldap_set_password"
    ];
  
-   passthru = {
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    sqlite
++    zstd
++  ];
++
+   postInstall = ''
+     wrapProgram $out/bin/lldap \
+       --set LLDAP_ASSETS_PATH ${finalAttrs.finalPackage.frontend}
