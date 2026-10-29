@@ -1,78 +1,61 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] python3Packages.debtcollector: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:38:58 +0000
-Message-ID: <580416.patch.8a5b8a0dea73@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] python3Packages.hacking: build from source, use finalAttrs
+Date: Thu, 29 Oct 2026 07:38:59 +0000
+Message-ID: <580416.patch.106f962190c2@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/8a5b8a0dea739ff8ac9b77dfa32720c55b89b9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/106f962190c24436a362eaf8cff48536d615e23f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/debtcollector/default.nix  | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ .../python-modules/hacking/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
-index bdf9049c95e3..137a69a87cc4 100644
---- a/pkgs/development/python-modules/debtcollector/default.nix
-+++ b/pkgs/development/python-modules/debtcollector/default.nix
-@@ -1,7 +1,7 @@
- {
+diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
+index ccd7c68cec25..10a4da3fab90 100644
+--- a/pkgs/development/python-modules/hacking/default.nix
++++ b/pkgs/development/python-modules/hacking/default.nix
+@@ -2,7 +2,7 @@
    lib,
    buildPythonPackage,
+   ddt,
 -  fetchPypi,
 +  fetchFromGitHub,
-   openstackdocstheme,
+   flake8,
    pbr,
    setuptools,
-@@ -10,16 +10,26 @@
-   callPackage,
+@@ -10,16 +10,21 @@
+   testscenarios,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "debtcollector";
-   version = "3.1.0";
+   pname = "hacking";
+   version = "8.1.0";
    pyproject = true;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-J4pFYIzxbnnArhCFHYaRhca3j4ZhDfjyekUaGMH+xzI=";
+-    hash = "sha256-PHjOx8Wkq7SQmlJS1mq5PpswayGthmV+LCA8eLUiQx8=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "debtcollector";
++    repo = "hacking";
 +    tag = finalAttrs.version;
-+    hash = "sha256-q5A7ZIPMELEIyK7TYL+Eipy1R/h8S6RwIYwgn/Vbzc8=";
++    hash = "sha256-C3MEVmGGi0yzsbpai9n8+TQGh3fozF4CfhOhwsTVYt0=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
 +
-+  postPatch = ''
-+    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include debtcollector *" > MANIFEST.in
-+  '';
-+
-   build-system = [
-     openstackdocstheme
-     pbr
-@@ -40,7 +50,10 @@ buildPythonPackage rec {
-     tests = callPackage ./tests.nix { };
-   };
- 
--  pythonImportsCheck = [ "debtcollector" ];
-+  pythonImportsCheck = [
-+    "debtcollector"
-+    "debtcollector.fixtures"
-+  ];
- 
-   meta = {
-     description = "Collection of Python deprecation patterns and strategies that help you collect your technical debt in a non-destructive manner";
-@@ -48,4 +61,4 @@ buildPythonPackage rec {
+   postPatch = ''
+     sed -i 's/flake8.*/flake8/' requirements.txt
+   '';
+@@ -45,4 +50,4 @@ buildPythonPackage rec {
      license = lib.licenses.asl20;
      teams = [ lib.teams.openstack ];
    };
