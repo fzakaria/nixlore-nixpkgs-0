@@ -1,47 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mjolnir: run tests
-Date: Thu, 29 Oct 2026 18:21:16 +0000
-Message-ID: <580627.patch.f2762faf88bf@nixpkgs.nixlore.dev>
-In-Reply-To: <580627@nixpkgs.nixlore.dev>
-References: <580627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jactionlint: 2.3.0 -> 2.4.0
+Date: Thu, 29 Oct 2026 18:24:26 +0000
+Message-ID: <580628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580627/commits/f2762faf88bfbdc484f80a70dcc0afbd64d33e27
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580628
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mj/mjolnir/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+jactionlint 2.4.0 stops false positives in the `artipacked` and `dependabot-syntax` checks. It also stops the "inconsistent fingerprint" warning from code scanning on SARIF uploads, and `invisible-characters` now reports Private Use Area characters.
 
-diff --git a/pkgs/by-name/mj/mjolnir/package.nix b/pkgs/by-name/mj/mjolnir/package.nix
-index cf25f0e8af5c..9e4de8b12a22 100644
---- a/pkgs/by-name/mj/mjolnir/package.nix
-+++ b/pkgs/by-name/mj/mjolnir/package.nix
-@@ -41,9 +41,24 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-   ];
- 
-+  preBuild = ''
-+    ln -s ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs/*.node \
-+      node_modules/@matrix-org/matrix-sdk-crypto-nodejs/
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    yarn --offline test
-+
-+    runHook postCheck
-+  '';
-+
-   postInstall = ''
-     cp -r lib/* $out/lib/node_modules/mjolnir/lib/
- 
-+    # Sadly, not automatically installed
-     rm -rf $out/lib/node_modules/mjolnir/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
-     ln -s ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs $out/lib/node_modules/mjolnir/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
- 
+Changelog: https://github.com/jdx/jactionlint/releases/tag/v2.4.0
+
+`nix-update` updated the hashes. Claude Code (Claude Opus 5.5) wrote the commit message and this description.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580628
+base-commit: 8b7fae724326737ed15694265e45f236916f8833
