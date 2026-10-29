@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kanru" <kanru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ente: add and respect services.ente.api.settings.http.port option
-Date: Thu, 29 Oct 2026 12:10:19 +0000
-Message-ID: <555998.merged.1793275819@nixpkgs.nixlore.dev>
-In-Reply-To: <555998@nixpkgs.nixlore.dev>
-References: <555998@nixpkgs.nixlore.dev>
+Subject: Re: wine: bundled wine-mono 10.0.0 does not match wine 11.0's hardcoded requirement (10.4.1)
+Date: Thu, 29 Oct 2026 23:19:12 +0000
+Message-ID: <555837.c6510811150@nixpkgs.nixlore.dev>
+In-Reply-To: <555837@nixpkgs.nixlore.dev>
+References: <555837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555998
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555837#issuecomment-6510811150
+X-GitHub-Login: kanru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e663cfd3d027712ccdadf0b5c13434069411634.
+Fixed in https://github.com/NixOS/nixpkgs/pull/579654
