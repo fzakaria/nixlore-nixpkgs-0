@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinty: 0.34.1 -> 0.35.0
-Date: Thu, 29 Oct 2026 14:47:02 +0000
-Message-ID: <580544.patch.418f63f61927@nixpkgs.nixlore.dev>
-In-Reply-To: <580544@nixpkgs.nixlore.dev>
-References: <580544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] grafana: 13.0.11 -> 13.0.12; fixes CVE-2026-100105, CVE-2026-88858, CVE-2026-88967
+Date: Thu, 29 Oct 2026 14:47:16 +0000
+Message-ID: <580545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580544/commits/418f63f619277cf8ac694539caca0377f5fe6115
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580545
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.0.12
 
-diff --git a/pkgs/by-name/ti/tinty/package.nix b/pkgs/by-name/ti/tinty/package.nix
-index b23c654fe7f8..3e7d64a5cdc8 100644
---- a/pkgs/by-name/ti/tinty/package.nix
-+++ b/pkgs/by-name/ti/tinty/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.34.1";
-+  version = "0.35.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "tinty";
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage {
-     owner = "tinted-theming";
-     repo = "tinty";
-     tag = "v${version}";
--    hash = "sha256-DoF3blFlGe7hquRZTrhwC+gO0hqw7vAEslFv1A9RSrA=";
-+    hash = "sha256-5K3U3FaE9naZTGQ7GuLddQwyjNCIAW/xPgt1Ym7H+IE=";
-   };
- 
--  cargoHash = "sha256-4+oPOPgPSVgGlvVj4s5qKvW5p630pJnXL5LpOI2IVQQ=";
-+  cargoHash = "sha256-6Lkesm1qwNlMeAxErJqdYAgyOK3wRTvMHNxIGk8+91Q=";
- 
-   # Pretty much all tests require internet access
-   doCheck = false;
+PR against unstable: #580518
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580545
+base-commit: f4d5d0f363836cb57a85cd4167421cd8a3467398
