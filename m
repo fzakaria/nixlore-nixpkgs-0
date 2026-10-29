@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Korny666" <Korny666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-10-06 -> 0-unstable-2026-10-29
-Date: Thu, 29 Oct 2026 21:07:39 +0000
-Message-ID: <580665.merged.1793308059@nixpkgs.nixlore.dev>
-In-Reply-To: <580665@nixpkgs.nixlore.dev>
-References: <580665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixing-station: 3.1.3 -> 3.2.0
+Date: Thu, 29 Oct 2026 21:13:11 +0000
+Message-ID: <580662.closed.1793308391@nixpkgs.nixlore.dev>
+In-Reply-To: <580662@nixpkgs.nixlore.dev>
+References: <580662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580662
+X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae057dabc73182c7b76f02d257e4043ccc21010a.
+Closed without merging.
