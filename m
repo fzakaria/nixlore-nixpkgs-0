@@ -1,27 +1,19 @@
 From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] humility: enable structuredAttrs
-Date: Thu, 29 Oct 2026 20:30:55 +0000
-Message-ID: <580473.c6507629394@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 20:31:55 +0000
+Message-ID: <580473.r5704557059@nixpkgs.nixlore.dev>
 In-Reply-To: <580473@nixpkgs.nixlore.dev>
 References: <580473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580473#issuecomment-6507629394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580473#pullrequestreview-5704557059
 X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good to me! Maybe you could change the commit message to something like "humility: fix cargoBuildFlags for structuredAttrs".
 
-Command: `nixpkgs-review pr 580473`
-Commit: `5fdd35dfbbc92d74764e98709ce899ceba37ff95`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- humility
+Reviewed-by: skowalak <skowalak@users.noreply.github.com>
