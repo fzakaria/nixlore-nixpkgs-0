@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile: 2.3.0 -> 2.3.1
-Date: Thu, 29 Oct 2026 15:42:00 +0000
-Message-ID: <578727.c6501276985@nixpkgs.nixlore.dev>
-In-Reply-To: <578727@nixpkgs.nixlore.dev>
-References: <578727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow: 1.3.2 -> 1.3.4
+Date: Thu, 29 Oct 2026 16:21:41 +0000
+Message-ID: <578733.c6502225577@nixpkgs.nixlore.dev>
+In-Reply-To: <578733@nixpkgs.nixlore.dev>
+References: <578733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578727#issuecomment-6501276985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578733#issuecomment-6502225577
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-578727-to-release-26.05 origin/release-26.05
-cd .worktree/backport-578727-to-release-26.05
-git switch --create backport-578727-to-release-26.05
-git cherry-pick -x 375afc1850243132712b60bb49e0b5ce2dba5fc5
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578733`
+Commit: `7a149a44fb5e5b63df3412201f264e9541ad9b7a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- crow
