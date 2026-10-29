@@ -1,21 +1,30 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages whose upstream repository is gone
-Date: Thu, 29 Oct 2026 02:59:05 +0000
-Message-ID: <579930.c6486659063@nixpkgs.nixlore.dev>
-In-Reply-To: <579930@nixpkgs.nixlore.dev>
-References: <579930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: 2025-2 -> 2026
+Date: Thu, 29 Oct 2026 03:11:34 +0000
+Message-ID: <579996.c6486838422@nixpkgs.nixlore.dev>
+In-Reply-To: <579996@nixpkgs.nixlore.dev>
+References: <579996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579930#issuecomment-6486659063
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996#issuecomment-6486838422
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> short answer:
-> [...]
-> https://github.com/kamilchm/nixops-dns
+## `nixpkgs-review` result
 
-> This repo was archived by the owner on Mar 15, 2024. It is now read-only.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This makes it relates with https://github.com/NixOS/nixpkgs/issues/579923
+Command: `nixpkgs-review pr 579996`
+Commit: `a7c9560406798e4e2db0082426c4a52f86be5a4a`
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- isabelle
+- tlaps
+- verit
+- isabelle-components.isabelle-linter
