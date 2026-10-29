@@ -1,79 +1,52 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pretix.plugins.vrpayment-wero: init at 1.0.0
+Subject: [PATCH 0/1] [release-26.05] pretix: backport security fixes up until 2026.6.4
 Date: Thu, 29 Oct 2026 10:57:21 +0000
-Message-ID: <580463.patch.da510a3586b2@nixpkgs.nixlore.dev>
-In-Reply-To: <580463@nixpkgs.nixlore.dev>
-References: <580463@nixpkgs.nixlore.dev>
+Message-ID: <580464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580463/commits/da510a3586b274746f2754dd5ecaedcd38d16df3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580464
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pretix/plugins/vrpayment-wero/package.nix | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretix/plugins/vrpayment-wero/package.nix
+https://pretix.eu/about/en/blog/20261028-release-2026-8-1/
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/vrpayment-wero/package.nix b/pkgs/by-name/pr/pretix/plugins/vrpayment-wero/package.nix
-new file mode 100644
-index 000000000000..5641883deefc
---- /dev/null
-+++ b/pkgs/by-name/pr/pretix/plugins/vrpayment-wero/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  pretix-plugin-build,
-+  setuptools,
-+
-+  # tests
-+  pretix,
-+  pytest-django,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pretix-vrpayment-wero";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pretix";
-+    repo = "pretix-vrpayment-wero";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OI0+BS3G6n5FAPhOD3pf1iKmr88HtaUARb7OB5MWWC4=";
-+  };
-+
-+  build-system = [
-+    pretix-plugin-build
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pretix
-+    pytest-django
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=pretix.testutils.settings
-+  '';
-+
-+  pythonImportsCheck = [
-+    "pretix_vrpayment_wero"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/pretix/pretix-vrpayment-wero/releases/tag/${finalAttrs.src.tag}";
-+    description = "Accept WERO payments through VR Payment, the payment service provider of Volksbanken Raiffeisenbanken";
-+    homepage = "https://github.com/pretix/pretix-vrpayment-wero";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
+Fixes: CVE-2026-101272, CVE-2026-101273, CVE-2026-101274
+Closes: #580443
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580464
+base-commit: 68ccd2fc1cc654376e05658e272d8dd1273ee946
