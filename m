@@ -1,30 +1,15 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] immich-machine-learning: relax pillow dependency
-Date: Thu, 29 Oct 2026 06:09:01 +0000
-Message-ID: <580394.patch.d69ad2d8f370@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] brltty: add polkit support (#544333)
+Date: Thu, 29 Oct 2026 06:09:02 +0000
+Message-ID: <580394.patch.f8e3bf8a2e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/d69ad2d8f37098923209a4d90dcaf758cedb4b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/f8e3bf8a2e7b8ada30f27093e4a8e2e30337c87c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-machine-learning/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
-index 1dfa6bfbbb42..84f13f31180c 100644
---- a/pkgs/by-name/im/immich-machine-learning/package.nix
-+++ b/pkgs/by-name/im/immich-machine-learning/package.nix
-@@ -26,6 +26,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "onnx"
-+    "pillow"
-   ];
- 
-   build-system = with python.pkgs; [
+[nixlore: commit f8e3bf8a2e7b8ada30f27093e4a8e2e30337c87c is a merge and has no patch of its own.]
