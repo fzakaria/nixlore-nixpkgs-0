@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janusgraph: 1.1.0 -> 1.2.0
-Date: Thu, 29 Oct 2026 02:39:15 +0000
-Message-ID: <580352.patch.3978b5e1bc48@nixpkgs.nixlore.dev>
-In-Reply-To: <580352@nixpkgs.nixlore.dev>
-References: <580352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commitizen: 4.16.5 -> 4.19.3
+Date: Thu, 29 Oct 2026 02:40:46 +0000
+Message-ID: <580350.c6486397500@nixpkgs.nixlore.dev>
+In-Reply-To: <580350@nixpkgs.nixlore.dev>
+References: <580350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580352/commits/3978b5e1bc4892dfde8027c708f88c43f59f98d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580350#issuecomment-6486397500
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/janusgraph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/janusgraph/package.nix b/pkgs/by-name/ja/janusgraph/package.nix
-index 1460a286a5cd..263f02c2a096 100644
---- a/pkgs/by-name/ja/janusgraph/package.nix
-+++ b/pkgs/by-name/ja/janusgraph/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "janusgraph";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchzip {
-     url = "https://github.com/JanusGraph/janusgraph/releases/download/v${finalAttrs.version}/janusgraph-${finalAttrs.version}.zip";
--    sha256 = "sha256-gEtiY/FXNCtpVlohcTTuZ1V/EHr/trqYQKYUKy9wN4U=";
-+    sha256 = "sha256-ygurRT0EBjErc+nvNSWdTxFTN+gp8PRS1PgFoHhhWRQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 580350`
+Commit: [`9ce504d357c615eb244987475c111629ec539a84`](https://github.com/NixOS/nixpkgs/commit/9ce504d357c615eb244987475c111629ec539a84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ce504d357c615eb244987475c111629ec539a84..pull/580350/head))
+Merge: [`8c5f32eeb580c0690f70a2093ffe8f2a8bea578f`](https://github.com/NixOS/nixpkgs/commit/8c5f32eeb580c0690f70a2093ffe8f2a8bea578f)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/40807027055/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- commitizen
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- commitizen
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- commitizen
