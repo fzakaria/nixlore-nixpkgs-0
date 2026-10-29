@@ -1,132 +1,24 @@
-From: "asleepyskye" <skye@vixen.lgbt>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bunny: init at 0.21.1
-Date: Thu, 29 Oct 2026 19:57:40 +0000
-Message-ID: <580657.patch.12aaad660af1@nixpkgs.nixlore.dev>
-In-Reply-To: <580657@nixpkgs.nixlore.dev>
-References: <580657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rgx: 0.14.2 -> 0.14.3
+Date: Thu, 29 Oct 2026 19:57:45 +0000
+Message-ID: <580658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580657/commits/12aaad660af1c24f04c8ef3ee4cba91ad82a008a
-X-GitHub-Login: asleepyskye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bunny/package.nix | 107 ++++++++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/bu/bunny/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #580239.
 
-diff --git a/pkgs/by-name/bu/bunny/package.nix b/pkgs/by-name/bu/bunny/package.nix
-new file mode 100644
-index 000000000000..6c51f0de7ee3
---- /dev/null
-+++ b/pkgs/by-name/bu/bunny/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  bun,
-+  lib,
-+  fetchFromGitHub,
-+  nodejs,
-+  stdenv,
-+  versionCheckHook,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bunny";
-+  version = "0.21.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "BunnyWay";
-+    repo = "cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+AvtyONO8/TDDzSUHfBxIDj+vanP0FNsRBp+2tvUdII=";
-+  };
-+
-+  node_modules = stdenv.mkDerivation {
-+    inherit (finalAttrs) src version;
-+    pname = "${finalAttrs.pname}-node_modules";
-+
-+    nativeBuildInputs = [
-+      bun
-+      nodejs
-+      writableTmpDirAsHomeHook
-+    ];
-+
-+    dontConfigure = true;
-+    dontFixup = true;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-+      bun install --no-progress --frozen-lockfile --no-cache
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/node_modules
-+      cp -R ./node_modules $out
-+
-+      runHook postInstall
-+    '';
-+
-+    outputHash =
-+      {
-+        x86_64-linux = "sha256-KvLlAVwL1tvt0vsW7QIaZKDmUkw3ejbo3zN9qmT6ou8=";
-+        aarch64-linux = "sha256-ojB0CwU1vyuewNXeC+g9y8O90EjeAFfnbfhRcSskSsE=";
-+        aarch64-darwin = "sha256-p8zVVP2AFpCU0xzxEzixCsKPDddMaqTeoW0yTG2iWw8=";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-+
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+  };
-+
-+  nativeBuildInputs = [
-+    bun
-+    nodejs
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    cp -R ${finalAttrs.node_modules}/node_modules .
-+    patchShebangs node_modules
-+    bun run build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 bunny $out/bin/bunny
-+    runHook postInstall
-+  '';
-+  dontStrip = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Command-line interface for bunny.net — manage databases, static sites, apps (Magic Containers), Edge Scripts, and more from your terminal.";
-+    homepage = "https://github.com/BunnyWay/cli";
-+    changelog = "https://github.com/BunnyWay/cli/blob/${finalAttrs.src.rev}/packages/cli/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      asleepyskye
-+    ];
-+    mainProgram = "bunny";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580658
+base-commit: 8863fe069b423347b992e3ef40f737736599b166
