@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fut: 3.3.8 -> 3.3.9
-Date: Thu, 29 Oct 2026 13:56:23 +0000
-Message-ID: <580514.patch.1aa2b7290ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <580514@nixpkgs.nixlore.dev>
-References: <580514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 31.1 -> 32.1
+Date: Thu, 29 Oct 2026 13:57:10 +0000
+Message-ID: <580510.rc4413230140@nixpkgs.nixlore.dev>
+In-Reply-To: <580510.rc4413128384@nixpkgs.nixlore.dev>
+References: <580510@nixpkgs.nixlore.dev> <580510.rc4413128384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580514/commits/1aa2b7290ce66033f7dcc0af877ac7fb2ebd661b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580510#discussion_r4413230140
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/bitcoin/package.nix b/pkgs/by-name/bi/bitcoin/package.nix
+> @@ -27,8 +27,8 @@
+>    # The list can be found at https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys
+>    builderKeys ? [
+>      "152812300785C96444D3334D17565732E08E5E41" # achow101.gpg
+> -    "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
+> -    "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
+> +    # "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg (not signed 32.1)
+> +    # "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg (not signed 32.1)
+>      # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.1)
 
-diff --git a/pkgs/by-name/fu/fut/package.nix b/pkgs/by-name/fu/fut/package.nix
-index 08fcc978b454..b76209ee71df 100644
---- a/pkgs/by-name/fu/fut/package.nix
-+++ b/pkgs/by-name/fu/fut/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fut";
--  version = "3.3.8";
-+  version = "3.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "fusionlanguage";
-     repo = "fut";
-     tag = "fut-${finalAttrs.version}";
--    hash = "sha256-PyPEDAFbOrdpnqNS+EMi+KEHRsxSvGK79ebfsS4XM/U=";
-+    hash = "sha256-NYTzUluj5EvYQlmQcmdfCdYCkaGSORui3+1aSt0qnSM=";
-   };
- 
-   buildPhase = ''
+laanwj didn't sign 32.1 (none of their 4 keys is among the 8 signatures on SHA256SUMS.asc), so I updated the comment to 32.1.
