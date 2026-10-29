@@ -1,19 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: allow defining custom appsec configs
-Date: Thu, 29 Oct 2026 08:12:43 +0000
-Message-ID: <580029.r5694605980@nixpkgs.nixlore.dev>
-In-Reply-To: <580029@nixpkgs.nixlore.dev>
-References: <580029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hyprland: 0.56.2 -> 0.57.0
+Date: Thu, 29 Oct 2026 09:02:43 +0000
+Message-ID: <580006.r5695175201@nixpkgs.nixlore.dev>
+In-Reply-To: <580006@nixpkgs.nixlore.dev>
+References: <580006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580029#pullrequestreview-5694605980
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580006#pullrequestreview-5695175201
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Sorry, life got in the way.
+Except the comment of @qweered where I agree about set to throw. Otherwise, LGTM
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Reviewed-by: mrdev023 <mrdev023@users.noreply.github.com>
