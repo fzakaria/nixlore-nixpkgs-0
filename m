@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 4.0.16 -> 4.0.17
-Date: Wed, 28 Oct 2026 23:35:06 +0000
-Message-ID: <580080.merged.1793230506@nixpkgs.nixlore.dev>
-In-Reply-To: <580080@nixpkgs.nixlore.dev>
-References: <580080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.13.0 -> 0.14.0
+Date: Thu, 29 Oct 2026 00:07:23 +0000
+Message-ID: <580072.r5691289418@nixpkgs.nixlore.dev>
+In-Reply-To: <580072@nixpkgs.nixlore.dev>
+References: <580072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580080
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580072#pullrequestreview-5691289418
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0ebf424d032bd053593d62a0454f09555641e4.
+Approved.
+
+Update looks fine. Please remember to fill out the PR template, it is a helpful orientation for reviewers and committers.
+
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
