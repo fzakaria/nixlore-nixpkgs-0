@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lune: 0.11.0 -> 0.11.2
-Date: Thu, 29 Oct 2026 17:23:04 +0000
-Message-ID: <580603.patch.e595c10b0983@nixpkgs.nixlore.dev>
-In-Reply-To: <580603@nixpkgs.nixlore.dev>
-References: <580603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crlite: init at 1.0.45-unstable-2026-11-30
+Date: Thu, 29 Oct 2026 17:23:58 +0000
+Message-ID: <580602.c6503639677@nixpkgs.nixlore.dev>
+In-Reply-To: <580602@nixpkgs.nixlore.dev>
+References: <580602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580603/commits/e595c10b0983f473d03b720aaf94107bcf898765
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602#issuecomment-6503639677
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lune/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lune/package.nix b/pkgs/by-name/lu/lune/package.nix
-index ab2b20bf40d3..33ccc69123cd 100644
---- a/pkgs/by-name/lu/lune/package.nix
-+++ b/pkgs/by-name/lu/lune/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lune";
--  version = "0.11.0";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "lune-org";
-     repo = "lune";
-     tag = "v${version}";
--    hash = "sha256-LOwLCA1j3lxj+jiphNlJxSnnN70w7NKhVKm6LdXFI5s=";
-+    hash = "sha256-kUW5V/iJO0tsJ+wTmEjuQ0wNTIkgFKhmOVZ3d2rPvus=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-QnLpJK5ORrRySYEVQ+asRB2fXoPISMZ93pkN8NiZAfY=";
-+  cargoHash = "sha256-a2O4GIr9cAorECqOEbwqdUhCH+ODq72U9WNmLfHXqOI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580602`
+Commit: `719a1013835ce7ef7415cca8c48edf8b629eaf2d`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- rust-create-cascade
+
+---
+
+rust-create-cascade
+<pre>Executing cargoSetupPostPatchHook
+Validating consistency between /build/source/rust-create-cascade/Cargo.lock and /build/cargo-vendor-dir/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing cargoBuildHook
+cargoBuildHook flags: -j 16 --target x86_64-unknown-linux-gnu --offline --profile release
+warning: Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`
+warning: `rust-create-cascade` (manifest) generated 1 warning
+error: failed to write /build/source/rust-create-cascade/Cargo.lock
+
+Caused by:
+  failed to open: /build/source/rust-create-cascade/Cargo.lock
+
+Caused by:
+  Permission denied (os error 13)</pre>
