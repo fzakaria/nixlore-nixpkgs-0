@@ -1,51 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Tyler-Hardin" <Tyler-Hardin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crlite: init at 1.0.45-unstable-2026-11-30
-Date: Thu, 29 Oct 2026 17:32:17 +0000
-Message-ID: <580602.c6503820539@nixpkgs.nixlore.dev>
-In-Reply-To: <580602@nixpkgs.nixlore.dev>
-References: <580602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.amdgpu-i2c: install module through modules_install
+Date: Thu, 29 Oct 2026 17:32:20 +0000
+Message-ID: <580556.r5702198569@nixpkgs.nixlore.dev>
+In-Reply-To: <580556@nixpkgs.nixlore.dev>
+References: <580556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602#issuecomment-6503820539
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580556#pullrequestreview-5702198569
+X-GitHub-Login: Tyler-Hardin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580602`
-Commit: `e943a14c0e4f0a07e28e14ab162e525155da6de7`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- rust-create-cascade
-
----
-
-rust-create-cascade
-<pre>Executing cargoSetupPostPatchHook
-Validating consistency between /build/source/rust-create-cascade/Cargo.lock and /build/cargo-vendor-dir/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing cargoBuildHook
-cargoBuildHook flags: -j 16 --target x86_64-unknown-linux-gnu --offline --profile release
-warning: Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`
-warning: `rust-create-cascade` (manifest) generated 1 warning
-error: failed to write /build/source/rust-create-cascade/Cargo.lock
-
-Caused by:
-  failed to open: /build/source/rust-create-cascade/Cargo.lock
-
-Caused by:
-  Permission denied (os error 13)</pre>
+Reviewed-by: Tyler-Hardin <Tyler-Hardin@users.noreply.github.com>
