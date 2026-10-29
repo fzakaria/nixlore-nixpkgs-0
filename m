@@ -1,63 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reuse: unbreak
-Date: Thu, 29 Oct 2026 21:49:57 +0000
-Message-ID: <580693.c6509131646@nixpkgs.nixlore.dev>
-In-Reply-To: <580693@nixpkgs.nixlore.dev>
-References: <580693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arctracker-link: init at 2.1.8
+Date: Thu, 29 Oct 2026 21:50:25 +0000
+Message-ID: <580698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580693#issuecomment-6509131646
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580698
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 98a90f3f6d46ea1f03b4f30e24c5edd76f9fea52 → 56a93785335cfef11a7d9587c5704f34486846aa
+Sync your Arc Raiders account with https://arctracker.io, so you can track your progress using a handy website
 
-Expand this for a reproducible command.
-```sh
-npb --base 98a90f3f6d46ea1f03b4f30e24c5edd76f9fea52 --head 19f620c474525f25fb2302bff6176c0952c6cd1f --patch 19f620c474525f25fb2302bff6176c0952c6cd1f...56a93785335cfef11a7d9587c5704f34486846aa -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Unfortunately, the app doesn't seem to be open-source; there is only an old version available at https://github.com/RaidTheory/ARCTrackerSync. The raw binary didn't play nice with NixOS (it tried to self-install itself into the environment). If the app thinks it's running from an AppImage, it doesn't try to do that.
 
-### `x86_64-linux`
+## Things done
 
-🚫 → 🚫 · 1 package
-- `sbomnix`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-🚫 → ✅ · 1 package
-- `amberol`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-❌ → ✅ · 3 packages
-- `python313Packages.reuse`
-- `python314Packages.reuse`
-- `reuse`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-### `aarch64-linux`
-
-🚫 → 🚫 · 1 package
-- `sbomnix`
-
-🚫 → ✅ · 1 package
-- `amberol`
-
-❌ → ✅ · 3 packages
-- `python313Packages.reuse`
-- `python314Packages.reuse`
-- `reuse`
-
-### `aarch64-darwin`
-
-🚫 → 🚫 · 1 package
-- `sbomnix`
-
-❌ → ✅ · 3 packages
-- `python313Packages.reuse`
-- `python314Packages.reuse`
-- `reuse`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580698
+base-commit: 83f8e273c7b5412a336eb375aa867dbfbb38d060
