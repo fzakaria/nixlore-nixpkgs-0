@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rub-br" <rub-br@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: 3.0.37 -> 3.0.46
-Date: Fri, 11 Dec 2026 09:25:40 +0000
-Message-ID: <600700.patch.1ebf341cafb7@nixpkgs.nixlore.dev>
-In-Reply-To: <600700@nixpkgs.nixlore.dev>
-References: <600700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
+Date: Thu, 29 Oct 2026 11:20:17 +0000
+Message-ID: <580470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600700/commits/1ebf341cafb7c58d7edc27903b728d8e2c047bad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470
+X-GitHub-Login: rub-br
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261029112017.Jteg-It8ICfBaXTN8K1YQAJfKPTJ1RXOKJjO3HSBoTk@z>
+
+caused by https://github.com/NixOS/nixpkgs/pull/571181
+tied to https://github.com/NixOS/nixpkgs/issues/575192
+
+Pass in optional  `kernelModuleMakeFlags` when building linuxPackages.sysdig and tapping in to the extisting  `make install_driver` which signs it.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index 5324858565fd..0a6afd48a644 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
--  version = "3.0.37";
-+  version = "3.0.46";
- 
-   src = fetchFromGitHub {
-     owner = "kvndrsslr";
-     repo = "sketchybar-app-font";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JhhmNWE3l2kJqIVRCpFy5EhSY8qGbBbgzRJ2ZFIfK5M=";
-+    hash = "sha256-2l+6WadBX1TqOpwLHxRbEGNTUftKMlSTOdLd1WV6NZg=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/580470
+base-commit: 47af990f8e0538fb1fd2bd0185d31c1048109ff3
