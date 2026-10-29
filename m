@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] gitlab: 19.4.3 -> 19.5.3
+Subject: Re: [PATCH 0/1] thunderbird: 158.0 -> 159.0
 Date: Thu, 29 Oct 2026 16:24:56 +0000
-Message-ID: <580574.reopened.1793291096@nixpkgs.nixlore.dev>
-In-Reply-To: <580574@nixpkgs.nixlore.dev>
-References: <580574@nixpkgs.nixlore.dev>
+Message-ID: <580578.c6502300103@nixpkgs.nixlore.dev>
+In-Reply-To: <580578@nixpkgs.nixlore.dev>
+References: <580578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580578#issuecomment-6502300103
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+So far I've only tested this atop nixpkgs 26.05.
