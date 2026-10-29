@@ -1,87 +1,147 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.transformer-engine: add gpuCheck
-Date: Thu, 29 Oct 2026 17:51:43 +0000
-Message-ID: <580609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.transformer-engine: add gpuCheck
+Date: Thu, 29 Oct 2026 17:51:44 +0000
+Message-ID: <580609.patch.f43a9f0e8cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <580609@nixpkgs.nixlore.dev>
+References: <580609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580609/commits/f43a9f0e8cfd18883d7fd071905ddf86078a1361
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `passthru.gpuCheck` to `python3Packages.transformer-engine`, a follow-up to #577950. Almost all of upstream's tests need a GPU, so `doCheck` stays off. The gpuCheck runs some of upstream's PyTorch tests against the built package, without rebuilding it.
+Almost all of upstream's tests need a GPU, so `doCheck` stays off. The
+gpuCheck runs a few of upstream's PyTorch tests against the built
+package, without rebuilding it:
 
-- **What it runs**, from `tests/pytorch`:
-  - `attention/test_attention.py::test_dot_product_attention`: fused attention checked against the unfused implementation;
-  - `test_cuda_graphs.py::test_make_graphed_callables_with_dot_product_attention` and `attention/test_attention.py::test_fused_attn_graph_cache`: fused attention captured in a CUDA graph, and the cache of cuDNN graphs fused attention uses;
-  - `test_torch_compile.py`.
-- **FusedAttention is required on sm80+.** Without it, those tests would skip or run on another backend instead of failing. So a preCheck first asserts that FusedAttention is available for a BF16 config on GPUs with compute capability 8.0 and newer.
-- **A crash at process exit fails the check.** pytestCheckHook fails when pytest dies from a signal. The selected tests share one pytest process, whose exit tears down the graph caches and NVRTC modules most of them created. #577950 fixed crashes like that, with the backport of NVIDIA/TransformerEngine#3733 and cudnn-frontend 1.32.0.
-- **Test order:** `test_dot_product_attention` comes last, because it leaves `NVTE_{FLASH,FUSED,UNFUSED}_ATTN` set for the last backend it ran. Upstream runs each test file in its own pytest process.
-- **Only with `withPytorch`**, since the tests need PyTorch. `withPytorch = false` has no gpuCheck.
+- fused attention checked against the unfused implementation;
+- fused attention captured in a CUDA graph, and the cache of cuDNN
+  graphs fused attention uses;
+- torch.compile.
 
-Tested at master 0f52999c, with CUDA 13.4, cuDNN 9.27.0.42, torch 2.14.1 and Python 3.14.8:
+Without FusedAttention, those tests would skip or run on another
+backend instead of failing, so the check first requires FusedAttention
+to be available on GPUs that support it (compute capability 8.0 and
+newer).
 
-| | x86_64-linux, `cudaCapabilities = [ "8.9" ]`, RTX 4090 | aarch64-linux, `[ "12.1" ]`, GB10 |
-|---|---|---|
-| gpuCheck | 120 passed, 95 skipped, 1 xpassed | 148 passed, 79 skipped, 1 xpassed |
+A crash at process exit fails the check too: pytestCheckHook fails when
+pytest dies from a signal. The selected tests share one pytest process,
+whose exit tears down the graph caches and NVRTC modules most of them
+created. Crashes like that were fixed by backporting
+NVIDIA/TransformerEngine#3733 and by cudnn-frontend 1.32.0.
 
-- **Where it ran:** on aarch64-linux the check ran outside the sandbox, from its `nix print-dev-env`.
-- **Skips** (x86_64-linux / aarch64-linux):
-  - 23 / 23: the flash backend doesn't support the configuration;
-  - 19 / 19: FusedAttention is an eager island and doesn't compile;
-  - 5 / 5: flash-attn is not installed;
-  - 21 / 7: the format isn't supported on this hardware;
-  - 1 / 1: MXFP8 needs compute capability 10.0 on x86_64-linux and is "not supported on 12.0+ architectures yet" on the GB10;
-  - 1 / 0: FP8 block-scaled GEMM needs compute capability 9.0;
-  - 1 / 0: NVFP4 needs compute capability 10.0;
-  - 24 / 24: `pad_between_seqs` only applies to the THD format.
-- **The xpass** on both is `test_te_linear_compile_train_eval_switch`, an upstream xfail for pytorch/pytorch#187041.
-- **Test count:** the GB10 collects 228 tests to the 4090's 216. I haven't traced which parametrizations differ.
-- **Control, outside the PR:** with `get_fused_attn_backend` patched to return `NVTE_No_Backend`, the preCheck fails on both platforms with "FusedAttention is unavailable for a BF16 config it supports on sm80+", before pytest starts.
-- **Evaluation:** on x86_64-linux and aarch64-linux these evaluate to the same derivations as on master:
-  - `transformer-engine`, also with default `cudaCapabilities` and with `withPytorch = false`;
-  - its six `passthru.tests`.
+The tests need PyTorch, so the gpuCheck exists only when withPytorch is
+set.
 
-  aarch64-darwin evaluates, broken without CUDA as on master.
-
-Not tested: nixpkgs-review; a second run of the same derivation; anything on darwin, which has no CUDA.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580609
-base-commit: 8d871e9b829c00ceb0d998e1f30e28ed52d0c688
+ .../transformer-engine/default.nix            | 79 +++++++++++++++++--
+ 1 file changed, 72 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
+index 9bbaae4da1b5..96d4c3f783d6 100644
+--- a/pkgs/development/python-modules/transformer-engine/default.nix
++++ b/pkgs/development/python-modules/transformer-engine/default.nix
+@@ -39,7 +39,9 @@
+   onnxscript,
+ 
+   # passthru
++  pytestCheckHook,
+   transformer-engine,
++  writableTmpDirAsHomeHook,
+ 
+   cudaSupport ? config.cudaSupport,
+   cudaCapabilities ?
+@@ -61,6 +63,7 @@ let
+     getInclude
+     getLib
+     optional
++    optionalAttrs
+     optionalString
+     optionals
+     strings
+@@ -320,13 +323,75 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+   # Almost all tests require GPU access
+   doCheck = false;
+ 
+-  passthru.tests = {
+-    withOutNcclEp = transformer-engine.override { withNcclEp = false; };
+-    withMpi = transformer-engine.override { withMpi = true; };
+-    withPytorch = transformer-engine.override { withPytorch = true; };
+-    withJax = transformer-engine.override { withJax = true; };
+-    withNvshmem = transformer-engine.override { withNvshmem = true; };
+-    withCusolvermp = transformer-engine.override { withCusolvermp = true; };
++  passthru = {
++    tests = {
++      withOutNcclEp = transformer-engine.override { withNcclEp = false; };
++      withMpi = transformer-engine.override { withMpi = true; };
++      withPytorch = transformer-engine.override { withPytorch = true; };
++      withJax = transformer-engine.override { withJax = true; };
++      withNvshmem = transformer-engine.override { withNvshmem = true; };
++      withCusolvermp = transformer-engine.override { withCusolvermp = true; };
++    };
++  }
++  // optionalAttrs withPytorch {
++    # Runs some of upstream's PyTorch tests against this build, without rebuilding it:
++    # - fused attention, checked against the unfused implementation;
++    # - fused attention captured in a CUDA graph, and the cache of cuDNN graphs fused attention uses;
++    # - torch.compile.
++    # Without FusedAttention those tests would skip or run on another backend instead of failing, so
++    # the check first requires it on GPUs that support it (compute capability 8.0 and newer).
++    # A crash at process exit also fails the check.
++    gpuCheck = backendStdenv.mkDerivation {
++      pname = "${finalAttrs.pname}-gpu-check";
++      inherit (finalAttrs) version src;
++
++      requiredSystemFeatures = [ "cuda" ];
++
++      nativeBuildInputs = [ (python.withPackages (_: [ finalAttrs.finalPackage ])) ];
++
++      dontConfigure = true;
++      dontBuild = true;
++
++      installPhase = ''
++        touch "$out"
++      '';
++
++      doInstallCheck = true;
++      nativeInstallCheckInputs = [
++        pytestCheckHook
++        writableTmpDirAsHomeHook
++      ];
++
++      # pytestCheckHook runs preCheck, not preInstallCheck.
++      # From the source root, `python -m pytest` would import the source's `transformer_engine`
++      # instead of the installed one.
++      preCheck = ''
++        cd tests/pytorch
++      ''
++      # Fail, rather than skip, when FusedAttention is unavailable on a GPU that supports it
++      + ''
++        ${python.interpreter} - <<'EOF'
++        import torch
++        from utils import ModelConfig, get_available_attention_backends
++
++        if torch.cuda.get_device_capability() >= (8, 0):
++            (_, fused, _), _, fused_backends = get_available_attention_backends(
++                ModelConfig(2, 512, 8, 64), qkv_dtype=torch.bfloat16, qkv_layout="bshd_bshd_bshd"
++            )
++            assert fused and fused_backends, "FusedAttention is unavailable for a BF16 config it supports on sm80+"
++        EOF
++      '';
++
++      enabledTestPaths = [
++        "test_cuda_graphs.py::test_make_graphed_callables_with_dot_product_attention"
++        "test_torch_compile.py"
++        # test_dot_product_attention leaves NVTE_{FLASH,FUSED,UNFUSED}_ATTN set for the last backend
++        # it ran, which test_cuda_graphs.py would otherwise run with, so it comes last. Upstream runs
++        # each test file in its own pytest process.
++        "attention/test_attention.py::test_fused_attn_graph_cache"
++        "attention/test_attention.py::test_dot_product_attention"
++      ];
++    };
+   };
+ 
+   meta = {
