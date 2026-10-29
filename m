@@ -1,13 +1,13 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: drop/fix packages with 404 github repo
-Date: Thu, 29 Oct 2026 13:46:00 +0000
-Message-ID: <523922.rc4413099083@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 13:56:44 +0000
+Message-ID: <523922.rc4413225146@nixpkgs.nixlore.dev>
 In-Reply-To: <523922.rc4412701487@nixpkgs.nixlore.dev>
 References: <523922@nixpkgs.nixlore.dev> <523922.rc4412701487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#discussion_r4413099083
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#discussion_r4413225146
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchgit {
 > +    url = "git://git.drewdeponte.com/git-ps-rs.git";
 
-> probably just like many moving off of GitHub
+> > probably just like many moving off of GitHub
+> 
+> very true 🤣 (#580361 for example, see profile at https://github.com/nwithan8)
 
-very true 🤣 (https://github.com/NixOS/nixpkgs/pull/580361 for example, see profile at https://github.com/nwithan8)
+yeah. i myself host all my stuff mainly on https://git.kybe.xyz/2kybe3 too. basically just using github for nix and some mirrors ig :-)
