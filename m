@@ -1,63 +1,76 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/44] python3Packages.python-keystoneclient: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:25 +0000
-Message-ID: <580416.patch.d79b1b695143@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/44] python3Packages.python-magnumclient: use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:26 +0000
+Message-ID: <580416.patch.d16c8df6f2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/d79b1b69514359f3c1c1119f94005f397f6079b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/d16c8df6f2d9fa8567509587fedaac5532f20b5d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-keystoneclient/default.nix          | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python-magnumclient/default.nix           | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-keystoneclient/default.nix b/pkgs/development/python-modules/python-keystoneclient/default.nix
-index 4e1b51c8e00a..e0e9b8f3ede3 100644
---- a/pkgs/development/python-modules/python-keystoneclient/default.nix
-+++ b/pkgs/development/python-modules/python-keystoneclient/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   keystoneauth1,
-   openssl,
-   oslo-config,
-@@ -14,17 +14,21 @@
-   testscenarios,
+diff --git a/pkgs/development/python-modules/python-magnumclient/default.nix b/pkgs/development/python-modules/python-magnumclient/default.nix
+index dfbfbb4e89b2..77e53a1e44d5 100644
+--- a/pkgs/development/python-modules/python-magnumclient/default.nix
++++ b/pkgs/development/python-modules/python-magnumclient/default.nix
+@@ -27,7 +27,7 @@
+   testtools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "python-keystoneclient";
-   version = "6.0.0";
+   pname = "python-magnumclient";
+   version = "4.10.0";
    pyproject = true;
- 
--  src = fetchPypi {
--    pname = "python_keystoneclient";
--    inherit version;
--    hash = "sha256-1qw6Ca3yMZqqxXKOO/fL6vlSwpW9eDHx35pXOyX7z4I=";
-+  src = fetchFromGitHub {
-+    owner = "openstack";
-+    repo = "python-keystoneclient";
+@@ -35,11 +35,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "openstack";
+     repo = "python-magnumclient";
+-    tag = version;
 +    tag = finalAttrs.version;
-+    hash = "sha256-sUul9gleUEO+0uRdogti9QgmrZY4W6w/BUkIiAr1uK4=";
+     hash = "sha256-kOnx2Fsx6WK7Z3z7O6so1LOjjyPiEB0jDFzOl7WlMS0=";
    };
  
+-  env.PBR_VERSION = version;
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
-+
-   build-system = [ setuptools ];
  
-   dependencies = [
-@@ -50,4 +54,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
+   nativeBuildInputs = [
+     openstackdocstheme
+@@ -48,6 +49,11 @@ buildPythonPackage rec {
+ 
+   sphinxBuilders = [ "man" ];
+ 
++  postPatch = ''
++    # pbr needs git to ship subpackages and package data
++    echo "recursive-include magnumclient *" > MANIFEST.in
++  '';
++
+   build-system = [
+     pbr
+     setuptools
+@@ -78,7 +84,11 @@ buildPythonPackage rec {
+     testtools
+   ];
+ 
+-  pythonImportsCheck = [ "magnumclient" ];
++  pythonImportsCheck = [
++    "magnumclient"
++    "magnumclient.common"
++    "magnumclient.v1"
++  ];
+ 
+   meta = {
+     homepage = "https://github.com/openstack/python-magnumclient";
+@@ -87,4 +97,4 @@ buildPythonPackage rec {
+     mainProgram = "magnum";
      teams = [ lib.teams.openstack ];
    };
 -}
