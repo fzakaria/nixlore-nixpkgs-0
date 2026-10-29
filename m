@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 2.10.3 -> 2.11.1
-Date: Thu, 29 Oct 2026 18:35:31 +0000
-Message-ID: <580475.c6505193816@nixpkgs.nixlore.dev>
-In-Reply-To: <580475@nixpkgs.nixlore.dev>
-References: <580475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordcraft: 0.6.1 -> 0.18.0
+Date: Thu, 29 Oct 2026 18:40:35 +0000
+Message-ID: <580457.r5703116788@nixpkgs.nixlore.dev>
+In-Reply-To: <580457@nixpkgs.nixlore.dev>
+References: <580457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580475#issuecomment-6505193816
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580457#pullrequestreview-5703116788
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO the spirit of the feature freeze is to avoid unexpected issues. I'd say this doesn't seem like it would cause such unexpected issues, so I think this can be merged, despite the feature freeze.
+Approved.
+
+Changes look sane and everything is working as expected. Thanks for the update!
+
+Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
