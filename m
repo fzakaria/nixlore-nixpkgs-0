@@ -1,10 +1,12 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbaoPlugins: drop dead vendor postFetch
-Date: Thu, 29 Oct 2026 00:56:52 +0000
-Message-ID: <580324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbaoPlugins: drop dead vendor postFetch
+Date: Thu, 29 Oct 2026 00:56:53 +0000
+Message-ID: <580324.patch.df04c9cfa083@nixpkgs.nixlore.dev>
+In-Reply-To: <580324@nixpkgs.nixlore.dev>
+References: <580324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580324/commits/df04c9cfa083aec94c70add44935152c4595dd08
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Upstream release tags no longer ship a vendor directory.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580324
-base-commit: 35a249035ced9f9c4c79432703cd347c3083c1ca
+ pkgs/by-name/op/openbao/plugins/auth-aws/package.nix       | 3 ---
+ pkgs/by-name/op/openbao/plugins/auth-azure/package.nix     | 3 ---
+ pkgs/by-name/op/openbao/plugins/auth-gcp/package.nix       | 3 ---
+ pkgs/by-name/op/openbao/plugins/auth-github/package.nix    | 3 ---
+ pkgs/by-name/op/openbao/plugins/secrets-azure/package.nix  | 3 ---
+ pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix | 3 ---
+ 6 files changed, 18 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/plugins/auth-aws/package.nix b/pkgs/by-name/op/openbao/plugins/auth-aws/package.nix
+index 05f7fc4b62b2..673d75cfabc5 100644
+--- a/pkgs/by-name/op/openbao/plugins/auth-aws/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/auth-aws/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "auth-aws-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+diff --git a/pkgs/by-name/op/openbao/plugins/auth-azure/package.nix b/pkgs/by-name/op/openbao/plugins/auth-azure/package.nix
+index 759254e31696..04cf2885a1af 100644
+--- a/pkgs/by-name/op/openbao/plugins/auth-azure/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/auth-azure/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "auth-azure-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+diff --git a/pkgs/by-name/op/openbao/plugins/auth-gcp/package.nix b/pkgs/by-name/op/openbao/plugins/auth-gcp/package.nix
+index 6638ce9a2637..80099cddafe1 100644
+--- a/pkgs/by-name/op/openbao/plugins/auth-gcp/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/auth-gcp/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "auth-gcp-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+diff --git a/pkgs/by-name/op/openbao/plugins/auth-github/package.nix b/pkgs/by-name/op/openbao/plugins/auth-github/package.nix
+index 90925a1c5bb7..b4076531a62a 100644
+--- a/pkgs/by-name/op/openbao/plugins/auth-github/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/auth-github/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "auth-github-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+diff --git a/pkgs/by-name/op/openbao/plugins/secrets-azure/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-azure/package.nix
+index 8cd1e2a55ad7..0518f257112d 100644
+--- a/pkgs/by-name/op/openbao/plugins/secrets-azure/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/secrets-azure/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "secrets-azure-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+diff --git a/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
+index dfbe09bb0803..c150b2782129 100644
+--- a/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
++++ b/pkgs/by-name/op/openbao/plugins/secrets-gcpkms/package.nix
+@@ -15,9 +15,6 @@ mkOpenbaoPlugin (finalAttrs: {
+     repo = "openbao-plugins";
+     tag = "secrets-gcpkms-v${finalAttrs.version}";
+     hash = "sha256-LlwGH3C4eG3dkTb0yWaD6scmJ9OprCULvTmvU7CMvkQ=";
+-    # The vendored tree has paths that only differ in case, which
+-    # collide on case-insensitive filesystems.
+-    postFetch = "rm -rf $out/vendor";
+   };
+ 
+   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
