@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2026.10.0 -> 2026.10.1
-Date: Thu, 29 Oct 2026 19:54:55 +0000
-Message-ID: <580606.merged.1793303695@nixpkgs.nixlore.dev>
-In-Reply-To: <580606@nixpkgs.nixlore.dev>
-References: <580606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: 1.10.11 -> 1.12.0.237
+Date: Thu, 29 Oct 2026 20:41:31 +0000
+Message-ID: <580611.merged.1793306491@nixpkgs.nixlore.dev>
+In-Reply-To: <580611@nixpkgs.nixlore.dev>
+References: <580611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580606
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580611
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62e6803444a14e13a1ba779023d65d28941b52aa.
+Merged into master as 8e350a8a8e759e3953e03caf9a8c8a413c1bf994.
