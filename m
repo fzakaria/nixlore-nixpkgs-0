@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uhi: 1.2.0 -> 1.2.1
-Date: Wed, 28 Oct 2026 22:49:40 +0000
-Message-ID: <573829.merged.1793227780@nixpkgs.nixlore.dev>
-In-Reply-To: <573829@nixpkgs.nixlore.dev>
-References: <573829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiosonic: 0.31.1 -> 1.4.1, onecache: 0.8.1 -> 0.10.0
+Date: Thu, 29 Oct 2026 01:35:07 +0000
+Message-ID: <573620.rc4407844770@nixpkgs.nixlore.dev>
+In-Reply-To: <573620.patch.a0ef27de768c@nixpkgs.nixlore.dev>
+References: <573620@nixpkgs.nixlore.dev> <573620.patch.a0ef27de768c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573829
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573620#discussion_r4407844770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22dd0e6914ee307bdd1f8aa2e7fa09c022f87e85.
+> diff --git a/pkgs/development/python-modules/aiosonic/default.nix b/pkgs/development/python-modules/aiosonic/default.nix
+> @@ -29,96 +27,141 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>    ];
+>  
+>    pythonImportsCheck = [ "aiosonic" ];
+>  
+>    disabledTests =
+>      lib.optionals stdenv.hostPlatform.isLinux [
+> -      # Tests require network access
+> +      # getaddrinfo with AI_ADDRCONFIG fails for every host, even 127.0.0.1, when only
+
+At this point we might as well just disable files
