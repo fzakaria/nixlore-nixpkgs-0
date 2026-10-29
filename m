@@ -1,48 +1,48 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paseo-relay: 0-unstable-2026-08-22 -> staging-20261028
-Date: Thu, 29 Oct 2026 01:03:36 +0000
-Message-ID: <580331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paseo-relay: 0-unstable-2026-08-22 -> staging-20261028
+Date: Thu, 29 Oct 2026 01:03:37 +0000
+Message-ID: <580331.patch.e7c344ff374c@nixpkgs.nixlore.dev>
+In-Reply-To: <580331@nixpkgs.nixlore.dev>
+References: <580331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580331/commits/e7c344ff374c1786927076405221e688c01d1ada
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580331
-base-commit: 35a249035ced9f9c4c79432703cd347c3083c1ca
+ pkgs/by-name/pa/paseo-relay/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paseo-relay/package.nix b/pkgs/by-name/pa/paseo-relay/package.nix
+index 3664be879be4..e9d412722590 100644
+--- a/pkgs/by-name/pa/paseo-relay/package.nix
++++ b/pkgs/by-name/pa/paseo-relay/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ beamPackages.mixRelease (finalAttrs: {
+   pname = "paseo-relay";
+-  version = "0-unstable-2026-08-22";
++  version = "staging-20261028";
+ 
+   src = fetchFromGitHub {
+     owner = "getpaseo";
+     repo = "paseo-relay";
+-    rev = "3fc41c96c8c63f3a7109e832899cc57d473c4531";
+-    hash = "sha256-53r3Mz1GCv5Vozbg02YfiGABn8HTvoao5R+4CxTKj3w=";
++    tag = finalAttrs.version;
++    hash = "sha256-F4PQg5vU9sI3d9XWukbINdBmhbfcehBzeUVxPKZ06Jg=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+@@ -32,7 +32,7 @@ beamPackages.mixRelease (finalAttrs: {
+     mv $out/bin/paseo_relay $out/bin/paseo-relay
+   '';
+ 
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "A distributed, protocol-compatible relay for Paseo";
