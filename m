@@ -1,28 +1,15 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 4.0.0 -> 4.3.0
-Date: Thu, 29 Oct 2026 22:08:48 +0000
-Message-ID: <577969.c6509456659@nixpkgs.nixlore.dev>
-In-Reply-To: <577969@nixpkgs.nixlore.dev>
-References: <577969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.105.1 -> 1.106.1
+Date: Thu, 29 Oct 2026 22:10:30 +0000
+Message-ID: <577711.merged.1793311830@nixpkgs.nixlore.dev>
+In-Reply-To: <577711@nixpkgs.nixlore.dev>
+References: <577711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577969#issuecomment-6509456659
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577969`
-Commit: `bcfbffd99a564979f7efa7298af8c4e50f72f27f`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- bruno-cli
-- bruno
+Merged into master as 32fb2db2ba9b541b5dca0fb52d065a30e120f62e.
