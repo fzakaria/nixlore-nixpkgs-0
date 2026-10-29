@@ -1,15 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil: 0.5.14 -> 0.5.15
-Date: Thu, 29 Oct 2026 17:20:52 +0000
-Message-ID: <578426.closed.1793294452@nixpkgs.nixlore.dev>
-In-Reply-To: <578426@nixpkgs.nixlore.dev>
-References: <578426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
+Date: Thu, 29 Oct 2026 17:26:33 +0000
+Message-ID: <578539.c6503695546@nixpkgs.nixlore.dev>
+In-Reply-To: <578539@nixpkgs.nixlore.dev>
+References: <578539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539#issuecomment-6503695546
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578539`
+Commit: `518ca91184a900d8b62473191587a6c7d9e372e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- blender-oneapi
+- generic-sycl-components
+- intel-llvm
+- intelLlvmStdenv
+- oneMath
+- onedpl
+- unified-memory-framework
