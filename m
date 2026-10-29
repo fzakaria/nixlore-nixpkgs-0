@@ -1,27 +1,17 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
-Date: Thu, 29 Oct 2026 06:00:57 +0000
-Message-ID: <570679.rc4409180097@nixpkgs.nixlore.dev>
-In-Reply-To: <570679.rc4408055482@nixpkgs.nixlore.dev>
-References: <570679@nixpkgs.nixlore.dev> <570679.rc4408055482@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored copies of system libraries in Rust crates
+Date: Thu, 29 Oct 2026 13:21:49 +0000
+Message-ID: <570943.c6497841245@nixpkgs.nixlore.dev>
+In-Reply-To: <570943@nixpkgs.nixlore.dev>
+References: <570943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4409180097
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570943#issuecomment-6497841245
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -58,26 +58,38 @@ let
-> [...]
-> +              user = cfg.user;
-> +              group = cfg.group;
-> +              supp-group = if enableRedis then redisServer.group else null;
-> +            }
-> +          } -- ${lib.getExe cfg.package} "$@";;
-> +        "${cfg.user}")
-> +          exec ${lib.getExe cfg.package} "$@";;
-> +        *)
+note: https://github.com/NixOS/nixpkgs/pull/537108 is now on staging-next (#580394). we expect a decent bit of breakage, but this should be okay to fix. if you'd like to verify that anything on this list is a true positive, you can just try to build those packages on current staging-next. if they fail, you know it's not a false positive. then feel free to send a pr, to master or staging-next. i'll do my best to keep on top of prs targeted at staging-next over the next few days.
 
-I've tested this russian nesting script as root and as an incorrect user. I haven't tested as the service user since that doesn't work with my setup.
+EDIT: this is now on master, please send all fixes to master
