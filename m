@@ -1,45 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nixos/tests/x11: add `-noreset` flag to nspawn X11 tests
-Date: Thu, 29 Oct 2026 06:10:16 +0000
-Message-ID: <580394.patch.0fa2336746ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.vl-convert-python: fix forced system libraries
+Date: Thu, 29 Oct 2026 06:10:17 +0000
+Message-ID: <580394.patch.eb5834ea6158@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/0fa2336746eafc8a394ce50c727cf1c0d456113c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/eb5834ea6158c39800bc7d2ff1291eb904c8a475
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works around X resetting itself when the only connection (from
-wait_for_x()) disconnects[1].
-
-With this change, `nixosTests.nixos-test-driver.nspawn-interactive`
-seems way less flaky, I couldn't trigger the hanging test scenario
-within 50 runs.
-
-[1] More context: https://github.com/NixOS/nixpkgs/pull/578540#issuecomment-6593586095
-
-Co-authored-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- nixos/tests/common/x11.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/vl-convert-python/default.nix   | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
-index b5a8dee683a1..2082ff00e1c8 100644
---- a/nixos/tests/common/x11.nix
-+++ b/nixos/tests/common/x11.nix
-@@ -31,6 +31,12 @@ in
-       displayManager.lightdm.extraConfig = ''
-         logind-check-graphical = false
-       '';
-+
-+      # `wait_for_x()` establishing a connection that is being teared down
-+      # before having any other connection to X11 causes the X server to reset
-+      # itself. This flag prevents that behavior.
-+      # Context: https://github.com/NixOS/nixpkgs/pull/578540#issuecomment-6593586095
-+      displayManager.xserverArgs = lib.mkAfter [ "-noreset" ];
-     })
+diff --git a/pkgs/development/python-modules/vl-convert-python/default.nix b/pkgs/development/python-modules/vl-convert-python/default.nix
+index 3b9b13413fc4..c9379462be1e 100644
+--- a/pkgs/development/python-modules/vl-convert-python/default.nix
++++ b/pkgs/development/python-modules/vl-convert-python/default.nix
+@@ -5,6 +5,9 @@
+   rustPlatform,
+   protobuf,
+   libffi,
++  pkg-config,
++  sqlite,
++  zstd,
+   callPackage,
+   librusty_v8 ? callPackage ./librusty_v8.nix { },
+   nix-update-script,
+@@ -37,9 +40,16 @@ buildPythonPackage rec {
+     rustPlatform.cargoSetupHook
    ];
+ 
+-  nativeBuildInputs = [ protobuf ];
++  nativeBuildInputs = [
++    protobuf
++    pkg-config
++  ];
+ 
+-  buildInputs = [ libffi ];
++  buildInputs = [
++    libffi
++    sqlite
++    zstd
++  ];
+ 
+   pythonImportsCheck = [ "vl_convert" ];
  
