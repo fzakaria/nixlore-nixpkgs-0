@@ -1,53 +1,52 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/44] python3Packages.oslo-serialization: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:12 +0000
-Message-ID: <580416.patch.6c0d8f347834@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/44] python3Packages.oslotest: build from source, use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:13 +0000
+Message-ID: <580416.patch.10fdafd60558@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/6c0d8f347834ead269a3713b0913b9564a68eea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/10fdafd60558f960f1e91383f5fa3ffb5e87ad66
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../oslo-serialization/default.nix            | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../python-modules/oslotest/default.nix       | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-serialization/default.nix b/pkgs/development/python-modules/oslo-serialization/default.nix
-index 16972f780318..e0f3d2853b18 100644
---- a/pkgs/development/python-modules/oslo-serialization/default.nix
-+++ b/pkgs/development/python-modules/oslo-serialization/default.nix
+diff --git a/pkgs/development/python-modules/oslotest/default.nix b/pkgs/development/python-modules/oslotest/default.nix
+index 292ff2c8a383..fe06eb750d60 100644
+--- a/pkgs/development/python-modules/oslotest/default.nix
++++ b/pkgs/development/python-modules/oslotest/default.nix
 @@ -1,7 +1,7 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-   msgpack,
-   oslo-utils,
-   oslotest,
-@@ -10,17 +10,26 @@
-   stestrCheckHook,
+   fixtures,
+   pbr,
+   six,
+@@ -9,16 +9,26 @@
+   callPackage,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "oslo-serialization";
-   version = "5.11.0";
-   pyproject = true;
+   pname = "oslotest";
+   version = "6.1.1";
+   format = "setuptools";
  
 -  src = fetchPypi {
--    pname = "oslo_serialization";
--    inherit version;
--    hash = "sha256-gyboWoCFbBBoAHQj/Pb+Kd0v5Xoy9dh//wEgtVW0tnw=";
+-    inherit pname version;
+-    hash = "sha256-XOlzR3NPCMpia7SWliqLx6266Wk3MPWFnZxSk9Si/YA=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "oslo.serialization";
++    repo = "oslotest";
 +    tag = finalAttrs.version;
-+    hash = "sha256-hvttFwF+onEa7tWqPKTSh3ua9SRSlW4+JVOuLihFzWc=";
++    hash = "sha256-r66NyNazyLkqzlORleWgHuJkotBt37cXcnZJBUjaEAo=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
@@ -55,25 +54,25 @@ index 16972f780318..e0f3d2853b18 100644
 +
 +  postPatch = ''
 +    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include oslo_serialization *" > MANIFEST.in
++    echo "recursive-include oslotest *" > MANIFEST.in
 +  '';
 +
-   build-system = [
-     pbr
-     setuptools
-@@ -36,7 +45,10 @@ buildPythonPackage rec {
-     stestrCheckHook
-   ];
+   nativeBuildInputs = [ pbr ];
  
--  pythonImportsCheck = [ "oslo_serialization" ];
+   propagatedBuildInputs = [
+@@ -34,7 +44,10 @@ buildPythonPackage rec {
+     tests = callPackage ./tests.nix { };
+   };
+ 
+-  pythonImportsCheck = [ "oslotest" ];
 +  pythonImportsCheck = [
-+    "oslo_serialization"
-+    "oslo_serialization.serializer"
++    "oslotest"
++    "oslotest.tools"
 +  ];
  
    meta = {
-     description = "Oslo Serialization library";
-@@ -44,4 +56,4 @@ buildPythonPackage rec {
+     description = "Oslo test framework";
+@@ -42,4 +55,4 @@ buildPythonPackage rec {
      license = lib.licenses.asl20;
      teams = [ lib.teams.openstack ];
    };
