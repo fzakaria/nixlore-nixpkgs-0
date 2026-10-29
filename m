@@ -1,15 +1,26 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] healthchecks: remove manual secrets creation in `local_settings.py`
-Date: Thu, 29 Oct 2026 18:29:23 +0000
-Message-ID: <580589.c6505058260@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 18:29:28 +0000
+Message-ID: <580589.r5702966790@nixpkgs.nixlore.dev>
 In-Reply-To: <580589@nixpkgs.nixlore.dev>
 References: <580589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580589#issuecomment-6505058260
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580589#pullrequestreview-5702966790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the suggestion -- I don't think I've contributed to release notes previously, so hopefully this works. It doesn't seem to be (alphabetically) sorted, so I appended to the end of what seemed like a reasonable section.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
