@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.manifestoo: 1.1 -> 1.2
-Date: Thu, 29 Oct 2026 18:19:00 +0000
-Message-ID: <580625.patch.9ab88ebe1e7f@nixpkgs.nixlore.dev>
-In-Reply-To: <580625@nixpkgs.nixlore.dev>
-References: <580625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-components.moonraker: 1.13.4 -> 1.13.4-unstable-2026-10-23
+Date: Thu, 29 Oct 2026 18:20:41 +0000
+Message-ID: <580626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580625/commits/9ab88ebe1e7f1659216fdc6efd3f9623bb55e347
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580626
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/manifestoo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/pull/531070
 
-diff --git a/pkgs/development/python-modules/manifestoo/default.nix b/pkgs/development/python-modules/manifestoo/default.nix
-index bdcb56afc97d..0f0c0ab5dd0f 100644
---- a/pkgs/development/python-modules/manifestoo/default.nix
-+++ b/pkgs/development/python-modules/manifestoo/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "manifestoo";
--  version = "1.1";
-+  version = "1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WDfktW8jxh3blr0BH2p6z/Pl6VkQuLqiC5+akYnhaV4=";
-+    hash = "sha256-3A8N7Ub3gKI1kFIY8hs+SSzzwrJKW/RJDy82K7pfR7w=";
-   };
- 
-   nativeBuildInputs = [ hatch-vcs ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580626
+base-commit: 8b7fae724326737ed15694265e45f236916f8833
