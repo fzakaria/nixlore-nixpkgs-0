@@ -1,49 +1,40 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] humility: enable structuredAttrs
-Date: Thu, 29 Oct 2026 11:24:00 +0000
-Message-ID: <580473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] humility: enable structuredAttrs
+Date: Thu, 29 Oct 2026 11:24:01 +0000
+Message-ID: <580473.patch.e534d9bdcc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <580473@nixpkgs.nixlore.dev>
+References: <580473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580473/commits/e534d9bdcc2c120dd1ba96fd90b7fe970748b7ee
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580473
-base-commit: a664308d673a2cb17797419399f360c44d2c7a7c
+ pkgs/by-name/hu/humility/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/hu/humility/package.nix b/pkgs/by-name/hu/humility/package.nix
+index 2dfa7dd81007..aadf39997ccb 100644
+--- a/pkgs/by-name/hu/humility/package.nix
++++ b/pkgs/by-name/hu/humility/package.nix
+@@ -12,6 +12,8 @@ rustPlatform.buildRustPackage {
+   pname = "humility";
+   version = "0-unstable-2025-02-25";
+ 
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     pkg-config
+     cargo-readme
+@@ -31,7 +33,7 @@ rustPlatform.buildRustPackage {
+   cargoHash = "sha256-GZkHPoDKiqTVwRAWXXbELXC1I/KRO+9sshY8/rGbA4A=";
+ 
+   # Prevent building and installing xtask, as it's a developer utility not intended for the end user
+-  cargoBuildFlags = [ "-p humility-cli" ];
++  cargoBuildFlags = [ "--package=humility-cli" ];
+ 
+   meta = {
+     description = "Debugger for Hubris";
