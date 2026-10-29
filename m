@@ -1,57 +1,51 @@
-From: "patka" <patka@patka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.10.3 -> 2.11.1
-Date: Thu, 29 Oct 2026 11:27:45 +0000
-Message-ID: <580475.patch.9b3abc1ad538@nixpkgs.nixlore.dev>
-In-Reply-To: <580475@nixpkgs.nixlore.dev>
-References: <580475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdx: init at 0.7.0
+Date: Thu, 29 Oct 2026 11:31:05 +0000
+Message-ID: <580476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580475/commits/9b3abc1ad538d83f1b17ae1b34c8ae79ef23cf2e
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+APK and DEX decompiler
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 4084934a6698..ca84f3ffe739 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -13,14 +13,14 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "composer";
--  version = "2.10.3";
-+  version = "2.11.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "composer";
-     repo = "composer";
-     tag = finalAttrs.version;
--    hash = "sha256-f2IaOS8hONZpQjUhlygdHzNKPBQ7T1iMzLsFuQQKlcw=";
-+    hash = "sha256-h2+m5axQ7oxU60TLR3oBYmxknH5DzuSs4RKCm8GMesQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
-     inherit (finalAttrs.passthru) pharHash;
-   };
- 
--  vendorHash = "sha256-zyHcFkBTCy68hP9yt3clTE5WcOae9VTIPbdgeCArtag=";
-+  vendorHash = "sha256-VwreUFodKsx01l6pvvlfcTx4uk+9mxqidYS0Y+1Se+g=";
- 
-   postInstall = ''
-     wrapProgram $out/bin/composer \
-@@ -56,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-ei03nVuP/aoChYDvJklMNtL+70sXjT3RRzpNvF4XyNY=";
-+  passthru.pharHash = "sha256-bxuJHh1JJ9YnQCdsVA+0kOR2ieGeECxJ6NqEl5SIL4w=";
- 
-   meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
+https://github.com/Ch0pin/rdx
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580476
+base-commit: 14f123f100bb51869fdc90aea657f1fee800b26b
