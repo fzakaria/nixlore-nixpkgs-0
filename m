@@ -1,16 +1,17 @@
-From: "dstengele" <dstengele@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bookorbit: 3.5.0 -> 3.6.0
-Date: Thu, 29 Oct 2026 14:29:04 +0000
-Message-ID: <580033.c6499428369@nixpkgs.nixlore.dev>
-In-Reply-To: <580033@nixpkgs.nixlore.dev>
-References: <580033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: 4.42.0 -> 4.43.0
+Date: Thu, 29 Oct 2026 18:05:19 +0000
+Message-ID: <580041.r5702637811@nixpkgs.nixlore.dev>
+In-Reply-To: <580041@nixpkgs.nixlore.dev>
+References: <580041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580033#issuecomment-6499428369
-X-GitHub-Login: dstengele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580041#pullrequestreview-5702637811
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now been using the new version for the last day or so and have not discoverd any regressions.
-The new read-aloud-worker is also working as intended. There is currently no module for its configuration, this will follow in an additional PR as soon as this one is finished, including additional tests for the worker service.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
