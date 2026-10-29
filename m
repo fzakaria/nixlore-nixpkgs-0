@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovhcloud-cli: 0.15.0 -> 0.16.0
-Date: Thu, 29 Oct 2026 02:04:28 +0000
-Message-ID: <580344.c6485860059@nixpkgs.nixlore.dev>
-In-Reply-To: <580344@nixpkgs.nixlore.dev>
-References: <580344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glab: 1.114.0 -> 1.126.0
+Date: Thu, 29 Oct 2026 02:17:56 +0000
+Message-ID: <580346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580344#issuecomment-6485860059
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580346
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.126.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Diff: https://gitlab.com/gitlab-org/cli/-/compare/v1.114.0...v1.126.0
 
-Command: `nixpkgs-review pr 580344`
-Commit: [`b8e329985781a096967a6b24976ad6de041fccc9`](https://github.com/NixOS/nixpkgs/commit/b8e329985781a096967a6b24976ad6de041fccc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8e329985781a096967a6b24976ad6de041fccc9..pull/580344/head))
-Merge: [`bd1a333d76c2a97744e82b6b33e9f72cd38ffa4f`](https://github.com/NixOS/nixpkgs/commit/bd1a333d76c2a97744e82b6b33e9f72cd38ffa4f)
+## Things done
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/40803430665/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ovhcloud-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ovhcloud-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ovhcloud-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/580346
+base-commit: bc81305be8b95b08d9b31e49f51235da538e993a
