@@ -1,80 +1,72 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/44] python3Packages.oslotest: build from source, use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:13 +0000
-Message-ID: <580416.patch.10fdafd60558@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/44] python3Packages.oslo-utils: build from source
+Date: Thu, 29 Oct 2026 07:39:14 +0000
+Message-ID: <580416.patch.c659e644dada@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/10fdafd60558f960f1e91383f5fa3ffb5e87ad66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/c659e644dada9095d13ac522f01462bcf7adee02
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslotest/default.nix       | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ .../python-modules/oslo-utils/default.nix     | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslotest/default.nix b/pkgs/development/python-modules/oslotest/default.nix
-index 292ff2c8a383..fe06eb750d60 100644
---- a/pkgs/development/python-modules/oslotest/default.nix
-+++ b/pkgs/development/python-modules/oslotest/default.nix
+diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
+index 69a859300793..70cce4de6805 100644
+--- a/pkgs/development/python-modules/oslo-utils/default.nix
++++ b/pkgs/development/python-modules/oslo-utils/default.nix
 @@ -1,7 +1,7 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-   fixtures,
-   pbr,
-   six,
-@@ -9,16 +9,26 @@
-   callPackage,
- }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "oslotest";
-   version = "6.1.1";
-   format = "setuptools";
+   # build-system
+   pbr,
+@@ -39,17 +39,24 @@ buildPythonPackage (finalAttrs: {
+   version = "10.2.0";
+   pyproject = true;
  
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-XOlzR3NPCMpia7SWliqLx6266Wk3MPWFnZxSk9Si/YA=";
+-    pname = "oslo_utils";
+-    inherit (finalAttrs) version;
+-    hash = "sha256-uoOd6iwetBXj7hUcTMaI9S4oP1m8H3fMhnchkKizQlk=";
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "oslotest";
++    repo = "oslo.utils";
 +    tag = finalAttrs.version;
-+    hash = "sha256-r66NyNazyLkqzlORleWgHuJkotBt37cXcnZJBUjaEAo=";
++    hash = "sha256-0Q8gKL7h9IF9K6wH8yF4J+g6KYqS9tAcXLkIJSkmbG8=";
    };
  
 +  # Manually set version since pbr wants to get it from git (not in a tarball)
 +  env.PBR_VERSION = finalAttrs.version;
 +
-+  postPatch = ''
-+    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include oslotest *" > MANIFEST.in
-+  '';
+   postPatch =
+     let
+       soext = stdenv.hostPlatform.extensions.sharedLibrary;
+     in
+     ''
++      # pbr needs git to ship subpackages and package data
++      echo "recursive-include oslo_utils *" > MANIFEST.in
 +
-   nativeBuildInputs = [ pbr ];
+       substituteInPlace oslo_utils/secretutils.py \
+         --replace-fail "ctypes.util.find_library(\"crypt\")" '"${lib.getLib libxcrypt-legacy}/lib/libcrypt${soext}"'
  
-   propagatedBuildInputs = [
-@@ -34,7 +44,10 @@ buildPythonPackage rec {
-     tests = callPackage ./tests.nix { };
-   };
+@@ -101,7 +108,10 @@ buildPythonPackage (finalAttrs: {
+     "oslo_utils.tests.test_eventletutils.EventletUtilsTest.test_event_set_clear_timeout"
+   ];
  
--  pythonImportsCheck = [ "oslotest" ];
+-  pythonImportsCheck = [ "oslo_utils" ];
 +  pythonImportsCheck = [
-+    "oslotest"
-+    "oslotest.tools"
++    "oslo_utils"
++    "oslo_utils.imageutils"
 +  ];
  
    meta = {
-     description = "Oslo test framework";
-@@ -42,4 +55,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.openstack ];
-   };
--}
-+})
+     description = "Oslo Utility library";
