@@ -1,49 +1,106 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rare: 1.10.11 -> 1.12.0.237
-Date: Thu, 29 Oct 2026 17:52:45 +0000
-Message-ID: <580611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rare: 1.10.11 -> 1.12.0.237
+Date: Thu, 29 Oct 2026 17:52:46 +0000
+Message-ID: <580611.patch.1967cb7928e6@nixpkgs.nixlore.dev>
+In-Reply-To: <580611@nixpkgs.nixlore.dev>
+References: <580611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580611/commits/1967cb7928e6ca5b70c68e9b93a532b12c05e358
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/RareDevs/Rare/compare/1.10.11...1.12.0.237
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580611
-base-commit: f68481123f2207c691f6dde99b1fec51ded1812c
+ pkgs/by-name/ra/rare/package.nix | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rare/package.nix b/pkgs/by-name/ra/rare/package.nix
+index d757d8813f02..652342f097a6 100644
+--- a/pkgs/by-name/ra/rare/package.nix
++++ b/pkgs/by-name/ra/rare/package.nix
+@@ -1,25 +1,30 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  qt5,
++  qt6,
+   legendary-gl,
+   python3Packages,
++  versionCheckHook,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "rare";
+-  version = "1.10.11";
++  version = "1.12.0.237";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "RareDevs";
+     repo = "Rare";
+     tag = finalAttrs.version;
+-    hash = "sha256-2DtI5iaK4bYdGfIEhPy52WaEqh+IJMZ6qo/348lMnLY=";
++    hash = "sha256-APca/YE3/tDZPxw+sV0CG2s8/zjCMgglBoHQm4YNxK8=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+-    qt5.wrapQtAppsHook
++    qt6.wrapQtAppsHook
++    qt6.qtbase
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -28,21 +33,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   build-system = with python3Packages; [
+     setuptools
++    setuptools-scm
+   ];
+ 
+   dependencies = with python3Packages; [
+     orjson
+     pypresence
+-    pyqt5
++    pyside6
+     qtawesome
+     requests
+-    typing-extensions
++    vdf
+   ];
+ 
+   dontWrapQtApps = true;
+ 
++  postPatch = ''
++    # PySide6-Essentials is a smaller version of PySide6, but the name mismatch breaks build
++    substituteInPlace pyproject.toml \
++      --replace-fail "PySide6-Essentials" "pyside6"
++  '';
++
+   postInstall = ''
+-    install -Dm644 misc/rare.desktop -t $out/share/applications/
++    install -Dm644 packaging/rare.desktop -t $out/share/applications/
+     install -Dm644 $out/${python3Packages.python.sitePackages}/rare/resources/images/Rare.png $out/share/icons/rare.png
+   '';
+ 
+@@ -50,13 +62,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
+-  # Project has no tests
+-  doCheck = false;
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+     description = "GUI for Legendary, an Epic Games Launcher open source alternative";
+     homepage = "https://github.com/RareDevs/Rare";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ VlaDexa ];
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.linux;
+     mainProgram = "rare";
