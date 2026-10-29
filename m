@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manifestoo: 1.1 -> 1.2
-Date: Thu, 29 Oct 2026 22:59:58 +0000
-Message-ID: <580625.merged.1793314798@nixpkgs.nixlore.dev>
-In-Reply-To: <580625@nixpkgs.nixlore.dev>
-References: <580625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atari800: 5.2.0 -> 7.2.1
+Date: Thu, 29 Oct 2026 23:37:17 +0000
+Message-ID: <580664.c6511082551@nixpkgs.nixlore.dev>
+In-Reply-To: <580664@nixpkgs.nixlore.dev>
+References: <580664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580625
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580664#issuecomment-6511082551
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b7c1c57a6b6475f3fe00df7f6fa367313229ac.
+sgtm @pbsds! i'll give the SDL2 migration a spin, test it out, and drop it in as a separate commit
