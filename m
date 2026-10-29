@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: enable ayatana appindicator backend in the notification plugin
-Date: Tue, 27 Oct 2026 22:26:14 +0000
-Message-ID: <561013.merged.1793139974@nixpkgs.nixlore.dev>
-In-Reply-To: <561013@nixpkgs.nixlore.dev>
-References: <561013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-ergo: 2.6.3 -> 2.6.4
+Date: Thu, 29 Oct 2026 04:58:01 +0000
+Message-ID: <560967.merged.1793249881@nixpkgs.nixlore.dev>
+In-Reply-To: <560967@nixpkgs.nixlore.dev>
+References: <560967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561013
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560967
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06fddae4a2bbef6e900d979b93cbd9180c9c3d73.
+Merged into master as 27b856cb0e12735271b0d9b280990522cf815885.
