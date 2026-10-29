@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-pages-cli: 1.11.2 -> 1.12.1
-Date: Thu, 29 Oct 2026 17:45:43 +0000
-Message-ID: <580607.patch.0becba0cde01@nixpkgs.nixlore.dev>
-In-Reply-To: <580607@nixpkgs.nixlore.dev>
-References: <580607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixseparatedebuginfod2: use system zstd
+Date: Thu, 29 Oct 2026 17:51:50 +0000
+Message-ID: <580579.c6504250960@nixpkgs.nixlore.dev>
+In-Reply-To: <580579@nixpkgs.nixlore.dev>
+References: <580579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580607/commits/0becba0cde01733b240b4612188a51f0ced6b853
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580579#issuecomment-6504250960
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-pages-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested on `aarch64-darwin` with GDB built using [debuginfod-zig](https://github.com/pwndbg/debuginfod-zig).
 
-diff --git a/pkgs/by-name/gi/git-pages-cli/package.nix b/pkgs/by-name/gi/git-pages-cli/package.nix
-index 0077dab3adab..8252673a3a45 100644
---- a/pkgs/by-name/gi/git-pages-cli/package.nix
-+++ b/pkgs/by-name/gi/git-pages-cli/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-pages-cli";
--  version = "1.11.2";
-+  version = "1.12.1";
- 
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "git-pages";
-     repo = "git-pages-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-E+O6WLZH5kzRakL/gM/bja149IHmB5r5u5yl16+/Bkc=";
-+    hash = "sha256-63AHpYqZmpuZ6AzQpWY958J0gvJ0Uq5ggVNea8iRPqA=";
-   };
- 
-   vendorHash = "sha256-0/UY95xWVqIbi/SMoF12CdVp7S36qVI+Q5s2LzEtutI=";
+##### Tested like so (see also https://github.com/NixOS/nixpkgs/pull/526141)
+Terminal 1 (Linux)
+```
+nix shell nixpkgs#{gdb,gnumake}
+gdbserver :1338 $(command -v make)
+```
+Terminal 2 (macOS)
+```
+rm -rf ~/.cache/debuginfod_client
+nixpkgs-review pr 580579
+nixseparatedebuginfod2 --listen-address 127.0.0.1:1949 --substituter local: --substituter https://cache.nixos.org --expiration "1 day"
+```
+Terminal 3 (macOS)
+```
+ssh -L 1338:localhost:1338 ...
+DEBUGINFOD_URLS="http://127.0.0.1:1949" gdb
+(gdb) target extended-remote localhost:1338
+...
+(gdb) start
+...
+(gdb) list read
+file: "../sysdeps/unix/sysv/linux/read.c", line number: 26, symbol: "__GI___libc_read"
+Downloading source file /build/glibc-2.42/io/../sysdeps/unix/sysv/linux/read.c
+⚠️ warning: Source file is more recent than executable.                          21
+22      /* Read NBYTES into BUF from FD.  Return the number read or -1.  */
+23      ssize_t
+24      __libc_read (int fd, void *buf, size_t nbytes)
+25      {
+26        return SYSCALL_CANCEL (read, fd, buf, nbytes);
+27      }
+28      libc_hidden_def (__libc_read)
+29
+30      libc_hidden_def (__read)
+file: "/nix/store/6rgkfqr5mcjr39irv7wlbhfih2r5s2nl-glibc-2.42-84-dev/include/bits/unistd.h", line number: 32, symbol: "read"
+⚠️ warning: 27   /nix/store/6rgkfqr5mcjr39irv7wlbhfih2r5s2nl-glibc-2.42-84-dev/include/bits/unistd.h: No such file or directory
+```
