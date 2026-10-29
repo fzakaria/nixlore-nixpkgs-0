@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime: fixes for emulation under Rosetta2
-Date: Thu, 29 Oct 2026 11:49:20 +0000
-Message-ID: <576729.merged.1793274560@nixpkgs.nixlore.dev>
-In-Reply-To: <576729@nixpkgs.nixlore.dev>
-References: <576729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Thu, 29 Oct 2026 12:29:12 +0000
+Message-ID: <576743.r5697687527@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576729
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#pullrequestreview-5697687527
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2bd0ee84fb17d2972bb602bd231213b947eef65.
+Approved.
+
+Reviewed-by: aciceri <aciceri@users.noreply.github.com>
