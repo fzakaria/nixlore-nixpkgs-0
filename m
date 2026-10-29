@@ -1,17 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Arkhe/nix packages integration
-Date: Thu, 29 Oct 2026 21:36:50 +0000
-Message-ID: <580690.c6508901679@nixpkgs.nixlore.dev>
-In-Reply-To: <580690@nixpkgs.nixlore.dev>
-References: <580690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix unknown type name `__u128` on aarch64
+Date: Thu, 29 Oct 2026 21:37:44 +0000
+Message-ID: <580678.c6508917466@nixpkgs.nixlore.dev>
+In-Reply-To: <580678@nixpkgs.nixlore.dev>
+References: <580678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580690#issuecomment-6508901679
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580678#issuecomment-6508917466
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, you've done it. This is the most slop I've ever seen. 726 different files.. surely there must be a rebase issue, I thought? Nope! Hundreds of files of logs, all for the apparent purposes of "validations". Tens of different packages, seemingly some or all of them vendored entirely in-tree. You changed README.md to promote that this one package is included??? Frankly I'm considering reporting you to moderation. If you ever come back to your slop grenade I expect it to be with a human-written apology in hand.
+## `nixpkgs-review` result
 
-Edit: YOU ADDED CI TO VALIDATE YOUR PACKAGE???
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580678 --package bpftools`
+Commit: `55a4109ecdc89c0e836d26d6646be3e828f7666b`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- bpftools
