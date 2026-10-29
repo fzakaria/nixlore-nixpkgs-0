@@ -1,50 +1,47 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.moonraker: 1.13.4 -> 1.13.4-unstable-2026-10-23
-Date: Thu, 29 Oct 2026 18:20:43 +0000
-Message-ID: <580626.patch.5a8919f24630@nixpkgs.nixlore.dev>
-In-Reply-To: <580626@nixpkgs.nixlore.dev>
-References: <580626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mjolnir: run tests
+Date: Thu, 29 Oct 2026 18:21:15 +0000
+Message-ID: <580627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580626/commits/5a8919f2463037ee5884639da4423d7a775421f3
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/marcolivierarsenault/moonraker-home-assistant/compare/1.13.4...84ff69970b03b53b69769ebdd0009b80f667c460
+## Things done
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../custom-components/moonraker/package.nix               | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-index 89fa510974b9..2def5f529542 100644
---- a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "marcolivierarsenault";
-   domain = "moonraker";
--  version = "1.13.4";
-+  version = "1.13.4-unstable-2026-10-23";
- 
-   src = fetchFromGitHub {
-     owner = "marcolivierarsenault";
-     repo = "moonraker-home-assistant";
--    tag = version;
--    hash = "sha256-i6ZOcCa5LD0aw6oOvVSjT6ZMfFMweS7hBBVhV4P4tv4=";
-+    rev = "84ff69970b03b53b69769ebdd0009b80f667c460";
-+    hash = "sha256-AMAW6ynqtCl+Bnf/4HT6RDXk72Oyr1pdI41nuxzZaAI=";
-   };
- 
-   dependencies = [
-@@ -40,7 +40,5 @@ buildHomeAssistantComponent rec {
-     homepage = "https://github.com/marcolivierarsenault/moonraker-home-assistant";
-     maintainers = with lib.maintainers; [ _9R ];
-     license = lib.licenses.mit;
--    # https://github.com/marcolivierarsenault/moonraker-home-assistant/issues/789
--    broken = true;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/580627
+base-commit: 8b7fae724326737ed15694265e45f236916f8833
