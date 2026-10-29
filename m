@@ -1,62 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.143.1 -> 1.144.0
-Date: Thu, 29 Oct 2026 14:30:51 +0000
-Message-ID: <580540.patch.e7158d91dc88@nixpkgs.nixlore.dev>
-In-Reply-To: <580540@nixpkgs.nixlore.dev>
-References: <580540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matter-compiler: drop
+Date: Thu, 29 Oct 2026 14:35:26 +0000
+Message-ID: <580541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580540/commits/e7158d91dc88585c8be9dd6c4a509a7c7e36f3f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580541
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index ad5547ccdea0..5a9882f9f1e9 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -34,16 +34,16 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-SPZYBS5U4CChwb57N6wPmuOfB+jM2oBcY/BTz9pysr4=";
--      aarch64-linux = "sha256-6EvyDREv23PCm4WzF7pQ1aSL6gXAcRUJZpyEZmOenrY=";
--      aarch64-darwin = "sha256-Zc7XAg6ZXCluEhiBsQzXukZjjOvF3eDLkhvILeE813I=";
--      armv7l-linux = "sha256-92pC8FFYCP2uQl5Y3wTerzXYr8vZyJN24NoRu1M+vTs=";
-+      x86_64-linux = "sha256-F7cqfm9ApbXc6YUPEO6hPOc0pjBStn+gIcwB5xWtTPE=";
-+      aarch64-linux = "sha256-wXWPIUTGiylfsqNUPpO8A6uZ+OpxXP0FYDdwkqug8Zg=";
-+      aarch64-darwin = "sha256-zyoh28sjxCE7kSQ+PN03GX6RafkFZSWHET8WMp/JK4c=";
-+      armv7l-linux = "sha256-NX8yU3IjxzVVjPvIJWT0cKAuVYDF9eX2FLPsJQ9YsvI=";
-     }
-     .${system} or throwSystem;
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.143.1";
-+  version = "1.144.0";
- 
-   # The update server (update.code.visualstudio.com) expects the version path
-   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
-@@ -51,7 +51,7 @@ let
-   downloadVersion = lib.versions.pad 3 version;
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "e646868227c3e3a9e3f24277c8c7220be42c0be7";
-+  rev = "2c33b50b16c472efe58357d1d2a8a5414bc23fbf";
- in
- buildVscode {
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
-@@ -84,7 +84,7 @@ buildVscode {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-XMkR8Ax/12Kvofl4SF2WBM6sWYTyteZgfZgQkviUMmo=";
-+      hash = "sha256-ZacT2Vu1mDEK2G202uoo+cP5aHtZ7p5Xs+cGCoEL+RY=";
-     };
-     stdenv = stdenvNoCC;
-   };
+I think this tells a story:
+
+https://github.com/user-attachments/assets/15ff923a-3489-4fde-af30-581378faafc1
+
+... its replacement:
+
+https://github.com/user-attachments/assets/a1806414-09b4-44d7-b021-3b0d6ac16d00
+https://github.com/user-attachments/assets/774a08c7-e8f8-40be-88bf-7ec468dbbd30
+
+... its replacement:
+
+https://github.com/user-attachments/assets/349c7fd5-364f-4473-8db5-063c027b3039
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580541
+base-commit: 457b604e16880455208219ef3843a3955db28b56
