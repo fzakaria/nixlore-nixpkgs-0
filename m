@@ -1,15 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.105.1 -> 1.106.1
-Date: Thu, 29 Oct 2026 21:52:03 +0000
-Message-ID: <577711.c6509168434@nixpkgs.nixlore.dev>
-In-Reply-To: <577711@nixpkgs.nixlore.dev>
-References: <577711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: 4.0.0 -> 4.3.0
+Date: Thu, 29 Oct 2026 21:56:01 +0000
+Message-ID: <577969.c6509237305@nixpkgs.nixlore.dev>
+In-Reply-To: <577969@nixpkgs.nixlore.dev>
+References: <577969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577711#issuecomment-6509168434
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577969#issuecomment-6509237305
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Only tested bruno at first, and the update broke bruno-cli. Pushed a fix in the second commit. It now inherits `npmDepsFetcherVersion` and gets the same `bruno-sqlite` prepare patch. Good to go now, both build and run.
