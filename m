@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syntaqlite: 0.13.0 -> 0.13.3
-Date: Thu, 29 Oct 2026 21:26:04 +0000
-Message-ID: <580249.c6508705619@nixpkgs.nixlore.dev>
-In-Reply-To: <580249@nixpkgs.nixlore.dev>
-References: <580249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.3.12 -> 1.3.13
+Date: Thu, 29 Oct 2026 21:26:08 +0000
+Message-ID: <580248.c6508706896@nixpkgs.nixlore.dev>
+In-Reply-To: <580248@nixpkgs.nixlore.dev>
+References: <580248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580249#issuecomment-6508705619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580248#issuecomment-6508706896
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philocalyst wants to merge this PR.
+@cdombroski wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: philocalyst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: philocalyst is a maintainer of all touched packages on the master branch.
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
