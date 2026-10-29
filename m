@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: add libxcrypt to fix hashed basic auth without perl
-Date: Thu, 29 Oct 2026 11:27:29 +0000
-Message-ID: <580128.merged.1793273249@nixpkgs.nixlore.dev>
-In-Reply-To: <580128@nixpkgs.nixlore.dev>
-References: <580128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update liamthexpl0rer
+Date: Thu, 29 Oct 2026 12:19:00 +0000
+Message-ID: <580123.merged.1793276340@nixpkgs.nixlore.dev>
+In-Reply-To: <580123@nixpkgs.nixlore.dev>
+References: <580123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580128
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d5be5dcc2a1e86c0b4e0eab347f749e40bf45f6.
+Merged into master as 0bdd247ea1ab3eae857819bc80c3b34071781366.
