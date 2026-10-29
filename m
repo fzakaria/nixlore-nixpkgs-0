@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] openssh: default withLdns to false
-Date: Wed, 28 Oct 2026 23:32:33 +0000
-Message-ID: <578329.merged.1793230353@nixpkgs.nixlore.dev>
-In-Reply-To: <578329@nixpkgs.nixlore.dev>
-References: <578329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] twenty: init at 2.65.0
+Date: Thu, 29 Oct 2026 15:57:43 +0000
+Message-ID: <578427.rc4414678476@nixpkgs.nixlore.dev>
+In-Reply-To: <578427.rc4383635503@nixpkgs.nixlore.dev>
+References: <578427@nixpkgs.nixlore.dev> <578427.rc4383635503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578329
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578427#discussion_r4414678476
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as a3d82a67113e548f13b9ed5839fc708e8a2c50ff.
+> diff --git a/pkgs/by-name/tw/twenty/package.nix b/pkgs/by-name/tw/twenty/package.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +    # > If you self-host the free edition of Twenty, your use of the
+> +    # > software is governed by its open-source licenses, not by
+> +    # > these Terms; only your use of the Site and of any services
+> +    # > we provide to you (such as license keys or support) is covered here.
+> +    license = [
+> +      lib.licenses.agpl3Only
+> +      lib.licenses.mit
+> +    ];
+
+Ah, thanks! Fixed.
