@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.24.2864 -> 0.24.2949
-Date: Thu, 29 Oct 2026 09:47:58 +0000
-Message-ID: <580082.c6493412546@nixpkgs.nixlore.dev>
-In-Reply-To: <580082@nixpkgs.nixlore.dev>
-References: <580082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nordvpn: order nordvpnd after its socket
+Date: Thu, 29 Oct 2026 11:26:08 +0000
+Message-ID: <580056.c6495368325@nixpkgs.nixlore.dev>
+In-Reply-To: <580056@nixpkgs.nixlore.dev>
+References: <580056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580082#issuecomment-6493412546
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580056#issuecomment-6495368325
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+I think you can remove most of the description in your commit message. The commit's title contains sufficient information.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-580082-to-release-26.05 origin/release-26.05
-cd .worktree/backport-580082-to-release-26.05
-git switch --create backport-580082-to-release-26.05
-git cherry-pick -x a3f1811ee44cf18e50c50fb778351c980375ff9a
+Remove:
+```
+`Requires = "nordvpnd.socket"` was set in serviceConfig, so it ended up in
+the [Service] section, where systemd ignores it ("Unknown key 'Requires' in
+section [Service], ignoring"). The service then had no dependency on or
+ordering against its socket, and since it is also wanted by default.target,
+switch-to-configuration could start nordvpnd before nordvpnd.socket. The
+socket then refused to start ("Socket service nordvpnd.service already
+active, refusing"), failing the activation.
+
+Move it to the unit level as requires/after.
 ```
