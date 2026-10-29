@@ -1,64 +1,92 @@
-From: "Shelvacu" <git@shelvacu.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] element-*: unify descriptions
-Date: Thu, 29 Oct 2026 21:14:26 +0000
-Message-ID: <580679.patch.7cb770a59724@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] element-call: 0.23.0 -> 0.25.0
+Date: Thu, 29 Oct 2026 21:14:27 +0000
+Message-ID: <580679.patch.cdcdb387b3f8@nixpkgs.nixlore.dev>
 In-Reply-To: <580679@nixpkgs.nixlore.dev>
 References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/7cb770a59724ba74b83a18dc4fff262d7e1960cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/cdcdb387b3f8a175e83020e6a9c84b1b92d1ef45
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the existence of element-desktop and element-call confusing
-(thought "Do I need both?"). Change the descriptions to hopefully
-make things clearer.
+Diff: https://github.com/element-hq/element-call/compare/v0.23.0...v0.25.0
 
-(cherry picked from commit de65fb49471f27ce7584415cbe48f71e1bc7cf1e)
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.24.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.25.0
+(cherry picked from commit a3526b183b850104b00d8bfd5fb9ee952c6b9e96)
 ---
- pkgs/by-name/el/element-call/package.nix          | 2 +-
- pkgs/by-name/el/element-desktop/package.nix       | 2 +-
- pkgs/by-name/el/element-web-unwrapped/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-call/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 9ebaf4596707..577faea2ada1 100644
+index 577faea2ada1..98e63698b458 100644
 --- a/pkgs/by-name/el/element-call/package.nix
 +++ b/pkgs/by-name/el/element-call/package.nix
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     changelog = "https://github.com/element-hq/element-call/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://github.com/element-hq/element-call";
--    description = "Group calls powered by Matrix";
-+    description = "Matrix client for group calls on the web";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [
-       bartoostveen
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index 5bc24b283187..8ecf282b3a1c 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -189,7 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  pnpm_10_latest,
++  pnpm_11,
+   pnpmConfigHook,
+   fetchPnpmDeps,
+   nodejs,
+@@ -10,26 +10,26 @@
+ }:
  
-   meta = {
--    description = "Feature-rich client for Matrix.org";
-+    description = "Matrix client for desktop";
-     homepage = "https://element.io/";
-     changelog = "https://github.com/element-hq/element-web/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.agpl3Plus;
-diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
-index 601628ed64f3..b4f402715efb 100644
---- a/pkgs/by-name/el/element-web-unwrapped/package.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
-@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = { inherit element-call-component; };
+ let
+-  pnpm = pnpm_10_latest;
++  pnpm = pnpm_11;
  
-   meta = {
--    description = "Glossy Matrix collaboration client for the web";
-+    description = "Matrix client for the web";
-     homepage = "https://element.io/";
-     changelog = "https://github.com/element-hq/element-web/blob/v${finalAttrs.version}/CHANGELOG.md";
-     teams = [ lib.teams.matrix ];
+   # Separately build matrix-js-sdk, as upstream expects to 'pnpm i && pnpm build' in the dependency's directory
+   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
+   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
+     pname = "matrix-js-sdk";
+-    version = "41.8.0";
++    version = "42.3.0-rc.0-unstable-2026-08-25";
+ 
+     src = fetchFromGitHub {
+       owner = "matrix-org";
+       repo = "matrix-js-sdk";
+-      tag = "v${finalAttrs.version}";
+-      hash = "sha256-9OWB3Hz8EoDIu27jvA6Am4l1dH53IZGE9TStB2Viw6E=";
++      rev = "24929be0e741be6a5d0a7226f1c682e245263b8a";
++      hash = "sha256-RCGrdF6S+b0uRYFIt2YJ5FjXoyh6zvQyIHovL8SXySE=";
+     };
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+       inherit pnpm;
+       fetcherVersion = 4;
+-      hash = "sha256-Me76t/wl4HtmbQ+FzUNLEpOM6aYbzTl68tuDSEh+Hq4=";
++      hash = "sha256-X03l+H+GiVsCtUzMxpRZS4B1QeUPyJ/dcj/Arbp/llM=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -58,20 +58,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-call";
+-  version = "0.23.0";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-call";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xDhU8y480MXZ9Zo5C6b7ykL73D9faouI95df0CEMaBM=";
++    hash = "sha256-Nbb+ob16I3rHQ8BEN041nmQItHDBoakB3SojD0tCy9w=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-J4h+eawTXz40/X4kTVRB5f3ikvM8qId6idz1f8wKtLQ=";
++    hash = "sha256-/yGajAaFupPmL1/HL2qMGdpG8l0kP5t5iwb0/u2ANi8=";
+   };
+ 
+   inherit matrix-js-sdk;
