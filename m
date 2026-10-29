@@ -1,17 +1,19 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
-Date: Thu, 29 Oct 2026 06:26:57 +0000
-Message-ID: <576266.c6489628272@nixpkgs.nixlore.dev>
-In-Reply-To: <576266@nixpkgs.nixlore.dev>
-References: <576266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshadinglanguage: 1.15.6.0 -> 1.15.8.0, fix LLVM 23 compatibility
+Date: Thu, 29 Oct 2026 12:56:48 +0000
+Message-ID: <576221.r5698026789@nixpkgs.nixlore.dev>
+In-Reply-To: <576221@nixpkgs.nixlore.dev>
+References: <576221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6489628272
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576221#pullrequestreview-5698026789
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 23\. Question here: Is this only supposed to affect linux 7.3 or also 6.18? Not sure if that should be a separate bug to this one.
+Approved.
 
-The reason why the build fails is https://github.com/NixOS/nixpkgs/pull/571181 and since this was merged, the build failure happens regardless of 6.18 or 7.3. I'm really eager for the fix being merged. Tried to craft an overalay from PR https://github.com/NixOS/nixpkgs/pull/577948 but I wasn't succesfull with it.
+Built on x86_64-linux and tested Blender OSL render
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
