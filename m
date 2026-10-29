@@ -1,39 +1,33 @@
 From: "axodentally" <24368475+Axolord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.chromadb: add `rich` dependency
-Date: Thu, 29 Oct 2026 13:32:46 +0000
-Message-ID: <580508.patch.fa1c99987423@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vectorcode: update chromadb dependency override
+Date: Thu, 29 Oct 2026 13:32:47 +0000
+Message-ID: <580508.patch.27e0caf75093@nixpkgs.nixlore.dev>
 In-Reply-To: <580508@nixpkgs.nixlore.dev>
 References: <580508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580508/commits/fa1c999874238d9194c451f21bc70ac9eb6dd968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580508/commits/27e0caf7509387c89fab77cbd7ad1351ae33c738
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as listed upstream
+since main chromadb package removed those
 ---
- pkgs/development/python-modules/chromadb/default.nix | 2 ++
+ pkgs/by-name/ve/vectorcode/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 62d01a5cbbae..d829ca2056cb 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -34,6 +34,7 @@
-   pydantic-settings,
-   pypika,
-   pyyaml,
-+  rich,
-   tenacity,
-   tokenizers,
-   tqdm,
-@@ -148,6 +149,7 @@ buildPythonPackage (finalAttrs: {
-     pydantic-settings
-     pypika
-     pyyaml
-+    rich
-     tenacity
-     tokenizers
-     tqdm
+diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
+index 574c2e67471c..29a6cc6e307b 100644
+--- a/pkgs/by-name/ve/vectorcode/package.nix
++++ b/pkgs/by-name/ve/vectorcode/package.nix
+@@ -45,7 +45,9 @@ let
+         ];
+         dependencies = old.dependencies ++ [
+           self.chroma-hnswlib
++          self.fastapi
+           self.posthog
++          self.opentelemetry-instrumentation-fastapi
+         ];
+ 
+         # The base package disables additional tests, so explicitly override
