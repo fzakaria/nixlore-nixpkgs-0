@@ -1,71 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan 3.8.7 through 3.8.8 Path Traversal via GLOBALROOT Alias
-Date: Thu, 29 Oct 2026 14:22:19 +0000
-Message-ID: <580536@nixpkgs.nixlore.dev>
+Subject: ESPHome Device Builder allows unauthenticated dashboard access via the HA add-on ingress site bound to all interfaces
+Date: Thu, 29 Oct 2026 14:22:22 +0000
+Message-ID: <580537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580537
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3219)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3220)
 
-## [CVE-2026-118680](https://tracker.security.nixos.org/suggestions/by-id/63328) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118680))
+## [CVE-2026-59177](https://tracker.security.nixos.org/suggestions/by-id/63377) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-59177))
 
-**5.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**8.8 HIGH** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**SiYuan 3.8.7 through 3.8.8 Path Traversal via GLOBALROOT Alias**
-SiYuan 3.8.7 through 3.8.8 fails to normalize Windows GLOBALROOT device-namespace aliases, bypassing the IsSensitivePath denylist. Attackers can invoke importStdMd with a GLOBALROOT-prefixed path to copy the API token and TLS private key into the publicly served assets directory.
+**ESPHome Device Builder allows unauthenticated dashboard access via the HA add-on ingress site bound to all interfaces**
+ESPHome Device Builder Dashboard is a dashboard for the ESPHome home management software. Prior to 1.0.10, the `Home Assistant` add-on's trusted `ingress` site binds to `0.0.0.0` while intentionally skipping dashboard authentication because the supervisor is expected to authenticate requests upstream. Host networking, required for mDNS, also binds this no-auth site to the `Home Assistant` host's LAN interface. Any device on that local network can therefore connect directly to the `ingress` port, bypass the supervisor, and obtain the full dashboard without credentials or operator misconfiguration. Dashboard capability includes compile-time Python execution through `external_components:`, shell execution through compile and validation subprocesses, and arbitrary access to configuration and data files, compromising the mounted `Home Assistant` configuration and managed ESPHome devices. The standalone Docker dashboard and the password-gated public port 6052 are not affected. This issue is fixed in version 1.0.10.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-gg3p-r4g8-vxg2)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-gg3p-r4g8-vxg2) (`vendor-advisory`)
-- [VulnCheck Advisory: SiYuan 3.8.7 through 3.8.8 Path Traversal via GLOBALROOT Alias](https://www.vulncheck.com/advisories/siyuan-3.8.7-through-3.8.8-path-traversal-via-globalroot-alias) (`third-party-advisory`)
+- [https://github.com/esphome/device-builder/security/advisories/GHSA-vv4j-m4vr-f3g6](https://github.com/esphome/device-builder/security/advisories/GHSA-vv4j-m4vr-f3g6) (`x_refsource_CONFIRM`)
+- [https://github.com/esphome/device-builder/pull/1565](https://github.com/esphome/device-builder/pull/1565) (`x_refsource_MISC`)
+- [https://github.com/esphome/device-builder/commit/b6387db3f8bf1d3df5771f40e9856b959ae4f6a1](https://github.com/esphome/device-builder/commit/b6387db3f8bf1d3df5771f40e9856b959ae4f6a1) (`x_refsource_MISC`)
+- [https://github.com/esphome/device-builder/releases/tag/1.0.10](https://github.com/esphome/device-builder/releases/tag/1.0.10) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
-  - 3.8.2@master
-  - 3.7.3@release-26.05
+- `esphome-device-builder` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+esphome-device-builder+in%3Atitle+-%3E+in%3Atitle))
+  - 1.24.0@master
 
 ## Affected package maintainers
 
-@TomaSajt, @mtul0729, @L-Trump
+@hesiod, @karlbeecken
 
 # Next steps
 
@@ -73,4 +58,4 @@ SiYuan 3.8.7 through 3.8.8 fails to normalize Windows GLOBALROOT device-namespac
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580536
+GitHub: https://github.com/NixOS/nixpkgs/issues/580537
