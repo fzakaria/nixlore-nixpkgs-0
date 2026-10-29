@@ -1,101 +1,67 @@
-From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
+From: "rebizzz" <rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxPackages.hpuefi-mod: `kernel/drivers/hpuefi/hpuefi.ko.cer: No such file or directory`
-Date: Thu, 29 Oct 2026 15:40:26 +0000
-Message-ID: <580559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: 1.6.9 -> 1.6.11
+Date: Thu, 29 Oct 2026 15:43:02 +0000
+Message-ID: <580560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580559
-X-GitHub-Login: minhtrancccp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580560
+X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### Summary
+Update `pipewire` from 1.6.9 to 1.6.11.
 
-- Unstable (26.11)
+- **Diff:** https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.6.9...1.6.11
+- **Changelog 1.6.10:** https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.6.10
+- **Changelog 1.6.11:** https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.6.11
 
-### Describe the bug
-
-when `hpuefi-mod` is added to `boot.extraModulePackages`, `linux-7.3-modules` complains that `kernel/drivers/hpuefi/hpuefi.ko.cer` is not found
-
-### Steps to reproduce
-
-- add `boot.extraModulePackages = [ config.boot.kernelPackages.hpuefi-mod ];` in nixos configuration
-- run `nixos-rebuild test`
-- receive said error from `linux-7.3-modules` build
-
-### Minimal reproducer
-
-```nix
-
+### Motivation / Bug Fix Note
+In PipeWire 1.6.9, `module-x11-bell` causes an immediate SIGSEGV / core-dump whenever an X11 I/O error occurs (`x11_io_error_exit_handler` non-idempotently dereferencing NULL `impl->source` in `loop_destroy_source`):
+```
+pipewire: mod.x11-bell: X11 display (:0) has encountered a fatal I/O error
+kernel: pipewire: segfault at 30 ip ... in libspa-support.so
 ```
 
-### Expected behaviour
+On Wayland compositors utilizing lazy Xwayland (such as wlroots-based compositors where Xwayland exits when idle or when the last X11 client closes), this crashes the entire `pipewire` and `pipewire-pulse` daemon. Consequently, active audio clients like browsers (Chromium/Brave) and Electron apps (Discord/Equibop) lose their pulse audio context and drop all input/output audio devices.
 
-`linux-7.3-modules` build without errors
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-structuredAttrs is enabled
-created 143 symlinks in user environment
-structuredAttrs is enabled
-kernel version is 7.3.0
-cat: kernel/drivers/hpuefi/hpuefi.ko.cer: No such file or directory
-```
-
-### Additional context
-
-since there is [a newer version of `hpuefi-mod`](https://ftp.hp.com/pub/caps-softpaq/cmit/linuxtools/HP_LinuxTools.html#:~:text=VERSION%203%2E26), i try to override the nixpkgs version with the upstream one to no avail
-
-also, the newer version requires no `substituteInPlace` in `postPatch`, as this log shows:
-```log
-Running phase: unamePreHook
-@nix { "action": "setPhase", "phase": "unamePreHook" }
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substituteStream() in derivation hpuefi-mod-3.07: ERROR: pattern \&\(\(p\)-\>flags\) doesn't match anything in file 'hpuefi.h'
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.0, NixOS, 26.11 (Zokor), 26.11.20261023.3ec6363`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.36pre20261020_f3f18483`
- - nixpkgs: `/nix/store/zqznszbq59yjk0cm3ray4pfyglaps6qb-source`
-
-
-
-### Notify maintainers
-
-@tomodachi94 
+This release includes upstream commit [`c2fec6c0`](https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/c2fec6c037a191d535319f99d7720232d03f315b) (*"module-x11-bell: make the X11 I/O error handler idempotent"*), which resolves this crash during X11/Xwayland teardown.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### I assert that this issue is relevant for Nixpkgs
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580559
+GitHub: https://github.com/NixOS/nixpkgs/pull/580560
+base-commit: d72b16d71a2b5e463fc3c93faf20a30469246d6d
