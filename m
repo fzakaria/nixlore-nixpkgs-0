@@ -1,12 +1,12 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] cosmic-term: use system zstd
-Date: Thu, 29 Oct 2026 06:09:50 +0000
-Message-ID: <580394.patch.b0f4a13b4947@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] cosmic-edit: use system zstd
+Date: Thu, 29 Oct 2026 06:09:51 +0000
+Message-ID: <580394.patch.0d211cb9d267@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/b0f4a13b4947602dacef77dacab2fdfcd5fea436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/0d211cb9d26794550fb673c083aedf2fa168c231
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,27 @@ we now force rust packages/anything using the cargo setup hook to use
 our system versions of some common libraries, including zstd. this fixes
 the build on current staging-next.
 
-https://hydra.nixos.org/build/351789649
+https://hydra.nixos.org/build/351789571
 ---
- pkgs/by-name/co/cosmic-term/package.nix | 2 ++
+ pkgs/by-name/co/cosmic-edit/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-index 420e40e6561f..ae2b21ece7ab 100644
---- a/pkgs/by-name/co/cosmic-term/package.nix
-+++ b/pkgs/by-name/co/cosmic-term/package.nix
-@@ -9,6 +9,7 @@
+diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+index 3b792cb7d68f..d3e47b2c915c 100644
+--- a/pkgs/by-name/co/cosmic-edit/package.nix
++++ b/pkgs/by-name/co/cosmic-edit/package.nix
+@@ -11,6 +11,7 @@
    fontconfig,
    freetype,
-   libinput,
+   oniguruma,
 +  zstd,
-   nix-update-script,
    nixosTests,
+   nix-update-script,
  }:
-@@ -42,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -53,6 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      fontconfig
      freetype
-     libinput
+     oniguruma
 +    zstd
    ];
  
