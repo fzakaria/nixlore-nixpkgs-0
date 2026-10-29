@@ -1,19 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_3_5: disable afalg engine
-Date: Thu, 29 Oct 2026 00:24:29 +0000
-Message-ID: <579040.r5691397498@nixpkgs.nixlore.dev>
-In-Reply-To: <579040@nixpkgs.nixlore.dev>
-References: <579040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pcre: drop
+Date: Thu, 29 Oct 2026 00:32:30 +0000
+Message-ID: <578893.c6484483787@nixpkgs.nixlore.dev>
+In-Reply-To: <578893@nixpkgs.nixlore.dev>
+References: <578893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579040#pullrequestreview-5691397498
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578893#issuecomment-6484483787
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`haskellPackages.regex-pcre-builtin` includes an even older bundled version of the same unmaintained library and should probably dropped too. 😢
 
-✅ built native x86_64 openssl_{3_5,4_1}, pkgsMusl.openssl_{3_5,4_1}, pkgsCross.aarch64-multiplatform.openssl_{3_5,4_1} from a linux 7.3 builder. thanks for fixing!
-
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+The upgrade path for Haskell users of `regex-pcre` and `regex-pcre-builtin` seems to be `regex-pcre2`, with just a few renames (e.g. `Text.Regex.PCRE` → `Text.Regex.PCRE2`, `compUTF8` → `compUTF`, `execBlank` → `matchBlank`).
