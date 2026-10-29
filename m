@@ -1,56 +1,78 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Joker linter executed project-local .jokerd/linter.* files during linting
-Date: Thu, 29 Oct 2026 14:21:58 +0000
-Message-ID: <580530@nixpkgs.nixlore.dev>
+Subject: Dulwich 0.24.0 before 1.2.8 Symlink Write-Through via porcelain.checkout paths
+Date: Thu, 29 Oct 2026 14:22:02 +0000
+Message-ID: <580531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580531
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3213)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3214)
 
-## [CVE-2026-59172](https://tracker.security.nixos.org/suggestions/by-id/63059) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-59172))
+## [CVE-2026-114096](https://tracker.security.nixos.org/suggestions/by-id/63161) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114096))
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
+**7.3 HIGH** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Joker linter executed project-local .jokerd/linter.* files during linting**
-Joker is a small Clojure interpreter, linter and formatter written in Go. Prior to 1.8.2, `joker --lint <file>` walks upward from the linted file to locate a `.jokerd/` directory and executes matching `linter.*` files before linting. Those files contain executable Joker/Clojure code, so linting a file inside an untrusted repository can execute repository-supplied code with the linter user's privileges. Editor integrations and CI jobs that automatically lint checked-out source can trigger this behavior. The patch stops executing project-local linter customizations and loads executable customization only from the user's home directory. This issue is fixed in version 1.8.2.
+**Dulwich 0.24.0 before 1.2.8 Symlink Write-Through via porcelain.checkout paths**
+Dulwich from 0.24.0 before 1.2.8 contains a symlink following vulnerability in porcelain.checkout(paths=[...]) that allows attackers to write arbitrary files by abusing raw os.open without O_NOFOLLOW. Attackers can craft a repository where a worktree symlink points to .git/hooks/post-checkout, so restoring the file from a tag writes a malicious hook for code execution.
 
 ### References
 
-- [https://github.com/candid82/joker/security/advisories/GHSA-m835-3cm9-rggg](https://github.com/candid82/joker/security/advisories/GHSA-m835-3cm9-rggg) (`x_refsource_CONFIRM`)
-- [https://github.com/candid82/joker/commit/f207521ef8abc22f30740591c3de5062c1aa628c](https://github.com/candid82/joker/commit/f207521ef8abc22f30740591c3de5062c1aa628c) (`x_refsource_MISC`)
-- [https://github.com/candid82/joker/tree/v1.8.2](https://github.com/candid82/joker/tree/v1.8.2) (`x_refsource_MISC`)
+- [GitHub Security Advisory (GHSA-8w8g-wq8h-fq33)](https://github.com/jelmer/dulwich/security/advisories/GHSA-8w8g-wq8h-fq33) (`exploit`, `vendor-advisory`)
+- [VulnCheck Advisory: Dulwich 0.24.0 before 1.2.8 Symlink Write-Through via porcelain.checkout paths](https://www.vulncheck.com/advisories/dulwich-0.24.0-before-1.2.8-symlink-write-through-via-porcelain-checkout-paths) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `joker` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+joker+in%3Atitle+-%3E+in%3Atitle))
-  - 1.5.8@master
-  - 1.5.8@release-26.05
+- `python313Packages.dulwich` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.dulwich+in%3Atitle+-%3E+in%3Atitle))
+  - 1.2.17@master
+  - 1.2.6@release-26.05
+- `python314Packages.dulwich` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.dulwich+in%3Atitle+-%3E+in%3Atitle))
+  - 1.2.17@master
+  - 1.2.6@release-26.05
 
 ## Affected package maintainers
 
-@andrestylianos
+@sarahec, @k0ral
 
 # Next steps
 
@@ -58,4 +80,4 @@ Joker is a small Clojure interpreter, linter and formatter written in Go. Prior 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580530
+GitHub: https://github.com/NixOS/nixpkgs/issues/580531
