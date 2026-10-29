@@ -1,13 +1,13 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: drop/fix packages with 404 github repo
-Date: Thu, 29 Oct 2026 13:10:03 +0000
-Message-ID: <523922.rc4412701487@nixpkgs.nixlore.dev>
-In-Reply-To: <523922.patch.974391085b1f@nixpkgs.nixlore.dev>
-References: <523922@nixpkgs.nixlore.dev> <523922.patch.974391085b1f@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 13:21:05 +0000
+Message-ID: <523922.rc4412815341@nixpkgs.nixlore.dev>
+In-Reply-To: <523922.rc4412701487@nixpkgs.nixlore.dev>
+References: <523922@nixpkgs.nixlore.dev> <523922.rc4412701487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#discussion_r4412701487
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#discussion_r4412815341
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchgit {
 > +    url = "git://git.drewdeponte.com/git-ps-rs.git";
 
-I wonder how you ended up finding this new upstream?
+i don't remember but it looks like there is a new github repo now?
