@@ -1,25 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] [26.05] tailscale: 1.98.10 -> 1.104.4
-Date: Thu, 29 Oct 2026 06:19:49 +0000
-Message-ID: <580040.c6489519343@nixpkgs.nixlore.dev>
-In-Reply-To: <580040@nixpkgs.nixlore.dev>
-References: <580040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.21.1 -> 0.22.0
+Date: Thu, 29 Oct 2026 09:22:57 +0000
+Message-ID: <580036.merged.1793265777@nixpkgs.nixlore.dev>
+In-Reply-To: <580036@nixpkgs.nixlore.dev>
+References: <580036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580040#issuecomment-6489519343
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580036
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking to my fellow maintainers for some guidance here:
-> 
-> * @06kellyjac
-> * @e1mo
-> * @martinbaillie
-> * @mfrw
-> * @pyrox0
-> * @ryan4yin
-> * @xanderio
-
-I agree with @pyrox0 - We should wait for a little while before we merge this.
+Merged into master as 474bc4c42644162c4bf09e72d551803c65fa5bb9.
