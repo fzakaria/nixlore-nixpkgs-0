@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ausweisapp: 2.6.1 -> 2.6.2
+Subject: Re: [PATCH 0/3] python3Packages.manim: 0.22.0 -> 0.22.1
 Date: Thu, 29 Oct 2026 17:08:22 +0000
-Message-ID: <580172.merged.1793293702@nixpkgs.nixlore.dev>
-In-Reply-To: <580172@nixpkgs.nixlore.dev>
-References: <580172@nixpkgs.nixlore.dev>
+Message-ID: <580193.merged.1793293702@nixpkgs.nixlore.dev>
+In-Reply-To: <580193@nixpkgs.nixlore.dev>
+References: <580193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3c8f009d78167a918aa052989806cd5a684d9c2.
+Merged into master as 409a59be623b9092a819fa9edda38d946287ca23.
