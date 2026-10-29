@@ -1,38 +1,15 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.google-cloud-compute: 1.42.0 -> 1.56.0
-Date: Thu, 29 Oct 2026 06:08:54 +0000
-Message-ID: <580394.patch.c8447dc12bb1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_python3Packages.{google-cloud-artifact-registry?= =?utf-8?q?:_1.22.0_->_1.23.0,goo=E2=80=A6?=
+Date: Thu, 29 Oct 2026 06:08:55 +0000
+Message-ID: <580394.patch.0e048c647327@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/c8447dc12bb140574fbb2b62fbca714466b21671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/0e048c647327a39c105a9d56c1db2faabe1fa47b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-compute/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-compute/default.nix b/pkgs/development/python-modules/google-cloud-compute/default.nix
-index 0e23f48da94c..ce8a08833276 100644
---- a/pkgs/development/python-modules/google-cloud-compute/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-compute/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-compute";
--  version = "1.42.0";
-+  version = "1.56.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_compute";
-     inherit version;
--    hash = "sha256-CLHbxXWLqlSRCHvO+1dOWdkRUgtxTtp5tOvxy0KdjZg=";
-+    hash = "sha256-rWM5y65nl51skTH9eVy/rN657CTHjJwAcso3zDhfrjA=";
-   };
- 
-   build-system = [ setuptools ];
+[nixlore: commit 0e048c647327a39c105a9d56c1db2faabe1fa47b is a merge and has no patch of its own.]
