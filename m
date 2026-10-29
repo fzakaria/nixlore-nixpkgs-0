@@ -1,27 +1,19 @@
-From: "oriionn" <oriionn@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zedis: init at 0.15.0
-Date: Wed, 28 Oct 2026 22:03:02 +0000
-Message-ID: <579001.rc4406547492@nixpkgs.nixlore.dev>
-In-Reply-To: <579001.rc4401393872@nixpkgs.nixlore.dev>
-References: <579001@nixpkgs.nixlore.dev> <579001.rc4401393872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_5: disable afalg engine
+Date: Thu, 29 Oct 2026 00:24:29 +0000
+Message-ID: <579040.r5691397498@nixpkgs.nixlore.dev>
+In-Reply-To: <579040@nixpkgs.nixlore.dev>
+References: <579040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579001#discussion_r4406547492
-X-GitHub-Login: oriionn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579040#pullrequestreview-5691397498
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zedis/package.nix b/pkgs/by-name/ze/zedis/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/zedis \
-> +      --prefix LD_LIBRARY_PATH : ${
-> +        lib.makeLibraryPath [
-> +          vulkan-loader
-> +          wayland
+Approved.
 
-I tested multiple configurations. `wayland` needs to be loaded at runtime (in `postFixup`). `libxkbcommon` is required in `buildInputs` but not in `postFixup` (runtime loading).
+✅ built native x86_64 openssl_{3_5,4_1}, pkgsMusl.openssl_{3_5,4_1}, pkgsCross.aarch64-multiplatform.openssl_{3_5,4_1} from a linux 7.3 builder. thanks for fixing!
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
