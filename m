@@ -1,47 +1,47 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: use system libgit2 and sqlite
-Date: Thu, 29 Oct 2026 15:31:00 +0000
-Message-ID: <580557.patch.de6da0d19316@nixpkgs.nixlore.dev>
-In-Reply-To: <580557@nixpkgs.nixlore.dev>
-References: <580557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant-custom-components.{mass-queue,openai-tts,pi-hole-v6}: restrict updates to release versions
+Date: Thu, 29 Oct 2026 15:34:39 +0000
+Message-ID: <580558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580557/commits/de6da0d193169ac8497420f17a6d18912849c7e8
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nushell/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 9e427b6d32d4..79aeaa9b0c92 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -11,6 +11,7 @@
-   libx11,
-   nghttp2,
-   libgit2,
-+  sqlite,
-   withDefaultFeatures ? true,
-   additionalFeatures ? (p: p),
-   nix-update-script,
-@@ -55,13 +56,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     zstd
-+    libgit2
-+    sqlite
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ]
-   ++ lib.optionals (withDefaultFeatures && stdenv.hostPlatform.isLinux) [ libx11 ]
--  ++ lib.optionals (withDefaultFeatures && stdenv.hostPlatform.isDarwin) [
--    nghttp2
--    libgit2
--  ];
-+  ++ lib.optionals (withDefaultFeatures && stdenv.hostPlatform.isDarwin) [ nghttp2 ];
- 
-   buildNoDefaultFeatures = !withDefaultFeatures;
-   buildFeatures = additionalFeatures [ ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580558
+base-commit: a6c9ae63910bc991820b9eec71df55cee1a46d4c
