@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] upower: 1.91.4 -> 1.91.5
-Date: Wed, 28 Oct 2026 23:53:11 +0000
-Message-ID: <576396.merged.1793231591@nixpkgs.nixlore.dev>
-In-Reply-To: <576396@nixpkgs.nixlore.dev>
-References: <576396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-server: add updateScript
+Date: Thu, 29 Oct 2026 00:02:23 +0000
+Message-ID: <576378.merged.1793232143@nixpkgs.nixlore.dev>
+In-Reply-To: <576378@nixpkgs.nixlore.dev>
+References: <576378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576396
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576378
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ebe8e65d720cbc8ac478b352848e9e464347148e.
+Merged into master as 853c0f2676431ff403f151aaa6307c227123a01c.
