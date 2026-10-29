@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.13.1 -> 18.13.3
-Date: Thu, 29 Oct 2026 19:01:10 +0000
-Message-ID: <580594.merged.1793300470@nixpkgs.nixlore.dev>
-In-Reply-To: <580594@nixpkgs.nixlore.dev>
-References: <580594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.6.3 -> 0.7.0
+Date: Thu, 29 Oct 2026 19:01:13 +0000
+Message-ID: <580572.c6505768591@nixpkgs.nixlore.dev>
+In-Reply-To: <580572@nixpkgs.nixlore.dev>
+References: <580572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580594
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580572#issuecomment-6505768591
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfa4525015d4fcac9c5e727ab0f2fbc1b58a5a67.
+@NixOS/nixpkgs-merge-bot merge
