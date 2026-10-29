@@ -1,15 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mattermost-desktop: security issues <= 6.2.2
-Date: Tue, 27 Oct 2026 07:36:10 +0000
-Message-ID: <564500.closed.1793086570@nixpkgs.nixlore.dev>
-In-Reply-To: <564500@nixpkgs.nixlore.dev>
-References: <564500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: Add `changelog` field to `meta` attrset
+Date: Thu, 29 Oct 2026 15:02:41 +0000
+Message-ID: <564308.c6500286131@nixpkgs.nixlore.dev>
+In-Reply-To: <564308@nixpkgs.nixlore.dev>
+References: <564308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564500
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564308#issuecomment-6500286131
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Only 1.4.28 seems to have done the changelog :sweat_smile:
