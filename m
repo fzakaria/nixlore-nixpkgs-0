@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabiql: 3.0.1 -> 3.0.2
-Date: Thu, 29 Oct 2026 22:23:12 +0000
-Message-ID: <580651.r5705745289@nixpkgs.nixlore.dev>
-In-Reply-To: <580651@nixpkgs.nixlore.dev>
-References: <580651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: 0.37.0 -> 0.37.1
+Date: Thu, 29 Oct 2026 22:24:17 +0000
+Message-ID: <580661.r5705755737@nixpkgs.nixlore.dev>
+In-Reply-To: <580661@nixpkgs.nixlore.dev>
+References: <580661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580651#pullrequestreview-5705745289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580661#pullrequestreview-5705755737
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
