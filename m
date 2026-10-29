@@ -1,82 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ha-silabs-firmware-client: 0.3.0 -> 0.4.0
-Date: Thu, 29 Oct 2026 03:43:34 +0000
-Message-ID: <580367.patch.6e5fc0785051@nixpkgs.nixlore.dev>
-In-Reply-To: <580367@nixpkgs.nixlore.dev>
-References: <580367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha-theme-user: 2.5.1 -> 2.7.0
+Date: Thu, 29 Oct 2026 03:48:42 +0000
+Message-ID: <580368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580367/commits/6e5fc0785051c83c4c697cfd54ef422c546fde5c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/ha-silabs-firmware-client/compare/v0.3.0...v0.4.0
+Bot-based backport to `release-26.05`, triggered by a label in #580139.
 
-Changelog: https://github.com/home-assistant-libs/ha-silabs-firmware-client/releases/tag/v0.4.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../ha-silabs-firmware-client/default.nix     | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ha-silabs-firmware-client/default.nix b/pkgs/development/python-modules/ha-silabs-firmware-client/default.nix
-index dbe4b27569dd..dc7d777b3c5e 100644
---- a/pkgs/development/python-modules/ha-silabs-firmware-client/default.nix
-+++ b/pkgs/development/python-modules/ha-silabs-firmware-client/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-@@ -11,9 +12,9 @@
-   yarl,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ha-silabs-firmware-client";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -21,16 +22,19 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "ha-silabs-firmware-client";
--    tag = "v${version}";
--    hash = "sha256-OCDMJtcgBfVKATJQgqH/YuEU8112tSBjqT81jDUu4b8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f2Lu1bzbmEfXvmefeBGC62I5mht6v84/xc5cXP8tck8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail ', "setuptools-git-versioning<3"' "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail ', "setuptools-git-versioning<3"' ""
-   '';
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -47,10 +51,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/home-assistant-libs/ha-silabs-firmware-client/releases/tag/${src.tag}";
-+    changelog = "https://github.com/home-assistant-libs/ha-silabs-firmware-client/releases/tag/${finalAttrs.src.tag}";
-     description = "Home Assistant client for firmwares released with silabs-firmware-builder";
-     homepage = "https://github.com/home-assistant-libs/ha-silabs-firmware-client";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/580368
+base-commit: 90a07f8c650859123ce6bf7cd9364f5298b06c5b
