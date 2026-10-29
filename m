@@ -1,50 +1,45 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/44] python3Packages.pastedeploy: use finalAttrs
-Date: Thu, 29 Oct 2026 07:39:18 +0000
-Message-ID: <580416.patch.17faa72b7829@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/44] python3Packages.pyeclib: use finalAttrs
+Date: Thu, 29 Oct 2026 07:39:19 +0000
+Message-ID: <580416.patch.a94c02de0d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <580416@nixpkgs.nixlore.dev>
 References: <580416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/17faa72b78298657d1e050586c4107082e20169a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580416/commits/a94c02de0d6c5dcb41c1d3476cfd97b6e16cd8d4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pastedeploy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyeclib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pastedeploy/default.nix b/pkgs/development/python-modules/pastedeploy/default.nix
-index d9b679142ede..dca807c62fea 100644
---- a/pkgs/development/python-modules/pastedeploy/default.nix
-+++ b/pkgs/development/python-modules/pastedeploy/default.nix
+diff --git a/pkgs/development/python-modules/pyeclib/default.nix b/pkgs/development/python-modules/pyeclib/default.nix
+index 89502c642dcd..9db94feb3e0d 100644
+--- a/pkgs/development/python-modules/pyeclib/default.nix
++++ b/pkgs/development/python-modules/pyeclib/default.nix
 @@ -7,7 +7,7 @@
    setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pastedeploy";
-   version = "3.1";
+   pname = "pyeclib";
+   version = "1.8.0";
    pyproject = true;
 @@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "Pylons";
-     repo = "pastedeploy";
+     owner = "openstack";
+     repo = "pyeclib";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-yR7UxAeF0fQrbU7tl29GpPeEAc4YcxHdNQWMD67pP3g=";
+     hash = "sha256-v7pkV5s10AxU+vgp+gcQF8lJmm6yzDwkqunWuT0zU4c=";
    };
  
-@@ -31,8 +31,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Load, configure, and compose WSGI applications and servers";
-     homepage = "https://github.com/Pylons/pastedeploy";
--    changelog = "https://github.com/Pylons/pastedeploy/blob/${src.tag}/docs/news.rst";
-+    changelog = "https://github.com/Pylons/pastedeploy/blob/${finalAttrs.src.tag}/docs/news.rst";
-     license = lib.licenses.mit;
+@@ -43,4 +43,4 @@ buildPythonPackage rec {
+     mainProgram = "pyeclib-backend";
      teams = [ lib.teams.openstack ];
    };
 -}
