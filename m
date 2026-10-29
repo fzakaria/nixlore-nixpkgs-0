@@ -1,19 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.7.3 -> 4.7.4
-Date: Thu, 29 Oct 2026 16:05:22 +0000
-Message-ID: <580519.r5700949846@nixpkgs.nixlore.dev>
-In-Reply-To: <580519@nixpkgs.nixlore.dev>
-References: <580519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnspython: relax uv_build dependency
+Date: Thu, 29 Oct 2026 16:06:11 +0000
+Message-ID: <580551.r5700961761@nixpkgs.nixlore.dev>
+In-Reply-To: <580551@nixpkgs.nixlore.dev>
+References: <580551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580519#pullrequestreview-5700949846
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580551#pullrequestreview-5700961761
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+Builds fine on `staging-next` on x86_64-linux
 
-Reviewed-by: erictapen <erictapen@users.noreply.github.com>
+Reviewed-by: gador <gador@users.noreply.github.com>
