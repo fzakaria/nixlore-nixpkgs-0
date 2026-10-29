@@ -1,53 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.onedrive-personal-sdk: use finalAttrs
-Date: Thu, 29 Oct 2026 03:53:35 +0000
-Message-ID: <580371.patch.bd699e78044a@nixpkgs.nixlore.dev>
-In-Reply-To: <580371@nixpkgs.nixlore.dev>
-References: <580371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pkginfo: 1.13.3 -> 2.0
+Date: Thu, 29 Oct 2026 03:56:49 +0000
+Message-ID: <580372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580371/commits/bd699e78044ae1e62c98c0155b7080f29b520387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580372
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/onedrive-personal-sdk/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://pypi.org/project/pkginfo/#pkginfo-changelog
 
-diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-index 642a250d4516..19064df3b823 100644
---- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-+++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "onedrive-personal-sdk";
-   version = "0.2.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "onedrive-personal-sdk";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-fWD0GxGSNQZyVZoQRDP3KD3VS716BnptYmDxkmNw0Bs=";
-   };
- 
-@@ -34,10 +34,10 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = {
--    changelog = "https://github.com/zweckj/onedrive-personal-sdk/releases/tag/${src.tag}";
-+    changelog = "https://github.com/zweckj/onedrive-personal-sdk/releases/tag/${finalAttrs.src.tag}";
-     description = "Package to interact with the Microsoft Graph API for personal OneDrives";
-     homepage = "https://github.com/zweckj/onedrive-personal-sdk";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580372
+base-commit: 69c5a8532cb53b7433a6782a0301aa9aca9ddc13
