@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.anthropic: 1.8.0 -> 2.3.0
-Date: Thu, 29 Oct 2026 17:20:34 +0000
-Message-ID: <575786.c6503566195@nixpkgs.nixlore.dev>
-In-Reply-To: <575786@nixpkgs.nixlore.dev>
-References: <575786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: fix static builds
+Date: Thu, 29 Oct 2026 17:27:05 +0000
+Message-ID: <576043.c6503706723@nixpkgs.nixlore.dev>
+In-Reply-To: <576043@nixpkgs.nixlore.dev>
+References: <576043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575786#issuecomment-6503566195
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576043#issuecomment-6503706723
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 the broken packages are due to `python3Packages.fastmcp-slim` being marked as broken. @GaetanLepage is handling this in #563493
+Thanks for clarifying, I'll merge when ready. @rosscarter154 can you remove the `--disable-shared` / `--enable-static` flags since they're already added automatically? Sounds like you tested that and it's working correctly but haven't pushed the removal yet.
