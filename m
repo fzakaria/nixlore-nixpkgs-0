@@ -1,51 +1,71 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] ty: 0.0.95 -> 0.0.96
-Date: Thu, 29 Oct 2026 06:10:21 +0000
-Message-ID: <580394.patch.12214b623af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos-firewall-tool: run shellcheck as a passthru test
+Date: Thu, 29 Oct 2026 06:10:22 +0000
+Message-ID: <580394.patch.fadbd12b8867@nixpkgs.nixlore.dev>
 In-Reply-To: <580394@nixpkgs.nixlore.dev>
 References: <580394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/12214b623af969ff3ac1233be846e205282dd346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580394/commits/fadbd12b8867df00a4b52b6b6f5ae90005ae1488
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.96
-Diff: https://github.com/astral-sh/ty/compare/0.0.95...0.0.96
+Checking whether shellcheck can be built forces the whole Haskell
+package set while evaluating any NixOS system with a firewall. The
+check now runs in passthru.tests instead.
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../by-name/ni/nixos-firewall-tool/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 5e1ff8040e09..fd5662e32db3 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+index 08cf7b138c8a..1f7ae757f0a2 100644
+--- a/pkgs/by-name/ni/nixos-firewall-tool/package.nix
++++ b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+@@ -3,10 +3,12 @@
+   lib,
+   bash,
+   installShellFiles,
++  runCommand,
+   buildPackages,
++  nixosTests,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.95";
-+  version = "0.0.96";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-e0Yg6e50I4w9NDEaTUdoWFFvvJyDvL4eulcImy/HRRM=";
-+    hash = "sha256-kjgmJZt8NH6fMppdAymBFWMWLKpTO3Pz1V6tzpndrhM=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-FaK/P6nBJqfSkUqv8qmmIeAPQh5ksIS/lpIBVkrGALg=";
-+  cargoHash = "sha256-gl1X1CJto66I+dRyoqhebRdtTvh9C7o0LMwb+7T/+04=";
- 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "nixos-firewall-tool";
+   version = lib.trivial.release;
+   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
+@@ -14,7 +16,6 @@ stdenvNoCC.mkDerivation {
+   strictDeps = true;
+   buildInputs = [ bash ];
    nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+-  nativeCheckInputs = [ buildPackages.shellcheck-minimal ];
+ 
+   postPatch = ''
+     patchShebangs --host nixos-firewall-tool
+@@ -26,10 +27,13 @@ stdenvNoCC.mkDerivation {
+     installShellCompletion nixos-firewall-tool.{bash,fish}
+   '';
+ 
+-  doCheck = buildPackages.shellcheck-minimal.compiler.bootstrapAvailable;
+-  checkPhase = ''
+-    shellcheck nixos-firewall-tool
+-  '';
++  passthru.tests = {
++    shellcheck = runCommand "nixos-firewall-tool-shellcheck" { } ''
++      ${lib.getExe buildPackages.shellcheck-minimal} ${finalAttrs.src}/nixos-firewall-tool
++      touch $out
++    '';
++    inherit (nixosTests) firewall firewall-nftables;
++  };
+ 
+   meta = {
+     description = "Tool to temporarily manipulate the NixOS firewall";
+@@ -42,4 +46,4 @@ stdenvNoCC.mkDerivation {
+     platforms = lib.platforms.linux;
+     mainProgram = "nixos-firewall-tool";
+   };
+-}
++})
