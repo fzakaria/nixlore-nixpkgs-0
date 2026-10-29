@@ -1,50 +1,74 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] element-call: 0.26.0 -> 0.26.1
-Date: Thu, 29 Oct 2026 21:14:29 +0000
-Message-ID: <580679.patch.d684b756296e@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] element-call: 0.26.1 -> 0.28.0
+Date: Thu, 29 Oct 2026 21:14:30 +0000
+Message-ID: <580679.patch.78798662227d@nixpkgs.nixlore.dev>
 In-Reply-To: <580679@nixpkgs.nixlore.dev>
 References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/d684b756296e7475d235fcb142423549a5451894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679/commits/78798662227d9477292b758b4d88657ebc834d5d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/element-call/compare/v0.26.0...v0.26.1
-
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.26.1
-(cherry picked from commit f7bf61fa5da708025c59986af28ea07eb4cfc296)
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.28.0
+Diff: https://github.com/element-hq/element-call/compare/v0.26.1...v0.28.0
+(cherry picked from commit e0685119a24e31bfe6b14afda8089f12c56106b0)
 ---
- pkgs/by-name/el/element-call/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-call/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 304397931dc5..981004d5fdfa 100644
+index 981004d5fdfa..53d39720ae1d 100644
 --- a/pkgs/by-name/el/element-call/package.nix
 +++ b/pkgs/by-name/el/element-call/package.nix
+@@ -16,20 +16,20 @@ let
+   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
+   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
+     pname = "matrix-js-sdk";
+-    version = "42.3.0-rc.0-unstable-2026-08-25";
++    version = "43.0.0-unstable-2026-10-01";
+ 
+     src = fetchFromGitHub {
+       owner = "matrix-org";
+       repo = "matrix-js-sdk";
+-      rev = "24929be0e741be6a5d0a7226f1c682e245263b8a";
+-      hash = "sha256-RCGrdF6S+b0uRYFIt2YJ5FjXoyh6zvQyIHovL8SXySE=";
++      rev = "fa4772a4ddd335a5a8bfbf8bb21df49b70f7a999";
++      hash = "sha256-ldquetRKrjgI+YN2zp6mXzqEqSpBFqKCwJw8UEoD+gY=";
+     };
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+       inherit pnpm;
+       fetcherVersion = 4;
+-      hash = "sha256-X03l+H+GiVsCtUzMxpRZS4B1QeUPyJ/dcj/Arbp/llM=";
++      hash = "sha256-TPr/z7D9FkvToUE1gQEZwXMMllx5U224s8+O9yNT2BM=";
+     };
+ 
+     nativeBuildInputs = [
 @@ -58,20 +58,20 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "element-call";
--  version = "0.26.0";
-+  version = "0.26.1";
+-  version = "0.26.1";
++  version = "0.28.0";
  
    src = fetchFromGitHub {
      owner = "element-hq";
      repo = "element-call";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-QAgYeWV37VtEnvoDvqEAqXoR1mRVVpyA4XqCPEXGSGk=";
-+    hash = "sha256-S47A3l5IEKia06iUqgVo6gWkBLR8ncckNHKvlf591g4=";
+-    hash = "sha256-S47A3l5IEKia06iUqgVo6gWkBLR8ncckNHKvlf591g4=";
++    hash = "sha256-c/Q1xUGYU0odkDsRcEnPJPIo3pWbx/dMcpPBhGF07OQ=";
    };
  
    pnpmDeps = fetchPnpmDeps {
      inherit (finalAttrs) pname version src;
      inherit pnpm;
      fetcherVersion = 4;
--    hash = "sha256-0ZBSIIfZwxgtEGvedEEc7bbod2UUeFGGqquJna7cr8s=";
-+    hash = "sha256-akLaHs+ERvsTsb8zCIS7vMNJo9h5cjn+60O/TatOxzE=";
+-    hash = "sha256-akLaHs+ERvsTsb8zCIS7vMNJo9h5cjn+60O/TatOxzE=";
++    hash = "sha256-0PLGOvevYMXvRWmC3ic0+oABuNU3jMGGn2ABHftsnOM=";
    };
  
    inherit matrix-js-sdk;
