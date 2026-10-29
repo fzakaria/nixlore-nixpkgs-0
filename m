@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tesla-fleet-api: 1.18.1 -> 1.20.0
-Date: Thu, 29 Oct 2026 15:57:52 +0000
-Message-ID: <580568.patch.fb46abcb1abd@nixpkgs.nixlore.dev>
-In-Reply-To: <580568@nixpkgs.nixlore.dev>
-References: <580568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aurral: 2.10.0 -> 2.12.0
+Date: Thu, 29 Oct 2026 15:59:18 +0000
+Message-ID: <580569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580568/commits/fb46abcb1abdc7c0e87f872bc5b13f10f0ca6d41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580569
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index bff54ab8191f..74dd49e129b4 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tesla-fleet-api";
--  version = "1.18.1";
-+  version = "1.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bDEH5vcJpvuf+5o4ksvLam7P79ppfuFLYazevwGrdCM=";
-+    hash = "sha256-3026z+lQicSu4EpiGOU8IZiGZG5PMHrFiVeTXadwlW8=";
-   };
- 
-   build-system = [ setuptools ];
+Updates Aurral from 2.10.0 to 2.12.0.
+
+- Migrate the package from npm to upstream’s pnpm workspace and TypeScript entry points.
+- Update the source and dependency hashes, and remove obsolete npm and Beets patches.
+- Add cloudflared for listen links and procps for integration tests.
+- Adjust test fixture shebangs for the Nix sandbox.
+
+OpenAI Codex (GPT-6) assisted with the packaging changes and drafting this PR description. It also ran the Nix build, unit and integration tests, and a server health check.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580569
+base-commit: 430cc03193d26d21bd1a8dd8debe504ae1fcfd73
