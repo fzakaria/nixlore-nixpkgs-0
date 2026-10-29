@@ -1,157 +1,58 @@
-From: "Emiel (Andrath) Kollof" <324236+ekollof@users.noreply.github.com>
+From: "alipatti" <alipatti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xepher: init at 1.1.1
-Date: Thu, 29 Oct 2026 15:12:00 +0000
-Message-ID: <580553.patch.b00436b2f4ee@nixpkgs.nixlore.dev>
-In-Reply-To: <580553@nixpkgs.nixlore.dev>
-References: <580553@nixpkgs.nixlore.dev>
+Subject: julia.withPackages: artifacts whose URL lacks an archive extension aren't unpacked
+Date: Thu, 29 Oct 2026 15:12:04 +0000
+Message-ID: <580554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580553/commits/b00436b2f4eefc47562a4a3309a26d1e33f1f7fb
-X-GitHub-Login: ekollof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580554
+X-GitHub-Login: alipatti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WeeChat XMPP plugin. Upstream releases with Clang because GCC 16
-rejects warn_unused_result under -Werror. The package test loads
-xmpp.so into WeeChat.
+Related: #277410 (the build failing on such URLs) and its fix #277618, which introduced the extension check below; #571467 (strict precompile) would turn the silent precompile failure noted below into a build failure.
 
-https://ekollof.github.io/xepher/
+## Problem
 
-Assisted-by: Grok Build (xAI Grok 4.7)
+`pkgs/development/julia-modules/python/extract_artifacts.py` decides whether to unpack an artifact by its URL's extension:
+```python
+if any(parsed_url.path.endswith(x) for x in archive_extensions):
+    derivation = get_archive_derivation(...)  # fetch and unpack
+else:
+    derivation = get_plain_derivation(...)  # plain fetchurl, kept as a file
+```
+But Pkg's artifact downloads are always tarballs, which Pkg unpacks into a directory. A tarball served from a URL without an extension is stored as a single file, and the package finds a file where it expects its artifact's directory. The build succeeds; the package fails at runtime. (Before #277618 such URLs failed the build, since `unpackPhase` doesn't know how to unpack a file without an extension.)
+
+## Reproduction
+
+MixedModelsDatasets' `TestData` artifact is at `https://osf.io/djaqb/download?version=9` (a gzipped tarball of `.arrow` files).
+```nix
+# repro.nix: nixpkgs at 674a202 (its extract_artifacts.py is unchanged on master)
+let
+  pkgs = (builtins.getFlake "github:NixOS/nixpkgs/674a2028661e550a97400c1cc992b9cca9a668a1")
+    .legacyPackages.${builtins.currentSystem};
+  # the official binary; its install check (julia's whole test suite) is skipped for speed
+  julia = pkgs.julia_112-bin.overrideAttrs { doInstallCheck = false; };
+in
+(pkgs.julia_112-bin.withPackages.override { inherit julia; precompile = false; })
+  [ "MixedModelsDatasets" ]
+```
+```sh
+nix build --impure -f repro.nix -o env
+JULIA_DEPOT_PATH=$(mktemp -d) ./env/bin/julia -e \
+  'using MixedModelsDatasets; MixedModelsDatasets.dataset(:sleepstudy)'
+# ERROR: ArgumentError: Dataset "sleepstudy" is not available.
+
+artifact=$(grep 6d31be16850ffb7b5c0b80cb25f85b5c10df6546 \
+  $(nix-store -qR ./env | grep 'julia-depot$')/depot/artifacts/Overrides.toml | cut -d'"' -f2)
+file "$artifact"
+# /nix/store/...-download?version=9: gzip compressed data   <- a file, not a directory
+```
+(With `precompile = true`, MixedModels' precompile workload fails the same way, and the build still exits 0.)
+
+## Suggested fix
+
+Treat every artifact download as an archive, and detect the format from its contents rather than its name, e.g. in `get_archive_derivation` set `unpackCmd = "tar -xf $curSrc";` (tar detects gzip, xz and bzip2), and drop the extension check. A workaround that confirms it: overriding julia-modules' `fetchurl` argument to untar this one URL into `$out` makes the dataset load and the workload precompile.
+
 ---
- pkgs/by-name/xe/xepher/package.nix | 125 +++++++++++++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/xe/xepher/package.nix
-
-diff --git a/pkgs/by-name/xe/xepher/package.nix b/pkgs/by-name/xe/xepher/package.nix
-new file mode 100644
-index 000000000000..dd98ff4770e3
---- /dev/null
-+++ b/pkgs/by-name/xe/xepher/package.nix
-@@ -0,0 +1,125 @@
-+{
-+  lib,
-+  clangStdenv,
-+  bison,
-+  cmake,
-+  flex,
-+  ninja,
-+  pkg-config,
-+  fetchFromGitHub,
-+  weechat,
-+  weechat-unwrapped,
-+  libstrophe,
-+  libxml2,
-+  lmdb,
-+  libsignal-protocol-c,
-+  libomemo-c,
-+  gpgme,
-+  libgcrypt,
-+  fmt,
-+  curl,
-+  openssl,
-+  runCommand,
-+}:
-+
-+# GCC 16 treats warn_unused_result as an error under -Werror. Upstream
-+# develops and releases this plugin with Clang.
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "xepher";
-+  version = "1.1.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ekollof";
-+    repo = "xepher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WoiinRYab/ClVe3mfPQWdtiYcGi/DuJjRmI6aVUIYbo=";
-+  };
-+
-+  # The makefile configures CMake itself and writes xmpp.so in the source
-+  # root. The nixpkgs CMake hook would configure first and leave the builder
-+  # in build/, so install would miss the module.
-+  dontUseCmakeConfigure = true;
-+
-+  nativeBuildInputs = [
-+    bison
-+    cmake
-+    flex
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    # FlexLexer.h is compiled into the lexer. strictDeps does not put
-+    # nativeBuildInputs headers on the host include path.
-+    flex
-+    weechat-unwrapped
-+    libstrophe
-+    libxml2
-+    lmdb
-+    libsignal-protocol-c
-+    libomemo-c
-+    gpgme
-+    libgcrypt
-+    fmt
-+    curl
-+    openssl
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make PACKAGE_BUILD=1 weechat-xmpp
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 xmpp.so "$out/lib/weechat/plugins/xmpp.so"
-+    install -Dm644 scripts/icat.py "$out/share/weechat/python/icat.py"
-+    install -Dm644 scripts/feed_compose.py "$out/share/weechat/python/feed_compose.py"
-+    install -Dm644 README.md "$out/share/doc/xepher/README.md"
-+    install -Dm644 LICENSE "$out/share/licenses/xepher/LICENSE"
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.load-plugin =
-+    runCommand "${finalAttrs.pname}-test-load"
-+      {
-+        nativeBuildInputs = [ weechat ];
-+      }
-+      ''
-+        weechat -t -d "$(mktemp -d)" \
-+          --run-command "/plugin load ${finalAttrs.finalPackage}/lib/weechat/plugins/xmpp.so ; /quit" \
-+          2>&1 | tee log
-+        if grep -q 'Plugin "xmpp" loaded' log; then
-+          echo "Check passed: xmpp plugin loaded into WeeChat."
-+          touch $out
-+        else
-+          echo "Check failed: 'xmpp' not found in WeeChat output."
-+          exit 1
-+        fi
-+      '';
-+
-+  meta = {
-+    description = "WeeChat plugin for XMPP";
-+    homepage = "https://ekollof.github.io/xepher/";
-+    changelog = "https://github.com/ekollof/xepher/releases/tag/v${finalAttrs.version}";
-+    longDescription = ''
-+      Xepher is a WeeChat plugin for XMPP, with OMEMO and message archive
-+      support.
-+
-+      The WeeChat wrapper autoloads only the language plugins it was built
-+      with. Load this module by its store path:
-+
-+        /plugin load <xepher>/lib/weechat/plugins/xmpp.so
-+
-+      Companion Python scripts are installed under
-+      $out/share/weechat/python/.
-+    '';
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ ekollof ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/580554
