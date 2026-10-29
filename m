@@ -1,45 +1,57 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql.withPackages: only wrap postgres when extensions need it
-Date: Thu, 29 Oct 2026 09:28:48 +0000
-Message-ID: <580435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql.withPackages: only wrap postgres when extensions need it
+Date: Thu, 29 Oct 2026 09:28:49 +0000
+Message-ID: <580435.patch.313f00479c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <580435@nixpkgs.nixlore.dev>
+References: <580435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580435/commits/313f00479c0eb9616d8f23e024d86f49a34c83e8
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postgresql.withPackages` (and so `withJIT`/`withoutJIT`, which the NixOS module uses by default) always added `makeBinaryWrapper` and ran `wrapProgram` on `bin/postgres`, although only `plperl`, `plpython3`, `pltcl` and `plr` set `wrapperArgs`. Every other environment compiled a flag-less C wrapper for nothing.
-
-Now both are conditional on there being wrapper args. Otherwise the environment is a pure symlink `buildEnv`, which also means it can be assembled on any build platform. `postgres` still finds the environment's extensions because `relative-to-symlinks` makes it resolve its share/lib dirs relative to the symlink location, not the realpath. The wrapper was added for `PYTHONPATH` (b6773ad79eb3) and nothing else relies on it.
-
-Evaluated locally: `withPackages (ps: [ ps.pgvector ])` and `withoutJIT` have no wrapper in `nativeBuildInputs`; `withPackages (ps: [ ps.plpython3 ])` still does.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [NixOS tests] in [nixos/tests].
-
-On x86_64-linux (merge with master), the `postgresql_18` NixOS tests `postgresql`, `postgresql-backup-all`, `postgresql-clauses` and `postgresql-wal-receiver` pass, as do `postgresql18Packages.pgvector`, `plpython3.tests.extension` and `postgis.tests.extension`: https://github.com/caniko/nixpkgs-review-gha/actions/runs/41020240400
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+The wrapper was applied unconditionally, but only plperl, plpython3,
+pltcl and plr set wrapperArgs. Without them the environment is now a
+plain symlink buildEnv, with no C wrapper to compile. postgres still
+resolves its share and lib directories relative to the symlink
+(relative-to-symlinks patch), so it finds the environment's extensions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580435
-base-commit: 42644200ecce03a1e92c1d27e79b19de269fbfed
+ pkgs/servers/sql/postgresql/wrapper.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
+index dbdfb136a2b5..212b2ec2d200 100644
+--- a/pkgs/servers/sql/postgresql/wrapper.nix
++++ b/pkgs/servers/sql/postgresql/wrapper.nix
+@@ -8,6 +8,7 @@
+ f:
+ let
+   installedExtensions = f postgresql.pkgs;
++  args = lib.concatMap (ext: ext.wrapperArgs or [ ]) installedExtensions;
+   recurse = import ./wrapper.nix {
+     # explicitly listed in case they were overridden
+     inherit
+@@ -39,16 +40,13 @@ buildEnv (finalAttrs: {
+ 
+   derivationArgs = {
+     strictDeps = true;
+-    nativeBuildInputs = [ makeBinaryWrapper ];
++    nativeBuildInputs = lib.optional (args != [ ]) makeBinaryWrapper;
+   };
+ 
+-  postBuild =
+-    let
+-      args = lib.concatMap (ext: ext.wrapperArgs or [ ]) installedExtensions;
+-    in
+-    ''
+-      wrapProgram "$out/bin/postgres" ${lib.concatStringsSep " " args}
+-    '';
++  # only wrap when an extension needs it; otherwise the env is plain symlinks
++  postBuild = lib.optionalString (args != [ ]) ''
++    wrapProgram "$out/bin/postgres" ${lib.concatStringsSep " " args}
++  '';
+ 
+   passthru = {
+     inherit installedExtensions;
