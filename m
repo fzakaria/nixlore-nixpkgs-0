@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z-lua: 1.8.26 -> 1.8.27
-Date: Thu, 29 Oct 2026 04:46:36 +0000
-Message-ID: <580383.patch.7c3507d72574@nixpkgs.nixlore.dev>
-In-Reply-To: <580383@nixpkgs.nixlore.dev>
-References: <580383@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.fpdf2 2.8.9
+Date: Thu, 29 Oct 2026 04:47:36 +0000
+Message-ID: <580380.c6488213344@nixpkgs.nixlore.dev>
+In-Reply-To: <580380@nixpkgs.nixlore.dev>
+References: <580380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580383/commits/7c3507d72574be614aea4f14584e0b2b817bc71c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580380#issuecomment-6488213344
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/z-/z-lua/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`fpdf2 2.8.9` shipped its `image_with_explicit_dimensions.pdf` reference against pillow 12, but release-26.05 now has pillow 13.0.0 via #575689 (backported in #576110). That is why the hash test fails here while unstable (pillow 12.3.0) stays green.
 
-diff --git a/pkgs/by-name/z-/z-lua/package.nix b/pkgs/by-name/z-/z-lua/package.nix
-index 4d3174b2cb41..af2518d0908f 100644
---- a/pkgs/by-name/z-/z-lua/package.nix
-+++ b/pkgs/by-name/z-/z-lua/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "z-lua";
--  version = "1.8.26";
-+  version = "1.8.27";
- 
-   src = fetchFromGitHub {
-     owner = "skywind3000";
-     repo = "z.lua";
-     tag = finalAttrs.version;
--    hash = "sha256-ohcBKf/m8vnypXVFm+09YbwAgA6BQkPB/Objnt/tZpw=";
-+    hash = "sha256-ix5SsU4Tn8A60WSgv99mbCz1Xon5ogFaqdHwaEVlHwc=";
-   };
- 
-   dontBuild = true;
+Upstream already regenerated the reference for pillow 13 on master in py-pdf/fpdf2#2043 (commit `2ee9b3c`)
