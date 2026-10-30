@@ -1,32 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geteduroam: 0.15 -> 0.16
-Date: Fri, 30 Oct 2026 21:08:55 +0000
-Message-ID: <581136.patch.1ac07b27baa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geteduroam-cli: 0.15 -> 0.16
+Date: Fri, 30 Oct 2026 21:08:56 +0000
+Message-ID: <581136.patch.3425be3c9c73@nixpkgs.nixlore.dev>
 In-Reply-To: <581136@nixpkgs.nixlore.dev>
 References: <581136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581136/commits/1ac07b27baa994747038f6e05220debc2ff46a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581136/commits/3425be3c9c738375e4bf4266a29b65e8a81d3bc2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/geteduroam/linux-app/compare/0.15...0.16
-
 Changelog: https://github.com/geteduroam/linux-app/releases/tag/0.16
 ---
- pkgs/by-name/ge/geteduroam/package.nix | 4 ++--
+ pkgs/by-name/ge/geteduroam-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
-index 8079e7464f4c..2f1fc75d3274 100644
---- a/pkgs/by-name/ge/geteduroam/package.nix
-+++ b/pkgs/by-name/ge/geteduroam/package.nix
-@@ -17,13 +17,13 @@
- 
+diff --git a/pkgs/by-name/ge/geteduroam-cli/package.nix b/pkgs/by-name/ge/geteduroam-cli/package.nix
+index d0bbdbc97ee7..df2010e85a13 100644
+--- a/pkgs/by-name/ge/geteduroam-cli/package.nix
++++ b/pkgs/by-name/ge/geteduroam-cli/package.nix
+@@ -7,13 +7,13 @@
+ }:
  buildGoModule (finalAttrs: {
-   pname = "geteduroam";
+   pname = "geteduroam-cli";
 -  version = "0.15";
 +  version = "0.16";
  
