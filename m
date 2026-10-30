@@ -1,53 +1,63 @@
-From: "AlJohri" <AlJohri@users.noreply.github.com>
+From: "Al Johri" <al.johri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kustomize: 5.8.2 -> 5.8.3
-Date: Fri, 30 Oct 2026 18:38:15 +0000
-Message-ID: <581074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kustomize: 5.8.2 -> 5.8.3
+Date: Fri, 30 Oct 2026 18:38:16 +0000
+Message-ID: <581074.patch.7b10653d04a3@nixpkgs.nixlore.dev>
+In-Reply-To: <581074@nixpkgs.nixlore.dev>
+References: <581074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581074/commits/7b10653d04a3ea2a07ea798876805f41a4d03ecb
 X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.8.3 requires Go 1.27, so the package moves to `buildGo127Module`.
+5.8.3 requires go >= 1.27.0 in go.mod, so build with buildGo127Module.
 
 Changelog: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.3
 
-Commit and description written with Claude Code (claude-opus-5-5), reviewed by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581074
-base-commit: c8abc1b1bfd69bcfe40f74358ac4e81fdb01834b
+ pkgs/by-name/ku/kustomize/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ku/kustomize/package.nix b/pkgs/by-name/ku/kustomize/package.nix
+index a5a7b77c482a..1dd9d3afbb77 100644
+--- a/pkgs/by-name/ku/kustomize/package.nix
++++ b/pkgs/by-name/ku/kustomize/package.nix
+@@ -1,16 +1,16 @@
+ {
+   lib,
+   stdenv,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   installShellFiles,
+   kustomize,
+   testers,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "kustomize";
+-  version = "5.8.2";
++  version = "5.8.3";
+ 
+   ldflags =
+     let
+@@ -26,13 +26,13 @@ buildGoModule (finalAttrs: {
+     owner = "kubernetes-sigs";
+     repo = "kustomize";
+     rev = "kustomize/v${finalAttrs.version}";
+-    hash = "sha256-5+vLnlzGLsiyw221qltrGL562AKeCO8iA9Z7aNyzkCs=";
++    hash = "sha256-eSb1XL8qdSfOKU3IO4epstT/Q1c5X9YQMbJFyd/3xzI=";
+   };
+ 
+   # avoid finding test and development commands
+   modRoot = "kustomize";
+   proxyVendor = true;
+-  vendorHash = "sha256-EFNdc2f47Yga9/BSkSE/AraB05mTRgjtwPQ0iP2Nzzs=";
++  vendorHash = "sha256-NkW0o++io+RevB7G3mjmtRzF98J5E4Bc3ftlUIEZiH0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
