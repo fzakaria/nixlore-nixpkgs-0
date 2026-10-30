@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree-full: 2026.2 -> 2026.7
-Date: Fri, 30 Oct 2026 14:37:25 +0000
-Message-ID: <549750.c6525387659@nixpkgs.nixlore.dev>
-In-Reply-To: <549750@nixpkgs.nixlore.dev>
-References: <549750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2026.2 -> 2026.7
+Date: Fri, 30 Oct 2026 15:31:11 +0000
+Message-ID: <549749.c6526597029@nixpkgs.nixlore.dev>
+In-Reply-To: <549749@nixpkgs.nixlore.dev>
+References: <549749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549750#issuecomment-6525387659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549749#issuecomment-6526597029
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 549750`
-Commit: [`0c3821a8d3d05efbf3d949a2b711b87cdc58fabd`](https://github.com/NixOS/nixpkgs/commit/0c3821a8d3d05efbf3d949a2b711b87cdc58fabd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c3821a8d3d05efbf3d949a2b711b87cdc58fabd..pull/549750/head))
-Merge: [`9c10b484516e1a6db6bb469a427c8663810a11e6`](https://github.com/NixOS/nixpkgs/commit/9c10b484516e1a6db6bb469a427c8663810a11e6)
+Command: `nixpkgs-review pr 549749`
+Commit: [`bc16312ff06fa47d8eb3b98b0a718405c74a840c`](https://github.com/NixOS/nixpkgs/commit/bc16312ff06fa47d8eb3b98b0a718405c74a840c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc16312ff06fa47d8eb3b98b0a718405c74a840c..pull/549749/head))
+Merge: [`65ca36acc017705b624176e2033c35fdf9201467`](https://github.com/NixOS/nixpkgs/commit/65ca36acc017705b624176e2033c35fdf9201467)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41049844690/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41049928320/attempts/1
 
 Download packages from cache:
 
@@ -310,18 +310,17 @@ nix-store -r \
   :x: 22 packages failed to build:
 
 - budgie-desktop
-- budgie-control-center
+- budgie-desktop-with-plugins
 - budgie-gsettings-overrides
 - budgie-systemmonitor-applet
 - budgie-user-indicator-redux
-- budgie-desktop-with-plugins
+- budgie-control-center
 - budgie-analogue-clock-applet
 - eloquent
 - fractal
 - field-monitor
 - kara
 - waytrogen
-- wemeet
 - xdg-desktop-portal
 - xdg-desktop-portal-gnome
 - xdg-desktop-portal-gtk
@@ -330,6 +329,7 @@ nix-store -r \
 - xdg-desktop-portal-shana
 - xdg-desktop-portal-termfilechooser
 - xdg-desktop-portal-xapp
+- wemeet
 - streamcontroller
 
   :white_check_mark: 54 packages built:
@@ -337,26 +337,26 @@ nix-store -r \
 - autenticacao-gov-pt-bin
 - bootc
 - bazaar
-- cosmic-store
 - debos
 - flatpak
+- cosmic-store
 - gnome-builder
 - gnome-manuals
 - gnome-software
 - haskellPackages.gi-ostree
 - haskellPackages.ostree-pin
-- kdePackages.bluedevil
-- kdePackages.flatpak-kcm
 - flatpak-builder
 - kdePackages.discover
+- kdePackages.flatpak-kcm
+- kdePackages.bluedevil
 - kdePackages.koi
-- kdePackages.plasma-bigscreen
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-desktop
-- kdePackages.kdeplasma-addons
-- kdePackages.plasma-login-manager
-- kdePackages.plasma-pa
 - kdePackages.kinfocenter
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-bigscreen
+- kdePackages.plasma-login-manager
+- kdePackages.kdeplasma-addons
+- kdePackages.plasma-pa
+- kdePackages.plasma-desktop
 - kdePackages.plasma-workspace
 - kdePackages.powerdevil
 - kdePackages.print-manager
@@ -364,12 +364,12 @@ nix-store -r \
 - libfoundry
 - linyaps
 - malcontent-ui
-- kdePackages.plasma-mobile
+- nordic
 - ostree
 - ostree-full
-- nordic
 - kdePackages.plasma-setup
 - pantheon.appcenter
+- kdePackages.plasma-mobile
 - pantheon.elementary-monitor
 - pantheon.elementary-onboarding
 - pantheon.sideload
@@ -377,17 +377,17 @@ nix-store -r \
 - pantheon.switchboard-plug-parental-controls
 - pantheon.switchboard-with-plugs
 - pantheon.wingpanel-applications-menu
+- ostree-rs-ext
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
 - pantheon.wingpanel-with-indicators
 - pantheon.elementary-greeter
-- plasma-panel-spacer-extended
-- plasma-panel-colorizer
 - rpm-ostree
-- superlight
 - utterly-nord-plasma
 - vala-language-server
 - vscode-extensions.prince781.vala
 - warehouse
-- ostree-rs-ext
+- superlight
 
 ---
 ### `aarch64-linux`
@@ -395,18 +395,17 @@ nix-store -r \
   :x: 22 packages failed to build:
 
 - budgie-desktop
-- budgie-desktop-with-plugins
+- budgie-analogue-clock-applet
 - budgie-gsettings-overrides
 - budgie-systemmonitor-applet
 - budgie-user-indicator-redux
-- budgie-analogue-clock-applet
-- eloquent
+- budgie-desktop-with-plugins
 - budgie-control-center
-- field-monitor
+- eloquent
 - fractal
+- field-monitor
 - kara
 - waytrogen
-- wemeet
 - xdg-desktop-portal
 - xdg-desktop-portal-gnome
 - xdg-desktop-portal-gtk
@@ -415,29 +414,30 @@ nix-store -r \
 - xdg-desktop-portal-shana
 - xdg-desktop-portal-termfilechooser
 - xdg-desktop-portal-xapp
+- wemeet
 - streamcontroller
 
   :white_check_mark: 54 packages built:
 
-- bootc
 - autenticacao-gov-pt-bin
+- bootc
 - bazaar
 - cosmic-store
+- debos
 - flatpak
 - gnome-builder
 - gnome-manuals
-- gnome-software
 - haskellPackages.gi-ostree
 - haskellPackages.ostree-pin
-- debos
+- gnome-software
 - flatpak-builder
-- kdePackages.discover
 - kdePackages.flatpak-kcm
 - kdePackages.bluedevil
 - kdePackages.kinfocenter
 - kdePackages.koi
 - kdePackages.plasma-bigscreen
 - kdePackages.plasma-browser-integration
+- kdePackages.discover
 - kdePackages.kdeplasma-addons
 - kdePackages.plasma-login-manager
 - kdePackages.plasma-pa
@@ -449,10 +449,10 @@ nix-store -r \
 - libfoundry
 - linyaps
 - malcontent-ui
-- kdePackages.plasma-mobile
+- nordic
 - ostree
 - ostree-full
-- nordic
+- kdePackages.plasma-mobile
 - pantheon.appcenter
 - kdePackages.plasma-setup
 - pantheon.elementary-monitor
@@ -460,16 +460,16 @@ nix-store -r \
 - pantheon.sideload
 - pantheon.switchboard-plug-applications
 - pantheon.switchboard-plug-parental-controls
+- ostree-rs-ext
 - pantheon.switchboard-with-plugs
 - pantheon.wingpanel-applications-menu
 - pantheon.wingpanel-with-indicators
 - pantheon.elementary-greeter
 - plasma-panel-spacer-extended
 - rpm-ostree
-- plasma-panel-colorizer
 - superlight
 - utterly-nord-plasma
 - vala-language-server
 - vscode-extensions.prince781.vala
 - warehouse
-- ostree-rs-ext
+- plasma-panel-colorizer
