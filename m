@@ -1,19 +1,27 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reuse: unbreak
-Date: Thu, 29 Oct 2026 23:58:27 +0000
-Message-ID: <580693.r5706491018@nixpkgs.nixlore.dev>
-In-Reply-To: <580693@nixpkgs.nixlore.dev>
-References: <580693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arctracker-link: init at 2.1.8
+Date: Fri, 30 Oct 2026 00:04:45 +0000
+Message-ID: <580698.c6511491204@nixpkgs.nixlore.dev>
+In-Reply-To: <580698@nixpkgs.nixlore.dev>
+References: <580698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580693#pullrequestreview-5706491018
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580698#issuecomment-6511491204
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Cursed, but it's cursed that it breaks for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: notklea <notklea@users.noreply.github.com>
+Command: `nixpkgs-review pr 580698`
+Commit: `2049d5210daa539880d9e3bcc74c278a91397153`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- arctracker-link
