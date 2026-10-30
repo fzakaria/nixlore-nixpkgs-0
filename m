@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.114.0 -> 1.126.0
-Date: Thu, 29 Oct 2026 20:29:23 +0000
-Message-ID: <580346.merged.1793305763@nixpkgs.nixlore.dev>
-In-Reply-To: <580346@nixpkgs.nixlore.dev>
-References: <580346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emplace: switch upstream to codeberg
+Date: Fri, 30 Oct 2026 02:43:21 +0000
+Message-ID: <580356.r5707491130@nixpkgs.nixlore.dev>
+In-Reply-To: <580356@nixpkgs.nixlore.dev>
+References: <580356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580346
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580356#pullrequestreview-5707491130
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31de8c9f2b355900a50c7d181efbe46c6b12994c.
+Approved.
+
+Took me a few moments to verify this, but `fosk` on Codeberg indeed seems to be the same user as `tversteeg` on Github. Otherwise I'd have suggested to use `fetchCrate` here.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
