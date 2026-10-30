@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espflash: 4.6.0 -> 4.7.0
-Date: Fri, 30 Oct 2026 14:38:15 +0000
-Message-ID: <580990.merged.1793371095@nixpkgs.nixlore.dev>
-In-Reply-To: <580990@nixpkgs.nixlore.dev>
-References: <580990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvbi: 0.2.45 -> 0.2.46
+Date: Fri, 30 Oct 2026 14:39:34 +0000
+Message-ID: <580997.r5713894434@nixpkgs.nixlore.dev>
+In-Reply-To: <580997@nixpkgs.nixlore.dev>
+References: <580997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580990
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580997#pullrequestreview-5713894434
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 805c4f5ad5c2da13d9edf19e26125655fc5ef746.
+The PR's base branch is set to `master`, but this PR causes 9282 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
