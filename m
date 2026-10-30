@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 7.2.0 -> 7.3.0
-Date: Fri, 30 Oct 2026 21:07:51 +0000
-Message-ID: <578192.c6533485011@nixpkgs.nixlore.dev>
-In-Reply-To: <578192@nixpkgs.nixlore.dev>
-References: <578192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.93.0 -> 0.99.1
+Date: Fri, 30 Oct 2026 22:14:06 +0000
+Message-ID: <578411.c6534619551@nixpkgs.nixlore.dev>
+In-Reply-To: <578411@nixpkgs.nixlore.dev>
+References: <578411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578192#issuecomment-6533485011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578411#issuecomment-6534619551
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3462
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578411`
+Commit: `c6b92bc079a076fcb81882bc5c3b819a4d87ae8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
