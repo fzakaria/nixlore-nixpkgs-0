@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-migrate: init at 1.0.7; stalwart-migrate-enterprise: init at 1.0.7
-Date: Fri, 30 Oct 2026 01:21:24 +0000
-Message-ID: <579319.rc4419570080@nixpkgs.nixlore.dev>
-In-Reply-To: <579319.patch.beb1444b3714@nixpkgs.nixlore.dev>
-References: <579319@nixpkgs.nixlore.dev> <579319.patch.beb1444b3714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reuse: fix build
+Date: Fri, 30 Oct 2026 02:17:16 +0000
+Message-ID: <579232.rc4419840336@nixpkgs.nixlore.dev>
+In-Reply-To: <579232.rc4416052607@nixpkgs.nixlore.dev>
+References: <579232@nixpkgs.nixlore.dev> <579232.rc4416052607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579319#discussion_r4419570080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579232#discussion_r4419840336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-migrate/package.nix b/pkgs/by-name/st/stalwart-migrate/package.nix
-> @@ -0,0 +1,128 @@
+> diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
+> @@ -40,9 +41,14 @@ buildPythonPackage (finalAttrs: {
 > [...]
-> +    oss = stalwart-migrate.override {
-> +      withEnterprise = false;
-> +    };
-> +    fdb = stalwart-migrate.override {
-> +      withFoundationDb = true;
-> +      withEnterprise = true;
-> +    };
-> +    tests = {
+> -    "man"
+> +    # "man"
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace docs/conf.py \
+> +      --replace-fail '("https://docs.python.org/3", None)' "(\"https://docs.python.org/3\", \"$(ls ${python.doc}/share/doc/python*/html/objects.inv)\")"
+> +  '';
 
-How longs do the tests take?
+That should at least be an extra commit
