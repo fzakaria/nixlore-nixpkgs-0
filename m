@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffyml: 1.8.2 -> 1.8.3
-Date: Fri, 30 Oct 2026 03:03:23 +0000
-Message-ID: <580789.patch.4c1b90e19b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <580789@nixpkgs.nixlore.dev>
-References: <580789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus: 7.5.1 -> 7.6.0
+Date: Fri, 30 Oct 2026 03:03:45 +0000
+Message-ID: <580773.c6513920402@nixpkgs.nixlore.dev>
+In-Reply-To: <580773@nixpkgs.nixlore.dev>
+References: <580773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580789/commits/4c1b90e19b8a59ced56ad224348c22d88b3b164b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580773#issuecomment-6513920402
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diffyml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/di/diffyml/package.nix b/pkgs/by-name/di/diffyml/package.nix
-index c9a6b1ff4246..87ff039c5f80 100644
---- a/pkgs/by-name/di/diffyml/package.nix
-+++ b/pkgs/by-name/di/diffyml/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "diffyml";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
-     owner = "szhekpisov";
-     repo = "diffyml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ddPpq615/oRE//6CJ1C4UcXgWnfbeEd6aJcEDiPpvoU=";
-+    hash = "sha256-sIZujFk6SH+4e5iBmQkEy8gmaN9LCSU6mnrkB6FHqYo=";
-   };
- 
-   vendorHash = "sha256-vjGhS7nhjXlms1ZsRG6Qy/7ategUIgwiBwk943cz9Lk=";
+Opened https://github.com/lxc/incus/issues/4297 and disabled the test. Proceeding due to security taking precedent.
