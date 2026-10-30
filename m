@@ -1,80 +1,49 @@
-From: "lukts30" <llukas21307@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libguestfs: restore FUSE support with fuse3
-Date: Fri, 30 Oct 2026 16:01:33 +0000
-Message-ID: <581034.patch.4c26999878a0@nixpkgs.nixlore.dev>
-In-Reply-To: <581034@nixpkgs.nixlore.dev>
-References: <581034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] jellyfin-mpv-shim: 3.1.0 -> 3.3.0, python3Packages.python-mpv-jsonipc: 1.4.0 -> 1.5.0
+Date: Fri, 30 Oct 2026 16:03:53 +0000
+Message-ID: <581026.c6527308411@nixpkgs.nixlore.dev>
+In-Reply-To: <581026@nixpkgs.nixlore.dev>
+References: <581026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581034/commits/4c26999878a06099293273462bb711a145269a87
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026#issuecomment-6527308411
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the Debian 1:1.56.2-5 FUSE 3 compatibility patch and depend on fuse3 to restore guestmount and local filesystem mounting after FUSE 2 support was removed.
+## :x: `nixpkgs-review` result
 
-Use fusermount3 for guestunmount.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-openSUSE also carries a different downstream patch for FUSE 3 support.
+Command: `nixpkgs-review pr 581026`
+Commit: [`fb0fe86bf1096b737acefabc161697d26bf9baab`](https://github.com/NixOS/nixpkgs/commit/fb0fe86bf1096b737acefabc161697d26bf9baab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb0fe86bf1096b737acefabc161697d26bf9baab..pull/581026/head))
+Merge: [`050f9d41e757a16a423556cacd715b90f6822029`](https://github.com/NixOS/nixpkgs/commit/050f9d41e757a16a423556cacd715b90f6822029)
 
-Upstream issue: https://github.com/libguestfs/libguestfs/issues/227
+Triggered by @connor-grady (50903811)
+Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/41084432059/attempts/1
 
-Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/li/libguestfs/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
-index 01c0607c2b61..b2cf12097e50 100644
---- a/pkgs/by-name/li/libguestfs/package.nix
-+++ b/pkgs/by-name/li/libguestfs/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   pkg-config,
-   autoreconfHook,
-   makeWrapper,
-@@ -20,6 +21,7 @@
-   libcap_ng,
-   libconfig,
-   systemdLibs,
-+  fuse3,
-   yajl,
-   libvirt,
-   hivex,
-@@ -88,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libcap_ng
-     libconfig
-     systemdLibs
-+    fuse3
-     yajl
-     libvirt
-     gmp
-@@ -110,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
-   prePatch = ''
-     patchShebangs .
-   '';
-+
-+  postPatch = ''
-+    # Use the FUSE 3 unmount helper instead of relying on FUSE 2 being installed.
-+    substituteInPlace fuse/guestunmount.c --replace-fail fusermount fusermount3
-+  '';
-+
-   configureFlags = [
-     "--enable-daemon"
-     "--enable-install-daemon"
-@@ -124,6 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals (!javaSupport) [ "--without-java" ];
- 
-   patches = [
-+    (fetchpatch {
-+      name = "libguestfs-fuse3.patch";
-+      url = "https://salsa.debian.org/libvirt-team/libguestfs/-/raw/debian/1%251.56.2-5/debian/patches/Add-FUSE-3-support.patch";
-+      hash = "sha256-kbOG80ewMgB03KmUxqBKZ0Ekz292zYD5qsa5n2ZuocE=";
-+    })
-     ./libguestfs-syms.patch
-     # Fixes PERL Sys-Guestfs build failure
-     ./Revert-perl-Pass-CFLAGS-through-extra_linker_flags.patch
+- python313Packages.python-mpv-jsonipc
+- python314Packages.python-mpv-jsonipc
+- plex-mpv-shim
+- jellyfin-mpv-shim
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.python-mpv-jsonipc
+- python314Packages.python-mpv-jsonipc
+- plex-mpv-shim
+- jellyfin-mpv-shim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- python313Packages.python-mpv-jsonipc
+- python314Packages.python-mpv-jsonipc
