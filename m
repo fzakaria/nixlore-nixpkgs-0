@@ -1,66 +1,72 @@
 From: "Thibaut Smith" <thibaut.smith@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fluxcd: 2.9.6 -> 2.10.0
-Date: Fri, 30 Oct 2026 18:44:00 +0000
-Message-ID: <581077.patch.7260c5339c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fluxcd: switch from rec to finalAttrs
+Date: Fri, 30 Oct 2026 18:44:01 +0000
+Message-ID: <581077.patch.4e8b5657873e@nixpkgs.nixlore.dev>
 In-Reply-To: <581077@nixpkgs.nixlore.dev>
 References: <581077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077/commits/7260c5339c05c4a9b77a4a21a815b41ce0760b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077/commits/4e8b5657873e1b01a2fbc34ea1a1243bc733fb9e
 X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fluxcd/flux2/compare/v2.9.6..v2.10.0
-Release: https://github.com/fluxcd/flux2/releases/tag/v2.10.0
 ---
- pkgs/by-name/fl/fluxcd/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/fl/fluxcd/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
-index d83c5b260abe..74b4058f47b9 100644
+index 74b4058f47b9..cebceb806e8c 100644
 --- a/pkgs/by-name/fl/fluxcd/package.nix
 +++ b/pkgs/by-name/fl/fluxcd/package.nix
-@@ -1,5 +1,6 @@
- {
--  buildGoModule,
-+  # Version 1.27 override necessary because it is not yet the default.
-+  buildGo127Module,
-   fetchFromGitHub,
-   fetchzip,
-   installShellFiles,
-@@ -9,10 +10,10 @@
- }:
- 
- let
--  version = "2.9.6";
--  srcHash = "sha256-McTgHU54fp1UDOE+VBJdX87ZaxYXP7uISD/fhz7AhCw=";
--  vendorHash = "sha256-riIU2ZsUgoNKtDQrzns+T9STZbq89GuOvBh0GG7o1KU=";
--  manifestsHash = "sha256-S67U39zCqSokMgsG2yUsQUCrqp9Pmd3kdVeEmRcp0E0=";
-+  version = "2.10.0";
-+  srcHash = "sha256-BE8uDHDMaOOEFOb6UEIH8L5uzVKn/Eybf2fynLkD2Pc=";
-+  vendorHash = "sha256-l/4P92/8tpBuQodAw6aHpGpm1sm/t0a605CUyVRdxKY=";
-+  manifestsHash = "sha256-61BEm2D20+Ssczu72Wle80+5ZitHqRBnQshS8Ia+7Bg=";
- 
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
-@@ -21,7 +22,7 @@ let
+@@ -22,14 +22,14 @@ let
    };
  in
  
--buildGoModule rec {
-+buildGo127Module rec {
+-buildGo127Module rec {
++buildGo127Module (finalAttrs: {
    pname = "fluxcd";
    inherit vendorHash version;
  
-@@ -55,6 +56,9 @@ buildGoModule rec {
-   #   panic: mkdir /homeless-shelter: permission denied
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+   src = fetchFromGitHub {
+     owner = "fluxcd";
+     repo = "flux2";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = srcHash;
+   };
  
-+  # TestPluginSearch and TestPluginSearchErrors start a local HTTP server for the tests.
-+  __darwinAllowLocalNetworking = true;
-+
+@@ -45,7 +45,7 @@ buildGo127Module rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.VERSION=${version}"
++    "-X main.VERSION=${finalAttrs.version}"
+   ];
+ 
+   subPackages = [ "cmd/flux" ];
+@@ -61,7 +61,7 @@ buildGo127Module rec {
+ 
    doInstallCheck = true;
    installCheckPhase = ''
-     $out/bin/flux --version | grep ${version} > /dev/null
+-    $out/bin/flux --version | grep ${version} > /dev/null
++    $out/bin/flux --version | grep ${finalAttrs.version} > /dev/null
+   '';
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -74,7 +74,7 @@ buildGo127Module rec {
+   passthru.updateScript = ./update.sh;
+ 
+   meta = {
+-    changelog = "https://github.com/fluxcd/flux2/releases/tag/v${version}";
++    changelog = "https://github.com/fluxcd/flux2/releases/tag/v${finalAttrs.version}";
+     description = "Open and extensible continuous delivery solution for Kubernetes";
+     downloadPage = "https://github.com/fluxcd/flux2/";
+     longDescription = ''
+@@ -93,4 +93,4 @@ buildGo127Module rec {
+     ];
+     mainProgram = "flux";
+   };
+-}
++})
