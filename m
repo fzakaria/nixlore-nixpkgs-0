@@ -1,47 +1,31 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-fritz-exporter: fix port option name
-Date: Fri, 30 Oct 2026 17:58:43 +0000
-Message-ID: <581062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-fritz-exporter: fix port option name
+Date: Fri, 30 Oct 2026 17:58:44 +0000
+Message-ID: <581062.patch.6d9cada90ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <581062@nixpkgs.nixlore.dev>
+References: <581062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581062/commits/6d9cada90ea77677efb9f55a04d2f48e651e837e
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581062
-base-commit: 5b8ba1ff18a30b37255842ae56664a0d4f1e7c22
+ .../modules/services/monitoring/prometheus/exporters/fritz.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix b/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix
+index 386a89a0ba2e..b87fdd0487b5 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix
+@@ -22,7 +22,7 @@ in
+ 
+         options = {
+           # Pull existing port option into config file.
+-          port = mkOption {
++          exporter_port = mkOption {
+             type = types.port;
+             default = cfg.port;
+             internal = true;
