@@ -1,36 +1,29 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Fri, 30 Oct 2026 12:06:45 +0000
-Message-ID: <570230.rc4423421690@nixpkgs.nixlore.dev>
-In-Reply-To: <570230.rc4404189923@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev> <570230.rc4404189923@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 12:12:37 +0000
+Message-ID: <570230.rc4423469027@nixpkgs.nixlore.dev>
+In-Reply-To: <570230.rc4404179968@nixpkgs.nixlore.dev>
+References: <570230@nixpkgs.nixlore.dev> <570230.rc4404179968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#discussion_r4423421690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#discussion_r4423469027
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix b/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
-> @@ -0,0 +1,135 @@
+> diff --git a/pkgs/by-name/op/openvino-intel-npu-compiler/update.py b/pkgs/by-name/op/openvino-intel-npu-compiler/update.py
+> @@ -0,0 +1,127 @@
 > [...]
-> +    export NPU_PLUGIN_HOME=$PWD
-> +    export CONFIG=Release
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    "--preset"
-> +    "cid-linux"
-> +    # The preset builds in ${sourceDir}/build_$env{CONFIG}; build in $PWD instead.
+> +    )
+> +    text = replace_field(text, "  src = fetchFromGitHub {", "tag", tag)
+> +    text = replace_field(text, "  src = fetchFromGitHub {", "hash", src["hash"])
+> +    text = replace_field(text, "  openvinoSrc = fetchFromGitHub {", "rev", openvino_rev)
+> +    text = replace_field(
+> +        text, "  openvinoSrc = fetchFromGitHub {", "hash", openvino["hash"]
+> +    )
+> +    package.write_text(text)
 
-The hook does create `build/`, but `--preset` overrides it with the preset's `binaryDir` (`${sourceDir}/build_$env{CONFIG}`), so configure ends up in `openvino/build_Release` while the build phase still runs ninja in `build/`. Without `-B .`:
+Switched to nix-update + `update-source-version`. 
 
-```
--- Build files have been written to: /build/source/openvino/build_Release
-Running phase: buildPhase
-build flags: -j24 openvino_intel_npu_compiler openvino_intel_npu_compiler_loader openvino_intel_npu_vm_runtime
-ninja: error: loading 'build.ninja': No such file or directory
-```
-
-I've reworded the comment above `-B` to say this.
+nix-update can't do it alone: `--version-regex` joins capture groups with `.`, so it can't turn the tag into `2026.38-rc1`, and the openvino rev has to be read from `validation/openvino_config.json` in the new source. `update.sh` now computes the version and passes it via `--version`, then runs `update-source-version --source-key=openvinoSrc --rev=…` for the second source (same approach as `anytype`).
