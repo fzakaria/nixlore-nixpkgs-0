@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-speed-cli: 1.0.10 -> 1.0.11
-Date: Fri, 30 Oct 2026 13:00:14 +0000
-Message-ID: <580919.c6523434322@nixpkgs.nixlore.dev>
-In-Reply-To: <580919@nixpkgs.nixlore.dev>
-References: <580919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: herdr-desktop at 0.1.9
+Date: Fri, 30 Oct 2026 13:01:55 +0000
+Message-ID: <580925.r5712619350@nixpkgs.nixlore.dev>
+In-Reply-To: <580925@nixpkgs.nixlore.dev>
+References: <580925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580919#issuecomment-6523434322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580925#pullrequestreview-5712619350
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KristijanZic wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
+LGTM as far as I can tell. https://github.com/NixOS/nixpkgs/pull/580925#pullrequestreview-5712146922 Once you decide, I'll follow up.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+For committers: please decide whether to ship the license files (`share/licenses`) before merging.
+
+Reviewed-by: recutita <recutita@users.noreply.github.com>
