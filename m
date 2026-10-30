@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 1.5.0 -> 1.5.1
-Date: Fri, 30 Oct 2026 14:25:12 +0000
-Message-ID: <580975.merged.1793370312@nixpkgs.nixlore.dev>
-In-Reply-To: <580975@nixpkgs.nixlore.dev>
-References: <580975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3-unstable-2026-09-08 -> 0.4.0-devel3-unstable-2026-10-27
+Date: Fri, 30 Oct 2026 14:25:17 +0000
+Message-ID: <580988.c6525139944@nixpkgs.nixlore.dev>
+In-Reply-To: <580988@nixpkgs.nixlore.dev>
+References: <580988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580988#issuecomment-6525139944
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7582ea6b2b1f2ff83a728f80843a1f1e78742ee.
+@matthiasbeyer Can you stop the merge bot?
