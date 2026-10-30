@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-26.05] element-{desktop,web-unwrapped}: 1.12.30 -> 1.12.33, use electron 44, element-call: 0.20.3 -> 0.28.0
-Date: Fri, 30 Oct 2026 17:14:07 +0000
-Message-ID: <580679.c6528789292@nixpkgs.nixlore.dev>
-In-Reply-To: <580679@nixpkgs.nixlore.dev>
-References: <580679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepfilternet: use forced system jemalloc
+Date: Fri, 30 Oct 2026 17:19:48 +0000
+Message-ID: <580691.merged.1793380788@nixpkgs.nixlore.dev>
+In-Reply-To: <580691@nixpkgs.nixlore.dev>
+References: <580691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679#issuecomment-6528789292
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580691
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. Let's merge then.
+Merged into master as 39e1731dcac1f235c7aec665556d4ace5a1fa7fd.
