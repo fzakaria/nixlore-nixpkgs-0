@@ -1,49 +1,43 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/reframe: fix eval error in option definition
-Date: Fri, 30 Oct 2026 01:10:54 +0000
-Message-ID: <580760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotools: 0.44.0 -> 0.52.0
+Date: Fri, 30 Oct 2026 01:10:55 +0000
+Message-ID: <580759.patch.394f4563c2eb@nixpkgs.nixlore.dev>
+In-Reply-To: <580759@nixpkgs.nixlore.dev>
+References: <580759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580760
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580759/commits/394f4563c2eb10550efa5737987386d68456d0d9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes the eval error seen in https://github.com/NixOS/nixpkgs/pull/521128#issuecomment-6511674916
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580760
-base-commit: f6d42feff498502671b1558924d9850fdf32eaf4
+ pkgs/by-name/go/gotools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotools/package.nix b/pkgs/by-name/go/gotools/package.nix
+index 416f1b7e5a99..9c5eda9c1132 100644
+--- a/pkgs/by-name/go/gotools/package.nix
++++ b/pkgs/by-name/go/gotools/package.nix
+@@ -9,17 +9,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gotools";
+-  version = "0.44.0";
++  version = "0.52.0";
+ 
+   # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is too basic to browse
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F9DyZAZdrKCrCIB6FZP0KrOwPNRLk0ZQoNMHGMHd0UY=";
++    hash = "sha256-invRApL81q9uIUCbBUhWGyS+14OKK6HZYdONzhHGKP4=";
+   };
+ 
+-  vendorHash = "sha256-HpWkPsRJ0vCqJi9LoZcVbzeoPQ2B9ftZwuS1r47W7Sc=";
++  vendorHash = "sha256-+1/eKOwN4yUvLCgGRJbW6MTleIEodfcIoEHCBRHd2MQ=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
