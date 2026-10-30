@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-mongodb: 0.5.0 -> 0.5.1
-Date: Fri, 30 Oct 2026 07:38:40 +0000
-Message-ID: <580028.c6517525694@nixpkgs.nixlore.dev>
-In-Reply-To: <580028@nixpkgs.nixlore.dev>
-References: <580028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysunspec2: 1.3.6 -> 1.3.7
+Date: Fri, 30 Oct 2026 07:42:57 +0000
+Message-ID: <580012.c6517587629@nixpkgs.nixlore.dev>
+In-Reply-To: <580012@nixpkgs.nixlore.dev>
+References: <580012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580028#issuecomment-6517525694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580012#issuecomment-6517587629
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580028`
-Commit: [`a7c9f0b5654f5d69850180d6853573f3036232f0`](https://github.com/NixOS/nixpkgs/commit/a7c9f0b5654f5d69850180d6853573f3036232f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7c9f0b5654f5d69850180d6853573f3036232f0..pull/580028/head))
-Merge: [`8941649592ede67ce49bdecab5da467a793c83f0`](https://github.com/NixOS/nixpkgs/commit/8941649592ede67ce49bdecab5da467a793c83f0)
+Command: `nixpkgs-review pr 580012`
+Commit: [`7311bedbf43ef8dbcb798ab4e1828e90f5aa3ce1`](https://github.com/NixOS/nixpkgs/commit/7311bedbf43ef8dbcb798ab4e1828e90f5aa3ce1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7311bedbf43ef8dbcb798ab4e1828e90f5aa3ce1..pull/580012/head))
+Merge: [`e1767c4b9d4b6a480bc1ffd38bc7c47b90ac9a0f`](https://github.com/NixOS/nixpkgs/commit/e1767c4b9d4b6a480bc1ffd38bc7c47b90ac9a0f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41020323637/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41020613026/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xpbmdiixbgxmr1s0kxfg3dd92iydka2l-python3.14-langgraph-checkpoint-mongodb-0.5.1 \
-  /nix/store/lrg2c1rl1vx96ahrdhgzvd6kah2kj3lj-python3.13-langgraph-checkpoint-mongodb-0.5.1-dist \
-  /nix/store/bb9180gm4as5nimr19mn2wv2dqcaqvq4-python3.13-langgraph-checkpoint-mongodb-0.5.1 \
-  /nix/store/chgfjkhff1abk9p34krn1gjqclqyipmh-python3.14-langgraph-checkpoint-mongodb-0.5.1-dist
+  /nix/store/l88s8xd4c7fdsg7ifw73hg10h77srzrp-python3.13-pysunspec2-1.3.7-dist \
+  /nix/store/nrlm9jc3l8zp7958jnk508qiz67vv4a7-python3.14-pysunspec2-1.3.7-dist \
+  /nix/store/s4dndx6qlk7cmlxz26r7aryrq4f496xk-python3.13-pysunspec2-1.3.7 \
+  /nix/store/6gqlw55x045yzk5rbd5j7m01y0kmrnbx-python3.14-pysunspec2-1.3.7
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jfrr78xbp2x70a57n3n7pmamd68k7rgn-python3.13-langgraph-checkpoint-mongodb-0.5.1-dist \
-  /nix/store/i6d55010z42gi9cpvam6q2iy6mzzkhx6-python3.13-langgraph-checkpoint-mongodb-0.5.1 \
-  /nix/store/c0c3h4figy5dy0qyz2ph2p4gma613qsc-python3.14-langgraph-checkpoint-mongodb-0.5.1-dist \
-  /nix/store/lr7n66111ffych2xwcjbbaa7gv7ckc1z-python3.14-langgraph-checkpoint-mongodb-0.5.1
+  /nix/store/z96xm7iqvyhpp6bylngxpqavw8cwyixj-python3.14-pysunspec2-1.3.7-dist \
+  /nix/store/c1d86ir8q2n90l3g06bk57hvcap3kv35-python3.13-pysunspec2-1.3.7 \
+  /nix/store/i2cldsjkdz3b1a0fbzkj76j2fb1m7zf7-python3.14-pysunspec2-1.3.7 \
+  /nix/store/cc4pgfdkx21ysnr1n8nvxvcczkqp6jpq-python3.13-pysunspec2-1.3.7-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/91wijxjqr9x9bw0500y2hdxlyc69hpwv-python3.14-langgraph-checkpoint-mongodb-0.5.1 \
-  /nix/store/1f1irr39cy6jcvk5mdm7s452b463by3m-python3.13-langgraph-checkpoint-mongodb-0.5.1 \
-  /nix/store/jmzpdx0f2w4nv8sk3fxgsbz1sqql3bld-python3.14-langgraph-checkpoint-mongodb-0.5.1-dist \
-  /nix/store/1skzh53m3w8dmklprl274j5zf01mcl32-python3.13-langgraph-checkpoint-mongodb-0.5.1-dist
+  /nix/store/k4dnr5l950cr41xkf1w64vilxkcgpvkp-python3.13-pysunspec2-1.3.7 \
+  /nix/store/dz2s2mmhb7flvg4jipvdi95s2ws8f822-python3.14-pysunspec2-1.3.7-dist \
+  /nix/store/8v3qkgm38759drj5py7426l0zv8w5jrk-python3.13-pysunspec2-1.3.7-dist \
+  /nix/store/d5snr6nnywkf32nmjbla3nh4irls246l-python3.14-pysunspec2-1.3.7
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.pysunspec2
+- python313Packages.pysunspec2
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.pysunspec2
+- python313Packages.pysunspec2
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb
+- python313Packages.pysunspec2
+- python314Packages.pysunspec2
