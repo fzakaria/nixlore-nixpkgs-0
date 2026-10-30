@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] oath-toolkit: 2.6.14 -> 2.6.15
-Date: Fri, 30 Oct 2026 17:18:02 +0000
-Message-ID: <581057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oath-toolkit: 2.6.14 -> 2.6.15
+Date: Fri, 30 Oct 2026 17:18:03 +0000
+Message-ID: <581057.patch.59eb1257224f@nixpkgs.nixlore.dev>
+In-Reply-To: <581057@nixpkgs.nixlore.dev>
+References: <581057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581057/commits/59eb1257224f68153980f4afcae268cbe393e14d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578693.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0c91618981360bcd2b5da263965b600b057bd87b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581057
-base-commit: f7e078209a295f0919713c326260f706d527697f
+ pkgs/by-name/oa/oath-toolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/oa/oath-toolkit/package.nix b/pkgs/by-name/oa/oath-toolkit/package.nix
+index 464eec895a8f..e684993ce0ce 100644
+--- a/pkgs/by-name/oa/oath-toolkit/package.nix
++++ b/pkgs/by-name/oa/oath-toolkit/package.nix
+@@ -14,11 +14,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "oath-toolkit";
+-  version = "2.6.14";
++  version = "2.6.15";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/oath-toolkit/oath-toolkit-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ix2jZXWfEkm+V6gq7G4Qf3tX3HfYE/ltwKr4FiTyiXE=";
++    hash = "sha256-itJKqf8TwO3z78JXPZDoXPi1zn6CwIBCV0wVkfnZHqo=";
+   };
+ 
+   buildInputs = [ securityDependency ];
