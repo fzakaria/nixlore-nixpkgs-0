@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/tests/incus: re-enable user feature test
-Date: Fri, 30 Oct 2026 15:41:35 +0000
-Message-ID: <581023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/incus: re-enable user feature test
+Date: Fri, 30 Oct 2026 15:41:36 +0000
+Message-ID: <581023.patch.f3197c560a49@nixpkgs.nixlore.dev>
+In-Reply-To: <581023@nixpkgs.nixlore.dev>
+References: <581023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581023/commits/f3197c560a49bcb06e5f30ccf63b920dc09651e3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581001.
+Fixes: https://github.com/lxc/incus/issues/4297
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Sourced From: https://github.com/lxc/incus/pull/4302
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+This reverts commit 51a0478c4ce54936db1ceeb6b63db7633fc38e4c.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0f5b6b81c0ebe85f85664de76682f04d924e0198)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581023
-base-commit: 2f3e25034e0500fa0c56ab4d665677de0277586b
+ nixos/tests/incus/default.nix     |  3 +--
+ pkgs/by-name/in/incus/package.nix | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/incus/default.nix b/nixos/tests/incus/default.nix
+index c6600ca8e761..af33c6c78316 100644
+--- a/nixos/tests/incus/default.nix
++++ b/nixos/tests/incus/default.nix
+@@ -23,8 +23,7 @@ in
+   all = incusRunTest {
+     name = "all";
+     appArmor = true;
+-    # https://github.com/lxc/incus/issues/4297
+-    # feature.user = true;
++    feature.user = true;
+ 
+     instances = {
+       c1 = {
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 9a4fba5ce577..b6915564ee97 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -2,6 +2,18 @@ import ./generic.nix {
+   hash = "sha256-JO6qZvsy3EcMYVXF3SjQljOSAEG1RlQTK+eiQIT9c1s=";
+   version = "7.6.0";
+   vendorHash = "sha256-3T3NXH3GVfn1K6dfObOji4GCkcYzio8yRfdV5nyOAtE=";
++  patches = fetchpatch: [
++    # client: Only probe Unix sockets when several exist
++    (fetchpatch {
++      url = "https://github.com/lxc/incus/commit/d34562e45efe62c8c31523f7c82a508d13f68219.patch";
++      hash = "sha256-HrnNuMb9vw5Na97UiZZujdHekTkUOsKnowiHyMBqp5Q=";
++    })
++    # incus-user: Serialize user setup across connections
++    (fetchpatch {
++      url = "https://github.com/lxc/incus/commit/ef9a103401c19d26a3def929c310eadfa376bfea.patch";
++      hash = "sha256-cTsf+FvG1inYfZDIZAfP61K1YJ3gmUZj5yfkyxL7D54=";
++    })
++  ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
+   ];
