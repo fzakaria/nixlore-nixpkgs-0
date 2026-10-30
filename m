@@ -1,48 +1,76 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] python3Packages.tempest: 46.3.0 -> 47.0.0
-Date: Fri, 30 Oct 2026 11:21:38 +0000
-Message-ID: <580938.patch.0ba83f3f5795@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] liberasurecode: 1.6.5 -> 1.8.0
+Date: Fri, 30 Oct 2026 11:21:39 +0000
+Message-ID: <580938.patch.009f687478b9@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/0ba83f3f5795b2d4fdc89a310b8ba01207d6f3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/009f687478b957bd217a6f849cf5017f9cd9aed0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/openstack/liberasurecode/compare/1.6.5...1.8.0
 ---
- pkgs/development/python-modules/tempest/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/liberasurecode/package.nix | 30 +++++++++++++++-------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index b2ecf782f0c7..66ad3d26cb17 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -33,14 +33,14 @@
+diff --git a/pkgs/by-name/li/liberasurecode/package.nix b/pkgs/by-name/li/liberasurecode/package.nix
+index b908d68498d0..20d90cecd028 100644
+--- a/pkgs/by-name/li/liberasurecode/package.nix
++++ b/pkgs/by-name/li/liberasurecode/package.nix
+@@ -11,7 +11,10 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "tempest";
--  version = "46.3.0";
-+  version = "47.0.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "liberasurecode";
+-  version = "1.6.5";
++  version = "1.8.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
  
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -23,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "openstack";
-     repo = "tempest";
+     repo = "liberasurecode";
      tag = finalAttrs.version;
--    hash = "sha256-FwWMIfLjI7ZMb5/B9SXLNNv+XeGr7UTblpCybcRD7dk=";
-+    hash = "sha256-ovEVWiJs1tbdHv1y3l9lcHoPKBszpPfDtamz06RFfxY=";
+-    hash = "sha256-242p6lyLM+0UpuYvQqz87Z1S0oayxGXz7CZJW7fbgBk=";
++    hash = "sha256-y1xdirwu7vgIICnL30R3XJmCym4pjvVf0N9L4g6gyCg=";
    };
  
-   # Manually set version since pbr wants to get it from git (not in a tarball)
-@@ -110,6 +110,8 @@ buildPythonPackage (finalAttrs: {
-     "tempest.tests.common.test_concurrency.TestConcurrency.test_run_concurrent_tasks_with_exception"
-     "tempest.tests.lib.cli.test_execute.TestExecute.test_execute_with_prefix"
-     "tempest.tests.lib.common.test_rest_client.TestRestClientServiceToken.test_log_request_full_omits_service_token"
-+    # requires network access
-+    "tempest.tests.common.test_image.TestRandomDataServer.test_binds_non_loopback_host"
+   postPatch = ''
+@@ -47,15 +50,24 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-doxygen"
    ];
  
-   pythonImportsCheck = [
+-  postInstall = ''
+-    # remove useless man pages about directories
+-    rm doc/man/man*/_*
+-    # avoid installing doc/man/man3/noname
+-    installManPage doc/man/man*/*.*
++  # Required to link the test programs
++  dontDisableStatic = true;
+ 
+-    moveToOutput share/liberasurecode/ $doc
+-  '';
++  postInstall =
++    lib.optionalString (!stdenv.hostPlatform.isStatic) ''
++      rm $out/lib/*.a
++    ''
++    + ''
++      # remove useless man pages about directories
++      rm doc/man/man*/_*
++      # avoid installing doc/man/man3/noname
++      installManPage doc/man/man*/*.*
++
++      moveToOutput share/liberasurecode/ $doc
++    '';
+ 
++  # Backends are loaded with dlopen
++  doCheck = !stdenv.hostPlatform.isStatic;
+   checkTarget = "test";
+ 
+   passthru.tests.pkg-config = testers.hasPkgConfigModules {
