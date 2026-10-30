@@ -1,87 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nrf802154-sniffer: init at 0.8.0
-Date: Fri, 30 Oct 2026 08:12:20 +0000
-Message-ID: <580824.patch.7bcac5b8d7c0@nixpkgs.nixlore.dev>
-In-Reply-To: <580824@nixpkgs.nixlore.dev>
-References: <580824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atto: init at 1.22-unstable-2026-10-29
+Date: Fri, 30 Oct 2026 08:12:25 +0000
+Message-ID: <580825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580824/commits/7bcac5b8d7c061599b9ab78cff43491202421e9c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580825
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to enable NRF-based 802.15.4 sniffer
+This adds atto, the smallest functional Emacs in less than 2000 lines of C, that has been recently added to NetBSD: https://man.netbsd.org/atto.1
 
-https://github.com/nordicsemi/nRF-Sniffer-for-802.15.4
+For some coverage on the news aggregators see
+
+- https://news.ycombinator.com/item?id=50287599
+- https://lobste.rs/s/m6fw0x/netbsd_adds_new_emacs_like_text_editor
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../nrf802154-sniffer/default.nix             | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/nrf802154-sniffer/default.nix
-
-diff --git a/pkgs/development/python-modules/nrf802154-sniffer/default.nix b/pkgs/development/python-modules/nrf802154-sniffer/default.nix
-new file mode 100644
-index 000000000000..64c6996cce97
---- /dev/null
-+++ b/pkgs/development/python-modules/nrf802154-sniffer/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pyserial,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "nrf802154-sniffer";
-+  version = "0.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nordicsemi";
-+    repo = "nRF-Sniffer-for-802.15.4";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xzulfhbxQIreyo5rMtaapFTv/A0FWVXb+x1sjTO5lpo=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "name=DISTRIBUTION_NAME," "name=DISTRIBUTION_NAME, version='${finalAttrs.version}',"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pyserial ];
-+
-+  pythonImportsCheck = [ "nrf802154_sniffer" ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Module to enable NRF-based 802.15.4 sniffer";
-+    homepage = "https://github.com/nordicsemi/nRF-Sniffer-for-802.15.4";
-+    changelog = "https://github.com/nordicsemi/nRF-Sniffer-for-802.15.4/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dccbfc02f446..f8c48fdce8be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12340,6 +12340,8 @@ self: super: with self; {
- 
-   nrf-ota = callPackage ../development/python-modules/nrf-ota { };
- 
-+  nrf802154-sniffer = callPackage ../development/python-modules/nrf802154-sniffer { };
-+
-   nrgkick-api = callPackage ../development/python-modules/nrgkick-api { };
- 
-   nsapi = callPackage ../development/python-modules/nsapi { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/580825
+base-commit: e4d76593cafd3f6e6deec0a714b397093728470f
