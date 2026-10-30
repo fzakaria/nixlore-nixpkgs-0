@@ -1,17 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sail: unvendor system libs
-Date: Fri, 30 Oct 2026 06:20:59 +0000
-Message-ID: <571131.rc4420982354@nixpkgs.nixlore.dev>
-In-Reply-To: <571131.rc4420671159@nixpkgs.nixlore.dev>
-References: <571131@nixpkgs.nixlore.dev> <571131.rc4420671159@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 06:28:07 +0000
+Message-ID: <571131.r5708808475@nixpkgs.nixlore.dev>
+In-Reply-To: <571131@nixpkgs.nixlore.dev>
+References: <571131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571131#discussion_r4420982354
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571131#pullrequestreview-5708808475
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Ok I'm confused because the lock file does not have it, and it is not used in the final binary, but it is in the build log. I guess the linker removes it or something?
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
