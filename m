@@ -1,61 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pymc: 6.3.2 -> 6.4.0
-Date: Fri, 30 Oct 2026 10:09:47 +0000
-Message-ID: <580906.patch.ce209efa3e35@nixpkgs.nixlore.dev>
-In-Reply-To: <580906@nixpkgs.nixlore.dev>
-References: <580906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.32.0 -> 1.32.1
+Date: Fri, 30 Oct 2026 10:12:14 +0000
+Message-ID: <580907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580906/commits/ce209efa3e3546e1f799c988421ac02dc01b5b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580907
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/pymc/compare/v6.3.2...v6.4.0
 
-Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.4.0
+Diff: https://github.com/NVIDIA/cudnn-frontend/compare/v1.32.0...v1.32.1
+Changelog: https://github.com/NVIDIA/cudnn-frontend/releases/tag/v1.32.1
 
-Assisted-by: Claude Code (claude-opus-5-5)
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pymc/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index ca3806c81ea2..0b21014c2f33 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -9,6 +9,7 @@
- 
-   # dependencies
-   arviz,
-+  better-optimize,
-   cachetools,
-   cloudpickle,
-   matplotlib,
-@@ -23,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pymc";
--  version = "6.3.2";
-+  version = "6.4.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -31,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "pymc-devs";
-     repo = "pymc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0s0Yzp+f/Yij9LOzH2ZUoqoCiMFzm9cd8v0CfZc6uco=";
-+    hash = "sha256-81/9vKHsuK9MF2MquMxZZsHO7GKCIQpJwrPYyGz6ar0=";
-   };
- 
-   build-system = [
-@@ -44,6 +45,7 @@ buildPythonPackage (finalAttrs: {
-   ];
-   dependencies = [
-     arviz
-+    better-optimize
-     cachetools
-     cloudpickle
-     # `matplotlib` is an undeclared runtime dependency: the default (`progressbar = True`) sampling
+GitHub: https://github.com/NixOS/nixpkgs/pull/580907
+base-commit: edb3a30736f68e9ad5203efafa323ca02c0d0f68
