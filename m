@@ -1,70 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bump-my-version: 1.2.7 -> 1.6.7
-Date: Fri, 30 Oct 2026 21:35:26 +0000
-Message-ID: <581147.patch.d16cb85c8d99@nixpkgs.nixlore.dev>
-In-Reply-To: <581147@nixpkgs.nixlore.dev>
-References: <581147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cantools: 41.4.3 -> 45.1.2
+Date: Fri, 30 Oct 2026 21:35:41 +0000
+Message-ID: <581148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581147/commits/d16cb85c8d99ebf0b0a8662f719e0a68336373c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581148
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/callowayproject/bump-my-version/releases/tag/1.6.7
----
- .../python-modules/bump-my-version/default.nix      | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Changelog: https://github.com/cantools/cantools/releases/tag/45.1.2
 
-diff --git a/pkgs/development/python-modules/bump-my-version/default.nix b/pkgs/development/python-modules/bump-my-version/default.nix
-index 1a9e82417e41..41ef110098c3 100644
---- a/pkgs/development/python-modules/bump-my-version/default.nix
-+++ b/pkgs/development/python-modules/bump-my-version/default.nix
-@@ -9,7 +9,7 @@
- 
-   # dependencies
-   click,
--  httpx,
-+  httpx2,
-   pydantic,
-   pydantic-settings,
-   questionary,
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "bump-my-version";
--  version = "1.2.7";
-+  version = "1.6.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "callowayproject";
-     repo = "bump-my-version";
-     tag = version;
--    hash = "sha256-fqbh1Ul1TzB2/HkTTlGFoUO6/hLNLNykcXjNb6I+Kpc=";
-+    hash = "sha256-yg4LrqyTos7xJFu29m9E3BGx21kMFsviZD9L2uQWxXI=";
-   };
- 
-   build-system = [
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     click
--    httpx
-+    httpx2
-     pydantic
-     pydantic-settings
-     questionary
-@@ -80,6 +80,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "bumpversion" ];
- 
-+  disabledTests = [
-+    # Tests want  echo
-+    "test_no_shell_expansion_of_args"
-+  ];
-+
-   meta = {
-     description = "Small command line tool to update version";
-     longDescription = ''
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581148
+base-commit: 3734c368e63f288c9a6da30da1a8e98b538a8ec6
