@@ -1,49 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] jellyfin-mpv-shim: 3.1.0 -> 3.3.0, python3Packages.python-mpv-jsonipc: 1.4.0 -> 1.5.0
-Date: Fri, 30 Oct 2026 16:03:53 +0000
-Message-ID: <581026.c6527308411@nixpkgs.nixlore.dev>
-In-Reply-To: <581026@nixpkgs.nixlore.dev>
-References: <581026@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] lidarr: 3.1.0.4875 -> 3.1.6.5079, clean up, add connor-grady as maintainer
+Date: Fri, 30 Oct 2026 16:12:16 +0000
+Message-ID: <581035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026#issuecomment-6527308411
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581035
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+[changelog](https://github.com/Lidarr/Lidarr/compare/v3.1.0.4875...v3.1.6.5079)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- unvendors `fpcalc` and `sqlite`
+- adds `package_info`
+- builds frontend as `passthru.frontend` and uses `nix-update-script`
+- runs `Lidarr.Update.Test` and fixes darwin sandbox tests
+- tests `/ping` and `/api/v1/system/status` in the nixos test
 
-Command: `nixpkgs-review pr 581026`
-Commit: [`fb0fe86bf1096b737acefabc161697d26bf9baab`](https://github.com/NixOS/nixpkgs/commit/fb0fe86bf1096b737acefabc161697d26bf9baab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb0fe86bf1096b737acefabc161697d26bf9baab..pull/581026/head))
-Merge: [`050f9d41e757a16a423556cacd715b90f6822029`](https://github.com/NixOS/nixpkgs/commit/050f9d41e757a16a423556cacd715b90f6822029)
+## Things done
 
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/41084432059/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.python-mpv-jsonipc
-- python314Packages.python-mpv-jsonipc
-- plex-mpv-shim
-- jellyfin-mpv-shim
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.python-mpv-jsonipc
-- python314Packages.python-mpv-jsonipc
-- plex-mpv-shim
-- jellyfin-mpv-shim
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- python313Packages.python-mpv-jsonipc
-- python314Packages.python-mpv-jsonipc
+GitHub: https://github.com/NixOS/nixpkgs/pull/581035
+base-commit: b284e3d04f5633aa86a373e63ce5b6ae37b739d0
