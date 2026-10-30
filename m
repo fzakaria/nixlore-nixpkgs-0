@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Thu, 29 Oct 2026 18:08:34 +0000
-Message-ID: <562905.c6504614032@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomodernforms: 0.2.0 -> 0.3.1
+Date: Fri, 30 Oct 2026 05:42:38 +0000
+Message-ID: <562833.c6515905079@nixpkgs.nixlore.dev>
+In-Reply-To: <562833@nixpkgs.nixlore.dev>
+References: <562833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6504614032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562833#issuecomment-6515905079
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into [`staging-next`](https://github.com/NixOS/nixpkgs/tree/staging-next) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/40927898688).
+#571402
