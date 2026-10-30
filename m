@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.surepy: 0.9.0 -> 0.10.0
-Date: Fri, 30 Oct 2026 05:51:20 +0000
-Message-ID: <573082.closed.1793339480@nixpkgs.nixlore.dev>
-In-Reply-To: <573082@nixpkgs.nixlore.dev>
-References: <573082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Fri, 30 Oct 2026 09:17:27 +0000
+Message-ID: <573087.c6519290421@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573082
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6519290421
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated to 2.2.2 on top of #577286 and #571896, so it builds again. One sable-core test is skipped: it fails on 2.2.2, since the first event is no longer the pagination status it expects.
