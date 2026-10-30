@@ -1,36 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iamb: install bundled themes
-Date: Fri, 30 Oct 2026 09:33:44 +0000
-Message-ID: <578820.rc4422248717@nixpkgs.nixlore.dev>
-In-Reply-To: <578820.patch.b35c4db5c483@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev> <578820.patch.b35c4db5c483@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 09:34:08 +0000
+Message-ID: <578820.r5710440384@nixpkgs.nixlore.dev>
+In-Reply-To: <578820@nixpkgs.nixlore.dev>
+References: <578820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#discussion_r4422248717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#pullrequestreview-5710440384
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
-> @@ -24,13 +25,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->      install -D $src/docs/iamb.metainfo.xml $out/share/appdata/chat.iamb.iamb.appdata.xml
->      install -D $src/iamb.desktop -t $out/share/applications
-> +    install -Dm644 $src/themes/*.toml -t $out/share/iamb/themes
-> +
-> +    # iamb finds its themes only in $XDG_DATA_DIRS/iamb/themes, and neither nix-shell,
-> +    # macOS nor NixOS profiles (share/iamb is not in pathsToLink) put them there
-> +    wrapProgram $out/bin/iamb --suffix XDG_DATA_DIRS : $out/share
->    '';
-
-```suggestion
-    install -Dm644 $src/themes/*.toml -t $out/share/iamb/themes
-  ''
-  # iamb finds its themes only in $XDG_DATA_DIRS/iamb/themes, and neither nix-shell,
-  # macOS nor NixOS profiles (share/iamb is not in pathsToLink) put them there
-  + ''
-    wrapProgram $out/bin/iamb --suffix XDG_DATA_DIRS : $out/share
- '';
-```
-nit
+I think it's fine, but I'm not 100% sure. Maybe @SuperSandro2000 will have a more informed opinion.
