@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace-bridge: 1.7.0 -> 1.8.2
-Date: Fri, 30 Oct 2026 12:20:27 +0000
-Message-ID: <578790.c6522705344@nixpkgs.nixlore.dev>
-In-Reply-To: <578790@nixpkgs.nixlore.dev>
-References: <578790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.molecule: 26.8.0 -> 26.11.1
+Date: Fri, 30 Oct 2026 21:12:14 +0000
+Message-ID: <551871.c6533561433@nixpkgs.nixlore.dev>
+In-Reply-To: <551871@nixpkgs.nixlore.dev>
+References: <551871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578790#issuecomment-6522705344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551871#issuecomment-6533561433
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 578790`
-Commit: [`e5dc7b29463d91a3a6441160a0d892c73199eb41`](https://github.com/NixOS/nixpkgs/commit/e5dc7b29463d91a3a6441160a0d892c73199eb41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5dc7b29463d91a3a6441160a0d892c73199eb41..pull/578790/head))
-Merge: [`7dc5e2164e2e6edcbf07e820a53f6620f20a41a8`](https://github.com/NixOS/nixpkgs/commit/7dc5e2164e2e6edcbf07e820a53f6620f20a41a8)
+Command: `nixpkgs-review pr 551871`
+Commit: [`aa7c800eb2d4766bfc9f988960d0debbf45d66d5`](https://github.com/NixOS/nixpkgs/commit/aa7c800eb2d4766bfc9f988960d0debbf45d66d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa7c800eb2d4766bfc9f988960d0debbf45d66d5..pull/551871/head))
+Merge: [`3466008cfc261fcba8722e99f0d313503ca3a49f`](https://github.com/NixOS/nixpkgs/commit/3466008cfc261fcba8722e99f0d313503ca3a49f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41053081712/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41128275996/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cydgbz3yrhibap44wfrd0zdir1xlmlmc-carapace-bridge-1.8.0
+  /nix/store/bs7jjpx61xrzflwpm8hsf0yzlyz59if1-python3.14-molecule-26.10.0-dist \
+  /nix/store/sf7lg3vlm5i14gllb0v2q19nwps3qj0h-python3.14-molecule-26.10.0-dist \
+  /nix/store/z8s3xmldava34ihmcajxil7fygjg0f0s-python3.14-molecule-26.10.0 \
+  /nix/store/ydbz8m5ikfp5dycb9cq90y2lk97fh5p1-python3.14-molecule-26.10.0 \
+  /nix/store/m0ddha13i1i8djlfw0l5g58miy73nynq-python3.13-molecule-26.10.0-dist \
+  /nix/store/6wgjxj8ahcyjsq7kijsgvpd0k6d4if5c-python3.13-molecule-26.10.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +47,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hnk1pdqbncw29k8wz4mk7s10y4jqxmz8-carapace-bridge-1.8.0
+  /nix/store/zh399g42i42534aj2mwbvnb418zp8072-python3.13-molecule-26.10.0-dist \
+  /nix/store/i06341314s3xrhgndxr53ascvp8ybd9h-python3.14-molecule-26.10.0 \
+  /nix/store/i7xmy3pn9mbpzkmcaxxfangmk1lld5gx-python3.14-molecule-26.10.0-dist \
+  /nix/store/0sqygx3h6rpaqxmwa3zr4ql4a8bni11q-python3.13-molecule-26.10.0 \
+  /nix/store/2vp85kqniawgfa0qmx8f5s7g147fmj95-python3.14-molecule-26.10.0 \
+  /nix/store/ww0kdz70x9bhbsmlzyy5nl7a968vm0l6-python3.14-molecule-26.10.0-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +62,36 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/sfsh8vhs0j6dycmahwkpvkd2gacbg88b-carapace-bridge-1.8.0
+  /nix/store/1nzxx04r0hmny3ilxwp6ckpdd56l7h0p-python3.14-molecule-26.10.0 \
+  /nix/store/pcb771z9c6xgmdaac0yi6b23ihcm2vss-python3.14-molecule-26.10.0-dist \
+  /nix/store/w1pr1642zrj8bsra7y6ix09isp91vxzw-python3.14-molecule-26.10.0-dist \
+  /nix/store/sjz858mn4x7ffwf9qvf2vvm4gfisrvbj-python3.13-molecule-26.10.0-dist \
+  /nix/store/lg381f3rxzpa4kx8fhm8h0s3793m5pnh-python3.14-molecule-26.10.0 \
+  /nix/store/rn92iqbx0mh1lgkp9nc3avr6h3ibwp6l-python3.13-molecule-26.10.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- carapace-bridge
+- python314Packages.molecule
+- molecule
+- python313Packages.molecule
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- carapace-bridge
+- molecule
+- python314Packages.molecule
+- python313Packages.molecule
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- carapace-bridge
+- molecule
+- python313Packages.molecule
+- python314Packages.molecule
