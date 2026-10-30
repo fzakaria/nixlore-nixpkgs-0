@@ -1,30 +1,47 @@
-From: "Masum Reza" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyperledger-fabric: add johnrtitor as maintainer
-Date: Fri, 30 Oct 2026 18:58:09 +0000
-Message-ID: <581081.patch.2a7d620ccdda@nixpkgs.nixlore.dev>
-In-Reply-To: <581081@nixpkgs.nixlore.dev>
-References: <581081@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] cups-idprt-*: use fetchzip and update script; cups-idprt-update-script: init; cups-idprt-tspl: 1.4.7 -> 1.4.9; cups-idprt-barcode: 1.2.1 -> 1.2.21
+Date: Fri, 30 Oct 2026 19:07:31 +0000
+Message-ID: <581082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581081/commits/2a7d620ccdda5385297e4fd629368fcf4e62b109
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581082
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyperledger-fabric/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/hy/hyperledger-fabric/package.nix b/pkgs/by-name/hy/hyperledger-fabric/package.nix
-index aa2c0f84a253..00e729cbf6ce 100644
---- a/pkgs/by-name/hy/hyperledger-fabric/package.nix
-+++ b/pkgs/by-name/hy/hyperledger-fabric/package.nix
-@@ -53,6 +53,6 @@ buildGoModule (finalAttrs: {
-     '';
-     homepage = "https://wiki.hyperledger.org/display/fabric";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.johnrtitor ];
-   };
- })
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581082
+base-commit: 36369d1715438546e7a02726702afb1f05624b3f
