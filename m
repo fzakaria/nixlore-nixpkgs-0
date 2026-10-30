@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chat-linux: 5.39.28-1 -> 5.39.29-2
-Date: Fri, 30 Oct 2026 10:17:24 +0000
-Message-ID: <580887.c6520321051@nixpkgs.nixlore.dev>
-In-Reply-To: <580887@nixpkgs.nixlore.dev>
-References: <580887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-mqtt-discoverable: 0.25.2 -> 0.26.1
+Date: Fri, 30 Oct 2026 10:18:54 +0000
+Message-ID: <580876.c6520346730@nixpkgs.nixlore.dev>
+In-Reply-To: <580876@nixpkgs.nixlore.dev>
+References: <580876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580887#issuecomment-6520321051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580876#issuecomment-6520346730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cterence wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: cterence is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: cterence is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 580876`
+Commit: `e49dcb4f7a9d5671d578e0d6e582bc92cf04471a`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- ha-mqtt-discoverable-cli
+- python313Packages.ha-mqtt-discoverable
+- python314Packages.ha-mqtt-discoverable
