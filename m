@@ -1,56 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunspellDictsChromium: 145.0.7632.45 -> 156.0.8078.84, fix typo in en_GB alias, add pt_PT and pt_BR dictionaries
-Date: Fri, 30 Oct 2026 01:32:13 +0000
-Message-ID: <580768.c6512723391@nixpkgs.nixlore.dev>
-In-Reply-To: <580768@nixpkgs.nixlore.dev>
-References: <580768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] whisparr_2: 2.0.0.2151 -> 2.2.0-develop.404, build from source
+Date: Fri, 30 Oct 2026 01:32:24 +0000
+Message-ID: <580770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580768#issuecomment-6512723391
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580770
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bumps the `whisparr_2` version and builds it from source. Tracks the develop channel because the latest stable release `v2.2.0-release.231` still targets .NET 6, which is EOL and marked insecure. `nixosTests.whisparr_2` also now performs a version check.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 580768`
-Commit: [`6edc3281075ea4ee0354ffebb6d85986914ae14c`](https://github.com/NixOS/nixpkgs/commit/6edc3281075ea4ee0354ffebb6d85986914ae14c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6edc3281075ea4ee0354ffebb6d85986914ae14c..pull/580768/head))
-Merge: [`106bbb9d72fc5163ec6cf0620cbe410f5dea4f48`](https://github.com/NixOS/nixpkgs/commit/106bbb9d72fc5163ec6cf0620cbe410f5dea4f48)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/40985847811/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.en_GB (hunspellDictsChromium.en-gb)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
-- zapzap
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.en_GB (hunspellDictsChromium.en-gb)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
-- zapzap
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-gb (hunspellDictsChromium.en_GB)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
+GitHub: https://github.com/NixOS/nixpkgs/pull/580770
+base-commit: 1e8d9abcdcfa3e99630590209920653cc165a5dc
