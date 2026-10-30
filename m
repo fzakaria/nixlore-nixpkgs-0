@@ -1,53 +1,61 @@
-From: "AlJohri" <AlJohri@users.noreply.github.com>
+From: "Al Johri" <al.johri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pscale: 0.293.0 -> 0.348.0
-Date: Fri, 30 Oct 2026 18:42:44 +0000
-Message-ID: <581076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pscale: 0.293.0 -> 0.348.0
+Date: Fri, 30 Oct 2026 18:42:45 +0000
+Message-ID: <581076.patch.fe703eacfda5@nixpkgs.nixlore.dev>
+In-Reply-To: <581076@nixpkgs.nixlore.dev>
+References: <581076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581076/commits/fe703eacfda5d9665c03bd51cca0ae5828f0826a
 X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `importcmd` tests added since 0.293.0 need a writable `HOME`, so `preCheck` sets a temporary one.
+The importcmd tests added since 0.293.0 create a state directory under
+$HOME, which is not writable in the sandbox. Give the check phase a
+temporary HOME.
 
 Changelog: https://github.com/planetscale/cli/releases/tag/v0.348.0
 
-Commit and description written with Claude Code (claude-opus-5-5), reviewed by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581076
-base-commit: c8abc1b1bfd69bcfe40f74358ac4e81fdb01834b
+ pkgs/by-name/ps/pscale/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
+index ada4f79bc2ce..60598e1890b7 100644
+--- a/pkgs/by-name/ps/pscale/package.nix
++++ b/pkgs/by-name/ps/pscale/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pscale";
+-  version = "0.293.0";
++  version = "0.348.0";
+ 
+   src = fetchFromGitHub {
+     owner = "planetscale";
+     repo = "cli";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-eROK3Bqp72rhUTUUZZlIUbMLTNmjEUXw2TBSsNVLONQ=";
++    sha256 = "sha256-HNkw13EFAU7R9wXlGZKo3wt5Gpdy8QwwqqVpu1R2az8=";
+   };
+ 
+-  vendorHash = "sha256-IkqXij3i3nUCHfu36yS7e4+5PM6ZHmPuYbgVo7Uv0X8=";
++  vendorHash = "sha256-OWL5fC8Lb5cieig/DMNhOZjyGYibeSqgMaLp9VjRfNU=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,6 +31,11 @@ buildGoModule (finalAttrs: {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  # The importcmd tests write a state directory under $HOME.
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd pscale \
+       --bash <($out/bin/pscale completion bash) \
