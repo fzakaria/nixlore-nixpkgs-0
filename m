@@ -1,56 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zulu{8,11,17,21,25,27}: update, add updateScript
-Date: Fri, 30 Oct 2026 19:27:59 +0000
-Message-ID: <581020.c6531731230@nixpkgs.nixlore.dev>
-In-Reply-To: <581020@nixpkgs.nixlore.dev>
-References: <581020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio-server: 3.9.1 -> 3.11.0
+Date: Fri, 30 Oct 2026 19:31:30 +0000
+Message-ID: <581018.r5717705340@nixpkgs.nixlore.dev>
+In-Reply-To: <581018@nixpkgs.nixlore.dev>
+References: <581018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581020#issuecomment-6531731230
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581018#pullrequestreview-5717705340
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- [x] Verified hashes match
+- [x] Builds
+- [x] Tests pass
+- [x] Runs after build
 
-Command: `nixpkgs-review pr 581020 --checkout commit`
-Commit: [`36e510c57be369f90ffe61ce1cbb41f7fc7cf019`](https://github.com/NixOS/nixpkgs/commit/36e510c57be369f90ffe61ce1cbb41f7fc7cf019) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36e510c57be369f90ffe61ce1cbb41f7fc7cf019..pull/581020/head))
-Merge: [`699f44c81e002f23d68bf8144ffee134f7b6aac5`](https://github.com/NixOS/nixpkgs/commit/699f44c81e002f23d68bf8144ffee134f7b6aac5)
+> [!NOTE]
+> After this staging cycle this package will likely fail to build as Rust packages will be forced to pull several native dependencies from Nixpkgs rather than their vendored sources. Eyeballing it, my guess is zstd, sqlite, and aws-lc will block the build, then there are others that we do not have infra for blocking yet but should be added if used: bzip2, libz, deflate, and liblzma. You can just add all to the buildInputs and then check with ldd after the fact to see what is needed (unless it statically links, which some do).
 
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/41115003797/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 12 packages built:
-
-- bisq1
-- cryptomator-cli
-- cryptomator
-- sparrow
-- zulu (zulu21)
-- zulu11
-- zulu17
-- zulu25
-- zulu27
-- zulu8
-- bisq2
-- gradle-dependency-tree-diff
-
----
-### `aarch64-linux`
-:white_check_mark: 10 packages built:
-
-- cryptomator-cli
-- gradle-dependency-tree-diff
-- zulu (zulu21)
-- zulu11
-- zulu17
-- zulu25
-- zulu27
-- zulu8
-- sparrow
-- bisq2
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
