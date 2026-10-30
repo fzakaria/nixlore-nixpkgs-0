@@ -1,75 +1,67 @@
 From: "Priyanshu Tripathi" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pyflyby: modernise
-Date: Fri, 30 Oct 2026 19:10:59 +0000
-Message-ID: <581086.patch.3da96a4f7ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pyflyby: 1.9.11 -> 1.11.3
+Date: Fri, 30 Oct 2026 19:11:00 +0000
+Message-ID: <581086.patch.8577850caa87@nixpkgs.nixlore.dev>
 In-Reply-To: <581086@nixpkgs.nixlore.dev>
 References: <581086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581086/commits/3da96a4f7ea63c1bc2d4c12105b44b077d72494c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581086/commits/8577850caa871dbf4afb10b3e51d8f06d34c15bd
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyflyby/package.nix | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ pkgs/by-name/py/pyflyby/package.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/py/pyflyby/package.nix b/pkgs/by-name/py/pyflyby/package.nix
-index 366ca2316fcb..ddf9cd72107a 100644
+index ddf9cd72107a..a1879cf6eafd 100644
 --- a/pkgs/by-name/py/pyflyby/package.nix
 +++ b/pkgs/by-name/py/pyflyby/package.nix
-@@ -1,34 +1,33 @@
- {
--  lib,
--  python3,
-+  python3Packages,
+@@ -2,11 +2,12 @@
+   python3Packages,
    fetchFromGitHub,
-+  lib,
+   lib,
++  pkg-config,
  }:
--let
--  version = "1.9.11";
--in
--python3.pkgs.buildPythonApplication rec {
--  inherit version;
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyflyby";
-+  version = "1.9.11";
-   pyproject = true;
-+  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pyflyby";
+-  version = "1.9.11";
++  version = "1.11.3";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -14,20 +15,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "deshaw";
      repo = "pyflyby";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-BBFLkojG0MeJ8Bj8cc10x/rUITqb4/UbLB+FQIVpYrw=";
+     tag = finalAttrs.version;
+-    hash = "sha256-BBFLkojG0MeJ8Bj8cc10x/rUITqb4/UbLB+FQIVpYrw=";
++    hash = "sha256-Jv3QVLJV7Uio674DRcB1sbDHsUy0y/MG7dd+L1gmFSc=";
    };
  
--  build-system = with python3.pkgs; [
-+  build-system = with python3Packages; [
-     setuptools
-     wheel
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   build-system = with python3Packages; [
+-    setuptools
+-    wheel
++    meson-python
++    pybind11
++    setuptools-scm
    ];
  
--  dependencies = with python3.pkgs; [
+   dependencies = with python3Packages; [
+     black
+-    ipython
+-    isort
 -    six
 -    toml
--    isort
-+  dependencies = with python3Packages; [
-     black
-     ipython
-+    isort
-+    six
-+    toml
++    prompt-toolkit
++    platformdirs
    ];
  
    pythonImportsCheck = [ "pyflyby" ];
-@@ -40,4 +39,4 @@ python3.pkgs.buildPythonApplication rec {
-     maintainers = with lib.maintainers; [ jfvillablanca ];
-     mainProgram = "py";
-   };
--}
-+})
