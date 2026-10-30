@@ -1,44 +1,50 @@
-From: "Andrea Ciceri" <andrea@ciceri.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/amuled: set amuleapi admin password via stdin
-Date: Fri, 30 Oct 2026 21:07:57 +0000
-Message-ID: <581135.patch.e36917d77281@nixpkgs.nixlore.dev>
-In-Reply-To: <581135@nixpkgs.nixlore.dev>
-References: <581135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] geteduroam: 0.15 -> 0.16
+Date: Fri, 30 Oct 2026 21:08:54 +0000
+Message-ID: <581136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581135/commits/e36917d77281800b97a9fb2ece0bfc87da67a165
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581136
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/amuled.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+- **geteduroam: 0.15 -> 0.16**
+- **geteduroam-cli: 0.15 -> 0.16**
 
-diff --git a/nixos/modules/services/networking/amuled.nix b/nixos/modules/services/networking/amuled.nix
-index 36ee8180b418..c1e078bbe495 100644
---- a/nixos/modules/services/networking/amuled.nix
-+++ b/nixos/modules/services/networking/amuled.nix
-@@ -210,8 +210,7 @@ in
-       default = null;
-       description = ''
-         File containing the admin password for amuleapi (REST API and Web UI).
--        It is set with `amuleapi --set-admin-pass` before amuled starts,
--        so it is briefly visible in the process list.
-+        It is set with `amuleapi --set-admin-pass-stdin` before amuled starts.
-       '';
-     };
- 
-@@ -324,10 +323,9 @@ in
-             "${toString cfg.settings.ExternalConnect.ECPort}"
-         ''
-         + optionalString (!isNull cfg.AmuleApiAdminPasswordFile) ''
--          AMULE_API_PASSWORD=$(cat -- ${lib.escapeShellArg cfg.AmuleApiAdminPasswordFile})
-           ${getExe cfg.amuleApiPackage} \
-             --config-dir=${lib.escapeShellArg cfg.dataDir} --no-log-file \
--            --set-admin-pass="$AMULE_API_PASSWORD"
-+            --set-admin-pass-stdin < ${lib.escapeShellArg cfg.AmuleApiAdminPasswordFile}
-         ''
-       );
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581136
+base-commit: e792d6e213d4ed9342d9ab6b4c6d24dbe7194c2b
