@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noxdir: 1.2.2 -> 1.2.3
-Date: Fri, 30 Oct 2026 11:36:31 +0000
-Message-ID: <579051.c6521685066@nixpkgs.nixlore.dev>
-In-Reply-To: <579051@nixpkgs.nixlore.dev>
-References: <579051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udns: 0.6 -> 0.7
+Date: Fri, 30 Oct 2026 11:37:30 +0000
+Message-ID: <579044.c6521702128@nixpkgs.nixlore.dev>
+In-Reply-To: <579044@nixpkgs.nixlore.dev>
+References: <579044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579051#issuecomment-6521685066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579044#issuecomment-6521702128
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 579051`
-Commit: [`23214352654705d321fe84dc8907469a63d577a7`](https://github.com/NixOS/nixpkgs/commit/23214352654705d321fe84dc8907469a63d577a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23214352654705d321fe84dc8907469a63d577a7..pull/579051/head))
-Merge: [`5192dc297e3779a660c61cb3e5e5b4247c291c0b`](https://github.com/NixOS/nixpkgs/commit/5192dc297e3779a660c61cb3e5e5b4247c291c0b)
+Command: `nixpkgs-review pr 579044`
+Commit: [`ee8655a258ca0ab4ab0c301453381e62d364e20f`](https://github.com/NixOS/nixpkgs/commit/ee8655a258ca0ab4ab0c301453381e62d364e20f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee8655a258ca0ab4ab0c301453381e62d364e20f..pull/579044/head))
+Merge: [`6f952344c11fd84110b5f7b6ca364142928e3dbd`](https://github.com/NixOS/nixpkgs/commit/6f952344c11fd84110b5f7b6ca364142928e3dbd)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41046622982/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41047161750/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,9 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/pk90c0lfb929prqzp983r992mygv152b-noxdir-1.2.3
+  /nix/store/ip3phi5xcx4xv64a9cb1mqx3d18m2a5b-sniproxy-0.7.0 \
+  /nix/store/aiza7p14zinz6n70pyy6wbh79ijhyl5c-biboumi-9.0-unstable-2025-10-27 \
+  /nix/store/1qq5ra7gf22zzp48ml4dgzd7hyc4sg9a-udns-0.7
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +44,9 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/q4p88caxdnn1j9xm1z266n334j4wv6r7-noxdir-1.2.3
+  /nix/store/8ji1b2pw90wd2qvnvrh7p71ln0jlccbm-biboumi-9.0-unstable-2025-10-27 \
+  /nix/store/9gbv1046b364i0y9iy8vw9hyw8x3ry84-sniproxy-0.7.0 \
+  /nix/store/11mlm7h09sfz5rr2sn5z4lxc8vsg54dd-udns-0.7
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +56,29 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n3j38jh3nvm8n1ayscjjbxciv7iwjdfx-noxdir-1.2.3
+  /nix/store/k6dfljgzrf1d34di1bdcisi4kmlcq96j-udns-0.7
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- noxdir
+- udns
+- sniproxy
+- biboumi
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- noxdir
+- udns
+- sniproxy
+- biboumi
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- noxdir
+- udns
