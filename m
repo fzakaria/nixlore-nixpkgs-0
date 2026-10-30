@@ -1,45 +1,49 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/whisparr: check the whisparr_2 version
-Date: Fri, 30 Oct 2026 01:32:27 +0000
-Message-ID: <580770.patch.dd8800f5bd15@nixpkgs.nixlore.dev>
-In-Reply-To: <580770@nixpkgs.nixlore.dev>
-References: <580770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oci-seccomp-bpf-hook: enable structuredAttrs
+Date: Fri, 30 Oct 2026 01:40:56 +0000
+Message-ID: <580771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580770/commits/dd8800f5bd150dc0e5fac1a98e089f8d75f473e8
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580771
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/whisparr.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+differs in go build id only
 
-diff --git a/nixos/tests/whisparr.nix b/nixos/tests/whisparr.nix
-index 8a25d57862cb..99927f5827be 100644
---- a/nixos/tests/whisparr.nix
-+++ b/nixos/tests/whisparr.nix
-@@ -36,9 +36,20 @@ in
-           ping = json.loads(machine.succeed("curl --fail http://localhost:${toString cfg.settings.server.port}/ping"))
-           assert ping["status"] == "OK", ping
-     ''
--    + lib.optionalString (!isV2) ''
-+    + (
-+      if isV2 then
-+        ''
-+          initialize = json.loads(machine.succeed("curl --fail http://localhost:${toString cfg.settings.server.port}/initialize.json"))
-+          api_key = initialize["apiKey"]
-+        ''
-+      else
-+        ''
-+          api_key = "${cfg.settings.auth.apikey}"
-+        ''
-+    )
-+    + ''
-       with subtest("system status reports the packaged version"):
--          status = json.loads(machine.succeed("curl --fail --header 'X-Api-Key: ${cfg.settings.auth.apikey}' http://localhost:${toString cfg.settings.server.port}/api/v3/system/status"))
-+          status = json.loads(machine.succeed(f"curl --fail --header 'X-Api-Key: {api_key}' http://localhost:${toString cfg.settings.server.port}/api/v3/system/status"))
-           assert status["version"] == "${cfg.package.versionForDotnet}", status
-     '';
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580771
+base-commit: d66a886bedab4858179def8a6ea8208411a2fdd7
