@@ -1,67 +1,60 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open62541: 1.4.20 -> 1.4.22, modernize
-Date: Fri, 30 Oct 2026 22:44:23 +0000
-Message-ID: <581170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open62541: 1.4.20 -> 1.4.22, modernize
+Date: Fri, 30 Oct 2026 22:44:24 +0000
+Message-ID: <581170.patch.382c51f2088b@nixpkgs.nixlore.dev>
+In-Reply-To: <581170@nixpkgs.nixlore.dev>
+References: <581170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581170/commits/382c51f2088bc8ce4562f9b664ed39febcb124ac
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/open62541/open62541/releases/tag/v1.4.21
-* https://github.com/open62541/open62541/releases/tag/v1.4.22
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/open62541/open62541/releases/tag/v1.4.21
+https://github.com/open62541/open62541/releases/tag/v1.4.22
 ---
+ pkgs/by-name/op/open62541/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `382c51f2088bc8ce4562f9b664ed39febcb124ac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- open62541
-- open62541pp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/581170
-base-commit: 325b8295fb5b941841f1a05d601c7b69104dcbae
+diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
+index cb93a55a8484..5ab2f58faebc 100644
+--- a/pkgs/by-name/op/open62541/package.nix
++++ b/pkgs/by-name/op/open62541/package.nix
+@@ -33,16 +33,19 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open62541";
+-  version = "1.4.20";
++  version = "1.4.22";
+ 
+   src = fetchFromGitHub {
+     owner = "open62541";
+     repo = "open62541";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-61NhpyI03gtNh0U/RbZvm9jYA79b20+2NLt1E9oU4fc=";
++    hash = "sha256-iOrLLCWpXbUfixxAPMm+J3Nu5Crgy4XAB27Izkhj+tI=";
+     fetchSubmodules = true;
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   cmakeFlags = [
+     (lib.cmakeFeature "OPEN62541_VERSION" finalAttrs.src.rev)
+     (lib.cmakeFeature "UA_NAMESPACE_ZERO" "FULL")
+@@ -150,7 +153,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v(1[.]4[.][0-9]+)$"
++    ];
++  };
+ 
+   passthru.tests =
+     let
