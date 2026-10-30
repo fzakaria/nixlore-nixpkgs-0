@@ -1,10 +1,12 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/forgejo: wait for SSH user manager shutdown
-Date: Fri, 30 Oct 2026 20:41:43 +0000
-Message-ID: <581130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/forgejo: wait for SSH user manager shutdown
+Date: Fri, 30 Oct 2026 20:41:44 +0000
+Message-ID: <581130.patch.6a78c048194a@nixpkgs.nixlore.dev>
+In-Reply-To: <581130@nixpkgs.nixlore.dev>
+References: <581130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581130/commits/6a78c048194ac31a5abe01a9849fc61a9ef44e0f
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +16,25 @@ The SSH pushes leave a transient forgejo user manager running until the logout d
 
 Wait for the user runtime directory to disappear before activating the runner specialisation, so activation cannot race with logout teardown.
 
+Validated forgejo-runner.tests.latest and forgejo-runner.tests.lts on aarch64-linux and x86_64-linux, and treefmt on the changed file.
+
 Assisted-By: GitHub Copilot:gpt-6.1-sol
-
-Fix for the issue @adamcstephens and I both have had as recently noted in https://github.com/NixOS/nixpkgs/pull/581088
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+Copilot-Session: 4f0bfb33-8717-4210-9528-8718f79f132d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581130
-base-commit: 43e02651c2eebe73662cb69cc2ecd65d7c1c44a5
+ nixos/tests/forgejo.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index 7c39fac06e47..5c7462f548ea 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -281,6 +281,8 @@ let
+               server.succeed(f"echo {runner_registration.get("token")} > /forgejo-runner_token")
+               server.succeed(f"echo {runner_registration.get("uuid")} > /forgejo-runner_uuid")
+ 
++              # Wait for SSH logout to finish stopping the user manager before activation.
++              server.wait_until_succeeds("test ! -d /run/user/$(id -u forgejo)")
+               server.succeed("${serverSystem}/specialisation/forgejo-runner/bin/switch-to-configuration test")
+               server.wait_for_unit("forgejo-runner-test.service")
+               server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'declared successfully'")
