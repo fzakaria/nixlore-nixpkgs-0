@@ -1,40 +1,40 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] python3Packages.python-neutronclient: 11.8.0 -> 14.0.0
-Date: Fri, 30 Oct 2026 11:21:31 +0000
-Message-ID: <580938.patch.8c3ad0fcb1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] python3Packages.python-novaclient: 18.12.0 -> 18.13.1
+Date: Fri, 30 Oct 2026 11:21:32 +0000
+Message-ID: <580938.patch.9226e2abfbde@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/8c3ad0fcb1b5b388454ed735604ea94dacf39d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/9226e2abfbde789d087bf93c94ea01a99f67e02c
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/python-neutronclient/compare/11.8.0...14.0.0
+Diff: https://github.com/openstack/python-novaclient/compare/18.12.0...18.13.1
 ---
- .../python-modules/python-neutronclient/default.nix           | 4 ++--
+ pkgs/development/python-modules/python-novaclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
-index 0af9ff9cc5d7..b59fa34d7445 100644
---- a/pkgs/development/python-modules/python-neutronclient/default.nix
-+++ b/pkgs/development/python-modules/python-neutronclient/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
+index 8ccc43b6825f..cc50c2f56bf8 100644
+--- a/pkgs/development/python-modules/python-novaclient/default.nix
++++ b/pkgs/development/python-modules/python-novaclient/default.nix
+@@ -35,14 +35,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-neutronclient";
--  version = "11.8.0";
-+  version = "14.0.0";
+   pname = "python-novaclient";
+-  version = "18.12.0";
++  version = "18.13.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "python-neutronclient";
+     repo = "python-novaclient";
      tag = finalAttrs.version;
--    hash = "sha256-wf+ZTLaBEzQPRVQOZ6JaqH88ymgGIgtRKKdJi2UvKdM=";
-+    hash = "sha256-b2bw+O28bM761LAhlRjqDUj9bebrkLCyHFdumOMG0qE=";
+-    hash = "sha256-ZVJXGGceY7tnD/rkMkZjn5zifATeLYRGEVI2iLKERJ8=";
++    hash = "sha256-ZrhXLiQTd+rMTHlbqdCOtALSRq2nnpYJmGd6zb5pKNY=";
    };
  
-   # Manually set version since pbr wants to get it from git (not in a tarball)
+   patches = [
