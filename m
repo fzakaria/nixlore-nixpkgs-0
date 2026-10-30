@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-10-16 -> 0-unstable-2026-10-27
-Date: Thu, 29 Oct 2026 21:48:14 +0000
-Message-ID: <580414.merged.1793310494@nixpkgs.nixlore.dev>
-In-Reply-To: <580414@nixpkgs.nixlore.dev>
-References: <580414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkProtonBinDerivation: init
+Date: Fri, 30 Oct 2026 00:36:18 +0000
+Message-ID: <580401.c6511958670@nixpkgs.nixlore.dev>
+In-Reply-To: <580401@nixpkgs.nixlore.dev>
+References: <580401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580401#issuecomment-6511958670
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b272c5d85291bf19f727cf61d519bff0be1825d.
+It may be out of scope/not something to have built into the helper, but a way to patch/replace files in the extracted tree could be useful, not sure how it would be done, given everything is symlinked currently.
