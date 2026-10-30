@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.19.2 -> 1.19.6
-Date: Fri, 30 Oct 2026 11:50:53 +0000
-Message-ID: <548135.c6521969362@nixpkgs.nixlore.dev>
-In-Reply-To: <548135@nixpkgs.nixlore.dev>
-References: <548135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-eventhub: 11.2.0 -> 12.0.0
+Date: Fri, 30 Oct 2026 19:11:11 +0000
+Message-ID: <548148.merged.1793387471@nixpkgs.nixlore.dev>
+In-Reply-To: <548148@nixpkgs.nixlore.dev>
+References: <548148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548135#issuecomment-6521969362
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548148
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dropped the fuse downgrade patch, as it was fixed (https://github.com/cryptomator/fuse-nio-adapter/issues/222) and it reached the main cryptomator project.
+Merged into master as cc04aa6f4e03be2ffb1849ef63bcc438ce2455bc.
