@@ -1,31 +1,15 @@
-From: "Dawoox" <git@dawoox.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update dawoox
-Date: Fri, 30 Oct 2026 08:48:06 +0000
-Message-ID: <580870.patch.d9050472e9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <580870@nixpkgs.nixlore.dev>
-References: <580870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.197 -> 3.1.198
+Date: Fri, 30 Oct 2026 08:48:55 +0000
+Message-ID: <580829.merged.1793350135@nixpkgs.nixlore.dev>
+In-Reply-To: <580829@nixpkgs.nixlore.dev>
+References: <580829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580870/commits/d9050472e9b25357916e2a249d47b026a0e94413
-X-GitHub-Login: Dawoox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580829
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6d26cf7b7477..784aff9011d2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6786,7 +6786,7 @@
-     name = "Dawid Sowa";
-   };
-   dawoox = {
--    email = "contact@antoinebellanger.fr";
-+    email = "me@dawoox.dev";
-     github = "Dawoox";
-     githubId = 48325941;
-     name = "Dawoox";
+Merged into master as ba566bcb90b948d4605a70518ffdb96ddbe00d27.
