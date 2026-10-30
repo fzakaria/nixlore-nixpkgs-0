@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: do not pull in python on Windows
-Date: Fri, 30 Oct 2026 16:45:03 +0000
-Message-ID: <580968.rc4426111799@nixpkgs.nixlore.dev>
-In-Reply-To: <580968.patch.59ae0951e158@nixpkgs.nixlore.dev>
-References: <580968@nixpkgs.nixlore.dev> <580968.patch.59ae0951e158@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 16:45:35 +0000
+Message-ID: <580968.rc4426116713@nixpkgs.nixlore.dev>
+In-Reply-To: <580968.rc4426111799@nixpkgs.nixlore.dev>
+References: <580968@nixpkgs.nixlore.dev> <580968.rc4426111799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580968#discussion_r4426111799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580968#discussion_r4426116713
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  havePython3 =
 > +    !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic) && !stdenv.hostPlatform.isWindows;
 
-```suggestion
-  havePython3 =
-    # Broken on this platform because ...
-    !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
-    # Broken on this platform because ...
-    && !stdenv.hostPlatform.isWindows;
-```
-I would do something like that
+(feel free to take a stab comments like this, and then just merge without me re-reviewing)
