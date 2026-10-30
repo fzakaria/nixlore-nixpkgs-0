@@ -1,27 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: sync Kconfig (2026-10-30)
-Date: Fri, 30 Oct 2026 23:23:12 +0000
-Message-ID: <581152.rc4429304908@nixpkgs.nixlore.dev>
-In-Reply-To: <581152.rc4429218559@nixpkgs.nixlore.dev>
-References: <581152@nixpkgs.nixlore.dev> <581152.rc4429218559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] vim: 9.2.0541 -> 9.2.1252
+Date: Fri, 30 Oct 2026 23:23:32 +0000
+Message-ID: <581166.merged.1793402612@nixpkgs.nixlore.dev>
+In-Reply-To: <581166@nixpkgs.nixlore.dev>
+References: <581166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581152#discussion_r4429304908
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581166
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -88,6 +90,20 @@ let
-> [...]
-> +            ANDROID_BINDER_IPC = lib.mkOverride 60 module;
-> +            ANDROID_BINDERFS = lib.mkOverride 60 module;
-> +
-> +            # Valve's Steam Deck EC sensors / MFD core and LEDs driver
-> +            MFD_STEAMDECK = module;
-> +            SENSORS_STEAMDECK = module;
-> +            LEDS_STEAMDECK = module;
-> +            EXTCON_STEAMDECK = module;
-
-oh right, these don't have defaults, so only the binder ones stay
+Merged into release-26.05 as ccd3726451b53232628c16cedee3d925b62541c7.
