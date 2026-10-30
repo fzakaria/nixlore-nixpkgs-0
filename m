@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reuse: unbreak
-Date: Fri, 30 Oct 2026 02:39:09 +0000
-Message-ID: <580693.merged.1793327949@nixpkgs.nixlore.dev>
-In-Reply-To: <580693@nixpkgs.nixlore.dev>
-References: <580693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libarchive-c: fix tests
+Date: Fri, 30 Oct 2026 03:25:10 +0000
+Message-ID: <580670.r5707730553@nixpkgs.nixlore.dev>
+In-Reply-To: <580670@nixpkgs.nixlore.dev>
+References: <580670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580693
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580670#pullrequestreview-5707730553
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf9712876fb9b5f51cc648cf2f06730cbdd8eb86.
+Approved.
+
+Fix looks good, builds on x86_64-linux and aarch64-linux.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
