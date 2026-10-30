@@ -1,96 +1,51 @@
-From: "TropheusJ" <TropheusJ@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logmein-hamachi: segfaults on startup
-Date: Fri, 30 Oct 2026 22:13:24 +0000
-Message-ID: <581157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Pakckages.opencensus-ext-azure: drop
+Date: Fri, 30 Oct 2026 22:18:07 +0000
+Message-ID: <581158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581157
-X-GitHub-Login: TropheusJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581158
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Broken leaf package that has been archived upstream.
 
-- Unstable (26.11)
+See https://github.com/census-instrumentation/opencensus-python/tree/master/contrib/opencensus-ext-azure
 
-### Describe the bug
+## Things done
 
-The logmein-hamachi service immediately segfaults when starting.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Steps to reproduce
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `services.logmein-hamachi.enable = true;`
-- `sudo nixos-rebuild switch`, note that the service fails to start during the switch
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-does not segfault
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Oct 30 17:47:10 geophagus systemd[1]: Starting LogMeIn Hamachi Daemon...
-Oct 30 17:47:10 geophagus systemd-coredump[295596]: [🡕] Process 295588 (hamachid) of user 0 dumped core.
-                                                    
-                                                    Stack trace of thread 295588:
-                                                    #0  0x000073854333fa74 dl_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x25a74)
-                                                    #1  0x000073854333c630 _dl_sysdep_start (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x22630)
-                                                    #2  0x000073854333dee1 _dl_start (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x23ee1)
-                                                    #3  0x000073854333cbe8 _start (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x22be8)
-                                                    ELF object binary architecture: AMD x86-64
-Oct 30 17:47:10 geophagus systemd[1]: logmein-hamachi.service: Control process exited, code=dumped, status=11/SEGV
-Oct 30 17:47:10 geophagus systemd[1]: logmein-hamachi.service: Failed with result 'core-dump'.
-Oct 30 17:47:10 geophagus systemd[1]: Failed to start LogMeIn Hamachi Daemon.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.59, NixOS, 26.11 (Zokor), 26.11.20261027.31ecbac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/store/sxb2ijsbdhi8s1lvc6ph692nm84vms3y-source`
-
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/581157
+GitHub: https://github.com/NixOS/nixpkgs/pull/581158
+base-commit: 7e713931bc4065064cf6166466a2868c0505b05f
