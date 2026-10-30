@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcerf: 3.8 -> 3.9
-Date: Fri, 30 Oct 2026 17:54:15 +0000
-Message-ID: <580816.merged.1793382855@nixpkgs.nixlore.dev>
-In-Reply-To: <580816@nixpkgs.nixlore.dev>
-References: <580816@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_2.3.0_=E2=86=92_2.4.0?=
+Date: Fri, 30 Oct 2026 17:55:11 +0000
+Message-ID: <580896.r5716437627@nixpkgs.nixlore.dev>
+In-Reply-To: <580896@nixpkgs.nixlore.dev>
+References: <580896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580896#pullrequestreview-5716437627
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a437750c957297ccb51695784b115b1f59f8d3e9.
+Approved.
+
+Reviewed-by: eureka-cpu <eureka-cpu@users.noreply.github.com>
