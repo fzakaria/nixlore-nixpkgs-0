@@ -1,28 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caido-schema-proxy: 0.58.3 -> 0.59.0
-Date: Fri, 30 Oct 2026 10:13:06 +0000
-Message-ID: <580878.c6520245018@nixpkgs.nixlore.dev>
-In-Reply-To: <580878@nixpkgs.nixlore.dev>
-References: <580878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chat-linux: 5.39.28-1 -> 5.39.29-2
+Date: Fri, 30 Oct 2026 10:17:24 +0000
+Message-ID: <580887.c6520321051@nixpkgs.nixlore.dev>
+In-Reply-To: <580887@nixpkgs.nixlore.dev>
+References: <580887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580878#issuecomment-6520245018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580887#issuecomment-6520321051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cterence wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cterence is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: cterence is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 580878`
-Commit: `19df72bfe8f017195f7f47e2ead4607b6343deb4`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.caido-schema-proxy
-- python314Packages.caido-schema-proxy
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
