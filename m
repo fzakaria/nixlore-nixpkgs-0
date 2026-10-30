@@ -1,47 +1,56 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ddgs: 9.16.0 -> 9.16.1
-Date: Fri, 30 Oct 2026 23:56:18 +0000
-Message-ID: <581194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ddgs: 9.16.0 -> 9.16.1
+Date: Fri, 30 Oct 2026 23:56:19 +0000
+Message-ID: <581194.patch.249c8d390bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <581194@nixpkgs.nixlore.dev>
+References: <581194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581194/commits/249c8d390bf530e2f724952365154802242d7ec9
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581194
-base-commit: 50f6ed6c82d010f2a77790f8ed3796537e9a0751
+ pkgs/development/python-modules/ddgs/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ddgs/default.nix b/pkgs/development/python-modules/ddgs/default.nix
+index 7c4bf2c96042..a7870c49e788 100644
+--- a/pkgs/development/python-modules/ddgs/default.nix
++++ b/pkgs/development/python-modules/ddgs/default.nix
+@@ -11,18 +11,19 @@
+   trio,
+   uvicorn,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ddgs";
+-  version = "9.16.0";
++  version = "9.16.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deedy5";
+     repo = "ddgs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r65Ak4J6W47sQrDfo1KVcBjgavXjvcprggrA0BoEMA0=";
++    hash = "sha256-R2kk6tGzHJjxeh/6TfeID11ChwABQo+Kjhv/itKsfD4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -48,7 +49,10 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
+-  nativeCheckInputs = [ versionCheckHook ];
++  nativeCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
+   versionCheckProgramArg = "version";
+ 
+   pythonImportsCheck = [ "ddgs" ];
