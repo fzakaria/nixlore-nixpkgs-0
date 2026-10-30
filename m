@@ -1,15 +1,15 @@
-From: "ThePurox" <ThePurox@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.imageio
-Date: Fri, 30 Oct 2026 20:42:36 +0000
-Message-ID: <581123.c6533053187@nixpkgs.nixlore.dev>
-In-Reply-To: <581123@nixpkgs.nixlore.dev>
-References: <581123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.106.4 -> 1.106.6
+Date: Fri, 30 Oct 2026 20:45:30 +0000
+Message-ID: <581105.c6533104101@nixpkgs.nixlore.dev>
+In-Reply-To: <581105@nixpkgs.nixlore.dev>
+References: <581105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581123#issuecomment-6533053187
-X-GitHub-Login: ThePurox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581105#issuecomment-6533104101
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also blocks immich 2.7.5 (the version in nixos 26.05) from building.
+I get the same `cai` test failure on `master` too.
