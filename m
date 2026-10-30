@@ -1,15 +1,61 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 8.2.4133.94 -> 8.2.4133.96
-Date: Fri, 30 Oct 2026 18:21:21 +0000
-Message-ID: <581068.patch.99b2000f2b22@nixpkgs.nixlore.dev>
-In-Reply-To: <581068@nixpkgs.nixlore.dev>
-References: <581068@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_t3code_0.1.0_=E2=86=92_0.1.5?=
+Date: Fri, 30 Oct 2026 18:23:02 +0000
+Message-ID: <581069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581068/commits/99b2000f2b22dcf9f6ad012b1f85db5f44b4e25d
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581069
+X-GitHub-Login: DontBlameMe99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 99b2000f2b22dcf9f6ad012b1f85db5f44b4e25d is a merge and has no patch of its own.]
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+t3code
+
+### Upstream version
+
+0.1.5
+
+### Nixpkgs version
+
+0.1.0
+
+### Changelog
+
+https://github.com/pingdotgg/t3code/compare/v0.1.0...v0.1.5
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@iamanaws @qweered
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/581069
