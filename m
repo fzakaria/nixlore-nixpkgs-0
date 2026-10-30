@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nezha: 2.4.1 -> 2.6.1
-Date: Fri, 30 Oct 2026 20:20:55 +0000
-Message-ID: <581115.c6532674232@nixpkgs.nixlore.dev>
-In-Reply-To: <581115@nixpkgs.nixlore.dev>
-References: <581115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.launchdarkly_launchdarkly: 3.1.7 -> 3.3.0
+Date: Fri, 30 Oct 2026 20:21:44 +0000
+Message-ID: <581094.r5718211367@nixpkgs.nixlore.dev>
+In-Reply-To: <581094@nixpkgs.nixlore.dev>
+References: <581094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581115#issuecomment-6532674232
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581094#pullrequestreview-5718211367
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
