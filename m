@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.githubkit: 0.16.0 -> 0.17.0
-Date: Fri, 30 Oct 2026 15:55:40 +0000
-Message-ID: <581030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.githubkit: 0.16.0 -> 0.17.0
+Date: Fri, 30 Oct 2026 15:55:41 +0000
+Message-ID: <581030.patch.2a72d8a06745@nixpkgs.nixlore.dev>
+In-Reply-To: <581030@nixpkgs.nixlore.dev>
+References: <581030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581030/commits/2a72d8a06745b4c7edbefbe9f6e56081d2eb174f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,63 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/yanyongyu/githubkit/compare/v0.16.0...v0.17.0
 
 Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.17.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581030
-base-commit: 54a13de742e5a15861b1b7bd4e58286d745f6f56
+ .../python-modules/githubkit/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index cec502150499..74eb052c6003 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -44,44 +44,44 @@ in
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "githubkit";
+-  version = "0.16.0";
++  version = "0.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yanyongyu";
+     repo = "githubkit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zVUJWwmRx/2phkDWwWyazhPdwthsMMcE0S7E4R1TebQ=";
++    hash = "sha256-B7E6UioiZArydnmTZmA8DJ0FDkoB362T/u+74iq3MEM=";
+   };
+ 
+   passthru.schemas = {
+     githubkit-schemas = mkGithubkitSchema {
+       pname = "githubkit-schemas";
+-      version = "26.6.14";
++      version = "26.10.28";
+       inherit (finalAttrs) src;
+     };
+ 
+     githubkit-schemas-2022-11-28 = mkGithubkitSchema {
+       pname = "githubkit-schemas-2022-11-28";
+-      version = "26.6.14";
++      version = "26.10.28";
+       inherit (finalAttrs) src;
+     };
+ 
+     githubkit-schemas-2026-03-10 = mkGithubkitSchema {
+       pname = "githubkit-schemas-2026-03-10";
+-      version = "26.6.14";
++      version = "26.10.28";
+       inherit (finalAttrs) src;
+     };
+ 
+     githubkit-schemas-ghec-2022-11-28 = mkGithubkitSchema {
+       pname = "githubkit-schemas-ghec-2022-11-28";
+-      version = "26.6.14";
++      version = "26.10.28";
+       inherit (finalAttrs) src;
+     };
+ 
+     githubkit-schemas-ghec-2026-03-10 = mkGithubkitSchema {
+       pname = "githubkit-schemas-ghec-2026-03-10";
+-      version = "26.6.14";
++      version = "26.10.28";
+       inherit (finalAttrs) src;
+     };
+   };
