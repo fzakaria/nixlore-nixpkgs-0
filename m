@@ -1,15 +1,17 @@
-From: "rosscarter154" <rosscarter154@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc: Split output derivation
-Date: Fri, 30 Oct 2026 00:11:21 +0000
-Message-ID: <577522.c6511591203@nixpkgs.nixlore.dev>
-In-Reply-To: <577522@nixpkgs.nixlore.dev>
-References: <577522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fresh-editor: 0.5.3 -> 0.5.4
+Date: Fri, 30 Oct 2026 01:52:29 +0000
+Message-ID: <577474.c6512994323@nixpkgs.nixlore.dev>
+In-Reply-To: <577474@nixpkgs.nixlore.dev>
+References: <577474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577522#issuecomment-6511591203
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577474#issuecomment-6512994323
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also built `pkgsCross.aarch64-multiplatform.opentelemetry-cpp.passthru.tests.full` to enable a cross compiled dependent of grpc and it passed as well
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3460
