@@ -1,30 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "janvhs" <janvhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.304 -> 0.0.312
-Date: Thu, 10 Dec 2026 05:01:26 +0000
-Message-ID: <588714.c7575628408@nixpkgs.nixlore.dev>
-In-Reply-To: <588714@nixpkgs.nixlore.dev>
-References: <588714@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Fix GNOME Initial Setup
+Date: Fri, 30 Oct 2026 19:09:11 +0000
+Message-ID: <581083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588714#issuecomment-7575628408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581083
+X-GitHub-Login: janvhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@activexray wants to merge this PR.
+GNOME Initial Setup is enabled by default in the gnome module, but it was not working.
+This PR allows GNOME Initial Setup to start, so the user can use it for first time imperative setup.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: activexray is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: activexray is a maintainer of all touched packages on the master branch.
+In the gdm nixos module, a systemd tmpfiles entry prevented gnome-initial-setup from executing.
+This prevention is now gated behind a version check to ensure systems with a system version before 27.05 and no users are not suddenly getting a first boot popup.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Upstream changes in GDM are necessary, so the gnome-initial-setup.session file form the gnome-initial-setup derivation can be found by gdm. Without this change gdm is unable to start it.
+
+The configuration of the setup wizard can now be dynamically created and will now be sourced from `/etc/gnome-initial-setup/vendor.conf`. Which pages are skipped depends on the users NixOS configuration. Forcing user creation with mutable users disabled causes an unrecoverable error and is undesirable. Therefore, an evaluation assertion prevents this scenario. This assertion does not apply to systems before 27.05, since gnome-initial-setup is prevented from running at all. For systems older than 27.05, the default value of the now removed vendor.conf is kept.
+
+For more information on the individual changes, have a look at the commit messages. i tried to go into detail there and document why I made a change.
+
+~My GDM upstream MR for the patch: https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/417~
+**EDIT:** The patch is merged upstream
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581083
+base-commit: daf9fdb8c7cc7a6a4b4c55f14a2a03fdb9ea0e71
