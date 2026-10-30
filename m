@@ -1,29 +1,30 @@
-From: "dark-siders" <dark-siders@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
-Date: Fri, 30 Oct 2026 17:38:56 +0000
-Message-ID: <575244.rc4426639219@nixpkgs.nixlore.dev>
-In-Reply-To: <575244.rc4403765091@nixpkgs.nixlore.dev>
-References: <575244@nixpkgs.nixlore.dev> <575244.rc4403765091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.16 -> 1.1.18
+Date: Fri, 30 Oct 2026 17:40:59 +0000
+Message-ID: <575105.c6529388379@nixpkgs.nixlore.dev>
+In-Reply-To: <575105@nixpkgs.nixlore.dev>
+References: <575105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#discussion_r4426639219
-X-GitHub-Login: dark-siders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575105#issuecomment-6529388379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portprotonqt/package.nix b/pkgs/by-name/po/portprotonqt/package.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +        {
-> +          nativeBuildInputs = [ python ];
-> +        }
-> +        ''
-> +          QT_PLUGIN_PATH="${qt6.qtsvg}/lib/qt-6/plugins" \
-> +            ${python}/bin/python3 -c "import sys; from PySide6.QtCore import QCoreApplication; from PySide6.QtGui import QImageReader; QCoreApplication(sys.argv); assert b'svg' in [bytes(f) for f in QImageReader.supportedImageFormats()], 'SVG image format plugin missing'"
-> +          touch $out
-> +        '';
+@matthiasbeyer wants to merge this PR.
 
-> this is really specific to svg is missing. Can't we test a general thing?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-The check is a regression test for a concrete bug: the checkbox checkmarks are drawn from bundled SVG assets (QCheckBox::indicator:checked { image: url(...) }), and PySide6 ships no Qt image-format plugins, so without qtsvg on QT_PLUGIN_PATH the checkmarks silently disappear. I couldn't find a more general assertion that still catches this regression without becoming trivial. If you'd rather not have it, I'm happy to drop the test entirely.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
