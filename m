@@ -1,49 +1,36 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e57inspector: fix build
-Date: Fri, 30 Oct 2026 11:38:32 +0000
-Message-ID: <580946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e57inspector: fix build
+Date: Fri, 30 Oct 2026 11:38:33 +0000
+Message-ID: <580946.patch.32f75773e60d@nixpkgs.nixlore.dev>
+In-Reply-To: <580946@nixpkgs.nixlore.dev>
+References: <580946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580946/commits/32f75773e60d666f95ef2c4b78922c213456162b
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build with newer gcc
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580946
-base-commit: c015d3ed46bae77b3c9e31ae0aac8e981431fe4c
+ pkgs/by-name/e5/e57inspector/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/e5/e57inspector/package.nix b/pkgs/by-name/e5/e57inspector/package.nix
+index 3b9305bc3af6..9bc2c146940f 100644
+--- a/pkgs/by-name/e5/e57inspector/package.nix
++++ b/pkgs/by-name/e5/e57inspector/package.nix
+@@ -33,6 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/nh2/e57inspector/commit/a5a899ee58952ffc2971d18b3734ea405e0020f3.patch";
+       hash = "sha256-QRUv0CvX+OdH88CzI/6XjPXnAVIsf6N/Ix/qqCsSaRw=";
+     })
++    # support newer gcc
++    # Remove with next release (see https://github.com/sisakat/e57inspector/pull/9)
++    (fetchpatch {
++      name = "e57inspector-support-gcc-15.patch";
++      url = "https://github.com/sisakat/e57inspector/commit/87a13fa08cd07bb91f2ee1e224f5bd4c58b27d04.patch";
++      hash = "sha256-ITGMt0ATnsIdh02DUkQXGA1XkxLtubjJTegK72ADFrE=";
++    })
+   ];
+ 
+   postPatch = ''
