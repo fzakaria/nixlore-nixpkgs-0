@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysmartthings: 4.0.3 -> 4.1.0
-Date: Fri, 30 Oct 2026 09:23:41 +0000
-Message-ID: <580894.patch.c18653de0c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <580894@nixpkgs.nixlore.dev>
-References: <580894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.iammeter: 0.2.1 -> 0.3.0
+Date: Fri, 30 Oct 2026 09:24:26 +0000
+Message-ID: <580895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580894/commits/c18653de0c0b5a33704ebff7e7c7f84c2688b5da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index 1b63ccd195af..645ab63c33f7 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysmartthings";
--  version = "4.0.3";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "andrewsayre";
-     repo = "pysmartthings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CltBrBmyNfCz0Ogpu2/NAZzH6zEk69mhBbanB4h0Abg=";
-+    hash = "sha256-8D+Xtd7y105z7+q+3zTXC2anasi2uYZzISOtmweGA6Q=";
-   };
- 
-   build-system = [ hatchling ];
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580895
+base-commit: 6f8c72dc13539b73738a3028c08952b5e5638355
