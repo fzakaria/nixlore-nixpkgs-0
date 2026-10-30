@@ -1,15 +1,17 @@
-From: "stig" <stig@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: circleci-cli
-Date: Fri, 30 Oct 2026 11:06:00 +0000
-Message-ID: <580751.c6521154776@nixpkgs.nixlore.dev>
-In-Reply-To: <580751@nixpkgs.nixlore.dev>
-References: <580751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-helpers: enable structuredAttrs
+Date: Fri, 30 Oct 2026 11:11:52 +0000
+Message-ID: <580739.r5711414355@nixpkgs.nixlore.dev>
+In-Reply-To: <580739@nixpkgs.nixlore.dev>
+References: <580739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580751#issuecomment-6521154776
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580739#pullrequestreview-5711414355
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll try to find time to look into this
+Approved.
+
+Reviewed-by: dfjay <dfjay@users.noreply.github.com>
