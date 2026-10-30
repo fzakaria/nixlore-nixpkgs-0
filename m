@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: Replace enableMessageLogging with messageStoreDriver
-Date: Thu, 29 Oct 2026 01:31:39 +0000
-Message-ID: <552962.merged.1793237499@nixpkgs.nixlore.dev>
-In-Reply-To: <552962@nixpkgs.nixlore.dev>
-References: <552962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: 16.4.0 -> 16.5.0
+Date: Fri, 30 Oct 2026 05:30:35 +0000
+Message-ID: <553042.c6515753879@nixpkgs.nixlore.dev>
+In-Reply-To: <553042@nixpkgs.nixlore.dev>
+References: <553042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552962
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553042#issuecomment-6515753879
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 029f3e5b99dce6bdf1092acca3c6116656ad1c61.
+#568165
