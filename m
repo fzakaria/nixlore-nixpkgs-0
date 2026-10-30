@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: use system oniguruma
-Date: Fri, 30 Oct 2026 14:53:36 +0000
-Message-ID: <580991.r5714090421@nixpkgs.nixlore.dev>
-In-Reply-To: <580991@nixpkgs.nixlore.dev>
-References: <580991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/incus: re-enable user feature test
+Date: Fri, 30 Oct 2026 14:53:38 +0000
+Message-ID: <581001.c6525734937@nixpkgs.nixlore.dev>
+In-Reply-To: <581001@nixpkgs.nixlore.dev>
+References: <581001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580991#pullrequestreview-5714090421
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581001#issuecomment-6525734937
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds, tests pass, binary works post-build
-
-Do not see oniguruma on ldd.
+(Not sure about the commit message title)
