@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.63.1 -> 0.63.2
-Date: Fri, 30 Oct 2026 18:39:28 +0000
-Message-ID: <581075.patch.9ab3d42b5646@nixpkgs.nixlore.dev>
-In-Reply-To: <581075@nixpkgs.nixlore.dev>
-References: <581075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.2.2 -> 5.2.3
+Date: Fri, 30 Oct 2026 18:40:06 +0000
+Message-ID: <581066.c6530739776@nixpkgs.nixlore.dev>
+In-Reply-To: <581066@nixpkgs.nixlore.dev>
+References: <581066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581075/commits/9ab3d42b5646a36d19cef9fcff60099b87a41de6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581066#issuecomment-6530739776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@amarshall wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index 3bf7b048db12..cd7838f60e29 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proto";
--  version = "0.63.1";
-+  version = "0.63.2";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ou5v9gyrtUm/Xrt3scm8GC6AxjfZMCJHT0MdP7vL9sM=";
-+    hash = "sha256-tH+lgtFXHswFBxbzX61EOseYNBMB4TM3jJeacaZzYCM=";
-   };
- 
--  cargoHash = "sha256-N1YKoU7A9M4EQB29nccXU4Gbt4c/Cnyjvhj0wFcTnoY=";
-+  cargoHash = "sha256-01FRY1sNxEgajZPvFk9WIywvJwlKb5pTPQALhSZtZ0s=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: amarshall is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged: CI has failed (#305350).
+
+> [!TIP]
+> PRs cannot be merged while CI is failing.
+> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
