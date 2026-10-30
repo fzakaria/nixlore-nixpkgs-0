@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.6.6 -> 0.6.3
-Date: Fri, 30 Oct 2026 16:58:13 +0000
-Message-ID: <576178.merged.1793379493@nixpkgs.nixlore.dev>
-In-Reply-To: <576178@nixpkgs.nixlore.dev>
-References: <576178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron-source.electron_42: remove, electron_42-bin: mark as insecure
+Date: Fri, 30 Oct 2026 23:06:46 +0000
+Message-ID: <576497.merged.1793401606@nixpkgs.nixlore.dev>
+In-Reply-To: <576497@nixpkgs.nixlore.dev>
+References: <576497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576178
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576497
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5e095988fe37615661152c7ee2fb4e01767a816.
+Merged into master as 0902813ddfb7cc6c557221ac5b25c994e73cff9d.
