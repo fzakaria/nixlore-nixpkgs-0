@@ -1,81 +1,81 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?A_heap-based_buffer_overflow_vulnerability_exists_in_the_vtkWin?= =?utf-8?q?dBladeReader_FindVariableOffsets_=E2=80=A6?=
-Date: Fri, 30 Oct 2026 08:37:35 +0000
-Message-ID: <580851@nixpkgs.nixlore.dev>
+Subject: oapi-codegen 2.0.0 before 2.8.1 Code Injection via Non-String Enum Values
+Date: Fri, 30 Oct 2026 08:37:37 +0000
+Message-ID: <580852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580852
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3239)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3240)
 
-## [CVE-2026-9536](https://tracker.security.nixos.org/suggestions/by-id/63815) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-9536))
+## [CVE-2026-119028](https://tracker.security.nixos.org/suggestions/by-id/63856) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119028))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**A heap-based buffer overflow vulnerability exists in the vtkWindBladeReader FindVariableOffsets …**
-A heap-based buffer overflow vulnerability exists in the vtkWindBladeReader FindVariableOffsets functionality of vtk (version(s): 9.6.1). A specially crafted .wind can lead to a buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
+**oapi-codegen 2.0.0 before 2.8.1 Code Injection via Non-String Enum Values**
+oapi-codegen 2.0.0 before 2.8.1 contains a code injection vulnerability that allows attackers to inject Go code by supplying non-literal enum entries in integer, number, or boolean schemas. Attackers controlling an OpenAPI document can craft an enum entry that closes the const block in constants.tmpl and injects a func init(), executing code when the generated package is built and imported.
 
 ### References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2424](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2424)
-- [https://vtk.org/download/](https://vtk.org/download/)
+- [GitHub Security Advisory (GHSA-g2vv-83pm-v2hc)](https://github.com/oapi-codegen/oapi-codegen/security/advisories/GHSA-g2vv-83pm-v2hc) (`vendor-advisory`)
+- [Pull Request #2626](https://github.com/oapi-codegen/oapi-codegen/pull/2626) (`issue-tracking`, `patch`)
+- [Patch Commit](https://github.com/oapi-codegen/oapi-codegen/commit/068f1bcd16e4724c72d78d6774008a877b8297b1) (`patch`)
+- https://github.com/oapi-codegen/oapi-codegen/blob/v2.8.0/pkg/codegen/templates/constants.tmpl#L16 (`technical-description`)
+- https://github.com/oapi-codegen/oapi-codegen/blob/v2.0.0/pkg/codegen/templates/constants.tmpl#L12 (`technical-description`)
+- [oapi-codegen v2.8.1 Release Notes](https://github.com/oapi-codegen/oapi-codegen/releases/tag/v2.8.1) (`release-notes`)
+- [GitHub Security Advisory (GHSA-xrqw-w576-xgj2)](https://github.com/oapi-codegen/oapi-codegen/security/advisories/GHSA-xrqw-w576-xgj2) (`related`, `vendor-advisory`)
+- [VulnCheck Advisory: oapi-codegen 2.0.0 before 2.8.1 Code Injection via Non-String Enum Values](https://www.vulncheck.com/advisories/oapi-codegen-2.0.0-before-2.8.1-code-injection-via-non-string-enum-values) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `vtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `vtk_9` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk_9+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `vtk_9_5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk_9_5+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `vtk_9_6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk_9_6+in%3Atitle+-%3E+in%3Atitle))
-  - 9.6.2@master
-  - 9.6.0@release-26.05
-- `vtk-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk-full+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `vtk_9_egl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk_9_egl+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `pkgsRocm.vtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vtk+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `pkgsRocm.vtk_9_5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vtk_9_5+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
-- `pkgsRocm.vtk_9_6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vtk_9_6+in%3Atitle+-%3E+in%3Atitle))
-  - 9.6.2@master
-- `pkgsRocm.vtk-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vtk-full+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
+- `oapi-codegen` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+oapi-codegen+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.1@master
+  - 2.5.1@release-26.05
 
 ## Affected package maintainers
 
-@qbisi
+@j4m3s-s
 
 # Next steps
 
@@ -83,4 +83,4 @@ A heap-based buffer overflow vulnerability exists in the vtkWindBladeReader Find
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580851
+GitHub: https://github.com/NixOS/nixpkgs/issues/580852
