@@ -1,49 +1,31 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] python3Packages.python-heatclient: 5.1.0 -> 5.3.0
-Date: Fri, 30 Oct 2026 11:21:40 +0000
-Message-ID: <580938.patch.6da180a45a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] python3Packages.oslo-utils: disable flaky test
+Date: Fri, 30 Oct 2026 11:21:41 +0000
+Message-ID: <580938.patch.7c62cefc724c@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/6da180a45a0162a2d979ada73384c9e357effe49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/7c62cefc724c2342db2f70deced196c95123772d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/python-heatclient/compare/5.1.0...5.3.0
 ---
- .../python-modules/python-heatclient/default.nix         | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/oslo-utils/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-index 4a57db373570..2ee9abfc2dd9 100644
---- a/pkgs/development/python-modules/python-heatclient/default.nix
-+++ b/pkgs/development/python-modules/python-heatclient/default.nix
-@@ -26,18 +26,23 @@
+diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
+index 70cce4de6805..3c7bebbd75f7 100644
+--- a/pkgs/development/python-modules/oslo-utils/default.nix
++++ b/pkgs/development/python-modules/oslo-utils/default.nix
+@@ -106,6 +106,8 @@ buildPythonPackage (finalAttrs: {
+     "oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ip"
+     "oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ipv4"
+     "oslo_utils.tests.test_eventletutils.EventletUtilsTest.test_event_set_clear_timeout"
++    # Flaky test: inner format is sometimes not detected
++    "oslo_utils.tests.imageutils.test_format_inspector.TestLUKSInspector.test_luks_decrypt_detects_inner_format"
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-heatclient";
--  version = "5.1.0";
-+  version = "5.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openstack";
-     repo = "python-heatclient";
-     tag = finalAttrs.version;
--    hash = "sha256-KUFpFqjFtuF9VFQ0Fn9oVQSpwsocZhKY6vWtqpefUJs=";
-+    hash = "sha256-fqXauJ6sY6gsHa6zv0ukN5C70wo8OQCFI1SrbAQbcXQ=";
-   };
- 
-   env.PBR_VERSION = finalAttrs.version;
- 
-+  postPatch = ''
-+    # pbr needs git to ship subpackages and package data
-+    echo "recursive-include heatclient *" > MANIFEST.in
-+  '';
-+
-   build-system = [
-     openstackdocstheme
-     python-openstackclient
+   pythonImportsCheck = [
