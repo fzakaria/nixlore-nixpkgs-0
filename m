@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rat-king-adventure: 2.3.4 -> 2.3.6
-Date: Fri, 30 Oct 2026 18:57:01 +0000
-Message-ID: <581079.patch.22940df50f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <581079@nixpkgs.nixlore.dev>
-References: <581079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] immersed: add updateScript
+Date: Fri, 30 Oct 2026 18:57:57 +0000
+Message-ID: <581080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581079/commits/22940df50f2e7779c52839b7694699b837e415e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581080
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sh/shattered-pixel-dungeon/rat-king-adventure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds a custom update script to automatically update immersed.
 
-diff --git a/pkgs/by-name/sh/shattered-pixel-dungeon/rat-king-adventure/default.nix b/pkgs/by-name/sh/shattered-pixel-dungeon/rat-king-adventure/default.nix
-index b7034d21a5a6..75a9a188b500 100644
---- a/pkgs/by-name/sh/shattered-pixel-dungeon/rat-king-adventure/default.nix
-+++ b/pkgs/by-name/sh/shattered-pixel-dungeon/rat-king-adventure/default.nix
-@@ -5,13 +5,13 @@
- 
- callPackage ../generic.nix rec {
-   pname = "rat-king-adventure";
--  version = "2.3.4";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "TrashboxBobylev";
-     repo = "Rat-King-Adventure";
-     rev = version;
--    hash = "sha256-uT61XUzR5Eubmjglr4NRY/LFqmyvv6aIZxmnCt+VcbA=";
-+    hash = "sha256-tWH4l2qVm10wJRZ9sH8B52e1VCDaRZXK4oWgUIYPqXw=";
-   };
- 
-   patches = [ ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581080
+base-commit: a068ca484543cebb52eb31722420c98ac0170510
