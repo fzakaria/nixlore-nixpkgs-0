@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.21.2-envoy-3 -> 1.22.0-envoy
-Date: Fri, 30 Oct 2026 05:45:02 +0000
-Message-ID: <580580.c6515934693@nixpkgs.nixlore.dev>
-In-Reply-To: <580580@nixpkgs.nixlore.dev>
-References: <580580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xonsh: 0.24.2 -> 0.25.0
+Date: Fri, 30 Oct 2026 05:45:57 +0000
+Message-ID: <580562.c6515946624@nixpkgs.nixlore.dev>
+In-Reply-To: <580562@nixpkgs.nixlore.dev>
+References: <580562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580580#issuecomment-6515934693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580562#issuecomment-6515946624
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580580`
-Commit: [`a780734c2889fc7dea1f36f18ad7867772d641f7`](https://github.com/NixOS/nixpkgs/commit/a780734c2889fc7dea1f36f18ad7867772d641f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a780734c2889fc7dea1f36f18ad7867772d641f7..pull/580580/head))
-Merge: [`114ebc031bd64d33d9362c5d507c1d755788e5c4`](https://github.com/NixOS/nixpkgs/commit/114ebc031bd64d33d9362c5d507c1d755788e5c4)
+Command: `nixpkgs-review pr 580562`
+Commit: [`4d191f1cd06ff320b5ead1aa1a54a06289f9d98e`](https://github.com/NixOS/nixpkgs/commit/4d191f1cd06ff320b5ead1aa1a54a06289f9d98e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d191f1cd06ff320b5ead1aa1a54a06289f9d98e..pull/580562/head))
+Merge: [`8899d4eb8687d9a69ef3494d38a1b6488612cc55`](https://github.com/NixOS/nixpkgs/commit/8899d4eb8687d9a69ef3494d38a1b6488612cc55)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41008816588/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41009793232/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,11 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8hkjl26jdgf70p6x4gajnx1la4qy1hff-opa-envoy-plugin-1.22.0-envoy
+  /nix/store/n77csbk6w4x7bbidbyq88sm0879k8m7x-python3.13-xonsh-0.25.0 \
+  /nix/store/bglk5v7hgniby1nl8f9yz72mhg525k54-xonsh-0.25.0 \
+  /nix/store/skmnzhp5k55m8h86d88p78fjhlrb21gr-python3.14-xonsh-0.25.0 \
+  /nix/store/j7ksscn42p90x0la9fhw8jiqxsh8dbn2-python3.14-xonsh-0.25.0-dist \
+  /nix/store/03040jjzrpbsirihnjaa6bpqdbah2jb4-python3.13-xonsh-0.25.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,25 +46,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0zfznk5qicpkdr9369r22ygdgc5zzj12-opa-envoy-plugin-1.22.0-envoy
+  /nix/store/x7gaqkwsbznhyl0flq97cr4svrrx7mzc-python3.14-xonsh-0.25.0-dist \
+  /nix/store/2296pyszsdhg60dkdfp58acwv8s7xpjh-python3.13-xonsh-0.25.0-dist \
+  /nix/store/7pmm8igdlinn3bysyw1dk6z1f2jqbrk9-python3.13-xonsh-0.25.0 \
+  /nix/store/326fswcffa2iwnxcdb5dr0nig8r8am8z-xonsh-0.25.0 \
+  /nix/store/c7mnj38mr6zj3v6gb6ba86gzfrzs7knr-python3.14-xonsh-0.25.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- opa-envoy-plugin
+- python314Packages.xonsh
+- xonsh
+- python313Packages.xonsh
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- opa-envoy-plugin
+- python314Packages.xonsh
+- xonsh
+- python313Packages.xonsh
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :x: 3 packages failed to build:
 
-- opa-envoy-plugin
+- python313Packages.xonsh
+- python314Packages.xonsh
+- xonsh
