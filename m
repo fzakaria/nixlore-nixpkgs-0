@@ -1,55 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.compiler-rt: do not pull in python on Windows
-Date: Fri, 30 Oct 2026 12:58:15 +0000
-Message-ID: <580968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.compiler-rt: do not pull in python on Windows
+Date: Fri, 30 Oct 2026 12:58:16 +0000
+Message-ID: <580968.patch.59ae0951e158@nixpkgs.nixlore.dev>
+In-Reply-To: <580968@nixpkgs.nixlore.dev>
+References: <580968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580968/commits/59ae0951e1581ba11b7416de265cf773fdcbad31
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This restriction now is the same as the condition that marks Python as broken.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/580910
-
-@peterwaller-arm Should I do the same for the python3 I added to `llvmPackages.clang`, `llvmPackages.libc` and `llvmPackages.llvm` for consistency / to ensure we don't start getting similar issues about these packages? Cf. https://github.com/NixOS/nixpkgs/pull/564731
-
-Also, should the `bashNonInteractive` in `mlir` be defensively guarded by `lib.meta.availableOn` for similar reasons?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580968
-base-commit: c3a94ab2c7adc6f40f077405f34b662fcf2850d6
+ .../compilers/llvm/common/compiler-rt/default.nix     | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 0dac2d3da2ac..55395e16f1dc 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -60,6 +60,14 @@ let
+   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
+   inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
+   noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
++  havePython3 =
++    # Python is not available for the following reasons:
++    # static build on aarch64-darwin breaks with:
++    # configure: error: C compiler cannot create executables
++    !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
++    &&
++      # mingw patches only apply to Python 3.11 currently
++      !stdenv.hostPlatform.isWindows;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -130,7 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ jq ];
+   buildInputs =
+     lib.optionals
+-      (!stdenv.hostPlatform.useLLVM && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic))
++      # python3 is only used to patch shebangs for helper scripts, only include it if possible
++      (havePython3 && !stdenv.hostPlatform.useLLVM)
+       [
+         python3 # FIXME: infinite recursion for pkgsLLVM
+       ]
