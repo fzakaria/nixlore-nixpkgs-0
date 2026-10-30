@@ -1,41 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
-Date: Fri, 30 Oct 2026 10:38:16 +0000
-Message-ID: <580889.c6520679334@nixpkgs.nixlore.dev>
-In-Reply-To: <580889@nixpkgs.nixlore.dev>
-References: <580889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-java: 3.5.10 -> 3.5.11
+Date: Fri, 30 Oct 2026 10:58:28 +0000
+Message-ID: <580902.c6521025224@nixpkgs.nixlore.dev>
+In-Reply-To: <580902@nixpkgs.nixlore.dev>
+References: <580902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580889#issuecomment-6520679334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580902#issuecomment-6521025224
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 580889`
-Commit: `3a27a56ef1d831024df1310f4200ec85b176dc96`
+Command: `nixpkgs-review pr 580902`
+Commit: [`fe8889c08e1256a38488ea815e8e4a8b61798409`](https://github.com/NixOS/nixpkgs/commit/fe8889c08e1256a38488ea815e8e4a8b61798409) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe8889c08e1256a38488ea815e8e4a8b61798409..pull/580902/head))
+Merge: [`0ad5cb517c258f487b679e740044e0cba3ddb4b5`](https://github.com/NixOS/nixpkgs/commit/0ad5cb517c258f487b679e740044e0cba3ddb4b5)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/41043744724/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 15 packages built:
+- mariadb-connector-java
 
-- python313Packages.botocore-stubs
-- python313Packages.boto3-stubs
-- python314Packages.botocore-stubs
-- python313Packages.types-aiobotocore
-- python314Packages.boto3-stubs
-- python314Packages.types-aiobotocore
-- python313Packages.mypy-boto3-imagebuilder
-- python313Packages.mypy-boto3-lightsail
-- python313Packages.mypy-boto3-cleanrooms
-- python314Packages.mypy-boto3-imagebuilder
-- python313Packages.mypy-boto3-wafv2
-- python314Packages.mypy-boto3-cleanrooms
-- python314Packages.mypy-boto3-wafv2
-- python314Packages.mypy-boto3-lightsail
-- aws-sam-cli
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mariadb-connector-java
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mariadb-connector-java
