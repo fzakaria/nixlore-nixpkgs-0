@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tilelang: 0.1.13 -> 0.1.14
-Date: Fri, 30 Oct 2026 05:36:50 +0000
-Message-ID: <559370.closed.1793338610@nixpkgs.nixlore.dev>
-In-Reply-To: <559370@nixpkgs.nixlore.dev>
-References: <559370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapgoose: 0.5.3 -> 0.5.5
+Date: Fri, 30 Oct 2026 16:43:15 +0000
+Message-ID: <559338.r5715562989@nixpkgs.nixlore.dev>
+In-Reply-To: <559338@nixpkgs.nixlore.dev>
+References: <559338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559370
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559338#pullrequestreview-5715562989
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philocalyst <philocalyst@users.noreply.github.com>
