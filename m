@@ -1,15 +1,17 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: make compound licenses the default
-Date: Fri, 30 Oct 2026 20:19:09 +0000
-Message-ID: <568049.r5718080586@nixpkgs.nixlore.dev>
-In-Reply-To: <568049@nixpkgs.nixlore.dev>
-References: <568049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] libslirp: 4.9.3 -> 4.9.5
+Date: Fri, 30 Oct 2026 23:21:15 +0000
+Message-ID: <567994.r5719718941@nixpkgs.nixlore.dev>
+In-Reply-To: <567994@nixpkgs.nixlore.dev>
+References: <567994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568049#pullrequestreview-5718080586
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567994#pullrequestreview-5719718941
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Mostly suggestions to use active voice.)
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
