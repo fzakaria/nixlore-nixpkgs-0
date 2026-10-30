@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recline: 2025.12 -> 2026.5.1
-Date: Fri, 30 Oct 2026 22:05:20 +0000
-Message-ID: <580656.merged.1793397920@nixpkgs.nixlore.dev>
-In-Reply-To: <580656@nixpkgs.nixlore.dev>
-References: <580656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.3.0 -> 2.4.0
+Date: Fri, 30 Oct 2026 22:18:30 +0000
+Message-ID: <580628.merged.1793398710@nixpkgs.nixlore.dev>
+In-Reply-To: <580628@nixpkgs.nixlore.dev>
+References: <580628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580656
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580628
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a16cc6931b640bc0d787526b942bf59b7e18d628.
+Merged into master as 916da0b51ef49b65d7a56c8e56c8e5fd1627038f.
