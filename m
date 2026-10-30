@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.uv-build: fix loongarch64-linux build
-Date: Fri, 30 Oct 2026 19:32:52 +0000
-Message-ID: <580947.r5717719003@nixpkgs.nixlore.dev>
-In-Reply-To: <580947@nixpkgs.nixlore.dev>
-References: <580947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: 4.2.0 -> 4.2.1
+Date: Fri, 30 Oct 2026 19:35:01 +0000
+Message-ID: <580917.c6531858052@nixpkgs.nixlore.dev>
+In-Reply-To: <580917@nixpkgs.nixlore.dev>
+References: <580917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580947#pullrequestreview-5717719003
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580917#issuecomment-6531858052
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not use `fetchpatch`?
+> I think you were able to merge yourself by asking a bot in this case, but anyway 🤷🏽
+
+I don't think so, this package isn't in pkgs/by-name
