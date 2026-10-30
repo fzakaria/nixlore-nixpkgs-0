@@ -1,17 +1,21 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.4.0 -> 5.4.1
-Date: Fri, 30 Oct 2026 03:25:15 +0000
-Message-ID: <580638.r5707730968@nixpkgs.nixlore.dev>
-In-Reply-To: <580638@nixpkgs.nixlore.dev>
-References: <580638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.5
+Date: Fri, 30 Oct 2026 03:33:12 +0000
+Message-ID: <580618.rc4420188019@nixpkgs.nixlore.dev>
+In-Reply-To: <580618.patch.f7e39b01e2c0@nixpkgs.nixlore.dev>
+References: <580618@nixpkgs.nixlore.dev> <580618.patch.f7e39b01e2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580638#pullrequestreview-5707730968
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#discussion_r4420188019
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
+> @@ -1,11 +1,11 @@
+>  {
+> -  buildGoModule,
+> +  buildGo127Module,
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+This part of the code is now rust. See https://github.com/goauthentik/authentik/blob/version-2026.8/lifecycle/container/proxy.Dockerfile
