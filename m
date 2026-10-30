@@ -1,35 +1,31 @@
 From: "Florian Bauer" <florian@fsrv.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add fsrv-xyz
-Date: Fri, 30 Oct 2026 09:22:33 +0000
-Message-ID: <580893.patch.210b1886a42e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/lldpd: add fsrv-xyz to maintainers
+Date: Fri, 30 Oct 2026 09:22:34 +0000
+Message-ID: <580893.patch.337b8ebc40df@nixpkgs.nixlore.dev>
 In-Reply-To: <580893@nixpkgs.nixlore.dev>
 References: <580893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580893/commits/210b1886a42e0b73e5b8e399aadb09473782fd34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580893/commits/337b8ebc40dfb9170bea86c32a8456d3c8d9230e
 X-GitHub-Login: fsrv-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/networking/lldpd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6d26cf7b7477..ccfd76b54a9c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10048,6 +10048,12 @@
-     email = "fsnkty@shimeji.cafe";
-     matrix = "@nuko:shimeji.cafe";
-   };
-+  fsrv-xyz = {
-+    email = "florian@fsrv.xyz";
-+    github = "fsrv-xyz";
-+    githubId = 35347506;
-+    name = "Florian Bauer";
-+  };
-   fstamour = {
-     email = "fr.st-amour@gmail.com";
-     github = "fstamour";
+diff --git a/nixos/modules/services/networking/lldpd.nix b/nixos/modules/services/networking/lldpd.nix
+index 7c030728f4fe..99f6803e7254 100644
+--- a/nixos/modules/services/networking/lldpd.nix
++++ b/nixos/modules/services/networking/lldpd.nix
+@@ -10,6 +10,8 @@ let
+ in
+ 
+ {
++  meta.maintainers = with lib.maintainers; [ fsrv-xyz ];
++
+   options.services.lldpd = {
+     enable = lib.mkEnableOption "Link Layer Discovery Protocol Daemon";
+ 
