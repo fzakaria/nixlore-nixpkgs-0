@@ -1,17 +1,22 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-26.05] python3Packages.fastmcp: apply upstream teardown fix for anyio >= 4.14
-Date: Fri, 30 Oct 2026 01:31:57 +0000
-Message-ID: <580411.c6512719538@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 01:38:09 +0000
+Message-ID: <580411.r5707117513@nixpkgs.nixlore.dev>
 In-Reply-To: <580411@nixpkgs.nixlore.dev>
 References: <580411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580411#issuecomment-6512719538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580411#pullrequestreview-5707117513
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked at it a bit closer, and looks like on master we "fixed" the failures by disabling the tests: https://github.com/NixOS/nixpkgs/pull/537770 Since then, master version was bumped past the fix, so we can probably re-enable the tests there.
+Changes requested.
 
-We could backport the master fix which would resolve the build failure, but it would still leave the code broken. Hence this fix here seems more reasonable, even though it's not a clean backport.
+The code looks correct, but the commit message is not in line with what is acceptable.
+
+1. It does not include Assisted-by tag, as per project guidelines.
+2. The commit message is vastly longer than what could be considered reasonable. I suggest to trim it to title + a sentence or two giving a clue why it''s not a clean cherry-pick + necessary tags.
+
+Otherwise it would be good to go. Please adjust the commit message and we can merge then.
