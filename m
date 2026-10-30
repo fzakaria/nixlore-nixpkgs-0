@@ -1,37 +1,49 @@
-From: "krecony" <55319736+krecony@users.noreply.github.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd/tpm2: activate PCR extension socket in initrd
-Date: Fri, 30 Oct 2026 18:19:58 +0000
-Message-ID: <581067.patch.e28258cedd5d@nixpkgs.nixlore.dev>
-In-Reply-To: <581067@nixpkgs.nixlore.dev>
-References: <581067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 8.2.4133.94 -> 8.2.4133.96
+Date: Fri, 30 Oct 2026 18:21:20 +0000
+Message-ID: <581068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581067/commits/e28258cedd5d293801507cb1b9b3babdfe2cc791
-X-GitHub-Login: krecony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581068
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The initrd includes the PCR extension units but does not import their
-upstream sockets.target.wants link. Systemd v262 introduced a change to
-make systemd-cryptsetup and systemd-veritysetup depend on
-systemd-pcrextend.socket being enabled during initrd.
+## Things done
 
-Assisted-by: Codex GPT-6.1 <noreply@openai.com>
+Updated to the latest version
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/system/boot/systemd/tpm2.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/system/boot/systemd/tpm2.nix b/nixos/modules/system/boot/systemd/tpm2.nix
-index 9adbb885fffd..7a06e75b4de7 100644
---- a/nixos/modules/system/boot/systemd/tpm2.nix
-+++ b/nixos/modules/system/boot/systemd/tpm2.nix
-@@ -89,6 +89,8 @@
-           "systemd-pcrextend@.service"
-         ];
- 
-+        boot.initrd.systemd.sockets.systemd-pcrextend.wantedBy = [ "sockets.target" ];
-+
-         boot.initrd.availableKernelModules = [
-           "tpm-tis"
-         ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/581068
+base-commit: 5e44bf5b47add66601aa8fd1f6640797d46bb0cc
