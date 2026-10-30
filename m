@@ -1,34 +1,45 @@
-From: "Ivan Petkov" <ivanppetkov@gmail.com>
+From: "Kermina Awad" <kerminaawad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] photoprism: drop unnecessary -Wno-return-local-addr CGO flag
-Date: Fri, 30 Oct 2026 23:31:22 +0000
-Message-ID: <581188.patch.904fe008822c@nixpkgs.nixlore.dev>
-In-Reply-To: <581188@nixpkgs.nixlore.dev>
-References: <581188@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] wasm-bindgen-cli_0_2_125: init at 0.2.125
+Date: Fri, 30 Oct 2026 23:31:23 +0000
+Message-ID: <581187.patch.3005652fd4d9@nixpkgs.nixlore.dev>
+In-Reply-To: <581187@nixpkgs.nixlore.dev>
+References: <581187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581188/commits/904fe008822cad70c9a2e8c1fe8fca715168503c
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581187/commits/3005652fd4d91e4c13b88477bfe029581c20913e
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue has long since been fixed upstream so this is no longer
-necessary
+(cherry picked from commit e2bed412634ea56baa59ae6bfc4ed2144a05aafd)
 ---
- pkgs/by-name/ph/photoprism/backend.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../wa/wasm-bindgen-cli_0_2_125/package.nix   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_125/package.nix
 
-diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
-index 7aa4853bb929..eee392e27e5e 100644
---- a/pkgs/by-name/ph/photoprism/backend.nix
-+++ b/pkgs/by-name/ph/photoprism/backend.nix
-@@ -53,8 +53,7 @@ buildGoModule {
- 
-   subPackages = [ "cmd/photoprism" ];
- 
--  # https://github.com/mattn/go-sqlite3/issues/822
--  CGO_CFLAGS = "-Wno-return-local-addr -I${libtensorflow}/include";
-+  CGO_CFLAGS = "-I${libtensorflow}/include";
- 
-   CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
- 
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_125/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_125/package.nix
+new file mode 100644
+index 000000000000..0d6dbbafa557
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_125/package.nix
+@@ -0,0 +1,19 @@
++{
++  buildWasmBindgenCli,
++  fetchCrate,
++  rustPlatform,
++}:
++
++buildWasmBindgenCli rec {
++  src = fetchCrate {
++    pname = "wasm-bindgen-cli";
++    version = "0.2.125";
++    hash = "sha256-zRawtjxMOdTMX+mZaiNR3YYfTiZJhf9qj7kXSSeMxrc=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    inherit (src) pname version;
++    hash = "sha256-aZCfgR23Qb0Pn4Mm4ToMtuuRQqSJjXCR9li/VvP5CTM=";
++  };
++}
