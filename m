@@ -1,40 +1,65 @@
 From: "Al Johri" <al.johri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.awscrt: 0.36.2 -> 0.38.0
-Date: Fri, 30 Oct 2026 19:57:37 +0000
-Message-ID: <581111.patch.f3ca8f98ed19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] awscli2: 2.36.31 -> 2.39.3
+Date: Fri, 30 Oct 2026 19:57:38 +0000
+Message-ID: <581111.patch.55fb5ffc0aa2@nixpkgs.nixlore.dev>
 In-Reply-To: <581111@nixpkgs.nixlore.dev>
 References: <581111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111/commits/f3ca8f98ed19792376aa057c903ae3d51d1e3703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111/commits/55fb5ffc0aa2c67e1892dc2f94737fe73960615a
 X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/awslabs/aws-crt-python/releases/tag/v0.38.0
+Skip tests/blackbox, which needs the unpackaged localstub mock server, and
+one test that creates an awscrt S3 client and needs the system trust store.
+
+Changelog: https://github.com/aws/aws-cli/blob/2.39.3/CHANGELOG.rst
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/awscli2/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index d23d73a510f9..3e1b488d0719 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "awscrt";
--  version = "0.36.2";
-+  version = "0.38.0";
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index 3cc298efba18..8f3ce1ef68a4 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -54,14 +54,14 @@ let
+ in
+ py.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "awscli2";
+-  version = "2.36.31"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.39.3"; # N.B: if you change this, check if overrides are still up-to-date
    pyproject = true;
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-amrRccw7snY/sAbJxcHD34XZwdMLLKCQjOU55e5pRik=";
-+    hash = "sha256-SoQjxKdjkMblxPOG4+Nn3M3PZ9bRoLwcWXdrsUzcKtk=";
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     tag = finalAttrs.version;
+-    hash = "sha256-OTLezXSBAlgyrd7O8MGWsylBSOYxb01ljINbpLhLWDE=";
++    hash = "sha256-HEQ73GYAi/MS24mNYoC3Cth4fZcLw5Q8hV7/ZF0GByU=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+@@ -165,6 +165,9 @@ py.pkgs.buildPythonApplication (finalAttrs: {
+     # Integration tests require networking
+     "tests/integration"
+ 
++    # Needs localstub, a mock server that is not packaged
++    "tests/blackbox"
++
+     # Disable slow tests (only run unit tests)
+     "tests/backends"
+     "tests/functional"
+@@ -175,6 +178,9 @@ py.pkgs.buildPythonApplication (finalAttrs: {
+     "test_is_socket"
+     "test_is_special_file_warning"
+ 
++    # Creates an awscrt S3 client, which needs the system trust store
++    "test_upper_bound_matches_what_awscrt_accepts"
++
+     # Disable slow tests
+     "test_details_disabled_for_choice_wo_details"
+   ];
