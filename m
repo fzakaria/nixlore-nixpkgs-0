@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update widevine-cdm aarch64 version to use official aarch64 Linux binary now that Google Chrome officially supports aarch64 Linux
-Date: Wed, 28 Oct 2026 18:24:23 +0000
-Message-ID: <550933.closed.1793211863@nixpkgs.nixlore.dev>
-In-Reply-To: <550933@nixpkgs.nixlore.dev>
-References: <550933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu-lint: 1.3.0 -> 1.6.0
+Date: Fri, 30 Oct 2026 05:29:11 +0000
+Message-ID: <550902.c6515736937@nixpkgs.nixlore.dev>
+In-Reply-To: <550902@nixpkgs.nixlore.dev>
+References: <550902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550902#issuecomment-6515736937
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#578923
