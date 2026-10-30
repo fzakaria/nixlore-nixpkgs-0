@@ -1,46 +1,54 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "thalbedl" <thalbedl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: fix cross compilation
-Date: Fri, 30 Oct 2026 00:31:47 +0000
-Message-ID: <580747.patch.c7f9508a3054@nixpkgs.nixlore.dev>
-In-Reply-To: <580747@nixpkgs.nixlore.dev>
-References: <580747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dseg: init at 0.46
+Date: Fri, 30 Oct 2026 00:33:35 +0000
+Message-ID: <580748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580747/commits/c7f9508a3054236a7abacef97c001b005c8f69a8
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580748
+X-GitHub-Login: thalbedl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folly/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+DSEG is a font family that imitates 7-segment/14-segment LCD displays, by keshikan.
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 58d4e35319f7..02cabfb84033 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -8,6 +8,7 @@
-   cmake,
-   ninja,
-   pkg-config,
-+  buildPackages,
- 
-   double-conversion,
-   fast-float,
-@@ -106,7 +107,14 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_DIR" "${placeholder "dev"}/lib/cmake/folly")
-     (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" (placeholder "dev"))
--  ];
-+  ]
-+  ++
-+    lib.optionals
-+      (
-+        !stdenv.buildPlatform.canExecute stdenv.hostPlatform
-+        && stdenv.hostPlatform.emulatorAvailable buildPackages
-+      )
-+      [ (lib.cmakeFeature "CMAKE_CROSSCOMPILING_EMULATOR" (stdenv.hostPlatform.emulator buildPackages)) ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
-     [
+- Homepage: https://www.keshikan.net/fonts-e.html
+- Source: https://github.com/keshikan/DSEG
+
+Note: While the repo also ships WOFF/WOFF2 copies of the fonts, this only installs the TTF variants due to FreeType reading both, resulting in duplicate entries.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580748
+base-commit: 3c404f15212c2e1cecf2c4bf6d367bc2f0f939e2
