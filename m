@@ -1,19 +1,29 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: hide selinux xattrs
-Date: Fri, 30 Oct 2026 13:42:21 +0000
-Message-ID: <580953.c6524254600@nixpkgs.nixlore.dev>
-In-Reply-To: <580953@nixpkgs.nixlore.dev>
-References: <580953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirigera: 1.4.1 -> 1.6.0
+Date: Fri, 30 Oct 2026 13:58:15 +0000
+Message-ID: <580932.c6524592735@nixpkgs.nixlore.dev>
+In-Reply-To: <580932@nixpkgs.nixlore.dev>
+References: <580932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580953#issuecomment-6524254600
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580932#issuecomment-6524592735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I forgot to mention that an alternative seems to be setting `-E no_copy_xattrs` in nixos/lib/make-ext4-fs.nix. I don't know whether that is an better solution (...)
+## `nixpkgs-review` result
 
-THe question is if this also happens if you invoke fakeroot manually. If this is only an issue inside those build functions then the flag would be preferred.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also question is if upstream fakeroot would accept this.
+Command: `nixpkgs-review pr 580932`
+Commit: `2c422f401d3537109c4e5a01cea10131a0a576c3`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.dirigera
+- home-assistant-custom-components.dirigera_platform
+- python314Packages.dirigera
