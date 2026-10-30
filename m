@@ -1,28 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.197 -> 3.1.198
-Date: Fri, 30 Oct 2026 08:38:53 +0000
-Message-ID: <580829.c6518657647@nixpkgs.nixlore.dev>
-In-Reply-To: <580829@nixpkgs.nixlore.dev>
-References: <580829@nixpkgs.nixlore.dev>
+Subject: X.Org Server XFixes Pointer Barrier Event List Buffer Overflow
+Date: Fri, 30 Oct 2026 08:39:09 +0000
+Message-ID: <580858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580829#issuecomment-6518657647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580858
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3246)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## [CVE-2026-93519](https://tracker.security.nixos.org/suggestions/by-id/62704) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-93519))
 
-Command: `nixpkgs-review pr 580829`
-Commit: `4b105b99287025d4f1469ffbe7f580ef11d7dd6e`
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**X.Org Server XFixes Pointer Barrier Event List Buffer Overflow**
+A buffer overflow when handling pointer barriers in the XFIXES extension in X.Org X server before 21.1.25 and XWayland before 24.1.14 could be used by authenticated X clients to crash or potentially execute code in X server context.
+
+### References
+
+- https://gitlab.freedesktop.org/xorg/xserver/-/commit/1f42cc1f00d9c6d46978ae82dba8a52f4d902369 (`patch`)
+
+## Affected packages
+
+- `xwayland` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+xwayland+in%3Atitle+-%3E+in%3Atitle))
+  - 24.1.14@master
+  - 24.1.14@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+GitHub: https://github.com/NixOS/nixpkgs/issues/580858
