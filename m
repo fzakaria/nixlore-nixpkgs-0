@@ -1,17 +1,24 @@
-From: "tgarea" <tgarea@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docmost: init at 0.97.0
-Date: Fri, 30 Oct 2026 04:35:27 +0000
-Message-ID: <580800.c6515069971@nixpkgs.nixlore.dev>
-In-Reply-To: <580800@nixpkgs.nixlore.dev>
-References: <580800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird: 158.0 -> 159.0
+Date: Fri, 30 Oct 2026 04:38:54 +0000
+Message-ID: <580806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580800#issuecomment-6515069971
-X-GitHub-Login: tgarea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to do a bunch of extra commits because it's late at night and I stupidly forgot to format and stuff. 
+Bot-based backport to `release-26.05`, triggered by a label in #580578.
 
-Again, this is my first time adding a package, I'm very open to input.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580806
+base-commit: 1e48f60656862e7d0ddc9c1d3fc7a107471b332c
