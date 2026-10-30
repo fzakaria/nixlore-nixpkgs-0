@@ -1,44 +1,53 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "AlJohri" <AlJohri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nezha: 2.4.1 -> 2.6.1
-Date: Fri, 30 Oct 2026 20:20:37 +0000
-Message-ID: <581115.c6532668901@nixpkgs.nixlore.dev>
-In-Reply-To: <581115@nixpkgs.nixlore.dev>
-References: <581115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentelemetry-collector-{builder,releases}: 0.155.0 -> 0.164.0
+Date: Fri, 30 Oct 2026 20:20:38 +0000
+Message-ID: <581121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581115#issuecomment-6532668901
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581121
+X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+otelcol-contrib now includes the OBI receiver, whose `go.mod` replace points at `internal/obi-src`. The source step runs upstream's `scripts/prepare-obi.sh` and keeps that directory next to `go.mod`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Changelog: https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.164.0
 
-Command: `nixpkgs-review pr 581115`
-Commit: [`6d87e864a9a9b6eadb97b15535dfefd1998185b9`](https://github.com/NixOS/nixpkgs/commit/6d87e864a9a9b6eadb97b15535dfefd1998185b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d87e864a9a9b6eadb97b15535dfefd1998185b9..pull/581115/head))
-Merge: [`d9f3cfc27c3e05bd63822353dd1190cdbce9c4ca`](https://github.com/NixOS/nixpkgs/commit/d9f3cfc27c3e05bd63822353dd1190cdbce9c4ca)
+Commit and description written with Claude Code (claude-opus-5-5), reviewed by me.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/41121027102/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- nezha-theme-admin
-- nezha
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- nezha-theme-admin
-- nezha
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- nezha
-- nezha-theme-admin
+GitHub: https://github.com/NixOS/nixpkgs/pull/581121
+base-commit: b7db0965e2ca53d29e3b7fd56fbb119c537765a2
