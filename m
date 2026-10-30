@@ -1,54 +1,30 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] libslirp: 4.9.3 -> 4.9.5
-Date: Fri, 30 Oct 2026 18:11:30 +0000
-Message-ID: <567994.c6530097752@nixpkgs.nixlore.dev>
-In-Reply-To: <567994@nixpkgs.nixlore.dev>
-References: <567994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: make compound licenses the default
+Date: Fri, 30 Oct 2026 20:09:25 +0000
+Message-ID: <568049.rc4428026714@nixpkgs.nixlore.dev>
+In-Reply-To: <568049.patch.fd3888507470@nixpkgs.nixlore.dev>
+References: <568049@nixpkgs.nixlore.dev> <568049.patch.fd3888507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567994#issuecomment-6530097752
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568049#discussion_r4428026714
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks acceptable to backport. Needed for #578803.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -227,23 +228,62 @@ If this list is not empty, the package is marked as "insecure", meaning that it
+> [...]
+> -These generic options are also available:
+>  
+> -### `lib.licenses.free`, `"free"` {#lib.licenses.free-free}
+> +### Multiple Licenses {#sec-meta-license-multiple}
+> +
+> +If the package is covered under multiple licenses, the following license operators should be used.
+> +These produce compound licenses, and model the structure of SPDX license expressions.
+> +The semantics of these operators are defined in the [SPDX specification][spdx-spec].
 
-nixpkgs-review-gha
-## :white_check_mark: `nixpkgs-review` result for [#567994](https://github.com/NixOS/nixpkgs/pull/567994)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
-
-Command: `nixpkgs-review pr 567994 -p libslirp`
-Commit: [`7980b932b92e9f72d918635196325703f42977c8`](https://github.com/NixOS/nixpkgs/commit/7980b932b92e9f72d918635196325703f42977c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7980b932b92e9f72d918635196325703f42977c8..pull/567994/head))
-Merge: [`8da76bdfe65c571840ec4c165ec58e079c74954c`](https://github.com/NixOS/nixpkgs/commit/8da76bdfe65c571840ec4c165ec58e079c74954c)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/41103186951/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- libslirp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- libslirp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- libslirp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- libslirp
+```suggestion
+If the package is covered under multiple licenses, use license operators to produce compound licenses.
+These operators model the structure of SPDX license expressions, and their semantics are defined in the [SPDX specification][spdx-spec].
+```
