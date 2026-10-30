@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-calamine: 0.6.0 -> 0.8.3
-Date: Sun, 11 Oct 2026 09:50:16 +0000
-Message-ID: <466898.merged.1791712216@nixpkgs.nixlore.dev>
-In-Reply-To: <466898@nixpkgs.nixlore.dev>
-References: <466898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tskit: 1.0.0 -> 1.0.3
+Date: Fri, 30 Oct 2026 05:03:53 +0000
+Message-ID: <466742.c6515418273@nixpkgs.nixlore.dev>
+In-Reply-To: <466742@nixpkgs.nixlore.dev>
+References: <466742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466898
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466742#issuecomment-6515418273
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdcecd8af9e62524ba36a127e75a3c1189df7e65.
+#554025
