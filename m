@@ -1,57 +1,33 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinny-desktop: fix freeze on startup
-Date: Fri, 30 Oct 2026 02:48:25 +0000
-Message-ID: <580784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny-desktop: fix freeze on startup
+Date: Fri, 30 Oct 2026 02:48:26 +0000
+Message-ID: <580784.patch.f1fa4f0f9845@nixpkgs.nixlore.dev>
+In-Reply-To: <580784@nixpkgs.nixlore.dev>
+References: <580784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580784/commits/f1fa4f0f9845576878625690ec1b49ca462e1f0e
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/549174, gstreamer and some of its plugins have been added as cinny-desktop's runtime dependencies. But it seems that additional plugins are also required for it to work. I have encountered a freeze when launching cinny-desktop, with the following log messages:
-```plain
-GStreamer element autoaudiosink not found. Please install it
-
-(WebKitWebProcess:4618): GLib-GObject-CRITICAL **: 10:36:25.468: invalid (NULL) pointer instance
-
-(WebKitWebProcess:4618): GLib-GObject-CRITICAL **: 10:36:25.468: g_signal_connect_data: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
-```
-I added more gstreamer plugins and fixed this error, as well as a similar upstream [issue](https://github.com/cinnyapp/cinny-desktop/issues/423) regarding video playing.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580784
-base-commit: ff316b97eb4431daeb55c6ea6a9464628cf532f9
+ pkgs/by-name/ci/cinny-desktop/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 21d77ed98fca..9194b5e91392 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -78,6 +78,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gst-libav
+   ];
+ 
+   buildNoDefaultFeatures = true;
