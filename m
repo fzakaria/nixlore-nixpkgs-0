@@ -1,40 +1,40 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python3Packages.oslo-log: 8.3.0 -> 8.3.2
-Date: Fri, 30 Oct 2026 11:21:24 +0000
-Message-ID: <580938.patch.2a19a5e032ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] python3Packages.oslo-metrics: 0.16.0 -> 0.17.0
+Date: Fri, 30 Oct 2026 11:21:25 +0000
+Message-ID: <580938.patch.b773549069b9@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/2a19a5e032ec4a91bbf6df0bac5487acf3bf0632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/b773549069b9047f009a59708583548e5874510d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/oslo.log/compare/8.3.0...8.3.2
+Diff: https://github.com/openstack/oslo.metrics/compare/0.16.0...0.17.0
 ---
- pkgs/development/python-modules/oslo-log/default.nix | 4 ++--
+ pkgs/development/python-modules/oslo-metrics/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 9c02b3186e1c..c6630acf3438 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
+index d2503d24cdd5..f9642fd8bb6c 100644
+--- a/pkgs/development/python-modules/oslo-metrics/default.nix
++++ b/pkgs/development/python-modules/oslo-metrics/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "oslo-log";
--  version = "8.3.0";
-+  version = "8.3.2";
+   pname = "oslo-metrics";
+-  version = "0.16.0";
++  version = "0.17.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "oslo.log";
+     repo = "oslo.metrics";
      tag = finalAttrs.version;
--    hash = "sha256-teESuCQg8fxCWPMUWTTYyBIGSn9m916Uoy3UkWArVVs=";
-+    hash = "sha256-b57pX/+wFZV0vtMKqIUtVZBmlhTd5rZaqV8NSv9vfaQ=";
+-    hash = "sha256-LV4NGHs0lBtktjzboOsPOnA56QqjnaKwtGGdy5WlW6Q=";
++    hash = "sha256-LleTAA66sMbvIFz8tZkjvKqfcecv4b710kVhbNOKx4Y=";
    };
  
-   # Manually set version because prb wants to get it from the git upstream repository (and we are
+   # Manually set version since pbr wants to get it from git (not in a tarball)
