@@ -1,47 +1,54 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] cups-idprt-*: use fetchzip and update script; cups-idprt-update-script: init; cups-idprt-tspl: 1.4.7 -> 1.4.9; cups-idprt-barcode: 1.2.1 -> 1.2.21
-Date: Fri, 30 Oct 2026 19:07:31 +0000
-Message-ID: <581082@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] cups-idprt-mt888: use fetchzip
+Date: Fri, 30 Oct 2026 19:07:32 +0000
+Message-ID: <581082.patch.2989cfa24522@nixpkgs.nixlore.dev>
+In-Reply-To: <581082@nixpkgs.nixlore.dev>
+References: <581082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581082/commits/2989cfa24522f015a9272e4e31057e5f0c4258a4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581082
-base-commit: 36369d1715438546e7a02726702afb1f05624b3f
+ pkgs/by-name/cu/cups-idprt-mt888/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/cu/cups-idprt-mt888/package.nix b/pkgs/by-name/cu/cups-idprt-mt888/package.nix
+index 0fa4fd146d06..d44d77c25116 100644
+--- a/pkgs/by-name/cu/cups-idprt-mt888/package.nix
++++ b/pkgs/by-name/cu/cups-idprt-mt888/package.nix
+@@ -1,26 +1,23 @@
+ {
+   stdenvNoCC,
+   lib,
+-  fetchurl,
++  fetchzip,
+   autoPatchelfHook,
+   cups,
+-  unzip,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "cups-idprt-mt888";
+   version = "1.2.0";
+ 
+-  src = fetchurl {
+-    name = "idprt_mt888_printer_linux_driver.zip";
+-    url = "https://www.idprt.com/prt_v2/files/down_file/id/324/fid/780.html"; # NOTE: This is NOT an HTML page, but a ZIP file
+-    hash = "sha256-fmKDRa6NOXMM6IuxRK8sjToGhdPiHO6ZdfUVvR1KKb0=";
++  src = fetchzip {
++    url = "https://foreverfile.hprtcloud.com/hygj/annex_file/2025_11_05/nzItHOwRcu19AiAL/idprt_mt888_printer_linux_driver_v1.2.0.zip";
++    hash = "sha256-+5WGNG+lLnyizl+44CininMND4e01fEzVaqZEPwqcws=";
+   };
+ 
+   buildInputs = [ cups ];
+   nativeBuildInputs = [
+     autoPatchelfHook
+-    unzip
+   ];
+ 
+   installPhase =
