@@ -1,16 +1,27 @@
-From: "wenjinnn" <wenjinnn@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: 1.62.0 -> 1.63.0
-Date: Fri, 30 Oct 2026 15:36:22 +0000
-Message-ID: <579768.c6526715593@nixpkgs.nixlore.dev>
-In-Reply-To: <579768@nixpkgs.nixlore.dev>
-References: <579768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 30 Oct 2026 15:37:08 +0000
+Message-ID: <579760.rc4425430272@nixpkgs.nixlore.dev>
+In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579768#issuecomment-6526715593
-X-GitHub-Login: wenjinnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425430272
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passed the test on my machine.
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
+> @@ -102,7 +182,456 @@ let
+> [...]
+> +          v =
+> +            let
+> +              id =
+> +                (supportedEval (
+> +                  { config, ... }:
+> +                  {
+> +                    testServices.app.services.worker.identity.user = "worker-aaa";
+> +                    testServices.app.services.web.identity.sameUser = config.testServices.app.services.worker;
+
+didn't like https://github.com/DigitalBrewStudios/nixpkgs/pull/1/changes support relative references before as well? have those been omitted, since?
