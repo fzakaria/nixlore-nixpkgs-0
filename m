@@ -1,63 +1,40 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python3Packages.python-zaqarclient: 4.4.0 -> 4.7.0
-Date: Fri, 30 Oct 2026 11:21:36 +0000
-Message-ID: <580938.patch.c3f87abb157f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] python3Packages.python-zunclient: 5.4.0 -> 5.5.0
+Date: Fri, 30 Oct 2026 11:21:37 +0000
+Message-ID: <580938.patch.aeac9cbd6467@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/c3f87abb157f9a954c989cdfdf3f4d3aff5c61e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/aeac9cbd64674105c176f8ae311b8fbf1c291976
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/python-zaqarclient/compare/4.4.0...4.7.0
+Diff: https://github.com/openstack/python-zunclient/compare/5.4.0...5.5.0
 ---
- .../python-modules/python-zaqarclient/default.nix    | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-zunclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-zaqarclient/default.nix b/pkgs/development/python-modules/python-zaqarclient/default.nix
-index c8eab750749f..a7b7e29f31e4 100644
---- a/pkgs/development/python-modules/python-zaqarclient/default.nix
-+++ b/pkgs/development/python-modules/python-zaqarclient/default.nix
-@@ -17,18 +17,19 @@
-   sphinxHook,
-   stestrCheckHook,
-   stevedore,
-+  websocket-client,
- }:
+diff --git a/pkgs/development/python-modules/python-zunclient/default.nix b/pkgs/development/python-modules/python-zunclient/default.nix
+index a5c464664fd2..324289a20cb3 100644
+--- a/pkgs/development/python-modules/python-zunclient/default.nix
++++ b/pkgs/development/python-modules/python-zunclient/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-zaqarclient";
--  version = "4.4.0";
-+  version = "4.7.0";
+   pname = "python-zunclient";
+-  version = "5.4.0";
++  version = "5.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "python-zaqarclient";
+     repo = "python-zunclient";
      tag = finalAttrs.version;
--    hash = "sha256-bxB6f3HgTPeMkMYg+yEzkgHBkXPb6UMuKBo9XC74O/U=";
-+    hash = "sha256-atUQs3helpHj+j1q1fNCgSGED5bbi/d41lIJUWlSLkg=";
+-    hash = "sha256-Ps4V05obkbiy4dbPBOff3WQ1d502Ie303jAmtatNOdc=";
++    hash = "sha256-UoTaRdW6y/+RQiQxY+HRcIT4MThx7UvX1aNMGJSk6z4=";
    };
  
    # Manually set version since pbr wants to get it from git (not in a tarball)
-@@ -57,11 +58,16 @@ buildPythonPackage (finalAttrs: {
-     stevedore
-   ];
- 
-+  optional-dependencies = {
-+    websocket = [ websocket-client ];
-+  };
-+
-   nativeCheckInputs = [
-     ddt
-     requests-mock
-     stestrCheckHook
--  ];
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.websocket;
- 
-   pythonImportsCheck = [ "zaqarclient" ];
- 
