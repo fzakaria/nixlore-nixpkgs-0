@@ -1,32 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] love_0_10: Enable parallel building
-Date: Fri, 30 Oct 2026 15:58:11 +0000
-Message-ID: <581032.patch.3928f574ed7a@nixpkgs.nixlore.dev>
-In-Reply-To: <581032@nixpkgs.nixlore.dev>
-References: <581032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiosendspin: 10.2.1 -> 10.2.2
+Date: Fri, 30 Oct 2026 15:59:53 +0000
+Message-ID: <581033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581032/commits/3928f574ed7ae2ba53c3f3fe792c920dfc19ee13
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work fine with 40 cores, default-enabled in love_11 due to CMake.
----
- pkgs/by-name/lo/love_0_10/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/Sendspin/aiosendspin/compare/10.2.1...10.2.2
 
-diff --git a/pkgs/by-name/lo/love_0_10/package.nix b/pkgs/by-name/lo/love_0_10/package.nix
-index 65df1cdb8115..583f40f3bce5 100644
---- a/pkgs/by-name/lo/love_0_10/package.nix
-+++ b/pkgs/by-name/lo/love_0_10/package.nix
-@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
-     (lib.strings.withFeatureAs true "lua" (if withLuajit then "luajit" else "lua"))
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   env.NIX_CFLAGS_COMPILE = lib.optionalString withLuajit "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
- 
-   meta = {
+Changelog: https://github.com/Sendspin/aiosendspin/releases/tag/10.2.2
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581033
+base-commit: 08fa47ab5b6b5247b55ac3314ca2c0ee0d0d4d3d
