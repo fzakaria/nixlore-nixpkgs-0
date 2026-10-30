@@ -1,151 +1,51 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kwi: init at 0.1.0-unstable-2026-10-30
-Date: Fri, 30 Oct 2026 15:14:49 +0000
-Message-ID: <581011.patch.ef7442da7c46@nixpkgs.nixlore.dev>
-In-Reply-To: <581011@nixpkgs.nixlore.dev>
-References: <581011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.7.0 -> 0.8.0
+Date: Fri, 30 Oct 2026 15:16:42 +0000
+Message-ID: <580995.r5714420205@nixpkgs.nixlore.dev>
+In-Reply-To: <580995@nixpkgs.nixlore.dev>
+References: <580995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581011/commits/ef7442da7c4636868b93086b1c55d2df76466884
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580995#pullrequestreview-5714420205
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: opencode bigpickle
-Assisted-by: gemini-cli gemini 3.5 pro
----
- pkgs/kde/default.nix          |   1 +
- pkgs/kde/misc/kwi/default.nix | 111 ++++++++++++++++++++++++++++++++++
- 2 files changed, 112 insertions(+)
- create mode 100644 pkgs/kde/misc/kwi/default.nix
+Approved.
 
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index 2b7d55a76741..59d8516e4f8f 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -82,6 +82,7 @@ let
-         kio-snapshot = self.callPackage ./misc/kio-snapshot { };
-         klevernotes = self.callPackage ./misc/klevernotes { };
-         ktextaddons = self.callPackage ./misc/ktextaddons { };
-+        kwi = self.callPackage ./misc/kwi { };
-         marknote = self.callPackage ./misc/marknote { };
-         mpvqt = self.callPackage ./misc/mpvqt { };
-         phonon = self.callPackage ./misc/phonon { };
-diff --git a/pkgs/kde/misc/kwi/default.nix b/pkgs/kde/misc/kwi/default.nix
-new file mode 100644
-index 000000000000..0f9c25d921e9
---- /dev/null
-+++ b/pkgs/kde/misc/kwi/default.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  extra-cmake-modules,
-+  wrapQtAppsHook,
-+  libghostty-vt,
-+  testers,
-+  qtbase,
-+  qtdeclarative,
-+  qtshadertools,
-+  qtsvg,
-+  kconfig,
-+  kcoreaddons,
-+  kdbusaddons,
-+  kguiaddons,
-+  ki18n,
-+  kio,
-+  kirigami,
-+  kirigami-addons,
-+  kirigami-app-components,
-+  kitemmodels,
-+  knotifications,
-+  kparts,
-+  kpty,
-+  kwidgetsaddons,
-+  kwindowsystem,
-+  kxmlgui,
-+  qqc2-desktop-style,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kwi";
-+  version = "0.1.0-unstable-2026-10-30";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "utilities";
-+    repo = "kwi";
-+    rev = "e023240d202cd43004f52b2b0b8efcd979e62d80";
-+    hash = "sha256-XtlAzjFKUYh0ha3c9kqq5LYbN7XzAI8shmkbd+2VmoA=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    libghostty-vt
-+
-+    # Qt 6
-+    qtbase
-+    qtdeclarative
-+    qtshadertools
-+    qtsvg
-+
-+    # KDE Frameworks 6
-+    kconfig
-+    kcoreaddons
-+    kdbusaddons
-+    kguiaddons
-+    ki18n
-+    kio
-+    kirigami
-+    kirigami-addons
-+    kirigami-app-components
-+    kitemmodels
-+    knotifications
-+    kparts
-+    kpty
-+    kwidgetsaddons
-+    kwindowsystem
-+    kxmlgui
-+    qqc2-desktop-style
-+  ];
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "QT_QPA_PLATFORM=offscreen kwi --version";
-+      version = "0.1.0";
-+    };
-+  };
-+
-+  meta = {
-+    description = "Modern and fast terminal for KDE Plasma and other desktops";
-+    homepage = "https://invent.kde.org/utilities/kwi";
-+    license = with lib.licenses; [
-+      gpl2Only
-+      gpl3Only
-+      lgpl21Only
-+      lgpl3Only
-+      bsd2
-+      cc0
-+    ];
-+    mainProgram = "kwi";
-+    maintainers = [ ];
-+    teams = [ lib.teams.qt-kde ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+- results/llama-cpp-x86_64-linux/bin/llama-bench -hf unsloth/Qwen3.5-0.8B-MTP-GGUF:bf16
+load_backend: loaded BLAS backend from /nix/store/y8p4y1c58xxmrvz03jdqwhzb7hz08cbk-llama-cpp-0.8.0/bin/libggml-blas.so
+load_backend: loaded CPU backend from /nix/store/y8p4y1c58xxmrvz03jdqwhzb7hz08cbk-llama-cpp-0.8.0/bin/libggml-cpu-zen4.so
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen35 0.8B BF16               |   1.44 GiB |   772.85 M | BLAS       |      16 |           pp512 |       535.89 ± 57.70 |
+| qwen35 0.8B BF16               |   1.44 GiB |   772.85 M | BLAS       |      16 |           tg128 |         38.49 ± 0.59 |
+
+- results/llama-cpp-x86_64-linux/bin/llama-perplexity -hf unsloth/Qwen3.5-0.8B-MTP-GGUF:bf16 -f hellaswag_val_full.txt --hellaswag --hellaswag-tasks 40
+40      35.00000000%    [22.1345%, 50.4941%]
+
+- results/llama-cpp-sycl-x86_64-linux/bin/llama-bench -hf unsloth/Qwen3.5-0.8B-MTP-GGUF:bf16
+Found 2 SYCL devices:
+|  |                   |                                       |       |Max    |        |Max  |Global |                     |
+|  |                   |                                       |       |compute|Max work|sub  |mem    |                     |
+|ID|        Device Type|                                   Name|Version|units  |group   |group|size   |       Driver version|
+|--|-------------------|---------------------------------------|-------|-------|--------|-----|-------|---------------------|
+| 0| [level_zero:gpu:0]|             Intel Arc Pro B70 Graphics|   20.2|    256|    1024|   32| 34242M|           1.17.39395|
+| 1| [level_zero:gpu:1]|             Intel Arc Pro B70 Graphics|   20.2|    256|    1024|   32| 34242M|           1.17.39395|
+SYCL Optimization Feature:
+|ID|        Device Type|Reorder|
+|--|-------------------|-------|
+| 0| [level_zero:gpu:0]|      Y|
+| 1| [level_zero:gpu:1]|      Y|
+load_backend: loaded SYCL backend from /nix/store/ahlzzmgafdb5yk3qsyq5kpyq359zwdip-llama-cpp-0.8.0/bin/libggml-sycl.so
+load_backend: loaded CPU backend from /nix/store/ahlzzmgafdb5yk3qsyq5kpyq359zwdip-llama-cpp-0.8.0/bin/libggml-cpu-zen4.so
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| qwen35 0.8B BF16               |   1.44 GiB |   772.85 M | SYCL       |  -1 |           pp512 |   18824.42 ± 2779.13 |
+| qwen35 0.8B BF16               |   1.44 GiB |   772.85 M | SYCL       |  -1 |           tg128 |        218.54 ± 0.73 |
+
+- results/llama-cpp-sycl-x86_64-linux/bin/llama-perplexity -hf unsloth/Qwen3.5-0.8B-MTP-GGUF:bf16 -f hellaswag_val_full.txt --hellaswag --hellaswag-tasks 40
+40      35.00000000%    [22.1345%, 50.4941%]
+
+Reviewed-by: recutita <recutita@users.noreply.github.com>
