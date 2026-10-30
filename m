@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.semgrep: fix `semgrep-core` patchelf and pin mcp
-Date: Fri, 30 Oct 2026 19:27:13 +0000
-Message-ID: <580821.rc4427694392@nixpkgs.nixlore.dev>
-In-Reply-To: <580821@nixpkgs.nixlore.dev>
-References: <580821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.8.16 -> 3.8.19
+Date: Fri, 30 Oct 2026 19:27:57 +0000
+Message-ID: <580811.c6531730743@nixpkgs.nixlore.dev>
+In-Reply-To: <580811@nixpkgs.nixlore.dev>
+References: <580811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580821#discussion_r4427694392
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580811#issuecomment-6531730743
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/semgrep/semgrep-core.nix b/pkgs/development/python-modules/semgrep/semgrep-core.nix
-
- Can we minimize the diff by keeping the order the same?
-Also, use a separate commit for each package.
+Superseded by #581093
