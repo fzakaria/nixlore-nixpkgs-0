@@ -1,47 +1,54 @@
-From: "diamo-dev" <diamo-dev@users.noreply.github.com>
+From: "Diamo" <github.gangly602@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add option to use generic terminal name in nautilus-open-any-terminal
-Date: Fri, 30 Oct 2026 23:37:26 +0000
-Message-ID: <581190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add option to use generic terminal name in nautilus-open-any-terminal
+Date: Fri, 30 Oct 2026 23:37:27 +0000
+Message-ID: <581190.patch.52c0e0aa0add@nixpkgs.nixlore.dev>
+In-Reply-To: <581190@nixpkgs.nixlore.dev>
+References: <581190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581190/commits/52c0e0aa0addeeb50fd26e38429d7d13c2eba8c9
 X-GitHub-Login: diamo-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581190
-base-commit: 0902813ddfb7cc6c557221ac5b25c994e73cff9d
+ .../programs/nautilus-open-any-terminal.nix       | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/nautilus-open-any-terminal.nix b/nixos/modules/programs/nautilus-open-any-terminal.nix
+index 4604e5837f78..065414d4c841 100644
+--- a/nixos/modules/programs/nautilus-open-any-terminal.nix
++++ b/nixos/modules/programs/nautilus-open-any-terminal.nix
+@@ -20,6 +20,12 @@ in
+         emulators are listed in <https://github.com/Stunkymonkey/nautilus-open-any-terminal#supported-terminal-emulators>.
+       '';
+     };
++
++    useGenericTerminalName = lib.mkEnableOption null // {
++      description = ''
++        Whether or not to replace the terminal name with a generic "Terminal" in the context menu.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -36,11 +42,16 @@ in
+       "/share/nautilus-python/extensions"
+     ];
+ 
+-    programs.dconf = lib.optionalAttrs (cfg.terminal != null) {
++    programs.dconf = lib.optionalAttrs (cfg.terminal != null or cfg.useGenericTerminalName) {
+       enable = true;
+       profiles.user.databases = [
+         {
+-          settings."com/github/stunkymonkey/nautilus-open-any-terminal".terminal = cfg.terminal;
++          settings."com/github/stunkymonkey/nautilus-open-any-terminal" = (lib.optionalAttrs (cfg.terminal != null) {
++              terminal = cfg.terminal
++            })
++            // {
++              use-generic-terminal-name = cfg.useGenericTerminalName;
++            }
+           lockAll = true;
+         }
+       ];
