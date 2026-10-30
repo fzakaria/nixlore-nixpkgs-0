@@ -1,53 +1,54 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] jellyfin-mpv-shim: add mpv to PATH for the external backend
-Date: Fri, 30 Oct 2026 15:50:04 +0000
-Message-ID: <581026.patch.391a987f83b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] jellyfin-mpv-shim: fix licenses
+Date: Fri, 30 Oct 2026 15:50:05 +0000
+Message-ID: <581026.patch.64d630d7a010@nixpkgs.nixlore.dev>
 In-Reply-To: <581026@nixpkgs.nixlore.dev>
 References: <581026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026/commits/391a987f83b0776adc11831026cc72685b72f95c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026/commits/64d630d7a010c3a73db1830fa90b06c5a8fc6225
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index b5734baa53b2..a76a11f93037 100644
+index a76a11f93037..6fc1f51d7531 100644
 --- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
 +++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -3,6 +3,7 @@
-   python3Packages,
-   fetchPypi,
-   gobject-introspection,
-+  mpv,
-   wrapGAppsHook3,
- }:
- 
-@@ -30,7 +31,7 @@ python3Packages.buildPythonApplication rec {
- 
-   dependencies = with python3Packages; [
-     jellyfin-apiclient-python
--    mpv
-+    python3Packages.mpv
-     python-mpv-jsonipc
-     requests
- 
-@@ -69,6 +70,13 @@ python3Packages.buildPythonApplication rec {
-     done
-   '';
- 
-+  makeWrapperArgs = [
-+    "--suffix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ mpv ])
-+  ];
-+
-   # needed for pystray to access appindicator using GI
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+@@ -96,19 +96,18 @@ python3Packages.buildPythonApplication rec {
+       advanced features, such as bulk subtitle updates and launching commands on events.
+     '';
+     changelog = "https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v${version}";
+-    license = with lib.licenses; [
+-      # jellyfin-mpv-shim
+-      gpl3Only
+-      mit
+-
+-      # shader-pack licenses (github:iwalton3/default-shader-pack)
+-      # KrigBilateral, SSimDownscaler, NNEDI3
+-      gpl3Plus
+-      # Anime4K, FSRCNNX
+-      mit
+-      # Static Grain
+-      unlicense
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        # jellyfin-mpv-shim
++        gpl3Plus
++        # jellyfin-mpv-shim, and the Anime4K, NVIDIA Image Scaling, AMD FSR, AMD CAS and ArtCNN shaders
++        mit
++        # KrigBilateral, SSimDownscaler, NNEDI3 and FSRCNNX shaders
++        lgpl3Plus
++        # Static Grain and Anime4K AutoDownscalePre shaders
++        unlicense
++      ];
+     maintainers = with lib.maintainers; [
+       connor-grady
+       jojosch
