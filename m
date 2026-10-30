@@ -1,52 +1,52 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lemmy-{server,ui}: 0.19.20 -> 0.19.21
-Date: Fri, 30 Oct 2026 20:35:08 +0000
-Message-ID: <581124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lemmy-{server,ui}: 0.19.20 -> 0.19.21
+Date: Fri, 30 Oct 2026 20:35:09 +0000
+Message-ID: <581124.patch.7910ba6801b9@nixpkgs.nixlore.dev>
+In-Reply-To: <581124@nixpkgs.nixlore.dev>
+References: <581124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581124/commits/7910ba6801b9e253500e637114cdc0c7c807f06d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After I dropped the custom update script, I ran `nix-update` for both the packages, and it works.
-
-https://join-lemmy.org/news/2026-10-26_-_Lemmy_Release_v0.19.21_-_Security_Fixes
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581124
-base-commit: b196b51a7e73482a92bce325154d6b5f93cd80a5
+ pkgs/servers/web-apps/lemmy/pin.json   | 12 ++++++------
+ pkgs/servers/web-apps/lemmy/server.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+index 67de1c08e6fb..c085c8334683 100644
+--- a/pkgs/servers/web-apps/lemmy/pin.json
++++ b/pkgs/servers/web-apps/lemmy/pin.json
+@@ -1,8 +1,8 @@
+ {
+-  "serverVersion": "0.19.20",
+-  "uiVersion": "0.19.20",
+-  "serverHash": "sha256-qwc9hu+oCveG6DsBcUt6f2OZt68pogE7/rdG3L+EwJY=",
+-  "serverCargoHash": "sha256-Bw64QDL0v6SpcJkukB6lzNrrmsHPstLU/sFtAAbEgXI=",
+-  "uiHash": "sha256-hHZWIg7C6ZkJGlWJSNPMnc1rHRR4ZC1N1w3IcknFR5Y=",
+-  "uiPNPMDepsHash": "sha256-50IUUymGyaCAeMnWbYJlBytcULr9lvuY9kLVSEqHGL0="
++  "serverVersion": "0.19.21",
++  "uiVersion": "0.19.21",
++  "serverHash": "sha256-8PB3/XoDqzaptwwzqZSZjPYIcEHoasXsKPn1wwIUsEw=",
++  "serverCargoHash": "sha256-GjuP5ci1f6xGGrDkS8KyfP15Owj42YNITfK3T4MuHp0=",
++  "uiHash": "sha256-2M5noLwLo6x44dfrwLkz+X3BUpSiWoXmoahGGT94yak=",
++  "uiPNPMDepsHash": "sha256-hCyA8hKamPKfxJ8nq7wj+teoihhsijBnLGY6KI5DCbg="
+ }
+diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
+index 472b4036854b..465881546cf6 100644
+--- a/pkgs/servers/web-apps/lemmy/server.nix
++++ b/pkgs/servers/web-apps/lemmy/server.nix
+@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=session_middleware::tests::test_session_auth"
+ 
+     # tests require network access
+-    "--skip=scheduled_tasks::tests::test_nodeinfo_mastodon_social"
++    "--skip=scheduled_tasks::tests::test_nodeinfo_mastodon"
+     "--skip=scheduled_tasks::tests::test_nodeinfo_lemmy_ml"
+   ];
+ 
