@@ -1,54 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] _86box: use strictDeps and __structuredAttrs
-Date: Fri, 30 Oct 2026 12:25:37 +0000
-Message-ID: <580958.patch.bded830f5dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _86box-with-roms: migrate variant to by-name and preserve backwards compatibility for downstream users
+Date: Fri, 30 Oct 2026 12:25:38 +0000
+Message-ID: <580958.patch.666c6442851a@nixpkgs.nixlore.dev>
 In-Reply-To: <580958@nixpkgs.nixlore.dev>
 References: <580958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958/commits/bded830f5dfc39d820b17c01571a1b5b6a2f7316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958/commits/666c6442851a953b45b0b1d9059dc9e7cc8450a7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini 4 Argon
 ---
- pkgs/by-name/_8/_86box/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/_8/_86box-with-roms/package.nix | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix              |  5 -----
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/_8/_86box-with-roms/package.nix
 
-diff --git a/pkgs/by-name/_8/_86box/package.nix b/pkgs/by-name/_8/_86box/package.nix
-index 9c2af3bc015f..8ced07d0f7ef 100644
---- a/pkgs/by-name/_8/_86box/package.nix
-+++ b/pkgs/by-name/_8/_86box/package.nix
-@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "86box";
-   version = "6.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
+diff --git a/pkgs/by-name/_8/_86box-with-roms/package.nix b/pkgs/by-name/_8/_86box-with-roms/package.nix
+new file mode 100644
+index 000000000000..4acbc831c437
+--- /dev/null
++++ b/pkgs/by-name/_8/_86box-with-roms/package.nix
+@@ -0,0 +1,12 @@
++{
++  _86box,
++  ...
++}@args:
 +
-   src = fetchFromGitHub {
-     owner = "86Box";
-     repo = "86Box";
-@@ -65,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     qt5.wrapQtAppsHook
-   ]
-   ++ lib.optionals enableWayland [
--    kdePackages.extra-cmake-modules
-     wayland-scanner
-   ];
++_86box.override (
++  {
++    unfreeEnableRoms = true;
++    unfreeEnableDiscord = true;
++  }
++  // removeAttrs args [ "_86box" ]
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91340d1eaaca..f3fe62671bcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1079,11 +1079,6 @@ with pkgs;
  
-@@ -91,7 +93,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libmpg123.dev
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
--  ++ lib.optional enableWayland wayland
-+  ++ lib.optionals enableWayland [
-+    wayland
-+    kdePackages.extra-cmake-modules
-+    qt5.qtwayland
-+  ]
-   ++ lib.optionals enableVncRenderer [
-     libvncserver
-     libgcrypt
+   ### APPLICATIONS/EMULATORS
+ 
+-  _86box-with-roms = _86box.override {
+-    unfreeEnableRoms = true;
+-    unfreeEnableDiscord = true;
+-  };
+-
+   box64 = callPackage ../applications/emulators/box64 {
+     hello-x86_64 = if stdenv.hostPlatform.isx86_64 then hello else pkgsCross.gnu64.hello;
+   };
