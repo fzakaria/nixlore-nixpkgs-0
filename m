@@ -1,45 +1,78 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamtype: 0.9.2 -> 0.9.3
-Date: Fri, 30 Oct 2026 08:35:49 +0000
-Message-ID: <580840.patch.105bccc30a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <580840@nixpkgs.nixlore.dev>
-References: <580840@nixpkgs.nixlore.dev>
+Subject: KeePassXC: Out-of-bounds write in browser integration response encryption with oversized database responses
+Date: Fri, 30 Oct 2026 08:35:56 +0000
+Message-ID: <580841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580840/commits/105bccc30a9ded7e23c1500774cdb18f9c049f1e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580841
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/teamtype/teamtype/releases/tag/v0.9.3
-Diff: https://github.com/teamtype/teamtype/compare/v0.9.2...v0.9.3
-(cherry picked from commit 9d8f476f9042d0beecfe0392a01879a8d8afb3d4)
----
- pkgs/by-name/te/teamtype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3229)
 
-diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-index 00ed60400419..b9d9c7d0891f 100644
---- a/pkgs/by-name/te/teamtype/package.nix
-+++ b/pkgs/by-name/te/teamtype/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "teamtype";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "teamtype";
-     repo = "teamtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FsT1ako/3EIPynWuBqCSiwaZtMnsd7ypJnrh+4EDRwM=";
-+    hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
-   };
- 
--  cargoHash = "sha256-gphTpVKbmfYJSUasOCtNgyMKI9JU/if8KcH7Lu3Svjs=";
-+  cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## [CVE-2026-118673](https://tracker.security.nixos.org/suggestions/by-id/63647) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118673))
+
+**4.1 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**KeePassXC: Out-of-bounds write in browser integration response encryption with oversized database responses**
+KeePassXC is a cross-platform community-driven port of the Windows application KeePass Password Safe. From 2.3.0 until 2.8.0, KeePassXC browser integration encrypts authorized responses in src/browser/BrowserMessageBuilder.cpp using a fixed 1 MiB output vector even though Botan::Sodium::crypto_box_easy() writes the plaintext length plus crypto_box_MACBYTES. A browser-protocol client that can access the per-user IPC endpoint, has a valid database association, and causes an unlocked database to generate and encrypt a sufficiently large authorized response can trigger a sequential out-of-bounds write before any response is delivered. This issue is fixed in version 2.8.0.
+
+### References
+
+- [https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-3448-gh8j-3227](https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-3448-gh8j-3227) (`x_refsource_CONFIRM`)
+- [https://github.com/keepassxreboot/keepassxc/pull/13679](https://github.com/keepassxreboot/keepassxc/pull/13679) (`x_refsource_MISC`)
+- [https://github.com/keepassxreboot/keepassxc/commit/80e68bb4e8b89e383dd96b1bf5de169ca61367aa](https://github.com/keepassxreboot/keepassxc/commit/80e68bb4e8b89e383dd96b1bf5de169ca61367aa) (`x_refsource_MISC`)
+- [https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0](https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0) (`x_refsource_MISC`)
+
+## Affected packages
+
+- `keepassxc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+keepassxc+in%3Atitle+-%3E+in%3Atitle))
+  - 2.7.12@master
+  - 2.7.12@release-26.05
+
+## Affected package maintainers
+
+@SigmaSquadron, @ryand56
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/580841
