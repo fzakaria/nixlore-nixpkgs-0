@@ -1,29 +1,29 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] cups-idprt-tspl: 1.4.7 -> 1.4.9
-Date: Fri, 30 Oct 2026 19:07:35 +0000
-Message-ID: <581082.patch.ce6ccc6ee8bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] cups-idprt-barcode: 1.2.1 -> 1.2.21
+Date: Fri, 30 Oct 2026 19:07:36 +0000
+Message-ID: <581082.patch.861e22bd69f2@nixpkgs.nixlore.dev>
 In-Reply-To: <581082@nixpkgs.nixlore.dev>
 References: <581082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581082/commits/ce6ccc6ee8bb89c0cf8fbb67c981bee349af8295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581082/commits/861e22bd69f2ab330e8e7c3ed5b666e2246ee686
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use fetchzip, and tolerate the absence of backup PPD files.
+Also use fetchzip.
 
 Assisted-by: Claude Sonnet 5.5
 ---
- pkgs/by-name/cu/cups-idprt-tspl/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/cu/cups-idprt-barcode/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cups-idprt-tspl/package.nix b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
-index f165015c14f4..9d15187c7132 100644
---- a/pkgs/by-name/cu/cups-idprt-tspl/package.nix
-+++ b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
-@@ -1,23 +1,21 @@
+diff --git a/pkgs/by-name/cu/cups-idprt-barcode/package.nix b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
+index a5e3a85b5a94..a79fb83d8224 100644
+--- a/pkgs/by-name/cu/cups-idprt-barcode/package.nix
++++ b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
+@@ -1,26 +1,23 @@
  {
    stdenvNoCC,
    lib,
@@ -31,41 +31,27 @@ index f165015c14f4..9d15187c7132 100644
 +  fetchzip,
    autoPatchelfHook,
    cups,
-   e2fsprogs,
-   krb5,
-   libxcrypt-legacy,
 -  unzip,
  }:
  
  stdenvNoCC.mkDerivation {
-   pname = "cups-idprt-tspl";
--  version = "1.4.7";
-+  version = "1.4.9";
+   pname = "cups-idprt-barcode";
+-  version = "1.2.1";
++  version = "1.2.21";
  
 -  src = fetchurl {
--    name = "idprt_tspl_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
--    url = "https://www.idprt.com/prt_v2/files/down_file/id/283/fid/668.html"; # NOTE: This is NOT an HTML page, but a ZIP file
--    hash = "sha256-P3AKSqCh5onOv0itJayEJ6P5pmlkOwOh1OtUjg40BRw=";
+-    name = "idprt_label_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
+-    url = "https://www.idprt.com/prt_v2/files/down_file/id/265/fid/600.html"; # NOTE: This is NOT an HTML page, but a ZIP file
+-    hash = "sha256-jp8DDaTmCgNrHCJSSz1K3xDcSB8dQm6i1pICaMrBFaQ=";
 +  src = fetchzip {
-+    url = "https://foreverfile.hprtcloud.com/hygj/annex_file/2026_09_21/34fU8Zn99OEzcQhg/idprt_tspl_printer_linux_driver_v1.4.9.zip";
-+    hash = "sha256-OYwsXnJsDBlHUllDhqBMC9a8Q1uKeuWirlS+DJpPtM4=";
++    url = "https://foreverfile.hprtcloud.com/hygj/annex_file/2026_08_03/vzMD7D5IeyIYh979/idprt_label_printer_linux_driver_v1.2.21.zip";
++    hash = "sha256-HFEbVvCOzTeDEeWiBJ6+rmchirHMFxgPOV7U0NSSVLI=";
    };
  
-   buildInputs = [
-@@ -28,7 +26,6 @@ stdenvNoCC.mkDerivation {
-   ];
+   buildInputs = [ cups ];
    nativeBuildInputs = [
      autoPatchelfHook
 -    unzip
    ];
  
    installPhase =
-@@ -46,7 +43,7 @@ stdenvNoCC.mkDerivation {
-       mkdir -p $out/share/cups/model $out/lib/cups/filter
-       cp -r filter/${arch}/. $out/lib/cups/filter
-       cp -r ppd/. $out/share/cups/model
--      rm $out/share/cups/model/*.ppd~
-+      find $out/share/cups/model -name '*.ppd~' -delete
-       chmod +x $out/lib/cups/filter/*
-       runHook postInstall
-     '';
