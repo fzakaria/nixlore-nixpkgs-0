@@ -1,36 +1,46 @@
-From: "Lythe Marvin L. Lacre" <vcs@4rsxyzt.fyi>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update moni's entry
-Date: Fri, 30 Oct 2026 21:20:52 +0000
-Message-ID: <581140.patch.61656ead48df@nixpkgs.nixlore.dev>
-In-Reply-To: <581140@nixpkgs.nixlore.dev>
-References: <581140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adslib, sbom-tool, shelfmark, navbar-card: enable strictDeps
+Date: Fri, 30 Oct 2026 21:22:20 +0000
+Message-ID: <581139.c6533730859@nixpkgs.nixlore.dev>
+In-Reply-To: <581139@nixpkgs.nixlore.dev>
+References: <581139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581140/commits/61656ead48dfcfc6114c10cc314e83fdf37d93b3
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581139#issuecomment-6533730859
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index da5ee494c560..39872f0548fe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19832,11 +19832,11 @@
-     githubId = 46468162;
-   };
-   moni = {
--    email = "lythe1107@gmail.com";
-+    email = "nix@4rsxyzt.fyi";
-     matrix = "@fortuneteller2k:matrix.org";
-     github = "moni-dz";
-     githubId = 20619776;
--    name = "moni";
-+    name = "Lythe Marvin L. Lacre";
-   };
-   monkieeboi = {
-     name = "MonkieeBoi";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581139`
+Commit: [`232ca064a117265d27f0d1f9220d7b397d1228ce`](https://github.com/NixOS/nixpkgs/commit/232ca064a117265d27f0d1f9220d7b397d1228ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/232ca064a117265d27f0d1f9220d7b397d1228ce..pull/581139/head))
+Merge: [`ad9989ac313adbe7b03cd74992cf12180aa86032`](https://github.com/NixOS/nixpkgs/commit/ad9989ac313adbe7b03cd74992cf12180aa86032)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/41129656613/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
+
+- adslib
+- python314Packages.pyads
+- home-assistant-custom-lovelace-modules.navbar-card
+- python313Packages.pyads
+- sbom-tool
+- shelfmark
+
+---
+### `aarch64-linux`
+:white_check_mark: 6 packages built:
+
+- adslib
+- python314Packages.pyads
+- python313Packages.pyads
+- home-assistant-custom-lovelace-modules.navbar-card
+- sbom-tool
+- shelfmark
