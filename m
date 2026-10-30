@@ -1,21 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.5
-Date: Fri, 30 Oct 2026 08:42:32 +0000
-Message-ID: <580618.rc4421859709@nixpkgs.nixlore.dev>
-In-Reply-To: <580618.rc4420188019@nixpkgs.nixlore.dev>
-References: <580618@nixpkgs.nixlore.dev> <580618.rc4420188019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.gpu-unlock: init at 2.0.0-unstable-2026-10-28
+Date: Fri, 30 Oct 2026 09:35:57 +0000
+Message-ID: <580663.r5710462581@nixpkgs.nixlore.dev>
+In-Reply-To: <580663@nixpkgs.nixlore.dev>
+References: <580663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#discussion_r4421859709
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580663#pullrequestreview-5710462581
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
-> @@ -1,11 +1,11 @@
->  {
-> -  buildGoModule,
-> +  buildGo127Module,
+Approved.
 
-It will be once #537108 is in master
+LGTM from the build perspective. The redirect fix is confirmed and CI passes. But maybe we still need to test GPU runtime behavior.
+
+Anyway thanks :)
+
+Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
