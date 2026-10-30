@@ -1,53 +1,54 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mmclinton" <mmclinton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemmy-{server,ui}: 0.19.20 -> 0.19.21
-Date: Fri, 30 Oct 2026 21:38:16 +0000
-Message-ID: <581124.c6534000398@nixpkgs.nixlore.dev>
-In-Reply-To: <581124@nixpkgs.nixlore.dev>
-References: <581124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectral-mic: 0.9.0 -> 0.10.0
+Date: Fri, 30 Oct 2026 21:39:37 +0000
+Message-ID: <581149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581124#issuecomment-6534000398
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581149
+X-GitHub-Login: mmclinton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release update. Changelog: https://codeberg.org/mmc/spectral/src/tag/v0.10.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Highlights of 0.10.0: the CLI gains a man page, bash, fish and zsh completions, and typo suggestions; the interface moves to an embedded font, a new icon and Slint 1.18.1; the daemon's pipeline thread no longer polls at 100 Hz; and a batch of daemon, CLI and window fixes.
 
-Command: `nixpkgs-review pr 581124 -a lemmy-server.tests`
-Commit: [`bcb7c1b960ca61bddeff58542ad02ef5b0e4be00`](https://github.com/NixOS/nixpkgs/commit/bcb7c1b960ca61bddeff58542ad02ef5b0e4be00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb7c1b960ca61bddeff58542ad02ef5b0e4be00..pull/581124/head))
-Merge: [`7206d06aa613baf6c480e7868efec3b4c03fc2a1`](https://github.com/NixOS/nixpkgs/commit/7206d06aa613baf6c480e7868efec3b4c03fc2a1)
+One packaging-relevant change beyond version and hashes: the package now installs the man page and the three completions through `installShellFiles`, since 0.10.0 is the first release to ship them.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41128027826/attempts/1
+No breaking changes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lemmy-server
-- lemmy-server.tests.lemmy-server
-- lemmy-ui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lemmy-server
-- lemmy-server.tests.lemmy-server
-- lemmy-ui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- lemmy-server.tests.lemmy-server
-
-  :white_check_mark: 2 packages built:
-
-- lemmy-server
-- lemmy-ui
+GitHub: https://github.com/NixOS/nixpkgs/pull/581149
+base-commit: 326fab02ea84d6747755cf4249d29ea96f067128
