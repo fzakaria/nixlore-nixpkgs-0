@@ -1,47 +1,49 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.7 -> 2.5.8
-Date: Fri, 30 Oct 2026 19:09:41 +0000
-Message-ID: <581084.patch.f52ff4fcb691@nixpkgs.nixlore.dev>
-In-Reply-To: <581084@nixpkgs.nixlore.dev>
-References: <581084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaptop: init at 1.0.6
+Date: Fri, 30 Oct 2026 19:10:02 +0000
+Message-ID: <581085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581084/commits/f52ff4fcb6914e75af5214910cb10e118772fb68
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581085
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/louislam/uptime-kuma/compare/2.5.7...2.5.8
+Adds https://github.com/luis-ota/swaptop
 
-Changelog: https://github.com/louislam/uptime-kuma/releases/tag/2.5.8
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index a0548d0258ab..878cb96d4cce 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.7";
-+  version = "2.5.8";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-OY8lYz7VWY7ojN3a7vnj31c7G5+4cIJCwx2BPhImwaM=";
-+    hash = "sha256-9Sq35o1ecsNR28ooZb2m2phFT5CXe930FK6JLb4eMkc=";
-   };
- 
--  npmDepsHash = "sha256-091cmEjC4ijREEO7S42ANWCbdFBNBJdLx6EyzTlWUNo=";
-+  npmDepsHash = "sha256-aF5HXuPyIn1HZ7gWiJV1ABfJNkTnNqfE5rdG5Dccq/o=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+GitHub: https://github.com/NixOS/nixpkgs/pull/581085
+base-commit: c4b0b4d3714aa3bc15a419b4ea41f6f39d10954a
