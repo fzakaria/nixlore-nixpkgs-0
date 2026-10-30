@@ -1,55 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] ente-web: 1.3.59 -> 1.3.61
+Subject: [PATCH 3/6] photoprism: drop unnecessary -Wno-return-local-addr CGO flag
 Date: Fri, 30 Oct 2026 23:31:22 +0000
-Message-ID: <581187.patch.4840cf592dd1@nixpkgs.nixlore.dev>
-In-Reply-To: <581187@nixpkgs.nixlore.dev>
-References: <581187@nixpkgs.nixlore.dev>
+Message-ID: <581188.patch.904fe008822c@nixpkgs.nixlore.dev>
+In-Reply-To: <581188@nixpkgs.nixlore.dev>
+References: <581188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581187/commits/4840cf592dd1b00c2201bd0a404875304b4a3b4c
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581188/commits/904fe008822cad70c9a2e8c1fe8fca715168503c
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8f5d3ba7d9ce4b44b84bd36114a53856710fd19)
+The issue has long since been fixed upstream so this is no longer
+necessary
 ---
- pkgs/by-name/en/ente-web/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ph/photoprism/backend.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-index 0b51573925b6..5b1e7aa18069 100644
---- a/pkgs/by-name/en/ente-web/package.nix
-+++ b/pkgs/by-name/en/ente-web/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
+index 7aa4853bb929..eee392e27e5e 100644
+--- a/pkgs/by-name/ph/photoprism/backend.nix
++++ b/pkgs/by-name/ph/photoprism/backend.nix
+@@ -53,8 +53,7 @@ buildGoModule {
  
- buildNpmPackage (finalAttrs: {
-   pname = "ente-web-${enteApp}";
--  version = "1.3.59";
-+  version = "1.3.61";
+   subPackages = [ "cmd/photoprism" ];
  
-   src = fetchFromGitHub {
-     owner = "ente-io";
-@@ -35,7 +35,7 @@ buildNpmPackage (finalAttrs: {
-     ];
-     tag = "photos-v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-M2JFNfozDU6AeHpPul6rLtwxjc//CdxTLjl4vWojv8w=";
-+    hash = "sha256-ZLcjrauIdQdLCbMafYVpJVhc13DE7XBOt5awiQmnBnk=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/web";
+-  # https://github.com/mattn/go-sqlite3/issues/822
+-  CGO_CFLAGS = "-Wno-return-local-addr -I${libtensorflow}/include";
++  CGO_CFLAGS = "-I${libtensorflow}/include";
  
-@@ -47,11 +47,11 @@ buildNpmPackage (finalAttrs: {
-       sourceRoot
-       cargoRoot
-       ;
--    hash = "sha256-66MZPxwXkvna3IfDGH6vPJ5CxTaYl1AJ/7qGYKHt1Mg=";
-+    hash = "sha256-NMqkShAHqCcx25rlmWyvoZf/BqeIgzwWZT4Pzhajfr0=";
-   };
-   cargoRoot = "../rust";
+   CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
  
--  npmDepsHash = "sha256-+ygPdfrgVGephAtef7VhRrLGLtTb503BlaJbiIzfEl8=";
-+  npmDepsHash = "sha256-7kE2tT7/vfJIoAbg3up+Uao2+fmP6ccr+bYNFXxU174=";
- 
-   nativeBuildInputs = [
-     binaryen
