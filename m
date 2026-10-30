@@ -1,22 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "andreaserradev-gbj" <andreaserradev-gbj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-26.05] python3Packages.fastmcp: apply upstream teardown fix for anyio >= 4.14
-Date: Fri, 30 Oct 2026 01:38:09 +0000
-Message-ID: <580411.r5707117513@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 03:20:55 +0000
+Message-ID: <580411.c6514142174@nixpkgs.nixlore.dev>
 In-Reply-To: <580411@nixpkgs.nixlore.dev>
 References: <580411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580411#pullrequestreview-5707117513
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580411#issuecomment-6514142174
+X-GitHub-Login: andreaserradev-gbj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Done — force-pushed the amended commit (`3185a694a7`, same tree): message trimmed to title + one paragraph, and the disclosure converted to the trailer form the automation/AI policy requires (`Assisted-by: ollama (deepseek-v4.1-flash:1017-cloud)`).
 
-The code looks correct, but the commit message is not in line with what is acceptable.
+Thanks also for the pointer to #537770 — agreed this fix is the right shape for the stable branch, since the deselection there would leave the code broken.
 
-1. It does not include Assisted-by tag, as per project guidelines.
-2. The commit message is vastly longer than what could be considered reasonable. I suggest to trim it to title + a sentence or two giving a clue why it''s not a clean cherry-pick + necessary tags.
-
-Otherwise it would be good to go. Please adjust the commit message and we can merge then.
+Disclosure per the automation/AI policy: this comment was prepared with AI assistance and reviewed by the submitter.
