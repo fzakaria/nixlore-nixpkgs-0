@@ -1,43 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.iammeter: enable tests
-Date: Fri, 30 Oct 2026 09:24:30 +0000
-Message-ID: <580895.patch.1ef032013d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <580895@nixpkgs.nixlore.dev>
-References: <580895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixtamal:_2.3.0_=E2=86=92_2.4.0?=
+Date: Fri, 30 Oct 2026 09:35:12 +0000
+Message-ID: <580896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580895/commits/1ef032013d8fde422c073f499cc3479e2090dc14
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580896
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iammeter/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+https://nixtamal.toast.al/changelog/#2.4.0
 
-diff --git a/pkgs/development/python-modules/iammeter/default.nix b/pkgs/development/python-modules/iammeter/default.nix
-index d7ac4e66dfa2..408d766e2b64 100644
---- a/pkgs/development/python-modules/iammeter/default.nix
-+++ b/pkgs/development/python-modules/iammeter/default.nix
-@@ -3,6 +3,8 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytest-asyncio,
-+  pytestCheckHook,
-   requests,
-   setuptools,
-   voluptuous,
-@@ -30,6 +32,11 @@ buildPythonPackage (finalAttrs: {
-     voluptuous
-   ];
- 
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-   pythonImportsCheck = [ "iammeter" ];
- 
-   meta = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580896
+base-commit: 22609b28f952f26fb69ecf60038e722f4ba0966d
