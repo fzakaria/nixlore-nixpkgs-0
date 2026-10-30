@@ -1,53 +1,54 @@
-From: "AlJohri" <AlJohri@users.noreply.github.com>
+From: "Al Johri" <al.johri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kafkactl: 5.20.0 -> 5.21.0
-Date: Fri, 30 Oct 2026 18:25:15 +0000
-Message-ID: <581070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kafkactl: 5.20.0 -> 5.21.0
+Date: Fri, 30 Oct 2026 18:25:16 +0000
+Message-ID: <581070.patch.bea8c7c8d9e8@nixpkgs.nixlore.dev>
+In-Reply-To: <581070@nixpkgs.nixlore.dev>
+References: <581070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581070/commits/bea8c7c8d9e862474f9025c95ee841d2b440548d
 X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.21.0 requires Go 1.27, so the package moves to `buildGo127Module`.
+5.21.0 requires go >= 1.27.1 in go.mod, so build with buildGo127Module.
 
 Changelog: https://github.com/deviceinsight/kafkactl/blob/v5.21.0/CHANGELOG.md
 
-Commit and description written with Claude Code (claude-opus-5-5), reviewed by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581070
-base-commit: 7f1e5199810394c673bae0ea0da0285ccda9e429
+ pkgs/by-name/ka/kafkactl/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kafkactl/package.nix b/pkgs/by-name/ka/kafkactl/package.nix
+index cf17328f73ea..8fa4fb8fcbf9 100644
+--- a/pkgs/by-name/ka/kafkactl/package.nix
++++ b/pkgs/by-name/ka/kafkactl/package.nix
+@@ -1,21 +1,21 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "kafkactl";
+-  version = "5.20.0";
++  version = "5.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "deviceinsight";
+     repo = "kafkactl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jO1tSNhG0Lq01QiwewU0C2Hnc7nSnML35ESqnQgb9Js=";
++    hash = "sha256-fx2LartpXQbfAvXbfJRBDbdGKTjAX/c9cJruS3/Qms0=";
+   };
+ 
+-  vendorHash = "sha256-CE0Ybb7XSZeCksf15IBpDa9o4rQvrUp0OkkaKLOIGig=";
++  vendorHash = "sha256-0Z2TmEFH24wETl8V4PaSuSmiUz63mmlsr2l3hMUnY9E=";
+ 
+   doCheck = false;
+ 
