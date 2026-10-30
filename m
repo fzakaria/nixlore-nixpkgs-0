@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: disable compile-time SHA-NI for x86_64 compatibility
-Date: Wed, 28 Oct 2026 15:18:32 +0000
-Message-ID: <523125.c6472930284@nixpkgs.nixlore.dev>
-In-Reply-To: <523125@nixpkgs.nixlore.dev>
-References: <523125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypcode: 3.3.3 -> 4.0.1
+Date: Fri, 30 Oct 2026 01:26:58 +0000
+Message-ID: <523078.closed.1793323618@nixpkgs.nixlore.dev>
+In-Reply-To: <523078@nixpkgs.nixlore.dev>
+References: <523078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523125#issuecomment-6472930284
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523078
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #580092
+Closed without merging.
