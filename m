@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perplexity-mcp: 0-unstable-2026-10-17 -> 0-unstable-2026-10-21
-Date: Fri, 30 Oct 2026 03:48:22 +0000
-Message-ID: <580801.patch.bbcd2e5e2d74@nixpkgs.nixlore.dev>
-In-Reply-To: <580801@nixpkgs.nixlore.dev>
-References: <580801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] incus: 7.5.1 -> 7.6.0
+Date: Fri, 30 Oct 2026 03:52:30 +0000
+Message-ID: <580796.c6514532444@nixpkgs.nixlore.dev>
+In-Reply-To: <580796@nixpkgs.nixlore.dev>
+References: <580796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580801/commits/bbcd2e5e2d74e33348d18f2bafcbae6c61b1fc35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580796#issuecomment-6514532444
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perplexity-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/perplexity-mcp/package.nix b/pkgs/by-name/pe/perplexity-mcp/package.nix
-index 79af4d3af9b8..9e5db5cba97a 100644
---- a/pkgs/by-name/pe/perplexity-mcp/package.nix
-+++ b/pkgs/by-name/pe/perplexity-mcp/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "perplexity-mcp";
--  version = "0-unstable-2026-10-17";
-+  version = "0-unstable-2026-10-21";
- 
-   src = fetchFromGitHub {
-     owner = "perplexityai";
-     repo = "modelcontextprotocol";
--    rev = "6ba09f856ab8da91c171e5d60f0db9803c1753f5";
--    hash = "sha256-eb74r282SXlCOQCwF0N2dLaBBrNUaAfYOFH4jKWeL0g=";
-+    rev = "cd1d27cffe56739819abb3e56a18e26dbd88c487";
-+    hash = "sha256-yJyFuJFP4JXwyAPcDDS7XGc+3I6h6a4uotKsWVUmasY=";
-   };
- 
-   npmDepsHash = "sha256-XHV+F/rQ4fkygfXmRQWPNU6jQ7EFA2lkETMU6GGxujs=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580796 --additional-package incus.tests`
+Commit: `dca9c916ad774adb893d9870f7e164cf6fb91de1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- incus.tests
+
+  ✅ 1 package built:
+
+- incus
