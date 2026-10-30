@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] romm: fix import error
-Date: Fri, 30 Oct 2026 19:41:59 +0000
-Message-ID: <580640.c6531987359@nixpkgs.nixlore.dev>
-In-Reply-To: <580640@nixpkgs.nixlore.dev>
-References: <580640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfmigrate: 0.4.5 -> 0.4.6
+Date: Fri, 30 Oct 2026 19:53:59 +0000
+Message-ID: <580637.r5717935524@nixpkgs.nixlore.dev>
+In-Reply-To: <580637@nixpkgs.nixlore.dev>
+References: <580637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580640#issuecomment-6531987359
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580637#pullrequestreview-5717935524
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmmm, how come we didn't catch this on review? I guess it's because we build out a python env rather than doing a normal python build and test.
+Approved.
 
-I guess the nixos test would have caught it if we ran it?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
