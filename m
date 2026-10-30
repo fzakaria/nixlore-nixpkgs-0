@@ -1,40 +1,38 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "autopeasant" <autopeasant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/forgejo: wait for SSH user manager shutdown
-Date: Fri, 30 Oct 2026 20:41:44 +0000
-Message-ID: <581130.patch.6a78c048194a@nixpkgs.nixlore.dev>
-In-Reply-To: <581130@nixpkgs.nixlore.dev>
-References: <581130@nixpkgs.nixlore.dev>
+Subject: python3Packages.certifi: contents() fails decoding NSS bundle when NIX_SSL_CERT_FILE is unset
+Date: Fri, 30 Oct 2026 20:42:23 +0000
+Message-ID: <581131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581130/commits/6a78c048194ac31a5abe01a9849fc61a9ef44e0f
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581131
+X-GitHub-Login: autopeasant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SSH pushes leave a transient forgejo user manager running until the logout delay expires. On aarch64, specialisation activation overlaps its shutdown, causing user activation to fail with destructive transactions and closed D-Bus connections (exit status 4).
+## Bug
 
-Wait for the user runtime directory to disappear before activating the runner specialisation, so activation cannot race with logout teardown.
+`python3Packages.certifi.contents()` raises `UnicodeDecodeError` when `NIX_SSL_CERT_FILE` is unset and `contents()` is called before `where()`.
 
-Validated forgejo-runner.tests.latest and forgejo-runner.tests.lts on aarch64-linux and x86_64-linux, and treefmt on the changed file.
+Verified at Nixpkgs `31ecbaca1bdefa45dffc409f0250bd8039ea0010`: certifi 2026.07.22, Python 3.14.8, NSS CA certificates 3.131.1.
 
-Assisted-By: GitHub Copilot:gpt-6.1-sol
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
-Copilot-Session: 4f0bfb33-8717-4210-9528-8718f79f132d
+## Reproduction
+```sh
+nix shell --impure --expr 'let p = import (builtins.getFlake "github:NixOS/nixpkgs/31ecbaca1bdefa45dffc409f0250bd8039ea0010") {}; in p.python3.withPackages (ps: [ ps.certifi ])' --builders '' --cores 1 --max-jobs 1 --command env -u NIX_SSL_CERT_FILE python -c 'import certifi; certifi.contents()'
+```
+Expected: the CA bundle contents as a Python string.
+
+Actual:
+```text
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xc5 in position 261945: ordinal not in range(128)
+```
+## Cause and scope
+
+`pkgs/development/python-modules/certifi/default.nix` replaces upstream's ASCII bundle with the NSS bundle, which contains UTF-8 comments (8 non-ASCII bytes in this version). In `env.patch`, the Python >=3.11 `contents()` fallback still uses `read_text(encoding="ascii")`; the Python <3.11 fallback already uses UTF-8. This is a Nixpkgs patch/bundle integration mismatch, not a failure of upstream's original ASCII bundle.
+
+Calling `certifi.where()` first initializes `_CACERT_PATH`, after which `contents()` takes the patched UTF-8 branch and succeeds (465572 characters). The same bundle parses successfully with `ssl.SSLContext.load_verify_locations(cafile=certifi.where())` (169 CA certificates). This report concerns the text API and call-order dependence, not a general TLS or `where()` failure.
+
+Suggested fix: use UTF-8 consistently in the >=3.11 fallback, and add a test that unsets `NIX_SSL_CERT_FILE` and calls `contents()` before `where()` in a fresh Python process.
+
 ---
- nixos/tests/forgejo.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 7c39fac06e47..5c7462f548ea 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -281,6 +281,8 @@ let
-               server.succeed(f"echo {runner_registration.get("token")} > /forgejo-runner_token")
-               server.succeed(f"echo {runner_registration.get("uuid")} > /forgejo-runner_uuid")
- 
-+              # Wait for SSH logout to finish stopping the user manager before activation.
-+              server.wait_until_succeeds("test ! -d /run/user/$(id -u forgejo)")
-               server.succeed("${serverSystem}/specialisation/forgejo-runner/bin/switch-to-configuration test")
-               server.wait_for_unit("forgejo-runner-test.service")
-               server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'declared successfully'")
+GitHub: https://github.com/NixOS/nixpkgs/issues/581131
