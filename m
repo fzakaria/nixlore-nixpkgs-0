@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lethargii" <lethargii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotagents: 3.3.0 -> 3.4.0
-Date: Fri, 30 Oct 2026 11:06:04 +0000
-Message-ID: <580923.patch.9fce1286d60e@nixpkgs.nixlore.dev>
-In-Reply-To: <580923@nixpkgs.nixlore.dev>
-References: <580923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transition: init at 3.0
+Date: Fri, 30 Oct 2026 11:08:49 +0000
+Message-ID: <580924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580923/commits/9fce1286d60ed4f365ef9825f06c9772f3885058
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580924
+X-GitHub-Login: lethargii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotagents/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added the Transition application, a simple application for converting multimedia files to various audio formats written in Rust with GTK4/libadwaita (https://codeberg.org/grinka/transition). Added myself (lethargii) as maintainer of the package.
 
-diff --git a/pkgs/by-name/do/dotagents/package.nix b/pkgs/by-name/do/dotagents/package.nix
-index 28b4b0b727b0..b8f34e86ab96 100644
---- a/pkgs/by-name/do/dotagents/package.nix
-+++ b/pkgs/by-name/do/dotagents/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dotagents";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "dotagents";
-     tag = finalAttrs.version;
--    hash = "sha256-EnVCH0tKCUEcKu+CvkOgc3y9QM0k3rPeJbJ6qcfXVhI=";
-+    hash = "sha256-WJI6DMJarhlg1SdEGrxnuqV5YXUUvGtOnqRT6j9hSwE=";
-   };
- 
-   strictDeps = true;
-@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 4;
--    hash = "sha256-eDumJk2N7z5tvfvAkOWFUr1zZhaBQbA+yGtBf3OEKXg=";
-+    hash = "sha256-/74jSkTm965aKcZ/p25Bs26KaJmZCSZAUQ43dFYWZmg=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580924
+base-commit: 086873f31aea9365cb77f2df5620aadd1ac74acc
