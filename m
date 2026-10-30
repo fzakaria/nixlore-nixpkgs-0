@@ -1,15 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 26.1023.50603 -> 26.1027.30824
-Date: Fri, 30 Oct 2026 06:33:33 +0000
-Message-ID: <580702.merged.1793342013@nixpkgs.nixlore.dev>
-In-Reply-To: <580702@nixpkgs.nixlore.dev>
-References: <580702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.94 -> 0.0.95
+Date: Fri, 30 Oct 2026 06:34:43 +0000
+Message-ID: <580705.c6516588980@nixpkgs.nixlore.dev>
+In-Reply-To: <580705@nixpkgs.nixlore.dev>
+References: <580705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580705#issuecomment-6516588980
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964de16063afbdb3b6df676ee4570e7f308a621e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580705`
+Commit: `a6dd07bbd9aff055e39ccb38a298fb6ca2d19251`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- nixosTests.simple-container
+
+  ✅ 1 test built:
+
+- nixosTests.simple-vm
+
+  ✅ 9 packages built:
+
+- python313Packages.ty
+- nixos-test-driver
+- vscode-extensions.astral-sh.ty
+- python314Packages.ty
+- ty
+- tests.trivial-builders.references
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.lycheeLinkCheck.network
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- nixosTests.simple-container
+
+  ✅ 1 test built:
+
+- nixosTests.simple-vm
+
+  ✅ 9 packages built:
+
+- ty
+- vscode-extensions.astral-sh.ty
+- python314Packages.ty
+- python313Packages.ty
+- nixos-test-driver
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- tests.testers.nixosTest-example
+- tests.testers.lycheeLinkCheck.network
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- ty
+- python314Packages.ty
+- vscode-extensions.astral-sh.ty
+- python313Packages.ty
+- nixos-test-driver
