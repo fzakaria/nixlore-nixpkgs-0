@@ -1,28 +1,15 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: herdr-desktop at 0.1.9
-Date: Fri, 30 Oct 2026 12:58:09 +0000
-Message-ID: <580925.c6523396045@nixpkgs.nixlore.dev>
-In-Reply-To: <580925@nixpkgs.nixlore.dev>
-References: <580925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder-ui: 1.14.0 -> 1.15.0
+Date: Fri, 30 Oct 2026 12:59:17 +0000
+Message-ID: <580950.merged.1793365157@nixpkgs.nixlore.dev>
+In-Reply-To: <580950@nixpkgs.nixlore.dev>
+References: <580950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580925#issuecomment-6523396045
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580925 --tests`
-Commit: `97bc730ccfaeac780c089bf22db5ca2fa2b61eab`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- herdr-core
-- herdr-desktop
+Merged into master as a1fef8b0a804c561366481f933706c597b325019.
