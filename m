@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-frontdoor: 1.2.0 -> 2.0.0
-Date: Fri, 30 Oct 2026 23:22:16 +0000
-Message-ID: <537302.c6535603175@nixpkgs.nixlore.dev>
-In-Reply-To: <537302@nixpkgs.nixlore.dev>
-References: <537302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-kusto: 3.4.0 -> 4.0.0
+Date: Fri, 30 Oct 2026 23:24:22 +0000
+Message-ID: <537273.c6535631094@nixpkgs.nixlore.dev>
+In-Reply-To: <537273@nixpkgs.nixlore.dev>
+References: <537273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537302#issuecomment-6535603175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537273#issuecomment-6535631094
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 537302 --eval local`
-Commit: [`32e0ec1304012fe36e33a3cd713f9f0f1e8e1084`](https://github.com/NixOS/nixpkgs/commit/32e0ec1304012fe36e33a3cd713f9f0f1e8e1084) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32e0ec1304012fe36e33a3cd713f9f0f1e8e1084..pull/537302/head))
-Merge: [`632dff4472096beb418ceab6f0cba0d9f2465f9a`](https://github.com/NixOS/nixpkgs/commit/632dff4472096beb418ceab6f0cba0d9f2465f9a)
+Command: `nixpkgs-review pr 537273 --eval local`
+Commit: [`5446a2d3b0bc214f5156e0c9235944a319bfe679`](https://github.com/NixOS/nixpkgs/commit/5446a2d3b0bc214f5156e0c9235944a319bfe679) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5446a2d3b0bc214f5156e0c9235944a319bfe679..pull/537273/head))
+Merge: [`8e24db1772937bbb4f5295cdfa33ae13a22c25a6`](https://github.com/NixOS/nixpkgs/commit/8e24db1772937bbb4f5295cdfa33ae13a22c25a6)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41141649500/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41142053852/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8g6ym2w2rq3sgncd9psm893jlipslz76-python3.14-azure-mgmt-frontdoor-2.0.0-dist \
-  /nix/store/14d8n73zwfncl3zf6h1adshv77xh063a-python3.13-azure-mgmt-frontdoor-2.0.0 \
-  /nix/store/gg56a3avqrzrc16s7dk9l3g5p044gcan-python3.13-azure-mgmt-frontdoor-2.0.0-dist \
-  /nix/store/xjprx9xr1b9rva3y9m218ahn7l2ilcgm-python3.14-azure-mgmt-frontdoor-2.0.0
+  /nix/store/qbjk12zb71invn75aapm83g49br8dsic-python3.14-azure-mgmt-kusto-4.0.0-dist \
+  /nix/store/3h4y2cdjczf08z0023k5bsnaa6c65cbq-python3.14-azure-mgmt-kusto-4.0.0 \
+  /nix/store/l6srpaai6dg7n9aa02zar5aknl4l5xlk-python3.13-azure-mgmt-kusto-4.0.0-dist \
+  /nix/store/a31vx66dijqww71ypf1vzi7h9qgz9frv-python3.13-azure-mgmt-kusto-4.0.0
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0baixdahakg623flwa59ihnlzdihwzag-python3.14-azure-mgmt-frontdoor-2.0.0-dist \
-  /nix/store/8zx25fj067iz8w9g1dsjc610md47c2sn-python3.14-azure-mgmt-frontdoor-2.0.0 \
-  /nix/store/b5m9irz0ycfhgplp0jb52zlnxixnff40-python3.13-azure-mgmt-frontdoor-2.0.0 \
-  /nix/store/6b62gywvj507gi13568w76kafj1k2zwm-python3.13-azure-mgmt-frontdoor-2.0.0-dist
+  /nix/store/fhyyf4v20qd0wdpr6a2pybcdpsr10l3b-python3.14-azure-mgmt-kusto-4.0.0 \
+  /nix/store/6891b2zhcb7hy0yfi0cc54cz89drzspa-python3.14-azure-mgmt-kusto-4.0.0-dist \
+  /nix/store/w9qcz3mmvd3pw3ds1b3wwhrqlfqvkr68-python3.13-azure-mgmt-kusto-4.0.0 \
+  /nix/store/gznc3rr8jpxnkw01wd9a0j9xlh29rj7d-python3.13-azure-mgmt-kusto-4.0.0-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/f44z85i807g0cf8mvym7bk6h6sarb85s-python3.14-azure-mgmt-frontdoor-2.0.0 \
-  /nix/store/03j7405z3p3s3gl9h21pq06mp7n7jxgb-python3.13-azure-mgmt-frontdoor-2.0.0-dist \
-  /nix/store/dasj3fkrnp4bznd3qdknn6vjn27nxqml-python3.14-azure-mgmt-frontdoor-2.0.0-dist \
-  /nix/store/mx7jlchhwklrdj2v5qx4f4j3ymx0mq7g-python3.13-azure-mgmt-frontdoor-2.0.0
+  /nix/store/aq6xrxc6kcxg9icykjhwg4disny5a682-python3.13-azure-mgmt-kusto-4.0.0 \
+  /nix/store/p0fvd66dmfvfc790pri8m5l3zlk9knn7-python3.14-azure-mgmt-kusto-4.0.0 \
+  /nix/store/agaljwb6cmdqf7ajd833pygjwhvmjia9-python3.14-azure-mgmt-kusto-4.0.0-dist \
+  /nix/store/cgygcjksi4v07zwn3ajsriw5dp63p9dk-python3.13-azure-mgmt-kusto-4.0.0-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.azure-mgmt-frontdoor
-- python314Packages.azure-mgmt-frontdoor
+- python314Packages.azure-mgmt-kusto
+- python313Packages.azure-mgmt-kusto
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.azure-mgmt-frontdoor
-- python314Packages.azure-mgmt-frontdoor
+- python313Packages.azure-mgmt-kusto
+- python314Packages.azure-mgmt-kusto
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.azure-mgmt-frontdoor
-- python314Packages.azure-mgmt-frontdoor
+- python313Packages.azure-mgmt-kusto
+- python314Packages.azure-mgmt-kusto
