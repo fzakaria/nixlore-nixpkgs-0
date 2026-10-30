@@ -1,17 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3: patch bundled pip
-Date: Fri, 30 Oct 2026 09:11:15 +0000
-Message-ID: <580722.c6519185056@nixpkgs.nixlore.dev>
-In-Reply-To: <580722@nixpkgs.nixlore.dev>
-References: <580722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ziglint: 0.7.0 -> 0.7.1
+Date: Fri, 30 Oct 2026 09:46:24 +0000
+Message-ID: <580710.r5710566217@nixpkgs.nixlore.dev>
+In-Reply-To: <580710@nixpkgs.nixlore.dev>
+References: <580710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580722#issuecomment-6519185056
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580710#pullrequestreview-5710566217
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there is no system ca store in the build environment some tests failed. I fixed those I found.
+Approved.
 
-There are probably, other packages that will fail tests, because they now need cacert, but I can probably not test every package.
+Reviewed-by: xqtc161 <xqtc161@users.noreply.github.com>
