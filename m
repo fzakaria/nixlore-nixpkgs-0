@@ -1,15 +1,15 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SiYuan 3.8.7 through 3.8.8 Path Traversal via GLOBALROOT Alias
-Date: Fri, 30 Oct 2026 15:27:46 +0000
-Message-ID: <580536.c6526505614@nixpkgs.nixlore.dev>
-In-Reply-To: <580536@nixpkgs.nixlore.dev>
-References: <580536@nixpkgs.nixlore.dev>
+Subject: Re: ESPHome Device Builder allows unauthenticated dashboard access via the HA add-on ingress site bound to all interfaces
+Date: Fri, 30 Oct 2026 15:35:41 +0000
+Message-ID: <580537.c6526701112@nixpkgs.nixlore.dev>
+In-Reply-To: <580537@nixpkgs.nixlore.dev>
+References: <580537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580536#issuecomment-6526505614
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580537#issuecomment-6526701112
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/576868
+Only versions <1.10.0 are affected while we have 1.24.0. Therefore the issue does not impact nixpkgs.
