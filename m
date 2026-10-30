@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] taplo: use native-tls to trust the system CA store
-Date: Fri, 30 Oct 2026 15:13:51 +0000
-Message-ID: <581010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taplo: use native-tls to trust the system CA store
+Date: Fri, 30 Oct 2026 15:13:52 +0000
+Message-ID: <581010.patch.ae4c3e8dcb4d@nixpkgs.nixlore.dev>
+In-Reply-To: <581010@nixpkgs.nixlore.dev>
+References: <581010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581010/commits/ae4c3e8dcb4d86d5b100a4c8263978b6e47afef4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576569.
+taplo built with the default rustls-tls feature. reqwest then embeds the
+webpki-roots trust store, which still contains emSign ECC Root CA - G3.
+A cacert update did not change the roots that taplo trusts.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Build with native-tls instead. reqwest then uses OpenSSL on Linux and
+Security.framework on Darwin, which read the system CA store.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+See #576544.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5)
+(cherry picked from commit 05df0b283b4941b630b613a06891596ed96a45bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581010
-base-commit: e9d57a678302e53359a0788fa3def6981802a2c1
+ pkgs/by-name/ta/taplo/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
+index 105b0140ea67..946e9fae6ce0 100644
+--- a/pkgs/by-name/ta/taplo/package.nix
++++ b/pkgs/by-name/ta/taplo/package.nix
+@@ -46,7 +46,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [ openssl ];
+ 
+-  buildFeatures = lib.optional withLsp "lsp";
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "completions"
++    "lint"
++    "native-tls"
++    "toml-test"
++  ]
++  ++ lib.optional withLsp "lsp";
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd taplo \
