@@ -1,12 +1,12 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] beamPackages.livebook: 0.19.9 -> 0.19.10
-Date: Fri, 30 Oct 2026 20:05:49 +0000
-Message-ID: <581107.rc4427998758@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 20:06:21 +0000
+Message-ID: <581107.rc4428003062@nixpkgs.nixlore.dev>
 In-Reply-To: <581107.rc4427965168@nixpkgs.nixlore.dev>
 References: <581107@nixpkgs.nixlore.dev> <581107.rc4427965168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581107#discussion_r4427998758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581107#discussion_r4428003062
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      tests = {
 >        livebook-service = nixosTests.livebook-service;
 
-I must be missing something. What are you suggesting?
+oh, i see, changing the test to inherit.
