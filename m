@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 6.5.4 -> 6.5.5
-Date: Fri, 30 Oct 2026 05:32:05 +0000
-Message-ID: <580409.c6515772385@nixpkgs.nixlore.dev>
-In-Reply-To: <580409@nixpkgs.nixlore.dev>
-References: <580409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: 2026.9.2.14 -> 2026.10.23.19
+Date: Fri, 30 Oct 2026 05:59:27 +0000
+Message-ID: <580407.c6516117670@nixpkgs.nixlore.dev>
+In-Reply-To: <580407@nixpkgs.nixlore.dev>
+References: <580407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580409#issuecomment-6515772385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580407#issuecomment-6516117670
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580409`
-Commit: [`2ddb30592a6050cacd21143a6ae8c109f6b68eca`](https://github.com/NixOS/nixpkgs/commit/2ddb30592a6050cacd21143a6ae8c109f6b68eca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ddb30592a6050cacd21143a6ae8c109f6b68eca..pull/580409/head))
-Merge: [`93bb3359a92899bbd977f300eb19e8b58a3f4108`](https://github.com/NixOS/nixpkgs/commit/93bb3359a92899bbd977f300eb19e8b58a3f4108)
+Command: `nixpkgs-review pr 580407`
+Commit: [`1ad2ef0d18897fe6c5f0a61e963219ce521b7e21`](https://github.com/NixOS/nixpkgs/commit/1ad2ef0d18897fe6c5f0a61e963219ce521b7e21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ad2ef0d18897fe6c5f0a61e963219ce521b7e21..pull/580407/head))
+Merge: [`7c31332c49676a788823ca43f7af8301e6765fa0`](https://github.com/NixOS/nixpkgs/commit/7c31332c49676a788823ca43f7af8301e6765fa0)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41007952779/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41011125894/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n6h485zh3b308580y6pylhfcrbg959nr-xpra-6.5.5 \
-  /nix/store/kj3md93xziqxmh7azhfj49jj6dbcd0fc-xpra-6.5.5 \
-  /nix/store/0ldbrici3sccsc4iaial310apkbd7hc9-xpra-6.5.5-dist \
-  /nix/store/569gpirfdav5aq52lamydvhr8k1c4pf9-x11docker-7.8.0 \
-  /nix/store/h9y6bd85k274sddwdijfmxb45yd9sqnf-xpra-6.5.5-dist
+  /nix/store/7j8awzvb2045vf2v6cw25jj051g06g7a-python3.13-coinmetrics-api-client-2026.10.23.19-dist \
+  /nix/store/vl5sailpsns0plyy7k5sc8prk4aiz7hp-python3.14-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/zs893409ri925dqns4b1pwnvmij0knir-python3.13-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/g88v9wg123fg022wq5k8ib48pn5vl9np-python3.14-coinmetrics-api-client-2026.10.23.19-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -46,26 +45,44 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vcfl74jfmg7b29rmc0zxbaf46xjb7b0b-xpra-6.5.5 \
-  /nix/store/dlpzq9kwrh7598k3q7mgilpslbjank75-x11docker-7.8.0 \
-  /nix/store/4m1zk77k8xfygsqqa20qpylags3h31n2-xpra-6.5.5 \
-  /nix/store/5lxi9kgx98ym45ai6sf3p0jqmp6dqswx-xpra-6.5.5-dist \
-  /nix/store/f7mal1cqiklp29q3hlna1kz7k10777wg-xpra-6.5.5-dist
+  /nix/store/h4abi1xw4pwgsb9p8n11i4wj1hdqvyfq-python3.14-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/8pk7s27a17nv60506l7a0f4ydixgkqia-python3.13-coinmetrics-api-client-2026.10.23.19-dist \
+  /nix/store/j3fd1kd988ch0sj1wwrnnvr27nx4pa0k-python3.13-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/mv8yrx3mlzi5lyibi3vazf0qp3wpqa9b-python3.14-coinmetrics-api-client-2026.10.23.19-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/yfjmgf9324d32y4gbs8npbma7j39q903-python3.14-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/d8hb3pxaxf4vjss1pblf8mrms4xammv7-python3.13-coinmetrics-api-client-2026.10.23.19 \
+  /nix/store/7jsrybinh5q8sjcfwzb4is40nrca6i00-python3.13-coinmetrics-api-client-2026.10.23.19-dist \
+  /nix/store/fbv1i3czjl13044l53hp7xya84lby68b-python3.14-coinmetrics-api-client-2026.10.23.19-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- xpra
-- x11docker
-- xpraWithNvenc
+- python314Packages.coinmetrics-api-client
+- python313Packages.coinmetrics-api-client
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- xpra
-- x11docker
-- xpraWithNvenc
+- python314Packages.coinmetrics-api-client
+- python313Packages.coinmetrics-api-client
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.coinmetrics-api-client
+- python314Packages.coinmetrics-api-client
