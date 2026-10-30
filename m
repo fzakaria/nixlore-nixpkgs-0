@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-notification: 1.3.6 -> 1.3.8
-Date: Fri, 30 Oct 2026 12:51:01 +0000
-Message-ID: <580951.c6523265890@nixpkgs.nixlore.dev>
-In-Reply-To: <580951@nixpkgs.nixlore.dev>
-References: <580951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: herdr-desktop at 0.1.9
+Date: Fri, 30 Oct 2026 12:52:44 +0000
+Message-ID: <580925.rc4423806076@nixpkgs.nixlore.dev>
+In-Reply-To: <580925.rc4423536625@nixpkgs.nixlore.dev>
+References: <580925@nixpkgs.nixlore.dev> <580925.rc4423536625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580951#issuecomment-6523265890
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580925#discussion_r4423806076
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver wants to merge this PR.
+> diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +  cargoHash = "sha256-NOLcdtc9zLojjkEwGbjiTGTxDhX9w42hWtNrrE3kID4=";
+> +
+> +  zigDeps = zig_0_16.fetchDeps {
+> +    inherit (finalAttrs) pname version;
+> +    src = "${finalAttrs.src}/vendor/ghostty";
+> +    fetchAll = true;
+> +    hash = "sha256-G9xbZ/pyQTDIfzG0h++i70a45zpwyYpZMBZfAnoOQw0=";
+> +  };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: keenanweaver is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: keenanweaver is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Ah yeah, you're right. However, in the current source repos, they point to different hashes: https://github.com/herdrdev/herdr-app/tree/master/vendor vs https://github.com/herdrdev/herdr-core/tree/master/vendor
