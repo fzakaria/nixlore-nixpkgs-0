@@ -1,15 +1,15 @@
-From: "jvasileff" <jvasileff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-full: 2.2.0 -> 2.3.0
-Date: Fri, 30 Oct 2026 01:46:43 +0000
-Message-ID: <569844.c6512920555@nixpkgs.nixlore.dev>
-In-Reply-To: <569844@nixpkgs.nixlore.dev>
-References: <569844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bosch-alarm-mode2: 0.4.10 -> 0.4.11
+Date: Fri, 30 Oct 2026 05:49:17 +0000
+Message-ID: <569666.c6515988110@nixpkgs.nixlore.dev>
+In-Reply-To: <569666@nixpkgs.nixlore.dev>
+References: <569666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569844#issuecomment-6512920555
-X-GitHub-Login: jvasileff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569666#issuecomment-6515988110
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build with the patch, no problem, on macOS 27. It appears the failure was due to the github runner's auto-allocate-uids, and would likely also fail without the patch (i.e. 2.2.0 would fail with the same runner). The failing code hasn't changed.
+#571402
