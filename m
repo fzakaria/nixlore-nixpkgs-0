@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amnezia-vpn: fails to connect using subscription keys and configuration files
-Date: Tue, 22 Sep 2026 14:32:05 +0000
-Message-ID: <474746.c5778382841@nixpkgs.nixlore.dev>
-In-Reply-To: <474746@nixpkgs.nixlore.dev>
-References: <474746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 1.19.0 -> 1.22.1
+Date: Fri, 30 Oct 2026 05:05:14 +0000
+Message-ID: <474659.c6515434964@nixpkgs.nixlore.dev>
+In-Reply-To: <474659@nixpkgs.nixlore.dev>
+References: <474659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474746#issuecomment-5778382841
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474659#issuecomment-6515434964
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/amnezia-vpn-api-timeout-errors-1100-1103/79935/2
+#580474
