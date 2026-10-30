@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotools: 0.44.0 -> 0.52.0
+Subject: [PATCH 1/2] nixos/reframe: fix eval error in option definition
 Date: Fri, 30 Oct 2026 01:10:55 +0000
-Message-ID: <580759.patch.394f4563c2eb@nixpkgs.nixlore.dev>
-In-Reply-To: <580759@nixpkgs.nixlore.dev>
-References: <580759@nixpkgs.nixlore.dev>
+Message-ID: <580760.patch.bfe58ebbac58@nixpkgs.nixlore.dev>
+In-Reply-To: <580760@nixpkgs.nixlore.dev>
+References: <580760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580759/commits/394f4563c2eb10550efa5737987386d68456d0d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580760/commits/bfe58ebbac580599416126857394cdd9d5d6a9dc
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gotools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/reframe.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotools/package.nix b/pkgs/by-name/go/gotools/package.nix
-index 416f1b7e5a99..9c5eda9c1132 100644
---- a/pkgs/by-name/go/gotools/package.nix
-+++ b/pkgs/by-name/go/gotools/package.nix
-@@ -9,17 +9,17 @@
+diff --git a/nixos/modules/services/networking/reframe.nix b/nixos/modules/services/networking/reframe.nix
+index 7bd9ff892a40..6e92cadfd29a 100644
+--- a/nixos/modules/services/networking/reframe.nix
++++ b/nixos/modules/services/networking/reframe.nix
+@@ -13,9 +13,11 @@ in
+     enable = lib.mkEnableOption "DRM/KMS based remote desktop for Linux that supports Wayland/NVIDIA/headless/login…";
+     package = lib.mkPackageOption pkgs "reframe" { };
+     configs = lib.mkOption {
+-      type = lib.types.submodule {
+-        freeformType = settingsFormat.type;
+-      };
++      type = lib.types.attrsOf (
++        lib.types.submodule {
++          freeformType = settingsFormat.type;
++        }
++      );
+       default = { };
  
- buildGoModule (finalAttrs: {
-   pname = "gotools";
--  version = "0.44.0";
-+  version = "0.52.0";
- 
-   # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is too basic to browse
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F9DyZAZdrKCrCIB6FZP0KrOwPNRLk0ZQoNMHGMHd0UY=";
-+    hash = "sha256-invRApL81q9uIUCbBUhWGyS+14OKK6HZYdONzhHGKP4=";
-   };
- 
--  vendorHash = "sha256-HpWkPsRJ0vCqJi9LoZcVbzeoPQ2B9ftZwuS1r47W7Sc=";
-+  vendorHash = "sha256-+1/eKOwN4yUvLCgGRJbW6MTleIEodfcIoEHCBRHd2MQ=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+       description = "Configurations for ReFrame";
