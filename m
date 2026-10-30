@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
-Date: Thu, 29 Oct 2026 13:55:26 +0000
-Message-ID: <482818.merged.1793282126@nixpkgs.nixlore.dev>
-In-Reply-To: <482818@nixpkgs.nixlore.dev>
-References: <482818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.customtkinter: 5.2.2 -> 6.0.0
+Date: Fri, 30 Oct 2026 05:06:34 +0000
+Message-ID: <482624.c6515451707@nixpkgs.nixlore.dev>
+In-Reply-To: <482624@nixpkgs.nixlore.dev>
+References: <482624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482624#issuecomment-6515451707
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2d31f2a0593359576b5c41cb762a13e62fe711.
+#553193
