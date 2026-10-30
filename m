@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scraper: 0.27.0 -> 0.29.0
-Date: Fri, 30 Oct 2026 12:34:27 +0000
-Message-ID: <580962.patch.9d8565587fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <580962@nixpkgs.nixlore.dev>
-References: <580962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _86box{,-with-roms}: use strictDeps and structuredAttrs, migrate roms variant to by-name
+Date: Fri, 30 Oct 2026 12:40:21 +0000
+Message-ID: <580958.c6523069472@nixpkgs.nixlore.dev>
+In-Reply-To: <580958@nixpkgs.nixlore.dev>
+References: <580958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580962/commits/9d8565587fe23c4fc578a9058e1aaa0f31ab0dac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958#issuecomment-6523069472
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scraper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scraper/package.nix b/pkgs/by-name/sc/scraper/package.nix
-index 330d9316f9ed..cda824872b32 100644
---- a/pkgs/by-name/sc/scraper/package.nix
-+++ b/pkgs/by-name/sc/scraper/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "scraper";
--  version = "0.27.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "rust-scraper";
-     repo = "scraper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6gCoF+Uafw0WISuksBh4kwF7TL6N73Y8CpkcKe8Nyqw=";
-+    hash = "sha256-LEmoVYk93J309d0ThBvycSbzhIX25YVAY/HMoC09qM4=";
-   };
- 
--  cargoHash = "sha256-Mse6pO9VXturMxMpPe3zaNTsvRpADdns1zu/pX4mfgE=";
-+  cargoHash = "sha256-DXKXAvtjILlk5C14EjSZpgGPV0Hltg+KE1GAb1OYgao=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 580958`
+Commit: [`fd0aa3ff39c3b1736b11d612d36d2f179b342285`](https://github.com/NixOS/nixpkgs/commit/fd0aa3ff39c3b1736b11d612d36d2f179b342285) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd0aa3ff39c3b1736b11d612d36d2f179b342285..pull/580958/head))
+Merge: [`9d45789ee294c305bfd0eac49114ff5a4ee30c22`](https://github.com/NixOS/nixpkgs/commit/9d45789ee294c305bfd0eac49114ff5a4ee30c22)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/41055352858/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- _86box
+- _86box-with-roms
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _86box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- _86box
+- _86box-with-roms
