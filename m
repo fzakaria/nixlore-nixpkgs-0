@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] healthchecks: 4.4 -> 5.0.3; healthchecks: add debtquity as maintainer
-Date: Thu, 29 Oct 2026 15:31:15 +0000
-Message-ID: <580302.merged.1793287875@nixpkgs.nixlore.dev>
-In-Reply-To: <580302@nixpkgs.nixlore.dev>
-References: <580302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clickhouse: reload on configuration change
+Date: Fri, 30 Oct 2026 22:19:07 +0000
+Message-ID: <580299.rc4428965082@nixpkgs.nixlore.dev>
+In-Reply-To: <580299.patch.f5ebbee429e8@nixpkgs.nixlore.dev>
+References: <580299@nixpkgs.nixlore.dev> <580299.patch.f5ebbee429e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580299#discussion_r4428965082
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c9ae63910bc991820b9eec71df55cee1a46d4c.
+> diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+> @@ -137,6 +137,15 @@ in
+> [...]
+> +      # the server watches modification times, which store paths never change
+> +      reloadTriggers = [
+> +        serverConfigFile
+> +        usersConfigFile
+> +        cfg.extraServerConfig
+> +        cfg.extraUsersConfig
+> +      ];
+> +      reload = "${cfg.package}/bin/clickhouse-client --query 'SYSTEM RELOAD CONFIG'";
+
+Server may not be configured to listen the default port, or may have a password for `default` user.
