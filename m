@@ -1,15 +1,30 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kvmtool: 0-unstable-2026-08-06 -> 0-unstable-2026-11-27
-Date: Fri, 30 Oct 2026 16:51:38 +0000
-Message-ID: <581013.c6528325245@nixpkgs.nixlore.dev>
-In-Reply-To: <581013@nixpkgs.nixlore.dev>
-References: <581013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-colorful: fix build
+Date: Fri, 30 Oct 2026 16:51:46 +0000
+Message-ID: <581036.c6528327777@nixpkgs.nixlore.dev>
+In-Reply-To: <581036@nixpkgs.nixlore.dev>
+References: <581036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#issuecomment-6528325245
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581036#issuecomment-6528327777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again I'm also fine with waiting that upstream processes these first, but I sent patches as emails to LORE and the kvmtool maintainers
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581036`
+Commit: `84e972944d1e081206103a0f7d90a4aece253d27`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.django-colorful
+- python313Packages.django-colorful
+- python314Packages.django-raster
+- python313Packages.django-raster
