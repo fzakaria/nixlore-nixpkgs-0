@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-pack: 0.15.0 -> 0.15.1
-Date: Fri, 30 Oct 2026 17:02:08 +0000
-Message-ID: <581052.patch.6b3e4245864b@nixpkgs.nixlore.dev>
-In-Reply-To: <581052@nixpkgs.nixlore.dev>
-References: <581052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-runtimeconfig: 0.36.0 -> 0.37.2
+Date: Fri, 30 Oct 2026 17:02:23 +0000
+Message-ID: <581028.merged.1793379743@nixpkgs.nixlore.dev>
+In-Reply-To: <581028@nixpkgs.nixlore.dev>
+References: <581028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581052/commits/6b3e4245864b4c852ad82219e7a606047d0084f9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7dfa1ab50646c166b4ef7f65ca707337aed4428a)
----
- pkgs/by-name/wa/wasm-pack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wasm-pack/package.nix b/pkgs/by-name/wa/wasm-pack/package.nix
-index 625d08c0a16a..1f39887e491a 100644
---- a/pkgs/by-name/wa/wasm-pack/package.nix
-+++ b/pkgs/by-name/wa/wasm-pack/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-pack";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "wasm-bindgen";
-     repo = "wasm-pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+M59AC/dz8WwK9+854QZjSPuikTW+x6Nx2FKnr7qiXs=";
-+    hash = "sha256-ixtvG3V/SRwfGiyhlX7L/tCx/GU5EdY36/ticFWRpeM=";
-   };
- 
--  cargoHash = "sha256-u8LFx2D9LDa9W/ghRWZ9N/vOBr0bAkTdnZt9YaKrD30=";
-+  cargoHash = "sha256-XdNmuUXctBqp30Xtei1lrw6M6wL5hcN2XAmTMJGo6AE=";
- 
-   nativeBuildInputs = [
-     cmake
+Merged into master as 58ef0817aba6d83d02c1f4f8ce307a8cc2d746af.
