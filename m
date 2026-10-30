@@ -1,51 +1,32 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] beamPackages.elixir: 1.18.5 -> 1.18.6, 1.19.6 -> 1.19.7, 1.20.4 -> 1.20.5
-Date: Fri, 30 Oct 2026 18:56:44 +0000
-Message-ID: <581078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beamPackages.elixir_1_18: 1.18.5 -> 1.18.6
+Date: Fri, 30 Oct 2026 18:56:45 +0000
+Message-ID: <581078.patch.aa373ca7308d@nixpkgs.nixlore.dev>
+In-Reply-To: <581078@nixpkgs.nixlore.dev>
+References: <581078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581078/commits/aa373ca7308da3d7043a6b8774b3cf1ef677d5ed
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **beamPackages.elixir_1_18: 1.18.5 -> 1.18.6**
-- **beamPackages.elixir_1_19: 1.19.6 -> 1.19.7**
-- **beamPackages.elixir_1_20: 1.20.4 -> 1.20.5**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.18.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581078
-base-commit: a068ca484543cebb52eb31722420c98ac0170510
+ pkgs/development/interpreters/elixir/1.18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/elixir/1.18.nix b/pkgs/development/interpreters/elixir/1.18.nix
+index 12180f1ab732..f90f7d59f039 100644
+--- a/pkgs/development/interpreters/elixir/1.18.nix
++++ b/pkgs/development/interpreters/elixir/1.18.nix
+@@ -1,6 +1,6 @@
+ import ./generic-builder.nix {
+-  version = "1.18.5";
+-  hash = "sha256-C7RXBjZZbdSgz4jdoOCKv8xfM95ChrYjXIIS/ahX+3Y=";
++  version = "1.18.6";
++  hash = "sha256-hpNv59DeRP6Uc7hRv5XQFWa0bTVBPzxaAD12253deh4=";
+   # https://hexdocs.pm/elixir/1.18.0/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
+   minimumOTPVersion = "25";
+ }
