@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legit-web: 0.2.4 -> 0.2.5
-Date: Fri, 30 Oct 2026 00:57:48 +0000
-Message-ID: <580757.patch.6c52e46ad13b@nixpkgs.nixlore.dev>
-In-Reply-To: <580757@nixpkgs.nixlore.dev>
-References: <580757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/reframe: unbreak configs option
+Date: Fri, 30 Oct 2026 01:10:04 +0000
+Message-ID: <580758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580757/commits/6c52e46ad13bca8a3fa7495cb34d385398af9cc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580758
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/legit-web/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See https://github.com/NixOS/nixpkgs/pull/521128#discussion_r4419489135 and https://github.com/NixOS/nixpkgs/pull/521128#issuecomment-6511674916.
 
-diff --git a/pkgs/by-name/le/legit-web/package.nix b/pkgs/by-name/le/legit-web/package.nix
-index 03cde8215d28..db087788d2c6 100644
---- a/pkgs/by-name/le/legit-web/package.nix
-+++ b/pkgs/by-name/le/legit-web/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "legit";
--  version = "0.2.4";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     repo = "legit";
-     owner = "icyphox";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2XeIAeneSKf8TSWOunvRJ7N+3IrmOUjS79ZubsGne9E=";
-+    hash = "sha256-TMwfboBeeyPSzHoI8WHrj9sirO2dc+nCb+YDdFJMKoA=";
-   };
- 
--  vendorHash = "sha256-4XplNx+Pyv6dn+ophBFxQ3lv3xAf1jP2DpLYX1RenvQ=";
-+  vendorHash = "sha256-ynv0pBdVPIhTz7RvCwVWr0vUWwfw+PEjFXs9PdQMqm8=";
- 
-   postInstall = ''
-     mkdir -p $out/lib/legit/templates
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580758
+base-commit: f6d42feff498502671b1558924d9850fdf32eaf4
