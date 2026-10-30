@@ -1,15 +1,16 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grub2: 2.14 -> 2.16
-Date: Fri, 30 Oct 2026 17:03:01 +0000
-Message-ID: <567181.c6528562487@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 20:40:59 +0000
+Message-ID: <567181.c6533025367@nixpkgs.nixlore.dev>
 In-Reply-To: <567181@nixpkgs.nixlore.dev>
 References: <567181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#issuecomment-6528562487
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#issuecomment-6533025367
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this doesn't need to go to `staging` proper, you can target this at `staging-nixos`.
+I'll briefly close this to rebase it against staging-nixos
+(based on inspecting the branches, I'm not entirely sure if the rebase will go smoothly otherwise)
