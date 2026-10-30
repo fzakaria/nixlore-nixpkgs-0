@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emplace: switch upstream to codeberg
-Date: Fri, 30 Oct 2026 02:50:54 +0000
-Message-ID: <580356.merged.1793328654@nixpkgs.nixlore.dev>
-In-Reply-To: <580356@nixpkgs.nixlore.dev>
-References: <580356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovhcloud-cli: 0.15.0 -> 0.16.0
+Date: Fri, 30 Oct 2026 04:58:06 +0000
+Message-ID: <580344.c6515346533@nixpkgs.nixlore.dev>
+In-Reply-To: <580344@nixpkgs.nixlore.dev>
+References: <580344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580356
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580344#issuecomment-6515346533
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as add6535d218beccc337ee5927824c22b9de0bb13.
+@GitBluub No problem! The PR has now been merged :)
+
+FYI, I’ve also opened a PR in the upstream [ovhcloud-cli repository](https://github.com/ovh/ovhcloud-cli/pull/310) to prevent in-place upgrades of Nix installations via the `ovhcloud upgrade` command.
