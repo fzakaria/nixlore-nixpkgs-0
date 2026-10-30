@@ -1,53 +1,61 @@
-From: "AlJohri" <AlJohri@users.noreply.github.com>
+From: "Al Johri" <al.johri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stripe-cli: 1.43.2 -> 1.55.3
-Date: Fri, 30 Oct 2026 22:21:18 +0000
-Message-ID: <581159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stripe-cli: 1.43.2 -> 1.55.3
+Date: Fri, 30 Oct 2026 22:21:19 +0000
+Message-ID: <581159.patch.1e60cd5052a8@nixpkgs.nixlore.dev>
+In-Reply-To: <581159@nixpkgs.nixlore.dev>
+References: <581159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581159/commits/1e60cd5052a8157941056e85aa6effd335bb977a
 X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #538856. Its aarch64-linux build failed because other `pkg/plugins` tests now use helpers from the deleted `plugin_test.go`, so the package now removes all of that package's test files on the platforms without test artifacts.
+On platforms without plugin test artifacts (aarch64-linux and others),
+the package deleted pkg/plugins/plugin_test.go. Other test files in
+pkg/plugins now use helpers from it (runAutoUpgradeResolution), so the
+package's tests no longer compiled there. Remove all of its test files.
 
 Changelog: https://github.com/stripe/stripe-cli/releases/tag/v1.55.3
 
-Commit and description written with Claude Code (claude-opus-5-5), reviewed by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581159
-base-commit: f48b5ac05e70a93d4e256113254acd97d2f0ad75
+ pkgs/by-name/st/stripe-cli/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/st/stripe-cli/package.nix b/pkgs/by-name/st/stripe-cli/package.nix
+index f9a760e3d4f4..dbc0482a34d3 100644
+--- a/pkgs/by-name/st/stripe-cli/package.nix
++++ b/pkgs/by-name/st/stripe-cli/package.nix
+@@ -12,7 +12,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "stripe-cli";
+-  version = "1.43.2";
++  version = "1.55.3";
+ 
+   # required for tests
+   __darwinAllowLocalNetworking = true;
+@@ -21,9 +21,9 @@ buildGoModule (finalAttrs: {
+     owner = "stripe";
+     repo = "stripe-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FopjU7m6RbEJTekIFG2XppZ52U/TrFpipVUDWwngPJI=";
++    hash = "sha256-51DA7flo4Q0c1mLI8FmwNjYi8/dlIZVzvKLysG1SO9E=";
+   };
+-  vendorHash = "sha256-6z6jfRMmEll1703xUJYSc4WU7CN7tMMyidNtay6vo2M=";
++  vendorHash = "sha256-pgL25vTwQcpwljwqEKdUar8sjJS8YYPWpBBCnGh08+o=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -54,7 +54,8 @@ buildGoModule (finalAttrs: {
+         ]
+       )
+       ''
+-        rm pkg/plugins/plugin_test.go
++        # The other test files in pkg/plugins use helpers from plugin_test.go.
++        rm pkg/plugins/*_test.go
+       '';
+ 
+   checkFlags =
