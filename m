@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.x509: 1.1.1 -> 1.2.0
-Date: Fri, 30 Oct 2026 05:41:45 +0000
-Message-ID: <562293.closed.1793338905@nixpkgs.nixlore.dev>
-In-Reply-To: <562293@nixpkgs.nixlore.dev>
-References: <562293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-countries: 9.0.0 -> 9.1.0
+Date: Fri, 30 Oct 2026 05:41:58 +0000
+Message-ID: <562310.c6515896827@nixpkgs.nixlore.dev>
+In-Reply-To: <562310@nixpkgs.nixlore.dev>
+References: <562310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562310#issuecomment-6515896827
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#566654
