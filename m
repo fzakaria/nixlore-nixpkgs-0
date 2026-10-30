@@ -1,15 +1,17 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.10.2
-Date: Wed, 28 Oct 2026 01:32:59 +0000
-Message-ID: <535812.c6458263569@nixpkgs.nixlore.dev>
-In-Reply-To: <535812@nixpkgs.nixlore.dev>
-References: <535812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Fri, 30 Oct 2026 09:40:51 +0000
+Message-ID: <535735.c6519692241@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535812#issuecomment-6458263569
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-6519692241
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mansaliacom just rebased atop of the latest stuff and refactored it again, seems to build fine now.
+> and will be ignored by suid executables, and as such isn't really viable to be the default.
+
+That *is* the correct behavior IMO. AT_SECURE should reduce the scope of features as much as possible. Also surely setuid binaries (any that you'd want to run on systems you care about) won't have a lot of DT_NEEDED entries anyway. Each dependency is another liability in that context since even static initialisers would have elevated capabilities. That's also what the guix patch did IIRC although that was because the per-package cache was resolved relative to the binary and not embedded in the ELF itself.
