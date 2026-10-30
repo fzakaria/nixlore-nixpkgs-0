@@ -1,42 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bloodyad: 2.5.5 -> 2.5.7
-Date: Fri, 30 Oct 2026 09:05:51 +0000
-Message-ID: <580879.patch.2cd89e3aa953@nixpkgs.nixlore.dev>
-In-Reply-To: <580879@nixpkgs.nixlore.dev>
-References: <580879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] singularity: mark as deprecated; udocker: switch from singularity to apptainer
+Date: Fri, 30 Oct 2026 09:06:15 +0000
+Message-ID: <580880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580879/commits/2cd89e3aa9536741e837f74df963313123f9f92e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580880
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CravateRouge/bloodyAD/compare/v2.5.5...v2.5.7
+* Switch udocker dependency from `singularity` to `apptainer`.
+  * udocker 1.3.10 has switched its default dependency from Singularity to Apptainer.
+* Mark `singularity` with `meta.problems.deprecated`.
+  * Sylabs Inc. has discontinued its development of its fork SingularityCE and the commercial versin SingularityPRO.
+  * SingularityCE 4.6.0 was the last release, which incorporates code that was previously part of SingularityPRO only.
+## Things done
 
-Changelog: https://github.com/CravateRouge/bloodyAD/releases/tag/v2.5.7
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/bloodyad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
-index 5df83922f062..3875ea44bb0a 100644
---- a/pkgs/development/python-modules/bloodyad/default.nix
-+++ b/pkgs/development/python-modules/bloodyad/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bloodyad";
--  version = "2.5.5";
-+  version = "2.5.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CravateRouge";
-     repo = "bloodyAD";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J4vQX8z6mqSkwnonNOVYJZGyA63p5QdIkRAiiSld6yg=";
-+    hash = "sha256-Z/yvjraALxhodCFQtLPmyXEz0qT3BBC7Nq5Qlv2OM2s=";
-   };
- 
-   pythonRelaxDeps = [ "cryptography" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/580880
+base-commit: 9c51807a7a2acc71f51b278176847ef308f3f5c9
