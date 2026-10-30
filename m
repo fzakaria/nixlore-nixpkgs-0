@@ -1,42 +1,47 @@
 From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] msm-modem: postmarketos -> nura
-Date: Fri, 30 Oct 2026 10:27:54 +0000
-Message-ID: <580913.patch.785aa6e24325@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] pmbootstrap: postmarketos -> nura
+Date: Fri, 30 Oct 2026 10:27:55 +0000
+Message-ID: <580913.patch.266db5dc1f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <580913@nixpkgs.nixlore.dev>
 References: <580913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580913/commits/785aa6e2432518588a51aadf4c55435ca5527a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580913/commits/266db5dc1f1feec90b01ae84645ecc695c074576
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ms/msm-modem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pm/pmbootstrap/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ms/msm-modem/package.nix b/pkgs/by-name/ms/msm-modem/package.nix
-index 1b7466e28c70..b9066450aaaf 100644
---- a/pkgs/by-name/ms/msm-modem/package.nix
-+++ b/pkgs/by-name/ms/msm-modem/package.nix
-@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
+diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
+index 33810214d7c2..17ff8029947b 100644
+--- a/pkgs/by-name/pm/pmbootstrap/package.nix
++++ b/pkgs/by-name/pm/pmbootstrap/package.nix
+@@ -19,11 +19,11 @@ python3Packages.buildPythonApplication rec {
+   pyproject = true;
  
    src = fetchFromGitLab {
--    domain = "gitlab.postmarketos.org";
 -    owner = "postmarketOS";
-+    domain = "gitlab.nura.eco";
 +    owner = "nura";
-     repo = "msm-modem";
-     tag = finalAttrs.version;
-     hash = "sha256-kKDqYrd7yI3beS7kMVN+xqTBfNC4NTUgch2t/rDM9LE=";
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "pmbootstrap";
+     tag = version;
+     hash = "sha256-1esDcRY9CbdvgvAyy/X4HI2F4GG0P/ddbhuNtC3etcM=";
+-    domain = "gitlab.postmarketos.org";
++    domain = "gitlab.nura.eco";
+   };
+ 
+   pmb_test = "${src}/test";
+@@ -77,8 +77,8 @@ python3Packages.buildPythonApplication rec {
+   passthru.updateScript = gitUpdater { };
  
    meta = {
-     description = "Common support for Qualcomm MSM modems";
--    homepage = "https://gitlab.postmarketos.org/postmarketOS/msm-modem";
-+    homepage = "https://gitlab.nura.eco/nura/msm-modem";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ matthewcroughan ];
-     platforms = lib.platforms.linux;
+-    description = "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
+-    homepage = "https://gitlab.postmarketos.org/postmarketOS/pmbootstrap";
++    description = "Sophisticated chroot/build/flash tool to develop and install Nura";
++    homepage = "https://gitlab.nura.eco/nura/pmbootstrap";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       onny
