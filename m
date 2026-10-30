@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geos: 3.14.1 -> 3.15.0
-Date: Fri, 30 Oct 2026 05:53:07 +0000
-Message-ID: <579108.c6516036390@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 05:53:08 +0000
+Message-ID: <579108.closed.1793339588@nixpkgs.nixlore.dev>
 In-Reply-To: <579108@nixpkgs.nixlore.dev>
 References: <579108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579108#issuecomment-6516036390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579108
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#572832
+Closed without merging.
