@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop relrod
-Date: Fri, 30 Oct 2026 20:54:38 +0000
-Message-ID: <577115.r5718531315@nixpkgs.nixlore.dev>
-In-Reply-To: <577115@nixpkgs.nixlore.dev>
-References: <577115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop rbasso
+Date: Fri, 30 Oct 2026 20:55:09 +0000
+Message-ID: <577073.r5718535782@nixpkgs.nixlore.dev>
+In-Reply-To: <577073@nixpkgs.nixlore.dev>
+References: <577073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577115#pullrequestreview-5718531315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577073#pullrequestreview-5718535782
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
