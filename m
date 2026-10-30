@@ -1,27 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ironwail: modernize, fix mods
-Date: Fri, 30 Oct 2026 15:18:03 +0000
-Message-ID: <580996.rc4425223372@nixpkgs.nixlore.dev>
-In-Reply-To: <580996.rc4425055656@nixpkgs.nixlore.dev>
-References: <580996@nixpkgs.nixlore.dev> <580996.rc4425055656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.7.0 -> 0.8.0
+Date: Fri, 30 Oct 2026 15:21:28 +0000
+Message-ID: <580995.r5714481803@nixpkgs.nixlore.dev>
+In-Reply-To: <580995@nixpkgs.nixlore.dev>
+References: <580995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580996#discussion_r4425223372
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580995#pullrequestreview-5714481803
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/ironwail/package.nix b/pkgs/by-name/ir/ironwail/package.nix
-> @@ -64,31 +71,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  preInstall = ''
-> -    mkdir -p "$out/bin"
-> -    mkdir -p "$out/share/quake"
-> -    substituteInPlace Makefile --replace-fail "cp ironwail.pak /usr/local/games/quake" "cp ironwail.pak $out/share/quake/ironwail.pak"
-> -    substituteInPlace Makefile --replace-fail "/usr/local/games/quake" "$out/bin/ironwail"
-> -  '';
-> +  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL2) "sdl2-config";
+Approved.
 
-I just thought it looked nicer! I'll change it back.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
