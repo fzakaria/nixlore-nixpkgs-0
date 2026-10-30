@@ -1,16 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 156.0.8078.73 -> 156.0.8078.79
-Date: Fri, 30 Oct 2026 15:37:14 +0000
-Message-ID: <580980.c6526734553@nixpkgs.nixlore.dev>
-In-Reply-To: <580980@nixpkgs.nixlore.dev>
-References: <580980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-pack: 0.15.0 -> 0.15.1
+Date: Fri, 30 Oct 2026 15:37:24 +0000
+Message-ID: <580981.c6526738391@nixpkgs.nixlore.dev>
+In-Reply-To: <580981@nixpkgs.nixlore.dev>
+References: <580981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580980#issuecomment-6526734553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580981#issuecomment-6526738391
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #581019
+@dhl wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dhl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dhl is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
