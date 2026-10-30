@@ -1,36 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ironwail: modernize, fix mods
-Date: Fri, 30 Oct 2026 14:18:27 +0000
-Message-ID: <580996.c6525018012@nixpkgs.nixlore.dev>
-In-Reply-To: <580996@nixpkgs.nixlore.dev>
-References: <580996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espflash: 4.6.0 -> 4.7.0
+Date: Fri, 30 Oct 2026 14:18:35 +0000
+Message-ID: <580990.c6525020562@nixpkgs.nixlore.dev>
+In-Reply-To: <580990@nixpkgs.nixlore.dev>
+References: <580990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580996#issuecomment-6525018012
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580990#issuecomment-6525020562
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580996`
-Commit: [`041f944bb4e6888e60e87d1774471743af8aca4d`](https://github.com/NixOS/nixpkgs/commit/041f944bb4e6888e60e87d1774471743af8aca4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/041f944bb4e6888e60e87d1774471743af8aca4d..pull/580996/head))
-Merge: [`866f7ccf5b41a1ab892625614755975a4f4a42bf`](https://github.com/NixOS/nixpkgs/commit/866f7ccf5b41a1ab892625614755975a4f4a42bf)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41069714393/attempts/1
+Command: `nixpkgs-review pr 580990`
+Commit: `0a4a388fcf2a6c6ba0c7e2f0581f00eb206725c8`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- ironwail
+  :white_check_mark: 1 package built:
+
+- espflash
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- ironwail
+  :white_check_mark: 1 package built:
+
+- espflash
