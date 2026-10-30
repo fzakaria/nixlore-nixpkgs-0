@@ -1,44 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.spacy: 3.8.16 -> 3.8.19
-Date: Fri, 30 Oct 2026 19:24:11 +0000
-Message-ID: <581093.patch.69340631903d@nixpkgs.nixlore.dev>
-In-Reply-To: <581093@nixpkgs.nixlore.dev>
-References: <581093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: 0.11.1 -> 0.12.0
+Date: Fri, 30 Oct 2026 19:24:38 +0000
+Message-ID: <581091.c6531667170@nixpkgs.nixlore.dev>
+In-Reply-To: <581091@nixpkgs.nixlore.dev>
+References: <581091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581093/commits/69340631903de551e97085ee384e62e54c2de97e
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581091#issuecomment-6531667170
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/explosion/spaCy/compare/release-v3.8.16...release-v3.8.19
+## `nixpkgs-review` result
 
-Changelog: https://github.com/explosion/spaCy/releases/tag/release-v3.8.19
-(cherry picked from commit ddefc0b3e6c9e1f66d05d135e3e7d6e38a61664d)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581091`
+Commit: `8a3793e366f66e074847844fa3ed658420d55f13`
+
 ---
- pkgs/development/python-modules/spacy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index a395dd6f7ac8..0cf79c71f7ab 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -49,7 +49,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "spacy";
--  version = "3.8.16";
-+  version = "3.8.19";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -57,7 +57,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "explosion";
-     repo = "spaCy";
-     tag = "release-v${finalAttrs.version}";
--    hash = "sha256-EFzzb9hMBjFh3hD+xId7uxkTVsg92WNiUaCKBRa0bnw=";
-+    hash = "sha256-NpW6QrtmG/2X6AVWBw0W+P38ZcXOfESYAdy8N6VMirc=";
-   };
- 
-   build-system = [
+  ✅ 1 package built:
+
+- tuios
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- tuios
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tuios
