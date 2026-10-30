@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] httptoolkit: bump electron pin to electron_43
-Date: Fri, 30 Oct 2026 22:57:57 +0000
-Message-ID: <581174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] httptoolkit: bump electron pin to electron_43
+Date: Fri, 30 Oct 2026 22:57:58 +0000
+Message-ID: <581174.patch.749873687f87@nixpkgs.nixlore.dev>
+In-Reply-To: <581174@nixpkgs.nixlore.dev>
+References: <581174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581174/commits/749873687f872370e9bc208251de728cb8ca15ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #580567.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit aa35c0b5776b77dc77d8da2dcca5cd3ae3d6a1f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581174
-base-commit: d3575c512da3fde460705e6e3b959ad0c3c0def6
+ pkgs/by-name/ht/httptoolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ht/httptoolkit/package.nix b/pkgs/by-name/ht/httptoolkit/package.nix
+index b5e50f681ea5..72e826e8a213 100644
+--- a/pkgs/by-name/ht/httptoolkit/package.nix
++++ b/pkgs/by-name/ht/httptoolkit/package.nix
+@@ -10,12 +10,12 @@
+   makeWrapper,
+   xcbuild,
+ 
+-  electron_42,
++  electron_43,
+   httptoolkit-server,
+ }:
+ 
+ let
+-  electron = electron_42;
++  electron = electron_43;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "httptoolkit";
