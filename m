@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextdns: 1.48.0 -> 1.49.0
-Date: Fri, 30 Oct 2026 19:50:00 +0000
-Message-ID: <580780.merged.1793389800@nixpkgs.nixlore.dev>
-In-Reply-To: <580780@nixpkgs.nixlore.dev>
-References: <580780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-arch-lint: 1.19.0 -> 1.19.1
+Date: Fri, 30 Oct 2026 19:50:08 +0000
+Message-ID: <580763.r5717895664@nixpkgs.nixlore.dev>
+In-Reply-To: <580763@nixpkgs.nixlore.dev>
+References: <580763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580763#pullrequestreview-5717895664
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed20bba8cab4a8de6bbca94e5f3cf33ee2297006.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
