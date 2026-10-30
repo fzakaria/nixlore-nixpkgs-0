@@ -1,50 +1,16 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Rockets31" <Rockets31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notchbar: init at 0.0.3.2
-Date: Tue, 20 Oct 2026 06:28:04 +0000
-Message-ID: <459570.c6284867659@nixpkgs.nixlore.dev>
-In-Reply-To: <459570@nixpkgs.nixlore.dev>
-References: <459570@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot NixOS Live ISO image from GRUB
+Date: Fri, 30 Oct 2026 20:54:18 +0000
+Message-ID: <459766.c6533253067@nixpkgs.nixlore.dev>
+In-Reply-To: <459766@nixpkgs.nixlore.dev>
+References: <459766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459570#issuecomment-6284867659
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459766#issuecomment-6533253067
+X-GitHub-Login: Rockets31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
-
-Command: `nixpkgs-review pr 459570`
-Commit: [`abc4eeefe9da1da2ea76159211fec05b5dbd2ec1`](https://github.com/NixOS/nixpkgs/commit/abc4eeefe9da1da2ea76159211fec05b5dbd2ec1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abc4eeefe9da1da2ea76159211fec05b5dbd2ec1..pull/459570/head))
-Merge: [`92cf6f92950373a545f76583807912bb7a02279e`](https://github.com/NixOS/nixpkgs/commit/92cf6f92950373a545f76583807912bb7a02279e)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39379503071/attempts/1
-
-Download packages from cache:
-
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/qxjlp9m6r83qjivvrwwfyxsdbhay1yx0-notchbar-0.0.3.2
-```
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- notchbar
+For some reasons we need using NixOS iso files regularly. As they push new isos a few times a week. I decided to creat  'NXS-Boot-Stick'. A small tool for booting all isos of 'NixOS 26.05' series, without reformating my ssd (usb)-device:
+https://github.com/Rockets31/NXS-Boot-Stick
