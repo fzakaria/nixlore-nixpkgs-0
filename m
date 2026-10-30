@@ -1,128 +1,81 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.pypdf: security issues < 6.21.4
-Date: Fri, 30 Oct 2026 08:28:45 +0000
-Message-ID: <580832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atto: init at 1.22-unstable-2026-10-29
+Date: Fri, 30 Oct 2026 08:29:38 +0000
+Message-ID: <580825.c6518513940@nixpkgs.nixlore.dev>
+In-Reply-To: <580825@nixpkgs.nixlore.dev>
+References: <580825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580832
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580825#issuecomment-6518513940
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3222)
+## :white_check_mark: `nixpkgs-review` result
 
-## [CVE-2026-119205](https://tracker.security.nixos.org/suggestions/by-id/63466) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119205))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+Command: `nixpkgs-review pr 580825`
+Commit: [`b59c3c809816b6ae7b727bcfd814d4aee586b304`](https://github.com/NixOS/nixpkgs/commit/b59c3c809816b6ae7b727bcfd814d4aee586b304) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b59c3c809816b6ae7b727bcfd814d4aee586b304..pull/580825/head))
+Merge: [`1f41ebc6e2d39c7a91bf0c6b2c499fcf70322b9e`](https://github.com/NixOS/nixpkgs/commit/1f41ebc6e2d39c7a91bf0c6b2c499fcf70322b9e)
 
-**pypdf: Possible infinite loop when cloning dictionaries**
-pypdf is a free and open-source pure-python PDF library. Prior to 6.21.4, pypdf can enter an infinite loop when cloning or duplicating a crafted cyclic DictionaryObject. Clone traversal checked generated destination references rather than the original source references, allowing some source cycles to evade the visited-object check. This issue is fixed in version 6.21.4.
+Triggered by @hmenke (1903556)
+Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/41026352161/attempts/1
 
-### References
+Download packages from cache:
 
-- [https://github.com/py-pdf/pypdf/security/advisories/GHSA-mfr5-77xh-9j7h](https://github.com/py-pdf/pypdf/security/advisories/GHSA-mfr5-77xh-9j7h) (`x_refsource_CONFIRM`)
-- [https://github.com/py-pdf/pypdf/pull/4288](https://github.com/py-pdf/pypdf/pull/4288) (`x_refsource_MISC`)
-- [https://github.com/py-pdf/pypdf/commit/f176db1a1f7f9af3e472e69a843ef1175653b044](https://github.com/py-pdf/pypdf/commit/f176db1a1f7f9af3e472e69a843ef1175653b044) (`x_refsource_MISC`)
-- [https://github.com/py-pdf/pypdf/releases/tag/6.21.4](https://github.com/py-pdf/pypdf/releases/tag/6.21.4) (`x_refsource_MISC`)
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/mqcjgam1chpzzsnlz16br6n1kk6qdavh-atto-1.22-unstable-2026-10-29-man \
+  /nix/store/bdz62bfyn4xi93krrir521w5mwha2r3r-atto-1.22-unstable-2026-10-29
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/dj6m0mwnbmil57g656s7jvx31a9gsxmr-atto-1.22-unstable-2026-10-29 \
+  /nix/store/2dhicnfx9a3d3125cwi7wyvgiq530xf1-atto-1.22-unstable-2026-10-29-man
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/v4l47jfc3vqy4b7g4v72rv03ih535xmq-atto-1.22-unstable-2026-10-29 \
+  /nix/store/g612siy95jvmkhpy8n9wa7mzzww8cd8l-atto-1.22-unstable-2026-10-29-man
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-## [CVE-2026-119203](https://tracker.security.nixos.org/suggestions/by-id/63440) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119203))
-
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**pypdf: Possible infinite loop when hitting EOF in standard xref table during trailer search**
-pypdf is a free and open-source pure-python PDF library. Prior to 6.21.4, pypdf can enter an infinite loop while opening a crafted incomplete PDF whose standard cross-reference table reaches the end of the file without a trailer. The trailer search can repeatedly rewind to the same stream position instead of terminating when parsing makes no progress, blocking the processing thread. This issue is fixed in version 6.21.4.
-
-### References
-
-- [https://github.com/py-pdf/pypdf/security/advisories/GHSA-5849-834g-hvw5](https://github.com/py-pdf/pypdf/security/advisories/GHSA-5849-834g-hvw5) (`x_refsource_CONFIRM`)
-- [https://github.com/py-pdf/pypdf/pull/4289](https://github.com/py-pdf/pypdf/pull/4289) (`x_refsource_MISC`)
-- [https://github.com/py-pdf/pypdf/commit/06593f993789a4b573dd955730c1a7051128bb2a](https://github.com/py-pdf/pypdf/commit/06593f993789a4b573dd955730c1a7051128bb2a) (`x_refsource_MISC`)
-- [https://github.com/py-pdf/pypdf/releases/tag/6.21.4](https://github.com/py-pdf/pypdf/releases/tag/6.21.4) (`x_refsource_MISC`)
-
-## Affected packages
-
-- `python313Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
-  - 6.21.3@master
-  - 6.15.0@release-26.05
-- `python314Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
-  - 6.21.3@master
-  - 6.15.0@release-26.05
-
-## Affected package maintainers
-
-@javaes
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+- atto
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580832
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- atto
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- atto
