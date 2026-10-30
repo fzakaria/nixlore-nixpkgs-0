@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] september: 0.5.3 -> 0.5.4
-Date: Fri, 30 Oct 2026 11:57:01 +0000
-Message-ID: <580952.patch.17a6c11325bf@nixpkgs.nixlore.dev>
-In-Reply-To: <580952@nixpkgs.nixlore.dev>
-References: <580952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotagents: 3.3.0 -> 3.4.0
+Date: Fri, 30 Oct 2026 12:00:17 +0000
+Message-ID: <580923.c6522189939@nixpkgs.nixlore.dev>
+In-Reply-To: <580923@nixpkgs.nixlore.dev>
+References: <580923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580952/commits/17a6c11325bf57400c57fddaff885473df3ad140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580923#issuecomment-6522189939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/september/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/september/package.nix b/pkgs/by-name/se/september/package.nix
-index 25973655f6f4..433665252f5e 100644
---- a/pkgs/by-name/se/september/package.nix
-+++ b/pkgs/by-name/se/september/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "september";
--  version = "0.5.3";
-+  version = "0.5.4";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "gemrest";
-     repo = "september";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y9dn8ix/cZ+WD81/zIeeWk2ggPHXPP9D5gT9xEuc7+k=";
-+    hash = "sha256-ea/gvHtjUGTIrSP949Woi0gRWR5RXibHlCcRJAK3pIk=";
-   };
- 
--  cargoHash = "sha256-iSrqiCIALvhl2mYmJydExsbAORTXen1j5UG5Mc45As0=";
-+  cargoHash = "sha256-5CjaVOMk++47ekTzvZWFQU4WHcCOcUgpS6zOqBNwW34=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
