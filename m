@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bloodyad: 2.5.5 -> 2.5.7
-Date: Fri, 30 Oct 2026 10:02:00 +0000
-Message-ID: <580879.c6520052516@nixpkgs.nixlore.dev>
-In-Reply-To: <580879@nixpkgs.nixlore.dev>
-References: <580879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: enable structuredAttrs
+Date: Fri, 30 Oct 2026 10:02:14 +0000
+Message-ID: <580897.merged.1793354534@nixpkgs.nixlore.dev>
+In-Reply-To: <580897@nixpkgs.nixlore.dev>
+References: <580897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580879#issuecomment-6520052516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580897
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580879`
-Commit: `2cd89e3aa9536741e837f74df963313123f9f92e`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- autobloody
-- python313Packages.bloodyad
-- python314Packages.bloodyad
+Merged into master as 7c3a468b1ac989191686206ab67a4a207ee739fc.
