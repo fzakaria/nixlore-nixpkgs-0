@@ -1,51 +1,35 @@
-From: "fsrv-xyz" <fsrv-xyz@users.noreply.github.com>
+From: "Florian Bauer" <florian@fsrv.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lldpd, nixos/lldpd: add fsrv-xyz to maintainers
-Date: Fri, 30 Oct 2026 09:22:32 +0000
-Message-ID: <580893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add fsrv-xyz
+Date: Fri, 30 Oct 2026 09:22:33 +0000
+Message-ID: <580893.patch.210b1886a42e@nixpkgs.nixlore.dev>
+In-Reply-To: <580893@nixpkgs.nixlore.dev>
+References: <580893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580893/commits/210b1886a42e0b73e5b8e399aadb09473782fd34
 X-GitHub-Login: fsrv-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds myself as maintainer of the `lldpd` package (next to @fpletz) and the `services.lldpd` module, which had no maintainer so far.
-
-I use lldpd on NixOS-based switches and bare-metal k3s nodes, mainly for FQDN system names (networkd's `EmitLLDP` only sends the hostname) and per-port settings in `/etc/lldpd.d`, which lldpd only reads via `extraArgs = [ "-O" ... ]` today.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580893
-base-commit: 6f8c72dc13539b73738a3028c08952b5e5638355
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d26cf7b7477..ccfd76b54a9c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10048,6 +10048,12 @@
+     email = "fsnkty@shimeji.cafe";
+     matrix = "@nuko:shimeji.cafe";
+   };
++  fsrv-xyz = {
++    email = "florian@fsrv.xyz";
++    github = "fsrv-xyz";
++    githubId = 35347506;
++    name = "Florian Bauer";
++  };
+   fstamour = {
+     email = "fr.st-amour@gmail.com";
+     github = "fstamour";
