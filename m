@@ -1,12 +1,12 @@
 From: =?utf-8?q?Christopher_M=C3=BChl?= <toki@toph.so>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] herdr-core: init at 0.1.15
-Date: Fri, 30 Oct 2026 15:56:50 +0000
-Message-ID: <581031.patch.c224ca9b47c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] herdr-desktop: init at 0.1.10
+Date: Fri, 30 Oct 2026 15:56:51 +0000
+Message-ID: <581031.patch.cccbcd4fafb7@nixpkgs.nixlore.dev>
 In-Reply-To: <581031@nixpkgs.nixlore.dev>
 References: <581031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581031/commits/c224ca9b47c2edc4d494aaff574e8e83924b2830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581031/commits/cccbcd4fafb7e9aba887cc7b0055bea86f81854a
 X-GitHub-Login: tophcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,52 +16,65 @@ Assisted-by: Claude Code (claude-opus-5-5)
 Co-authored-by: Philip Munksgaard <philip@munksgaard.me>
 Co-authored-by: Prasurjya Pran Borah <96339995+iamppborah@users.noreply.github.com>
 ---
- pkgs/by-name/he/herdr-core/package.nix | 215 +++++++++++++++++++++++++
- 1 file changed, 215 insertions(+)
- create mode 100644 pkgs/by-name/he/herdr-core/package.nix
+ pkgs/by-name/he/herdr-desktop/package.nix | 227 ++++++++++++++++++++++
+ 1 file changed, 227 insertions(+)
+ create mode 100644 pkgs/by-name/he/herdr-desktop/package.nix
 
-diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
+diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
 new file mode 100644
-index 000000000000..64fb26736561
+index 000000000000..ef109e4c60b1
 --- /dev/null
-+++ b/pkgs/by-name/he/herdr-core/package.nix
-@@ -0,0 +1,215 @@
++++ b/pkgs/by-name/he/herdr-desktop/package.nix
+@@ -0,0 +1,227 @@
 +{
 +  lib,
 +  stdenv,
 +  rustPlatform,
 +  fetchFromGitHub,
 +  zig_0_16,
++  pkg-config,
++  clang,
++  makeDesktopItem,
++  copyDesktopItems,
 +  cctools,
-+  installAgentSkills,
-+  bash,
-+  coreutils,
-+  curl,
-+  gawk,
-+  git,
-+  gnused,
-+  gnutar,
-+  gzip,
-+  libarchive,
-+  python3,
++  fontconfig,
++  freetype,
++  libxcb,
++  libxkbcommon,
++  libGL,
++  wayland,
++  vulkan-loader,
++  mesa,
++  writableTmpDirAsHomeHook,
++  xdg-utils,
++  herdr-core,
 +  versionCheckHook,
 +  nix-update-script,
 +}:
++let
++  # wgpu (Vulkan, with OpenGL as fallback) and the Wayland backend load these
++  # with dlopen.
++  dlopenLibs = [
++    libGL
++    vulkan-loader
++    wayland
++  ];
++in
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "herdr-core";
-+  version = "0.1.15";
++  pname = "herdr-desktop";
++  version = "0.1.10";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "herdrdev";
-+    repo = "herdr-core";
++    repo = "herdr-app";
 +    tag = "v${finalAttrs.version}";
 +    fetchSubmodules = true;
-+    hash = "sha256-v0BFg3FEBkaf8DDIEFCj5GAuiFnNmW2r2vaBa+csWyo=";
++    hash = "sha256-ElraUWks2i8aJJhkbwpz43k6ttOV55NMPek344wgyZs=";
 +  };
 +
-+  cargoHash = "sha256-vd9qS9g9Fx49hadRlXq1y4OnVo+btZdAvynxk8nbC4c=";
++  cargoHash = "sha256-euxSTVGKqaFfJh9umqPeaDYej5ytFXgLECeL62V1SrY=";
 +
 +  # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
 +  # Zig reads its root certificates from the system keychains, which the
@@ -75,44 +88,28 @@ index 000000000000..64fb26736561
 +  };
 +
 +  nativeBuildInputs = [
-+    installAgentSkills
++    rustPlatform.bindgenHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    pkg-config
++    # ghostty-sys runs bindgen with clang's builtin headers when clang is on
++    # PATH; otherwise it uses Zig's, and bindgen then finds no stdint.h.
++    clang
++    copyDesktopItems
 +  ]
 +  # Ghostty combines its static archives with Apple's `libtool -static`.
 +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
 +
-+  env = {
-+    ZIG = lib.getExe zig_0_16;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    # hc tells builds apart by their GNU build id, so a byte-identical copy of
-+    # the binary counts as the same build. Without one it falls back to the
-+    # file's identity.
-+    NIX_SET_BUILD_ID = "1";
-+    # The linker hashes the debug sections into the build id, and those hold
-+    # Zig cache paths that change from build to build. Dropping them at link
-+    # time keeps the build id reproducible; stdenv strips them anyway.
-+    NIX_LDFLAGS = "--strip-debug";
-+  };
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    fontconfig
++    freetype
++    libxcb
++    libxkbcommon
++  ];
++
++  env.ZIG = lib.getExe zig_0_16;
 +
 +  postPatch =
-+    let
-+      # What the tests expect on the other machine.
-+      remoteBin = lib.makeBinPath [
-+        bash
-+        coreutils
-+        gawk
-+        python3
-+      ];
-+      # What install.sh calls.
-+      installerBin = lib.makeBinPath [
-+        bash
-+        coreutils
-+        curl
-+        gnused
-+        gnutar
-+        gzip
-+      ];
-+    in
 +    lib.optionalString stdenv.hostPlatform.isLinux ''
 +      # Bundled Zig runtimes cause overlapping unwind frames when linked with
 +      # Rust. Darwin keeps them: Ghostty's libsystem_override.sh extracts
@@ -120,6 +117,12 @@ index 000000000000..64fb26736561
 +      substituteInPlace vendor/ghostty/src/build/GhosttyLibVt.zig \
 +        --replace-fail 'lib.bundle_compiler_rt = true;' 'lib.bundle_compiler_rt = false;' \
 +        --replace-fail 'lib.bundle_ubsan_rt = true;' 'lib.bundle_ubsan_rt = false;'
++
++      # On Linux the app opens links and files with xdg-open.
++      substituteInPlace src/links.rs \
++        --replace-fail '"xdg-open"' '"${lib.getExe' xdg-utils "xdg-open"}"'
++      substituteInPlace vendor/gpui-pre-linux/src/linux/platform.rs \
++        --replace-fail 'new_std_command("xdg-open")' 'new_std_command("${lib.getExe' xdg-utils "xdg-open"}")'
 +    ''
 +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
 +      # Ghostty's build calls these by absolute path, which the sandbox lacks.
@@ -132,41 +135,22 @@ index 000000000000..64fb26736561
 +        --replace-fail '/usr/bin/ranlib ' 'ranlib '
 +    ''
 +    + ''
-+      # hc downloads, checks and unpacks release builds for machines it adds.
-+      # bsdtar unpacks gzip itself; GNU tar would look up gzip on PATH. ssh
-+      # and the systemd tools stay on PATH: they have to match the host.
-+      substituteInPlace crates/herdr-core/src/releases.rs \
-+        --replace-fail 'Command::new("curl")' 'Command::new("${lib.getExe curl}")' \
-+        --replace-fail 'run("sha256sum"' 'run("${lib.getExe' coreutils "sha256sum"}"' \
-+        --replace-fail '_ => "tar".into()' '_ => "${lib.getExe' libarchive "bsdtar"}".into()'
++      # The app looks for hc on PATH, then in a list of usual install places.
++      # Add the herdr-core package to that list, after the system profile.
++      substituteInPlace src/core_bin.rs \
++        --replace-fail 'PathBuf::from("/run/current-system/sw/bin"),' \
++          'PathBuf::from("/run/current-system/sw/bin"), PathBuf::from("${herdr-core}/bin"),'
 +
-+      # To set up a machine with the same OS and CPU, hc copies its own
-+      # binary there. This binary loads its libraries from /nix/store and
-+      # calls the tools pinned above, so the copy fails on any machine that
-+      # lacks those exact store paths. Every machine gets this version's
-+      # statically linked release build instead, as other CPUs already do.
-+      substituteInPlace crates/herdr-core/src/machines.rs \
-+        --replace-fail 'let exe = if there == here {' 'let exe = if false {'
++      # Settings tells a Nix build to update with git; drop this once
++      # https://github.com/herdrdev/herdr-app/issues/136 is fixed.
++      substituteInPlace defaults/frame/settings/main.js \
++        --replace-fail '"A build from source: it updates with git, not here."' \
++          '"Managed by nix: update it there."'
 +
 +      # The tests use /var/tmp, which the sandbox lacks.
-+      for f in crates/herdr-core/{src/platform/systemd.rs,src/remote/tests.rs,src/runtime/tests.rs,tests/common/mod.rs,tests/m1.rs}; do
++      for f in src/{mod_files.rs,mods.rs,mods/lifecycle_tests.rs,mods/render_tests.rs,update_notes.rs}; do
 +        substituteInPlace "$f" --replace-fail /var/tmp "$TMPDIR"
 +      done
-+
-+      # The fake ssh in the tests gives the other machine PATH=/usr/bin:/bin,
-+      # which the sandbox lacks.
-+      substituteInPlace crates/herdr-core/tests/common/mod.rs \
-+        --replace-fail ':/usr/bin:/bin ' ':${remoteBin} ' \
-+        --replace-fail 'PATH=/usr/bin:/bin ' 'PATH=${remoteBin} '
-+
-+      # The installer tests run install.sh with /usr/bin:/bin as PATH to hide
-+      # any installed hc; the sandbox lacks both directories.
-+      substituteInPlace crates/herdr-core/tests/distribution.rs \
-+        --replace-fail '.env("PATH", "/usr/bin:/bin")' '.env("PATH", "${installerBin}")' \
-+        --replace-fail '"{}:/usr/bin:/bin"' '"{}:${installerBin}"'
-+
-+      # tests/distribution.rs runs this python3 script.
-+      patchShebangs scripts/manifest
 +    '';
 +
 +  preBuild = ''
@@ -175,38 +159,64 @@ index 000000000000..64fb26736561
 +    chmod -R u+w "$ZIG_GLOBAL_CACHE_DIR/p"
 +  '';
 +
-+  nativeCheckInputs = [
-+    git
-+    python3
-+  ];
-+
-+  # The Darwin sandbox blocks what several tests need, such as localhost
-+  # networking and notifyd. Upstream's macOS CI runs without a sandbox.
++  # The render tests need Metal, which the sandbox does not provide.
 +  doCheck = !stdenv.hostPlatform.isDarwin;
 +
-+  # postPatch makes hc download a release build for every machine it sets up,
-+  # and these two tests try to set one up. The sandbox has no network.
++  # Some tests run programs in $HOME.
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
 +  checkFlags = [
-+    "--skip=a_box_without_hc_gets_this_one_when_you_say_yes"
-+    "--skip=a_machine_reached_through_any_command_works_like_one_over_ssh"
++    # Reads element bounds that only debug builds record.
++    "--skip=window::tests::fitted_popups_use_their_rendered_size_at_the_window_edge"
++    # Races a thread against GPUI's test scheduler and fails now and then.
++    "--skip=mods::lifecycle_tests::close_starts_native_work_before_releasing_the_copy"
++    # Upstream's check that THIRD-PARTY-NOTICES matches the vendored sources;
++    # postPatch changes one of them.
++    "--skip=third_party_notices_are_current_and_complete"
 +  ];
 +
-+  # Upstream CI's settings for slow runners: a test binary aborts after 30 s
-+  # otherwise, and one test checks a 50 ms timing a loaded builder can miss.
-+  preCheck = ''
-+    export HC_TEST_WATCHDOG_S=120
-+    export HC_TEST_SLOW_RUNNER=1
++  # The render and pixel tests draw real frames, on Mesa's software Vulkan
++  # driver; the test binaries don't get the RUNPATH entries from postFixup.
++  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
++    export VK_DRIVER_FILES=${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json
++    export LD_LIBRARY_PATH=${lib.makeLibraryPath dlopenLibs}
 +  '';
 +
-+  # The skill hook would install every SKILL.md in the tree: src/SKILL.md is
-+  # the manual compiled into `hc --skill`, and vendor/ghostty carries its own.
-+  # Only the stub under skills/ is meant to be installed.
-+  dontInstallAgentSkills = true;
++  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
++    (makeDesktopItem {
++      name = "herdr-app";
++      desktopName = "Herdr";
++      comment = "Terminals and coding agents that keep running";
++      exec = "herdr-app";
++      icon = "herdr-app";
++      terminal = false;
++      categories = [ "Development" ];
++      startupWMClass = "herdr-app";
++    })
++  ];
 +
 +  postInstall = ''
-+    ln -s herdr-core $out/bin/hc
-+    installSkill skills/herdr-core
-+    install -Dm644 LICENSE crates/herdr-core/THIRD-PARTY-NOTICES -t $out/share/licenses/herdr-core
++    install -Dm644 LICENSE THIRD-PARTY-NOTICES -t $out/share/licenses/herdr-desktop
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm644 assets/icons/herdr-ui-icon-clean.svg \
++      $out/share/icons/hicolor/scalable/apps/herdr-app.svg
++  ''
++  # The app bundle scripts/install-macos builds, without its ad-hoc signature.
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    app=$out/Applications/Herdr.app
++    mkdir -p $app/Contents/MacOS $app/Contents/Resources
++    mv $out/bin/herdr-app $app/Contents/MacOS/Herdr
++    ln -s $app/Contents/MacOS/Herdr $out/bin/herdr-app
++    cp assets/icons/Herdr.icns $app/Contents/Resources/Herdr.icns
++    sed -n '/<?xml/,/<\/plist>/p' scripts/install-macos > $app/Contents/Info.plist
++  '';
++
++  # A RUNPATH entry rather than LD_LIBRARY_PATH: the app starts herdr-core,
++  # which passes its environment on to every terminal. This runs after fixup,
++  # which drops RUNPATH entries the binary doesn't link against.
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf --add-rpath ${lib.makeLibraryPath dlopenLibs} $out/bin/herdr-app
 +  '';
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
@@ -220,20 +230,22 @@ index 000000000000..64fb26736561
 +  };
 +
 +  meta = {
-+    description = "Persistent terminal and coding agent backend for Herdr";
-+    homepage = "https://github.com/herdrdev/herdr-core";
-+    # The binary also includes libghostty-vt and its dependencies under other
-+    # free licenses; see share/licenses/herdr-core/THIRD-PARTY-NOTICES.
++    description = "Desktop app for persistent terminals and coding agents";
++    homepage = "https://github.com/herdrdev/herdr-app";
++    changelog = "https://github.com/herdrdev/herdr-app/blob/v${finalAttrs.version}/CHANGELOG.md";
++    # The binary also includes libghostty-vt, QuickJS, fonts and icons under
++    # other free licenses; see share/licenses/herdr-desktop/THIRD-PARTY-NOTICES.
 +    license = with lib.licenses; [
 +      asl20
-+      mit # libghostty-vt
++      ofl
++      mit # libghostty-vt, Symbols Nerd Font
 +    ];
 +    maintainers = with lib.maintainers; [
 +      iamppborah
 +      munksgaard
 +      tophcodes
 +    ];
-+    mainProgram = "hc";
++    mainProgram = "herdr-app";
 +    platforms = [
 +      "x86_64-linux"
 +      "aarch64-linux"
