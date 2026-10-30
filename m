@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arctracker-link: init at 2.1.8
-Date: Fri, 30 Oct 2026 00:04:45 +0000
-Message-ID: <580698.c6511491204@nixpkgs.nixlore.dev>
-In-Reply-To: <580698@nixpkgs.nixlore.dev>
-References: <580698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.23 -> 0.6.25
+Date: Fri, 30 Oct 2026 00:07:08 +0000
+Message-ID: <580726.c6511526839@nixpkgs.nixlore.dev>
+In-Reply-To: <580726@nixpkgs.nixlore.dev>
+References: <580726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580698#issuecomment-6511491204
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580726#issuecomment-6511526839
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580698`
-Commit: `2049d5210daa539880d9e3bcc74c278a91397153`
+Command: `nixpkgs-review pr 580726`
+Commit: `fb454c0f7ab927ab96f2c795589b393e576282ab`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- arctracker-link
+- python313Packages.boschshcpy
+- python314Packages.boschshcpy
+- tests.home-assistant-components.bosch_shc
