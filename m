@@ -1,147 +1,48 @@
-From: "lethargii" <l.sevault@proton.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomm: init at 0.15.2
-Date: Fri, 30 Oct 2026 16:12:59 +0000
-Message-ID: <581037.patch.d45de89a0cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <581037@nixpkgs.nixlore.dev>
-References: <581037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osrm-backend: Fix build with gcc 16
+Date: Fri, 30 Oct 2026 16:13:29 +0000
+Message-ID: <581038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581037/commits/d45de89a0cc40b90da64f78ec2ad13458172e7c6
-X-GitHub-Login: lethargii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581038
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomm/package.nix | 122 +++++++++++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/no/nomm/package.nix
 
-diff --git a/pkgs/by-name/no/nomm/package.nix b/pkgs/by-name/no/nomm/package.nix
-new file mode 100644
-index 000000000000..4f988144f6dc
---- /dev/null
-+++ b/pkgs/by-name/no/nomm/package.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  unrar-free,
-+  glib,
-+  gnome,
-+  p7zip,
-+  webp-pixbuf-loader,
-+  wrapGAppsHook4,
-+  libadwaita,
-+  libnotify,
-+  gobject-introspection,
-+  writableTmpDirAsHomeHook,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "nomm";
-+  version = "0.15.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NOMM-Team";
-+    repo = "nomm-app";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-o9S6Eg2WRzlp6wMnlvM/8jsT7KtoSuwZXZJYRV91iGU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/nomm/gui/dashboard.py \
-+    --replace-fail 'rarfile.UNRAR_TOOL = "/app/bin/unrar"' \
-+    'rarfile.UNRAR_TOOL = "${lib.getExe unrar-free}"'
-+    substituteInPlace src/nomm/core/archive_manager.py \
-+    --replace-fail 'rarfile.UNRAR_TOOL = "/app/bin/unrar"' \
-+    'rarfile.UNRAR_TOOL = "${lib.getExe unrar-free}"'
-+    substituteInPlace src/nomm/gui/application.py \
-+    --replace-fail "LOCALE_DIR = '/app/share/locale'" \
-+    "LOCALE_DIR = '${placeholder "out"}/share/locale'"
-+  '';
-+
-+  buildInputs = [
-+    libadwaita
-+    libnotify
-+  ];
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook4
-+    gobject-introspection
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  build-system = [
-+    python3Packages.setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-+    requests
-+    vdf
-+    pyyaml
-+    rarfile
-+    dulwich
-+    packaging
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+        "''${gappsWrapperArgs[@]}"
-+        --set PATH ${
-+          lib.makeBinPath [
-+            glib.dev # glib-compile-resources
-+            p7zip # 7z
-+          ]
-+        }
-+    )
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 build/flatpak/moe.nomm.Nomm.desktop $out/share/applications/moe.nomm.Nomm.desktop
-+    install -Dm644 build/flatpak/moe.nomm.Nomm.metainfo.xml $out/share/metainfo/moe.nomm.Nomm.metainfo.xml
-+    install -Dm644 assets/icons/nomm-logo.svg $out/share/icons/hicolor/scalable/apps/moe.nomm.Nomm.svg
-+    install -d $out/share/nomm
-+    cp src/nomm/*.yaml $out/${python3Packages.python.sitePackages}/..
-+    cp release_bites.yaml $out/${python3Packages.python.sitePackages}/..
-+    install -d $out/share/icons/hicolor/scalable/actions
-+    cp -r assets/icons/*.svg $out/share/icons/hicolor/scalable/actions/
-+    find locale -name "*.po" | while read -r po; do
-+      language_code=$(basename "$po" .po)
-+      install -d "$out/share/locale/$language_code/LC_MESSAGES"
-+      msgfmt "$po" -o "$out/share/locale/$language_code/LC_MESSAGES/moe.nomm.Nomm.mo"
-+    done
-+  ''
-+  # Fix broken images
-+  + ''
-+    export GDK_PIXBUF_MODULE_FILE="${
-+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-+        extraLoaders = [
-+          webp-pixbuf-loader
-+        ];
-+      }
-+    }"
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/nomm --help
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Native mod manager for Linux";
-+    homepage = "https://github.com/NOMM-Team/nomm-app";
-+    maintainers = with lib.maintainers; [ lethargii ];
-+    changelog = "https://github.com/NOMM-Team/nomm-app/releases";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "nomm";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581038
+base-commit: f005e89c62245fbe2d60889d88e08db5edff74d0
