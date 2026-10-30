@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-colorful: fix build
-Date: Fri, 30 Oct 2026 17:18:44 +0000
-Message-ID: <581036.merged.1793380724@nixpkgs.nixlore.dev>
-In-Reply-To: <581036@nixpkgs.nixlore.dev>
-References: <581036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: run the unit tests one at a time
+Date: Fri, 30 Oct 2026 17:28:04 +0000
+Message-ID: <581053.c6529068815@nixpkgs.nixlore.dev>
+In-Reply-To: <581053@nixpkgs.nixlore.dev>
+References: <581053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581053#issuecomment-6529068815
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28924ba84b57a6ca8d596b2d61494b9dd871654d.
+Good catch! I'm happy with this to be merged.
+
+@flacks We can backport this too.
