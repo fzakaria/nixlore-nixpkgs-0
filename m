@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.iammeter: 0.2.1 -> 0.3.0
-Date: Fri, 30 Oct 2026 13:35:41 +0000
-Message-ID: <580895.merged.1793367341@nixpkgs.nixlore.dev>
-In-Reply-To: <580895@nixpkgs.nixlore.dev>
-References: <580895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.semgrep: fix `semgrep-core` patchelf and pin mcp
+Date: Fri, 30 Oct 2026 15:18:51 +0000
+Message-ID: <580821.c6526283453@nixpkgs.nixlore.dev>
+In-Reply-To: <580821@nixpkgs.nixlore.dev>
+References: <580821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580895
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580821#issuecomment-6526283453
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b41087877caeb7862579612ff6bef801adcf8ef0.
+> Executing patchelf twice, once per operation, so that the file is reparsed
+
+Surprising issue, do you have more visibility into why that is necessary?
