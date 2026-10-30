@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "barsikus007" <barsikus007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-desktop: 2.0.0-unstable-2026-08-31 -> 2.1.0-pre1-unstable-2026-11-07
-Date: Fri, 30 Oct 2026 09:50:37 +0000
-Message-ID: <580900.patch.c5f368802022@nixpkgs.nixlore.dev>
-In-Reply-To: <580900@nixpkgs.nixlore.dev>
-References: <580900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcompare: 5.2.4.32425 -> 5.2.7.32913, fix wayland and timezone crash
+Date: Fri, 30 Oct 2026 09:55:17 +0000
+Message-ID: <580901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580900/commits/c5f36880202223263596c7851916b4d8f09bd487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580901
+X-GitHub-Login: barsikus007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1. on NixOS, opening the "Tools > Profiles" dialog failed with `EInOutError` and entered an infinite `SIGSEGV` crash handler loop in `madExcept`. Patched to `/etc/./././zoneinfo` (same byte length)
+2. upstream wrapper hardcodes `export QT_QPA_PLATFORM=xcb`, breaking drag-and-drop and other Wayland things. Replaced with `export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"`
 
-diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
-index 4ae18297916b..23e01c8d0ddc 100644
---- a/pkgs/by-name/je/jellyfin-desktop/package.nix
-+++ b/pkgs/by-name/je/jellyfin-desktop/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jellyfin-desktop";
--  version = "2.0.0-unstable-2026-08-31";
-+  version = "2.1.0-pre1-unstable-2026-11-07";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-desktop";
--    rev = "2cb4a4456fd29b5b62d825ef0e5df93ed6913328";
--    hash = "sha256-EbDTw7Nzq6JTF3YmIBNizDiPJ8wbc1leREfgCbME3Js=";
-+    rev = "3fa72e5df57ab52c907b65bb42f2a05b7ae25cd6";
-+    hash = "sha256-vxWqt9Xa/cggdfZMqzHhbQ0TTXfKaZ6jlHx8Lcg2rQQ=";
-     fetchSubmodules = true;
-   };
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580901
+base-commit: 0874709c1b8ebff6bbe107d7555705614ced6d59
