@@ -1,23 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: do not pull in python on Windows
-Date: Fri, 30 Oct 2026 16:45:35 +0000
-Message-ID: <580968.rc4426116713@nixpkgs.nixlore.dev>
-In-Reply-To: <580968.rc4426111799@nixpkgs.nixlore.dev>
-References: <580968@nixpkgs.nixlore.dev> <580968.rc4426111799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scraper: 0.27.0 -> 0.29.0
+Date: Fri, 30 Oct 2026 19:58:44 +0000
+Message-ID: <580962.r5717980379@nixpkgs.nixlore.dev>
+In-Reply-To: <580962@nixpkgs.nixlore.dev>
+References: <580962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580968#discussion_r4426116713
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580962#pullrequestreview-5717980379
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -60,6 +60,8 @@ let
->    isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
->    inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
->    noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
-> +  havePython3 =
-> +    !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic) && !stdenv.hostPlatform.isWindows;
+Approved.
 
-(feel free to take a stab comments like this, and then just merge without me re-reviewing)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
