@@ -1,49 +1,55 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rumdl: use system aws-lc and jemalloc
-Date: Fri, 30 Oct 2026 01:20:19 +0000
-Message-ID: <580766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rumdl: use system aws-lc and jemalloc
+Date: Fri, 30 Oct 2026 01:20:20 +0000
+Message-ID: <580766.patch.39550be7788c@nixpkgs.nixlore.dev>
+In-Reply-To: <580766@nixpkgs.nixlore.dev>
+References: <580766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580766/commits/39550be7788ce8b388fdb4aea3896a22f29f583f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/351558504/step/4/log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580766
-base-commit: 81e758a7860bb4f6d14de4b7613afd22c598465a
+ pkgs/by-name/ru/rumdl/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 544138aa0325..98c67760d7cd 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -3,7 +3,10 @@
+   fetchFromGitHub,
+   rustPlatform,
+   installShellFiles,
++  pkg-config,
+   gitMinimal,
++  rust-jemalloc-sys,
++  aws-lc,
+   stdenv,
+   versionCheckHook,
+   nix-update-script,
+@@ -30,12 +33,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     installShellFiles
++    pkg-config
+   ];
+ 
+   nativeCheckInputs = [
+     gitMinimal
+   ];
+ 
++  buildInputs = [
++    rust-jemalloc-sys
++  ];
++
++  checkInputs = [
++    aws-lc
++  ];
++
+   __darwinAllowLocalNetworking = true;
+ 
+   useNextest = true;
