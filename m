@@ -1,62 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunspellDictsChromium: 145.0.7632.45 -> 156.0.8078.84, fix typo in en_GB alias, add pt_PT and pt_BR dictionaries
-Date: Fri, 30 Oct 2026 01:51:09 +0000
-Message-ID: <580768.c6512977442@nixpkgs.nixlore.dev>
-In-Reply-To: <580768@nixpkgs.nixlore.dev>
-References: <580768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] incus: 7.5.1 -> 7.6.0
+Date: Fri, 30 Oct 2026 01:51:43 +0000
+Message-ID: <580773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580768#issuecomment-6512977442
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580773
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/lxc/incus/releases/tag/v7.6.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 580768`
-Commit: [`78281196c053a646f4a70866b661985152e89f5a`](https://github.com/NixOS/nixpkgs/commit/78281196c053a646f4a70866b661985152e89f5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78281196c053a646f4a70866b661985152e89f5a..pull/580768/head))
-Merge: [`189a76006cb8fd262cac466da9acd34d3e7f41e2`](https://github.com/NixOS/nixpkgs/commit/189a76006cb8fd262cac466da9acd34d3e7f41e2)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/40985847811/attempts/2
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:white_check_mark: 8 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.en_GB (hunspellDictsChromium.en-gb)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.pt-br (hunspellDictsChromium.pt_BR)
-- hunspellDictsChromium.pt-pt (hunspellDictsChromium.pt_PT)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
-- zapzap
-
----
-### `aarch64-linux`
-:white_check_mark: 8 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.en_GB (hunspellDictsChromium.en-gb)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.pt-br (hunspellDictsChromium.pt_BR)
-- hunspellDictsChromium.pt-pt (hunspellDictsChromium.pt_PT)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
-- zapzap
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 7 packages built:
-
-- hunspellDictsChromium.de-de (hunspellDictsChromium.de_DE)
-- hunspellDictsChromium.en-gb (hunspellDictsChromium.en_GB)
-- hunspellDictsChromium.en-us (hunspellDictsChromium.en_US)
-- hunspellDictsChromium.fr-fr (hunspellDictsChromium.fr_FR)
-- hunspellDictsChromium.pt-br (hunspellDictsChromium.pt_BR)
-- hunspellDictsChromium.pt-pt (hunspellDictsChromium.pt_PT)
-- hunspellDictsChromium.sv-se (hunspellDictsChromium.sv_SE)
+GitHub: https://github.com/NixOS/nixpkgs/pull/580773
+base-commit: d66a886bedab4858179def8a6ea8208411a2fdd7
