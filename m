@@ -1,44 +1,27 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: 1.0.1 -> 1.0.2
-Date: Fri, 30 Oct 2026 12:15:45 +0000
-Message-ID: <580956.patch.16be5bfd768d@nixpkgs.nixlore.dev>
-In-Reply-To: <580956@nixpkgs.nixlore.dev>
-References: <580956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: herdr-desktop at 0.1.9
+Date: Fri, 30 Oct 2026 12:20:58 +0000
+Message-ID: <580925.rc4423536625@nixpkgs.nixlore.dev>
+In-Reply-To: <580925.patch.97bc730ccfae@nixpkgs.nixlore.dev>
+References: <580925@nixpkgs.nixlore.dev> <580925.patch.97bc730ccfae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580956/commits/16be5bfd768d775546976a245371ec541cd336c6
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580925#discussion_r4423536625
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +  cargoHash = "sha256-NOLcdtc9zLojjkEwGbjiTGTxDhX9w42hWtNrrE3kID4=";
+> +
+> +  zigDeps = zig_0_16.fetchDeps {
+> +    inherit (finalAttrs) pname version;
+> +    src = "${finalAttrs.src}/vendor/ghostty";
+> +    fetchAll = true;
+> +    hash = "sha256-G9xbZ/pyQTDIfzG0h++i70a45zpwyYpZMBZfAnoOQw0=";
+> +  };
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index ff2c3810cc33..9e72b89f56a1 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -7,7 +7,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qPeqNM02m18Z8eI/Y3pqHGomWZhFUmOetWmpEXaIjpk=";
-+    hash = "sha256-c0drOHnwkCPeThmmJZuR+gMpcYnjNAduhT6h5SAmTdE=";
-   };
- 
--  cargoHash = "sha256-I+6ivhTfVR8xSCFVndsylk/LxTuCNeBfILvyo+6pk70=";
-+  cargoHash = "sha256-KhoUU79X/qNNlqw2RsjqJBdvqRAVv+XL13b8Bd2OQgE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Both packages use the same `zigDeps` hash, so `vendor/ghostty` seems to be pinned to the same commit in both repos. If that is expected to stay shared, `zigDeps = herdr-core.zigDeps;` in `herdr-desktop` would keep a single hash to maintain and make `--custom-dep zigDeps` unnecessary on the desktop side. If the pins may drift apart, separate hashes are fine.
