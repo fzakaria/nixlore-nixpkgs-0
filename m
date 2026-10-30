@@ -1,68 +1,49 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.python-mpv-jsonipc: enable tests
-Date: Fri, 30 Oct 2026 15:50:01 +0000
-Message-ID: <581026.patch.e020f3a9b770@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] jellyfin-mpv-shim: 3.1.0 -> 3.3.0
+Date: Fri, 30 Oct 2026 15:50:02 +0000
+Message-ID: <581026.patch.ef93d985eeec@nixpkgs.nixlore.dev>
 In-Reply-To: <581026@nixpkgs.nixlore.dev>
 References: <581026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026/commits/e020f3a9b770deb15ce08dd63b0b2f26b0130524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026/commits/ef93d985eeec6df9902ff4da466f370878f8c142
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-mpv-jsonipc/default.nix  | 14 +++++++++++---
- pkgs/top-level/python-packages.nix                 |  4 +++-
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-mpv-jsonipc/default.nix b/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
-index fc7588ce9bbd..36532528caf1 100644
---- a/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
-+++ b/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
-@@ -2,9 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  mpv,
-   setuptools,
-+  stdenvNoCC,
-+  unittestCheckHook,
- }:
--
- buildPythonPackage (finalAttrs: {
-   pname = "python-mpv-jsonipc";
-   version = "1.5.0";
-@@ -19,8 +21,14 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+index b33c7084c676..fa82393f7f81 100644
+--- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
++++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+@@ -10,14 +10,14 @@
  
-   build-system = [ setuptools ];
+ python3Packages.buildPythonApplication rec {
+   pname = "jellyfin-mpv-shim";
+-  version = "3.1.0";
++  version = "3.3.0";
+   pyproject = true;
  
--  # 'mpv-jsonipc' does not have any tests
--  doCheck = false;
-+  nativeCheckInputs = [ unittestCheckHook ] ++ lib.optional (!stdenvNoCC.hostPlatform.isDarwin) mpv;
+   # contains shaderpacks
+   src = fetchPypi {
+     pname = "jellyfin_mpv_shim";
+     inherit version;
+-    hash = "sha256-ad6ZokTy8vxAVrgopK+DK9WQqOlEKssigA++68vuid4=";
++    hash = "sha256-GAdTaLM+Lb0RKcAzdlU3c9aEttv9533M7dyvQAbKezk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,6 +28,9 @@ python3Packages.buildPythonApplication rec {
+ 
+   build-system = with python3Packages; [ setuptools ];
+ 
++  # only pinned for its CA bundle
++  pythonRemoveDeps = [ "certifi" ];
 +
-+  unittestFlags = [
-+    "--start-directory=tests"
-+    "--verbose"
-+  ];
-+
-+  env.REQUIRE_MPV = !stdenvNoCC.hostPlatform.isDarwin;
- 
-   pythonImportsCheck = [ "python_mpv_jsonipc" ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f208631ba376..590066896b97 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17203,7 +17203,9 @@ self: super: with self; {
- 
-   python-mpd2 = callPackage ../development/python-modules/python-mpd2 { };
- 
--  python-mpv-jsonipc = callPackage ../development/python-modules/python-mpv-jsonipc { };
-+  python-mpv-jsonipc = callPackage ../development/python-modules/python-mpv-jsonipc {
-+    inherit (pkgs) mpv;
-+  };
- 
-   python-multipart = callPackage ../development/python-modules/python-multipart { };
- 
+   dependencies = with python3Packages; [
+     jellyfin-apiclient-python
+     mpv
