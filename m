@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksh93: init at 1.0.10
-Date: Mon, 26 Oct 2026 11:23:49 +0000
-Message-ID: <453889.c6414818887@nixpkgs.nixlore.dev>
-In-Reply-To: <453889@nixpkgs.nixlore.dev>
-References: <453889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: 6.15.14+250924 -> 7.5.1+261007
+Date: Fri, 30 Oct 2026 05:03:40 +0000
+Message-ID: <453817.c6515415398@nixpkgs.nixlore.dev>
+In-Reply-To: <453817@nixpkgs.nixlore.dev>
+References: <453817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453889#issuecomment-6414818887
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453817#issuecomment-6515415398
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've packaged the current tip of 1.0 branch: https://github.com/Prince213/nix-packages/blob/main/pkgs/by-name/ks/ksh93/package.nix.
-
-Also, upstream seems to be close to releasing 1.0.11 now: https://github.com/ksh93/ksh/issues/1005
+#579315
