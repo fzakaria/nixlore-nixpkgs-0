@@ -1,49 +1,88 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-runner: 2.338.0 -> 2.338.2
-Date: Fri, 30 Oct 2026 11:01:30 +0000
-Message-ID: <580921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-runner: 2.338.0 -> 2.338.2
+Date: Fri, 30 Oct 2026 11:01:31 +0000
+Message-ID: <580921.patch.dde5f4fba691@nixpkgs.nixlore.dev>
+In-Reply-To: <580921@nixpkgs.nixlore.dev>
+References: <580921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580921/commits/dde5f4fba691938f039c5c64e0499d3bd7f389cf
 X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/actions/runner/releases/tag/v2.338.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580921
-base-commit: 086873f31aea9365cb77f2df5620aadd1ac74acc
+ pkgs/by-name/gi/github-runner/deps.json   | 16 ++++++++--------
+ pkgs/by-name/gi/github-runner/package.nix |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/gi/github-runner/deps.json b/pkgs/by-name/gi/github-runner/deps.json
+index 1768142a4ce7..7cfb33672a95 100644
+--- a/pkgs/by-name/gi/github-runner/deps.json
++++ b/pkgs/by-name/gi/github-runner/deps.json
+@@ -41,8 +41,8 @@
+   },
+   {
+     "pname": "Microsoft.Bcl.Cryptography",
+-    "version": "10.0.12",
+-    "hash": "sha256-DGpOj14Tsf8ZH1kPjSg/zV74tApYX8T39gpAtb/IL+Y="
++    "version": "10.0.13",
++    "hash": "sha256-Xi7LTJkyH1dABR1VbFjfMYlSmBPJ6tda2kltGsrl+cM="
+   },
+   {
+     "pname": "Microsoft.CodeCoverage",
+@@ -626,8 +626,8 @@
+   },
+   {
+     "pname": "System.Formats.Asn1",
+-    "version": "10.0.12",
+-    "hash": "sha256-d4veARxgGKXvZXjLgIhAnRa9hrzjLT7dj/HEh1g5dWE="
++    "version": "10.0.13",
++    "hash": "sha256-eDxUpu+dJZtWZcZJpsw017y/kwXloz44WZPvXy/1aLo="
+   },
+   {
+     "pname": "System.Globalization",
+@@ -926,8 +926,8 @@
+   },
+   {
+     "pname": "System.Security.Cryptography.Pkcs",
+-    "version": "10.0.12",
+-    "hash": "sha256-p8X7daytFESON+fislwXbz7Z/A4SPwMIt4N1TlbxNfs="
++    "version": "10.0.13",
++    "hash": "sha256-VO0kV46tNLW1DSWQhCQ0MvEXM+J1S4sZbnmdNBjTBKc="
+   },
+   {
+     "pname": "System.Security.Cryptography.Primitives",
+@@ -936,8 +936,8 @@
+   },
+   {
+     "pname": "System.Security.Cryptography.ProtectedData",
+-    "version": "10.0.11",
+-    "hash": "sha256-YZi5wcj1Rfnt4SygMIWtdPNitbMwJeNEbtfpa0gPTtE="
++    "version": "10.0.13",
++    "hash": "sha256-sLRKzotd7MEpuW3MYoHH6iOJdd0YST9SXw3SoE2pjW0="
+   },
+   {
+     "pname": "System.Security.Cryptography.X509Certificates",
+diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
+index ac61119269a8..21885ade524d 100644
+--- a/pkgs/by-name/gi/github-runner/package.nix
++++ b/pkgs/by-name/gi/github-runner/package.nix
+@@ -33,13 +33,13 @@ assert builtins.all (
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "github-runner";
+-  version = "2.338.0";
++  version = "2.338.2";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AUbJ/nB6vuaY5/KMIv09cfLVvPqSF4ca168r2M7UJ8Q=";
++    hash = "sha256-Rs6sNQ7h4EARlnGlSg6UcEO5HXMTdcSpv6SaY1KPOB4=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse HEAD > $out/.git-revision
