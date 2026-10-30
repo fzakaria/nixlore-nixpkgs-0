@@ -1,101 +1,53 @@
-From: "RAMA" <143774106+Nomadcxx@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gslapper: init at 1.5.4
-Date: Fri, 30 Oct 2026 14:47:06 +0000
-Message-ID: <581000.patch.98e1eb94057d@nixpkgs.nixlore.dev>
-In-Reply-To: <581000@nixpkgs.nixlore.dev>
-References: <581000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/incus: re-enable user feature test
+Date: Fri, 30 Oct 2026 14:50:10 +0000
+Message-ID: <581001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581000/commits/98e1eb94057ddee5dbb94935b0ad1a01e831f20a
-X-GitHub-Login: Nomadcxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581001
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gs/gslapper/package.nix | 76 ++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/gs/gslapper/package.nix
+Fixes: https://github.com/lxc/incus/issues/4297
 
-diff --git a/pkgs/by-name/gs/gslapper/package.nix b/pkgs/by-name/gs/gslapper/package.nix
-new file mode 100644
-index 000000000000..0c5eac66d612
---- /dev/null
-+++ b/pkgs/by-name/gs/gslapper/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  procps,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  libglvnd,
-+  systemd,
-+  gst_all_1,
-+  wrapGAppsNoGuiHook,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gslapper";
-+  version = "1.5.4";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Nomadcxx";
-+    repo = "gSlapper";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Otjo4a/Yz2ozT0jeJtW7du69dnw/cuYHzHiwNcxyD9Y=";
-+  };
-+
-+  strictDeps = true;
-+  doCheck = true;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    wrapGAppsNoGuiHook
-+  ];
-+
-+  buildInputs = [
-+    libglvnd
-+    systemd
-+    wayland
-+    wayland-protocols
-+  ]
-+  ++ (with gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+    gst-libav
-+  ]);
-+
-+  postPatch = ''
-+    substituteInPlace src/process_utils.c \
-+      --replace-fail 'posix_spawnp(&child, "pidof"' \
-+                     'posix_spawnp(&child, "${lib.getExe' procps "pidof"}"'
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GStreamer-based Wayland wallpaper daemon for images and video";
-+    homepage = "https://github.com/Nomadcxx/gSlapper";
-+    changelog = "https://github.com/Nomadcxx/gSlapper/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      nikolaizombie1
-+      nomadcxx
-+    ];
-+    mainProgram = "gslapper";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Sourced From: https://github.com/lxc/incus/pull/4302
+
+This reverts commit 51a0478c4ce54936db1ceeb6b63db7633fc38e4c.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581001
+base-commit: c4c014be3b806b6689d50eee089c3d0c4b7e1236
