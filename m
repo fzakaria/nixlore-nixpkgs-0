@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.iammeter: 0.2.1 -> 0.3.0
-Date: Fri, 30 Oct 2026 13:16:55 +0000
-Message-ID: <580895.c6523752837@nixpkgs.nixlore.dev>
-In-Reply-To: <580895@nixpkgs.nixlore.dev>
-References: <580895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.8.0 -> 10.8.1
+Date: Fri, 30 Oct 2026 13:16:57 +0000
+Message-ID: <580892.c6523753682@nixpkgs.nixlore.dev>
+In-Reply-To: <580892@nixpkgs.nixlore.dev>
+References: <580892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580895#issuecomment-6523752837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580892#issuecomment-6523753682
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580895`
-Commit: `1ef032013d8fde422c073f499cc3479e2090dc14`
+Command: `nixpkgs-review pr 580892`
+Commit: `35e63c1ccfdad310efe5849c0972e273cacaaf05`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 4 packages built:
 
-- python314Packages.iammeter
-- python313Packages.iammeter
+- python313Packages.pubnub
+- python313Packages.pubnubsub-handler
+- python314Packages.pubnub
+- python314Packages.pubnubsub-handler
