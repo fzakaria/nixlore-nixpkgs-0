@@ -1,25 +1,50 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: sync Kconfig (2026-10-30)
-Date: Fri, 30 Oct 2026 23:05:57 +0000
-Message-ID: <581152.rc4429220090@nixpkgs.nixlore.dev>
-In-Reply-To: <581152.patch.ae8b68c23ccc@nixpkgs.nixlore.dev>
-References: <581152@nixpkgs.nixlore.dev> <581152.patch.ae8b68c23ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.05] electron-source.electron_42: remove, electron_42-bin: mark as insecure
+Date: Fri, 30 Oct 2026 23:12:01 +0000
+Message-ID: <581175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581152#discussion_r4429220090
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581175
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -88,6 +90,20 @@ let
->              # x86 features
->              X86_FRED = yes;
->              X86_POSTED_MSI = yes;
-> +
-> +            # Netfilter nf_tables full-cone NAT and FLOWOFFLOAD target
-> +            NFT_FULLCONE = module;
-> +            NETFILTER_XT_TARGET_FLOWOFFLOAD = module;
+Manual partial backport of #576497.
+Related to: https://github.com/NixOS/nixpkgs/issues/576496
 
-Same as [this comment](https://github.com/NixOS/nixpkgs/pull/581152/changes#r4429218559).
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581175
+base-commit: d3575c512da3fde460705e6e3b959ad0c3c0def6
