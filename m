@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgs.releaseTools.debBuild`: Debian and Ubuntu images do not build
-Date: Wed, 21 Oct 2026 16:21:50 +0000
-Message-ID: <433008.closed.1792599710@nixpkgs.nixlore.dev>
-In-Reply-To: <433008@nixpkgs.nixlore.dev>
-References: <433008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bitstring: 4.1.1 -> 5.0.1
+Date: Fri, 30 Oct 2026 05:03:13 +0000
+Message-ID: <432808.c6515409915@nixpkgs.nixlore.dev>
+In-Reply-To: <432808@nixpkgs.nixlore.dev>
+References: <432808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433008
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432808#issuecomment-6515409915
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#554993
