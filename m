@@ -1,12 +1,12 @@
 From: "Peter Bynum" <pkpbynum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/44] nixos-test-driver: add timestamps to TerminalLogger
-Date: Fri, 30 Oct 2026 12:59:14 +0000
-Message-ID: <580971.patch.509e09e6540d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/44] nixos-test-driver: use monotonic time
+Date: Fri, 30 Oct 2026 12:59:15 +0000
+Message-ID: <580971.patch.f5a1a04baf4e@nixpkgs.nixlore.dev>
 In-Reply-To: <580971@nixpkgs.nixlore.dev>
 References: <580971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580971/commits/509e09e6540d2d6abf88cf836da178569ecea1ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580971/commits/f5a1a04baf4e5e5e9c844e62c9888ae745c9cad1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6)
 ---
- nixos/lib/test-driver/src/test_driver/logger.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/lib/test-driver/src/test_driver/__init__.py         | 4 ++--
+ nixos/lib/test-driver/src/test_driver/logger.py           | 8 ++++----
+ nixos/lib/test-driver/src/test_driver/machine/__init__.py | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+index 568ac5758d05..bd41883f81ee 100644
+--- a/nixos/lib/test-driver/src/test_driver/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/__init__.py
+@@ -190,7 +190,7 @@ def main() -> None:
+                 history_filename=history_path,
+             )
+         else:
+-            tic = time.time()
++            tic = time.monotonic()
+             driver.run_tests()
+-            toc = time.time()
++            toc = time.monotonic()
+             logger.info(f"test script finished in {(toc - tic):.2f}s")
 diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-index 7b786b351417..09a9b3a0c244 100644
+index 7b786b351417..44de08bb8541 100644
 --- a/nixos/lib/test-driver/src/test_driver/logger.py
 +++ b/nixos/lib/test-driver/src/test_driver/logger.py
-@@ -234,13 +234,15 @@ class CompositeLogger(AbstractLogger):
+@@ -263,9 +263,9 @@ class TerminalLogger(AbstractLogger):
+             )
+         )
  
- class TerminalLogger(AbstractLogger):
-     def __init__(self) -> None:
-+        self._start_time = time.monotonic()
-         self._print_serial_logs = True
-         self._log_level = LogLevel.INFO
+-        tic = time.time()
++        tic = time.monotonic()
+         yield
+-        toc = time.time()
++        toc = time.monotonic()
+         self.log(f"(finished: {message}, in {toc - tic:.2f} seconds)", attributes)
  
-     def maybe_prefix(self, message: str, attributes: dict[str, str]) -> str:
-+        elapsed = time.monotonic() - self._start_time
-         if "machine" in attributes:
--            return f"{attributes['machine']}: {message}"
--        return message
-+            message = f"{attributes['machine']}: {message}"
-+        return f"[{elapsed:.2f}s] {message}"
+     def debug(self, *args, **kwargs) -> None:
+@@ -392,11 +392,11 @@ class XMLLogger(AbstractLogger):
+         self.xml.characters(message)
+         self.xml.endElement("head")
  
-     @staticmethod
-     def _eprint(*args: object, **kwargs: Any) -> None:
+-        tic = time.time()
++        tic = time.monotonic()
+         self.drain_log_queue()
+         yield
+         self.drain_log_queue()
+-        toc = time.time()
++        toc = time.monotonic()
+         self.log(f"(finished: {message}, in {toc - tic:.2f} seconds)")
+ 
+         self.xml.endElement("nest")
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index ffc7c7517165..7fb3bacfd966 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1159,7 +1159,7 @@ class QemuMachine(BaseMachine):
+ 
+             assert self.shell
+ 
+-            tic = time.time()
++            tic = time.monotonic()
+ 
+             for _ in range(10):
+                 if shell_ready(timeout=dt.timedelta(seconds=30)):
+@@ -1180,7 +1180,7 @@ class QemuMachine(BaseMachine):
+                 if b"Spawning backdoor root shell..." in chunk:
+                     break
+ 
+-            toc = time.time()
++            toc = time.monotonic()
+ 
+             self.log("connected to guest root shell")
+             self.log(f"(connecting took {toc - tic:.2f} seconds)")
