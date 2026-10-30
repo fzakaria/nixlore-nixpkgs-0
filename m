@@ -1,67 +1,82 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LangGraph: Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests
-Date: Fri, 30 Oct 2026 08:40:24 +0000
-Message-ID: <580861@nixpkgs.nixlore.dev>
+Subject: LibreSSL ocspcheck through 4.4.0 CRLF Injection via AIA OCSP URL Path
+Date: Fri, 30 Oct 2026 08:40:27 +0000
+Message-ID: <580862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580862
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3249)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3250)
 
-## [CVE-2026-118667](https://tracker.security.nixos.org/suggestions/by-id/62979) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118667))
+## [CVE-2026-118372](https://tracker.security.nixos.org/suggestions/by-id/63022) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118372))
 
-**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
-- CVSS version (CVSS): 3.1
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**LangGraph: Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests**
-LangGraph Python SDK is used to connect to running LangGraph API servers, manage assistants, threads and stream runs from Python applications. From langgraph-sdk 0.4.0 until 0.4.6, and from langgraph 1.2.3 until 1.2.14 when RemoteGraph v3 streaming uses an affected langgraph-sdk version, the synchronous and asynchronous v3 stream get_tree and _fetch_state helpers interpolate caller-controlled assistant_id and thread_id values into authenticated GET request paths without using _quote_path_param. Relative path segments can therefore be normalized into another readable path on the configured server while retaining authentication headers. This issue is fixed in langgraph-sdk 0.4.6 and langgraph 1.2.14.
+**LibreSSL ocspcheck through 4.4.0 CRLF Injection via AIA OCSP URL Path**
+LibreSSL ocspcheck through 4.4.0 contains a CRLF injection vulnerability that allows attackers to inject HTTP headers by embedding CR/LF sequences in a certificate's AIA OCSP URI path. Because url2host() copies the path without rejecting control characters and http_open() places it in the POST request line, attackers can inject headers or split OCSP requests sent to the responder host.
 
 ### References
 
-- [https://github.com/langchain-ai/langgraph/security/advisories/GHSA-3fx2-cqw9-xr3c](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-3fx2-cqw9-xr3c) (`x_refsource_CONFIRM`)
-- [https://github.com/langchain-ai/langgraph/pull/9213](https://github.com/langchain-ai/langgraph/pull/9213) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langgraph/commit/d89c7e100ec6fc1512544d23b0a7c5169699ef3e](https://github.com/langchain-ai/langgraph/commit/d89c7e100ec6fc1512544d23b0a7c5169699ef3e) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langgraph/releases/tag/1.2.14](https://github.com/langchain-ai/langgraph/releases/tag/1.2.14) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.6](https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.6) (`x_refsource_MISC`)
+- https://github.com/openbsd/src/commit/6efdc4cce3fac9fa7208a9452f84de34c5a68e9f (`patch`)
+- https://github.com/openbsd/src/commit/3adb7688a5bcfb675fa6d8b10e242022d620a23d (`patch`)
+- https://github.com/openbsd/src/blob/17a8e44328ee2505d69723a126a390a526e50370/usr.sbin/ocspcheck/http.c#L344 (`technical-description`)
+- https://github.com/openbsd/src/blob/17a8e44328ee2505d69723a126a390a526e50370/usr.sbin/ocspcheck/ocspcheck.c#L154 (`technical-description`)
+- [LibreSSL 4.4.0 Release Notes](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.0-relnotes.txt) (`release-notes`)
+- https://github.com/libressl/portable (`product`)
+- [VulnCheck Advisory: LibreSSL ocspcheck through 4.4.0 CRLF Injection via AIA OCSP URL Path](https://www.vulncheck.com/advisories/libressl-ocspcheck-through-4.4.0-crlf-injection-via-aia-ocsp-url-path) (`third-party-advisory`)
 
 ## Affected packages
 
-- `python313Packages.langgraph` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.langgraph+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.11@master
-  - 1.1.10@release-26.05
-- `python314Packages.langgraph` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.langgraph+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.11@master
-  - 1.1.10@release-26.05
-- `python313Packages.langgraph-sdk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.langgraph-sdk+in%3Atitle+-%3E+in%3Atitle))
-  - 0.4.10@master
-  - 0.3.14@release-26.05
-- `python314Packages.langgraph-sdk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.langgraph-sdk+in%3Atitle+-%3E+in%3Atitle))
-  - 0.4.10@master
-  - 0.3.14@release-26.05
+- `libressl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl+in%3Atitle+-%3E+in%3Atitle))
+  - 4.3.2@master
+  - 4.2.1@release-26.05
+- `libressl_4_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl_4_2+in%3Atitle+-%3E+in%3Atitle))
+  - 4.2.1@master
+  - 4.2.1@release-26.05
+- `libressl_4_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl_4_3+in%3Atitle+-%3E+in%3Atitle))
+  - 4.3.2@master
+  - 4.3.1@release-26.05
 
 ## Affected package maintainers
 
-@sarahec
+@fpletz, @ruuda, @thoughtpolice
 
 # Next steps
 
@@ -69,4 +84,4 @@ LangGraph Python SDK is used to connect to running LangGraph API servers, manage
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580861
+GitHub: https://github.com/NixOS/nixpkgs/issues/580862
