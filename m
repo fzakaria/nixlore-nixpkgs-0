@@ -1,46 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pulsar: 1.133.0 -> 1.133.1
-Date: Fri, 30 Oct 2026 20:07:42 +0000
-Message-ID: <581114.patch.9890ec4b5181@nixpkgs.nixlore.dev>
-In-Reply-To: <581114@nixpkgs.nixlore.dev>
-References: <581114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nezha: 2.4.1 -> 2.6.1
+Date: Fri, 30 Oct 2026 20:08:26 +0000
+Message-ID: <581115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581114/commits/9890ec4b51811606149b0ea14fe778cc955b429c
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pulsar-edit/pulsar/blob/v1.133.1/CHANGELOG.md
----
- pkgs/by-name/pu/pulsar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #578681.
 
-diff --git a/pkgs/by-name/pu/pulsar/package.nix b/pkgs/by-name/pu/pulsar/package.nix
-index 085ae2991478..7f6af8ce6e2c 100644
---- a/pkgs/by-name/pu/pulsar/package.nix
-+++ b/pkgs/by-name/pu/pulsar/package.nix
-@@ -110,7 +110,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pulsar";
--  version = "1.133.0";
-+  version = "1.133.1";
- 
-   src =
-     finalAttrs.passthru.srcs.${stdenv.hostPlatform.system}
-@@ -119,11 +119,11 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/pulsar-edit/pulsar/releases/download/v${finalAttrs.version}/Linux.pulsar-${finalAttrs.version}.tar.gz";
--      hash = "sha256-8FBt+sR6LO9TrP07jViGHlFL0P2JczHEhMRxKOFfBZA=";
-+      hash = "sha256-zJtdZQFEJnQ4PUNwOiZKphsHbLV0QbJ8XT+AxSWN3tk=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://github.com/pulsar-edit/pulsar/releases/download/v${finalAttrs.version}/ARM.Linux.pulsar-${finalAttrs.version}-arm64.tar.gz";
--      hash = "sha256-mvgHu3RVBc1QFNViTOalZkTQFkURzxbYmSM0i9M27Ss=";
-+      hash = "sha256-hH0/z+zUB/1EBIVClBJIhWhpb/Gdg0WhC65fUq43f1Y=";
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581115
+base-commit: 10c790910e7ac56659e7a73ff38a561ba0bfc087
