@@ -1,15 +1,723 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.10.0 -> 2026.10.2
-Date: Fri, 30 Oct 2026 08:41:05 +0000
-Message-ID: <580615.merged.1793349665@nixpkgs.nixlore.dev>
-In-Reply-To: <580615@nixpkgs.nixlore.dev>
-References: <580615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reportlab: 5.0.1 -> 5.1.0
+Date: Fri, 30 Oct 2026 08:51:09 +0000
+Message-ID: <580610.c6518855354@nixpkgs.nixlore.dev>
+In-Reply-To: <580610@nixpkgs.nixlore.dev>
+References: <580610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580615
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580610#issuecomment-6518855354
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43008c540ea1f9e128ea0f579a92b0af89c82144.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+
+Command: `nixpkgs-review pr 580610`
+Commit: [`b454a849f560f0ea02b8b821daf837ee5495db9f`](https://github.com/NixOS/nixpkgs/commit/b454a849f560f0ea02b8b821daf837ee5495db9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b454a849f560f0ea02b8b821daf837ee5495db9f..pull/580610/head))
+Merge: [`d9ee0d14d70550974374068657e6dc7db2d43fdf`](https://github.com/NixOS/nixpkgs/commit/d9ee0d14d70550974374068657e6dc7db2d43fdf)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41008077293/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/yarjgxyyf7y0jr58vjj49j88iq282pzq-cve-bin-tool-3.4 \
+  /nix/store/y6gg6jsd7nvhrin9m343j4qari0hz3i4-python3.14-rst2pdf-0.105-dist \
+  /nix/store/gflvbvcmqa8mpzg3ms2ad3nh5f63g4mm-asciidoc-full-with-plugins-10.2.1 \
+  /nix/store/cy6b9gryj9imlfs9zmzwihfqmbzkibkv-python3.14-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/0j69sagwmk2n6dsjx77ax2kfg0wk28sn-python3.13-cnvkit-0.9.13 \
+  /nix/store/47k16dr77xzrg8hcyj4vnpk2k1bcxd2r-lasuite-docs-5.7.0-dist \
+  /nix/store/a0kfh611bpr46pnizl3zljijwgn5f4b5-python3.13-rst2pdf-0.105-dist \
+  /nix/store/fx11hcczxdd3rx17lha12q5330f35k07-python3.14-blockdiag-3.0.0 \
+  /nix/store/7hxxjfgryjiiy543v34v510ksq976lsm-python3.13-hocr-tools-1.3.0 \
+  /nix/store/wlf025z1b3g6h4rn7g9xpz0llsi88chi-python3.13-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/3hd622fpsws2dhh3v3bvw82qjxdvyac3-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/8v00x56xl56g40zb4igph2kmixbqmmfh-python3.14-pymisp-2.5.34.4-dist \
+  /nix/store/byjp2vgz7ypm9v5p1q9p92ci07bfkb1l-python3.13-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/k76gfb478lhmchi7cm6xzak355059xi9-python3.14-seqdiag-3.0.0 \
+  /nix/store/k2igwkicyqjxsw2xwyvf0cjgbfpkv1xr-pretalx-2026.2.1-dist \
+  /nix/store/0m794pkprg84xp4y10i0cmgwblr7hrwr-python3.13-svglib-2.2.0-dist \
+  /nix/store/p1qvpvkka1mf0hq1pll0sh5h49nina45-python3.14-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/kdks7apr81df5d3d0z4gqxf7kyxli1vl-python3.13-pymisp-2.5.34.4 \
+  /nix/store/54mh97vqcdnb0gj6vyrgfv8dbq165m2j-hplip-3.26.6 \
+  /nix/store/ic7mag45l6298jip2zv02kdilc54hdpk-pretalx-2026.2.1-static \
+  /nix/store/3zwj4f8v2yky6w2276p6c10czq4iblhw-python3.13-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/pzvnvxxqf114wdafwxj5dysb094chf5j-python3.14-hocr-tools-1.3.0 \
+  /nix/store/gmqwj66qbv8c7dsqzsyxf072gj5q2wdh-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/7pg8gpv4zwcxw5zjw42xzr87qnj13mv0-python3.13-cometx-3.6.11-dist \
+  /nix/store/d7amz57wqj24c4b8jzw4l65ming0zqqf-python3.14-reportlab-5.1.0-dist \
+  /nix/store/wgv4hygvak70nrhx07ibpdnqrybp4a1n-python3.13-ocrmypdf-17.13.0 \
+  /nix/store/v5caf9pblkk6gg9dl4khrml0dppa5vca-python3.13-nwdiag-3.0.0-dist \
+  /nix/store/zxgsrv1xna8m1v49gc92rxsli3lb7y5a-python3.14-rst2pdf-0.105 \
+  /nix/store/r19zyv77303rs4i7l4hqc52ixrqacm4m-python3.13-blockdiag-3.0.0 \
+  /nix/store/7r2rqjh9csn426qdgs4gdkyf59q9b0ck-python3.13-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/zimbhl3dzd309kpnh6kplf65ygzv5ljc-python3.13-cometx-3.6.11 \
+  /nix/store/calx8hynxn2a2yw9ymkl5y37j8q4aiim-python3.13-reflex-0.9.12-dist \
+  /nix/store/lgxmz37krrhf08r6prg3lvd7mr79qyj0-python3.13-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/n8m9f1acw9r3kfvgan6f955jhnp2xmrn-python3.14-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/28bxjcvici66clszra4zdw0fv6q1zpr7-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/nw0zjbsyx9siwr5d3hm5lrjdmx5227kc-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/d6qvgsxj82nn9z8v48hv70pwm7p3dfj6-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/fzw7w8y54qk67gkvyf5wxcsl2gd43hcj-paperless-ngx-3.3.4-dist \
+  /nix/store/zxg22bai2g1z9dc18z2ws7rwbiiz1p8j-python3.14-starlette-admin-1.0.3 \
+  /nix/store/6kavwmwm801y7l7l3094b2prpicc9bm5-python3.14-svglib-2.2.0-dist \
+  /nix/store/w3llhm1ybc917k8nyxlaldsbawi8z1yl-python3.14-pdfrw2-0.5.0 \
+  /nix/store/0bvhm7r0k0hz2lfxpsqhsg78h57i18qm-lasuite-drive-0.19.0-dist \
+  /nix/store/m2hzj0k8kqzsss99vghbjqfadvyr1wsf-odoo-19.0.20260104-dist \
+  /nix/store/9wgz4bgxn7120j33nf4lab74bganap9q-maigret-0.6.6 \
+  /nix/store/q5kgigzph1a8zhfmqlncgi3f4f7n788f-odoo-18.0.20260420-dist \
+  /nix/store/hp206p2bwzks0pdd9hv9ppskm6mfndl0-python3.14-rst2pdf-0.105-man \
+  /nix/store/blv2k86f5h8my7x0wb2197mz61dzxnxr-python3.13-reflex-0.9.12 \
+  /nix/store/0r2ikq5bzp9dsa2kkl5cg7s7jip36wsg-python3.13-nwdiag-3.0.0 \
+  /nix/store/8cz3p4zx4qjar8yzaipsfbdnnfjslmqb-python3.14-cometx-3.6.11-dist \
+  /nix/store/wrxz8yg8i057n66z8y4kmvwzv0iadpiq-python3.14-rst2pdf-0.105 \
+  /nix/store/js9gaincx3kcsg8hpgvlf80zafyyj78f-python3.13-starlette-admin-1.0.3-dist \
+  /nix/store/g2n55zncrvs2mkkjc9xvhc0688qwj0ly-python3.14-daft-0.7.26-dist \
+  /nix/store/fw0rc2bwfzc16xpj05c4wq5mfmlmybx2-python3.14-reportlab-5.1.0 \
+  /nix/store/0akbpq80da5f0gbfgzm5p5zb6pdr6qnb-python3.14-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/8jc9rk08spxl51640rqd3q9pspmk3c6m-pretalx-2026.2.1 \
+  /nix/store/bn1irbx94fplddpv8c52202pkdb7iiyw-python3.13-actdiag-3.0.0-dist \
+  /nix/store/s1hxl0w5lnk7xqf1ai46050n13732mfb-agentsploit-1.7.0-dist \
+  /nix/store/gwwjfjlz1arsdq73h346vzyp7ahvl4qr-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/4ij04dzh9vl7p2802ip3ihma6k79lm5l-python3.13-rst2pdf-0.105 \
+  /nix/store/8565v2jbbhpygfwfdal3ck9g462px0ln-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/fn1lda5f4cla5x3mw2sn9k3mw2bl33l9-python3.14-xhtml2pdf-0.2.17-dist \
+  /nix/store/fj8xwcx70q4v53fj6d7kirfbdmaib28a-python3.14-daft-0.7.26 \
+  /nix/store/gmqlqxyk9qw4xy2sgw4j0vkmzxv88chx-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/qz9vii51c4qbz6pi3ksgr0s6a0hp19f6-python3.13-easy-thumbnails-2.10.1-dist \
+  /nix/store/884fvaqmg5l6iwry6h305i0hgd94kd5z-python3.13-pdfrw2-0.5.0-dist \
+  /nix/store/x0dgqk7jq6avp18iy2ky1d1l2x09jcq8-python3.14-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/9pa3khbml3z2s8ln5g9c3gbw8fx12viv-ocrfeeder-0.8.5 \
+  /nix/store/63p73yv1pam96981qz0nhk3sf98h4grc-lasuite-drive-0.19.0 \
+  /nix/store/9w3865s243hyfp7b3z99qrljnylshlxx-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/f5zl0hkgf2kbvqkhw0br4qrv3mbh7i0n-python3.13-cnvkit-0.9.13-dist \
+  /nix/store/gz56cck1hp6c6b7scrvmwx9crj2cp9yj-odoo-18.0.20260420 \
+  /nix/store/3gmv54kiyf53bs4k9bpb90mrqsci5qr9-python3.13-seqdiag-3.0.0-dist \
+  /nix/store/n0zzhwakz3njsds2nc0m8g0ghmmwhji9-hplip-3.26.6 \
+  /nix/store/xwhw8x526bpn8iarm9gpwzk8lzgfippk-python3.14-actdiag-3.0.0 \
+  /nix/store/mdi9r16f6fdj48f80zcbrv8hnh3zx75h-python3.14-starlette-admin-1.0.3-dist \
+  /nix/store/12lp6nasand3wa5vs5y7x0ssgagpxjpq-pretix-2026.9.0 \
+  /nix/store/jxsng6mlbvv67jv845hv39dm3rkgl6d8-python3.14-reflex-0.9.12 \
+  /nix/store/jr9a15idxvbyk453rq9y7b12pvmq8ycb-python3.13-starlette-admin-1.0.3 \
+  /nix/store/8mgq1f9il3zcn9a0l40ivf0q5fk1ziyw-trelby-2.4.16.2 \
+  /nix/store/cvnycsybvdcyd5wk676amx49b3wpavsh-python3.14-pdfrw2-0.5.0-dist \
+  /nix/store/526fa52pdjnxfgdvs7fay9knkwiac3x0-bambuddy-1.2.5.1 \
+  /nix/store/bpdijmwqg8102rwhm5hpnqaafw91fz8r-lasuite-meet-1.36.3 \
+  /nix/store/64bawkjljy77587r01n6k57hbfjzj8aa-python3.13-xhtml2pdf-0.2.17-dist \
+  /nix/store/wym3h9108rp5cmhskp1a05njxg10fhjf-python3.14-xhtml2pdf-0.2.17 \
+  /nix/store/l26ghnliqqhm9sfa2l3sn7r53vqpb2b3-python3.13-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/hv7lw4vlm4kapy81d6jx2sx7nqlf9fa7-python3.14-actdiag-3.0.0-dist \
+  /nix/store/hgc2w0rdwysv3fq0934kldschqzx7dn3-python3.14-nwdiag-3.0.0 \
+  /nix/store/crcqlj6zg3xhqf70wmczay2vihgvl8xy-python3.13-daft-0.7.26-dist \
+  /nix/store/v4w3s0slhzk58fkw1d9607nxf07iqkkv-python3.14-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/znfqjdw7as5jp1s0wca76v2jma7jxry4-maigret-0.6.6-dist \
+  /nix/store/wj0nhw4qrcn86b1ndy7mzmw3rp4glh8y-python3.14-easy-thumbnails-2.10.1 \
+  /nix/store/mwi1q63973ixwzjwrxr2jam0xmkzv6dc-python3.13-xhtml2pdf-0.2.17 \
+  /nix/store/nxjm47sqac2wrwn6sjvd9f91kxfcjplz-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/bpnh86xy0sq9yvsvf66nh1nwrgivgkrx-python3.14-easy-thumbnails-2.10.1-dist \
+  /nix/store/n9c9rkgwnpz66hhq4pin2lfc7z9rah87-python3.14-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/30mdlp5ngv2wsdvdccrp4viv43spv1bs-python3.13-reportlab-5.1.0-dist \
+  /nix/store/kpn25rp695cxxw8i0gxpfdvy33m9xcwi-python3.13-ocrmypdf-17.13.0-dist \
+  /nix/store/0p9rfhq8qvx04hlicgsj0yfmvwcfq8sr-python3.14-nwdiag-3.0.0 \
+  /nix/store/ww3mbn0jb3ai27xgi4xc2cpqdsp70l7b-lasuite-docs-5.7.0 \
+  /nix/store/cpdpvq5c2dw74wm36jlxi695x60nxqqy-python3.13-seqdiag-3.0.0 \
+  /nix/store/s66sjagw3qq54nkvb5vjb7p7lq467yns-pretix-2026.9.0-dist \
+  /nix/store/87d6i4ldpfgmszhfy6g0cfva6jjhfnm2-python3.14-actdiag-3.0.0 \
+  /nix/store/9mn3wn49qx82h228w3lms0hdl70g36cm-python3.13-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/41n37mw7lkcmjhahhag5hf0399jm6kq5-python3.14-actdiag-3.0.0-dist \
+  /nix/store/pg1j0vmj2xnajj406ms85ap7jbssga1y-agentsploit-1.7.0 \
+  /nix/store/vg6cz0zw1yrqrxwj367dk24bdnc1k4im-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/20r0d50pgmn2i0lh1d7idv13s1di61fp-python3.13-pymisp-2.5.34.4-dist \
+  /nix/store/8j5a8s2fz2sy3awkamnjk4xxxwrmpsjb-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/4lxbi0zd6vh1v68xhc8n3kgkwhr5s1w7-python3.13-hocr-tools-1.3.0-dist \
+  /nix/store/d1wsk0wkg6r6mkmjackm2ycfhqjjqkxx-python3.14-rst2pdf-0.105-dist \
+  /nix/store/93kkngfwancpr5ymfzygbk3x0a6hbpgv-python3.13-svglib-2.2.0 \
+  /nix/store/gakmy7zv960azc3hy94mpp9dzs1hg1bf-python3.14-blockdiag-3.0.0 \
+  /nix/store/amj1q4j9qlzmzbwzby8i7s9wz2yf58w7-python3.13-reportlab-5.1.0 \
+  /nix/store/kpiqck30vlsmhq6fvf18r52d3xvzr0qr-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/j9l5skmnfz5hai8cfqbdbdpkfpy33iqk-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/akaalqsm04rcivpcj0gnb1lns09ib63k-python3.14-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/ndg5366vqa39kxzl6dydsfv2vhbq3yff-lasuite-meet-1.36.3-dist \
+  /nix/store/9ykyqmnjnnz3ffcw6i3k72fn8adaklwb-python3.14-cnvkit-0.9.13-dist \
+  /nix/store/b49wgmlmr8xlisb3ij58zb09xgasksfm-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/9g4rii3s2l1mdd7bsssx8md6cmqnxynp-python3.14-hocr-tools-1.3.0-dist \
+  /nix/store/7vfs0anbqa2b41szk19yhnrz9hh4gvl2-python3.13-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/z4f26fz922n9igkwmgi4ylw4qdjxx1pd-cups-kyocera-3500-4500-9.0-20221003 \
+  /nix/store/9lzxaihn419iwglqm9jsif5ghygv4vg3-cve-bin-tool-3.4-dist \
+  /nix/store/hnnhpnr37sh5n5y11w5z874xhyl8855f-trelby-2.4.16.2-dist \
+  /nix/store/xmc5skyb4k0ajbp7bsw5wi6lm85xbr85-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/rdcswjmkzirwfq49q0f77v9gr9ax8hy2-python3.14-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/qa7fwwhm5c7m6jshh2fk22plbaw75xib-odoo-19.0.20260104 \
+  /nix/store/khn65gk49k4nj3g0fd2mfk2n9yyy4gh1-python3.14-seqdiag-3.0.0 \
+  /nix/store/21d85rciay5j0d6nxd0k1l0s30p1wh3w-python3.14-reflex-0.9.12-dist \
+  /nix/store/lyz9b7nn4jadcmyyl37bgyajsqvilw7k-python3.13-daft-0.7.26 \
+  /nix/store/zm3vmay6fq16qf4nzg7sgws8kdw3vj00-python3.13-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/i99jp24sb5dbhr705fqmh5yb8jz17rxv-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/sjlhv26qd2907zsi3wc2y6ikxv0zkdv8-python3.14-rst2pdf-0.105-man \
+  /nix/store/96wpkqz5i19k76rvky11bpgh9871zcj0-python3.14-svglib-2.2.0 \
+  /nix/store/5rswjarcn8hq4isgygq6zs313h401r56-paperless-ngx-3.3.4 \
+  /nix/store/0l2s180mzlpgl25ms62zkzrm13dk5lb1-asciidoc-full-with-plugins-10.2.1-dist \
+  /nix/store/47zffqmi6p2v983p254kdb06x704llq9-python3.14-cometx-3.6.11 \
+  /nix/store/cb55f8klm9aclvx2rgsjy13rriv1kv0w-python3.13-easy-thumbnails-2.10.1 \
+  /nix/store/0l2c1h375h53nm4vb7d6jfdg1cbjriip-python3.14-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/00yz6ady83d0jfjvk5i59nhwaghjhmkf-python3.13-pdfrw2-0.5.0 \
+  /nix/store/dnws0nlrbhggb6kkd2dg52fd7rilh29n-python3.13-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/9m2pl1h5qs968ciri49l3s1j5nvx886v-python3.13-blockdiag-3.0.0-dist \
+  /nix/store/4davkxjm7mpxvqc8001h31cic53jdzfc-python3.13-rst2pdf-0.105-man \
+  /nix/store/fk4af47dm7w39jwfihh66ha9rwl7mnhf-python3.14-pymisp-2.5.34.4 \
+  /nix/store/y0v1lm4blqlpvryy0gww13m6g83d10cm-python3.14-cnvkit-0.9.13 \
+  /nix/store/i3fajap4208z2ipc8y36m18n429ndad0-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/q6var1h6h81zlxwdk0bwd17zdnw7wra1-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/1klfr55a45lixmaapqyqvljgw9q6lhb0-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/30d9v1p70xzclxqrb6sslr9z3bvwbhqi-python3.13-actdiag-3.0.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ld4aqkaj80qadpw3qm8h3jkl373q3aar-python3.14-pymisp-2.5.34.4-dist \
+  /nix/store/cp6w589sb3bgbl74mrc8rflh56dsv3gv-python3.13-ocrmypdf-17.13.0 \
+  /nix/store/npizbwz9hda2cq1b4v6ahjs6c1gv1c9a-lasuite-meet-1.36.3-dist \
+  /nix/store/14a2lz75vgynz2v164sjjhsfc87qcyz9-hplip-3.26.6 \
+  /nix/store/b90r9698m8fr76i3wjq9h8yhvm77pf17-python3.14-cometx-3.6.11 \
+  /nix/store/kjdbczq8kmw08w37sdg1cimkm1ckkxhq-python3.13-daft-0.7.26-dist \
+  /nix/store/vmc8yvnjw10szrhyica08i48wkszmd6c-python3.13-seqdiag-3.0.0-dist \
+  /nix/store/mwcp57dnd026gk16h324pqx75m3g8xbb-python3.13-daft-0.7.26 \
+  /nix/store/ds7b7sm6xnp7h4sad05f5q5aqbpj38r0-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/09hhy4v426wa2k7g6cssd3x8yz2wkx22-lasuite-docs-5.7.0 \
+  /nix/store/cxf5m73fcg6lfwhd0rl9fvxwk6ch7x31-python3.13-actdiag-3.0.0-dist \
+  /nix/store/5qnzpxn9wjywrpsj9k6lq4dlfk76v46n-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/4248ipmqmhrmggpbl7lwiigcprj4v29q-python3.14-rst2pdf-0.105 \
+  /nix/store/r9ikhjzz0jla1x074ykhfgn8c6ifsy1m-pretalx-2026.2.1-dist \
+  /nix/store/01pdi8lkq4pj7n9nrhikw72il1bn4745-python3.14-hocr-tools-1.3.0 \
+  /nix/store/wx61g9zspqgw85ka7qzh7vrfhjqnkrb8-python3.14-rst2pdf-0.105-man \
+  /nix/store/3zyip7b4swq0hs8wyvm8w5s6c2kpackc-python3.14-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/5a5mpvxw7wkqkhiifzh5nyrim5rxr2qd-python3.13-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/7zc7k40gqg2piyg7m2wp3gsj5mr0hvim-python3.14-rst2pdf-0.105-man \
+  /nix/store/g865n6psakqhkv7szbh6cci1dmi26mjf-python3.14-easy-thumbnails-2.10.1-dist \
+  /nix/store/y234zypi5ln8ggw1hxslha2pjc7n8ac9-python3.14-pdfrw2-0.5.0-dist \
+  /nix/store/phvfvypplpdl5zznz5lfkvqhg8mnswrf-python3.14-reflex-0.9.12 \
+  /nix/store/kr2fad9v2zhfhr2qk1dy7nshqhmfl8zp-python3.13-cometx-3.6.11-dist \
+  /nix/store/x1zz35ckak1a262wgzhkv2sqxbq5hgsb-python3.13-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/v8m2bdd18ka12wp8iicg5fawbj8ph5l6-python3.13-easy-thumbnails-2.10.1 \
+  /nix/store/nyr87d9dpwk4g4d4yn1kz1aiz5648f8w-python3.13-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/jv0np62xrsp31rxf2bi1jkp8grcibdbf-python3.14-starlette-admin-1.0.3 \
+  /nix/store/y68q6kjrgp9ysmfaigyp07qkvz95jbl1-python3.14-rst2pdf-0.105 \
+  /nix/store/s5lxlgb4zl2fan01p7hz2vngykwz1mhc-pretix-2026.9.0-dist \
+  /nix/store/8rbjs1qmwhh70r6w5f0g33228y0wpwh4-python3.14-reportlab-5.1.0 \
+  /nix/store/fjiv8hwly23rni468sr9xsm77pk036hk-odoo-18.0.20260420-dist \
+  /nix/store/1aksicbwbmjic3962s8g9jkylnhsahq4-python3.14-actdiag-3.0.0-dist \
+  /nix/store/ds9g8h00d20g6639vsnxcl8l0rdcjfal-maigret-0.6.6 \
+  /nix/store/89443ynhvdp2zyh8bn1f3fiff6mda4qs-python3.14-svglib-2.2.0 \
+  /nix/store/5ax42jlz62n8j777qfhq54s6h8y7mwq3-lasuite-docs-5.7.0-dist \
+  /nix/store/qa0z1fa64mzw6n76ilxqjxf4w03wgpy8-python3.14-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/9flznwrf5gm0r74k88b9nhwaz2lwb0na-python3.13-svglib-2.2.0-dist \
+  /nix/store/6rh7q307h1hjf8ari7bd54cdcq59wzmf-python3.14-actdiag-3.0.0 \
+  /nix/store/2fy10gv7r8h399ch5bpq564970c05lsw-python3.13-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/s05k6ncr35151pyfz4pisnsd2zac06br-python3.13-reflex-0.9.12-dist \
+  /nix/store/j9jbr1f25fxi7jdvlgr9f84yxlz55gri-pretalx-2026.2.1-static \
+  /nix/store/hf1sd76jjrlw544qgd00im5gy9lr3iw0-python3.13-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/7a449n85cxn4qcmnkxim2c72wba4w02f-python3.14-starlette-admin-1.0.3-dist \
+  /nix/store/2ppxvin3dz91x4d35vkx5irc79c65wib-python3.14-cometx-3.6.11-dist \
+  /nix/store/891k5f8q1b1gdr06nbw8y9938x5k7x24-python3.13-starlette-admin-1.0.3 \
+  /nix/store/lrk4wpm5rf14h2lpvdpmx4p187plipx2-python3.14-reportlab-5.1.0-dist \
+  /nix/store/yjk0h25vg2nlx06jx27dkf6jvpwbr04n-python3.14-nwdiag-3.0.0 \
+  /nix/store/g9fdw4gsp63a266gka1rp1qcgksg04gg-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/bcqp4x7sps539sn97lbs62lanspaacmi-pretalx-2026.2.1 \
+  /nix/store/ypj336y20j3f1rgldgscasn566p6lgq8-python3.13-pymisp-2.5.34.4-dist \
+  /nix/store/xcijlc9aa3gfjdn6nryd482yhq6ylpcj-cve-bin-tool-3.4 \
+  /nix/store/17hw32dzzlkjs1zzyc10yv3bfh04hfry-python3.14-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/ffnnx5cy7x45hp9mg59lhq94vbdib0w8-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/63p097mqvb27x6i1bhl9gqjxwl8hnymk-python3.14-rst2pdf-0.105-dist \
+  /nix/store/9ba33nfx3ynvwmn657jx7rgh9svqvg5y-python3.13-cnvkit-0.9.13-dist \
+  /nix/store/3r5mavshhbhyi2qv0prai6l7iadg93kc-python3.14-xhtml2pdf-0.2.17 \
+  /nix/store/x0rp6mzd4haxrp4wqfyq7y4iq9px7vfi-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/0wkmnbsx5yhkj7svcj7cvgqphcigkb2m-python3.14-cnvkit-0.9.13-dist \
+  /nix/store/7765l6n4syz9nna6kmvqs7xsxp9l76v6-python3.13-actdiag-3.0.0 \
+  /nix/store/rdj77dwp0a8qvzg71325bwbwz2gvgzpc-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/yk386q8m64k0l7nppkqmw0mz25r8daj4-ocrfeeder-0.8.5 \
+  /nix/store/34rsw8ar2j67fdy5sr6g1m5z49jhjpbq-python3.13-xhtml2pdf-0.2.17-dist \
+  /nix/store/9cwdxhc0hrysn5jgc8mh0dh64man0v7v-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/5r3qg3dmfaj6ll1zc47dxvq7pnl0p11s-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/01xd2dfbqbi3m6xhl8rqjy0qjd1vqsvp-python3.13-pdfrw2-0.5.0-dist \
+  /nix/store/8sgdsx31ildk4zfdgmj17q6b2kmikin4-python3.14-svglib-2.2.0-dist \
+  /nix/store/cn0a7pgnb6m7sg1v7fjwgd04g804vzni-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/8vj59x96a1ff2hyc3i5ai20q5vb2mb0g-python3.13-seqdiag-3.0.0 \
+  /nix/store/plycz2g9apj7hx5qwsdmqg7dpna5yy79-lasuite-meet-1.36.3 \
+  /nix/store/lq0rlwh8ri2szki7a9lrz4ap3klfjwfa-python3.14-easy-thumbnails-2.10.1 \
+  /nix/store/wzbi6vrywlgbax4iqk6862dgc1vqx7yq-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/rwyrnn285nf0hj0x7vknvsmn2q4xlmw4-maigret-0.6.6-dist \
+  /nix/store/9fagfzqs220pkkdigfa1c7l9vzs83r1r-agentsploit-1.7.0 \
+  /nix/store/7z69ykmif1riw1s2jw06gs9x7g5iym9d-asciidoc-full-with-plugins-10.2.1 \
+  /nix/store/2h94n49zqc2fqi08vclj3gn7ay50iqma-python3.14-pdfrw2-0.5.0 \
+  /nix/store/2xs19n8kim2ma6n3lvdbmd7hzmfzrrvy-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/lb4ipbx4r36kjv992cx2lwfa82b0jkv2-odoo-18.0.20260420 \
+  /nix/store/jj3zjf7kmpy9z8hic20b2brpmgxla66w-python3.14-cnvkit-0.9.13 \
+  /nix/store/i0jkvkhpfsiavhf0y86g4sph55i3ljhf-hplip-3.26.6 \
+  /nix/store/i3gzhj89j6bkikq8j5b5mdkpp4n8ijqp-python3.13-xhtml2pdf-0.2.17 \
+  /nix/store/2qplsynwzkpyndp9qdyijnp5m6nnh4g8-python3.13-starlette-admin-1.0.3-dist \
+  /nix/store/z22a8bblys9mnmqk909xj9p6l9vpgjwz-python3.14-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/b1vjvwhvzpvx48gim3vpnlm6xrf4f2j4-python3.13-pymisp-2.5.34.4 \
+  /nix/store/00ghdnxvvlskxdwxgjgxf8a2prwj0d3m-python3.13-nwdiag-3.0.0 \
+  /nix/store/3s9kx2pa2r5vgf66zzbnirb0ddv5215c-python3.13-rst2pdf-0.105-dist \
+  /nix/store/f4fs9vj1hjll1mzb3bi8ll52wjdnr9r7-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/2973ricy2czxybyyxrgi236qgjx54n2q-python3.13-reflex-0.9.12 \
+  /nix/store/x6v1dviphigsignw3yl1wzpk6s359qqx-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/pyn2nwkn6c6qgw51g497yawrs15ahk93-python3.13-ocrmypdf-17.13.0-dist \
+  /nix/store/mmlgaydh2q4qj3qg91xryzf9as4fccy9-python3.13-hocr-tools-1.3.0-dist \
+  /nix/store/8iy44727ylh2cki2r7wp3nigah0lyjnj-agentsploit-1.7.0-dist \
+  /nix/store/q2jvsxbvf47clsqwhx5kj7kmr9y0mgf7-python3.14-actdiag-3.0.0-dist \
+  /nix/store/l3alqxvln87aqfdhc93ka88wm6s3fk6m-python3.14-reflex-0.9.12-dist \
+  /nix/store/7233jaa60x4z33vinvrs4ch2kgijlaf9-asciidoc-full-with-plugins-10.2.1-dist \
+  /nix/store/g6mi4ql4nqgjz28xpk31b33rffaa5q4d-python3.14-rst2pdf-0.105-dist \
+  /nix/store/h6ga6q55xaixi5p0932z2127pqw6kda2-python3.14-actdiag-3.0.0 \
+  /nix/store/0jpbp1ffrmi612n5ykxkdy6fxsklgrw7-python3.13-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/97fy58shgdmal7vsbzk566l94japsr50-python3.14-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/jkmf5jmjcq34aw0s8di8cgvq1pxzsvmw-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/gjxlrnjiv754ziinzmf7ipk22dppr6i4-python3.14-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/8ckg99kdc0xp7pmxv4zfzcmsvn199915-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/5a30j7nbh4vksblz0lzzdsgi9lj664yb-python3.13-rst2pdf-0.105 \
+  /nix/store/vz4cj74nyskymkkhjyvyf1a7q178xnpb-python3.14-seqdiag-3.0.0 \
+  /nix/store/1l7p5c3l5nhlds79x2i9ih1p93xx9xrx-python3.13-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/cndbn5mgnzkqhr084mxfa8is3q12ppkx-trelby-2.4.16.2 \
+  /nix/store/dxz1rzadfsbfdfml3g6cx2nm7765d5gn-lasuite-drive-0.19.0-dist \
+  /nix/store/2qa9i52vxvyclm32ixsr5fvv7pqsh9yz-python3.13-reportlab-5.1.0-dist \
+  /nix/store/c4r0dd39qpn2gzswnsppd5xl48g0vskb-python3.13-pdfrw2-0.5.0 \
+  /nix/store/h8242jgm1lmpgs7nv0yshw3iqm351wfq-python3.13-easy-thumbnails-2.10.1-dist \
+  /nix/store/hsppmcd9ms0id1zmipsd8q7f0c37gx1g-odoo-19.0.20260104-dist \
+  /nix/store/6vy5zhmc2p9zdqgra0n5wk5dn04ysk7f-python3.13-cometx-3.6.11 \
+  /nix/store/yjzai90g26vidgkkpsc7ahgkwvs30zz0-bambuddy-1.2.5.1 \
+  /nix/store/8gxbrki78hmg9myvygzd8rv40wg06qqf-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/fh68wbvpvhvmiavg9gc9i9rgjr386lbr-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/aydx355dc4hrkp420l29rr9l40r9cqa7-cve-bin-tool-3.4-dist \
+  /nix/store/kkis6y3lxrvvbmcsrn11igqvdnf0vpyq-python3.14-seqdiag-3.0.0 \
+  /nix/store/ymvf538ccy9fffdhh1phf40c4g65kwxc-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/m8xa6pvb6z947blszyjhj3gz6wdv9662-python3.13-svglib-2.2.0 \
+  /nix/store/vzlix7h7cp6zcsc9bjhbqv6ixm9538hq-python3.13-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/b6z2qhabs0ykzqplgmlb8azkaabzf1jw-pretix-2026.9.0 \
+  /nix/store/j2bryx8w000bb8baz6a4p4g68nq5i6x0-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/lx5cwdbxld557dgzh7gx2ggjwawbkq1n-odoo-19.0.20260104 \
+  /nix/store/vscwy4f1l2pj8hi313lambfc68xassm5-lasuite-drive-0.19.0 \
+  /nix/store/lzyq17gc0lkx74lviwqqyx9h1shlx4g6-python3.14-xhtml2pdf-0.2.17-dist \
+  /nix/store/zgfyfnybw0bqvg99xp882brv2ldnh6jw-python3.13-blockdiag-3.0.0-dist \
+  /nix/store/k5d48aan8lrjd1g1f8kfw04bc7zh456p-python3.13-nwdiag-3.0.0-dist \
+  /nix/store/82ggma5r3n2zpwvgn3766ia5q6z8bksb-python3.13-cnvkit-0.9.13 \
+  /nix/store/qb1awkky6ipd7y4r1k30njfqjwzv5kq6-python3.14-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/ad8mnifvmlvp6qhs4d0vxbhj4icp471m-python3.13-blockdiag-3.0.0 \
+  /nix/store/fdgdxrfdkkdbdlcvrpgg4nvxb02f3lhp-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/72hlfk6yapqwq4r6anfp0qg021jm0v65-python3.14-pymisp-2.5.34.4 \
+  /nix/store/n7zwacz5rgz49yncmk86304fcck2zph4-python3.14-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/g26sfa611msr00kd7mj519ci1pw0lay5-python3.14-blockdiag-3.0.0 \
+  /nix/store/vfhj0d91zmb2dvmx6nk0m87qnjfwifr0-python3.14-nwdiag-3.0.0 \
+  /nix/store/w4mij82710li2cf0b6jjdnils7gyrfih-python3.13-reportlab-5.1.0 \
+  /nix/store/5izfv8y14sakxhcfkc6gj02sfvxk4lby-trelby-2.4.16.2-dist \
+  /nix/store/d96588927axy55ix5vv0z63kfb4wxavv-python3.13-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/g7b4a1dk6bkj829ni6p8bih0cs1b627p-python3.14-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/6yzavlm448fajcfzzjqj3zbdvazw03ak-python3.14-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/s000lvxwl392yyn5p74xvm9nc0472mzw-python3.14-hocr-tools-1.3.0-dist \
+  /nix/store/i5mvjsjia2gk1x8cn8157lkavwkhipkk-python3.13-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/jpfv4qqiacqnn6zk0lr2hpsw80jfcas9-python3.13-rst2pdf-0.105-man \
+  /nix/store/ixrqr6181pqwb3cxy89a5b1kg17h93qm-python3.13-hocr-tools-1.3.0 \
+  /nix/store/6v9r9qxkm1v566ghpxbrrnasqba5q21r-python3.14-blockdiag-3.0.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/q8g0n5wawwxg188i2b33bsb1fd1c33ab-python3.13-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/vj04fsn36rd7kw38z01kb9y9wibr06v5-python3.14-daft-0.7.26-dist \
+  /nix/store/r3yfi35zv8nzanng6nv44fn601ky8cnn-python3.13-reportlab-5.1.0 \
+  /nix/store/jnmhxwgk2d8cxvszi10xxnhs1hrlr1c1-python3.14-nwdiag-3.0.0 \
+  /nix/store/bp0pcjagal5wglcvnz26nnm15gaprj2d-python3.14-easy-thumbnails-2.10.1-dist \
+  /nix/store/nhsrajpwilhqxcjpp7rd7q25a33f69g1-python3.14-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/s0rgd7glj2fgrxdgk4v5i7rcwxhi3dgj-python3.13-starlette-admin-1.0.3-dist \
+  /nix/store/wvgfgph5mzcy4zjf9mhz0s5vyrh9wc09-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/0cy0d120hj0r0sshxlhn11jqjlknmw8v-python3.14-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/wiavc9rzbz5wyxdgpbchx6amwg9zl693-python3.14-rst2pdf-0.105-dist \
+  /nix/store/vz0jw8hdxwzwqrs886n1f45pwa98n0vb-python3.13-reflex-0.9.12-dist \
+  /nix/store/pwb9z3xlrli0ykvnikb2n385cmp1yx39-python3.14-reportlab-5.1.0-dist \
+  /nix/store/zyadkfkprhqc6d78qxpsmj6pjy81pa7s-python3.13-actdiag-3.0.0 \
+  /nix/store/1g7344zi14d3c8wh6643zcrplwqi5wfj-python3.14-actdiag-3.0.0-dist \
+  /nix/store/ccckv58jjhwp0bjiz3fa5058xkaq5bdn-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/aafh7dn8l6hs5fb7ahsv72v2mcl0ylgq-python3.13-cometx-3.6.11-dist \
+  /nix/store/sy6a1i6rnxvs7w1fav8l2kszxvi9gcjx-python3.14-rst2pdf-0.105 \
+  /nix/store/q8vz6ln2jxlqwzhrc591s15dr4zy75gg-python3.14-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/dba3cd621li0qfy2hmry9jnj8vc76ndr-python3.13-reportlab-5.1.0-dist \
+  /nix/store/k9w8qmybmr6ak1zj5klld98gfyrb0l0i-python3.14-rst2pdf-0.105-man \
+  /nix/store/zshxgcrbw917wdzwwrks0j6sl609mzx9-python3.14-pymisp-2.5.34.4-dist \
+  /nix/store/h8m1d2gfjic2fkrbcjb95grr5c93hzvx-python3.13-hocr-tools-1.3.0 \
+  /nix/store/96qas6j1fgpzm66yaw7ifqn5m6yy6hlz-python3.14-starlette-admin-1.0.3 \
+  /nix/store/rzsanz703fr7dlw5frj1vi3kq1kmi650-python3.14-rst2pdf-0.105 \
+  /nix/store/4svg5xvh7s458lazx1klv1ny2cp6y0ni-python3.14-svglib-2.2.0-dist \
+  /nix/store/ihn5i221gcdhbxfnw3ay6slhg0c0bxpc-python3.13-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/4aqyflxxj5jz6pa8g50xhxa164lk6fxz-agentsploit-1.7.0-dist \
+  /nix/store/612k2ngkzj73f03zsr6v2fx93icrhmff-python3.13-svglib-2.2.0-dist \
+  /nix/store/kmjb3gx0y3swmy608svddbsmbbfd62hd-python3.14-cometx-3.6.11 \
+  /nix/store/cdckdcc8xi7b5mavcxgdy7dai5rhmd52-python3.13-seqdiag-3.0.0-dist \
+  /nix/store/wfa6vmjvyzmgk3j3ws85dbq8dzp1j7yx-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/1qs4fw8pl56zbag3dvgj68w6a9bhsqnc-python3.13-pymisp-2.5.34.4-dist \
+  /nix/store/j3s56pr4368abcmbgq7vf7c3yn6fdwd7-python3.13-easy-thumbnails-2.10.1 \
+  /nix/store/khc1mbqvv7irvfn93x5rf3za3pdhznr9-python3.13-rst2pdf-0.105-man \
+  /nix/store/g0km2id195lrnfvly3lxil1z15kz1vdr-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/rc04ama1xm07j87rphwing51qm7d3hma-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/72gdnf62m9bxnv5y8kk9f8jl534s87ih-python3.13-ocrmypdf-17.13.0-dist \
+  /nix/store/kh3kkcf9a3894y8f2r6174v8lsr4dj3n-python3.14-cometx-3.6.11-dist \
+  /nix/store/4ban59cnsbqhvf0ffvlsy1hi99284vr0-python3.13-reflex-0.9.12 \
+  /nix/store/bgmvmj7k8c3yfaj4f8dnxzhnqacq7z1c-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/vcrc2kgp09f6cpc17zw0fhl2y9fcnw2q-python3.14-ocrmypdf-17.13.0-dist \
+  /nix/store/37z0lhxd5dg5sy2jl67rn0mz2mnrjbww-python3.13-pymisp-2.5.34.4 \
+  /nix/store/7wrp3zx1hqazk22n64dp8fa0qpfdlx89-python3.14-nwdiag-3.0.0 \
+  /nix/store/x4wx2bzx4zm7lmjlv7d24q550533sskv-python3.14-reflex-0.9.12-dist \
+  /nix/store/76n8jj4i9hpd3mrnpslxfqihqq0rgbhl-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/jviqrij2ln1i9lv96zxqldcnyk87qzs9-python3.13-cometx-3.6.11 \
+  /nix/store/l2jgsb5zkcv0dn15lnm8ccxi903nljid-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/j9zshmql9v8ga89jkccp8drnx55k868q-asciidoc-full-with-plugins-10.2.1-dist \
+  /nix/store/km9sblr4p5iwg9hwzzkv367s4pi90i9l-python3.14-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/438h00zq4g58rjqafb0pw9rzlzay44jp-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/vk80akad5w3lcfaw0xc5a36ai159a56y-python3.14-daft-0.7.26 \
+  /nix/store/a9v2jnkbalzx8w6m1y1f1zk9v4dkdqji-python3.14-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/b24y7j57x9v9gd74d6wm1c2i5nf56hcm-python3.14-actdiag-3.0.0 \
+  /nix/store/qn069lgsix2nl3zv1asshc5qryk819rk-python3.13-ocrmypdf-17.13.0 \
+  /nix/store/ni49k300rljidn2bnqqf0hsj130ac621-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/nlsqlh4in3w8jsjx1ym1nlrbmzj4is5p-python3.13-sphinxcontrib-actdiag-3.0.0 \
+  /nix/store/7p9n3fpr3kw4h9zyrb8nryqplv9dph39-python3.14-reportlab-5.1.0 \
+  /nix/store/im9nj2favrqaxdxx09qwkv0cxzrd77xm-python3.13-sphinxcontrib-blockdiag-3.0.0-dist \
+  /nix/store/mnx9a3q9bgqsd7f9f1y9j18gdpix8ycs-python3.14-reflex-0.9.12 \
+  /nix/store/4yx9sg7ac90rvb9ixsxvw9qzvl1gmpnw-python3.13-rst2pdf-0.105 \
+  /nix/store/wmm3wh826y6dyqr94rwn9pl73851mxil-python3.13-daft-0.7.26-dist \
+  /nix/store/a2l6akx2kgqnrlb3qyn3plsp90nrvvyx-python3.14-pymisp-2.5.34.4 \
+  /nix/store/0yvy8kd4ds3x51faxb64r4iy0d266g49-python3.14-rst2pdf-0.105-man \
+  /nix/store/cql04h2lg2w8kv649axwp9y0j3ivyiz6-python3.13-nwdiag-3.0.0 \
+  /nix/store/0wzrp4acc3gvzwqzw2cf8lnsv1bdbv7s-python3.14-actdiag-3.0.0 \
+  /nix/store/jd8gwd9zxp2a99wczjy775wpv2j1nygm-python3.13-seqdiag-3.0.0 \
+  /nix/store/1phy7jhkx4n691rpfg2g7hjy5vi17zhl-python3.13-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/nh989g3k4k5gy71bafib2yz0d4qk3982-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/wzfbbjpbh04q7ylj83lwy92scknv324v-python3.13-hocr-tools-1.3.0-dist \
+  /nix/store/9b5fp3h3j9igx93xb1arq6kaiwr8kx58-python3.14-easy-thumbnails-2.10.1 \
+  /nix/store/s22mdyh48rpn2m0qhigh48dkj3bq5w47-python3.14-seqdiag-3.0.0-dist \
+  /nix/store/lh6x7ycwmq7c3lrdmid0fd5nq3ss9n1s-python3.13-cnvkit-0.9.13 \
+  /nix/store/mjbby0sp1dw5hb6cn84z4xi5g0irnkb6-python3.13-blockdiag-3.0.0 \
+  /nix/store/hy86l2d90r3ff8aw5ais52v78lvj0h60-python3.14-pdfrw2-0.5.0-dist \
+  /nix/store/r4jhvcgq2nfgxapxkqa3sqx8lgryl4b4-python3.14-pdfrw2-0.5.0 \
+  /nix/store/947a39xpddj8hirk4ph9xza4fzxq372z-python3.14-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/7xvc2gxlj85dcxih14dd7afpmh5ghv9a-python3.13-sphinxcontrib-seqdiag-3.0.0-dist \
+  /nix/store/6r0x7mws68zrdj2r3spl0j6n4p43pmma-python3.14-svglib-2.2.0 \
+  /nix/store/6lyfwiy6fzy52ywjznf61xs4iz8y6dhb-python3.13-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/czf75gpvrqk5dxfz29f9qdhf3c84n327-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/njqn1yl854l0112wfj5c7qjjifz268z0-python3.13-cnvkit-0.9.13-dist \
+  /nix/store/35hqvm3chlw6p4s8irw9zs1dvx889dir-python3.14-cnvkit-0.9.13 \
+  /nix/store/8bybfs24b1vs8rg56xqgjc42wbf1ivg7-python3.13-sphinxcontrib-nwdiag-2.0.0-dist \
+  /nix/store/h0sf8inlv14hsi6wn6df9l4lkxx9ri5l-python3.13-pdfrw2-0.5.0 \
+  /nix/store/zdnvs953m9nl0dp7vxr8sa02p4129mai-python3.14-blockdiag-3.0.0 \
+  /nix/store/zx57z9dw6z56dn83yawvblwvpj07wjak-python3.13-svglib-2.2.0 \
+  /nix/store/qiapvb3q86bjg91d4hwbn1bqgr82gjd2-asciidoc-full-with-plugins-10.2.1 \
+  /nix/store/ad0zj2ny198ay8k0xbrpf7awc3gfacww-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/nnwmsl22agvshk7w47qjj8lni8gm864v-python3.14-hocr-tools-1.3.0-dist \
+  /nix/store/h5j0k0z4qrqmz0xndj2hjd60m1cv3ym4-python3.14-seqdiag-3.0.0 \
+  /nix/store/lvp8r4040r5iwldzsd3cn7ir8cbyjnsx-python3.13-nwdiag-3.0.0-dist \
+  /nix/store/6m0jpd70srsj5qmiadjaw5fhnlbwrxy9-python3.14-sphinxcontrib-mermaid-2.1.1 \
+  /nix/store/wb5rz4av550kc5fhcix2mbc4a199s486-python3.14-actdiag-3.0.0-dist \
+  /nix/store/xfaqb2hwfswaaqb9c1661pqh054wzbk8-python3.14-ocrmypdf-17.13.0 \
+  /nix/store/b62qybqskxl9mxa8nyy785x5irqb979v-python3.14-blockdiag-3.0.0-dist \
+  /nix/store/jzcr5sc0559lhyclxzymywnqapbfkir1-python3.14-sphinxcontrib-actdiag-3.0.0-dist \
+  /nix/store/7q8lc96xsrpv9m1w297lvrpcmpz4l76m-bambuddy-1.2.5.1 \
+  /nix/store/i2h4pwshlklf0bm429bmrfyn9yab647c-python3.14-hocr-tools-1.3.0 \
+  /nix/store/4im48jr55phbhdz0bhrsax6zqy5kxwpy-python3.14-rst2pdf-0.105-dist \
+  /nix/store/22v7m9vwg0lriiz696imlzm9a21j0vaz-python3.14-starlette-admin-1.0.3-dist \
+  /nix/store/v5dp9iq18pzkgn42iryzlc1kqpcgfrzv-python3.13-daft-0.7.26 \
+  /nix/store/lic8845490jpswz9pagc2rq45w6adg2j-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/h8xamr2i8z65lk5zahmhj6zb18mrark5-python3.14-seqdiag-3.0.0 \
+  /nix/store/ra5wd2pv93r9yjskw8jpn83j303hdhbj-python3.14-cnvkit-0.9.13-dist \
+  /nix/store/b74nvzl2ix2iz2z9sa0qqbc9ajkirj36-python3.13-sphinxcontrib-seqdiag-3.0.0 \
+  /nix/store/pgq3f4r1n6acsdwnmwidi9zdkh4zzcml-python3.14-sphinxcontrib-blockdiag-3.0.0 \
+  /nix/store/97w0y58jmd5lxkxg5xn7q701p475raza-python3.13-easy-thumbnails-2.10.1-dist \
+  /nix/store/61xwmkjb78q2ldkqzz9jvb0k6475vsa7-python3.13-blockdiag-3.0.0-dist \
+  /nix/store/i7aj1mgxfpy4qb6sy25qib9kz1jikkz7-python3.13-sphinxcontrib-nwdiag-2.0.0 \
+  /nix/store/1wd0zcyaknqvk6ckmmpydk7vgxvhjla4-python3.13-actdiag-3.0.0-dist \
+  /nix/store/g20yyflj042wk0dk4iw8xpgkmps99aq9-python3.13-rst2pdf-0.105-dist \
+  /nix/store/3g4xg0h0s95ginvvyg2j6c1yg8gz55kn-python3.13-pdfrw2-0.5.0-dist \
+  /nix/store/dwvjr2a66rialhv1cnz54cci6vqdynlg-python3.14-nwdiag-3.0.0-dist \
+  /nix/store/f47s5cwkn32abaw5jxybhxv6ps2h2k3c-python3.14-blockdiag-3.0.0 \
+  /nix/store/ir4p45v0y44pc4014hj4xn6yf18g9jz4-python3.14-sphinxcontrib-mermaid-2.1.1-dist \
+  /nix/store/6p7liw0l5yci7q7nzk3yl7gbhizmprsp-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/2ry3y38lslax1crmbimljrpkvb6f5fvr-agentsploit-1.7.0 \
+  /nix/store/rk2hmv4q4vswrn513im0kql65dx6ng33-python3.13-starlette-admin-1.0.3
+```
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- cups-kyodialog
+- froide-govplan
+- froide
+- python313Packages.django-filer
+- python313Packages.rmrl
+- python314Packages.django-filer
+- python314Packages.rmrl
+- rmfuse
+- scantpaper
+- sasview
+
+  :white_check_mark: 75 packages built:
+
+- actdiag
+- agentsploit
+- blockdiag
+- cups-kyocera-3500-4500
+- bambuddy
+- cve-bin-tool
+- asciidoc-full-with-plugins
+- hocr-tools (python314Packages.hocr-tools)
+- hplip
+- hplipWithPlugin
+- lasuite-docs
+- lasuite-drive
+- nwdiag
+- ocrfeeder
+- maigret
+- lasuite-meet
+- ocrmypdf
+- paperless-asn-qr-codes
+- odoo19
+- odoo18
+- pretalx
+- pretix
+- python313Packages.blockdiag
+- python313Packages.actdiag
+- paperless-ngx
+- python313Packages.cnvkit
+- python313Packages.cometx
+- python313Packages.easy-thumbnails
+- python313Packages.hocr-tools
+- python313Packages.nwdiag
+- python313Packages.ocrmypdf
+- python313Packages.pdfrw2
+- python313Packages.pymisp
+- python313Packages.django-filingcabinet
+- python313Packages.reportlab
+- python313Packages.reportlab-qrcode
+- python313Packages.rst2pdf
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python313Packages.sphinxcontrib-mermaid
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python313Packages.starlette-admin
+- python313Packages.svglib
+- python313Packages.xhtml2pdf
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python313Packages.reflex
+- python314Packages.cometx
+- python313Packages.daft
+- python314Packages.cnvkit
+- python314Packages.easy-thumbnails
+- python314Packages.nwdiag
+- python314Packages.django-filingcabinet
+- python314Packages.pdfrw2
+- python314Packages.ocrmypdf
+- python314Packages.pymisp
+- python314Packages.reportlab
+- python314Packages.reportlab-qrcode
+- python314Packages.rst2pdf
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-mermaid
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- python314Packages.starlette-admin
+- python314Packages.svglib
+- python314Packages.xhtml2pdf
+- rst2pdf
+- python314Packages.reflex
+- python314Packages.daft
+- seqdiag
+- trelby
+
+---
+### `aarch64-linux`
+
+  :x: 11 packages failed to build:
+
+- froide-govplan
+- froide
+- paperless-ngx
+- python313Packages.django-filer
+- python313Packages.rmrl
+- python314Packages.django-filer
+- python314Packages.rmrl
+- rmfuse
+- sasview
+- scantpaper
+- python314Packages.daft
+
+  :white_check_mark: 72 packages built:
+
+- actdiag
+- agentsploit
+- blockdiag
+- bambuddy
+- asciidoc-full-with-plugins
+- cve-bin-tool
+- hocr-tools (python314Packages.hocr-tools)
+- hplip
+- hplipWithPlugin
+- lasuite-docs
+- maigret
+- nwdiag
+- lasuite-drive
+- lasuite-meet
+- ocrfeeder
+- ocrmypdf
+- paperless-asn-qr-codes
+- odoo18
+- odoo19
+- pretalx
+- pretix
+- python313Packages.blockdiag
+- python313Packages.actdiag
+- python313Packages.cnvkit
+- python313Packages.cometx
+- python313Packages.easy-thumbnails
+- python313Packages.hocr-tools
+- python313Packages.nwdiag
+- python313Packages.ocrmypdf
+- python313Packages.pdfrw2
+- python313Packages.pymisp
+- python313Packages.django-filingcabinet
+- python313Packages.reportlab
+- python313Packages.reportlab-qrcode
+- python313Packages.rst2pdf
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python313Packages.sphinxcontrib-mermaid
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python313Packages.starlette-admin
+- python313Packages.svglib
+- python313Packages.xhtml2pdf
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python314Packages.cnvkit
+- python313Packages.reflex
+- python314Packages.cometx
+- python314Packages.django-filingcabinet
+- python314Packages.easy-thumbnails
+- python314Packages.nwdiag
+- python314Packages.ocrmypdf
+- python314Packages.pdfrw2
+- python314Packages.pymisp
+- python314Packages.reflex
+- python314Packages.reportlab
+- python314Packages.reportlab-qrcode
+- python314Packages.rst2pdf
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-mermaid
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- python314Packages.starlette-admin
+- python314Packages.svglib
+- python314Packages.xhtml2pdf
+- rst2pdf
+- python313Packages.daft
+- seqdiag
+- trelby
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 7 packages failed to build:
+
+- cve-bin-tool
+- froide-govplan
+- paperless-ngx
+- python313Packages.django-filer
+- python313Packages.rmrl
+- python314Packages.django-filer
+- python314Packages.rmrl
+
+  :white_check_mark: 58 packages built:
+
+- actdiag
+- agentsploit
+- asciidoc-full-with-plugins
+- bambuddy
+- blockdiag
+- hocr-tools (python314Packages.hocr-tools)
+- nwdiag
+- ocrmypdf
+- paperless-asn-qr-codes
+- python313Packages.actdiag
+- python313Packages.blockdiag
+- python313Packages.cnvkit
+- python313Packages.cometx
+- python313Packages.daft
+- python313Packages.django-filingcabinet
+- python313Packages.easy-thumbnails
+- python313Packages.hocr-tools
+- python313Packages.nwdiag
+- python313Packages.ocrmypdf
+- python313Packages.pdfrw2
+- python313Packages.pymisp
+- python313Packages.reflex
+- python313Packages.reportlab
+- python313Packages.reportlab-qrcode
+- python313Packages.rst2pdf
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python313Packages.sphinxcontrib-mermaid
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python313Packages.starlette-admin
+- python313Packages.svglib
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python314Packages.cnvkit
+- python314Packages.cometx
+- python314Packages.daft
+- python314Packages.django-filingcabinet
+- python314Packages.easy-thumbnails
+- python314Packages.nwdiag
+- python314Packages.ocrmypdf
+- python314Packages.pdfrw2
+- python314Packages.pymisp
+- python314Packages.reflex
+- python314Packages.reportlab
+- python314Packages.reportlab-qrcode
+- python314Packages.rst2pdf
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-mermaid
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- python314Packages.starlette-admin
+- python314Packages.svglib
+- rst2pdf
+- seqdiag
