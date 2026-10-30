@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] gcc: improve `postInstallSaveChecksumPhase`
-Date: Fri, 30 Oct 2026 13:46:14 +0000
-Message-ID: <580989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gcc: fix install argument order in `postInstallSaveChecksumPhase`
+Date: Fri, 30 Oct 2026 13:46:15 +0000
+Message-ID: <580989.patch.d7d04e7ed026@nixpkgs.nixlore.dev>
+In-Reply-To: <580989@nixpkgs.nixlore.dev>
+References: <580989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580989/commits/d7d04e7ed026f36e5797d11f8ef388556cc835c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #579836.
+`-t` requires the target directory to be passed first. Apparently this
+never worked correctly.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d61fe84f3915fc02ab167b7f7d0a977c6a14fa93)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580989
-base-commit: 141fd3604320e9250ae88d93ca306ae4db0e5aa9
+ pkgs/development/compilers/gcc/common/checksum.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
+index 45c5e4340305..34cbbf496dde 100644
+--- a/pkgs/development/compilers/gcc/common/checksum.nix
++++ b/pkgs/development/compilers/gcc/common/checksum.nix
+@@ -36,7 +36,7 @@ in
+         cat > gcc/build/genchecksum <<\EOF
+         #!${runtimeShell}
+         ${nukeReferences}/bin/nuke-refs $@
+-        for INPUT in "$@"; do install -Dt $INPUT $checksum/inputs/; done
++        for INPUT in "$@"; do install -Dt "$checksum/inputs/" "$INPUT"; done
+         exec build/.genchecksum-wrapped $@
+         EOF
+         chmod +x gcc/build/genchecksum
