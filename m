@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.587 -> 0.0.588
-Date: Fri, 30 Oct 2026 18:26:37 +0000
-Message-ID: <581071.patch.b6d8a4345b10@nixpkgs.nixlore.dev>
-In-Reply-To: <581071@nixpkgs.nixlore.dev>
-References: <581071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_t3code_0.1.0_=E2=86=92_0.1.5?=
+Date: Fri, 30 Oct 2026 18:26:59 +0000
+Message-ID: <581069.c6530442408@nixpkgs.nixlore.dev>
+In-Reply-To: <581069@nixpkgs.nixlore.dev>
+References: <581069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581071/commits/b6d8a4345b101cee0088568ec216fee1332d6c0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581069#issuecomment-6530442408
+X-GitHub-Login: DontBlameMe99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+t3code 0.1.5 is already in nixpkgs master: #580543 was merged on 2026-10-29 and `pkgs/by-name/t3/t3code/unwrapped.nix` now reads `version = "0.1.5"`.
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 02bf4f4cb510..3ce7a4d69ad1 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "namespace-cli";
--  version = "0.0.587";
-+  version = "0.0.588";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G4nBB/PE6o8lNnLkGLObectld83QAl7/VsL68B1/Qew=";
-+    hash = "sha256-0rz+Nn+v6+1BSDoujmIvat9rQPfANyLyFJGV+otELdg=";
-   };
- 
--  vendorHash = "sha256-w6azJkr7mZAGQzcjbhLNJPKswqFPVWm9/4nDZavvH6U=";
-+  vendorHash = "sha256-13NNfukXwjB59LCYhtBCsPOgyk+m4VzDVE4saR0rshg=";
- 
-   subPackages = [
-     "cmd/nsc"
+The `nixpkgs-unstable` and `nixos-unstable` channel branches still point at commits from before that merge and currently carry 0.1.2, so 0.1.5 will appear in the channels after the next channel bump.
+
+Closing as already fixed — no separate update PR is needed.
