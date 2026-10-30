@@ -1,15 +1,15 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3-unstable-2026-09-08 -> 0.4.0-devel3-unstable-2026-10-27
-Date: Fri, 30 Oct 2026 14:25:28 +0000
-Message-ID: <580988.closed.1793370328@nixpkgs.nixlore.dev>
-In-Reply-To: <580988@nixpkgs.nixlore.dev>
-References: <580988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: 0.8.0 -> 0.9.0
+Date: Fri, 30 Oct 2026 14:27:57 +0000
+Message-ID: <580993.merged.1793370477@nixpkgs.nixlore.dev>
+In-Reply-To: <580993@nixpkgs.nixlore.dev>
+References: <580993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580988
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6bf2a7ff7ff75120a6b1f667bad5b932951ad232.
