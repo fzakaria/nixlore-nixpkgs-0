@@ -1,10 +1,12 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/incus: re-enable user feature test
-Date: Fri, 30 Oct 2026 14:50:10 +0000
-Message-ID: <581001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/incus: re-enable user feature test
+Date: Fri, 30 Oct 2026 14:50:11 +0000
+Message-ID: <581001.patch.0f5b6b81c0eb@nixpkgs.nixlore.dev>
+In-Reply-To: <581001@nixpkgs.nixlore.dev>
+References: <581001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581001/commits/0f5b6b81c0ebe85f85664de76682f04d924e0198
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,45 @@ Fixes: https://github.com/lxc/incus/issues/4297
 Sourced From: https://github.com/lxc/incus/pull/4302
 
 This reverts commit 51a0478c4ce54936db1ceeb6b63db7633fc38e4c.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581001
-base-commit: c4c014be3b806b6689d50eee089c3d0c4b7e1236
+ nixos/tests/incus/default.nix     |  3 +--
+ pkgs/by-name/in/incus/package.nix | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/incus/default.nix b/nixos/tests/incus/default.nix
+index c6600ca8e761..af33c6c78316 100644
+--- a/nixos/tests/incus/default.nix
++++ b/nixos/tests/incus/default.nix
+@@ -23,8 +23,7 @@ in
+   all = incusRunTest {
+     name = "all";
+     appArmor = true;
+-    # https://github.com/lxc/incus/issues/4297
+-    # feature.user = true;
++    feature.user = true;
+ 
+     instances = {
+       c1 = {
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 9a4fba5ce577..b6915564ee97 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -2,6 +2,18 @@ import ./generic.nix {
+   hash = "sha256-JO6qZvsy3EcMYVXF3SjQljOSAEG1RlQTK+eiQIT9c1s=";
+   version = "7.6.0";
+   vendorHash = "sha256-3T3NXH3GVfn1K6dfObOji4GCkcYzio8yRfdV5nyOAtE=";
++  patches = fetchpatch: [
++    # client: Only probe Unix sockets when several exist
++    (fetchpatch {
++      url = "https://github.com/lxc/incus/commit/d34562e45efe62c8c31523f7c82a508d13f68219.patch";
++      hash = "sha256-HrnNuMb9vw5Na97UiZZujdHekTkUOsKnowiHyMBqp5Q=";
++    })
++    # incus-user: Serialize user setup across connections
++    (fetchpatch {
++      url = "https://github.com/lxc/incus/commit/ef9a103401c19d26a3def929c310eadfa376bfea.patch";
++      hash = "sha256-cTsf+FvG1inYfZDIZAfP61K1YJ3gmUZj5yfkyxL7D54=";
++    })
++  ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
+   ];
