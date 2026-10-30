@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: fix CVE-2026-115504
-Date: Fri, 30 Oct 2026 18:33:31 +0000
-Message-ID: <578692.c6530588683@nixpkgs.nixlore.dev>
-In-Reply-To: <578692@nixpkgs.nixlore.dev>
-References: <578692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nezha: 2.4.1 -> 2.6.1
+Date: Fri, 30 Oct 2026 19:08:31 +0000
+Message-ID: <578681.rc4427532855@nixpkgs.nixlore.dev>
+In-Reply-To: <578681.patch.a39a6c6ea341@nixpkgs.nixlore.dev>
+References: <578681@nixpkgs.nixlore.dev> <578681.patch.a39a6c6ea341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578692#issuecomment-6530588683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578681#discussion_r4427532855
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #581072
+> diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
+> @@ -49,13 +49,13 @@ let
+> [...]
+> +  version = "2.6.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nezhahq";
+>      repo = "nezha";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-lgt1FJ4JAOzLju46zisup3fI2V0sSWAK0LtSLyssGtY=";
+> +    hash = lib.fakeHash;
+
+That doesn't look right?
