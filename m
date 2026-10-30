@@ -1,37 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaptop: init at 1.0.6
-Date: Fri, 30 Oct 2026 19:17:56 +0000
-Message-ID: <581085.c6531537681@nixpkgs.nixlore.dev>
-In-Reply-To: <581085@nixpkgs.nixlore.dev>
-References: <581085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.7 -> 2.5.8
+Date: Fri, 30 Oct 2026 19:19:47 +0000
+Message-ID: <581084.c6531573339@nixpkgs.nixlore.dev>
+In-Reply-To: <581084@nixpkgs.nixlore.dev>
+References: <581084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581085#issuecomment-6531537681
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581084#issuecomment-6531573339
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581085`
-Commit: [`ce2a12e0ff4c1c0ea49666714c014c14875f1205`](https://github.com/NixOS/nixpkgs/commit/ce2a12e0ff4c1c0ea49666714c014c14875f1205) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce2a12e0ff4c1c0ea49666714c014c14875f1205..pull/581085/head))
-Merge: [`fd43e70fe4d04a7a29e915db04038cd41ffd2e1a`](https://github.com/NixOS/nixpkgs/commit/fd43e70fe4d04a7a29e915db04038cd41ffd2e1a)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41113072650/attempts/1
+Command: `nixpkgs-review pr 581084 --additional-package uptime-kuma.tests`
+Commit: `f52ff4fcb6914e75af5214910cb10e118772fb68`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 test built:
 
-- swaptop
+- uptime-kuma.tests.uptime-kuma
 
----
-### `aarch64-linux`
+  ✅ 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- swaptop
+- uptime-kuma
