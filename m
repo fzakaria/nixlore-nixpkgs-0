@@ -1,19 +1,15 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: 4.2.0 -> 4.2.1
-Date: Fri, 30 Oct 2026 17:16:59 +0000
-Message-ID: <580917.c6528847222@nixpkgs.nixlore.dev>
-In-Reply-To: <580917@nixpkgs.nixlore.dev>
-References: <580917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asn1tools: 0.167.0 -> 0.169.0
+Date: Fri, 30 Oct 2026 17:26:50 +0000
+Message-ID: <580934.merged.1793381210@nixpkgs.nixlore.dev>
+In-Reply-To: <580934@nixpkgs.nixlore.dev>
+References: <580934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580917#issuecomment-6528847222
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update appears to be largely security updates. I'm not seeing any explicit discussion of the severity of the vulnerabilities, but from a brief look I would guess they are along the lines of local privilege escalation.
-
-Should probably also be backported to 26.05.
-
-I cannot merge this myself, as I am not a committer.
+Merged into master as 66352fd694fabdaa38ae6015bd40f8135e14796e.
