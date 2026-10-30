@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?An_invalid_pointer_dereference_vulnerability_exists_in_the_vtkP?= =?utf-8?q?NGReader::ExecuteInformation_functionality_=E2=80=A6?=
-Date: Fri, 30 Oct 2026 08:37:25 +0000
-Message-ID: <580846@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?An_invalid_pointer_dereference_vulnerability_exists_in_the_vtkP?= =?utf-8?q?NGReader::vtkPNGReaderUpdate2_functionality_=E2=80=A6?=
+Date: Fri, 30 Oct 2026 08:37:27 +0000
+Message-ID: <580847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580847
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3234)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3235)
 
-## [CVE-2026-41216](https://tracker.security.nixos.org/suggestions/by-id/63474) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-41216))
+## [CVE-2026-42057](https://tracker.security.nixos.org/suggestions/by-id/63498) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-42057))
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,12 +33,12 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**An invalid pointer dereference vulnerability exists in the vtkPNGReader::ExecuteInformation functionality …**
-An invalid pointer dereference vulnerability exists in the vtkPNGReader::ExecuteInformation functionality of vtk 9.6. A specially crafted .png file can lead to a denial of service. An attacker can provide a malicious file to trigger this vulnerability.
+**An invalid pointer dereference vulnerability exists in the vtkPNGReader::vtkPNGReaderUpdate2 functionality …**
+An invalid pointer dereference vulnerability exists in the vtkPNGReader::vtkPNGReaderUpdate2 functionality of vtk 9.6. A specially crafted .png file can lead to a denial of service. An attacker can provide a malicious file to trigger this vulnerability.
 
 ### References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2412](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2412)
+- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2413](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2413)
 - [https://vtk.org/download/](https://vtk.org/download/)
 
 ## Affected packages
@@ -98,4 +98,4 @@ An invalid pointer dereference vulnerability exists in the vtkPNGReader::Execute
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580846
+GitHub: https://github.com/NixOS/nixpkgs/issues/580847
