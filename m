@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fix H.264 stream decoding on Linux
-Date: Fri, 30 Oct 2026 20:36:40 +0000
-Message-ID: <581099.c6532951963@nixpkgs.nixlore.dev>
-In-Reply-To: <581099@nixpkgs.nixlore.dev>
-References: <581099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-build: make patch unconditional
+Date: Fri, 30 Oct 2026 20:39:07 +0000
+Message-ID: <581119.c6532992882@nixpkgs.nixlore.dev>
+In-Reply-To: <581119@nixpkgs.nixlore.dev>
+References: <581119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581099#issuecomment-6532951963
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581119#issuecomment-6532992882
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/attempting-to-watch-a-stream-in-discord-always-fails/80863/3
+I'm seeing the latest iteration started [40 minutes ago](https://hydra.nixos.org/jobset/nixpkgs/staging-next), though? I suppose it's too late for staging-next (at least I can't stop the iteration)...
