@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lemmy-ui: 0.19.19 -> 0.19.20
-Date: Fri, 30 Oct 2026 20:39:58 +0000
-Message-ID: <581127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemmy-ui: 0.19.19 -> 0.19.20
+Date: Fri, 30 Oct 2026 20:39:59 +0000
+Message-ID: <581127.patch.d2e47633ba64@nixpkgs.nixlore.dev>
+In-Reply-To: <581127@nixpkgs.nixlore.dev>
+References: <581127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581127/commits/d2e47633ba64fd6b586e079edf187a56dbdb8d2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544064.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4782832e922f00563c7e056c2467585a7580e055)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581127
-base-commit: e66598655ddb4d7f7add05d65ecba83b2ba63097
+ pkgs/servers/web-apps/lemmy/pin.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+index b7e07bc4303b..67de1c08e6fb 100644
+--- a/pkgs/servers/web-apps/lemmy/pin.json
++++ b/pkgs/servers/web-apps/lemmy/pin.json
+@@ -1,8 +1,8 @@
+ {
+-  "serverVersion": "0.19.19",
+-  "uiVersion": "0.19.19",
+-  "serverHash": "sha256-JcJV1dEWlFsbv9eH2yQMGYEZEFB/Pe1xtL1UNtKI6c4=",
+-  "serverCargoHash": "sha256-cwmz8Gf7T1IsCRyxo3ap+byX+Aj7+iCTHmZ/IeMN2no=",
+-  "uiHash": "sha256-67OMwzOGl+dMX5YNPPBG/QwKOVerkSa7ICbrQl4YBp4=",
++  "serverVersion": "0.19.20",
++  "uiVersion": "0.19.20",
++  "serverHash": "sha256-qwc9hu+oCveG6DsBcUt6f2OZt68pogE7/rdG3L+EwJY=",
++  "serverCargoHash": "sha256-Bw64QDL0v6SpcJkukB6lzNrrmsHPstLU/sFtAAbEgXI=",
++  "uiHash": "sha256-hHZWIg7C6ZkJGlWJSNPMnc1rHRR4ZC1N1w3IcknFR5Y=",
+   "uiPNPMDepsHash": "sha256-50IUUymGyaCAeMnWbYJlBytcULr9lvuY9kLVSEqHGL0="
+ }
