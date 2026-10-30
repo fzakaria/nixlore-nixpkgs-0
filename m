@@ -1,80 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibreSSL ocspcheck through 4.4.0 Cleartext Transmission of OCSP Requests via url2host()
-Date: Fri, 30 Oct 2026 08:38:45 +0000
-Message-ID: <580855@nixpkgs.nixlore.dev>
+Subject: Ultralytics torch_safe_load Command Injection Remote Code Execution Vulnerability
+Date: Fri, 30 Oct 2026 08:38:49 +0000
+Message-ID: <580856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580856
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3243)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3244)
 
-## [CVE-2026-118373](https://tracker.security.nixos.org/suggestions/by-id/62597) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118373))
+## [CVE-2026-118615](https://tracker.security.nixos.org/suggestions/by-id/62606) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118615))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+**7.8 HIGH** | CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**LibreSSL ocspcheck through 4.4.0 Cleartext Transmission of OCSP Requests via url2host()**
-LibreSSL ocspcheck through 4.4.0 contains a cleartext transmission vulnerability because url2host() discards the OCSP URL scheme and http_alloc() only selects TLS for port 443. On-path network attackers can read OCSP requests sent to https responder URLs on non-443 ports, exposing certificate serial numbers, issuer hashes, and nonces.
+**Ultralytics torch_safe_load Command Injection Remote Code Execution Vulnerability**
+Ultralytics torch_safe_load Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Ultralytics. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
+
+The specific flaw exists within the torch_safe_load function. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-30122.
 
 ### References
 
-- https://github.com/openbsd/src/commit/0f7039667044d1cd252cc72134e499186da4da25 (`patch`)
-- https://github.com/openbsd/src/blob/17a8e44328ee2505d69723a126a390a526e50370/usr.sbin/ocspcheck/http.c#L299 (`technical-description`)
-- [LibreSSL 4.4.0 Release Notes](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.0-relnotes.txt) (`release-notes`)
-- https://github.com/libressl/portable (`product`)
-- [VulnCheck Advisory: LibreSSL ocspcheck through 4.4.0 Cleartext Transmission of OCSP Requests via url2host()](https://www.vulncheck.com/advisories/libressl-ocspcheck-through-4.4.0-cleartext-transmission-of-ocsp-requests-via-url2host) (`third-party-advisory`)
+- [ZDI-26-814](https://www.zerodayinitiative.com/advisories/ZDI-26-814/) (`x_research-advisory`)
 
 ## Affected packages
 
-- `libressl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl+in%3Atitle+-%3E+in%3Atitle))
-  - 4.3.2@master
-  - 4.2.1@release-26.05
-- `libressl_4_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl_4_2+in%3Atitle+-%3E+in%3Atitle))
-  - 4.2.1@master
-  - 4.2.1@release-26.05
-- `libressl_4_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libressl_4_3+in%3Atitle+-%3E+in%3Atitle))
-  - 4.3.2@master
-  - 4.3.1@release-26.05
+- `ultralytics` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ultralytics+in%3Atitle+-%3E+in%3Atitle))
+  - 8.4.51@master
+  - 8.4.48@release-26.05
+- `pkgsRocm.ultralytics` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ultralytics+in%3Atitle+-%3E+in%3Atitle))
+  - 8.4.51@master
+  - 8.4.48@release-26.05
+- `python313Packages.ultralytics` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.ultralytics+in%3Atitle+-%3E+in%3Atitle))
+  - 8.4.51@master
+  - 8.4.48@release-26.05
+- `python314Packages.ultralytics` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.ultralytics+in%3Atitle+-%3E+in%3Atitle))
+  - 8.4.51@master
+  - 8.4.48@release-26.05
 
 ## Affected package maintainers
 
-@fpletz, @ruuda, @thoughtpolice
+@mana-byte, @osbm
 
 # Next steps
 
@@ -82,4 +67,4 @@ LibreSSL ocspcheck through 4.4.0 contains a cleartext transmission vulnerability
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580855
+GitHub: https://github.com/NixOS/nixpkgs/issues/580856
