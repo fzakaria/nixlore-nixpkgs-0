@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?An_invalid_pointer_dereference_vulnerability_exists_in_the_vtkP?= =?utf-8?q?NGReader::vtkPNGReaderUpdate2_functionality_=E2=80=A6?=
-Date: Fri, 30 Oct 2026 08:37:27 +0000
-Message-ID: <580847@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?A_memory_corruption_vulnerability_exists_in_the_vtkBMPReader_Ex?= =?utf-8?q?ecuteDataWithInformation_functionality_=E2=80=A6?=
+Date: Fri, 30 Oct 2026 08:37:29 +0000
+Message-ID: <580848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580848
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3235)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3236)
 
-## [CVE-2026-42057](https://tracker.security.nixos.org/suggestions/by-id/63498) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-42057))
+## [CVE-2026-8824](https://tracker.security.nixos.org/suggestions/by-id/63625) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-8824))
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,12 +33,12 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**An invalid pointer dereference vulnerability exists in the vtkPNGReader::vtkPNGReaderUpdate2 functionality …**
-An invalid pointer dereference vulnerability exists in the vtkPNGReader::vtkPNGReaderUpdate2 functionality of vtk 9.6. A specially crafted .png file can lead to a denial of service. An attacker can provide a malicious file to trigger this vulnerability.
+**A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInformation functionality …**
+A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInformation functionality of vtk (version(s): 9.6.1). A specially crafted .bmp file can lead to a buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
 
 ### References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2413](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2413)
+- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2422](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2422)
 - [https://vtk.org/download/](https://vtk.org/download/)
 
 ## Affected packages
@@ -98,4 +98,4 @@ An invalid pointer dereference vulnerability exists in the vtkPNGReader::vtkPNGR
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580847
+GitHub: https://github.com/NixOS/nixpkgs/issues/580848
