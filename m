@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.superqt: 0.8.3 -> 0.9.2
-Date: Fri, 30 Oct 2026 14:46:18 +0000
-Message-ID: <578534.c6525577849@nixpkgs.nixlore.dev>
-In-Reply-To: <578534@nixpkgs.nixlore.dev>
-References: <578534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.26.0 -> 2.26.1
+Date: Fri, 30 Oct 2026 15:29:06 +0000
+Message-ID: <578554.c6526540789@nixpkgs.nixlore.dev>
+In-Reply-To: <578554@nixpkgs.nixlore.dev>
+References: <578554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578534#issuecomment-6525577849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578554#issuecomment-6526540789
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 578534`
-Commit: [`75fed64e0ee4ee49eda077ed8b5cb0b154eac8fe`](https://github.com/NixOS/nixpkgs/commit/75fed64e0ee4ee49eda077ed8b5cb0b154eac8fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75fed64e0ee4ee49eda077ed8b5cb0b154eac8fe..pull/578534/head))
-Merge: [`3b419495fdab2692fd70c5cbbe58559f4f78bbf8`](https://github.com/NixOS/nixpkgs/commit/3b419495fdab2692fd70c5cbbe58559f4f78bbf8)
+Command: `nixpkgs-review pr 578554`
+Commit: [`7f95e143fc6b3c5faac0e56a9eb6a21eaf664907`](https://github.com/NixOS/nixpkgs/commit/7f95e143fc6b3c5faac0e56a9eb6a21eaf664907) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f95e143fc6b3c5faac0e56a9eb6a21eaf664907..pull/578554/head))
+Merge: [`007b9b91199afc4382c15a797a2560378266f810`](https://github.com/NixOS/nixpkgs/commit/007b9b91199afc4382c15a797a2560378266f810)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41062804072/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41058235236/attempts/1
 
 Download packages from cache:
 
@@ -32,34 +32,127 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cwgd5j8i90pyhr8r74jfgmcivkx8vnxj-typstwriter-0.3 \
-  /nix/store/315wrwfawafi5gag7f0c9wwpcgrn9ar5-python3.14-magicgui-0.10.2-dist \
-  /nix/store/pfcv4vxv1kq9v5x1g3ybbbl5h6hx8qw1-python3.14-superqt-0.9.0-dist \
-  /nix/store/94s76ih1gqappps5fjg9dxls6h0v50nl-python3.14-napari-0.7.1 \
-  /nix/store/apn4z0lkfmw9hngmjv3jws9d5q51kmjm-python3.14-spyder-6.1.6 \
-  /nix/store/j4b9mnh3c5hkhgfpa98r4lpa7czrzw5q-sasview-6.1.1 \
-  /nix/store/9nqqppi4qg9v8qw7rl8if4x084ndhxhp-python3.13-superqt-0.9.0-dist \
-  /nix/store/fyvqchsfdpgfacs5lzvyc6xaw1cp9vlz-sasview-6.1.1-dist \
-  /nix/store/8d2k9bg4arnyavxnlvlwhlzn48jby32v-python3.14-superqt-0.9.0 \
-  /nix/store/nm6dvkr7bps03iw1a1q8vrlp7x096zj1-python3.13-magicgui-0.10.2-dist \
-  /nix/store/539g3m7j9jyyxc2h7chw59s69awa8139-python3.13-npe2-0.10.0 \
-  /nix/store/zib6khngrm6f5yq8xl3l34k0xfzdmwnl-python3.13-napari-0.7.1-dist \
-  /nix/store/7iq6199q4ivky77lwwk3k4bc6kp5jjhi-python3.14-napari-0.7.1 \
-  /nix/store/lfpcxiz044kgvksnbra45kknbimnadk8-python3.14-npe2-0.10.0 \
-  /nix/store/2kp9nqnzq3yxp6brcbgs44hn57dg4h66-typstwriter-0.3-dist \
-  /nix/store/l9l071cxpykdbmjscvki0cxr0qpiv3fc-python3.14-npe2-0.10.0-dist \
-  /nix/store/6qal01gyn7xbzr6g3jjzj1z0l2572z68-python3.13-spyder-6.1.6 \
-  /nix/store/kl2jzdxc861zpm96jzfwmgiqps7kx4j5-python3.13-npe2-0.10.0-dist \
-  /nix/store/j9nkwcpc83znqpdwxzcdlcvs2lpnig4y-python3.14-spyder-6.1.6 \
-  /nix/store/1llrzpf0gr6rlnm3zkbz3knnxfmmb7xp-python3.14-napari-0.7.1-dist \
-  /nix/store/g7ng6dxaj2rmy5q3afjl7psacnljxv6l-python3.13-superqt-0.9.0 \
-  /nix/store/mqj5b763ndamwy38hbq8h7mjdpw0jg0i-python3.13-spyder-6.1.6-dist \
-  /nix/store/fp2adwxq8x96f6dnjzqxzvxfbqn4p2xf-python3.14-spyder-6.1.6-dist \
-  /nix/store/9lvs75b1x8qmhv1j2la9q0pds3pfyc3w-python3.13-napari-0.7.1 \
-  /nix/store/l5l2a2l2fh2wk3qalvmakrll510rnybl-python3.14-napari-0.7.1-dist \
-  /nix/store/79fdcfl7dsld9k2fr7hmq0jvyrlpgrw2-python3.13-magicgui-0.10.2 \
-  /nix/store/m9zjk0cxcfg0qw970klbbpbf4hggf44r-python3.14-magicgui-0.10.2 \
-  /nix/store/60h721r8hir6xm00r37myqvh9nv0n5zc-python3.14-spyder-6.1.6-dist
+  /nix/store/xfl2ba7kad53g3iak8nhfqfvyxmal8vw-python3.14-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/cppdacbs1x9a71whr1dh18fypsdpjk9g-python3.14-llama-index-readers-txtai-0.6.0-dist \
+  /nix/store/9rzqmz5l28c2yz7rrb9xfb80n0jlf39h-python3.13-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/l2zpfv5x7dh548zmfrkjiaqvcnxl4m8p-python3.14-llama-index-readers-file-0.7.0 \
+  /nix/store/rp88cxnz6x9cv5yhnipmghqa6k0bhral-python3.14-llama-index-readers-file-0.7.0-dist \
+  /nix/store/dr0a08mmwmzakln2k3x3r0nlk4ksws27-python3.13-llama-cloud-2.19.0-dist \
+  /nix/store/822qyc1lks2ndfiasdf2pjnsmwmd9zrz-python3.14-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/8jl1p87injjb5qsh2by5bkmahl49j637-python3.14-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/l46lc8w0gbhi53r9xzd26650ja9qiq6g-python3.13-llama-index-vector-stores-postgres-0.9.0-dist \
+  /nix/store/rbdxsrak1jh6f4sqxwiaa3f0x7v66496-python3.13-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/0ngz948wp6d06jiczqx3i3f9hmr7myn6-python3.13-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/hv7ppljg0588cqwncl7qfijl11jpq5lv-python3.13-llama-index-workflows-2.26.1-dist \
+  /nix/store/jl7lg0cgq8hvmx6fg594w7w3ijdl1k3m-python3.13-llama-index-core-0.14.25 \
+  /nix/store/9zhfk7ibbly9d0svdmnlcirs2j5yhsf7-python3.13-llama-index-readers-s3-0.7.0 \
+  /nix/store/ja7q4pw1q15cxw1f2y5kizj4im1csw90-python3.14-llama-index-core-0.14.25 \
+  /nix/store/jgbspdw4dvg3yhdrcp83j8kvanircapx-python3.13-llama-index-readers-database-0.6.0 \
+  /nix/store/s7j992bczq0bslahkh2jgx1prgqb2lzf-python3.14-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/af6hwy7f58brszz0n7wzpzby0gz0k8j3-python3.14-llama-index-readers-database-0.6.0 \
+  /nix/store/2xcrc0xdfbf36kb7bcy8spa7vjxqbba4-python3.14-llama-index-embeddings-huggingface-0.8.0 \
+  /nix/store/1p070wg5fjgpddrai6v5an5a1a7ncxc9-python3.14-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/4f29c0ig2p5d3w2ar8fxmg6ncz1g1vy8-python3.13-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/nbmv4dhg5j4c30n4h21jisl55wyfmyxq-python3.14-llama-index-workflows-2.26.1 \
+  /nix/store/119w269l0zi85khbpi1qlgskbckzrlvx-python3.13-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/1h1x3kf8l2991vzw0x8i13p8cpi0hkx4-python3.13-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/y1hpawz0f628vzwccanhzrx7lfzj38xd-python3.13-llama-index-readers-docling-0.4.2-dist \
+  /nix/store/pzqw3gdpzjm60ymr7jfjxjxmvs1g19g7-python3.14-llama-index-readers-txtai-0.6.0 \
+  /nix/store/1faxhgnlgivd8skh69ns7lh4az7awd76-python3.13-llama-index-readers-twitter-0.6.0 \
+  /nix/store/fdr5inrjphmmv4nn9mm9jgakbb907k65-python3.13-llama-index-readers-txtai-0.6.0 \
+  /nix/store/5r7dmpz843rhn4rbxngxg3yxglfi9g8z-python3.13-llama-index-readers-docling-0.4.2 \
+  /nix/store/y8412d61ydgmgd87m8ligcz8ayf767rh-paperless-ngx-3.3.4-dist \
+  /nix/store/5bfr3ln54ahmcgl8bvaskna4a9kzp8aq-python3.14-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/agdj9c5lw05g08mrravn6vxl22mh071i-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/8scawjiixz9mrcmx7w4fn37hd1l5chd3-python3.13-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/y6pmjskhwpwn7bx1sj7hjqi2iiqdsqgs-python3.13-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/22fg89qyyvwaw9pnrybp5nrakyn96m6r-python3.13-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/kczbanb7b93flw36r9dgd2wx27vr25g5-python3.13-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/kch8np4w4f3qzx67vr0ybg746bn3k08h-python3.13-llama-index-legacy-0.9.48.post4 \
+  /nix/store/vb0jhkmjq4k4f8h8v6i6rya3pvfbi4fd-python3.13-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/vz6czz2fy4v5m99napdx3pvdq4rddbg8-python3.14-llama-index-readers-docling-0.4.2-dist \
+  /nix/store/qc9b8jncds86k8q3pw10nc25b7is2617-python3.13-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/vympkz0qc4cadzdkc5dcrpsf4by1l5rf-python3.14-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/gk59n2j04v47afhhw27b4nbn5bfxz1ip-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/m9igkskw6almcwba9y3538rv2pfq1zw2-python3.13-llama-index-workflows-2.26.1 \
+  /nix/store/qlq3y5423yv69kimadcd7k85kz3vfpxv-python3.13-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/2c1i72cb7m14570syzd7vkg6db91afj3-python3.14-llama-index-llms-openai-0.7.10 \
+  /nix/store/4x6yckbnjpm05cx7zh81crmvalkm3rk7-python3.13-llama-index-readers-json-0.6.0 \
+  /nix/store/vwnw8z2hhwkyaz2azpm1jir69537h40h-python3.14-llama-index-readers-s3-0.7.0 \
+  /nix/store/9jigagd4j4rskh7znldcx4lniizsxdzr-python3.13-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/7l12xvsmn6021y040b9y1ggvrfxww8r1-python3.14-llama-index-workflows-2.26.1-dist \
+  /nix/store/zwgchrqxy791q1s3ijmgxdmkp8p6wia5-python3.14-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/k3lm7c9dv07afblinc5pzyha7xd0fkc4-python3.13-llama-index-0.14.25 \
+  /nix/store/r2adjg5xpysfayysr2wsmkjmnkala9fa-python3.14-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/s8523qibxk0va51jwmkrd9w6zw1ds3i5-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/z847j4dgy3x7mw6k5h9nrd9jhgn91cmp-python3.14-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/h9v92pw51wkaj4hhl2xisf95s4r71fvh-python3.14-llama-index-embeddings-huggingface-0.8.0-dist \
+  /nix/store/3v6xh4wdmzi7801vmf9gadycprripjbx-python3.13-llama-index-readers-file-0.7.0-dist \
+  /nix/store/qn19fah76i9zzwh29ld5lw6r8qx587sj-python3.13-llama-index-embeddings-huggingface-0.8.0-dist \
+  /nix/store/lcv3x3pa6a98y7wck3g0bdk0cd4rd333-python3.14-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/c1iv4kmxvnkbhsg2jnl64pq8yvd900kh-python3.13-llama-index-core-0.14.25-dist \
+  /nix/store/d7s8i3r5c6vi6i1h1lmf0wdr7jcy9szw-python3.14-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/vsja3bls30vfrsdzx2r9jakpxgbxifpa-python3.13-llama-index-readers-json-0.6.0-dist \
+  /nix/store/2kmwrkhls565hs9g2gppfl446idqs4hv-python3.14-llama-index-cli-0.5.7 \
+  /nix/store/kxkv448b6lfmh7f7aqmc24ipn57d4qmz-python3.13-llama-index-llms-ollama-0.11.0 \
+  /nix/store/i3s5ny1nc08xibm1qmq61hy130rw1syr-python3.13-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/l890yp2fk4s008rl2n79z6zsvkivzqnq-python3.14-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/mvy3c8blzmim9lyf3ja3sz7qmhqgdh78-python3.14-llama-index-readers-twitter-0.6.0 \
+  /nix/store/kbbhwf2vp7pvlv80gcy32nx8n4nw22fa-python3.13-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/qfs5ilnhncc9s0ggdwnpqamv4rzsvbjg-python3.13-llama-index-0.14.25-dist \
+  /nix/store/7fa5s2rkz1fvxrayxbld4g3cxb0i5zlh-python3.13-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/118gh68llbi5na996iddwfrd7wwr64as-python3.13-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/fjpg4lsrsvy471n34vv2jcpxn98wb3gr-python3.14-llama-index-cli-0.5.7-dist \
+  /nix/store/kn445aymidz62whfjhz60bkx7z2zs00b-python3.13-llama-cloud-2.19.0 \
+  /nix/store/g1ngby7vcfllwk381l2pdpd2v2ag0mrp-python3.13-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/fidpmyslc4zvh4jwyyszl3naxhayi00f-python3.13-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/b7nxgh6rqw5sv2jzfabvic3byr908z7n-python3.14-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/3m5c1swpdal4sjdqn61kf8149ky8yv1h-python3.14-llama-index-legacy-0.9.48.post4 \
+  /nix/store/qwscm6rasg2qzxly17sgflkqqp957wsj-python3.14-llama-index-readers-database-0.6.0-dist \
+  /nix/store/7fx3j5kzn74m02jwzlik8q13qy55zhx0-python3.14-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/49c2zf5adc2bhbfm4xc5h879qka6w5xr-newelle-1.5.0 \
+  /nix/store/7dhq34g8s5xp3ywib4k1nqps447rmsvz-python3.14-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/spz7pzkdkp0j18n242k47vlcqm6fhmri-python3.13-llama-index-embeddings-huggingface-0.8.0 \
+  /nix/store/9f5in77sf44xxiaqfhs90qibr4n7nsh5-python3.14-llama-index-readers-weather-0.6.0 \
+  /nix/store/rssnv8xhi9nk8g7f9db6cnni1pa0wjvj-python3.13-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/qdgyrjaynykzgqk5lmzgy9668zhgfbbp-python3.13-llama-index-llms-openai-0.7.10 \
+  /nix/store/swcrx83a8n93d2mjr1az744gjgxdihhb-python3.14-llama-index-llms-ollama-0.11.0 \
+  /nix/store/3jmwh6p9fs7c7qsdmalqpnv0vhih931f-python3.14-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/1islibzz3rh9jb152s449zzwn8v1h1d2-python3.14-llama-index-readers-json-0.6.0 \
+  /nix/store/pwc1hvhv747gj2mp90mcmxg67kkjwlca-python3.13-llama-index-cli-0.5.7-dist \
+  /nix/store/kvca8wz9qbx86cqwga34q5hjrl8d6n6g-python3.13-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/yd0pjk9j7sdx2xj4m1346rk7x5wwrjmz-python3.14-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/xd5z4c1q7gdyrd6zg375wg1897q8l3y2-python3.14-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/pbvg663wifl6gm4mir66s3a3mxwmr8ks-python3.13-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/03im8n1ysn5siq2wq42vvk7r0qrh91pg-python3.14-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/6d93s32fp7xn5zhcvz01dvxa9f1cq7x0-python3.14-llama-index-0.14.25-dist \
+  /nix/store/2svp12gixx9wcmrfsvnvrmkrl16lkdgz-python3.13-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/zp325142616g804k6zgj470wmh1kidzd-python3.14-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/kln57vsm27h3mnb4w55vam45asg19d4f-python3.13-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/0s72ini4kf2qai8bffj9qpjk4vdwn2q7-python3.13-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/s7zcgminn4rmv7vwcdshlyzds8iyg4hc-python3.13-llama-index-cli-0.5.7 \
+  /nix/store/rdcwkv7i5x3wixhs3b6780r54ygh18a3-python3.14-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/55dsby1lwbd97ijnm9ihwighkzlfk8hl-python3.14-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/bcclz19a6h48ylcfyppcvv7p8xrjqyk3-python3.14-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/pfsl8hq34645iba1w9zrr0pzpi6fa08q-python3.13-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/x4j8fg07ywkq6sgv2l4vcqfdf2in1zpf-python3.13-llama-index-readers-database-0.6.0-dist \
+  /nix/store/8pyj5yh311ixrh341j2z42byjgbk1y3m-python3.14-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/mzkkislcjksz56cx9v29mg0035w2k74f-python3.14-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/dqd0vaq9g23kxl5mvighz2qzxinx7gdd-python3.13-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/s83a9gmijhh46kz7ndn26wyqjdb39s6c-python3.14-llama-index-readers-docling-0.4.2 \
+  /nix/store/nn6swgc7a36s9nn1qvy4cq223hn876d1-paperless-ngx-3.3.4 \
+  /nix/store/l8cm76cgdhi098932rhaizlydf8494an-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/84qhjanbj0z3yc2b796xxd3c7zpwk9bw-python3.14-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/19mbmqks377z3qdsdnz6d8wf5pxdw4nw-python3.13-llama-index-readers-file-0.7.0 \
+  /nix/store/mya75kcl011y3x7yb9mspb4wy4zdw96h-python3.14-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/4pf3p9mz5h72ikzcb79i78xg8j7h462i-python3.13-llama-index-readers-txtai-0.6.0-dist \
+  /nix/store/iq6cy7n4w3v14nza4i23zb97gpb15smw-python3.13-llama-index-readers-weather-0.6.0 \
+  /nix/store/lckc27zpfwgwjkh7jb0sqv66kzjl83jg-python3.13-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/9241gca68nr4z984c5fn55fw5ycvsgs9-python3.14-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/9yg6n1ssb21r8izyqck53j3zhk08wlal-python3.14-llama-index-readers-json-0.6.0-dist \
+  /nix/store/1g4k5vcs232dlpvnj70xbi9xn18ykgz5-python3.14-llama-index-core-0.14.25-dist \
+  /nix/store/ak1yz009hh3wqhh5vq2cm377jpz83lcl-python3.14-llama-index-0.14.25 \
+  /nix/store/5ksccx6mwfdng3mg45lp0f4nwmpa06z9-python3.14-llama-index-vector-stores-postgres-0.9.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -69,34 +162,125 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n0a08g5vz98hx8555ncgf16zvvmna9ri-python3.13-magicgui-0.10.2 \
-  /nix/store/grzmrisc6kx6gl70mamdqnvsk09kc74j-python3.14-magicgui-0.10.2-dist \
-  /nix/store/hkw642afz99xbhpgl49z12gmy35glw47-python3.14-superqt-0.9.0-dist \
-  /nix/store/wn85w87vbi5j912qs0xikp76j31slx2x-python3.13-npe2-0.10.0 \
-  /nix/store/b4hqi0lwk12jsfk1ypyz3b3lzhyl8iqg-python3.14-npe2-0.10.0 \
-  /nix/store/c7la8sl7iqnclrllzskpphk3fvcdn7kb-python3.14-spyder-6.1.6 \
-  /nix/store/lsgkaifcflp2l2cs7ipfl0m463nmn3n9-python3.14-magicgui-0.10.2 \
-  /nix/store/zc3j16fffgwkp4ybgs0j4plf2i5623mf-python3.13-magicgui-0.10.2-dist \
-  /nix/store/hgskx22010l3v7bbfkndkxw311w57l41-typstwriter-0.3 \
-  /nix/store/5zx22w4aymy1i3lakvdfidr4pxz86kjv-python3.14-npe2-0.10.0-dist \
-  /nix/store/88s6g5zlpc75m7jhnn6d2z1p9prxdp28-python3.13-napari-0.7.1-dist \
-  /nix/store/9x7g9mj6yh0f928b51pfa0qxpp31nphb-python3.14-napari-0.7.1 \
-  /nix/store/fw0cvhr2r4n4zh2g13gmksiw00sxdxcj-python3.13-npe2-0.10.0-dist \
-  /nix/store/3vmbxl32kyyr1ibc7gjmmfwhbslkqai3-python3.14-superqt-0.9.0 \
-  /nix/store/phd6lrrz5rha0hjqrx111qf98igbxxc6-python3.13-superqt-0.9.0-dist \
-  /nix/store/wl4npim7q2knn3x1r33xxhwahihk8pqf-typstwriter-0.3-dist \
-  /nix/store/v0fdv3d807n929phlx7h5pffqrhjgya7-python3.13-napari-0.7.1 \
-  /nix/store/r2mbf0mzfqx9j6c54adzxmdq4yw0c8ql-sasview-6.1.1-dist \
-  /nix/store/yf27gxvvg11a5r2r3m99akjqgnm4np2s-python3.13-spyder-6.1.6-dist \
-  /nix/store/l8zyjsv2z151lfasbqfpyb5202ipm0ym-python3.13-superqt-0.9.0 \
-  /nix/store/cikiik5cj34b6jl9xj1c0pbhqwpslrmf-python3.14-spyder-6.1.6-dist \
-  /nix/store/isj19kc6p806yhizfzqyps6jy8bdph6b-python3.14-napari-0.7.1-dist \
-  /nix/store/pkkr0i8z68wfanl7x2d82w02ija388cw-python3.13-spyder-6.1.6 \
-  /nix/store/nwam6kr6pyz959ci07b5flq5nnjr3j6q-python3.14-napari-0.7.1 \
-  /nix/store/6y8ivp154kbz7l0lhh9wiixs88ik3ndq-sasview-6.1.1 \
-  /nix/store/2f8rzkb9hk9a6cc2m824kqpy4511ix2k-python3.14-spyder-6.1.6-dist \
-  /nix/store/5pz4bggc91628265wxw4812l6jgzv4py-python3.14-spyder-6.1.6 \
-  /nix/store/1z43df3c4nqh7fyg1y8n1f8whk4v57sy-python3.14-napari-0.7.1-dist
+  /nix/store/r248f5cp5gi681vyksyfypl4ikhfxc1z-python3.14-llama-index-llms-ollama-0.11.0 \
+  /nix/store/ql26b8233w64ng9hzls1hbd1gsfdzhwv-python3.13-llama-index-readers-s3-0.7.0 \
+  /nix/store/54wsg1w5f3a76ny1lnv8p8nyzhabymmi-python3.14-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/v5hagjvyp12bi0nnk6whb49vsgx96wri-python3.14-llama-index-cli-0.5.7 \
+  /nix/store/z75xvjw1rvmpw2w7c7q3ndfh66a80xcy-python3.13-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/yb46ln2clmnr4ldmsfm1bipja89cczfj-python3.13-llama-index-workflows-2.26.1 \
+  /nix/store/p1xg4zlryiqwc3qayw9s9pippjmvc3ar-newelle-1.5.0 \
+  /nix/store/y7cyzrbq919z3wwgghbajg4fjcka39rj-python3.14-llama-index-embeddings-huggingface-0.8.0-dist \
+  /nix/store/y6bz56g61xfx3cjn6wh3gdlxs0dr0kv8-python3.13-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/y9sqa4fm99ysmawrmmz3n8f4vc7v4rs4-python3.13-llama-index-cli-0.5.7 \
+  /nix/store/1n2v9q1glwszc8mm26gsm38mwp50xbhf-python3.13-llama-index-llms-ollama-0.11.0 \
+  /nix/store/wkw7syagbgpmkgwxpngwqlp7r84s077v-python3.14-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/xjl7jyp15kwaqmbcf7ghqf9hjlmkiy68-python3.14-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/qpfvncn1ff6zhq43k6w3vpql396c0j6p-python3.13-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/545x5xahc6ymcbngais6djgcl5hsv855-python3.14-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/arqw38d64ahpnyy7bzp2j8sb1phxkz9c-python3.14-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/8qjhw5saykf74br71ds3mzxgz6rl7bix-python3.13-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/81cxlzx222cl0afh1qlc557zsdksyxbi-python3.13-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/4m8vj66imabm914kg2zkgba2vg31k3i0-python3.13-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/ch5nv2m0yyswcp93asmg9sb972vrrsk9-python3.13-llama-index-readers-txtai-0.6.0 \
+  /nix/store/6js6r157wa3bzsp0b6m8swki7z59aznz-python3.13-llama-index-readers-txtai-0.6.0-dist \
+  /nix/store/1xxh3c1z960r2nfdrjhnzlm8f0y5rfig-python3.14-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/437afhh87sy7yy7bkm4xazkf9lyq6kvk-python3.14-llama-index-workflows-2.26.1 \
+  /nix/store/q1d3nphwhn6za4hghyw30fj6ay7dr6pf-python3.14-llama-index-workflows-2.26.1-dist \
+  /nix/store/6y9zr29kxaafczdh8kqsrvs3z19ld2ss-python3.13-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/d3cqgd0rynib4z3cv2v8sxkg11pc5j8y-python3.14-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/md81lzhyswxn5ha80hislc3xk6rk1rb3-python3.14-llama-index-core-0.14.25 \
+  /nix/store/cf1x4zq4n0h0kvih92f4hdws6k56p8rb-paperless-ngx-3.3.4-dist \
+  /nix/store/fp0kw4gnkwf1ak822wffl60mz67h73nz-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/7fxxxjhasqmf4hms06j20xiavp226ma4-python3.14-llama-index-readers-file-0.7.0 \
+  /nix/store/xl1bxc8b86w2i6f12vlvsv52bjdxzdni-python3.13-llama-index-0.14.25 \
+  /nix/store/k0z8c3gi5ga4k24xag83vh87r0dcdplx-python3.14-llama-index-readers-docling-0.4.2 \
+  /nix/store/girrzf40ail4gba2ggq0z7i33fh22c5a-python3.13-llama-index-core-0.14.25 \
+  /nix/store/swvn0n0ch2pmnpizb4idrhvhbswddc04-python3.13-llama-index-readers-database-0.6.0-dist \
+  /nix/store/l6q2dqyw5lpjm4r4wzk44nrhypkbzgcp-python3.14-llama-index-readers-file-0.7.0-dist \
+  /nix/store/3njadzf79avy3vn2w9l6xff3xsfgfgb2-python3.13-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/xckpy9bjaj64033gxdgc3qnjv01261s0-python3.14-llama-index-readers-database-0.6.0-dist \
+  /nix/store/dj09m0ccr5amzzhzia0a510fc4867k3n-python3.14-llama-index-readers-database-0.6.0 \
+  /nix/store/sjg2i9n67f4iqgwak3k4k42in2lyxrdl-python3.14-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/fayzb5igpvdvffr4gwbvkk83yrxh5d35-python3.13-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/2annp505fkcki13binp753bgaj8zgrld-python3.13-llama-index-readers-json-0.6.0 \
+  /nix/store/j0lri4zcgc191gazp935b6d0dz6y9078-python3.13-llama-cloud-2.19.0 \
+  /nix/store/vd417w6i1a0aawwmanmhbcch5p9bz7zf-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/lhv9zjlikjgi985dcr9igb2sb0s1m5n6-python3.13-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/js5b9yx4yzg5navixx8n1kbp8p9b4n82-python3.14-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/4fsv5x3z0cl8y7i603p9s7kfcqz5i62b-python3.13-llama-index-workflows-2.26.1-dist \
+  /nix/store/bgdqyj5zqi3glzgclv24sz1k672mz2sj-python3.13-llama-index-readers-docling-0.4.2-dist \
+  /nix/store/qbqlv28vrw48xkr6p1l91h84mgfa2vnn-python3.14-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/rmfyjpf5sdvwgwanqmwx0p73347gp3l0-python3.14-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/ms3cm47mn31h0zgq2nf2dhqq6zmna8lf-python3.13-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/ipfkwlfps2d9n2i3hxsvxkdrnqixm7zr-python3.13-llama-index-readers-file-0.7.0 \
+  /nix/store/hr7bzk5snx8651wjkjdslf4b9xjmh5d0-python3.13-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/9baj8i3j9hwwk7s85jfya3ghxqlpmfam-python3.13-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/s04brm5gsslx7d0g4w59qzpmk9g4n09z-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/iar9v3h7n6ysps7rb5nyardw7gxq67lx-python3.13-llama-index-readers-file-0.7.0-dist \
+  /nix/store/8p941kq45m2c3np4qkmnhrxy3616ir7p-python3.14-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/igv8km995yb5qzvhfs33239f2gshs72b-python3.13-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/5xairfmizj3zcawidn4nyxw3siz6innk-paperless-ngx-3.3.4 \
+  /nix/store/asd20svq5ynhm3i7v906m2cvgdd7kyjw-python3.14-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/d86l5xwi1mvb33r4qhp7p0w4an08rkdl-python3.13-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/lvsyq4vf7lyflw1nh5i8vdq5jq161w75-python3.13-llama-index-readers-database-0.6.0 \
+  /nix/store/gjz8v4389ddr9z7kz903v61wpqnaxqm6-python3.13-llama-index-readers-twitter-0.6.0 \
+  /nix/store/anjysb8mgra0rwdxmvj6bnfa23zkn557-python3.14-llama-index-core-0.14.25-dist \
+  /nix/store/7qac2crz9wdchg8gsjbv8qyf4nqd53a4-python3.13-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/k49vspwkymlyr7b7n6mlms2crr8wwdw8-python3.13-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/7khnx8y90p27sqni0yfhgaqmsb2zi55m-python3.14-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/lf1gqgfpgk7z90rixiws2884zf0mkjfx-python3.13-llama-cloud-2.19.0-dist \
+  /nix/store/29h5r5id25jds6hc18w70s0sszqz31jc-python3.14-llama-index-readers-txtai-0.6.0 \
+  /nix/store/4hxvq81waw0k0m0dzksphfr7v9f6js8b-python3.14-llama-index-0.14.25 \
+  /nix/store/hallascnbply5v72brwrhrfmhlvhnwz3-python3.13-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/y4wbh12smrhfdl3j4bjg5qcn812brbi6-python3.14-llama-index-readers-json-0.6.0-dist \
+  /nix/store/jlp5fdhxncrslhc06lqc90x1q6nzhppn-python3.14-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/5jg24wvg43bparrq67yw323z5jjr7r9h-python3.14-llama-index-readers-weather-0.6.0 \
+  /nix/store/ndnagp7p69lflwy12cs83md0qzcvyamc-python3.14-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/8k13vhqf1vdrmffd6ankvfmbhwvik4pl-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/83mfck3lhimi9lgnbph1dg0ypcb29wcy-python3.13-llama-index-cli-0.5.7-dist \
+  /nix/store/7lz2r45c77lra99x3d5mi8j3w4zannc6-python3.13-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/xa527487902m7px06aayl4kbczxk0f67-python3.13-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/v7p61cldh5q6vd7z86lpi568imidaq2d-python3.13-llama-index-legacy-0.9.48.post4 \
+  /nix/store/rq9q9p6f73khsykbhswcvwqv8bjvwnal-python3.13-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/g3yqqdxb6dk4xnzzrc2q48hr6wwcsvr0-python3.14-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/mc8gwdss98pc9h8xjs4kd2r7lx4cpzmi-python3.13-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/l59qcgkqdd3df76r7xahz281j0n8jjws-python3.14-llama-index-vector-stores-postgres-0.9.0-dist \
+  /nix/store/22d3sbn97vjwv4xg6cjm60m038z85hsf-python3.14-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/nn583g3aybpsgw1mxhx2a3ns7kl1vnwq-python3.13-llama-index-readers-json-0.6.0-dist \
+  /nix/store/jjys58y9ghn2xy1grnj7536w65vkzz8y-python3.13-llama-index-readers-docling-0.4.2 \
+  /nix/store/0wqv54q1r1ir7b6qjd0c3g9k8668c7bp-python3.14-llama-index-readers-twitter-0.6.0 \
+  /nix/store/lcs1rdykw9ljxmnwc80iw5ffc7l10j7p-python3.14-llama-index-readers-s3-0.7.0 \
+  /nix/store/d3qv40cphcv4yigm8w6y0w6c8cqbms67-python3.14-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/ifynk7dh4mlm83kvfdsp4s29y6pw8fj4-python3.14-llama-index-llms-openai-0.7.10 \
+  /nix/store/akh6xa5znp331y5dp922g2lvpl6dqxll-python3.14-llama-index-readers-docling-0.4.2-dist \
+  /nix/store/4419g53gmcjr4iwjd35yxq6p57w9ih97-python3.14-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/9ql9fjcgmxlgbm32scmdhh9nzxbgj324-python3.13-llama-index-llms-openai-0.7.10 \
+  /nix/store/izab5biishz4h3986fjmbb2mkr7r5mfa-python3.13-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/s5rzn4wnh0q54ydh24gfs4dhzdz0gxmz-python3.14-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/jk88p5vn8lmpr2p6is30ggwjg0hi7p71-python3.14-llama-index-0.14.25-dist \
+  /nix/store/lx9fxw8xfysbzqbam2cyl13bah2pbw8r-python3.14-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/plg1pf0kmyqr87ws0jr93gnbs289dm6s-python3.14-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/bby0qxp7y9f7y5ga6ks2cb82sq7i06bq-python3.14-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/7jfzavdpjgxdm5rcaqhi8ld8hg25n51d-python3.14-llama-index-legacy-0.9.48.post4 \
+  /nix/store/apia163vw6g4s3klrd5wxsd8785j8nf6-python3.13-llama-index-0.14.25-dist \
+  /nix/store/dqanrflzh9xlfjp7rhv0am9wggm8j23y-python3.14-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/7kcbjwj88riy5w9fwi6i2z75xxxjxydb-python3.14-llama-index-cli-0.5.7-dist \
+  /nix/store/zh8pqaja4xmcif759fd20550ww0jzb5y-python3.14-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/n7bv2cg01bzyxi5qqfr72zx6rs52s4zf-python3.14-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/56jn97lfb6ymvyxlvarn6qj50yr416p2-python3.13-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/c11dgaha164nydzfc94brsx2kaf80jzl-python3.13-llama-index-vector-stores-postgres-0.9.0-dist \
+  /nix/store/d3dk33jlrgvpfapsgf9vm8779pxqr1jw-python3.13-llama-index-core-0.14.25-dist \
+  /nix/store/8g424jzpfd4py9dbjcp6cias72r5iwjm-python3.13-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/klbsqna66ig83lfw4qjn8z4ivvgmmda8-python3.14-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/sb2lnvikk2b8p1dcqlhn3j46gn073wq1-python3.14-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/20qb7maf911qgzvgiparff37ai5xrr9l-python3.14-llama-index-readers-json-0.6.0 \
+  /nix/store/8sadng5w68h0zmxm9jcnbvyhyv16jl0p-python3.13-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/6zafkbpgm8jdm4zxa91f3dvdjcm9fkys-python3.13-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/4zplndczcp9ydfrch581dkkqiavg3v3d-python3.13-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/6n5air121cnjxa5cgg826p368whrr264-python3.14-llama-index-embeddings-huggingface-0.8.0 \
+  /nix/store/q1vbk0z0ml765plya61iz2kv5x64l8yw-python3.13-llama-index-readers-weather-0.6.0 \
+  /nix/store/g7gsf890pfmdvpb6n5wpvhw0p0mjkcz9-python3.13-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/4czi100r1i35ay46dnhkamj791glgdrp-python3.14-llama-index-readers-txtai-0.6.0-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -106,70 +290,325 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5kz6bciqnwqipibphwrqayrdk2s73nh4-python3.14-npe2-0.10.0-dist \
-  /nix/store/p3i8liqp4mm4pqd3khk162schjasa7dr-python3.13-magicgui-0.10.2 \
-  /nix/store/30kyx1sa8ls49pbdm5mabjx0cx35hjcq-python3.14-npe2-0.10.0 \
-  /nix/store/vcclb6zyxw0drkxisx22kn4q28a2acmb-python3.13-magicgui-0.10.2-dist \
-  /nix/store/hcvyfbvxf8jzzyx6v17yxrww9laraba9-python3.14-magicgui-0.10.2-dist \
-  /nix/store/d7z23x8knv838x7s4p9jd2d2417z0sip-python3.14-superqt-0.9.0-dist \
-  /nix/store/a4vgmpnaqw746gyk05kvaxwl0v3dx65f-python3.14-superqt-0.9.0 \
-  /nix/store/mzpn4wfp8vrrl9y90h3i7jb70403ys8g-typstwriter-0.3-dist \
-  /nix/store/62gsf5rscms1ik0w9kg4k83n2pkbjpaz-typstwriter-0.3 \
-  /nix/store/ka4z7pnh5s6n9xd1ha5mh2vgygvk4h0v-python3.13-npe2-0.10.0-dist \
-  /nix/store/6fzfnpbk4q9giln1c3nmhrc2q35018c1-python3.13-superqt-0.9.0 \
-  /nix/store/n4bh6qqvwhj7g3r4f7wpyfwyzbkimv7c-python3.14-magicgui-0.10.2 \
-  /nix/store/k84yjdy6fzbl19cls4pxmfpbrgyh6yla-python3.13-npe2-0.10.0 \
-  /nix/store/sm5066zpnv0mnhajzanmc0208h13l3mi-python3.13-superqt-0.9.0-dist
+  /nix/store/jf0izllf0l88bnhrb1n530cirvzg1vvj-python3.13-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/lzqm7dxcik49qhmj4crhlhb6y841fkn1-python3.13-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/kna66d3ygv7f1fhrarh3vz5mimxkyyg4-python3.13-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/1d8f3cl39kvnxrm9fhyldqnlicsm94gi-python3.13-llama-index-workflows-2.26.1-dist \
+  /nix/store/3qc506hwc5rflh3ys5hg2a62ppc8arsf-python3.13-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/vj7apjilkww6yyp06na4kgym1zwp84nf-python3.13-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/9bsrfhy64cvbs78llrbgfk3ykyds6z19-python3.14-llama-index-workflows-2.26.1 \
+  /nix/store/pc8qn7h6pvfg89ny39sclh7q2svm9p2r-python3.14-llama-index-embeddings-huggingface-0.8.0 \
+  /nix/store/dsnhajsvldnh89a9wzgfng16j1264pzp-python3.14-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/wg63j069whhvjp4hzn39m88v6fnvhlz0-python3.14-llama-index-llms-openai-0.7.10-dist \
+  /nix/store/7cmj6b9449h1rfzg3zy2bafil9kjxvpn-python3.14-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/i62kp09hpzahflbncdf703lm1axnrswd-python3.13-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/m8gql37gwbyc9rn90vxgw2sjwqavgs4h-python3.14-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/jcx7rws903g16mazxg9ppx56qkx4w579-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/i3p0xswraqj045q9ydgywrrg0a99f8xz-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/iacjxn8vxij7kgm969l3qgdx1qrqaag7-python3.13-llama-index-readers-txtai-0.6.0-dist \
+  /nix/store/4m6nc10l6p6q21f36kn4pcs5bcipf20z-paperless-ngx-3.3.4 \
+  /nix/store/0v1871xbp179r7rvr0kih04swrwnl87d-python3.14-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/lmh9syswdv7la52mlbz0abwpbadxlfl3-python3.14-llama-index-readers-file-0.7.0 \
+  /nix/store/2qj6zzsfyvsfi8cvixzsxg49f6vdfmgl-python3.13-llama-index-core-0.14.25-dist \
+  /nix/store/dfjs0vm2s2va9131apbj7pgv56dsv4wh-python3.14-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/1sv8v5a6k5hbn8pyn8lwnj9mxzsm3gsy-python3.14-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/hin1jz95dlqiyy1qwwb1j320zw4xzv2k-python3.14-llama-index-0.14.25 \
+  /nix/store/qyn69vg00hkmb8yxc5aah500n74siq7k-python3.13-llama-index-readers-txtai-0.6.0 \
+  /nix/store/h8diimcssj7cbjznqvrzxsicqvilih7l-python3.13-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/cz2jmpislgb1zjfm4xs3fpk7vrv19ncw-python3.13-llama-index-readers-json-0.6.0 \
+  /nix/store/n9y64lwm7nbxbxcz6mjpgg0mnyv1jdi2-python3.13-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/ys6gbz4cybs2f3pw2l6p1k878sbvn52s-python3.14-llama-index-readers-file-0.7.0-dist \
+  /nix/store/dwj9vgbncir65k9pv3ppa1z3fjm27sym-python3.14-llama-index-readers-weather-0.6.0 \
+  /nix/store/f7134zkk7ma76gydi155k2dbha96hinq-python3.14-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/1k0x01z19kyqa8i2zsbcnnpnvw2wnp37-python3.13-llama-index-readers-twitter-0.6.0 \
+  /nix/store/rbvi4xch5hmykhlmrcmbxvaa0i481d5z-python3.13-llama-index-legacy-0.9.48.post4 \
+  /nix/store/6605rkxsgvs8x2zb70ykmsj2d48m579d-python3.14-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/8vqdlyl1qs59j21dmkvl5xdc366m3902-python3.13-llama-index-readers-s3-0.7.0-dist \
+  /nix/store/pzdvq6gly986mn4chhbyk8rg3fpmwgk4-python3.13-llama-index-workflows-2.26.1 \
+  /nix/store/3c665pfrbl9r3raikxaiga3qqrhgkksk-python3.14-llama-index-readers-s3-0.7.0 \
+  /nix/store/mxg5g62386zivjhq2mhy3n842f6sgz01-python3.14-llama-index-readers-json-0.6.0-dist \
+  /nix/store/5z1ms4bkrjcc3c9xcydzbgcrl42bi6ki-python3.14-llama-index-cli-0.5.7-dist \
+  /nix/store/rsq6z70hv3zrh3qcvsiax9sdax4ndk2q-python3.14-llama-index-readers-json-0.6.0 \
+  /nix/store/y8gqq9v4ngn4jgrmrcq112d99pzlx0qc-python3.14-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/aryvbffl2lmm9xxx057wd5ja1pya5yib-python3.14-llama-index-graph-stores-neo4j-0.8.0-dist \
+  /nix/store/28f9vaxxpfm15pb06a81xhjvsp10j497-python3.14-llama-index-vector-stores-postgres-0.9.0-dist \
+  /nix/store/1lfsp4iiirkz3fikjiv9kqrm2z4r2ab8-python3.13-llama-index-0.14.25 \
+  /nix/store/c8wkbjm1ksl02233imagf3hdg43ccsld-python3.13-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/a2shrs3k4j12cy1rwigka1b90vlnz5is-python3.13-llama-index-readers-weather-0.6.0 \
+  /nix/store/21nirq0gsbp6lplsqxp8gvhfa8blvj1r-python3.13-llama-index-readers-file-0.7.0 \
+  /nix/store/64rp0klziqhmrjrw7g0jsbv5ahndl3sc-python3.13-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/qv0vj7rhacsj8s1mmlbqpfcyisjjc32y-python3.14-llama-index-readers-twitter-0.6.0 \
+  /nix/store/3559a66jmj2a607hln7rgdr84ckx31yr-python3.13-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/8d09psj1h3szna25bf4sjk0w9s44kz65-python3.13-llama-index-cli-0.5.7 \
+  /nix/store/jdz48l2xb332j6dzf751405hkj0ynqqp-python3.14-llama-index-core-0.14.25-dist \
+  /nix/store/dfgz7r2pyf7sbjmymhkj7iv2ngm2mh4c-python3.14-llama-index-vector-stores-google-0.6.0-dist \
+  /nix/store/5b8mvzjzpqg9gqsr2f2scisn0fd5m983-python3.13-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/7v2hl43a9zhwnnpn8n561zv8wxdrs63l-python3.13-llama-index-vector-stores-postgres-0.9.0-dist \
+  /nix/store/j5723smqa87i2017x72anzjzvfv82nfz-python3.14-llama-index-legacy-0.9.48.post4 \
+  /nix/store/ngygcmvk79krcqcv0wm92fn0qh737c2q-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/4xd95b53c3ba86wwsflk8anysj6wrb6m-python3.13-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/gil5j4b36cj2x8352dm9jqv7vjcwp6i7-python3.14-llama-index-graph-stores-neptune-0.6.0-dist \
+  /nix/store/padx4061c8y2mp93s240xah9sq8qn4cp-python3.14-llama-index-llms-openai-like-0.8.0-dist \
+  /nix/store/vj9ixm3lpgalli7brj4rnkrpfawh6fms-python3.13-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/rs7clnv9kjw0vhbg9qsl240lqdgnxiiw-python3.14-llama-index-embeddings-openai-like-0.4.0 \
+  /nix/store/jng3p41c55xlhvk2d9gaaz4pa1jiy1rv-python3.14-llama-index-readers-database-0.6.0-dist \
+  /nix/store/9a8bh4gdfb5dkxmijf5221rgcih7ax7f-python3.14-llama-index-embeddings-huggingface-0.8.0-dist \
+  /nix/store/qf08nsy461i0y8hb84rpkrjcdrs55vi6-python3.14-llama-index-embeddings-ollama-0.10.0-dist \
+  /nix/store/g38ddfcqid105icnj569icdclp4dyvcc-python3.13-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/lx6jzvfzv7slnwkc950wq9c2qn1npks0-python3.14-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/gndjn9q8ggk0641blsy0awwny8wgkmwq-python3.13-llama-index-cli-0.5.7-dist \
+  /nix/store/2grrjha2dpxsh79z68d0z7yzxar3v22k-python3.14-llama-index-vector-stores-postgres-0.9.0 \
+  /nix/store/3y7wymkvvcbd0pl1n7zp7lh59k9a3qyl-python3.13-llama-index-embeddings-huggingface-0.8.0 \
+  /nix/store/dcc6qg0zzbd0gsqkdf5wvfzyxgan0c1y-python3.13-llama-index-vector-stores-faiss-0.7.0-dist \
+  /nix/store/f98b24sqasvqfspf026jhlxc7h9dizlg-python3.13-llama-index-embeddings-google-genai-0.6.0-dist \
+  /nix/store/2q67v8p42al4bdqgj4rm1vgd5iyjx66s-python3.13-llama-index-readers-weather-0.6.0-dist \
+  /nix/store/6d94vq42p67h2d2vj55qj5qxmy5xzd7l-python3.14-llama-index-0.14.25-dist \
+  /nix/store/w9cpw2i35b15p6h8h807s17jxb4d0lkj-python3.13-llama-cloud-2.19.0 \
+  /nix/store/acqasrfy3qy1qh96lsy8zziam313jpkq-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/pcrhjj5mz1x45d036lhybbkjqz6k3ysf-python3.14-llama-index-readers-txtai-0.6.0 \
+  /nix/store/49bnj9iqz5hj1yxczaxdpqpiml0rnzqc-python3.14-llama-index-cli-0.5.7 \
+  /nix/store/34k3bzjcbchc8ybcyrf7cwsmjfl3bv8v-python3.13-llama-index-readers-json-0.6.0-dist \
+  /nix/store/z70w33ck8wmckgnkd31gi73xb0p7b013-python3.13-llama-index-vector-stores-qdrant-0.10.4 \
+  /nix/store/g5x2awp9yp8mdwl0ifmxf9pf6xa99gyd-python3.13-llama-index-embeddings-openai-0.6.0-dist \
+  /nix/store/chgfz8a0p2ygjnrjzmr223ixzniwjz0x-python3.13-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/6p8y25vzds0bnm3n89gns6w31pckcxmj-paperless-ngx-3.3.4-dist \
+  /nix/store/fdqrqc26b1pz5x4r230a19ianvwyhc2s-python3.13-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/npyw6w2lwx5jimapsq30i0r3y4d08sa7-python3.13-llama-index-readers-database-0.6.0-dist \
+  /nix/store/v5pdna7kw5ssxx8pyg4iz1089ml0cng0-python3.13-llama-index-llms-ollama-0.11.0 \
+  /nix/store/5jfwx265cq1r7if99bnq4hyyf3hf1vwb-python3.14-llama-index-core-0.14.25 \
+  /nix/store/7i3f94qkgk5piqlv12h956x97sa97ihg-python3.13-llama-index-embeddings-ollama-0.10.0 \
+  /nix/store/606wnsb1fda1m5fy11z0lcr36ggl31kj-python3.13-llama-index-readers-s3-0.7.0 \
+  /nix/store/2fmvra5vl9hdmpmrm1fsdfxrwacb8y4h-python3.14-llama-index-readers-txtai-0.6.0-dist \
+  /nix/store/n76rsz0hbng83kwv78mfaiha2sv1zic3-python3.13-llama-cloud-2.19.0-dist \
+  /nix/store/c312ajrby9kd91fmmfkr5cxjjsi8kvwa-python3.14-llama-index-graph-stores-neptune-0.6.0 \
+  /nix/store/828cs3bn42y4y6429f04v9z8c6gbj9df-python3.14-llama-index-llms-ollama-0.11.0-dist \
+  /nix/store/973phbpxi6s8n4z8g80c18zaw9bsm057-python3.13-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/cvp2q1f04vlwc61pv7gvsj6nq8q4pkfc-python3.14-llama-index-llms-openai-like-0.8.0 \
+  /nix/store/42r30amdcvnad6j701avcxgvrvxlxzq2-python3.13-llama-index-llms-openai-0.7.10 \
+  /nix/store/was1wiyr6byz0y7y8vq6w12whdp5wmp3-python3.13-llama-index-embeddings-huggingface-0.8.0-dist \
+  /nix/store/7382mjxnn35d5a7hjmykikc4bqxk1s3k-python3.14-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/lkjwqx8g6nidgapy7nd6ibb1jh0hi0nf-python3.13-llama-index-embeddings-openai-0.6.0 \
+  /nix/store/5811bmrhz0k6qc7k5zzlk5argxb358y7-python3.13-llama-index-embeddings-google-genai-0.6.0 \
+  /nix/store/rv6dqxp74dlbzs0a4f0ymzbxcg8iwhwp-python3.13-llama-index-0.14.25-dist \
+  /nix/store/y9i1c8crhy9avjmz5nwhjawmwqb9jkqn-python3.14-llama-index-vector-stores-google-0.6.0 \
+  /nix/store/6y0yh9dcaypz4j5d84qyzymyy2ala7yw-python3.13-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/1aaknfy9s5h1hs6yb99zgyaz836sd02c-python3.14-llama-index-vector-stores-milvus-1.2.0-dist \
+  /nix/store/2p9wa1qlxnnhwxwm3c6fl2dq1nw0z44p-python3.13-llama-index-readers-file-0.7.0-dist \
+  /nix/store/1jg7yhs13gbjvrd5s6kcqvk4g4qv6yk3-python3.13-llama-index-vector-stores-faiss-0.7.0 \
+  /nix/store/mmzq0gd4fhxf5rp7ggb8cz1bv0r13lxb-python3.14-llama-index-vector-stores-milvus-1.2.0 \
+  /nix/store/m8629kdvs8704y7lbi42islch363vwyh-python3.13-llama-index-readers-database-0.6.0 \
+  /nix/store/m53bk0n1g7397pnq6sbxpdiskymj4fh9-python3.14-llama-index-vector-stores-qdrant-0.10.4-dist \
+  /nix/store/6dhzjgjxiba5f7rf6fmld58rn0xr8kvy-python3.14-llama-index-llms-ollama-0.11.0 \
+  /nix/store/ilc4m8ailn2mvrl0j94aib2277s9h9zh-python3.14-llama-index-readers-twitter-0.6.0-dist \
+  /nix/store/srbmxbcq34zrcyxkkrgy0yzhzvdyf446-python3.14-llama-index-readers-database-0.6.0 \
+  /nix/store/sf11cxmn2g3a1w6sgys0x8m1qgh318iy-python3.13-llama-index-core-0.14.25 \
+  /nix/store/43dx6pvla1vzllwnrnas6p99x8zq7sll-python3.14-llama-index-embeddings-openai-like-0.4.0-dist \
+  /nix/store/l98y1y9yzvrriadqkbq0ci1210py7q9d-python3.14-llama-index-graph-stores-neo4j-0.8.0 \
+  /nix/store/n6xlqczw0v91lxk94n5055npx7whkjwn-python3.14-llama-index-workflows-2.26.1-dist \
+  /nix/store/c9ss7jrs11pyl1vpqvp18mbv14g5s34w-python3.14-llama-index-llms-openai-0.7.10
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 61 packages built:
 
-- python313Packages.magicgui
-- python313Packages.npe2
-- python313Packages.spyder
-- python313Packages.superqt
-- python314Packages.magicgui
-- napari
-- python314Packages.npe2
-- python314Packages.napari
-- python314Packages.superqt
-- python313Packages.napari
-- python314Packages.spyder
-- sasview
-- typstwriter
-- spyder
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- newelle
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-workflows
+- python314Packages.llama-index
+- python314Packages.llama-index-cli
+- python314Packages.llama-index-core
+- python314Packages.llama-index-embeddings-google-genai
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python314Packages.llama-index-graph-stores-neo4j
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-llms-ollama
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-llms-openai-like
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-json
+- python314Packages.llama-index-readers-s3
+- paperless-ngx
+- python314Packages.llama-index-readers-twitter
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-faiss
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.llama-index-workflows
+- python314Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-txtai
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 14 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.magicgui
-- python313Packages.npe2
-- python313Packages.spyder
-- python313Packages.superqt
-- python314Packages.magicgui
-- python313Packages.napari
-- python314Packages.npe2
-- napari
-- python314Packages.superqt
-- python314Packages.napari
-- spyder
-- typstwriter
-- python314Packages.spyder
-- sasview
+- python313Packages.llama-index-embeddings-huggingface
+
+  :white_check_mark: 60 packages built:
+
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- newelle
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-workflows
+- python314Packages.llama-index
+- python314Packages.llama-index-cli
+- python314Packages.llama-index-core
+- python314Packages.llama-index-embeddings-google-genai
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python314Packages.llama-index-graph-stores-neo4j
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-llms-ollama
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-llms-openai-like
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-database
+- python314Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-json
+- python314Packages.llama-index-readers-s3
+- python314Packages.llama-index-readers-twitter
+- python314Packages.llama-index-readers-txtai
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-faiss
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.llama-index-workflows
+- paperless-ngx
+- python313Packages.llama-index-vector-stores-postgres
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 7 packages built:
+  :x: 2 packages failed to build:
 
-- python313Packages.magicgui
-- python313Packages.npe2
-- python313Packages.superqt
-- python314Packages.magicgui
-- python314Packages.npe2
-- python314Packages.superqt
-- typstwriter
+- python313Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-docling
+
+  :white_check_mark: 58 packages built:
+
+- paperless-ngx
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-workflows
+- python314Packages.llama-index
+- python314Packages.llama-index-cli
+- python314Packages.llama-index-core
+- python314Packages.llama-index-embeddings-google-genai
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python314Packages.llama-index-graph-stores-neo4j
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-llms-ollama
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-llms-openai-like
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-database
+- python314Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-json
+- python314Packages.llama-index-readers-s3
+- python314Packages.llama-index-readers-twitter
+- python314Packages.llama-index-readers-txtai
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-faiss
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.llama-index-workflows
