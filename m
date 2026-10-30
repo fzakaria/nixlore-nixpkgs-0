@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 3.3.12 -> 3.3.13
-Date: Fri, 30 Oct 2026 03:00:11 +0000
-Message-ID: <573060.merged.1793329211@nixpkgs.nixlore.dev>
-In-Reply-To: <573060@nixpkgs.nixlore.dev>
-References: <573060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.surepy: 0.9.0 -> 0.10.0
+Date: Fri, 30 Oct 2026 05:51:19 +0000
+Message-ID: <573082.c6516013831@nixpkgs.nixlore.dev>
+In-Reply-To: <573082@nixpkgs.nixlore.dev>
+References: <573082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573060
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573082#issuecomment-6516013831
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24e2de9f098d49f62ab0dbedefd4ff4f05d4b49a.
+#575565
