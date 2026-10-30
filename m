@@ -1,43 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bittensor: relax websockets
-Date: Fri, 30 Oct 2026 11:14:46 +0000
-Message-ID: <580934.patch.dc4ff391e3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <580934@nixpkgs.nixlore.dev>
-References: <580934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.berkeleydb: 18.1.16 -> 18.1.17
+Date: Fri, 30 Oct 2026 11:14:54 +0000
+Message-ID: <580935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580934/commits/dc4ff391e3cd38b8f5f46df7321337d0c46bda62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580935
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bittensor/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/bittensor/default.nix b/pkgs/development/python-modules/bittensor/default.nix
-index 07407864e267..f6a365db38aa 100644
---- a/pkgs/development/python-modules/bittensor/default.nix
-+++ b/pkgs/development/python-modules/bittensor/default.nix
-@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-l75+nVI8o22T7dx7ljGLQqe72VErU8dXxYB6fa+0Nx0=";
-   };
- 
-+  pythonRelaxDeps = [ "websockets" ];
-+
-   build-system = [ hatchling ];
- 
-   dependencies = [
-@@ -56,6 +58,11 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "bittensor" ];
- 
-+  disabledTests = [
-+    # InvalidHeaderValue
-+    "test_handshake_diagnostics_strip_terminal_controls"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580935
+base-commit: 086873f31aea9365cb77f2df5620aadd1ac74acc
