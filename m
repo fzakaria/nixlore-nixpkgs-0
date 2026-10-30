@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscadPackages.bosl2: 2.0.755 -> 2.0.779
-Date: Fri, 30 Oct 2026 18:22:10 +0000
-Message-ID: <567007.c6530333835@nixpkgs.nixlore.dev>
-In-Reply-To: <567007@nixpkgs.nixlore.dev>
-References: <567007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.troposphere: 4.10.2 -> 4.11.1
+Date: Fri, 30 Oct 2026 18:24:57 +0000
+Message-ID: <566968.c6530397457@nixpkgs.nixlore.dev>
+In-Reply-To: <566968@nixpkgs.nixlore.dev>
+References: <566968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567007#issuecomment-6530333835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566968#issuecomment-6530397457
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 567007`
-Commit: [`0e828b95133dc3e05c9a273e3785c2afb1974653`](https://github.com/NixOS/nixpkgs/commit/0e828b95133dc3e05c9a273e3785c2afb1974653) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e828b95133dc3e05c9a273e3785c2afb1974653..pull/567007/head))
-Merge: [`98f7d22778e290adf5da54506f9e3fb9c6f102e5`](https://github.com/NixOS/nixpkgs/commit/98f7d22778e290adf5da54506f9e3fb9c6f102e5)
+Command: `nixpkgs-review pr 566968`
+Commit: [`6c96c5d24cf96b4ea9721160b68f3141cfe80513`](https://github.com/NixOS/nixpkgs/commit/6c96c5d24cf96b4ea9721160b68f3141cfe80513) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c96c5d24cf96b4ea9721160b68f3141cfe80513..pull/566968/head))
+Merge: [`c91419e8698dd3768e13b1d67f64cc5ae2fa3dbb`](https://github.com/NixOS/nixpkgs/commit/c91419e8698dd3768e13b1d67f64cc5ae2fa3dbb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41104104619/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41104674899/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mmjqvndky4dhg5l7z6iminj32vzkmcw7-openscad-package-bosl2-2.0.779
+  /nix/store/gmsrqzvdqxqfq311x9wppnp2znwjadyw-python3.13-troposphere-4.11.1-dist \
+  /nix/store/61s5r9zbm0739ksrfvs65dmd7rals190-python3.13-troposphere-4.11.1 \
+  /nix/store/iv1y6qa9ykf7ja73yw7wq60qmlbsplpd-python3.14-troposphere-4.11.1 \
+  /nix/store/4y1sxvviffv2ixyv0dll49s537df0pcd-python3.14-troposphere-4.11.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/09abirasnwcjlcqb94w35mr5cxhjjwxv-openscad-package-bosl2-2.0.779
+  /nix/store/mx5lvj4d357wy40nncgxvsgnmcgwc1s4-python3.14-troposphere-4.11.1 \
+  /nix/store/50xji7cabcbh3slvmw6a2xkj8ax68p2y-python3.14-troposphere-4.11.1-dist \
+  /nix/store/4dka961943glbrg6l6qdmfdy47zz9bvq-python3.13-troposphere-4.11.1-dist \
+  /nix/store/2jpy98dip4z8819fd9ycr348lq6ykr2a-python3.13-troposphere-4.11.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/yijl3ixv4qc2dn2aavq3hpn41jjbbpg0-openscad-package-bosl2-2.0.779
+  /nix/store/g35c8dxbs9s2ri7rc0s2apgkm7rbyyy4-python3.14-troposphere-4.11.1 \
+  /nix/store/jskzbp7jlnqg45aj0swx7ni2hpdmj63i-python3.14-troposphere-4.11.1-dist \
+  /nix/store/58cr55gh72kvpx1v7hrvj5bp5y6ad1yc-python3.13-troposphere-4.11.1-dist \
+  /nix/store/5jvwagjdj9sjfirs3d4i45j7zpj71jdi-python3.13-troposphere-4.11.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- openscadPackages.bosl2
+- python313Packages.troposphere
+- python314Packages.troposphere
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- openscadPackages.bosl2
+- python313Packages.troposphere
+- python314Packages.troposphere
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- openscadPackages.bosl2
+- python313Packages.troposphere
+- python314Packages.troposphere
