@@ -1,19 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixing-station: 3.1.3 -> 3.2.1
-Date: Fri, 30 Oct 2026 01:33:22 +0000
-Message-ID: <580680.r5707089248@nixpkgs.nixlore.dev>
-In-Reply-To: <580680@nixpkgs.nixlore.dev>
-References: <580680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: fix forced system dependencies
+Date: Fri, 30 Oct 2026 02:16:25 +0000
+Message-ID: <580676.c6513311189@nixpkgs.nixlore.dev>
+In-Reply-To: <580676@nixpkgs.nixlore.dev>
+References: <580676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580680#pullrequestreview-5707089248
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580676#issuecomment-6513311189
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds on x86_64-linux and aarch64-linux, executable runs without issues on x86_64-linux
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+builds on-top of staging-next
