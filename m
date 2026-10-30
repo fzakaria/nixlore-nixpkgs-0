@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.githubkit: 0.16.0 -> 0.17.0
-Date: Fri, 30 Oct 2026 16:53:48 +0000
-Message-ID: <581030.c6528370554@nixpkgs.nixlore.dev>
-In-Reply-To: <581030@nixpkgs.nixlore.dev>
-References: <581030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: fix build with postgresql 19
+Date: Fri, 30 Oct 2026 16:57:05 +0000
+Message-ID: <581048.c6528438187@nixpkgs.nixlore.dev>
+In-Reply-To: <581048@nixpkgs.nixlore.dev>
+References: <581048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581030#issuecomment-6528370554
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581048#issuecomment-6528438187
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581030`
-Commit: `2a72d8a06745b4c7edbefbe9f6e56081d2eb174f`
+Command: `nixpkgs-review pr 581048`
+Commit: `c609b5f8a14221c6932be880af6dc9476e67df54`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ✅ 2 packages built:
+  ✅ 6 packages built:
 
-- python314Packages.githubkit
-- python313Packages.githubkit
+- postgresql14Packages.pointcloud
+- postgresql17Packages.pointcloud
+- postgresqlPackages.pointcloud (postgresql18Packages.pointcloud)
+- postgresql19Packages.pointcloud
+- postgresql16Packages.pointcloud
+- postgresql15Packages.pointcloud
