@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd/tpm2: activate PCR extension socket in initrd
-Date: Fri, 30 Oct 2026 18:38:22 +0000
-Message-ID: <581067.closed.1793385502@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 18:38:25 +0000
+Message-ID: <581067.reopened.1793385505@nixpkgs.nixlore.dev>
 In-Reply-To: <581067@nixpkgs.nixlore.dev>
 References: <581067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
