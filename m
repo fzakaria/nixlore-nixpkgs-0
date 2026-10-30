@@ -1,15 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samtools: 1.22.1 -> 1.23.1; htslib: 1.22 -> 1.23.1; bcftools: 1.22 -> 1.23.1
-Date: Sun, 25 Oct 2026 22:01:10 +0000
-Message-ID: <514848.closed.1792965670@nixpkgs.nixlore.dev>
-In-Reply-To: <514848@nixpkgs.nixlore.dev>
-References: <514848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 25.10.3 -> 26.10.3
+Date: Fri, 30 Oct 2026 05:14:51 +0000
+Message-ID: <515050.c6515556318@nixpkgs.nixlore.dev>
+In-Reply-To: <515050@nixpkgs.nixlore.dev>
+References: <515050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514848
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515050#issuecomment-6515556318
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#568480
