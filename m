@@ -1,27 +1,47 @@
-From: "rtkt" <rtkt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build-support/appimage: error while loading shared libraries: libgpg-error.so.0
-Date: Fri, 30 Oct 2026 09:14:20 +0000
-Message-ID: <580890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.16.0 -> 9.16.1
+Date: Fri, 30 Oct 2026 09:16:05 +0000
+Message-ID: <580869.c6519266263@nixpkgs.nixlore.dev>
+In-Reply-To: <580869@nixpkgs.nixlore.dev>
+References: <580869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580890
-X-GitHub-Login: rtkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580869#issuecomment-6519266263
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-- Unstable (26.11)
-### Problem
-Appimage package of [Duckstation](https://github.com/stenzek/duckstation) requires libgpg-error to run. Without it the following error occurs:
-```
-➜  Misc-fast ./DuckStation-x64.appimage
-DuckStation-x64.appimage installed in /home/rtkt/.cache/appimage-run/4d5c3dcfd9937dc9e77b8fcd5f879b8ec0c69551d5ed13462592073608542fca
-/home/rtkt/.cache/appimage-run/4d5c3dcfd9937dc9e77b8fcd5f879b8ec0c69551d5ed13462592073608542fca/AppRun: error while loading shared libraries: libgpg-error.so.0: cannot open shared object file: No such file or directory
-```
-I know that it’s possible to add libgpg-error locally, and I’ve already done so. Also, I've seen #577994 and #573961
-### Suggested fix
-Return `libgpg-error` to AppImage's FHS environment
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 580869`
+Commit: [`e7850ed868a170390de4ec3a6b4274fe50c30168`](https://github.com/NixOS/nixpkgs/commit/e7850ed868a170390de4ec3a6b4274fe50c30168) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7850ed868a170390de4ec3a6b4274fe50c30168..pull/580869/head))
+Merge: [`04c6c0fcab46b1c7117facaeeb32fbd49b22db3c`](https://github.com/NixOS/nixpkgs/commit/04c6c0fcab46b1c7117facaeeb32fbd49b22db3c)
+
+Triggered by @drawbu (69208565)
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/41031334660/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580890
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.ddgs
+- python313Packages.ddgs
+- xsser
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.ddgs
+- python314Packages.ddgs
+- xsser
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- python313Packages.ddgs
+- python314Packages.ddgs
