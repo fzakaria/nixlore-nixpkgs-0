@@ -1,35 +1,42 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "ZaferOrucoglu" <ZaferOrucoglu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidiaPackages.legacy_580: add missing entry in linux-kernels.nix
-Date: Fri, 30 Oct 2026 04:44:15 +0000
-Message-ID: <580807.patch.249f7b037518@nixpkgs.nixlore.dev>
-In-Reply-To: <580807@nixpkgs.nixlore.dev>
-References: <580807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.tuxedo-drivers: 4.20.1 -> 4.25.0
+Date: Fri, 30 Oct 2026 04:55:58 +0000
+Message-ID: <580808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580807/commits/249f7b037518a915a4001bdc62829cdb79c53e48
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580808
+X-GitHub-Login: ZaferOrucoglu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-pkgs/os-specific/linux/nvidia-x11/default.nix:
-  # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
-  # adding to the `nvidia_x11_legacy*` entries.
-```
----
- pkgs/top-level/linux-kernels.nix | 1 +
- 1 file changed, 1 insertion(+)
+- Update tuxedo-drivers to 4.25.0 for compatibility with Linux 6.13+ / 7.x kernels (refactored `clevo_acpi` to platform driver).
+- Remove `$(MAKEFLAGS)` in Makefile which caused bash syntax errors with kmodigest module signing (`cmd_sign`).
+- Update udev, hwdb, and modprobe installation paths to reflect upstream directory layout changes (`files/usr/...`).
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index a91b74e41b09..8445866ee0c8 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -385,6 +385,7 @@ in
-         nvidia_x11_legacy390 = nvidiaPackages.legacy_390;
-         nvidia_x11_legacy470 = nvidiaPackages.legacy_470;
-         nvidia_x11_legacy535 = nvidiaPackages.legacy_535;
-+        nvidia_x11_legacy580 = nvidiaPackages.legacy_580;
-         nvidia_x11_production = nvidiaPackages.production;
-         nvidia_x11_vulkan_beta = nvidiaPackages.vulkan_beta;
-         nvidia_dc = nvidiaPackages.dc;
+> **AI / Automation Disclosure:**  
+> The issue analysis and package update were researched with assistance from an LLM tool (Antigravity with Gemini 3.8 Flash), then manually reviewed and tested locally on Linux 7.3.0.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580808
+base-commit: fbab1a99cd5c6588c46d8cd0a6d7a1e7144e3322
