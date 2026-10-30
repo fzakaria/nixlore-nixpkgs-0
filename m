@@ -1,37 +1,24 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kvmtool: fix invalid --vcpu-affinity being ignored
-Date: Fri, 30 Oct 2026 15:18:49 +0000
-Message-ID: <581013.patch.905c845680cd@nixpkgs.nixlore.dev>
-In-Reply-To: <581013@nixpkgs.nixlore.dev>
-References: <581013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] .github: Bump cachix/install-nix-action from 31.11.2 to 31.11.3
+Date: Fri, 30 Oct 2026 15:20:16 +0000
+Message-ID: <581014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013/commits/905c845680cdb319d30ee8022b633339322ddecd
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.2)
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- pkgs/by-name/kv/kvmtool/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #580940.
 
-diff --git a/pkgs/by-name/kv/kvmtool/package.nix b/pkgs/by-name/kv/kvmtool/package.nix
-index 0bea45703a39..060d828218fd 100644
---- a/pkgs/by-name/kv/kvmtool/package.nix
-+++ b/pkgs/by-name/kv/kvmtool/package.nix
-@@ -33,6 +33,12 @@ stdenv.mkDerivation {
-       url = "https://lore.kernel.org/kvm/20261128114931.68152-1-mikatammi@gmail.com/raw";
-       hash = "sha256-KyFX1gz+n5mDG60KKfUvGjiHRpzRiimxWykLjsd34FA=";
-     })
-+    # Fixes an unparsable --vcpu-affinity list being ignored; drop once kvmtool has it
-+    (fetchpatch {
-+      name = "dont-ignore-unparsable-vcpu-affinity.patch";
-+      url = "https://lore.kernel.org/kvm/20261206160122.39961-1-mikatammi@gmail.com/raw";
-+      hash = "sha256-YsKwUp/UJNTSUJN4ne28MeEfaJWDq9hk98hONfO6B34=";
-+    })
-   ];
- 
-   buildInputs = lib.optionals withLibfdt [ dtc ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581014
+base-commit: e9d57a678302e53359a0788fa3def6981802a2c1
