@@ -1,47 +1,40 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix: Document possible choices for `nix.package`
-Date: Fri, 30 Oct 2026 10:27:34 +0000
-Message-ID: <580911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix: Document possible choices for `nix.package`
+Date: Fri, 30 Oct 2026 10:27:35 +0000
+Message-ID: <580911.patch.ff16d9db8e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <580911@nixpkgs.nixlore.dev>
+References: <580911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580911/commits/ff16d9db8e7a4928e09a2a4026d1e5f965ea9d11
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Paul J <paul@trespaul.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580911
-base-commit: eca943107b8ccdafb3ca41db9f8bdafcdc45f4a4
+ nixos/modules/config/nix.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index c9407050b724..f62705add8a0 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -168,8 +168,15 @@ in
+         default = pkgs.nix;
+         defaultText = lib.literalExpression "pkgs.nix";
+         description = ''
+-          This option specifies the Nix package instance to use throughout the system.
++          This option specifies the Nix package to use throughout the system.
++          It can be used to set a specific version or alternative implementation.
+         '';
++        example = [
++          "pkgs.nixVersions.git"
++          "pkgs.nixVersions.latest"
++          "pkgs.nixStatic"
++          "pkgs.lixPackageSets.git.lix"
++        ];
+       };
+ 
+       checkConfig = mkOption {
