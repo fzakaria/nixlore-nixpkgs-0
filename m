@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sculpin: 3.3.1 -> 3.3.2
-Date: Fri, 30 Oct 2026 13:29:08 +0000
-Message-ID: <580982.patch.ac5b606a5c01@nixpkgs.nixlore.dev>
-In-Reply-To: <580982@nixpkgs.nixlore.dev>
-References: <580982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] headscale: 0.29.6 -> 0.29.7
+Date: Fri, 30 Oct 2026 13:30:26 +0000
+Message-ID: <580983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580982/commits/ac5b606a5c016645d00a5c06394ccf250f90a14a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sculpin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #580970.
 
-diff --git a/pkgs/by-name/sc/sculpin/package.nix b/pkgs/by-name/sc/sculpin/package.nix
-index 90adca3eab5d..97ed11482669 100644
---- a/pkgs/by-name/sc/sculpin/package.nix
-+++ b/pkgs/by-name/sc/sculpin/package.nix
-@@ -8,16 +8,16 @@ php.buildComposerProject2 rec {
-   __structuredAttrs = true;
- 
-   pname = "sculpin";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "sculpin";
-     repo = "sculpin";
-     tag = version;
--    hash = "sha256-WoLqLe6UGzlDTRNpB75O2CT31EZkpHQZ6vPQIK/K/8Q=";
-+    hash = "sha256-r7dCw8C5ia5TzMajfdBQ15yBXh+jbBPViSQQknuH+Qs=";
-   };
- 
--  vendorHash = "sha256-y2W4GZNC7atxHkboNVWd2CWPDqWU2XIyWGC5Q47QqQs=";
-+  vendorHash = "sha256-mUtZbSwqywbdIe2J3VksqV3az8WJSMDv2nMNZQL+y08=";
- 
-   meta = {
-     description = "PHP static site generator";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580983
+base-commit: dff826cd391656919d5700e077415aa8e1a68e3c
