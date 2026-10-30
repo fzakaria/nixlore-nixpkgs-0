@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numr: 0.8.0 -> 0.9.0
-Date: Fri, 30 Oct 2026 14:18:04 +0000
-Message-ID: <580993.c6525010023@nixpkgs.nixlore.dev>
-In-Reply-To: <580993@nixpkgs.nixlore.dev>
-References: <580993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ironwail: modernize, fix mods
+Date: Fri, 30 Oct 2026 14:18:27 +0000
+Message-ID: <580996.c6525018012@nixpkgs.nixlore.dev>
+In-Reply-To: <580996@nixpkgs.nixlore.dev>
+References: <580996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580993#issuecomment-6525010023
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580996#issuecomment-6525018012
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 580996`
+Commit: [`041f944bb4e6888e60e87d1774471743af8aca4d`](https://github.com/NixOS/nixpkgs/commit/041f944bb4e6888e60e87d1774471743af8aca4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/041f944bb4e6888e60e87d1774471743af8aca4d..pull/580996/head))
+Merge: [`866f7ccf5b41a1ab892625614755975a4f4a42bf`](https://github.com/NixOS/nixpkgs/commit/866f7ccf5b41a1ab892625614755975a4f4a42bf)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41069714393/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ironwail
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ironwail
