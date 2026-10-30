@@ -1,60 +1,35 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidiaPackages.legacy_580: add missing entry in linux-kernels.nix
-Date: Fri, 30 Oct 2026 04:44:14 +0000
-Message-ID: <580807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidiaPackages.legacy_580: add missing entry in linux-kernels.nix
+Date: Fri, 30 Oct 2026 04:44:15 +0000
+Message-ID: <580807.patch.249f7b037518@nixpkgs.nixlore.dev>
+In-Reply-To: <580807@nixpkgs.nixlore.dev>
+References: <580807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580807/commits/249f7b037518a915a4001bdc62829cdb79c53e48
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed this was missing while migrating an old system from Gentoo to NixOS.
 ```text
 pkgs/os-specific/linux/nvidia-x11/default.nix:
   # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
   # adding to the `nvidia_x11_legacy*` entries.
 ```
-Tested:
-```bash
-nixpkgs-review rev HEAD
-```
-```bash
-NIXPKGS_ALLOW_UNFREE=1 nom build --impure github:vpayno/nixpkgs/master-fix-nvidia-x11-legacy580#linuxPackages.nvidia_x11_legacy580^* && ls ./result*/
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580807
-base-commit: fbab1a99cd5c6588c46d8cd0a6d7a1e7144e3322
+ pkgs/top-level/linux-kernels.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index a91b74e41b09..8445866ee0c8 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -385,6 +385,7 @@ in
+         nvidia_x11_legacy390 = nvidiaPackages.legacy_390;
+         nvidia_x11_legacy470 = nvidiaPackages.legacy_470;
+         nvidia_x11_legacy535 = nvidiaPackages.legacy_535;
++        nvidia_x11_legacy580 = nvidiaPackages.legacy_580;
+         nvidia_x11_production = nvidiaPackages.production;
+         nvidia_x11_vulkan_beta = nvidiaPackages.vulkan_beta;
+         nvidia_dc = nvidiaPackages.dc;
