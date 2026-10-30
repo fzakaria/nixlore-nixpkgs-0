@@ -1,32 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-lts: 26.8.30.8-lts -> 26.8.34.13-lts
-Date: Fri, 30 Oct 2026 19:43:03 +0000
-Message-ID: <581103.patch.d9502b209178@nixpkgs.nixlore.dev>
-In-Reply-To: <581103@nixpkgs.nixlore.dev>
-References: <581103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.7 -> 2.5.8
+Date: Fri, 30 Oct 2026 19:44:17 +0000
+Message-ID: <581096.c6532028697@nixpkgs.nixlore.dev>
+In-Reply-To: <581096@nixpkgs.nixlore.dev>
+References: <581096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581103/commits/d9502b20917865f13b9714346cd22e4a2c5b6a25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581096#issuecomment-6532028697
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index d9a085f851df..0765a7eb4c06 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.8.30.8-lts";
--  rev = "da45179b6c6761981c969859d168dd93b2bfd550";
--  hash = "sha256-lCbe14CA5426EszHVFO7O7LAnXYwD9YOwcWYiLUuUu4=";
-+  version = "26.8.34.13-lts";
-+  rev = "e0cfed8d5e66d0e226afa2258a5956e3e22abff9";
-+  hash = "sha256-hmO2a6AIc0wfmIu0g/f3O6GnR6W8KcEfco6tZtug5b0=";
-   lts = true;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581096 --additional-package uptime-kuma.tests`
+Commit: `5863f4add15e86e6c0d9d9b3782980ed2991d226`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- uptime-kuma.tests.uptime-kuma
+
+  ✅ 1 package built:
+
+- uptime-kuma
