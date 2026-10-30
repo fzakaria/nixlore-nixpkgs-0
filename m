@@ -1,106 +1,88 @@
 From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] photoprism: 261007-65faaae5d -> 261029-963b58c50
-Date: Fri, 30 Oct 2026 23:31:24 +0000
-Message-ID: <581188.patch.0d3172207038@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] photoprism: enable structuredAttrs
+Date: Fri, 30 Oct 2026 23:31:25 +0000
+Message-ID: <581188.patch.4e0531c12dad@nixpkgs.nixlore.dev>
 In-Reply-To: <581188@nixpkgs.nixlore.dev>
 References: <581188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581188/commits/0d31722070386ef0686b9457aa9e030d73e3ad54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581188/commits/4e0531c12dad4cccb5775c9456a61e70ae2db877
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: rntpts <git@rntpts.de>
 ---
- pkgs/by-name/ph/photoprism/backend.nix     | 6 +++---
- pkgs/by-name/ph/photoprism/frontend.nix    | 2 +-
- pkgs/by-name/ph/photoprism/onnxruntime.nix | 6 +++---
- pkgs/by-name/ph/photoprism/package.nix     | 4 ++--
- 4 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/ph/photoprism/backend.nix     | 9 ++++++---
+ pkgs/by-name/ph/photoprism/frontend.nix    | 2 ++
+ pkgs/by-name/ph/photoprism/onnxruntime.nix | 2 ++
+ pkgs/by-name/ph/photoprism/package.nix     | 2 ++
+ 4 files changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
-index eee392e27e5e..8a6ab27d994e 100644
+index 8a6ab27d994e..f43be86a9de4 100644
 --- a/pkgs/by-name/ph/photoprism/backend.nix
 +++ b/pkgs/by-name/ph/photoprism/backend.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   coreutils,
-   python313,
-   src,
-@@ -25,7 +25,7 @@ let
-     '';
-   };
- in
--buildGoModule {
-+buildGo127Module {
+@@ -29,6 +29,8 @@ buildGo127Module {
    inherit src version;
    pname = "photoprism-backend";
  
-@@ -49,7 +49,7 @@ buildGoModule {
-     substituteInPlace internal/commands/passwd.go --replace-fail '/bin/stty' "${coreutils}/bin/stty"
-   '';
- 
--  vendorHash = "sha256-CJXLK4AYslnlGhbqQkAz2di299xBpkB9L5GwJ0AbVxs=";
-+  vendorHash = "sha256-w7QJKGyxVQZZ3xlz9yqS495oYIokR9qiUCgZu/VxXl0=";
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+@@ -53,9 +55,10 @@ buildGo127Module {
  
    subPackages = [ "cmd/photoprism" ];
  
+-  CGO_CFLAGS = "-I${libtensorflow}/include";
+-
+-  CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
++  env = {
++    CGO_CFLAGS = "-I${libtensorflow}/include";
++    CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
++  };
+ 
+   passthru.updateScript = nix-update-script { };
+ 
 diff --git a/pkgs/by-name/ph/photoprism/frontend.nix b/pkgs/by-name/ph/photoprism/frontend.nix
-index a3caf5a8e2dd..d1d2e1ab4df0 100644
+index d1d2e1ab4df0..f9460ca66d5f 100644
 --- a/pkgs/by-name/ph/photoprism/frontend.nix
 +++ b/pkgs/by-name/ph/photoprism/frontend.nix
-@@ -10,7 +10,7 @@ buildNpmPackage {
+@@ -10,6 +10,8 @@ buildNpmPackage {
    inherit src version;
    pname = "photoprism-frontend";
  
--  npmDepsHash = "sha256-iU81WODu0RCoCZg8Ds/R5j0Dxa9YFzBtKCvnow+bcyE=";
-+  npmDepsHash = "sha256-/n0AE1yj+T01lu7SDKJcVlExjlF28jHOlH1P0q8xoQA=";
++  __structuredAttrs = true;
++
+   npmDepsHash = "sha256-/n0AE1yj+T01lu7SDKJcVlExjlF28jHOlH1P0q8xoQA=";
  
    npmWorkspace = "frontend";
- 
 diff --git a/pkgs/by-name/ph/photoprism/onnxruntime.nix b/pkgs/by-name/ph/photoprism/onnxruntime.nix
-index 07badbf673fc..3c4b9edd0f3a 100644
+index 3c4b9edd0f3a..ee95871891d8 100644
 --- a/pkgs/by-name/ph/photoprism/onnxruntime.nix
 +++ b/pkgs/by-name/ph/photoprism/onnxruntime.nix
-@@ -10,13 +10,13 @@ let
-   platform = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x64";
-   hash =
-     if stdenv.hostPlatform.isAarch64 then
--      "sha256-5T/Az7cuUFAx4G4TxlHBy3hCTznxXTBPR6PVuQe8+fI="
-+      "sha256-xbizzKMfPWQ6OzE7j0Li0PFqT879As2jQ9l71TBq+qs="
-     else
--      "sha256-oo19ZayvwG+w9BbLQJmYdz9TFMfuv3fK+QeBKDHN/Gc=";
-+      "sha256-zFxyuvWuXII4poQfCJcie+LQKCa5z5jq8C/e+u6wOlc=";
- in
- stdenv.mkDerivation (finalAttrs: {
+@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "photoprism-onnxruntime";
--  version = "1.29.1";
-+  version = "1.31.0";
+   version = "1.31.0";
  
++  __structuredAttrs = true;
++
    # photoprism uses yalue/onnxruntime_go which expressly requires finding a version
    # of onnxruntime whose API version matches exactly what was found at build time.
+   # for ease of packaging and maximum compatibility, we'll use on photoprism's own
 diff --git a/pkgs/by-name/ph/photoprism/package.nix b/pkgs/by-name/ph/photoprism/package.nix
-index 7a299dc1af43..fdd3c55036a6 100644
+index fdd3c55036a6..ddae37efb618 100644
 --- a/pkgs/by-name/ph/photoprism/package.nix
 +++ b/pkgs/by-name/ph/photoprism/package.nix
-@@ -19,14 +19,14 @@
- }:
+@@ -99,6 +99,8 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname version src;
  
- let
--  version = "261007-65faaae5d";
-+  version = "261029-963b58c50";
-   pname = "photoprism";
- 
-   src = fetchFromGitHub {
-     owner = "photoprism";
-     repo = "photoprism";
-     tag = version;
--    hash = "sha256-cn+Xs4MYpvlOkrrSbYSoHuBgCfmdBDvKyRX1ovj4ppk=";
-+    hash = "sha256-lbxqJWtFRmMZdGVSCx96aQB34ocsJd9Z4mDkaNRJVe4=";
-   };
- 
-   backend = callPackage ./backend.nix { inherit src version; };
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+   ];
