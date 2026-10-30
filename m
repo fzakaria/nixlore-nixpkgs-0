@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 583.0.0 -> 591.0.0
-Date: Fri, 30 Oct 2026 13:29:34 +0000
-Message-ID: <580677.merged.1793366974@nixpkgs.nixlore.dev>
-In-Reply-To: <580677@nixpkgs.nixlore.dev>
-References: <580677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-26.05] element-{desktop,web-unwrapped}: 1.12.30 -> 1.12.33, use electron 44, element-call: 0.20.3 -> 0.28.0
+Date: Fri, 30 Oct 2026 13:55:16 +0000
+Message-ID: <580679.c6524525447@nixpkgs.nixlore.dev>
+In-Reply-To: <580679@nixpkgs.nixlore.dev>
+References: <580679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580679#issuecomment-6524525447
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c126b8d69a54e65a1e0545cd17a1c2c2d1443e5a.
+> @teutat3s do you want any help in this PR?
+
+If you can find out why there is a hash mismatch, I'd appreciate the help.
