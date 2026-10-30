@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.fastmcp: disable failing tests"
-Date: Fri, 30 Oct 2026 03:35:03 +0000
-Message-ID: <580797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.fastmcp: disable failing tests"
+Date: Fri, 30 Oct 2026 03:35:04 +0000
+Message-ID: <580797.patch.5c7a5e2cdc65@nixpkgs.nixlore.dev>
+In-Reply-To: <580797@nixpkgs.nixlore.dev>
+References: <580797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580797/commits/5c7a5e2cdc65289a703929551f7165d751365bee
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,23 @@ This reverts commit 4a9e1937cc174d1ae62a77325ab20abcd9d845db.
 
 These test failures were addressed upstream in:
 https://github.com/PrefectHQ/fastmcp/pull/4363
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580797
-base-commit: f188e1d0674ccfa03dadf09fcebd58fcba3da4b0
+ pkgs/development/python-modules/fastmcp/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+index a41476c5a889..72e8cad889ec 100644
+--- a/pkgs/development/python-modules/fastmcp/default.nix
++++ b/pkgs/development/python-modules/fastmcp/default.nix
+@@ -142,11 +142,6 @@ buildPythonPackage (finalAttrs: {
+     "test_rate_limiting_recovery_over_time"
+     "test_rate_limiting_with_different_operations"
+     "test_timeout"
+-
+-    # RuntimeError: Attempted to exit a cancel scope that isn't the current tasks's current cancel scope
+-    "test_stateful_proxy"
+-    "test_concurrent_log_requests_no_mixing"
+-    "test_multi_proxies_no_mixing"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+     # floating point error
