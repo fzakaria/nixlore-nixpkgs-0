@@ -1,49 +1,45 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuios: 0.11.1 -> 0.12.0
-Date: Fri, 30 Oct 2026 19:16:11 +0000
-Message-ID: <581091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuios: 0.11.1 -> 0.12.0
+Date: Fri, 30 Oct 2026 19:16:12 +0000
+Message-ID: <581091.patch.8a3793e366f6@nixpkgs.nixlore.dev>
+In-Reply-To: <581091@nixpkgs.nixlore.dev>
+References: <581091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581091/commits/8a3793e366f66e074847844fa3ed658420d55f13
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.12.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581091
-base-commit: cc04aa6f4e03be2ffb1849ef63bcc438ce2455bc
+ pkgs/by-name/tu/tuios/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tuios/package.nix b/pkgs/by-name/tu/tuios/package.nix
+index 066b0e07e903..3f57f66f5680 100644
+--- a/pkgs/by-name/tu/tuios/package.nix
++++ b/pkgs/by-name/tu/tuios/package.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tuios";
+-  version = "0.11.1";
++  version = "0.12.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
+     owner = "Gaurav-Gosain";
+     repo = "tuios";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ifgOqJGihtLQIpdfNJZ27mhqGwKvJ/bxR2/4cmGR1q4=";
++    hash = "sha256-74V4F/xyDyWmJtmhIlpfSyAa0018SWw/dr2RsF4gGdM=";
+   };
+ 
+-  vendorHash = "sha256-oxVsw2uNyl8wgdlsUaxTbA3yxO5AT118sGz2E5ygyCs=";
++  vendorHash = "sha256-DtMxCwM/rv2JX72o7m5OEHVcvl+XZBgB9pvmRaPhUuU=";
+ 
+   ldflags = [
+     "-s"
