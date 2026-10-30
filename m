@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 2.1.3 -> 2.1.6
-Date: Fri, 30 Oct 2026 05:39:56 +0000
-Message-ID: <561211.closed.1793338796@nixpkgs.nixlore.dev>
-In-Reply-To: <561211@nixpkgs.nixlore.dev>
-References: <561211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontc: 0.6.0 -> 1.0.0
+Date: Fri, 30 Oct 2026 05:40:09 +0000
+Message-ID: <561215.c6515873765@nixpkgs.nixlore.dev>
+In-Reply-To: <561215@nixpkgs.nixlore.dev>
+References: <561215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561215#issuecomment-6515873765
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#561525
