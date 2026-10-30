@@ -1,41 +1,40 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python3Packages.python-swiftclient: 4.10.0 -> 4.11.0
-Date: Fri, 30 Oct 2026 11:21:33 +0000
-Message-ID: <580938.patch.e8b2c510efe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python3Packages.python-troveclient: 8.10.0 -> 8.11.0
+Date: Fri, 30 Oct 2026 11:21:34 +0000
+Message-ID: <580938.patch.62b44923051e@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/e8b2c510efe7654cd54ded0d0ae5ef3033be6d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/62b44923051e46a73f74b2a8513749afcdfc85ed
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/python-swiftclient/compare/4.10.0...4.11.0
+Diff: https://github.com/openstack/python-troveclient/compare/8.10.0...8.11.0
 ---
- .../development/python-modules/python-swiftclient/default.nix | 4 ++--
+ .../development/python-modules/python-troveclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
-index de6d3f3cde01..f4948c8e01d2 100644
---- a/pkgs/development/python-modules/python-swiftclient/default.nix
-+++ b/pkgs/development/python-modules/python-swiftclient/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/development/python-modules/python-troveclient/default.nix b/pkgs/development/python-modules/python-troveclient/default.nix
+index 49de2937ab14..2110e09fec54 100644
+--- a/pkgs/development/python-modules/python-troveclient/default.nix
++++ b/pkgs/development/python-modules/python-troveclient/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-swiftclient";
--  version = "4.10.0";
-+  version = "4.11.0";
+   pname = "python-troveclient";
+-  version = "8.10.0";
++  version = "8.11.0";
    pyproject = true;
  
-   build-system = [
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "openstack";
-     repo = "python-swiftclient";
+     repo = "python-troveclient";
      tag = finalAttrs.version;
--    hash = "sha256-G3o9R3+hDQgvSnmle0paZo/KV56OMU38tIXqUJGmUaQ=";
-+    hash = "sha256-/X/QQ8Sx+ndT45Y0ZEdvW94lUS15dyJ8/LaGhNhG3ZQ=";
+-    hash = "sha256-ayNRhT337eG6NJM2ugAqiH6st+2s4gySIeNQ4jJb8nU=";
++    hash = "sha256-myvuNPxizql6q2FMGo2n1tp0jlzsdxQYx4k3vMZ1Im8=";
    };
  
-   nativeBuildInputs = [
+   # Manually set version since pbr wants to get it from git (not in a tarball)
