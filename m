@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bthome-ble: 3.24.0 -> 3.25.0
-Date: Fri, 30 Oct 2026 08:33:57 +0000
-Message-ID: <580729.merged.1793349237@nixpkgs.nixlore.dev>
-In-Reply-To: <580729@nixpkgs.nixlore.dev>
-References: <580729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamtype: 0.9.2 -> 0.9.3
+Date: Fri, 30 Oct 2026 08:35:22 +0000
+Message-ID: <580714.merged.1793349322@nixpkgs.nixlore.dev>
+In-Reply-To: <580714@nixpkgs.nixlore.dev>
+References: <580714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580714
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f89f3fe85af72b61a1beb89441ec8804b47531.
+Merged into master as cf52ca906706468f173138a9c4ed758a9fcda1c6.
