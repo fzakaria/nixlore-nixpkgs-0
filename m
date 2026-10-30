@@ -1,55 +1,54 @@
-From: "rawquartz" <rawquartz@users.noreply.github.com>
+From: "Raw Quartz" <222458886+rawquartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svt-av1: 4.1.0 -> 4.2.0
-Date: Fri, 30 Oct 2026 15:45:17 +0000
-Message-ID: <581024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svt-av1: 4.1.0 -> 4.2.0
+Date: Fri, 30 Oct 2026 15:45:18 +0000
+Message-ID: <581024.patch.5352f13cffbb@nixpkgs.nixlore.dev>
+In-Reply-To: <581024@nixpkgs.nixlore.dev>
+References: <581024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581024/commits/5352f13cffbbe128de08fed07fe11f666499294d
 X-GitHub-Login: rawquartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #542543
+Changelog: https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/v4.2.0/CHANGELOG.md
 
-Updates `svt-av1` from `4.1.0` to `4.2.0`:
-- Changelog: https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/v4.2.0/CHANGELOG.md
-- `gitUpdater`: set `ignoredVersions = "-";` so `sort --version-sort` skips `-rc` and `-cqp-extended` tags instead of sorting them higher than plain releases (which had `@r-ryantm` stuck on `4.2.0-rc` in #542543).
+Ignore hyphenated tag suffixes (`-rc`, `-cqp-extended`) in `gitUpdater`
+so `sort --version-sort` does not rank pre-release or experimental tags
+above final releases.
 
-*(on the AI policy: research, commit, and PR summary prepared with assistance from Antigravity / Gemini 4 Argon (high). Reviewed and build/tested on x86_64-linux with `SvtAv1EncApp` and `ffmpeg` `libsvtav1`.)*
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581024
-base-commit: a997b4df98fe9af5d03ef9f06f3c9582aa2d67bb
+ pkgs/by-name/sv/svt-av1/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sv/svt-av1/package.nix b/pkgs/by-name/sv/svt-av1/package.nix
+index 4ad68f820e08..bcab1c6dcfa4 100644
+--- a/pkgs/by-name/sv/svt-av1/package.nix
++++ b/pkgs/by-name/sv/svt-av1/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "svt-av1";
+-  version = "4.1.0";
++  version = "4.2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "AOMediaCodec";
+     repo = "SVT-AV1";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-NPJG1SsRlG9kGtUwdJa/uP6DAtF09nCctzeorrvjAhQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UF2g+QIlXOqtlp11QHqundyKHo0g7xIuQB0kg4vN8oY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = gitUpdater {
+       rev-prefix = "v";
++      ignoredVersions = "-";
+     };
+     tests = {
+       ffmpeg = ffmpeg.override { withSvtav1 = true; };
