@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nezha: 2.4.1 -> 2.6.1
-Date: Fri, 30 Oct 2026 19:08:31 +0000
-Message-ID: <578681.rc4427532855@nixpkgs.nixlore.dev>
-In-Reply-To: <578681.patch.a39a6c6ea341@nixpkgs.nixlore.dev>
-References: <578681@nixpkgs.nixlore.dev> <578681.patch.a39a6c6ea341@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 19:09:39 +0000
+Message-ID: <578681.rc4427543227@nixpkgs.nixlore.dev>
+In-Reply-To: <578681.rc4427532855@nixpkgs.nixlore.dev>
+References: <578681@nixpkgs.nixlore.dev> <578681.rc4427532855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578681#discussion_r4427532855
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578681#discussion_r4427543227
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-lgt1FJ4JAOzLju46zisup3fI2V0sSWAK0LtSLyssGtY=";
 > +    hash = lib.fakeHash;
 
-That doesn't look right?
+Oh, I forgot to add it to the commit
