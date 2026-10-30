@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra: 4.1.8 -> 4.1.11
-Date: Wed, 28 Oct 2026 22:56:14 +0000
-Message-ID: <509181.closed.1793228174@nixpkgs.nixlore.dev>
-In-Reply-To: <509181@nixpkgs.nixlore.dev>
-References: <509181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.firecrawl-py: 2.8.0 -> 3.0.0
+Date: Fri, 30 Oct 2026 05:12:09 +0000
+Message-ID: <509151.c6515522619@nixpkgs.nixlore.dev>
+In-Reply-To: <509151@nixpkgs.nixlore.dev>
+References: <509151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509181
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509151#issuecomment-6515522619
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#555481
