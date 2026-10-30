@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?A_memory_corruption_vulnerability_exists_in_the_vtkBMPReader_Ex?= =?utf-8?q?ecuteDataWithInformation_functionality_=E2=80=A6?=
-Date: Fri, 30 Oct 2026 08:37:29 +0000
-Message-ID: <580848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?A_memory_corruption_vulnerability_exists_in_the_vtkDEMReader_Re?= =?utf-8?q?adProfiles_functionality_=E2=80=A6?=
+Date: Fri, 30 Oct 2026 08:37:31 +0000
+Message-ID: <580849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580849
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3236)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3237)
 
-## [CVE-2026-8824](https://tracker.security.nixos.org/suggestions/by-id/63625) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-8824))
+## [CVE-2026-8822](https://tracker.security.nixos.org/suggestions/by-id/63779) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-8822))
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,12 +33,12 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInformation functionality …**
-A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInformation functionality of vtk (version(s): 9.6.1). A specially crafted .bmp file can lead to a buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
+**A memory corruption vulnerability exists in the vtkDEMReader ReadProfiles functionality …**
+A memory corruption vulnerability exists in the vtkDEMReader ReadProfiles functionality of vtk (version(s): 9.6.1). A specially crafted USGS DEM can lead to a buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
 
 ### References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2422](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2422)
+- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2421](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2421)
 - [https://vtk.org/download/](https://vtk.org/download/)
 
 ## Affected packages
@@ -61,9 +61,6 @@ A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInfo
 - `vtk_9_egl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtk_9_egl+in%3Atitle+-%3E+in%3Atitle))
   - 9.5.2@master
   - 9.5.2@release-26.05
-- `vtkWithQt6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vtkWithQt6+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
 - `pkgsRocm.vtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vtk+in%3Atitle+-%3E+in%3Atitle))
   - 9.5.2@master
   - 9.5.2@release-26.05
@@ -84,9 +81,6 @@ A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInfo
 - `python314Packages.vtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.vtk+in%3Atitle+-%3E+in%3Atitle))
   - 9.5.2@master
   - 9.5.2@release-26.05
-- `pkgsRocm.python3Packages.vtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.vtk+in%3Atitle+-%3E+in%3Atitle))
-  - 9.5.2@master
-  - 9.5.2@release-26.05
 
 ## Affected package maintainers
 
@@ -98,4 +92,4 @@ A memory corruption vulnerability exists in the vtkBMPReader ExecuteDataWithInfo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/580848
+GitHub: https://github.com/NixOS/nixpkgs/issues/580849
