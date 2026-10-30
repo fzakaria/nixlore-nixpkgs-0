@@ -1,56 +1,77 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wapm: drop
-Date: Fri, 30 Oct 2026 02:29:01 +0000
-Message-ID: <580778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wapm: drop
+Date: Fri, 30 Oct 2026 02:29:02 +0000
+Message-ID: <580778.patch.95914c276e43@nixpkgs.nixlore.dev>
+In-Reply-To: <580778@nixpkgs.nixlore.dev>
+References: <580778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580778/commits/95914c276e43ce4636816818ae7cbe6f4f3c33f3
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Drop `wapm`.
-
-The [upstream repository](https://github.com/wasmerio/wapm-cli) was archived on 14 June 2023.
-
-Around that time Wasmer integrated the `wapm` CLI into `wasmer` CLI, [reference](https://wasmer.io/posts/welcome-to-the-new-wasmer); thus, recommend `wasmer`.
-
-#### Tracking
-- https://github.com/NixOS/nixpkgs/issues/579923
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580778
-base-commit: aede6565a148a8bd8b10f4d3ed35170cb65ab472
+ pkgs/by-name/wa/wapm/package.nix | 39 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/wa/wapm/package.nix
+
+diff --git a/pkgs/by-name/wa/wapm/package.nix b/pkgs/by-name/wa/wapm/package.nix
+deleted file mode 100644
+index a12b3ccb34c7..000000000000
+--- a/pkgs/by-name/wa/wapm/package.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  perl,
+-  libiconv,
+-  openssl,
+-  rustPlatform,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "wapm-cli";
+-  version = "0.5.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "wasmerio";
+-    repo = "wapm-cli";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-T7YEe8xg5iwI/npisW0m+6FLi+eaAQVgYNe6TvMlhAs=";
+-  };
+-
+-  cargoHash = "sha256-GW5/1/RsS5jn6DoR+wGpwNzUW+nN45cxpE85XbnXqso=";
+-
+-  nativeBuildInputs = [ perl ];
+-
+-  buildInputs = [
+-    libiconv
+-    openssl
+-  ];
+-
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Package manager for WebAssembly modules";
+-    mainProgram = "wapm";
+-    homepage = "https://docs.wasmer.io/ecosystem/wapm";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.lucperkins ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 556338ec82dd..507a42ab903a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2836,6 +2836,7 @@ mapAliases {
+   waitron = throw "'waitron' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
+   wakatime = throw "'wakatime' has been renamed to/replaced by 'wakatime-cli'"; # Converted to throw 2025-10-27
+   waon = throw "'waon' has been removed as it was unmaintained upstream and depended on the deprecated GTK 2 engine"; # Added 2026-08-13
++  wapm = throw "'wapm' has been removed as it was unmaintained upstream as wapm was integrated into wasmer. Consider using 'wasmer' instead."; # Added 2026-10-30
+   wapp = throw "'wapp' has been renamed to/replaced by 'tclPackages.wapp'"; # Converted to throw 2025-10-27
+   warmux = throw "'warmux' has been removed as it is unmaintained and broken"; # Added 2025-11-03
+   warp-plus = throw "'warp-plus' has been removed as it is unmaintained and broken"; # Added 2026-07-05
