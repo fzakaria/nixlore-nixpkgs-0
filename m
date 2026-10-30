@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: 4.2.0 -> 4.2.1
-Date: Fri, 30 Oct 2026 19:15:17 +0000
-Message-ID: <580917.merged.1793387717@nixpkgs.nixlore.dev>
-In-Reply-To: <580917@nixpkgs.nixlore.dev>
-References: <580917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.misoc: 0.12-unstable-2025-10-03 -> 0.12-unstable-2026-10-02
+Date: Fri, 30 Oct 2026 19:19:23 +0000
+Message-ID: <580918.rc4427624016@nixpkgs.nixlore.dev>
+In-Reply-To: <580918.patch.02e93c11b86a@nixpkgs.nixlore.dev>
+References: <580918@nixpkgs.nixlore.dev> <580918.patch.02e93c11b86a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580917
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580918#discussion_r4427624016
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 40f2be76f92ed83ee29a249cb5a2c6ce99c85543.
+> diff --git a/pkgs/development/python-modules/misoc/default.nix b/pkgs/development/python-modules/misoc/default.nix
+> @@ -38,6 +39,15 @@ buildPythonPackage {
+>      numpy
+>    ];
+>  
+> +  disabledTestFiles = [
+
+```suggestion
+  disabledTestPaths = [
+```
+
+or does it not work with `unittestCheckHook`?
