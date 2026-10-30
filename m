@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wasm-pack: 0.15.0 -> 0.15.1
-Date: Fri, 30 Oct 2026 18:00:13 +0000
-Message-ID: <581052.c6529859048@nixpkgs.nixlore.dev>
-In-Reply-To: <581052@nixpkgs.nixlore.dev>
-References: <581052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: Fix build with gcc 16
+Date: Fri, 30 Oct 2026 18:05:35 +0000
+Message-ID: <581038.c6529974842@nixpkgs.nixlore.dev>
+In-Reply-To: <581038@nixpkgs.nixlore.dev>
+References: <581038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581052#issuecomment-6529859048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581038#issuecomment-6529974842
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 581038`
+Commit: [`f7bfb4a07aa361aa45317708a85be508cbc5ad63`](https://github.com/NixOS/nixpkgs/commit/f7bfb4a07aa361aa45317708a85be508cbc5ad63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7bfb4a07aa361aa45317708a85be508cbc5ad63..pull/581038/head))
+Merge: [`266186a477294f0de4a26be7fd3c303580208515`](https://github.com/NixOS/nixpkgs/commit/266186a477294f0de4a26be7fd3c303580208515)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/41102861476/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- osmscout-server
+:white_check_mark: 1 package built:
+
+- osrm-backend
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- osmscout-server
+:white_check_mark: 1 package built:
+
+- osrm-backend
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
