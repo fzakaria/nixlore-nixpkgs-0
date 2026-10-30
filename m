@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.2.1 -> 1.2.2
-Date: Fri, 30 Oct 2026 14:58:47 +0000
-Message-ID: <581005.patch.dee734b4a013@nixpkgs.nixlore.dev>
-In-Reply-To: <581005@nixpkgs.nixlore.dev>
-References: <581005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.2.11 -> 7.2.14
+Date: Fri, 30 Oct 2026 14:59:28 +0000
+Message-ID: <581006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581005/commits/dee734b4a013e08b23aa9d4759a313acc8c7fea7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581006
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-pipewire-audio-capture.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.2.14-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.2.11-zen1...v7.2.14-zen1
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix b/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-index 85f062929442..91aaf0510260 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "obs-pipewire-audio-capture";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "dimtpap";
-     repo = "obs-pipewire-audio-capture";
-     rev = version;
--    hash = "sha256-GrfogPsqpQ976Gcc4JVdslAAWTj49PdspwVp/JXYXSQ=";
-+    hash = "sha256-VSqPIqApzek3G17APJdpZW1OQi5kX7JLQ2XVGRyIFrY=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581006
+base-commit: c4c014be3b806b6689d50eee089c3d0c4b7e1236
