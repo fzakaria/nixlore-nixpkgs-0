@@ -1,38 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cantools: 41.4.3 -> 45.1.2
-Date: Fri, 30 Oct 2026 21:35:42 +0000
-Message-ID: <581148.patch.2c903e09ad8e@nixpkgs.nixlore.dev>
-In-Reply-To: <581148@nixpkgs.nixlore.dev>
-References: <581148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemmy-{server,ui}: 0.19.20 -> 0.19.21
+Date: Fri, 30 Oct 2026 21:38:16 +0000
+Message-ID: <581124.c6534000398@nixpkgs.nixlore.dev>
+In-Reply-To: <581124@nixpkgs.nixlore.dev>
+References: <581124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581148/commits/2c903e09ad8e762160b1657704a779bd1b641f8e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581124#issuecomment-6534000398
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cantools/cantools/releases/tag/45.1.2
----
- pkgs/development/python-modules/cantools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cantools/default.nix b/pkgs/development/python-modules/cantools/default.nix
-index c1fec10c3dd6..733f8936927e 100644
---- a/pkgs/development/python-modules/cantools/default.nix
-+++ b/pkgs/development/python-modules/cantools/default.nix
-@@ -18,12 +18,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cantools";
--  version = "41.4.3";
-+  version = "45.1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-pGYo2pWo13KyNcaEhwyzLVNLl9LQ68erB5+E1N9aKeU=";
-+    hash = "sha256-yfkFmukCiQIGXV/ER4codJ4ngV9VSOaySfljNQ2BLo4=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 581124 -a lemmy-server.tests`
+Commit: [`bcb7c1b960ca61bddeff58542ad02ef5b0e4be00`](https://github.com/NixOS/nixpkgs/commit/bcb7c1b960ca61bddeff58542ad02ef5b0e4be00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb7c1b960ca61bddeff58542ad02ef5b0e4be00..pull/581124/head))
+Merge: [`7206d06aa613baf6c480e7868efec3b4c03fc2a1`](https://github.com/NixOS/nixpkgs/commit/7206d06aa613baf6c480e7868efec3b4c03fc2a1)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41128027826/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lemmy-server
+- lemmy-server.tests.lemmy-server
+- lemmy-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lemmy-server
+- lemmy-server.tests.lemmy-server
+- lemmy-ui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- lemmy-server.tests.lemmy-server
+
+  :white_check_mark: 2 packages built:
+
+- lemmy-server
+- lemmy-ui
