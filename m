@@ -1,12 +1,12 @@
 From: "nixpkgs-commit-check" <nixpkgs-commit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] embree: fix source hash
-Date: Fri, 30 Oct 2026 19:52:39 +0000
-Message-ID: <581109.r5717922536@nixpkgs.nixlore.dev>
-In-Reply-To: <581109@nixpkgs.nixlore.dev>
-References: <581109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] embree: fix source hash
+Date: Fri, 30 Oct 2026 19:52:42 +0000
+Message-ID: <581108.r5717923053@nixpkgs.nixlore.dev>
+In-Reply-To: <581108@nixpkgs.nixlore.dev>
+References: <581108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581109#pullrequestreview-5717922536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581108#pullrequestreview-5717923053
 X-GitHub-Login: nixpkgs-commit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +22,7 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!IMPORTANT]
-0d606096a2bc5e7d926e430b6e1e963b1c04f207 is not a cherry-pick, because: master already has embree 4.4.1 with a correct hash (a8c0bac9bd). Please review this commit manually.
+274a2f4af8e841fc0f6286036b4a31f4c8ec8b2e is not a cherry-pick, because: master already has embree 4.4.1 with a correct hash (a8c0bac9bd). Please review this commit manually.
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/41121446803/job/124288581359?pr=581109) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/41121439434/job/124288589522?pr=581108) with slightly better highlighting._
