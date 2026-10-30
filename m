@@ -1,60 +1,79 @@
 From: "Kermina Awad" <kerminaawad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] ente-web: fix compilation of wasm code
-Date: Fri, 30 Oct 2026 23:31:17 +0000
-Message-ID: <581187.patch.e4147a32cdc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] ente-web: switch to npm
+Date: Fri, 30 Oct 2026 23:31:18 +0000
+Message-ID: <581187.patch.4496be43ca91@nixpkgs.nixlore.dev>
 In-Reply-To: <581187@nixpkgs.nixlore.dev>
 References: <581187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581187/commits/e4147a32cdc125220f8822b07d9555879e772ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581187/commits/4496be43ca91dd39f6277e7ffd1b03999fa09f73
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The web wasm crate was relocated in ente-io/ente@bdc8f94.
+See ente-io/ente@5cec386.
 
-(cherry picked from commit 76a2c04dc8f6846153768d27cff874869dfe0041)
+(cherry picked from commit c33cbd3ba666183f025414bd6ffbdf0aa1e9ab83)
 ---
- pkgs/by-name/en/ente-web/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/en/ente-web/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-index 7ba48dbf8d3f..af9776a1ff91 100644
+index af9776a1ff91..61653cbce337 100644
 --- a/pkgs/by-name/en/ente-web/package.nix
 +++ b/pkgs/by-name/en/ente-web/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     hash = "sha256-NYPxaVYEaJVcsRX6wLVJd+/UUJrNel0zTPYGdEv8a+U=";
+@@ -1,18 +1,15 @@
+ {
+   lib,
+-  stdenv,
++  buildNpmPackage,
+   binaryen,
+   cargo,
+   fetchFromGitHub,
+-  fetchYarnDeps,
+   nodejs,
+   rustPlatform,
+   rustc,
+   sd,
+   wasm-bindgen-cli_0_2_108,
+   wasm-pack,
+-  yarnConfigHook,
+-  yarnBuildHook,
+   writeScript,
+   extraBuildEnv ? { },
+   # This package contains serveral sub-applications. This specifies which of them you want to build.
+@@ -25,7 +22,7 @@
+   nixosTests,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++buildNpmPackage (finalAttrs: {
+   pname = "ente-web-${enteApp}";
+   version = "1.3.36";
+ 
+@@ -54,14 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
    };
--  cargoRoot = "packages/wasm";
-+  cargoRoot = "../rust";
+   cargoRoot = "../rust";
  
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/web/yarn.lock";
-@@ -76,9 +76,15 @@ stdenv.mkDerivation (finalAttrs: {
-   env = extraBuildEnv;
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = "${finalAttrs.src}/web/yarn.lock";
+-    hash = "sha256-eGu+s8g0nGijYfjo8RkT5/iBfbwk5cBMacbe/gO03NI=";
+-  };
++  npmDepsHash = "sha256-eGu+s8g0nGijYfjo8RkT5/iBfbwk5cBMacbe/gO03NI=";
  
-   postPatch =
-+    # The Rust workspace lives in `../rust`, outside the `web` sourceRoot, so it
-+    # is not made writable during unpacking. `wasm-pack` needs to create a cargo
-+    # target directory there, so make it writable.
-+    ''
-+      chmod -R u+w ../rust
-+    ''
-     # Use our `wasm-pack` binary, rather than the Node version, which is
-     # just a wrapper that tries to download the actual binary
--    ''
-+    + ''
-       substituteInPlace \
-         packages/wasm/package.json \
-         --replace-fail "wasm-pack " ${lib.escapeShellArg "${wasm-pack}/bin/wasm-pack "}
-@@ -139,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-       echo "Updated to version $new_version, checking wasm-bindgen..."
+   nativeBuildInputs = [
+-    yarnConfigHook
+-    yarnBuildHook
+     binaryen
+     cargo
+     rustPlatform.cargoSetupHook
+@@ -98,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+       done
+     '';
  
-       # Fetch Cargo.lock from GitHub instead of cloning repository
--      cargo_lock_url="https://raw.githubusercontent.com/ente-io/ente/photos-v$new_version/web/packages/wasm/Cargo.lock"
-+      cargo_lock_url="https://raw.githubusercontent.com/ente-io/ente/photos-v$new_version/rust/Cargo.lock"
- 
-       wasm_bindgen_version=$(curl -s "$cargo_lock_url" | tr -d '\r' | grep -A1 '^name = "wasm-bindgen"$' | grep -oP 'version = "\K[^"]+' | head -n1)
- 
+-  yarnBuildScript = "build:${enteApp}";
++  npmBuildScript = "build:${enteApp}";
+   installPhase =
+     let
+       distName = if enteApp == "payments" then "dist" else "out";
