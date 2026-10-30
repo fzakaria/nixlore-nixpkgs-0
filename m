@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.22.2 -> 0.22.3
-Date: Fri, 30 Oct 2026 17:50:02 +0000
-Message-ID: <579245.c6529631110@nixpkgs.nixlore.dev>
-In-Reply-To: <579245@nixpkgs.nixlore.dev>
-References: <579245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: use brotli from nixpkgs instead of vendored copy
+Date: Fri, 30 Oct 2026 19:02:15 +0000
+Message-ID: <579247.rc4427477953@nixpkgs.nixlore.dev>
+In-Reply-To: <579247.rc4415629446@nixpkgs.nixlore.dev>
+References: <579247@nixpkgs.nixlore.dev> <579247.rc4415629446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579245#issuecomment-6529631110
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579247#discussion_r4427477953
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
+> @@ -232,6 +234,42 @@ stdenv.mkDerivation {
+> [...]
+> +    ''
+> +    + lib.optionalString (lib.versionAtLeast version "9") ''
+> +      # apps that publish with NativeAOT link brotli from nixpkgs
+> +      substituteInPlace \
+> +        src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.Unix.targets \
+> +        --replace-fail \
+> +        '<LinkerArg Include="-Wl,--as-needed"' \
+> +        '<LinkerArg Include="-L${lib.getLib brotli}/lib;-Wl,-rpath,${lib.getLib brotli}/lib" />
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-579245-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-579245-to-staging-26.05
-git switch --create backport-579245-to-staging-26.05
-git cherry-pick -x 578e9193cfd401f317ed71ecf5306f300a9c6e2e
-```
+> I'm not able to build brotli 1.2.1 for node in nixpkgs on nix-darwin using the upstream patch. Fails in test-worker-memory.js:
+
+@buffyg  Do you mean with this PR?
+
+nixpkgs-review passed for me, and I was able to build `dotnet-sdk_{8..11}.tests`.
+
+Could you give instructions to reproduce?
