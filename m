@@ -1,54 +1,50 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _86box-with-roms: migrate variant to by-name and preserve backwards compatibility for downstream users
-Date: Fri, 30 Oct 2026 12:25:38 +0000
-Message-ID: <580958.patch.666c6442851a@nixpkgs.nixlore.dev>
-In-Reply-To: <580958@nixpkgs.nixlore.dev>
-References: <580958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdrplay: 3.15.1 -> 3.15.2
+Date: Fri, 30 Oct 2026 12:25:54 +0000
+Message-ID: <580959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958/commits/666c6442851a953b45b0b1d9059dc9e7cc8450a7
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580959
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_8/_86box-with-roms/package.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix              |  5 -----
- 2 files changed, 12 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/_8/_86box-with-roms/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/_8/_86box-with-roms/package.nix b/pkgs/by-name/_8/_86box-with-roms/package.nix
-new file mode 100644
-index 000000000000..4acbc831c437
---- /dev/null
-+++ b/pkgs/by-name/_8/_86box-with-roms/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  _86box,
-+  ...
-+}@args:
-+
-+_86box.override (
-+  {
-+    unfreeEnableRoms = true;
-+    unfreeEnableDiscord = true;
-+  }
-+  // removeAttrs args [ "_86box" ]
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91340d1eaaca..f3fe62671bcb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1079,11 +1079,6 @@ with pkgs;
- 
-   ### APPLICATIONS/EMULATORS
- 
--  _86box-with-roms = _86box.override {
--    unfreeEnableRoms = true;
--    unfreeEnableDiscord = true;
--  };
--
-   box64 = callPackage ../applications/emulators/box64 {
-     hello-x86_64 = if stdenv.hostPlatform.isx86_64 then hello else pkgsCross.gnu64.hello;
-   };
+Update sdrplay to 3.15.2.
+Note: 3.15.1 is broken because the download link is no longer available.
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580959
+base-commit: c4c014be3b806b6689d50eee089c3d0c4b7e1236
