@@ -1,28 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.6.0 -> 0.7.0
-Date: Thu, 29 Oct 2026 23:56:02 +0000
-Message-ID: <577927.rc4419117764@nixpkgs.nixlore.dev>
-In-Reply-To: <577927.rc4363926055@nixpkgs.nixlore.dev>
-References: <577927@nixpkgs.nixlore.dev> <577927.rc4363926055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default-crate-overrides: aws-lc-sys: link aws-lc via pkg-config
+Date: Fri, 30 Oct 2026 02:32:08 +0000
+Message-ID: <577681.r5707428827@nixpkgs.nixlore.dev>
+In-Reply-To: <577681@nixpkgs.nixlore.dev>
+References: <577681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577927#discussion_r4419117764
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577681#pullrequestreview-5707428827
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -117,16 +117,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      owner = "ggml-org";
->      repo = "llama.cpp";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
-> +    hash = "sha256-pEDYgI3AMTU+cekvRX7NNt5wddznydQSNuerswvEpsA=";
->    };
->  
->    patches = [
+Approved.
 
-> Are we to keep any other empty lists in case we may need them later, or just patches?
+Looks good to me. Ran the tests to make sure it didn't obviously break anything, but I don't think they exercised this specific library,
 
-it's llama, of course there are going to be patches...
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
