@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyatspi: 2.58.1 -> 2.58.2
-Date: Fri, 30 Oct 2026 05:10:48 +0000
-Message-ID: <503000.c6515505524@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 05:10:49 +0000
+Message-ID: <503000.closed.1793337049@nixpkgs.nixlore.dev>
 In-Reply-To: <503000@nixpkgs.nixlore.dev>
 References: <503000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503000#issuecomment-6515505524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503000
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#548399
+Closed without merging.
