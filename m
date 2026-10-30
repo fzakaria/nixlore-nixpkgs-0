@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlottie: 0-unstable-2026-09-11 -> 1.0.6
-Date: Fri, 30 Oct 2026 05:46:12 +0000
-Message-ID: <566890.closed.1793339172@nixpkgs.nixlore.dev>
-In-Reply-To: <566890@nixpkgs.nixlore.dev>
-References: <566890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygit2: 1.20.0 -> 1.20.1
+Date: Fri, 30 Oct 2026 05:46:25 +0000
+Message-ID: <567004.c6515952467@nixpkgs.nixlore.dev>
+In-Reply-To: <567004@nixpkgs.nixlore.dev>
+References: <567004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567004#issuecomment-6515952467
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#572465
