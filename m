@@ -1,47 +1,38 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyperledger-fabric: 2.5.13 -> 3.1.5
-Date: Fri, 30 Oct 2026 18:58:07 +0000
-Message-ID: <581081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyperledger-fabric: 2.5.13 -> 3.1.5
+Date: Fri, 30 Oct 2026 18:58:08 +0000
+Message-ID: <581081.patch.00b2784008a3@nixpkgs.nixlore.dev>
+In-Reply-To: <581081@nixpkgs.nixlore.dev>
+References: <581081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581081/commits/00b2784008a36cefdb372b57febec626aa0d7668
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581081
-base-commit: a068ca484543cebb52eb31722420c98ac0170510
+ pkgs/by-name/hy/hyperledger-fabric/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyperledger-fabric/package.nix b/pkgs/by-name/hy/hyperledger-fabric/package.nix
+index 53eff41a9d80..aa2c0f84a253 100644
+--- a/pkgs/by-name/hy/hyperledger-fabric/package.nix
++++ b/pkgs/by-name/hy/hyperledger-fabric/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hyperledger-fabric";
+-  version = "2.5.13";
++  version = "3.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hyperledger";
+     repo = "fabric";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HLDafeDe7eXuVZ8JqGYIr5Y5YicsR3PaDX/UeSqg8Vw=";
++    hash = "sha256-UKkGt+FzEgTitCHeaRRigc33oe9qe9zoQNt9QZQEA88=";
+   };
+ 
+   vendorHash = null;
