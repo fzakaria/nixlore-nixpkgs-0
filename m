@@ -1,39 +1,51 @@
-From: "samir" <samirbgno@gmail.com>
+From: "marcinrogacki" <marcinrogacki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvbi: 0.2.45 -> 0.2.46
-Date: Fri, 30 Oct 2026 14:33:33 +0000
-Message-ID: <580997.patch.ffc996d9e1fb@nixpkgs.nixlore.dev>
-In-Reply-To: <580997@nixpkgs.nixlore.dev>
-References: <580997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yaml-schema-lint: init at 2.1.0
+Date: Fri, 30 Oct 2026 14:34:43 +0000
+Message-ID: <580998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580997/commits/ffc996d9e1fb765e0e3d24936418b126f0249829
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580998
+X-GitHub-Login: marcinrogacki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zapping-vbi/zvbi/blob/v0.2.46/ChangeLog
----
- pkgs/by-name/zv/zvbi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A CLI wrapper around well known yaml-language-server. Language server does not provide CLI making impossible to use same engine during development and CI pipelines. Tool is having around 100-200 weekly downloads from npm.
 
-diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index ea33b1e12e8e..a41a77d2faa2 100644
---- a/pkgs/by-name/zv/zvbi/package.nix
-+++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zvbi";
--  version = "0.2.45";
-+  version = "0.2.46";
- 
-   src = fetchFromGitHub {
-     owner = "zapping-vbi";
-     repo = "zvbi";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Nkg/Y7tHYAEi3ndbiJwwutVrGCOIE5RUCNQW3j12BkM=";
-+    hash = "sha256-7x14IzU5qSY4Tu1LQtqnlbUjbIyMnI8zOtMYRc3m5d8=";
-   };
- 
-   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+Upstream source: https://github.com/X-Guardian/yaml-schema-lint
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580998
+base-commit: 243dd8d7ed5a61bb43fdc529d5ae568776935320
