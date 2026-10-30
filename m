@@ -1,19 +1,15 @@
-From: "hugosena-totvs" <hugosena-totvs@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] _3code: init at 0.8.4
-Date: Wed, 28 Oct 2026 12:27:45 +0000
-Message-ID: <544676.c6468967692@nixpkgs.nixlore.dev>
-In-Reply-To: <544676@nixpkgs.nixlore.dev>
-References: <544676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.leanclient: 0.12.0 -> 0.13.0
+Date: Fri, 30 Oct 2026 05:26:11 +0000
+Message-ID: <544816.c6515700254@nixpkgs.nixlore.dev>
+In-Reply-To: <544816@nixpkgs.nixlore.dev>
+References: <544816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544676#issuecomment-6468967692
-X-GitHub-Login: hugosena-totvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544816#issuecomment-6515700254
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the Review! I've been somewhat busy recently, sorry.
-> 
-> I'll update the package to the newest version while at it
-
-Thanks for your contribution
+#561984
