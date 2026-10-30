@@ -1,49 +1,40 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Various: postmarketos -> nura
-Date: Fri, 30 Oct 2026 10:27:48 +0000
-Message-ID: <580913@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] 81voltd: postmarketos -> nura
+Date: Fri, 30 Oct 2026 10:27:49 +0000
+Message-ID: <580913.patch.d0f7e969ffe8@nixpkgs.nixlore.dev>
+In-Reply-To: <580913@nixpkgs.nixlore.dev>
+References: <580913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580913/commits/d0f7e969ffe8223449f46911b7e385a6d7718dbf
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project has been renamed and their GitLab has moved to a new domain
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580913
-base-commit: 616c789039358516dca6ff91af79d9f7d7eb275f
+ pkgs/by-name/_8/_81voltd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/_8/_81voltd/package.nix b/pkgs/by-name/_8/_81voltd/package.nix
+index aa8e50a2628e..cd33feb567a2 100644
+--- a/pkgs/by-name/_8/_81voltd/package.nix
++++ b/pkgs/by-name/_8/_81voltd/package.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   src = fetchFromGitLab {
+-    domain = "gitlab.postmarketos.org";
++    domain = "gitlab.nura.eco";
+     owner = "modem";
+     repo = "81voltd";
+     tag = "v${finalAttrs.version}";
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Server-side implementation of the QMI IMS Data service";
+-    homepage = "https://gitlab.postmarketos.org/modem/81voltd";
++    homepage = "https://gitlab.nura.eco/modem/81voltd";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ matthewcroughan ];
+     mainProgram = "81voltd";
