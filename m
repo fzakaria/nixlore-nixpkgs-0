@@ -1,17 +1,41 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: make bundled pip prefer the system CA bundle
-Date: Thu, 29 Oct 2026 23:35:31 +0000
-Message-ID: <576524.c6511053214@nixpkgs.nixlore.dev>
-In-Reply-To: <576524@nixpkgs.nixlore.dev>
-References: <576524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coderabbit-cli: init at 0.9.6
+Date: Fri, 30 Oct 2026 01:13:19 +0000
+Message-ID: <576538.c6512466862@nixpkgs.nixlore.dev>
+In-Reply-To: <576538@nixpkgs.nixlore.dev>
+References: <576538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576524#issuecomment-6511053214
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576538#issuecomment-6512466862
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apply https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/certifi/env.patch to the vendored certifi instead. We don't want to maintain the same patch in multiple places.
+just for fun i let coderabbit review this and it found two things:
+```
+  minor [Functional Correctness]
+  → pkgs/by-name/co/coderabbit-cli/update.sh:13
 
-#580722 uses it.
+  Validate every checksum before editing package.nix.
+
+  If SHA256SUMS lacks one expected entry, the exact awk lookup returns
+  an empty hash and the update stops after Line 13 has changed the version.
+  Earlier loop iterations can also leave new hashes beside old ones. Collect
+  and validate all four hashes first. Apply the version and hash edits only
+  after validation succeeds.
+
+  Also applies to: 16-16
+
+
+────────────────────────────────────────────────────────────────────────
+  minor [Functional Correctness]
+  → pkgs/by-name/co/coderabbit-cli/package.nix:66
+
+  Install the documented cr command.
+
+  The package installs only coderabbit, but CodeRabbit documents cr as
+  its short command. A user who runs a documented command such as `cr
+  review gets “command not found.” Add a cr` symlink beside the installed
+  binary. (docs.coderabbit.ai)
+```
