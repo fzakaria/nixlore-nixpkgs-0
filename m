@@ -1,46 +1,16 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.7 -> 2.5.8
-Date: Fri, 30 Oct 2026 19:26:20 +0000
-Message-ID: <581096.patch.5863f4add15e@nixpkgs.nixlore.dev>
-In-Reply-To: <581096@nixpkgs.nixlore.dev>
-References: <581096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.7 -> 2.5.8
+Date: Fri, 30 Oct 2026 19:26:23 +0000
+Message-ID: <581084.c6531702721@nixpkgs.nixlore.dev>
+In-Reply-To: <581084@nixpkgs.nixlore.dev>
+References: <581084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581096/commits/5863f4add15e86e6c0d9d9b3782980ed2991d226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581084#issuecomment-6531702721
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/louislam/uptime-kuma/compare/2.5.7...2.5.8
-
-Changelog: https://github.com/louislam/uptime-kuma/releases/tag/2.5.8
-(cherry picked from commit f52ff4fcb6914e75af5214910cb10e118772fb68)
----
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index c2afd75f92ce..10fae7bf9290 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.7";
-+  version = "2.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-OY8lYz7VWY7ojN3a7vnj31c7G5+4cIJCwx2BPhImwaM=";
-+    hash = "sha256-9Sq35o1ecsNR28ooZb2m2phFT5CXe930FK6JLb4eMkc=";
-   };
- 
--  npmDepsHash = "sha256-091cmEjC4ijREEO7S42ANWCbdFBNBJdLx6EyzTlWUNo=";
-+  npmDepsHash = "sha256-aF5HXuPyIn1HZ7gWiJV1ABfJNkTnNqfE5rdG5Dccq/o=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+Successfully created backport PR for `release-26.05`:
+- #581096
