@@ -1,37 +1,30 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/reframe: fix eval error in option definition
-Date: Fri, 30 Oct 2026 01:10:55 +0000
-Message-ID: <580760.patch.bfe58ebbac58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/reframe: enable upstream units with asDropin override
+Date: Fri, 30 Oct 2026 01:10:56 +0000
+Message-ID: <580760.patch.2b7a2c166491@nixpkgs.nixlore.dev>
 In-Reply-To: <580760@nixpkgs.nixlore.dev>
 References: <580760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580760/commits/bfe58ebbac580599416126857394cdd9d5d6a9dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580760/commits/2b7a2c1664910ccdfabba69a02506858fb625364
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/reframe.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/reframe.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/reframe.nix b/nixos/modules/services/networking/reframe.nix
-index 7bd9ff892a40..6e92cadfd29a 100644
+index 6e92cadfd29a..cdd394dfd88b 100644
 --- a/nixos/modules/services/networking/reframe.nix
 +++ b/nixos/modules/services/networking/reframe.nix
-@@ -13,9 +13,11 @@ in
-     enable = lib.mkEnableOption "DRM/KMS based remote desktop for Linux that supports Wayland/NVIDIA/headless/login…";
-     package = lib.mkPackageOption pkgs "reframe" { };
-     configs = lib.mkOption {
--      type = lib.types.submodule {
--        freeformType = settingsFormat.type;
--      };
-+      type = lib.types.attrsOf (
-+        lib.types.submodule {
-+          freeformType = settingsFormat.type;
-+        }
-+      );
-       default = { };
- 
-       description = "Configurations for ReFrame";
+@@ -74,6 +74,7 @@ in
+     systemd.services = lib.mapAttrs' (
+       name: _:
+       lib.nameValuePair "reframe-server@${name}" {
++        overrideStrategy = "asDropin";
+         wantedBy = [ "multi-user.target" ];
+       }
+     ) cfg.configs;
