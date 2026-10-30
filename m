@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "0atman" <0atman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] electron_45: init at 45.2.1
-Date: Fri, 30 Oct 2026 07:08:31 +0000
-Message-ID: <578912.c6517079180@nixpkgs.nixlore.dev>
-In-Reply-To: <578912@nixpkgs.nixlore.dev>
-References: <578912@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Window is empty
+Date: Fri, 30 Oct 2026 08:58:47 +0000
+Message-ID: <578970.c6518976369@nixpkgs.nixlore.dev>
+In-Reply-To: <578970@nixpkgs.nixlore.dev>
+References: <578970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578912#issuecomment-6517079180
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578970#issuecomment-6518976369
+X-GitHub-Login: 0atman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I plan to look into the electron-source update again this weekend and would push my commits onto your branch, if that's okay.
+> 9\. Confirmed - `rm -rf "$HOME/.config/obsidian/"{Cache,Code\ Cache,GPUCache}` is a fix.
 
-I appreciate it.
+Thanks @harvii & @l0b0 , this brought my Obsidian back to life! 🎉
