@@ -1,19 +1,15 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix update script for multiviewer-for-f1 enable GPU acceleration and update to v2.16.1
-Date: Fri, 30 Oct 2026 15:13:24 +0000
-Message-ID: <579987.r5714377722@nixpkgs.nixlore.dev>
-In-Reply-To: <579987@nixpkgs.nixlore.dev>
-References: <579987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: fix unittest progress output exceeding Hydra log limit
+Date: Fri, 30 Oct 2026 15:31:11 +0000
+Message-ID: <579992.r5714620158@nixpkgs.nixlore.dev>
+In-Reply-To: <579992@nixpkgs.nixlore.dev>
+References: <579992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579987#pullrequestreview-5714377722
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579992#pullrequestreview-5714620158
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Update script and build both tested to work.
-
-Reviewed-by: babeuh <babeuh@users.noreply.github.com>
+I generally agree with your three logical commits, but just want to confirm you believe they meet https://github.com/NixOS/nixpkgs/blob/26.11-pre/CONTRIBUTING.md#commit-conventions in this case.
