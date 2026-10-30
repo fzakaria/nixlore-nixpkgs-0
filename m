@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] linux_6_6: 6.6.160 -> 6.6.161
-Date: Fri, 30 Oct 2026 13:12:45 +0000
-Message-ID: <580978.patch.734b44e828bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] linux_6_1: 6.1.190 -> 6.1.191
+Date: Fri, 30 Oct 2026 13:12:46 +0000
+Message-ID: <580978.patch.1f03ca388d26@nixpkgs.nixlore.dev>
 In-Reply-To: <580978@nixpkgs.nixlore.dev>
 References: <580978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580978/commits/734b44e828bbef54cfb4ed31ef1efc6c55f2b8c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580978/commits/1f03ca388d260e613d30c664deb4b3de1cb063d8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9456d26e00a4d912c71763d509891ec8cfbbe361)
+(cherry picked from commit 2244388725421fc3ea7c3623559e2ec5689626b6)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index cd4b15c5b469..071619022121 100644
+index 071619022121..0f77f6549f0f 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
+@@ -5,8 +5,8 @@
+         "lts": false
+     },
+     "6.1": {
+-        "version": "6.1.190",
+-        "hash": "sha256:033vvcn6bgn9ggxka9hknd03sxrr9xsg6ym8c453saj1l2n0v9ca",
++        "version": "6.1.191",
++        "hash": "sha256:0pf38nb163libbqhgh7n1nllwhg2ha9yyciqj83mdq8ks9vmpw82",
          "lts": true
      },
-     "6.6": {
--        "version": "6.6.160",
--        "hash": "sha256:09f29v25lpm4zjz7v994chbq0h0wlpfpwmjq6f09b1hqwall0k5j",
-+        "version": "6.6.161",
-+        "hash": "sha256:1iki1f24xzpk981iw9q1i4hpb8g3k2kyzjz9lnr8jjfdwmdl0d3x",
-         "lts": true
-     },
-     "6.12": {
+     "5.15": {
