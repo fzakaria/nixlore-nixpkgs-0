@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debcraft: 0.9.5 -> 1.0.0
-Date: Fri, 30 Oct 2026 10:15:47 +0000
-Message-ID: <579470.c6520292381@nixpkgs.nixlore.dev>
-In-Reply-To: <579470@nixpkgs.nixlore.dev>
-References: <579470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commons-bcel: 6.12.0 -> 6.13.0
+Date: Fri, 30 Oct 2026 10:17:09 +0000
+Message-ID: <579464.c6520316961@nixpkgs.nixlore.dev>
+In-Reply-To: <579464@nixpkgs.nixlore.dev>
+References: <579464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579470#issuecomment-6520292381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579464#issuecomment-6520316961
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 579470`
-Commit: [`22dd7d00682021031592a716304cb29091a6765e`](https://github.com/NixOS/nixpkgs/commit/22dd7d00682021031592a716304cb29091a6765e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22dd7d00682021031592a716304cb29091a6765e..pull/579470/head))
-Merge: [`7a0e96de10b570e2d29cca6f26b410ed5c6abd70`](https://github.com/NixOS/nixpkgs/commit/7a0e96de10b570e2d29cca6f26b410ed5c6abd70)
+Command: `nixpkgs-review pr 579464`
+Commit: [`aa0b302d090d6fe229c7493f3b41ebe2db6ae83e`](https://github.com/NixOS/nixpkgs/commit/aa0b302d090d6fe229c7493f3b41ebe2db6ae83e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa0b302d090d6fe229c7493f3b41ebe2db6ae83e..pull/579464/head))
+Merge: [`f5c0554a0abd1028bb076521c4a0d5e7ce903800`](https://github.com/NixOS/nixpkgs/commit/f5c0554a0abd1028bb076521c4a0d5e7ce903800)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41036651278/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41038205691/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nvdnwwvpzlkbjfl1pd5dm2sjjq2x8hcx-debcraft-1.0.0
+  /nix/store/1b65ym1x83gcssws2my5y907g0mpxzqb-commons-bcel-6.13.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lc4hiivhhhnpmp7416ljvkqcf7j23mz2-debcraft-1.0.0
+  /nix/store/ba0b4r12y675gkl3hxm2895vbkm0i3cd-commons-bcel-6.13.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/q47hj6mjcwflnrlrm1p0qw7yd98idv59-debcraft-1.0.0
+  /nix/store/5wxqxwa08cndzwi6fcy24s358h46f30r-commons-bcel-6.13.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- debcraft
+- commons-bcel
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- debcraft
+- commons-bcel
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- debcraft
+- commons-bcel
