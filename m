@@ -1,50 +1,65 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nix-manipulator: init at 0.2.0
-Date: Fri, 30 Oct 2026 19:02:44 +0000
-Message-ID: <580817.c6531211923@nixpkgs.nixlore.dev>
-In-Reply-To: <580817@nixpkgs.nixlore.dev>
-References: <580817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.fastcore: 2.2.33 -> 2.2.35
+Date: Fri, 30 Oct 2026 19:17:14 +0000
+Message-ID: <580874.c6531523379@nixpkgs.nixlore.dev>
+In-Reply-To: <580874@nixpkgs.nixlore.dev>
+References: <580874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580817#issuecomment-6531211923
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580874#issuecomment-6531523379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580817`
-Commit: [`01b6eab0570383d3204c0650b6462cc1828a0638`](https://github.com/NixOS/nixpkgs/commit/01b6eab0570383d3204c0650b6462cc1828a0638) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01b6eab0570383d3204c0650b6462cc1828a0638..pull/580817/head))
-Merge: [`64ef4df7542abc1285f0467b51e3de51fab73449`](https://github.com/NixOS/nixpkgs/commit/64ef4df7542abc1285f0467b51e3de51fab73449)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41108293811/attempts/2
+Command: `nixpkgs-review pr 580874`
+Commit: `0737bdfe61cc9b07f952d8287ed9c0494158730f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  ✅ 39 packages built:
 
-- nix-manipulator
-- python313Packages.nix-manipulator
-- python314Packages.nix-manipulator
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nix-manipulator
-- python313Packages.nix-manipulator
-- python314Packages.nix-manipulator
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- nix-manipulator
-- python313Packages.nix-manipulator
-- python314Packages.nix-manipulator
+- python313Packages.fastcore
+- python313Packages.fastgit
+- python313Packages.apswutils
+- python313Packages.fastlite
+- python313Packages.execnb
+- python313Packages.fasttransform
+- python314Packages.apswutils
+- ghdorker
+- python314Packages.execnb
+- python313Packages.fasttransport
+- python313Packages.fastspec
+- python313Packages.ghapi
+- python314Packages.fastcore
+- python314Packages.fastdownload
+- python313Packages.python-fasthtml
+- python314Packages.fastlite
+- python313Packages.fastprogress
+- python313Packages.fastdownload
+- python314Packages.fasttransform
+- python314Packages.fastprogress
+- python314Packages.ghapi
+- python314Packages.fasttransport
+- python314Packages.python-fasthtml
+- python314Packages.fastspec
+- python313Packages.fastapi-pagination
+- python314Packages.fastapi-pagination
+- python314Packages.fastgit
+- python314Packages.fastapi-sso
+- python314Packages.nbdev
+- python313Packages.nbdev
+- python313Packages.fastapi-sso
+- python314Packages.fastai
+- romm
+- litellm
+- python313Packages.fastai
+- python313Packages.codecarbon
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
