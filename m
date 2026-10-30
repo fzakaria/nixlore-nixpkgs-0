@@ -1,58 +1,47 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] jellyfin-mpv-shim: 3.1.0 -> 3.3.0, python3Packages.python-mpv-jsonipc: 1.4.0 -> 1.5.0
-Date: Fri, 30 Oct 2026 15:49:58 +0000
-Message-ID: <581026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] jellyfin-mpv-shim, python3Packages.python-mpv-jsonipc: add connor-grady as maintainer
+Date: Fri, 30 Oct 2026 15:49:59 +0000
+Message-ID: <581026.patch.8119f6121730@nixpkgs.nixlore.dev>
+In-Reply-To: <581026@nixpkgs.nixlore.dev>
+References: <581026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581026/commits/8119f6121730d81df63257fd66d7e3d983d17bcc
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/jellyfin/jellyfin-mpv-shim/compare/v3.1.0...v3.3.0)
-
-Closes #580247. Supersedes #578615 and enables `python-mpv-jsonipc`'s tests.
-
-Also:
-- adds me as maintainer of both
-- drops the extraneous `certifi` pin
-- installs upstream's desktop entry, metainfo, and icons
-- puts `mpv` on `PATH` for the external mpv backend
-- fixes licenses
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581026
-base-commit: 708c714e108f71cfa1415427387844b51aa50d6e
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix                | 5 ++++-
+ .../python-modules/python-mpv-jsonipc/default.nix            | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+index f466652c34d1..b33c7084c676 100644
+--- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
++++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+@@ -116,7 +116,10 @@ python3Packages.buildPythonApplication rec {
+       # Static Grain
+       unlicense
+     ];
+-    maintainers = with lib.maintainers; [ jojosch ];
++    maintainers = with lib.maintainers; [
++      connor-grady
++      jojosch
++    ];
+     mainProgram = "jellyfin-mpv-shim";
+     platforms = lib.platforms.linux;
+   };
+diff --git a/pkgs/development/python-modules/python-mpv-jsonipc/default.nix b/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
+index 735eb655469a..50ab98a643a2 100644
+--- a/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
++++ b/pkgs/development/python-modules/python-mpv-jsonipc/default.nix
+@@ -28,6 +28,6 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/iwalton3/python-mpv-jsonipc";
+     description = "Python API to MPV using JSON IPC";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ connor-grady ];
+   };
+ })
