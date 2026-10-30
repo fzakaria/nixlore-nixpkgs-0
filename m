@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cimg: 3.7.6 -> 4.0.8
-Date: Sun, 25 Oct 2026 14:07:26 +0000
-Message-ID: <538292.c6398653945@nixpkgs.nixlore.dev>
-In-Reply-To: <538292@nixpkgs.nixlore.dev>
-References: <538292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataclass-wizard: 0.39.1 -> 1.0.0
+Date: Fri, 30 Oct 2026 23:02:16 +0000
+Message-ID: <538110.c6535329084@nixpkgs.nixlore.dev>
+In-Reply-To: <538110@nixpkgs.nixlore.dev>
+References: <538110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538292#issuecomment-6398653945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538110#issuecomment-6535329084
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 538292`
-Commit: [`4ae22f2414fa7f1cdee66f2846eaf173723893f0`](https://github.com/NixOS/nixpkgs/commit/4ae22f2414fa7f1cdee66f2846eaf173723893f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ae22f2414fa7f1cdee66f2846eaf173723893f0..pull/538292/head))
-Merge: [`e802972c7a555840a71af59fe74ea57f8ac984d9`](https://github.com/NixOS/nixpkgs/commit/e802972c7a555840a71af59fe74ea57f8ac984d9)
+Command: `nixpkgs-review pr 538110 --eval local`
+Commit: [`c79b92db542b3ffe45887175882910ca38b7026f`](https://github.com/NixOS/nixpkgs/commit/c79b92db542b3ffe45887175882910ca38b7026f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c79b92db542b3ffe45887175882910ca38b7026f..pull/538110/head))
+Merge: [`b7cdf40ce59e5af516be1eb3975f79f47b0ac799`](https://github.com/NixOS/nixpkgs/commit/b7cdf40ce59e5af516be1eb3975f79f47b0ac799)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40187785747/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41139301116/attempts/1
 
 Download packages from cache:
 
@@ -32,13 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kkjd7lv9dxm4bijzq748ad3q3s3pjykc-imgcat-2.6.0 \
-  /nix/store/589jag3kq72x1a2xqaklm0b06kx20yn9-openroad-26Q2 \
-  /nix/store/2jjgrgplhpq5nny9pgidc1c1asf9h764-linuxdeploy-plugin-qt-0-unstable-2026-03-07 \
-  /nix/store/0rwlldnfxid7fzxaj57pfqxrnxvmyfb0-pHash-0.9.6 \
-  /nix/store/wr1p7j3skfn7p0wj1fwjqwrlmxig9v8n-linuxdeploy-0-unstable-2026-04-12 \
-  /nix/store/y4h285jv7nwhvmv58j29wa9nkdhwdlnd-cimg-4.0.6-doc \
-  /nix/store/xqr7jqzlz2661hdpqsaz11afbkzdkqj5-cimg-4.0.6
+  /nix/store/4cmk420ym8py67nv2fqmn87c28cka5yn-python3.14-presenterm-export-0.2.7-dist \
+  /nix/store/dy3skdnhi6fyyh2wschc4d48a282yxwc-python3.13-presenterm-export-0.2.7 \
+  /nix/store/zynk8mqjh9hjygnnsiyd5wrc2y3zlbdx-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/9ky7n9s6n9lw7d2k6klf9pkwm4lagyy5-python3.13-presenterm-export-0.2.7-dist \
+  /nix/store/jp4x307h7yhsj57q1dqc8qk1fyk94qcj-python3.13-dataclass-wizard-1.0.0-dist \
+  /nix/store/qz73wfjyg5lm7hidrg2d8mf5dj6vv1mr-python3.13-dataclass-wizard-1.0.0 \
+  /nix/store/9kgcrg28v2ncz96160igljh64il06pwb-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/yd24i4nyh9bp0nsxcs343s62k1nxn388-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/jm61bp7xcfcl1nchag1di8xiqr9da72h-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/s6wybfscipwwnczjl406i4ijvrmyq78c-python3.14-presenterm-export-0.2.7
 ```
 - `aarch64-linux`
 ```shell
@@ -48,13 +51,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wk4kb0gxavssbg86byi66vzm1148wa8k-openroad-26Q2 \
-  /nix/store/fpgpfiz01xw2ka7bilvjzl93wj2kbdfr-imgcat-2.6.0 \
-  /nix/store/iliibf7d6ydnjd8ir0s6b3659nx67swb-pHash-0.9.6 \
-  /nix/store/s9i7akki2ia7hqd4r6c7zsmfi5402pl0-linuxdeploy-plugin-qt-0-unstable-2026-03-07 \
-  /nix/store/6jpy1612f142n5vyq0vjy3rp19pdqgmy-cimg-4.0.6 \
-  /nix/store/j8am7k1ia940zz1d9k6bgzznmivx9nja-cimg-4.0.6-doc \
-  /nix/store/80cl7k12zv1zzzgi80zbgyhgf9h8nfbx-linuxdeploy-0-unstable-2026-04-12
+  /nix/store/42yfajzwyjlsxdbx6a7m2ras7fg7aicb-python3.13-presenterm-export-0.2.7 \
+  /nix/store/l4xhb2xidg299iw25zcf1qsfaqh3bmqd-python3.14-presenterm-export-0.2.7 \
+  /nix/store/6z5jbgqc3vzw2wfq0c1mi33b7gbhb3nk-python3.13-presenterm-export-0.2.7-dist \
+  /nix/store/wjqmp70f27551krjbd8kjk0l3ql6v4j9-python3.13-dataclass-wizard-1.0.0-dist \
+  /nix/store/19h8ijxzm1d1n5kxih0irk5a8q7sy2sp-python3.13-dataclass-wizard-1.0.0 \
+  /nix/store/0v4jy1rc5z6pq7azs2zy0djn5j9cf5yk-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/n5imjwnpvqmxnpm7x4308nn5irf1cayx-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/b3r88285jx3bgwrz35x2ki63h3gy3svm-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/5zv9pbsh48jbzfijrwfqdkwap6ww2iz6-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/4a4qgrpjbjfk1bffmymyghkqgp24jrl0-python3.14-presenterm-export-0.2.7-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -64,70 +70,72 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/gi4n26n64mmyyklx3d8g4nxswq6z5cpy-cimg-4.0.6-doc \
-  /nix/store/b1373cxj78hqqdmg9n91n3g7mb33ix4v-imgcat-2.6.0 \
-  /nix/store/v0m0sbk0clp59s683il966jszpjwdlnf-cimg-4.0.6
+  /nix/store/balxgikfajkbgwig4zyx2pr6nhy8rs5h-python3.13-dataclass-wizard-1.0.0-dist \
+  /nix/store/wnm6cmvqrk5dgh0z8n6b9wjhdpcxl6ab-python3.13-presenterm-export-0.2.7 \
+  /nix/store/4anjm15yczjv2s34fwsg6pgf1n00j7d1-python3.13-presenterm-export-0.2.7-dist \
+  /nix/store/y8j8a1h2mbisxb3jjcrmqc3nnh0c6aiq-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/99mhd8s9f9zi1n5w9idvw08m7nqypfz0-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/rabh7s4zj0bpaq4692mkmph0lgwjyi0m-python3.14-presenterm-export-0.2.7 \
+  /nix/store/4k3rg3w9g0wj8ymzx7bry22zfb2xarfm-python3.14-dataclass-wizard-1.0.0-dist \
+  /nix/store/g42yx1gnvp9jgy420cpjgzxx2c787361-python3.14-dataclass-wizard-1.0.0 \
+  /nix/store/v1ffazzwd56hgr264463p71h8vknqp62-python3.14-presenterm-export-0.2.7-dist \
+  /nix/store/pnr0igzrqb00cs4jaar4h6cp6qxgmb1r-python3.13-dataclass-wizard-1.0.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 9 packages failed to build:
+  :x: 6 packages failed to build:
 
-- ansel
-- gimpPlugins.gmic
-- gmic
-- gimp-with-plugins
-- gmic-qt
-- darktable
-- photoview
-- librelane
-- photoprism
+- python313Packages.yardstick
+- python313Packages.todoist-api-python
+- python314Packages.todoist-api-python
+- python314Packages.yardstick
+- vunnel
+- tests.home-assistant-components.todoist
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 5 packages built:
 
-- cimg
-- imgcat
-- linuxdeploy
-- linuxdeploy-plugin-qt
-- openroad
-- phash
+- dataclass-wizard
+- python313Packages.dataclass-wizard
+- python314Packages.dataclass-wizard
+- python314Packages.presenterm-export
+- python313Packages.presenterm-export
 
 ---
 ### `aarch64-linux`
 
-  :x: 9 packages failed to build:
+  :x: 6 packages failed to build:
 
-- ansel
-- gimp-with-plugins
-- gmic
-- gmic-qt
-- gimpPlugins.gmic
-- darktable
-- photoview
-- librelane
-- photoprism
+- python313Packages.todoist-api-python
+- python313Packages.yardstick
+- python314Packages.todoist-api-python
+- python314Packages.yardstick
+- vunnel
+- tests.home-assistant-components.todoist
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 5 packages built:
 
-- cimg
-- imgcat
-- linuxdeploy
-- linuxdeploy-plugin-qt
-- openroad
-- phash
+- dataclass-wizard
+- python313Packages.dataclass-wizard
+- python314Packages.dataclass-wizard
+- python314Packages.presenterm-export
+- python313Packages.presenterm-export
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :x: 5 packages failed to build:
 
-- darktable
-- gmic
-- gmic-qt
-- openroad
-- phash
+- python313Packages.todoist-api-python
+- python313Packages.yardstick
+- python314Packages.todoist-api-python
+- python314Packages.yardstick
+- vunnel
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 5 packages built:
 
-- cimg
-- imgcat
+- dataclass-wizard
+- python313Packages.dataclass-wizard
+- python313Packages.presenterm-export
+- python314Packages.dataclass-wizard
+- python314Packages.presenterm-export
