@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.tuya_local: 2026.9.2-rel -> 2026.10.0
-Date: Fri, 30 Oct 2026 05:52:28 +0000
-Message-ID: <578145.closed.1793339548@nixpkgs.nixlore.dev>
-In-Reply-To: <578145@nixpkgs.nixlore.dev>
-References: <578145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arity: 0.24.0 -> 0.26.0
+Date: Fri, 30 Oct 2026 08:49:29 +0000
+Message-ID: <578410.c6518826745@nixpkgs.nixlore.dev>
+In-Reply-To: <578410@nixpkgs.nixlore.dev>
+References: <578410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578145
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578410#issuecomment-6518826745
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
