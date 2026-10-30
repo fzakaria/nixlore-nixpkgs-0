@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeema: 1.14.1 -> 1.14.2
-Date: Fri, 30 Oct 2026 05:09:47 +0000
-Message-ID: <580791.c6515492516@nixpkgs.nixlore.dev>
-In-Reply-To: <580791@nixpkgs.nixlore.dev>
-References: <580791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffyml: 1.8.2 -> 1.8.3
+Date: Fri, 30 Oct 2026 05:10:00 +0000
+Message-ID: <580789.c6515495268@nixpkgs.nixlore.dev>
+In-Reply-To: <580789@nixpkgs.nixlore.dev>
+References: <580789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580791#issuecomment-6515492516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580789#issuecomment-6515495268
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580791`
-Commit: [`c6bcfbe5e82966dd0e6e62bba1df150a4c5e23fa`](https://github.com/NixOS/nixpkgs/commit/c6bcfbe5e82966dd0e6e62bba1df150a4c5e23fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6bcfbe5e82966dd0e6e62bba1df150a4c5e23fa..pull/580791/head))
-Merge: [`876b1b519a7d1fd05b6ea541eec92290081524e6`](https://github.com/NixOS/nixpkgs/commit/876b1b519a7d1fd05b6ea541eec92290081524e6)
+Command: `nixpkgs-review pr 580789`
+Commit: [`4c1b90e19b8a59ced56ad224348c22d88b3b164b`](https://github.com/NixOS/nixpkgs/commit/4c1b90e19b8a59ced56ad224348c22d88b3b164b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1b90e19b8a59ced56ad224348c22d88b3b164b..pull/580789/head))
+Merge: [`e1341fe246d675ae02f1281e975254cde551c044`](https://github.com/NixOS/nixpkgs/commit/e1341fe246d675ae02f1281e975254cde551c044)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41006404984/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41006465669/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/46y82s5qfpg95s7mh56zayfjfvy7f7cd-skeema-1.14.2
+  /nix/store/kzgc1mppy1052rw9y3s0bzpmx3f3pavh-diffyml-1.8.3
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zfmdn3w04xj1j5rj6syqv47j6yxy38rk-skeema-1.14.2
+  /nix/store/3bwiv2lkllk2s4hqcxhyf4nws4zcx4bk-diffyml-1.8.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/gmi67w8rizx02zw49pa7a1263p65x2ax-skeema-1.14.2
+  /nix/store/zkjfhz3i1k585897fs5fncxggrlmk69w-diffyml-1.8.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- skeema
+- diffyml
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- skeema
+- diffyml
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- skeema
+- diffyml
