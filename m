@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rosscarter154" <rosscarter154@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: use system zstd
-Date: Fri, 30 Oct 2026 01:22:17 +0000
-Message-ID: <580745.c6512589540@nixpkgs.nixlore.dev>
-In-Reply-To: <580745@nixpkgs.nixlore.dev>
-References: <580745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix cross compilation
+Date: Fri, 30 Oct 2026 01:25:12 +0000
+Message-ID: <580747.c6512628807@nixpkgs.nixlore.dev>
+In-Reply-To: <580747@nixpkgs.nixlore.dev>
+References: <580747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580745#issuecomment-6512589540
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580747#issuecomment-6512628807
+X-GitHub-Login: rosscarter154
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> buildPhase succeeds, but fails in the checkPhase:
-
-I can't reproduce that on x86 or aarch64.
+If possible please backport this to 26.05 as well
