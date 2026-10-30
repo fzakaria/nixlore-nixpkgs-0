@@ -1,54 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] whisparr_2: 2.0.0.2151 -> 2.2.0-develop.404, build from source
-Date: Fri, 30 Oct 2026 02:19:26 +0000
-Message-ID: <580770.c6513350543@nixpkgs.nixlore.dev>
-In-Reply-To: <580770@nixpkgs.nixlore.dev>
-References: <580770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus-lts: backport 7.6 security fixes
+Date: Fri, 30 Oct 2026 02:20:40 +0000
+Message-ID: <580777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580770#issuecomment-6513350543
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #580740.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 580770 --tests -a nixosTests.whisparr_3`
-Commit: [`0c0a891e128e0966baf6fa69281a285bc974e995`](https://github.com/NixOS/nixpkgs/commit/0c0a891e128e0966baf6fa69281a285bc974e995) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c0a891e128e0966baf6fa69281a285bc974e995..pull/580770/head))
-Merge: [`8a81cb2c4bd16ef06d91472c52c6dfaedb894fc1`](https://github.com/NixOS/nixpkgs/commit/8a81cb2c4bd16ef06d91472c52c6dfaedb894fc1)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/40989932787/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 tests built:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- nixosTests.whisparr_3
-:white_check_mark: 1 package built:
-
-- whisparr (whisparr_2)
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- whisparr (whisparr_2)
-:grey_question: 2 packages not supported on this runner:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- nixosTests.whisparr_3
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- whisparr (whisparr_2)
-:grey_question: 2 packages not supported on this runner:
-
-- nixosTests.whisparr_3
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
+GitHub: https://github.com/NixOS/nixpkgs/pull/580777
+base-commit: d6a5a6b8c69e9849c5ae5156113f80bd05f29dd0
