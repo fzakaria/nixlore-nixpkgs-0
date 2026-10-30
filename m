@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.23 -> 0.6.25
-Date: Fri, 30 Oct 2026 00:07:08 +0000
-Message-ID: <580726.c6511526839@nixpkgs.nixlore.dev>
-In-Reply-To: <580726@nixpkgs.nixlore.dev>
-References: <580726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: fix forced system dependencies
+Date: Fri, 30 Oct 2026 00:22:59 +0000
+Message-ID: <580676.rc4419265297@nixpkgs.nixlore.dev>
+In-Reply-To: <580676.rc4419064755@nixpkgs.nixlore.dev>
+References: <580676@nixpkgs.nixlore.dev> <580676.rc4419064755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580726#issuecomment-6511526839
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580676#discussion_r4419265297
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580726`
-Commit: `fb454c0f7ab927ab96f2c795589b393e576282ab`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.boschshcpy
-- python314Packages.boschshcpy
-- tests.home-assistant-components.bosch_shc
+Yeah I'm going to rebuild on top of staging-next to make sure once the current thing I'm building on staging-next is finished.
