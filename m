@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weblate-schemas: 2026.4 -> 2026.6
-Date: Fri, 30 Oct 2026 05:16:52 +0000
-Message-ID: <518559.closed.1793337412@nixpkgs.nixlore.dev>
-In-Reply-To: <518559@nixpkgs.nixlore.dev>
-References: <518559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typepy: 1.3.4 -> 2.0.0
+Date: Fri, 30 Oct 2026 05:17:04 +0000
+Message-ID: <518591.c6515584455@nixpkgs.nixlore.dev>
+In-Reply-To: <518591@nixpkgs.nixlore.dev>
+References: <518591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518591#issuecomment-6515584455
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#554025
