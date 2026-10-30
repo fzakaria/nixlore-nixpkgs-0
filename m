@@ -1,37 +1,49 @@
-From: "Diamo" <github.gangly602@slmails.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] i swear im a good programmer
-Date: Fri, 30 Oct 2026 23:37:29 +0000
-Message-ID: <581190.patch.298d319519c5@nixpkgs.nixlore.dev>
-In-Reply-To: <581190@nixpkgs.nixlore.dev>
-References: <581190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linear: 1.31.1 -> 1.32.8
+Date: Fri, 30 Oct 2026 23:44:08 +0000
+Message-ID: <581191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581190/commits/298d319519c58d4190c7af9aa10d382517e5277c
-X-GitHub-Login: diamo-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581191
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/nautilus-open-any-terminal.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/programs/nautilus-open-any-terminal.nix b/nixos/modules/programs/nautilus-open-any-terminal.nix
-index 2ef0e346b9ff..44cc05cf1b49 100644
---- a/nixos/modules/programs/nautilus-open-any-terminal.nix
-+++ b/nixos/modules/programs/nautilus-open-any-terminal.nix
-@@ -42,12 +42,12 @@ in
-       "/share/nautilus-python/extensions"
-     ];
- 
--    programs.dconf = lib.optionalAttrs (cfg.terminal != null or cfg.useGenericTerminalName) {
-+    programs.dconf = lib.optionalAttrs (cfg.terminal != null || cfg.useGenericTerminalName) {
-       enable = true;
-       profiles.user.databases = [
-         {
-           settings."com/github/stunkymonkey/nautilus-open-any-terminal" = (lib.optionalAttrs (cfg.terminal != null) {
--              terminal = cfg.terminal
-+              terminal = cfg.terminal;
-             })
-             // {
-               use-generic-terminal-name = cfg.useGenericTerminalName;
+Just ran the update script.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581191
+base-commit: 0902813ddfb7cc6c557221ac5b25c994e73cff9d
