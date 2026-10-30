@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkl: 0.32.1 -> 0.32.2
-Date: Fri, 30 Oct 2026 09:44:27 +0000
-Message-ID: <580898.patch.5d8aab8081aa@nixpkgs.nixlore.dev>
-In-Reply-To: <580898@nixpkgs.nixlore.dev>
-References: <580898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teamtype: 0.9.2 -> 0.9.3
+Date: Fri, 30 Oct 2026 09:45:47 +0000
+Message-ID: <580840.c6519774850@nixpkgs.nixlore.dev>
+In-Reply-To: <580840@nixpkgs.nixlore.dev>
+References: <580840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580898/commits/5d8aab8081aa16d011881d2108c0fb9f43c8b53b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580840#issuecomment-6519774850
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pk/pkl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-index d0535a48c8e9..66385ae97bcb 100644
---- a/pkgs/by-name/pk/pkl/package.nix
-+++ b/pkgs/by-name/pk/pkl/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pkl";
--  version = "0.32.1";
-+  version = "0.32.2";
- 
-   src = fetchFromGitHub {
-     owner = "apple";
-     repo = "pkl";
-     tag = finalAttrs.version;
--    hash = "sha256-jO18ugPyHv7NsaZyJYHFusoYRqR6SJm2JgPvVZkF/Nw=";
-+    hash = "sha256-7z2vFfFaZD2APcijl9AWepD4YmJ/YKyDJ6T0KTbPbAk=";
-     leaveDotGit = true;
-     postFetch = ''
-       pushd $out
+@NixOS/nixpkgs-merge-bot merge
