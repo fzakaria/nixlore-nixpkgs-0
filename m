@@ -1,37 +1,47 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant-custom-lovelace-modules.navbar-card: enable strictDeps
-Date: Fri, 30 Oct 2026 21:15:19 +0000
-Message-ID: <581139.patch.232ca064a117@nixpkgs.nixlore.dev>
-In-Reply-To: <581139@nixpkgs.nixlore.dev>
-References: <581139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update moni's entry
+Date: Fri, 30 Oct 2026 21:20:51 +0000
+Message-ID: <581140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581139/commits/232ca064a117265d27f0d1f9220d7b397d1228ce
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581140
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/navbar-card/package.nix           | 4 ++++
- 1 file changed, 4 insertions(+)
+## Things done
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
-index 3cc52ae5db3c..7e428c9e7873 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
-@@ -19,10 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-v9qXY/oRZ5CZjUcPH31jznQQtS/A6RjkMCTv0eTH1uQ=";
-   };
- 
-+  strictDeps = true;
-+
-   node_modules = stdenv.mkDerivation {
-     pname = "${finalAttrs.pname}-node_modules";
-     inherit (finalAttrs) version src;
- 
-+    strictDeps = true;
-+
-     nativeBuildInputs = [
-       bun
-       writableTmpDirAsHomeHook
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581140
+base-commit: 3734c368e63f288c9a6da30da1a8e98b538a8ec6
