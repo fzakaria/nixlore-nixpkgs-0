@@ -1,36 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.lomiri-gallery-app: 3.1.1 -> 3.2.1
-Date: Fri, 30 Oct 2026 22:20:03 +0000
-Message-ID: <579357.c6534709684@nixpkgs.nixlore.dev>
-In-Reply-To: <579357@nixpkgs.nixlore.dev>
-References: <579357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.14.1 -> 0.14.2
+Date: Fri, 30 Oct 2026 22:32:12 +0000
+Message-ID: <579246.merged.1793399532@nixpkgs.nixlore.dev>
+In-Reply-To: <579246@nixpkgs.nixlore.dev>
+References: <579246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579357#issuecomment-6534709684
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579246
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 579357 --tests`
-Commit: `e953af2dad90ece7e37ad5c24109a1941cc1d022`
-
----
-### `x86_64-linux`
-
-  ✅ 6 tests built:
-
-- lomiri.lomiri-gallery-app.tests.format-png
-- lomiri.lomiri-gallery-app.tests.format-gif
-- lomiri.lomiri-gallery-app.tests.format-bmp
-- lomiri.lomiri-gallery-app.tests.format-jpg
-- lomiri.lomiri-gallery-app.tests.format-mp4
-- lomiri.lomiri-gallery-app.tests.basic
-
-  ✅ 1 package built:
-
-- lomiri.lomiri-gallery-app
+Merged into master as 08bb7fbd562673bc64313c24583927830f775287.
