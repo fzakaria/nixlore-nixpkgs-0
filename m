@@ -1,29 +1,24 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
-Date: Fri, 30 Oct 2026 16:58:02 +0000
-Message-ID: <443520.rc4426235665@nixpkgs.nixlore.dev>
-In-Reply-To: <443520.rc2362783192@nixpkgs.nixlore.dev>
-References: <443520@nixpkgs.nixlore.dev> <443520.rc2362783192@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 18:36:29 +0000
+Message-ID: <443520.c6530658634@nixpkgs.nixlore.dev>
+In-Reply-To: <443520@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r4426235665
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#issuecomment-6530658634
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aic8800-firmware/package.nix b/pkgs/by-name/ai/aic8800-firmware/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/radxa-pkg/aic8800";
-> +    description = "Aicsemi aic8800 Wi-Fi driver firmware";
-> +    # https://github.com/radxa-pkg/aic8800/issues/54
-> +    license = with lib.licenses; [
-> +      gpl2Only
+> Build failed using kernel 7.1.6
 
-> @RadxaYuntian any updates?
+It needs the patches from the radxa repo:
+- https://github.com/radxa-pkg/aic8800/blob/main/debian/patches/fix-linux-6.19-build.patch
+- https://github.com/radxa-pkg/aic8800/blob/main/debian/patches/fix-linux-7.1-build.patch
+- https://github.com/radxa-pkg/aic8800/blob/main/debian/patches/fix-linux-7.2-build.patch
+- https://github.com/radxa-pkg/aic8800/blob/main/debian/patches/fix-linux-7.3-build.patch
 
-I got the license
+
+See full series https://github.com/radxa-pkg/aic8800/blob/main/debian/patches/series
