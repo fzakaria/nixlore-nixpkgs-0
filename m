@@ -1,29 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bthome-ble: 3.24.0 -> 3.25.0
-Date: Fri, 30 Oct 2026 08:15:26 +0000
-Message-ID: <580729.c6518287279@nixpkgs.nixlore.dev>
-In-Reply-To: <580729@nixpkgs.nixlore.dev>
-References: <580729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.23 -> 0.6.25
+Date: Fri, 30 Oct 2026 08:21:34 +0000
+Message-ID: <580726.merged.1793348494@nixpkgs.nixlore.dev>
+In-Reply-To: <580726@nixpkgs.nixlore.dev>
+References: <580726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580729#issuecomment-6518287279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580726
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580729`
-Commit: `a5f76c278496aa59396ec2a63122d296d9c67a8c`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.bthome-ble
-- python313Packages.bthome-ble
-- tests.home-assistant-components.bthome
+Merged into master as 73c0262baf9dd01ff0c7ad143c976dec098772f8.
