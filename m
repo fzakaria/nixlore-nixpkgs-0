@@ -1,50 +1,47 @@
 From: "Jan Fooken" <dev@janvhs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] gnome-initial-setup: remove custom vendor.conf path
-Date: Fri, 30 Oct 2026 19:09:17 +0000
-Message-ID: <581083.patch.3f709fbb507e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] gnome-initial-setup: fix gnome-session-ctl path
+Date: Fri, 30 Oct 2026 19:09:18 +0000
+Message-ID: <581083.patch.e4fe932359e0@nixpkgs.nixlore.dev>
 In-Reply-To: <581083@nixpkgs.nixlore.dev>
 References: <581083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581083/commits/3f709fbb507e61a011828b393523d862c03969bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581083/commits/e4fe932359e05d0bf4cf618dbafa075438a4fd61
 X-GitHub-Login: janvhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless a custom vendor.conf path is provided, GNOME Initial Setup looks for
-the vendor.conf at /etc/gnome-initial-setup/vendor.conf.  Removing the
-custom vendor.conf path allows dynamic generation of a vendor configuration
-and allows the user to customise the initial setup flow.
+Previously, gnome-session-ctl was referenced using gnome-initial-setup's
+own libexec directory.  Due to this mistake, gnome-initial-setup.service
+was unable to find gnome-session-ctl, resulting in an error "No such file
+or directory".  This patch changes the gnome-session-ctl path to point to
+the correct location in the nix store.
 ---
- pkgs/by-name/gn/gnome-initial-setup/package.nix | 2 +-
- pkgs/by-name/gn/gnome-initial-setup/vendor.conf | 5 -----
- 2 files changed, 1 insertion(+), 6 deletions(-)
- delete mode 100644 pkgs/by-name/gn/gnome-initial-setup/vendor.conf
+ pkgs/by-name/gn/gnome-initial-setup/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/gn/gnome-initial-setup/package.nix b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-index 32404946fb52..9b23f091b80e 100644
+index 9b23f091b80e..5f4e58cd903b 100644
 --- a/pkgs/by-name/gn/gnome-initial-setup/package.nix
 +++ b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-@@ -85,9 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -33,6 +33,7 @@
+   tzdata,
+   gnome-tecla,
+   gsettings-desktop-schemas,
++  gnome-session-ctl,
+ }:
  
-   mesonFlags = [
-+    "--sysconfdir=/etc"
-     "-Dibus=disabled"
+ stdenv.mkDerivation (finalAttrs: {
+@@ -90,6 +91,11 @@ stdenv.mkDerivation (finalAttrs: {
      "-Dparental_controls=disabled"
--    "-Dvendor-conf-file=${./vendor.conf}"
    ];
  
++  postPatch = ''
++    substituteInPlace data/gnome-initial-setup.service.in \
++      --replace-fail '@libexecdir@/gnome-session-ctl' '${gnome-session-ctl}/libexec/gnome-session-ctl'
++  '';
++
    passthru = {
-diff --git a/pkgs/by-name/gn/gnome-initial-setup/vendor.conf b/pkgs/by-name/gn/gnome-initial-setup/vendor.conf
-deleted file mode 100644
-index a06b37e100ed..000000000000
---- a/pkgs/by-name/gn/gnome-initial-setup/vendor.conf
-+++ /dev/null
-@@ -1,5 +0,0 @@
--# Disable pages not right for NixOS
--# For example user accounts should be preconfigured
--# and we can't modify system time with systemd.
--[pages]
--skip=account;software;password;timezone;
+     updateScript = gnome.updateScript { packageName = "gnome-initial-setup"; };
+   };
