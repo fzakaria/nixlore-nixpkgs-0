@@ -1,8 +1,8 @@
 From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zulu{8,11,17,21,25,27}: update, add updateScript
-Date: Fri, 30 Oct 2026 18:59:33 +0000
-Message-ID: <581020.closed.1793386773@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 18:59:37 +0000
+Message-ID: <581020.reopened.1793386777@nixpkgs.nixlore.dev>
 In-Reply-To: <581020@nixpkgs.nixlore.dev>
 References: <581020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
