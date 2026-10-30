@@ -1,23 +1,65 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Mon, 26 Oct 2026 11:59:42 +0000
-Message-ID: <521260.c6415462414@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/reframe: add to module-list.nix, switch to freeformType
+Date: Fri, 30 Oct 2026 00:16:53 +0000
+Message-ID: <521128.c6511674916@nixpkgs.nixlore.dev>
+In-Reply-To: <521128@nixpkgs.nixlore.dev>
+References: <521128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-6415462414
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521128#issuecomment-6511674916
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@bitbloxhub Can you share a valid sample configuration? When using the example from what your agent wrote, I cannot get it to work. I just get evaluation failure. For example:
 
-> end up with a full release cycle without any hackage bump
+```
+  services.reframe = {
+    enable = true;
+    configs = {
+      main = {
+        reframe = {
+          card = "card0";
+          connector = "eDP-1";
+          rotation = 0;
+          desktop-width = 1920;
+          desktop-height = 1080;
+          monitor-x = 0;
+          monitor-y = 0;
+          default-width = 1920;
+          default-height = 1080;
+          resize = true;
+          cursor = true;
+          wakeup = true;
+          damage = "cpu";
+          fps = 30;
+        };
+        vnc = {
+          ip = "0.0.0.0";
+          port = 5933;
+          password = "password";
+          type = "libvncserver";
+        };
+      };
+    };
+  };
+```
 
-If it takes breaking a few packages now and then to get more attention on Haskell packages, that's a price worth paying, fwiw. Beats having an outdated package set with unnecessary bugs and quite possibly some vulnerabilities.
+Results in
 
-> Depending on whether one sees this update of GHC as a breaking change
+```
+       … while evaluating the option `environment.etc."reframe/main.conf".source':
 
-Technically probably yes, but I think we need to be realistic about what the alternative means.
-You could ask for an exception. (It's somewhat of a formality; you're the Haskell experts, and Haskell packages tend to be not so critical fwiw)
+       … while evaluating definitions from `/nix/store/sxb2ijsbdhi8s1lvc6ph692nm84vms3y-source/nixos/modules/services/networking/reframe.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: A definition for option `services.reframe.configs.main.reframe' is not of type `INI atom (null, bool, int, float or string)'. TypeError: The option `services.reframe.configs.main.reframe` is neither a value of type `boolean or signed integer or floating point number` nor `string`, Definition values:
+       - In `/nix/store/2mwmx03ywxm189hsn0hfzjmcm8a1rs9h-source/hosts/impossible/configuration.nix':
+           {
+             card = "card0";
+             connector = "eDP-1";
+             cursor = true;
+             damage = "cpu";
+```
