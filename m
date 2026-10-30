@@ -1,27 +1,30 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multi-scrobbler: 0.16.5 -> 0.20.3, new maintainer
-Date: Fri, 30 Oct 2026 16:46:36 +0000
-Message-ID: <574753.rc4426126648@nixpkgs.nixlore.dev>
-In-Reply-To: <574753.patch.86283bf50a14@nixpkgs.nixlore.dev>
-References: <574753@nixpkgs.nixlore.dev> <574753.patch.86283bf50a14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.18.8 -> 2.19.2
+Date: Fri, 30 Oct 2026 16:50:10 +0000
+Message-ID: <574982.c6528294667@nixpkgs.nixlore.dev>
+In-Reply-To: <574982@nixpkgs.nixlore.dev>
+References: <574982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574753#discussion_r4426126648
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574982#issuecomment-6528294667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multi-scrobbler/package.nix b/pkgs/by-name/mu/multi-scrobbler/package.nix
-> @@ -2,44 +2,92 @@
-> [...]
-> +          next
-> +        }
-> +        next
-> +      }
-> +      { print }
-> +    ' "$config" > "$tmpConfig"
-> +
-> +    if ! grep -q "@bony_chops/docusaurus-og" "$config" || grep -q "@bony_chops/docusaurus-og" "$tmpConfig"; then
+@faukah wants to merge this PR.
 
-What happens if we just remove the calls? This is fairly verbose and I'm unfamiliar with awk
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: faukah is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
