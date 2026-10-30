@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kernel updates for 2026-10-30
-Date: Fri, 30 Oct 2026 13:15:19 +0000
-Message-ID: <580969.r5712769953@nixpkgs.nixlore.dev>
-In-Reply-To: <580969@nixpkgs.nixlore.dev>
-References: <580969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.29.6 -> 0.29.7
+Date: Fri, 30 Oct 2026 13:30:00 +0000
+Message-ID: <580970.merged.1793367000@nixpkgs.nixlore.dev>
+In-Reply-To: <580970@nixpkgs.nixlore.dev>
+References: <580970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580969#pullrequestreview-5712769953
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580970
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1029 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as bb84422592ae8bb23e79e1be1649751db12f76e4.
