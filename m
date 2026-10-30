@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpegthumbnailer: 2.3.1 -> 2.4.0
-Date: Fri, 30 Oct 2026 05:50:15 +0000
-Message-ID: <580498.c6516000213@nixpkgs.nixlore.dev>
-In-Reply-To: <580498@nixpkgs.nixlore.dev>
-References: <580498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.idasen: 0.13.1 -> 0.14.0
+Date: Fri, 30 Oct 2026 05:54:15 +0000
+Message-ID: <580495.c6516051208@nixpkgs.nixlore.dev>
+In-Reply-To: <580495@nixpkgs.nixlore.dev>
+References: <580495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580498#issuecomment-6516000213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580495#issuecomment-6516051208
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580498`
-Commit: [`eb17a5802c8d21136fc4fdafb7d64402e4009fd8`](https://github.com/NixOS/nixpkgs/commit/eb17a5802c8d21136fc4fdafb7d64402e4009fd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb17a5802c8d21136fc4fdafb7d64402e4009fd8..pull/580498/head))
-Merge: [`5d79523d2bb43d310dec578d32d6ff1a4743490e`](https://github.com/NixOS/nixpkgs/commit/5d79523d2bb43d310dec578d32d6ff1a4743490e)
+Command: `nixpkgs-review pr 580495`
+Commit: [`0a8e33998cc7029fd71657b56e4ba88092289664`](https://github.com/NixOS/nixpkgs/commit/0a8e33998cc7029fd71657b56e4ba88092289664) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a8e33998cc7029fd71657b56e4ba88092289664..pull/580495/head))
+Merge: [`ab5815cf3c9e3e88ae14cd2e730d7186ea7f4bcf`](https://github.com/NixOS/nixpkgs/commit/ab5815cf3c9e3e88ae14cd2e730d7186ea7f4bcf)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41010192110/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41010302278/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/43fr6k7g593iqcyp0s4v7xiay701xnqs-ctpv-1.1 \
-  /nix/store/ayr4w85m52pjnhblm2bd0g6amy2ab6yb-ffmpegthumbnailer-2.4.0 \
-  /nix/store/fym0h9jfjba3307f00iy8fz9yr61cwns-dux-files-2.0.0 \
-  /nix/store/ndcp2ilywskg2d2b16aclh8k5kg54i6w-geeqie-3.3 \
-  /nix/store/x4fxshrkv65118kwmfvz0z067lw48zvp-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/82apqmc3d6nhh5i65s3wnc6rwmawiwgh-tumbler-4.20.2
+  /nix/store/d4j34573lyslmm39ppkjs56rskzacn78-python3.14-idasen-0.14.0 \
+  /nix/store/wznn5yhy1143hr5akiyc9d357bpq6rcs-python3.13-idasen-0.14.0-dist \
+  /nix/store/dfqgl5n792l2bgqgj6pi5r8gaz0vkk4l-python3.14-idasen-0.14.0 \
+  /nix/store/q9qv0byabwhm0d0ang7w1cah1cbs5z1q-python3.14-idasen-0.14.0-dist \
+  /nix/store/w5pnk5dj8pqc80v6qgv8lvpvx479fk5b-python3.13-idasen-0.14.0 \
+  /nix/store/2w02dp1sd9mjz8zq67i9yysi1ddc2gm6-python3.14-idasen-0.14.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +47,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/c69wdcf9cl84cxnyl6gb7d38hkzam5hl-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/2ad52q3m8d8snz0zjzznyf08gdypkwzy-geeqie-3.3 \
-  /nix/store/cjw11z5rk516i6mn6nwgc2afyqwfy3lh-ctpv-1.1 \
-  /nix/store/bq255ap32scc9phsp49zx9k1cg2g5lp9-ffmpegthumbnailer-2.4.0 \
-  /nix/store/78bkrbfxnc3yfxs3p8zhmyx110pk3lij-tumbler-4.20.2 \
-  /nix/store/avmwfjk24fly6mjny2k1x71b1a3xda0y-dux-files-2.0.0
+  /nix/store/dgn8b1sakydldd8x4dwwal2gfbcsvm7a-python3.13-idasen-0.14.0-dist \
+  /nix/store/m1hhm140j4gkmsk0lq0x45msw5dhvxhg-python3.14-idasen-0.14.0-dist \
+  /nix/store/zqmnhm7c9152r0zfmkd20cblzgf72bsv-python3.14-idasen-0.14.0 \
+  /nix/store/qg782ncr5b3vmj1hj9p1brx36vjvkpkv-python3.14-idasen-0.14.0-dist \
+  /nix/store/7j1ayzsrr0dw9d3bwacgjm4w7zz1gpbw-python3.13-idasen-0.14.0 \
+  /nix/store/gqvv421hf4ndlxw0rnydmx8b8wx8sl37-python3.14-idasen-0.14.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,37 +62,53 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lrixr85vf3zxigvd63m82809b7lka3yc-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/1y2g4ppdr04viv3zsj0v4k991bpva56n-ffmpegthumbnailer-2.4.0
+  /nix/store/52prbz2rnn19s8qg5bg8p7pcp843bn0n-python3.14-idasen-0.14.0 \
+  /nix/store/xw4vkvaj0zkqi8cvn9cxrhksz1h2r0i7-python3.14-idasen-0.14.0-dist \
+  /nix/store/859vsjd5k0y754c00x2f89znlnyvbjhi-python3.13-idasen-0.14.0 \
+  /nix/store/b6jprdxw9ci3b9bapr81j6hy721ij9hg-python3.14-idasen-0.14.0 \
+  /nix/store/dcx9gp64wwnii7by8fwsjcj764fr3lk3-python3.13-idasen-0.14.0-dist \
+  /nix/store/mw8g045djid23zjwwljjjwk5nv5fx1h9-python3.14-idasen-0.14.0-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :x: 3 packages failed to build:
 
-- ffmpegthumbnailer
-- fzf-preview
-- dux-files
-- geeqie
-- tumbler
-- ctpv
+- python314Packages.idasen-ha
+- python313Packages.idasen-ha
+- tests.home-assistant-components.idasen_desk
+
+  :white_check_mark: 3 packages built:
+
+- idasen
+- python314Packages.idasen
+- python313Packages.idasen
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :x: 3 packages failed to build:
 
-- ffmpegthumbnailer
-- fzf-preview
-- dux-files
-- tumbler
-- geeqie
-- ctpv
+- python314Packages.idasen-ha
+- python313Packages.idasen-ha
+- tests.home-assistant-components.idasen_desk
+
+  :white_check_mark: 3 packages built:
+
+- idasen
+- python314Packages.idasen
+- python313Packages.idasen
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :x: 2 packages failed to build:
 
-- ffmpegthumbnailer
-- fzf-preview
+- python313Packages.idasen-ha
+- python314Packages.idasen-ha
+
+  :white_check_mark: 3 packages built:
+
+- idasen
+- python313Packages.idasen
+- python314Packages.idasen
