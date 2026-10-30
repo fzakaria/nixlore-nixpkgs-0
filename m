@@ -1,10 +1,12 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] atlantis: 0.48.2 -> 0.49.0
-Date: Fri, 30 Oct 2026 15:24:19 +0000
-Message-ID: <581015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlantis: 0.48.2 -> 0.49.0
+Date: Fri, 30 Oct 2026 15:24:20 +0000
+Message-ID: <581015.patch.870065f1c4b5@nixpkgs.nixlore.dev>
+In-Reply-To: <581015@nixpkgs.nixlore.dev>
+References: <581015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581015/commits/870065f1c4b5447c22b651a29376be18635026e8
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/runatlantis/atlantis/compare/v0.48.2...v0.49.0
 (cherry picked from commit 3e100ffe12f80ce1badd2b47cc21e36bbfff100c)
-
-changelog: https://github.com/runatlantis/atlantis/releases/tag/v0.49.0
-
-While the changes are *technically* breaking changes, they're focused around proper use/configuration of atlantis so I feel that the security improvements outweigh the potential mitigations needed for the breaking changes. Most users shouldn't experience breaks.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581015
-base-commit: e9d57a678302e53359a0788fa3def6981802a2c1
+ doc/release-notes/rl-2605.section.md |  2 ++
+ pkgs/by-name/at/atlantis/package.nix | 10 +++++-----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index f32ffdad3585..2217a98faa05 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -133,6 +133,8 @@
+   This update introduces several breaking changes: the Python plugin interface is now v5.0, the `PATH` plugin has been renamed to `Commandline`, and the QStylesheets-based widgets box model frontend has been removed.
+   For more information read the [changelog for 34.0.0](https://albertlauncher.github.io/2026/01/19/albert-v34.0.0-released/).
+ 
++- `atlantis` has been updated to v0.49.0 which includes a number of breaking changes to address security vulnerabilities. A fully list is available in the [v0.49.0 release page](https://github.com/runatlantis/atlantis/releases/tag/v0.49.0)
++
+ - `asciinema_3` is now renamed to `asciinema` and the old `asciinema` version 2.x.x written in python was removed.
+ 
+ - `sing-box` has been updated to 1.13.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/configuration/) for details and migration options.
+diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
+index eb599a7e5a92..f9b837281024 100644
+--- a/pkgs/by-name/at/atlantis/package.nix
++++ b/pkgs/by-name/at/atlantis/package.nix
+@@ -1,19 +1,19 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   versionCheckHook,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "atlantis";
+-  version = "0.47.1";
++  version = "0.49.0";
+ 
+   src = fetchFromGitHub {
+     owner = "runatlantis";
+     repo = "atlantis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GNHu6nZijSd+kluqWTYrmUZubGmicXQdzChXnJbXCyw=";
++    hash = "sha256-l4YDmZfk3kgCpucK+ojWWv4oCLJaM4HR0FbSDacYVBE=";
+   };
+ 
+   ldflags = [
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+     "-X=main.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  vendorHash = "sha256-TmKoUcX4nbrJtSpuzI7uTEzcpRo3K3xM8QjyjogklO0=";
++  vendorHash = "sha256-nGMmlh9DonccAIRmDZ6hdGdoAJWqxQKRtPtlyRkG58o=";
+ 
+   subPackages = [ "." ];
+ 
