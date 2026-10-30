@@ -1,49 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-cloud-runtimeconfig: 0.36.0 -> 0.37.2
-Date: Fri, 30 Oct 2026 15:55:14 +0000
-Message-ID: <581028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-cloud-runtimeconfig: 0.36.0 -> 0.37.2
+Date: Fri, 30 Oct 2026 15:55:15 +0000
+Message-ID: <581028.patch.4b3373691ced@nixpkgs.nixlore.dev>
+In-Reply-To: <581028@nixpkgs.nixlore.dev>
+References: <581028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581028/commits/4b3373691cedc736e0ba03691ae0e28eb400a3da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/googleapis/python-runtimeconfig/blob/v0.37.2/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581028
-base-commit: 54a13de742e5a15861b1b7bd4e58286d745f6f56
+ .../python-modules/google-cloud-runtimeconfig/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
+index a95c4b24006c..3f7b3e0b0996 100644
+--- a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
++++ b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-runtimeconfig";
+-  version = "0.36.0";
++  version = "0.37.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "google_cloud_runtimeconfig";
+     inherit version;
+-    hash = "sha256-+pDFyELolBTJfz/RIoNbGNHC30tyKhZ7D6XiQTKO2t0=";
++    hash = "sha256-ku0bmZc0LIdCRzhoCea21k+KVvAy7tF1Kw9WIaSBlUs=";
+   };
+ 
+   build-system = [ setuptools ];
