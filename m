@@ -1,60 +1,15 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.20 -> 1.4.22, modernize
-Date: Fri, 30 Oct 2026 22:44:24 +0000
-Message-ID: <581170.patch.382c51f2088b@nixpkgs.nixlore.dev>
-In-Reply-To: <581170@nixpkgs.nixlore.dev>
-References: <581170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.27.2 -> 7.27.5
+Date: Fri, 30 Oct 2026 22:46:03 +0000
+Message-ID: <581162.merged.1793400363@nixpkgs.nixlore.dev>
+In-Reply-To: <581162@nixpkgs.nixlore.dev>
+References: <581162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581170/commits/382c51f2088bc8ce4562f9b664ed39febcb124ac
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.21
-https://github.com/open62541/open62541/releases/tag/v1.4.22
----
- pkgs/by-name/op/open62541/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index cb93a55a8484..5ab2f58faebc 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -33,16 +33,19 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.20";
-+  version = "1.4.22";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-61NhpyI03gtNh0U/RbZvm9jYA79b20+2NLt1E9oU4fc=";
-+    hash = "sha256-iOrLLCWpXbUfixxAPMm+J3Nu5Crgy4XAB27Izkhj+tI=";
-     fetchSubmodules = true;
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   cmakeFlags = [
-     (lib.cmakeFeature "OPEN62541_VERSION" finalAttrs.src.rev)
-     (lib.cmakeFeature "UA_NAMESPACE_ZERO" "FULL")
-@@ -150,7 +153,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v(1[.]4[.][0-9]+)$"
-+    ];
-+  };
- 
-   passthru.tests =
-     let
+Merged into master as 2649abdbd13ef9c2daa0f943a32094ac64f3b263.
