@@ -1,27 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Fri, 30 Oct 2026 09:44:46 +0000
-Message-ID: <573943.rc4422333278@nixpkgs.nixlore.dev>
-In-Reply-To: <573943.rc4274521902@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev> <573943.rc4274521902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxhash: 0.8.3 -> 0.8.4
+Date: Fri, 30 Oct 2026 12:47:04 +0000
+Message-ID: <573820.rc4423756286@nixpkgs.nixlore.dev>
+In-Reply-To: <573820.patch.f7858d10d773@nixpkgs.nixlore.dev>
+References: <573820@nixpkgs.nixlore.dev> <573820.patch.f7858d10d773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4422333278
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573820#discussion_r4423756286
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -15,10 +15,17 @@ let
+> diff --git a/pkgs/by-name/xx/xxhash/package.nix b/pkgs/by-name/xx/xxhash/package.nix
+> @@ -7,23 +7,22 @@
 > [...]
-> -    serviceDirectories = cfg.packages;
-> +    serviceDirectories = map (x: x.pkg) (genericClosure {
-> +      startSet = map (pkg: {
-> +        key = "${pkg}";
-> +        inherit pkg;
-> +      }) cfg.packages;
-> +      operator = _: [ ];
-> +    });
+> +  version = "0.8.4";
+>    __structuredAttrs = true;
+>    strictDeps = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "Cyan4973";
+>      repo = "xxHash";
+>      rev = "v${finalAttrs.version}";
 
-I reworked this and we now just use one `buildEnv` to do all the deduplication.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
