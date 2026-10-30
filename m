@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subcat: 1.6.0 -> 1.6.1
-Date: Fri, 30 Oct 2026 15:20:21 +0000
-Message-ID: <575092.c6526318508@nixpkgs.nixlore.dev>
-In-Reply-To: <575092@nixpkgs.nixlore.dev>
-References: <575092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.16 -> 1.1.18
+Date: Fri, 30 Oct 2026 15:26:33 +0000
+Message-ID: <575105.c6526472469@nixpkgs.nixlore.dev>
+In-Reply-To: <575105@nixpkgs.nixlore.dev>
+References: <575105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575092#issuecomment-6526318508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575105#issuecomment-6526472469
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 575092`
-Commit: [`30fbe3535b4a1827e6f98edc2457937fa8c30b35`](https://github.com/NixOS/nixpkgs/commit/30fbe3535b4a1827e6f98edc2457937fa8c30b35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30fbe3535b4a1827e6f98edc2457937fa8c30b35..pull/575092/head))
-Merge: [`81f802e861bd554bcd237fbda1f86dfe96751b92`](https://github.com/NixOS/nixpkgs/commit/81f802e861bd554bcd237fbda1f86dfe96751b92)
+Command: `nixpkgs-review pr 575105`
+Commit: [`3b096b988cd42b98ee17cef224500530bc339169`](https://github.com/NixOS/nixpkgs/commit/3b096b988cd42b98ee17cef224500530bc339169) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b096b988cd42b98ee17cef224500530bc339169..pull/575105/head))
+Merge: [`73f9af75874480a5dcb777911670372a2bc390eb`](https://github.com/NixOS/nixpkgs/commit/73f9af75874480a5dcb777911670372a2bc390eb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41078694576/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41078515196/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n5ari7rbiw5rs1kca5myv6hpfqjrmvz8-subcat-1.6.1 \
-  /nix/store/x1i5kn7bp51fxkmj97ji2jsrs266bgrq-subcat-1.6.1-dist
+  /nix/store/v4lw1w16mkzp66m77hrgv6x756jjmrlj-llmfit-1.1.18
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jmj7md28j41ng86858ciw04plsp3bsws-subcat-1.6.1-dist \
-  /nix/store/ys253gxjv061z4s0wrkhcqr8cjlx1vg9-subcat-1.6.1
+  /nix/store/yx8vpfv6pp1brcv0ayqw9h5i3j3l1brk-llmfit-1.1.18
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,26 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7d4i0i3g0nv5wp741pgpmjs28wb63l6i-subcat-1.6.1-dist \
-  /nix/store/i34a709k28njj12b01b1zymg65z4fl1g-subcat-1.6.1
+  /nix/store/4zazh9bag5vmh40rlydpkp2rh7wm1vwb-llmfit-1.1.18
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- subcat
+- llmfit
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- subcat
+- llmfit
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- subcat
+- llmfit
