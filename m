@@ -1,17 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e57inspector: fix build
-Date: Fri, 30 Oct 2026 20:27:29 +0000
-Message-ID: <580946.c6532789898@nixpkgs.nixlore.dev>
-In-Reply-To: <580946@nixpkgs.nixlore.dev>
-References: <580946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apl387: 2026-08-17 -> 2026-10-30
+Date: Fri, 30 Oct 2026 20:42:50 +0000
+Message-ID: <580948.r5718419366@nixpkgs.nixlore.dev>
+In-Reply-To: <580948@nixpkgs.nixlore.dev>
+References: <580948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580946#issuecomment-6532789898
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580948#pullrequestreview-5718419366
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a way to make the VLM test more robust:
+Approved.
 
-* https://github.com/NixOS/nixpkgs/pull/581122
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
