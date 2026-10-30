@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.14.7 -> 2.15.2
-Date: Thu, 29 Oct 2026 21:23:21 +0000
-Message-ID: <567130.merged.1793309001@nixpkgs.nixlore.dev>
-In-Reply-To: <567130@nixpkgs.nixlore.dev>
-References: <567130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trailbase: 0.32.2 -> 0.33.22
+Date: Fri, 30 Oct 2026 05:46:38 +0000
+Message-ID: <567264.c6515955271@nixpkgs.nixlore.dev>
+In-Reply-To: <567264@nixpkgs.nixlore.dev>
+References: <567264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567264#issuecomment-6515955271
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ba2aef136fbebbc8d85897d08bd3b29fe1eecf3.
+#568299
