@@ -1,27 +1,26 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ToBinio" <ToBinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] portable generation of configuration files
-Date: Fri, 30 Oct 2026 18:53:16 +0000
-Message-ID: <577887.rc4427395729@nixpkgs.nixlore.dev>
-In-Reply-To: <577887.rc4391155350@nixpkgs.nixlore.dev>
-References: <577887@nixpkgs.nixlore.dev> <577887.rc4391155350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utpm: 0.3.0 -> 0.4.1
+Date: Fri, 30 Oct 2026 20:08:35 +0000
+Message-ID: <577597.c6532457336@nixpkgs.nixlore.dev>
+In-Reply-To: <577597@nixpkgs.nixlore.dev>
+References: <577597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#discussion_r4427395729
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577597#issuecomment-6532457336
+X-GitHub-Login: ToBinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/generated-files.nix b/pkgs/pkgs-lib/generated-files.nix
-> @@ -0,0 +1,182 @@
-> [...]
-> +                description = ''
-> +                  Content of the file. If this is not `null`, `source` defaults
-> +                  to a store path with this content.
-> +                '';
-> +              };
-> +
-> +              source = lib.mkOption {
-> +                type = lib.types.path;
+Hi, I found the probable cause of the build failure, and the reason the current package just doesn't work for me:
 
-yes - adding a test on this
+```
+❯ utpm
+fish: Job 1, 'utpm' terminated by signal SIGILL (Illegal instruction)
+```
+
+https://github.com/typst-community/utpm/blob/main/.cargo/config.toml
+
+Upstream currently forces `target-cpu=native` for most architectures, and `ring` has problems with this: https://github.com/briansmith/ring/discussions/2528
+
+Should I try to see whether upstream is interested in removing it, or should/could we just patch it out, e.g. as in https://github.com/NixOS/nixpkgs/blob/84f6222bf72c0c28fb0a8ffa7c4505572b077c3f/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch#L7?
