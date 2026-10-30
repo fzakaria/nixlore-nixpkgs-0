@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.udtools: 0.2.8 -> 0.2.9
-Date: Fri, 30 Oct 2026 00:20:32 +0000
-Message-ID: <580743.patch.a49c4d2204e1@nixpkgs.nixlore.dev>
-In-Reply-To: <580743@nixpkgs.nixlore.dev>
-References: <580743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o-unwrapped: enable structuredAttrs
+Date: Fri, 30 Oct 2026 00:27:36 +0000
+Message-ID: <580744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580743/commits/a49c4d2204e1d97ae84ba1378dc1a2b213693a1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580744
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/udtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+differs in go build id only
 
-diff --git a/pkgs/development/python-modules/udtools/default.nix b/pkgs/development/python-modules/udtools/default.nix
-index 80fdab794762..a0984267477d 100644
---- a/pkgs/development/python-modules/udtools/default.nix
-+++ b/pkgs/development/python-modules/udtools/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "udtools";
--  version = "0.2.8";
-+  version = "0.2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "UniversalDependencies";
-     repo = "tools";
-     tag = "py${finalAttrs.version}";
--    hash = "sha256-PeMIjxHU99HHNwT/D6UiS5HqxXj66ngRTYfA1xn9uOw=";
-+    hash = "sha256-ddo+cmwcD+QgglAxrIPHX76m+Sr6ohDmOoWu4NVcdvI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/udtools";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580744
+base-commit: 4049f8550f7a7f9e990faefab090388ecccfbd6e
