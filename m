@@ -1,202 +1,119 @@
 From: "cleboost" <clement.balarot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] horizon-launcher: init at 0.2.67
-Date: Fri, 30 Oct 2026 14:44:41 +0000
-Message-ID: <580999.patch.2ed20f230d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] horizon-server: init at nightly 2026-12-07
+Date: Fri, 30 Oct 2026 14:44:42 +0000
+Message-ID: <580999.patch.1fb3ac7432ac@nixpkgs.nixlore.dev>
 In-Reply-To: <580999@nixpkgs.nixlore.dev>
 References: <580999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999/commits/2ed20f230d72a3d723965610e2c9608bb81fc46e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999/commits/1fb3ac7432ac02aa5c294d04c95fd7ff8ac16466
 X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/horizon-launcher/package.nix | 177 +++++++++++++++++++
- 1 file changed, 177 insertions(+)
- create mode 100644 pkgs/by-name/ho/horizon-launcher/package.nix
+ pkgs/by-name/ho/horizon-server/package.nix | 94 ++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/ho/horizon-server/package.nix
 
-diff --git a/pkgs/by-name/ho/horizon-launcher/package.nix b/pkgs/by-name/ho/horizon-launcher/package.nix
+diff --git a/pkgs/by-name/ho/horizon-server/package.nix b/pkgs/by-name/ho/horizon-server/package.nix
 new file mode 100644
-index 000000000000..e28cc18c7356
+index 000000000000..82b15d10e22d
 --- /dev/null
-+++ b/pkgs/by-name/ho/horizon-launcher/package.nix
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/ho/horizon-server/package.nix
+@@ -0,0 +1,94 @@
 +{
 +  lib,
 +  stdenv,
 +  rustPlatform,
++  rustc,
 +  fetchFromGitLab,
 +  pkg-config,
 +  makeWrapper,
-+  buildFHSEnv,
 +  jdk25,
 +  openssl,
-+  alsa-lib,
-+  udev,
-+  fontconfig,
-+  freetype,
-+  libGL,
-+  libxcb,
-+  libxkbcommon,
-+  vulkan-loader,
-+  wayland,
 +}:
 +
-+let
-+  unwrapped = rustPlatform.buildRustPackage (finalAttrs: {
-+    pname = "horizon-launcher-unwrapped";
-+    version = "0.2.87";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "horizon-server";
++  version = "0-unstable-2026-12-07";
 +
-+    __structuredAttrs = true;
++  __structuredAttrs = true;
 +
-+    env = {
-+      # launcher/Cargo.toml is not bumped every release; CI sets these at compile time (launcher.yml).
-+      HORIZON_LAUNCHER_VERSION = finalAttrs.version;
-+      HORIZON_LAUNCHER_TAG = "launcher@${finalAttrs.version}";
-+      # Public Azure app id (docs/microsoft-account.md); empty build cannot sign in to Microsoft.
-+      HORIZON_MSA_CLIENT_ID = "331e08f8-172d-43b9-835a-3108c2fcdbf3";
-+    };
-+
-+    src = fetchFromGitLab {
-+      owner = "horizon-rust";
-+      repo = "horizon";
-+      tag = "launcher@${finalAttrs.version}";
-+      hash = "sha256-vOUyT+ujaEpHPUK7t8xICuXsIEoQv3ENxIp14m1tmaw=";
-+    };
-+
-+    cargoRoot = "launcher";
-+    buildAndTestSubdir = "launcher";
-+
-+    cargoHash = "sha256-/G8XR0GHfeIeD0liU6XqfmimWF9gwJG6ftliyVu+6sY=";
-+
-+    nativeBuildInputs = [
-+      pkg-config
-+      makeWrapper
-+    ];
-+
-+    buildInputs = [
-+      alsa-lib
-+      udev
-+      fontconfig
-+      freetype
-+      libGL
-+      libxcb
-+      libxkbcommon
-+      openssl
-+      vulkan-loader
-+      wayland
-+    ];
-+
-+    doCheck = false;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/horizon-launcher $out/bin/horizon-launcher
-+
-+      mkdir -p $out/share/icons
-+      cp -r packaging/icons/hicolor $out/share/icons/
-+      install -Dm644 -t $out/share/applications packaging/linux/horizon-launcher.desktop packaging/linux/horizon.desktop
-+
-+      wrapProgram $out/bin/horizon-launcher \
-+        --set-default HORIZON_TELEMETRY_URL off \
-+        --set-default HORIZON_LAUNCHER_NO_SELF_UPDATE 1 \
-+        --prefix PATH : ${lib.makeBinPath [ jdk25 ]} \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}
-+
-+      runHook postInstall
-+    '';
-+
-+    doInstallCheck = true;
-+    installCheckPhase = ''
-+      runHook preInstallCheck
-+      $out/bin/horizon-launcher --version
-+      runHook postInstallCheck
-+    '';
-+
-+    passthru.upstreamTag = finalAttrs.src.tag;
-+
-+    meta = {
-+      description = "Launcher for Horizon, an unofficial native Minecraft: Java Edition 26.3 client";
-+      longDescription = ''
-+        Horizon is Minecraft: Java Edition 26.3 rewritten in Rust. This launcher
-+        downloads Horizon nightlies, prepares game resources from your own legally
-+        obtained copy of Minecraft, and starts the client.
-+
-+        Not an official Minecraft product. Not approved by or associated with
-+        Mojang or Microsoft. Horizon contains no Minecraft code, assets or data.
-+      '';
-+      homepage = "https://playhorizon.dev";
-+      changelog = "https://github.com/horizon-rust/horizon/releases/tag/${finalAttrs.src.tag}";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ cleboost ];
-+      mainProgram = "horizon-launcher";
-+      platforms = lib.platforms.linux;
-+    };
-+  });
-+in
-+buildFHSEnv {
-+  pname = "horizon-launcher";
-+  inherit (unwrapped) version meta;
-+
-+  targetPkgs =
-+    pkgs:
-+    [
-+      unwrapped
-+      jdk25
-+    ]
-+    ++ (with pkgs; [
-+      alsa-lib
-+      alsa-plugins
-+      pipewire
-+      libpulseaudio
-+      udev
-+      libGL
-+      vulkan-loader
-+      wayland
-+      libxkbcommon
-+      libx11
-+      libxcb
-+      libxcursor
-+      libxi
-+      libxrandr
-+      fontconfig
-+      freetype
-+      openssl
-+      zlib
-+      xdg-utils
-+      stdenv.cc.cc.lib
-+      # native mod toolchain
-+      stdenv.cc
-+      pkg-config
-+      alsa-lib.dev
-+      udev.dev
-+      openssl.dev
-+      gnumake
-+      git
-+    ]);
-+
-+  extraOutputsToInstall = [ "dev" ];
-+
-+  profile = ''
-+    export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
-+    export HORIZON_LAUNCHER_DESKTOP_EXEC=''${HORIZON_LAUNCHER_DESKTOP_EXEC:-horizon-launcher}
-+    export JAVA_HOME=${jdk25.home}
-+    export ALSA_PLUGIN_DIR=/usr/lib/alsa-lib
-+    export PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig
-+  '';
-+
-+  runScript = "horizon-launcher";
-+
-+  extraInstallCommands = ''
-+    mkdir -p $out/share
-+    ln -s ${unwrapped}/share/applications $out/share/applications
-+    ln -s ${unwrapped}/share/icons $out/share/icons
-+  '';
-+
-+  passthru = unwrapped.passthru // {
-+    inherit unwrapped;
++  src = fetchFromGitLab {
++    owner = "horizon-rust";
++    repo = "horizon";
++    rev = "7e4d9123768a7ed76cd2849fa4a82be61279be83";
++    hash = "sha256-kUShvZKBcW0YuHZzjXoEEnzJ1QLpQYOieNJOjPqZiY4=";
 +  };
-+}
++
++  cargoHash = "sha256-t+z11txQ/9+MRZMWw1iaCzOXF0kDXnEUwBoq6snSUl0=";
++
++  cargoBuildFlags = [
++    "--package=horizon-server"
++    "--package=horizon-prepare"
++  ];
++
++  # horizon-engine is horizon-client without audio/controllers (docs/server.md).
++  buildNoDefaultFeatures = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  # Parity harnesses need a prepared vanilla tree; not available in the Nix sandbox.
++  doCheck = false;
++
++  installPhase = ''
++    runHook preInstall
++
++    cargoOut="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
++
++    mkdir -p $out/lib/horizon-server $out/bin
++    install -Dm755 $cargoOut/horizon-server $out/lib/horizon-server/horizon-server
++    install -Dm755 $cargoOut/horizon-prepare $out/lib/horizon-server/horizon-prepare
++    install -Dm644 research-lock.json $out/lib/horizon-server/
++    cp -r mods $out/lib/horizon-server/
++
++    for prog in horizon-server horizon-prepare; do
++      makeWrapper $out/lib/horizon-server/$prog $out/bin/$prog \
++        --prefix PATH : ${lib.makeBinPath [ jdk25 ]}
++    done
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/horizon-server --version
++    $out/bin/horizon-prepare --version
++    runHook postInstallCheck
++  '';
++
++  passthru.upstreamTag = "nightly";
++
++  meta = {
++    description = "Dedicated server for Horizon, an unofficial native Minecraft: Java Edition 26.3 implementation";
++    longDescription = ''
++      Hosts a Minecraft Java Edition 26.3 compatible server using Horizon's
++      native engine. Game files must be prepared from your own legally obtained
++      copy of Minecraft with horizon-prepare before the server can run.
++
++      Not an official Minecraft product. Not approved by or associated with
++      Mojang or Microsoft. Horizon contains no Minecraft code, assets or data.
++    '';
++    homepage = "https://playhorizon.dev";
++    changelog = "https://github.com/horizon-rust/horizon/releases/tag/${finalAttrs.passthru.upstreamTag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ cleboost ];
++    mainProgram = "horizon-server";
++    platforms = rustc.meta.platforms;
++  };
++})
