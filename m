@@ -1,40 +1,40 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] python3Packages.osc-placement: 4.8.0 -> 4.9.1
-Date: Fri, 30 Oct 2026 11:21:21 +0000
-Message-ID: <580938.patch.743564a0ce2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] python3Packages.oslo-concurrency: 7.4.1 -> 7.6.1
+Date: Fri, 30 Oct 2026 11:21:22 +0000
+Message-ID: <580938.patch.8b3bfaad218a@nixpkgs.nixlore.dev>
 In-Reply-To: <580938@nixpkgs.nixlore.dev>
 References: <580938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/743564a0ce2be45a8be66824d1132d830b239551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580938/commits/8b3bfaad218a939a76b12218c2930ee836c967b0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/osc-placement/compare/4.8.0...4.9.1
+Diff: https://github.com/openstack/oslo.concurrency/compare/7.4.1...7.6.1
 ---
- pkgs/development/python-modules/osc-placement/default.nix | 4 ++--
+ pkgs/development/python-modules/oslo-concurrency/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osc-placement/default.nix b/pkgs/development/python-modules/osc-placement/default.nix
-index 3f67a14f6b96..c2b4db0fb601 100644
---- a/pkgs/development/python-modules/osc-placement/default.nix
-+++ b/pkgs/development/python-modules/osc-placement/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/oslo-concurrency/default.nix b/pkgs/development/python-modules/oslo-concurrency/default.nix
+index 204fc7c1c33a..2a356915763d 100644
+--- a/pkgs/development/python-modules/oslo-concurrency/default.nix
++++ b/pkgs/development/python-modules/oslo-concurrency/default.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "osc-placement";
--  version = "4.8.0";
-+  version = "4.9.1";
+   pname = "oslo-concurrency";
+-  version = "7.4.1";
++  version = "7.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "osc-placement";
+     repo = "oslo.concurrency";
      tag = finalAttrs.version;
--    hash = "sha256-txxLtg3fDrkPqU0k/PlwvpJJBzVLtJXz82mhPWo+rKc=";
-+    hash = "sha256-rSabqfpLkNd/h3TepX5W5Sf0+RnVJri1VUiG6HzVkHE=";
+-    hash = "sha256-NZ6OsaDwqEsW2FZEi8cjXkLa7EwVqt3mYPRkG/jGiFM=";
++    hash = "sha256-X+ih9HvDvNUjMDP8l6cPoBigESWFBz9mBhg9M0tubn8=";
    };
  
-   # Manually set version since pbr wants to get it from git (not in a tarball)
+   postPatch = ''
