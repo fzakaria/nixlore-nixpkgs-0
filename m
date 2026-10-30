@@ -1,31 +1,18 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telepresence2: enable structuredAttrs
-Date: Fri, 30 Oct 2026 11:18:41 +0000
-Message-ID: <580937.patch.869a3f78efca@nixpkgs.nixlore.dev>
-In-Reply-To: <580937@nixpkgs.nixlore.dev>
-References: <580937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncssh: 2.24.0 -> 2.24.1
+Date: Fri, 30 Oct 2026 11:20:09 +0000
+Message-ID: <580933.r5711495066@nixpkgs.nixlore.dev>
+In-Reply-To: <580933@nixpkgs.nixlore.dev>
+References: <580933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580937/commits/869a3f78efca57a41467a25c4cf42c24bd4419e5
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580933#pullrequestreview-5711495066
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telepresence2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/te/telepresence2/package.nix b/pkgs/by-name/te/telepresence2/package.nix
-index 3358111bb24c..ef249c7a4088 100644
---- a/pkgs/by-name/te/telepresence2/package.nix
-+++ b/pkgs/by-name/te/telepresence2/package.nix
-@@ -24,6 +24,8 @@ buildGoModule rec {
-   pname = "telepresence2";
-   version = "2.31.2";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "telepresenceio";
-     repo = "telepresence";
+The PR's base branch is set to `master`, and this PR causes 954 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
