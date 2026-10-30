@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fresh-editor: 0.5.3 -> 0.5.4
-Date: Fri, 30 Oct 2026 01:52:29 +0000
-Message-ID: <577474.c6512994323@nixpkgs.nixlore.dev>
-In-Reply-To: <577474@nixpkgs.nixlore.dev>
-References: <577474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: Split output derivation
+Date: Fri, 30 Oct 2026 03:26:46 +0000
+Message-ID: <577522.c6514216293@nixpkgs.nixlore.dev>
+In-Reply-To: <577522@nixpkgs.nixlore.dev>
+References: <577522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577474#issuecomment-6512994323
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577522#issuecomment-6514216293
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3460
+Thanks, yeah passthru.tests was also the last thing I wanted to check, and I've built grpc.passthru.tests on x86_64-linux with no failures, so I think this is good to go.
