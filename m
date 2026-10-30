@@ -1,107 +1,190 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "Felix Albrigtsen" <felix@albrigtsen.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashcat: 7.1.2 -> 8.0.0
-Date: Fri, 30 Oct 2026 20:04:02 +0000
-Message-ID: <581113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashcat: 7.1.2 -> 8.0.0
+Date: Fri, 30 Oct 2026 20:04:03 +0000
+Message-ID: <581113.patch.8bb246476707@nixpkgs.nixlore.dev>
+In-Reply-To: <581113@nixpkgs.nixlore.dev>
+References: <581113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581113/commits/8bb24647670762b4041604f2e5914658cfbbb4af
 X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Update hashcat to https://github.com/hashcat/hashcat/releases/tag/v8.0.0
 
-Upgrade hashcat to [the latest release, 8.0.0](https://github.com/hashcat/hashcat/releases/tag/v8.0.0).
-
-> If you have an hour, here's the writeup: [Full Release Notes and detailed writeup](https://github.com/hashcat/hashcat/blob/v8.0.0/docs/releases_notes_v8.0.0.pdf)
-> Here's a quick summary:
-
->    11 major features and four new attack-modes
-    146 new hash-modes and 306 bug fixes
-    4,091 files changed, with 439,469 lines added and 229,313 deleted
-    Contributions from 63 people, 43 of them first-time contributors
-
-Also update and clean up the `LD_LIBRARY_PATH`-sections using `appendRunpaths`.
-
-Solves #580814. Implements some build changes, such as https://github.com/hashcat/hashcat/blob/v8.0.0/docs/changes.txt#L414-L415, and cleans up the dynamic library patching for both Linux and darwin.
-
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
+ pkgs/by-name/ha/hashcat/package.nix | 111 ++++++++++++----------------
+ 1 file changed, 48 insertions(+), 63 deletions(-)
 
-As hashcat can behave differently across different platforms and GPU types, we need to test it in various setups;
-
-- [x] NixOS with AMD graphics and ROCm
-  - `nix build .#pkgsRocm.hashcat` or `nix build --expr 'with (import ./. { config.rocmSupport = true; }); hashcat' --impure -L`
-  - `./result/bin/hashcat -m 100 --benchmark`
-  - Tested working with integrated and discrete AMD graphics, NixOS on x86_64
-  - HIP API (default used) and OpenCL (default skipped)
-- [ ] NixOS with Nvidia graphics and CUDA
-- [ ] NixOS with Intel graphics
-- [x] Apple Silicon
-   - `nix build .#hashcat`
-   - `./result/bin/hashcat -m 100 --benchmark`
-   - Tested working on aarch64-darwin, MacOS Tahoe 26.6.2 on M2 Max
-   - Metal (default skipped) and OpenCL (default used)
-- [ ] Other platforms?
-
----
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-    - [x] Tested the main `hashcat` binary
-    - [ ] Some helper scripts remaining
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `a914e2db4cd8f8e084bc1fa613c4a579ec9583df`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- hashcat
-- wifite2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hashcat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/581113
-base-commit: aaa1f248d2772e6a792e88b4453d5521c43bd2a9
+diff --git a/pkgs/by-name/ha/hashcat/package.nix b/pkgs/by-name/ha/hashcat/package.nix
+index 040b46a7a4b3..0d41a7ef08e6 100644
+--- a/pkgs/by-name/ha/hashcat/package.nix
++++ b/pkgs/by-name/ha/hashcat/package.nix
+@@ -2,55 +2,39 @@
+   lib,
+   stdenv,
+   addDriverRunpath,
++  autoPatchelfHook,
+   config,
+   cudaPackages,
+   cudaSupport ? config.cudaSupport,
+   fetchurl,
+-  makeWrapper,
+-  minizip,
+-  opencl-headers,
++  libiconv,
+   ocl-icd,
++  opencl-headers,
+   perl,
+   python3,
+   rocmPackages,
+   rocmSupport ? config.rocmSupport,
+-  xxhash,
+-  zlib,
+-  libiconv,
+   versionCheckHook,
++  xz,
++  zlib,
++  zstd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hashcat";
+-  version = "7.1.2";
++  version = "8.0.0";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "https://hashcat.net/files/hashcat-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-lUamMm10dTC0T8wHm6utQDBKh/MtPJCAAW1Ys5z8i5Y=";
++    hash = "sha256-1qdTPh4lCiNqi5nQtyXN122P3OdEx+6ssr9CIQ/kdhs=";
+   };
+ 
+-  postPatch = ''
+-     # MACOSX_DEPLOYMENT_TARGET is defined by the enviroment
+-     # Remove hardcoded paths on darwin
+-    substituteInPlace src/Makefile \
+-      --replace-fail "export MACOSX_DEPLOYMENT_TARGET" "#export MACOSX_DEPLOYMENT_TARGET" \
+-      --replace-fail "/usr/bin/ar" "ar" \
+-      --replace-fail "/usr/bin/sed" "sed" \
+-      --replace-fail '-i ""' '-i'
+-  '';
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ]
+-  ++ lib.optionals (cudaSupport || rocmSupport) [
+-    addDriverRunpath
+-  ];
++  nativeBuildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) autoPatchelfHook;
+ 
+   buildInputs = [
+-    minizip
+     opencl-headers
+     perl
+     (python3.withPackages (
+@@ -63,11 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+         simplejson
+       ]
+     ))
+-    xxhash
+-    zlib
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    libiconv
+   ];
+ 
+   makeFlags = [
+@@ -75,8 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "COMPTIME=1337"
+     "VERSION_TAG=${finalAttrs.version}"
+     "USE_SYSTEM_OPENCL=1"
+-    "USE_SYSTEM_XXHASH=1"
+-    "USE_SYSTEM_ZLIB=1"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform) [
+     "IS_APPLE_SILICON='${if stdenv.hostPlatform.isAarch64 then "1" else "0"}'"
+@@ -87,39 +64,47 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  preFixup = ''
+-    for f in $out/share/hashcat/OpenCL/*.cl; do
+-      # Rewrite files to be included for compilation at runtime for opencl offload
+-      sed "s|#include \"\(.*\)\"|#include \"$out/share/hashcat/OpenCL/\1\"|g" -i "$f"
+-      sed "s|#define COMPARE_\([SM]\) \"\(.*\.cl\)\"|#define COMPARE_\1 \"$out/share/hashcat/OpenCL/\2\"|g" -i "$f"
+-    done
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/ext_iconv.c \
++      --replace-fail \
++        '"/usr/lib/libiconv.2.dylib"' \
++        '"${libiconv}/lib/libiconv2.dylib"'
++
++    substituteInPlace src/ext_lzma.c \
++      --replace-fail \
++        '"liblzma.5.dylib"' \
++        '"${xz}/lib/liblzma.5.dylib"'
++
++    substituteInPlace src/ext_zlib.c \
++      --replace-fail \
++        '"libz.1.dylib"' \
++        '"${zlib}/lib/libz.1.dylib"'
++
++    substituteInPlace src/ext_zstd.c \
++      --replace-fail \
++        '"libzstd.1.dylib"' \
++        '"${zstd}/lib/libzstd.1.dylib"'
+   '';
+ 
+-  postFixup =
+-    let
+-      LD_LIBRARY_PATH = lib.makeLibraryPath (
+-        [
+-          ocl-icd
+-        ]
+-        ++ lib.optionals cudaSupport [
+-          cudaPackages.cuda_nvrtc
+-          cudaPackages.cuda_cudart
+-        ]
+-        ++ lib.optionals rocmSupport [
+-          rocmPackages.clr
+-        ]
+-      );
+-    in
+-    ''
+-      wrapProgram $out/bin/hashcat \
+-        --prefix LD_LIBRARY_PATH : ${lib.escapeShellArg LD_LIBRARY_PATH}
+-    ''
+-    + lib.optionalString (cudaSupport || rocmSupport) ''
+-      for program in $out/bin/hashcat $out/bin/.hashcat-wrapped; do
+-        isELF "$program" || continue
+-        addDriverRunpath "$program"
+-      done
+-    '';
++  appendRunpaths =
++    (
++      map (pkg: (lib.getLib pkg) + "/lib") [
++        libiconv
++        ocl-icd
++        xz
++        zlib
++        zstd
++      ]
++      ++ lib.optionals cudaSupport [
++        cudaPackages.cuda_nvrtc
++      ]
++      ++ lib.optionals rocmSupport [
++        rocmPackages.clr
++      ]
++    )
++    ++ [
++      "${addDriverRunpath.driverLink}/lib"
++    ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
