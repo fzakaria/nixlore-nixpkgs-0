@@ -1,40 +1,77 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 7.2.11 -> 7.2.14
-Date: Fri, 30 Oct 2026 14:59:29 +0000
-Message-ID: <581006.patch.a0b6146dad06@nixpkgs.nixlore.dev>
-In-Reply-To: <581006@nixpkgs.nixlore.dev>
-References: <581006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.7.0 -> 0.8.0
+Date: Fri, 30 Oct 2026 15:00:01 +0000
+Message-ID: <580995.c6525873304@nixpkgs.nixlore.dev>
+In-Reply-To: <580995@nixpkgs.nixlore.dev>
+References: <580995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581006/commits/a0b6146dad0665f5eca3fd15763b79efe2b1e3c8
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580995#issuecomment-6525873304
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index b7147838a68d..8a3ccf3fe497 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "7.2.11";
-+    version = "7.2.14";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "10l5sx18l4kim1fs3jfqxywxp3xz7x4wvd7n632vldjscwwsf430";
-+      sha256 = "0mm126gnhd6a874mv34fzfcp48w1zk555r41hnf4sdsasald403x";
-     };
- 
-     # This is based on the following source:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580995`
+Commit: `9bdaf7e8fa56a743abe25ecca9f9ec982901d39a`
+
+---
+### `x86_64-linux`
+
+  ✅ 51 packages built:
+
+- llama-cpp-cuda
+- llama-cpp
+- llama-cpp-vulkan
+- llama-cpp-rocm
+- llama-cpp-sycl
+- ollaya
+- oven-media-engine
+- midivisualizer
+- hyprwhspr-rs
+- ffmpeg_8-full
+- giph
+- handbrake
+- restream
+- python314Packages.pyglet
+- ffcast
+- escrotum
+- rofi-screenshot
+- peek
+- ffmpeg-full (ffmpeg_9-full)
+- whisper-cpp
+- whisper-cpp-vulkan
+- python314Packages.pytmx
+- wlr-layout-ui
+- tdarr-server
+- python314Packages.pyrender
+- ramalama
+- imagination
+- tdarr-node
+- tone
+- auto-editor
+- python313Packages.pyglet
+- tdarr
+- szurubooru.server
+- python314Packages.moderngl-window
+- python313Packages.moderngl-window
+- python313Packages.pytmx
+- printrun
+- displaycal
+- kdePackages.kdenlive
+- manim-slides
+- python314Packages.manimgl
+- manim
+- git-sim
+- liquidsoap
+- python314Packages.manim
+- python313Packages.gdsfactory
+- python313Packages.manimgl
+- python313Packages.pyrender
+- python313Packages.manim
+- python314Packages.vmas
+- python313Packages.vmas
