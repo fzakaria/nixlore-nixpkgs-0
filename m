@@ -1,15 +1,28 @@
-From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kener: 4.1.7 -> 4.1.10
-Date: Fri, 30 Oct 2026 22:04:14 +0000
-Message-ID: <581154.c6534472011@nixpkgs.nixlore.dev>
-In-Reply-To: <581154@nixpkgs.nixlore.dev>
-References: <581154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-10-30
+Date: Fri, 30 Oct 2026 22:11:37 +0000
+Message-ID: <581141.c6534583211@nixpkgs.nixlore.dev>
+In-Reply-To: <581141@nixpkgs.nixlore.dev>
+References: <581141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581154#issuecomment-6534472011
-X-GitHub-Login: albertlarsan68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581141#issuecomment-6534583211
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581141 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `ad3351074ef0e95b24456afa7dda87a4118c3e6e`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- linux_xanmod
+- linux_xanmod_latest
