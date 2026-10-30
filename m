@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vermin: init
-Date: Fri, 30 Oct 2026 06:48:21 +0000
-Message-ID: <580660.merged.1793342901@nixpkgs.nixlore.dev>
-In-Reply-To: <580660@nixpkgs.nixlore.dev>
-References: <580660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.5
+Date: Fri, 30 Oct 2026 07:06:40 +0000
+Message-ID: <580618.rc4421246708@nixpkgs.nixlore.dev>
+In-Reply-To: <580618.rc4420188019@nixpkgs.nixlore.dev>
+References: <580618@nixpkgs.nixlore.dev> <580618.rc4420188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#discussion_r4421246708
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 836c77d97b11b3ce48a63f6e0ef58771a7d40ecc.
+> diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
+> @@ -1,11 +1,11 @@
+>  {
+> -  buildGoModule,
+> +  buildGo127Module,
+
+Currently blocked on aws-lc-fips inclusion in nixpkgs. #514445
