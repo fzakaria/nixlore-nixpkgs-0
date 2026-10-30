@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-ui: 1.14.0 -> 1.15.0
-Date: Fri, 30 Oct 2026 12:51:00 +0000
-Message-ID: <580950.c6523265536@nixpkgs.nixlore.dev>
-In-Reply-To: <580950@nixpkgs.nixlore.dev>
-References: <580950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder-notification: 1.3.6 -> 1.3.8
+Date: Fri, 30 Oct 2026 12:51:01 +0000
+Message-ID: <580951.c6523265890@nixpkgs.nixlore.dev>
+In-Reply-To: <580951@nixpkgs.nixlore.dev>
+References: <580951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580950#issuecomment-6523265536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580951#issuecomment-6523265890
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
