@@ -1,50 +1,51 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jan: 0.8.7 -> 0.8.8, add libgpg-error
-Date: Sat, 31 Oct 2026 08:25:13 +0000
-Message-ID: <581301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jan: 0.8.7 -> 0.8.8, add libgpg-error
+Date: Sat, 31 Oct 2026 08:25:14 +0000
+Message-ID: <581301.patch.c1c38c6d2eed@nixpkgs.nixlore.dev>
+In-Reply-To: <581301@nixpkgs.nixlore.dev>
+References: <581301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581301/commits/c1c38c6d2eed785fbdb9f4e4f44de116539f7ff6
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jan: 0.8.7 -> 0.8.8, add libgpg-error
-upstream appimage dones't include libgpg-error, but it's needed after 0.8.7.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581301
-base-commit: 5772e19988afd8bb223da0e260075f69205ea0d6
+ pkgs/by-name/ja/jan/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
+index 1f2d18f8be50..3d7f183ee0a7 100644
+--- a/pkgs/by-name/ja/jan/package.nix
++++ b/pkgs/by-name/ja/jan/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ 
+ let
+-  version = "0.8.7";
++  version = "0.8.8";
+ 
+   darwin-src = fetchzip {
+     url = "https://github.com/janhq/jan/releases/download/v${version}/jan-mac-universal-${version}.zip";
+-    hash = "sha256-PCUfCJ5f6xn8yAMff+8byuxmSsyk2EgjmpPbnFWWkrw=";
++    hash = "sha256-nvnEIb3kOxdR0fw8PczriyD1wwiNEQJ+R5QC0U1iQP4=";
+   };
+ 
+   linux-src = fetchurl {
+     url = "https://github.com/janhq/jan/releases/download/v${version}/Jan_${version}_amd64.AppImage";
+-    hash = "sha256-SzdQGgHNnS5K6qw7uWNS9vffKapWZqz8Mm478zZm9ho=";
++    hash = "sha256-75gxTAIw4wZiNf0ZX/H/32UrhbJku9nd8zf5nQd8kVk=";
+   };
+ 
+   appimageContents = appimageTools.extract {
+@@ -48,6 +48,8 @@ let
+ 
+     executableName = "Jan-Desktop";
+ 
++    extraPkgs = pkgs: [ pkgs.libgpg-error ];
++
+     extraInstallCommands = ''
+       install -Dm444 ${appimageContents}/Jan.desktop -t $out/share/applications
+       cp -r ${appimageContents}/usr/share/icons $out/share
