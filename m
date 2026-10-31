@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 46.8.0.35631 -> 46.10.0.36042
-Date: Fri, 30 Oct 2026 16:52:48 +0000
-Message-ID: <579558.merged.1793379168@nixpkgs.nixlore.dev>
-In-Reply-To: <579558@nixpkgs.nixlore.dev>
-References: <579558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_113{, -bin}: 1.13.2 -> 1.13.3
+Date: Sat, 31 Oct 2026 14:08:32 +0000
+Message-ID: <579566.c6544455309@nixpkgs.nixlore.dev>
+In-Reply-To: <579566@nixpkgs.nixlore.dev>
+References: <579566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579558
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579566#issuecomment-6544455309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f2470433deed7733c77ebfc3a36a4d20c16753.
+As there are no regressions, probably we can merge this?
