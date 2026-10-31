@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caldav: 3.6.0 -> 3.7.0
-Date: Sat, 31 Oct 2026 18:08:58 +0000
-Message-ID: <581214.merged.1793470138@nixpkgs.nixlore.dev>
-In-Reply-To: <581214@nixpkgs.nixlore.dev>
-References: <581214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 24.8.0 -> 27.2.0
+Date: Sat, 31 Oct 2026 18:34:48 +0000
+Message-ID: <581203.c6547510120@nixpkgs.nixlore.dev>
+In-Reply-To: <581203@nixpkgs.nixlore.dev>
+References: <581203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581214
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581203#issuecomment-6547510120
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b6ff4995fa37ea5c4f6da9ee7d02a4c08a19665.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581203`
+Commit: `56f1297ba4a0a628aee64cd4953858b45ff0dafb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- eas-cli
