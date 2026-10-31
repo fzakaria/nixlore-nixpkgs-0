@@ -1,80 +1,30 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ipv4: free inet_opt and ireq_opt after an RCU grace period
-Date: Sat, 31 Oct 2026 09:49:27 +0000
-Message-ID: <581322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.15.15 -> 0.15.16
+Date: Sat, 31 Oct 2026 09:49:54 +0000
+Message-ID: <581321.c6541886484@nixpkgs.nixlore.dev>
+In-Reply-To: <581321@nixpkgs.nixlore.dev>
+References: <581321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581322
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581321#issuecomment-6541886484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3256)
+@hakan-demirli wants to merge this PR.
 
-## [CVE-2026-98432](https://tracker.security.nixos.org/suggestions/by-id/55415) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-98432))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: hakan-demirli is a maintainer of all touched packages on the master branch.
 
-**ipv4: free inet_opt and ireq_opt after an RCU grace period**
-In the Linux kernel, the following vulnerability has been resolved:
-
-ipv4: free inet_opt and ireq_opt after an RCU grace period
-
-tcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the
-child socket (newinet->inet_opt) without copying it.
-
-Another cpu can concurrently process a retransmitted SYN for the same
-request socket, and send a SYNACK from tcp_check_req().
-tcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt
-under rcu_read_lock() only, and ip_build_and_send_pkt() and
-ip_options_build() then read opt->optlen twice.
-
-Note that the SYNACK timer itself is not an issue: it holds a
-reference on its request socket, and inet_csk_reqsk_queue_drop()
-calls timer_delete_sync() before the child can be freed.
-
-Since commit 079096f103fa ("tcp/dccp: install syn_recv requests
-into ehash table"), request sockets are processed without holding
-the listener lock, so nothing prevents the child socket from being
-freed while the SYNACK is still being built. TCP child sockets do
-not have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt
-with a plain kfree(), leading to a use-after-free in
-ip_options_build().
-
-A similar issue exists with request socket migration
-(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE
-program). reqsk_timer_handler() clones the request socket with
-inet_reqsk_clone(), so that the old request socket and its clone
-share the same ireq_opt, then reqsk_migrate_reset() clears the
-pointer in the old one. Another cpu holding a reference on the old
-request socket can still be using these options (sending a SYNACK,
-or creating a child in tcp_v4_syn_recv_sock()) when the clone is
-freed, and tcp_v4_reqsk_destructor() also uses a plain kfree().
-
-Readers already use RCU, and other paths replacing inet_opt
-(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use
-kfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and
-tcp_v4_reqsk_destructor() as well.
-
-IPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()
-duplicates the options. tcp_v6_reqsk_destructor() has the same
-migration issue with ipv6_opt, which is only set by CALIPSO. This
-will be addressed in a separate patch.
-
-### References
-
-- https://git.kernel.org/stable/c/b3b027ef0cd322bfa839b9aaf5b27551eea54cf6
-- https://git.kernel.org/stable/c/95a8c8fa9f27dce64c40c41c062de7728bf34ab5
-- https://git.kernel.org/stable/c/89b5b1eb7d633c33832b7ff2c02e19a144705036
-- https://git.kernel.org/stable/c/742f73df544e03744f2981c467d6542fe8172a2a
-- https://git.kernel.org/stable/c/11a03ce3c4a62d84c10ccdfe47f8075006498568
-- https://git.kernel.org/stable/c/a47406c769f72c070386985488f1c4d057df86b2
-- https://git.kernel.org/stable/c/26d4c36d318cffbbd160884a0e4cec0da4da4936
-- https://git.kernel.org/stable/c/e3f33b0a1d89d738e2b913dab519226eaf76e15b
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/581322
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
