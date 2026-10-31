@@ -1,63 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] soapysdr-with-plugins: 0.8.1-unstable-2026-01-02 -> 0.9.0
-Date: Sat, 31 Oct 2026 12:31:17 +0000
-Message-ID: <581390@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] soapysdr: set strictDeps & __structuredAttrs
+Date: Sat, 31 Oct 2026 12:31:18 +0000
+Message-ID: <581390.patch.410e19777f36@nixpkgs.nixlore.dev>
+In-Reply-To: <581390@nixpkgs.nixlore.dev>
+References: <581390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/410e19777f366af5f43b4b7ab54359a52c595104
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the whole soapysdr ecosystem.
-
-Changelogs:
-https://github.com/pothosware/SoapySDR/blob/master/Changelog.txt
-
-https://github.com/pothosware/SoapyAirspy/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyAudio/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyBladeRF/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyHackRF/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyRemote/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyPlutoSDR/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyRTLSDR/blob/master/Changelog.txt
-https://github.com/pothosware/SoapyUHD/blob/master/Changelog.txt
-
-Note that `soapysdrplay` has not been updated `sdrplay` is currently broken.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581390
-base-commit: 8d102d0206782452639df4eecb6dcbb6d0deb0f4
+ pkgs/by-name/so/soapysdr/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/so/soapysdr/package.nix b/pkgs/by-name/so/soapysdr/package.nix
+index dd4b9be28947..df4fdebef924 100644
+--- a/pkgs/by-name/so/soapysdr/package.nix
++++ b/pkgs/by-name/so/soapysdr/package.nix
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-k1ocvnkgmucewWeUgj7hY8hj9gOBl3G2iH9KM2h/Sck=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
