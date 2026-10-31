@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-swagger: 0.36.6 -> 0.36.8
-Date: Sat, 31 Oct 2026 22:07:31 +0000
-Message-ID: <581555.patch.f61e1f3d5182@nixpkgs.nixlore.dev>
-In-Reply-To: <581555@nixpkgs.nixlore.dev>
-References: <581555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] ski: init at 0.7.9
+Date: Sat, 31 Oct 2026 22:11:02 +0000
+Message-ID: <581531.c6549807390@nixpkgs.nixlore.dev>
+In-Reply-To: <581531@nixpkgs.nixlore.dev>
+References: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581555/commits/f61e1f3d5182132df6b74a67a366987ab314dd9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#issuecomment-6549807390
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-swagger/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-swagger/package.nix b/pkgs/by-name/go/go-swagger/package.nix
-index e3d073b0da50..9b9d45d602bc 100644
---- a/pkgs/by-name/go/go-swagger/package.nix
-+++ b/pkgs/by-name/go/go-swagger/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-swagger";
--  version = "0.36.6";
-+  version = "0.36.8";
- 
-   src = fetchFromGitHub {
-     owner = "go-swagger";
-     repo = "go-swagger";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-toW7tpYYioEOTUDH8xVbpNSco303NUO7CpU/GGJKYtI=";
-+    hash = "sha256-7jUfGJAWwhODw3RfKy85VjSd1K2925xtNvUlT2KkL5w=";
-   };
- 
--  vendorHash = "sha256-bOtZLwX+m+JukowqWeqayaq+L0TP5PTMyox0AWWysmk=";
-+  vendorHash = "sha256-DIqJ3+gCxRSvS+HSSG5+dybjtTFeOYAmbAs+oWaOoEg=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 581531`
+Commit: [`419cac358c7e5ad26e2d1ef4a96d16541620bf12`](https://github.com/NixOS/nixpkgs/commit/419cac358c7e5ad26e2d1ef4a96d16541620bf12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/419cac358c7e5ad26e2d1ef4a96d16541620bf12..pull/581531/head))
+Merge: [`e7fa708e542b700a10fb7c869c709d4a6b2246d5`](https://github.com/NixOS/nixpkgs/commit/e7fa708e542b700a10fb7c869c709d4a6b2246d5)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/41245804646/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ski
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ski
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
