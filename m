@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tophcodes" <tophcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: enable structuredAttrs
-Date: Fri, 30 Oct 2026 21:09:01 +0000
-Message-ID: <580937.merged.1793394541@nixpkgs.nixlore.dev>
-In-Reply-To: <580937@nixpkgs.nixlore.dev>
-References: <580937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: herdr-desktop at 0.1.9
+Date: Sat, 31 Oct 2026 00:27:26 +0000
+Message-ID: <580925.c6536486768@nixpkgs.nixlore.dev>
+In-Reply-To: <580925@nixpkgs.nixlore.dev>
+References: <580925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580937
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580925#issuecomment-6536486768
+X-GitHub-Login: tophcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e5e4be1b53a780138dce435a343d7b2861b7d95.
+I sent my changes as a PR to your branch: Munksgaard/nixpkgs#1. It also bumps herdr-core to 0.1.15 and herdr-desktop to 0.1.10.
+
+Drafted with Claude Code (Claude Opus 5.5) and reviewed by me.
