@@ -1,133 +1,123 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jellyfin: security issues < 12.0
-Date: Sat, 31 Oct 2026 10:59:45 +0000
-Message-ID: <581350@nixpkgs.nixlore.dev>
+Subject: immich: security issues < 3.3.0
+Date: Sat, 31 Oct 2026 11:00:57 +0000
+Message-ID: <581351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581351
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3269)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3270)
 
-## [CVE-2026-119551](https://tracker.security.nixos.org/suggestions/by-id/64490) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119551))
+## [CVE-2026-119330](https://tracker.security.nixos.org/suggestions/by-id/64135) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119330))
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**3.5 LOW** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**Immich: A regular user can create SharedLink for album/asset belonging to another user through CreateSharedLink API**
+Immich is a high-performance self-hosted photo and video management solution. Prior to 3.2.0, the shared-link creation API accepted albumId and assetIds as independent fields in server/src/services/shared-link.service.ts but authorized only the resource selected by the requested link type. An authenticated attacker who already knew a victim-owned asset UUID could select SharedLinkType.Album for an attacker-owned album while supplying that UUID in assetIds; SharedLinkService.create() persisted the unchecked association in shared_link_asset and made the victim asset available through the new anonymous shared-link credential. This exposed victim metadata, thumbnails, and the byte-identical original file and created a persistent sharing relationship that could be redistributed. This issue is fixed in version 3.2.0.
+
+### References
+
+- [https://github.com/immich-app/immich/security/advisories/GHSA-g4w3-c888-cr93](https://github.com/immich-app/immich/security/advisories/GHSA-g4w3-c888-cr93) (`x_refsource_CONFIRM`)
+- [https://github.com/immich-app/immich/pull/30762](https://github.com/immich-app/immich/pull/30762) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/commit/6a61901e79972bbfe5690636a995e156219b9a8f](https://github.com/immich-app/immich/commit/6a61901e79972bbfe5690636a995e156219b9a8f) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/releases/tag/v3.2.0](https://github.com/immich-app/immich/releases/tag/v3.2.0) (`x_refsource_MISC`)
+
+## [CVE-2026-119329](https://tracker.security.nixos.org/suggestions/by-id/64574) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119329))
+
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Jellyfin through 12.4 Authorization Bypass via GET /Items/Suggestions**
-Jellyfin through 12.4 contains an authorization bypass vulnerability in SuggestionsController.GetSuggestions that allows authenticated non-administrator users to bypass library and parental restrictions by omitting the userId parameter. Attackers can repeatedly call GET /Items/Suggestions without userId to enumerate restricted items, including IDs and server filesystem paths, and then stream them.
+**Immich: Partner "view-only" sharing leaks GPS coordinates of the sharer's archived assets via GET /api/map/markers**
+Immich is a high-performance self-hosted photo and video management solution. Prior to 3.0.0, GET /api/map/markers used server/src/services/map.service.ts to add partner owner identifiers when withPartners=true, while server/src/repositories/map.repository.ts applied Archive visibility to every selected owner when isArchived=true. A view-only partner could therefore enumerate the GPS coordinates and existence of a sharer's archived photos or videos even though the timeline and direct-access paths exclude archived partner assets. The exposure is limited to location metadata and asset identifiers because image bytes remain protected by checkPartnerAccess. This issue is fixed in version 3.0.0.
 
 ### References
 
-- https://github.com/jellyfin/jellyfin/blob/v12.4/Jellyfin.Api/Controllers/SuggestionsController.cs#L70-L95 (`technical-description`)
-- [GitHub Security Advisory (GHSA-9x85-gx46-6522)](https://github.com/jellyfin/jellyfin/security/advisories/GHSA-9x85-gx46-6522) (`vendor-advisory`, `related`)
-- https://abraxaslabs.tech/research/jellyfin-suggestions-idor (`third-party-advisory`)
-- https://github.com/jellyfin/jellyfin (`product`)
-- [VulnCheck Advisory: Jellyfin through 12.4 Authorization Bypass via GET /Items/Suggestions](https://www.vulncheck.com/advisories/jellyfin-through-12.4-authorization-bypass-via-get-items-suggestions) (`third-party-advisory`)
+- [https://github.com/immich-app/immich/security/advisories/GHSA-hv27-723h-qfjq](https://github.com/immich-app/immich/security/advisories/GHSA-hv27-723h-qfjq) (`x_refsource_CONFIRM`)
+- [https://github.com/immich-app/immich/pull/29028](https://github.com/immich-app/immich/pull/29028) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/commit/b633cc4f046f198bc11648c486e1e6e3f19d26d5](https://github.com/immich-app/immich/commit/b633cc4f046f198bc11648c486e1e6e3f19d26d5) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/releases/tag/v3.0.0](https://github.com/immich-app/immich/releases/tag/v3.0.0) (`x_refsource_MISC`)
 
 ### Additional comment
 ```
-Needs something for stable
+Needs something for 26.05
 ```
-## [CVE-2026-119550](https://tracker.security.nixos.org/suggestions/by-id/64059) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119550))
+## [CVE-2026-119328](https://tracker.security.nixos.org/suggestions/by-id/64023) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119328))
 
-**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
 
-**Jellyfin through 12.4 Information Disclosure via GET /Playlists/{playlistId}**
-Jellyfin through 12.4 contains an information disclosure vulnerability in PlaylistsController.GetPlaylist that allows authenticated users to read hidden item IDs by requesting public or shared playlists. Restricted or parental-controlled users can obtain GUIDs of inaccessible library items from unfiltered playlist ItemIds and then stream that hidden media.
+**Immich: Unauthenticated filesystem path injection (arbitrary directory write + recursive delete) in the machine-learning service**
+Immich is a high-performance self-hosted photo and video management solution. Prior to 3.3.0, the unauthenticated machine-learning /predict endpoint in machine-learning/immich_ml/main.py accepted an options object and passed its values into model construction in machine-learning/immich_ml/models/base.py without restricting security-sensitive parameters. An attacker with network access to the service could set cache_dir to an arbitrary writable path, causing model downloads to write there and causing clear_cache() to pass that path to shutil.rmtree() after selected model-loading failures. Depending on filesystem permissions and the selected path, this could modify files in mounted data locations or recursively delete an attacker-selected directory. The model-name allowlist prevents this issue from becoming arbitrary-model deserialization or code execution. This issue is fixed in version 3.3.0.
 
 ### References
 
-- https://github.com/jellyfin/jellyfin/blob/v12.4/Jellyfin.Api/Controllers/PlaylistsController.cs#L177-L181 (`technical-description`)
-- [GitHub Security Advisory (GHSA-9x85-gx46-6522)](https://github.com/jellyfin/jellyfin/security/advisories/GHSA-9x85-gx46-6522) (`vendor-advisory`, `related`)
-- https://abraxaslabs.tech/research/jellyfin-playlist-itemids (`third-party-advisory`)
-- https://github.com/jellyfin/jellyfin (`product`)
-- [VulnCheck Advisory: Jellyfin through 12.4 Information Disclosure via GET /Playlists/{playlistId}](https://www.vulncheck.com/advisories/jellyfin-through-12.4-information-disclosure-via-get-playlists-playlistid) (`third-party-advisory`)
+- [https://github.com/immich-app/immich/security/advisories/GHSA-72rm-x7xr-v679](https://github.com/immich-app/immich/security/advisories/GHSA-72rm-x7xr-v679) (`x_refsource_CONFIRM`)
+- [https://github.com/immich-app/immich/pull/31856](https://github.com/immich-app/immich/pull/31856) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/commit/ab159b81182f26a8943f5dd66b719e8cdaad4626](https://github.com/immich-app/immich/commit/ab159b81182f26a8943f5dd66b719e8cdaad4626) (`x_refsource_MISC`)
+- [https://github.com/immich-app/immich/releases/tag/v3.3.0](https://github.com/immich-app/immich/releases/tag/v3.3.0) (`x_refsource_MISC`)
 
-### Additional comment
-```
-Needs something for stable
-```
 ## Affected packages
 
-- `jellyfin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jellyfin+in%3Atitle+-%3E+in%3Atitle))
-  - 12.4@master
-  - 10.11.11@release-26.05
-- `jellyfin-web` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jellyfin-web+in%3Atitle+-%3E+in%3Atitle))
-  - 12.4@master
-  - 10.11.11@release-26.05
+- `immich` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+immich+in%3Atitle+-%3E+in%3Atitle))
+  - 3.3.5@master
+  - 2.7.5@release-26.05
 
 ## Affected package maintainers
 
-@purcell, @jojosch, @nyanloutre, @minijackson
+@jvanbruegge, @dotlambda, @Scrumplex, @Titaniumtown, @diogotcorreia
 
 # Next steps
 
@@ -135,4 +125,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581350
+GitHub: https://github.com/NixOS/nixpkgs/issues/581351
