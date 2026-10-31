@@ -1,47 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cocoon: 0.13.2 -> 0.14.1
-Date: Sat, 31 Oct 2026 16:17:06 +0000
-Message-ID: <581464.patch.66af905d3549@nixpkgs.nixlore.dev>
-In-Reply-To: <581464@nixpkgs.nixlore.dev>
-References: <581464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix AOTInductor packages needing an executable stack
+Date: Sat, 31 Oct 2026 16:19:43 +0000
+Message-ID: <581462.r5723739724@nixpkgs.nixlore.dev>
+In-Reply-To: <581462@nixpkgs.nixlore.dev>
+References: <581462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581464/commits/66af905d35494c530dcf528171e3c3ed0b76694e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581462#pullrequestreview-5723739724
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cocoon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/co/cocoon/package.nix b/pkgs/by-name/co/cocoon/package.nix
-index 736d67fbac79..8c3f09658ec8 100644
---- a/pkgs/by-name/co/cocoon/package.nix
-+++ b/pkgs/by-name/co/cocoon/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cocoon";
--  version = "0.13.2";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "haileyok";
-     repo = "cocoon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lvRqf2BeP/ul6axI6oQ19ucQ+Hn2YUN1swB1o3t909U=";
-+    hash = "sha256-pvbEXY/ps+XB/Peq3+R76D2zd06Y33W1xzrnDiXiqxI=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-Dxbilj8A67jjOWqqkv4B1iekQ2oUg+5oVjP1ta4YOk0=";
-+  vendorHash = "sha256-2MF2rB+7DSjaF1bmyC2TcNaHFLaBOk6BIBFVDevPnDA=";
- 
-   passthru = {
-     tests = lib.optionalAttrs stdenvNoCC.hostPlatform.isLinux { inherit (nixosTests) cocoon; };
+The PR's base branch is set to `master`, and this PR causes 714 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
