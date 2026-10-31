@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk: 1.5.0 -> 1.5.1
-Date: Sat, 31 Oct 2026 00:57:46 +0000
-Message-ID: <581213.patch.4f848be58485@nixpkgs.nixlore.dev>
-In-Reply-To: <581213@nixpkgs.nixlore.dev>
-References: <581213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] open62541: 1.4.20 -> 1.4.22, modernize
+Date: Sat, 31 Oct 2026 01:00:29 +0000
+Message-ID: <581196.c6536867899@nixpkgs.nixlore.dev>
+In-Reply-To: <581196@nixpkgs.nixlore.dev>
+References: <581196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581213/commits/4f848be5848551cfbd4a9c04d73a6295d21f4c95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581196#issuecomment-6536867899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustdesk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@panicgh wants to merge this PR.
 
-diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-index 78f5129adaba..29d31c4e3bad 100644
---- a/pkgs/by-name/ru/rustdesk/package.nix
-+++ b/pkgs/by-name/ru/rustdesk/package.nix
-@@ -38,7 +38,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk";
--  version = "1.5.0";
-+  version = "1.5.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "rustdesk";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-1xa7X+swBIb8Lz3c6m8SeNZAiJWNCUpw+UbdSsMkeSk=";
-+    hash = "sha256-39gvQ2mbUHlDHRAouBDLSrUEHuJOkgjFZ681pdnSbXI=";
-   };
- 
--  cargoHash = "sha256-Ym4USlB1NJO0bm0cr2l/yZhoUBfxtd2uTkkjrR7iD3o=";
-+  cargoHash = "sha256-9isCpqoJUL+M3/GhT+JmKX1VH2vJ0CwiYanMGfcZsro=";
- 
-   patches = [
-     ./make-build-reproducible.patch
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: panicgh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: panicgh is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
