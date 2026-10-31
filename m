@@ -1,66 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avfs: 1.3.0 -> 1.4.0
-Date: Fri, 30 Oct 2026 08:41:51 +0000
-Message-ID: <579745.c6518703901@nixpkgs.nixlore.dev>
-In-Reply-To: <579745@nixpkgs.nixlore.dev>
-References: <579745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlab-plugins: init at 0-unstable-2025-08-15
+Date: Sat, 31 Oct 2026 20:46:28 +0000
+Message-ID: <579722.c6548919878@nixpkgs.nixlore.dev>
+In-Reply-To: <579722@nixpkgs.nixlore.dev>
+References: <579722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579745#issuecomment-6518703901
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579722#issuecomment-6548919878
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
-
-Command: `nixpkgs-review pr 579745`
-Commit: [`08dd544a1344f5fb9734726ac1b6f51ab2501ddc`](https://github.com/NixOS/nixpkgs/commit/08dd544a1344f5fb9734726ac1b6f51ab2501ddc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08dd544a1344f5fb9734726ac1b6f51ab2501ddc..pull/579745/head))
-Merge: [`f28c9cb6778b6e7d42465c02960d1ee3daa83343`](https://github.com/NixOS/nixpkgs/commit/f28c9cb6778b6e7d42465c02960d1ee3daa83343)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41026477125/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mrkriksmf3gsycshhad64fv52f6w6k0b-avfs-1.4.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/zdddsf0qkx3ql2gm25lspvl9s1fz42q4-avfs-1.4.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- avfs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- avfs
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- avfs
+Please check the AI guidelines for the commit message requirement.
