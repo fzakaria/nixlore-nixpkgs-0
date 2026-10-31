@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcli: 0.18.5 -> 0.19.0
-Date: Fri, 30 Oct 2026 05:28:59 +0000
-Message-ID: <550224.closed.1793338139@nixpkgs.nixlore.dev>
-In-Reply-To: <550224@nixpkgs.nixlore.dev>
-References: <550224@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_spoolman_0.23.1_=E2=86=92_0.26.0?=
+Date: Sat, 31 Oct 2026 14:44:36 +0000
+Message-ID: <550183.closed.1793457876@nixpkgs.nixlore.dev>
+In-Reply-To: <550183@nixpkgs.nixlore.dev>
+References: <550183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550224
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550183
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
