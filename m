@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 0.27.0 -> 0.28.0
-Date: Sat, 31 Oct 2026 11:24:17 +0000
-Message-ID: <581276.merged.1793445857@nixpkgs.nixlore.dev>
-In-Reply-To: <581276@nixpkgs.nixlore.dev>
-References: <581276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: fix darwin build
+Date: Sat, 31 Oct 2026 13:37:17 +0000
+Message-ID: <581275.r5722934485@nixpkgs.nixlore.dev>
+In-Reply-To: <581275@nixpkgs.nixlore.dev>
+References: <581275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581276
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581275#pullrequestreview-5722934485
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36259df1b80a23f037db113acec911679f1c3cc6.
+Approved.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
