@@ -1,37 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] chromium-hsts-preload-list: 155.0.8053.3 -> 156.0.8068.1
-Date: Sat, 31 Oct 2026 14:36:42 +0000
-Message-ID: <581424.patch.4c0403986b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] pdfjs: init at 6.3.289
+Date: Sat, 31 Oct 2026 14:36:43 +0000
+Message-ID: <581424.patch.c5758eac61e8@nixpkgs.nixlore.dev>
 In-Reply-To: <581424@nixpkgs.nixlore.dev>
 References: <581424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424/commits/4c0403986b590c804d3212edb8b5a7a9c35b09ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424/commits/c5758eac61e86f7c9e8461da1fbe1b1a9447ca1b
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fc4142119a8063db22a2aaae5ce7923d9405da1)
+(cherry picked from commit 19dfffa7e281287e00d8fe017a045174f1bb19d4)
 ---
- pkgs/by-name/ch/chromium-hsts-preload-list/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pd/pdfjs/package.nix | 37 +++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/pd/pdfjs/package.nix
 
-diff --git a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-index 86672afb90e3..7bee1c0be809 100644
---- a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-+++ b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "chromium-hsts-preload-list";
--  version = "155.0.8053.3";
-+  version = "156.0.8068.1";
- 
-   src = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${finalAttrs.version}/net/http/transport_security_state_static.json";
--    hash = "sha256-GIC2O/GOHi7MpYKiLYlmiLHwh1nzvdCHcUSb3fC18I4=";
-+    hash = "sha256-IqKm5y6lcbqA7EeP2pDGX8+tVLHSs/gBUAi8PIuIydY=";
-   };
- 
-   dontUnpack = true;
+diff --git a/pkgs/by-name/pd/pdfjs/package.nix b/pkgs/by-name/pd/pdfjs/package.nix
+new file mode 100644
+index 000000000000..ac8be4748b4a
+--- /dev/null
++++ b/pkgs/by-name/pd/pdfjs/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "pdfjs";
++  version = "6.3.289";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchzip {
++    url = "https://github.com/mozilla/pdf.js/releases/download/v${finalAttrs.version}/pdfjs-${finalAttrs.version}-dist.zip";
++    hash = "sha256-v8LoUEOgG8t1Al4vpKrXZ3D4HEDXd4bqRUFqUbN63qk=";
++    stripRoot = false;
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/pdf.js
++    cp -r build web LICENSE $out/share/pdf.js/
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "JavaScript PDF reader and viewer";
++    homepage = "https://mozilla.github.io/pdf.js/";
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ schembriaiden ];
++    platforms = lib.platforms.all;
++  };
++})
