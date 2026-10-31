@@ -1,31 +1,31 @@
-From: "dhawos" <dhawos@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.1.23 -> 2.1.24 (alpha,headless,space-age)
+Subject: [PATCH 39/42] motion: unbreak on darwin
 Date: Sat, 31 Oct 2026 23:29:25 +0000
-Message-ID: <581572.c6550591307@nixpkgs.nixlore.dev>
-In-Reply-To: <581572@nixpkgs.nixlore.dev>
-References: <581572@nixpkgs.nixlore.dev>
+Message-ID: <581583.patch.f879e0672b00@nixpkgs.nixlore.dev>
+In-Reply-To: <581583@nixpkgs.nixlore.dev>
+References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581572#issuecomment-6550591307
-X-GitHub-Login: dhawos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/f879e0672b005f4adf3385f29135e4bd6644ebb6
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581572`
-Commit: `6adbadfd9efad199104cd9f9c56b1de5912e0ec1`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/mo/motion/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-  ✅ 3 packages built:
-
-- factorio-headless
-- factorio
-- factorio-space-age
-
-<
+diff --git a/pkgs/by-name/mo/motion/package.nix b/pkgs/by-name/mo/motion/package.nix
+index 83a86f860361..027feca0a18a 100644
+--- a/pkgs/by-name/mo/motion/package.nix
++++ b/pkgs/by-name/mo/motion/package.nix
+@@ -47,8 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+       veprbl
+     ];
+     platforms = lib.platforms.unix;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
+     mainProgram = "motion";
+   };
+ })
