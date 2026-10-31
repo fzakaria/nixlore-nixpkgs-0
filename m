@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu-lint: 1.3.0 -> 1.6.0
-Date: Fri, 30 Oct 2026 05:29:13 +0000
-Message-ID: <550902.closed.1793338153@nixpkgs.nixlore.dev>
-In-Reply-To: <550902@nixpkgs.nixlore.dev>
-References: <550902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] adminneo: 5.3.0 -> 5.5.1
+Date: Sat, 31 Oct 2026 21:26:44 +0000
+Message-ID: <550926.reopened.1793482004@nixpkgs.nixlore.dev>
+In-Reply-To: <550926@nixpkgs.nixlore.dev>
+References: <550926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550902
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550926
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
