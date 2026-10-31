@@ -1,17 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
-Date: Sat, 31 Oct 2026 20:57:24 +0000
-Message-ID: <573087.c6549037250@nixpkgs.nixlore.dev>
-In-Reply-To: <573087@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elogind: fix license
+Date: Sat, 31 Oct 2026 21:30:49 +0000
+Message-ID: <573311.c6549388496@nixpkgs.nixlore.dev>
+In-Reply-To: <573311@nixpkgs.nixlore.dev>
+References: <573311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6549037250
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573311#issuecomment-6549388496
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I love how they keep revamping the way the application is built every other patch release (it feels like). 2.2.2 -> 2.2.3 removes the Tauri build for desktop, and fully migrates to Electron (for desktop only, the Tauri source is still there for other platforms). I made a draft for this package [here](https://git.bartoostveen.nl/bart/nix-packages/src/commit/de49906ed8bffa99c3d53f56ff6ef7ecfd924614/pkgs/sable-next-desktop/package.nix). Note it depends on Electron 45, which does not have a source build or binary package in nixpkgs yet. It still needs work as `desktop-file-utils` does not get included in the final wrapped package yet, which is a problem, since the deep linking functionality depends on that, and the build does not run tests yet.
-
-Very unstable 'stable release' I see lmao
+With that PR merged after changes, it turns out that the preference in this scenario is indeed to use `AND`. I guess things have changed after that Discourse post was made. Sorry for the noise.
