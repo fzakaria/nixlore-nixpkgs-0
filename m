@@ -1,31 +1,55 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotenv-cli: add kamadorueda to maintainers
-Date: Sat, 31 Oct 2026 20:35:35 +0000
-Message-ID: <581524.patch.cb3013ec92ae@nixpkgs.nixlore.dev>
-In-Reply-To: <581524@nixpkgs.nixlore.dev>
-References: <581524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lazysql: 0.5.9 -> 0.7.0
+Date: Sat, 31 Oct 2026 20:35:40 +0000
+Message-ID: <581525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581524/commits/cb3013ec92ae466ca7c8e2fe24cd905c6273b03a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581525
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
----
- pkgs/by-name/do/dotenv-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/jorgerojas26/lazysql/releases/tag/v0.7.0
 
-diff --git a/pkgs/by-name/do/dotenv-cli/package.nix b/pkgs/by-name/do/dotenv-cli/package.nix
-index 54adc90e3437..da5a52d311f0 100644
---- a/pkgs/by-name/do/dotenv-cli/package.nix
-+++ b/pkgs/by-name/do/dotenv-cli/package.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/entropitor/dotenv-cli/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "dotenv";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ kamadorueda ];
-   };
- })
+The r-ryantm PR #570472 does the same bump but is based on the file before its refactor (finalAttrs, versionCheckHook), so it conflicts; this one is on current master and supersedes it. It has no maintainer and I use it, so I add myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+`nixpkgs-review` on x86_64-linux: 1 package built (lazysql). `versionCheckHook` OK, `lazysql --version` prints 0.7.0.
+
+This change was prepared with the help of an AI assistant (see the `Assisted-by` trailer) and reviewed and tested by me.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581525
+base-commit: c223c9ebe860f80b13ddfe308fea11883462b756
