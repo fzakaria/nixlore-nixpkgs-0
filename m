@@ -1,54 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] goarista: fix update script, 0-unstable-2025-12-01 -> 0-unstable-2026-09-27
-Date: Sat, 31 Oct 2026 21:42:58 +0000
-Message-ID: <581549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] goarista: fix update script for arbitrary tag prefixes
+Date: Sat, 31 Oct 2026 21:42:59 +0000
+Message-ID: <581549.patch.185154f8e972@nixpkgs.nixlore.dev>
+In-Reply-To: <581549@nixpkgs.nixlore.dev>
+References: <581549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581549/commits/185154f8e97213b40955217978cba9602ed7370b
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #525612, where the update script leaked the new upstream tag `untagged-ac532b8620c4bd49962c` into the version.
-
-- Fix `update.sh` to replace any tag prefix with `0` instead of only `ockafka-v0.0.5`.
-- Bump to upstream HEAD using the fixed script.
-
-Changes: https://github.com/aristanetworks/goarista/compare/a373d7c9f0d9de57f4e1fcfe9adc868c7104f9cd...aaff1a13d702c35eba8df1cab3d7973ff828e139
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nix-update --version branch prefixes the version with the latest tag.
+The script only stripped ockafka-v0.0.5, so a new upstream tag
+(untagged-ac532b8620c4bd49962c) leaked into the version string, see
+#525612. Replace any tag prefix with 0 instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581549
-base-commit: 4e03afeea56fd9fd86ced423880fe261f564f593
+ pkgs/by-name/go/goarista/update.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/goarista/update.sh b/pkgs/by-name/go/goarista/update.sh
+index 900cb5dc9643..d5a80b0f3f51 100755
+--- a/pkgs/by-name/go/goarista/update.sh
++++ b/pkgs/by-name/go/goarista/update.sh
+@@ -5,7 +5,7 @@ set -eou pipefail
+ 
+ nix-update pkgs.goarista --version branch
+ 
+-# The last github release in 2020 was named ockafka-v0.0.5.
+-# I don't want this in the version name, it's from when Arista
+-# was doing per-package releases in the repo, and not just trunk
+-sed -i 's/ockafka-v0\.0\.5-/0-/' pkgs/by-name/go/goarista/package.nix
++# nix-update prefixes the version with the latest tag (e.g. the 2020
++# per-package release ockafka-v0.0.5, or stray tags like untagged-<hash>).
++# None of those describe trunk, so always use 0 as the version prefix.
++sed -i -E 's/version = "[^"]*-unstable-/version = "0-unstable-/' pkgs/by-name/go/goarista/package.nix
