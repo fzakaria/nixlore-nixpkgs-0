@@ -1,39 +1,41 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isd: 0.6.2 -> 0.6.3 https://github.com/kainctl/isd/releases/tag/v0.6.3
-Date: Sat, 31 Oct 2026 20:58:07 +0000
-Message-ID: <581536.patch.a990b01e9a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <581536@nixpkgs.nixlore.dev>
-References: <581536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] folia-major: refactor; 0.7.15 -> 0.8.2; package windowtolayer and darwin-click-guard
+Date: Sat, 31 Oct 2026 21:02:47 +0000
+Message-ID: <581532.c6549094819@nixpkgs.nixlore.dev>
+In-Reply-To: <581532@nixpkgs.nixlore.dev>
+References: <581532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581536/commits/a990b01e9a4a02fd0a8b9275a8b8400e6eb0da33
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581532#issuecomment-6549094819
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/is/isd/package.nix b/pkgs/by-name/is/isd/package.nix
-index 06cd7dc2e67b..ec0491bb0af4 100644
---- a/pkgs/by-name/is/isd/package.nix
-+++ b/pkgs/by-name/is/isd/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "isd";
--  version = "0.6.2";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kainctl";
-     repo = "isd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aIVZvsmIZRHKg7267wxWzmcwAqleu4i7z5GHSNJi260=";
-+    hash = "sha256-7R+FT1YPJLkYHi9XBWIkuDL/xaarBIX/4ic3KW/aqpc=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581532`
+Commit: [`d5a0c31a0d7452d55bfb4fc4fa8620ff203fce37`](https://github.com/NixOS/nixpkgs/commit/d5a0c31a0d7452d55bfb4fc4fa8620ff203fce37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5a0c31a0d7452d55bfb4fc4fa8620ff203fce37..pull/581532/head))
+Merge: [`a2149056e204e1625eb210207fde0cd82cb5f6d6`](https://github.com/NixOS/nixpkgs/commit/a2149056e204e1625eb210207fde0cd82cb5f6d6)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/41240996988/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- folia-major
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- folia-major
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- folia-major
