@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q2repro: 0-unstable-2026-09-27 -> 0-unstable-2026-10-07
-Date: Fri, 30 Oct 2026 22:33:05 +0000
-Message-ID: <580986.merged.1793399585@nixpkgs.nixlore.dev>
-In-Reply-To: <580986@nixpkgs.nixlore.dev>
-References: <580986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.4.1 -> 1.4.2
+Date: Sat, 31 Oct 2026 09:11:15 +0000
+Message-ID: <581004.c6541538343@nixpkgs.nixlore.dev>
+In-Reply-To: <581004@nixpkgs.nixlore.dev>
+References: <581004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580986
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581004#issuecomment-6541538343
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd1a0cb0c205bdf1e9ef10c0444ca20772268fcd.
+Tested the binary, looks good
