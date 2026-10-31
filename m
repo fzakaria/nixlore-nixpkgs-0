@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html5-parser: 0.4.12 -> 0.5.0
-Date: Sat, 31 Oct 2026 14:14:36 +0000
-Message-ID: <581344.c6544531419@nixpkgs.nixlore.dev>
-In-Reply-To: <581344@nixpkgs.nixlore.dev>
-References: <581344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610301 -> 0.1.202610311
+Date: Sat, 31 Oct 2026 14:16:41 +0000
+Message-ID: <581337.c6544556320@nixpkgs.nixlore.dev>
+In-Reply-To: <581337@nixpkgs.nixlore.dev>
+References: <581337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581344#issuecomment-6544531419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581337#issuecomment-6544556320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581344`
-Commit: `1f5422b765e8e38867115a43ff5b9a774e051419`
+Command: `nixpkgs-review pr 581337`
+Commit: `2d66f26f2c50ba1980f2ed16ebdbf97cea8d6e49`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 6 packages built:
+  ✅ 5 packages built:
 
-- python314Packages.html5-parser
-- python313Packages.html5-parser
-- calibre-no-speech
-- calibre
-- unbook
-- convertx
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- prowler
