@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.frozendict: 2.4.7 -> 2.5.1
-Date: Sat, 31 Oct 2026 19:57:04 +0000
-Message-ID: <581514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.frozendict: 2.4.7 -> 2.5.1
+Date: Sat, 31 Oct 2026 19:57:05 +0000
+Message-ID: <581514.patch.566c2b1d790c@nixpkgs.nixlore.dev>
+In-Reply-To: <581514@nixpkgs.nixlore.dev>
+References: <581514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581514/commits/566c2b1d790c856bbd31fd7f3f8bf0a3d49da7f6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Marco-Sulla/python-frozendict/releases/tag/v2.5.1
 Changelog: https://github.com/Marco-Sulla/python-frozendict/releases/tag/v2.5.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581514
-base-commit: 354fac4dc6ff113f8cd019c73aa344050c3271c7
+ pkgs/development/python-modules/frozendict/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
+index 7a24e8288dc1..ab54bc6e7852 100644
+--- a/pkgs/development/python-modules/frozendict/default.nix
++++ b/pkgs/development/python-modules/frozendict/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "frozendict";
+-  version = "2.4.7";
++  version = "2.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Marco-Sulla";
+     repo = "python-frozendict";
+     tag = "v${version}";
+-    hash = "sha256-ehx8X3jbKls/DVgCzWJ+nTX+m/Cdknnu/sjrAMxnJFo=";
++    hash = "sha256-oYrIhRh1E9EHzY2lyT1aIxO6JrAqtuZJt0GmqMolOH0=";
+   };
+ 
+   # build C version if it exists
