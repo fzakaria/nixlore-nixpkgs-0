@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vermin: remove pythonMetadataCheckHook hack
-Date: Sat, 31 Oct 2026 19:37:54 +0000
-Message-ID: <581046.merged.1793475474@nixpkgs.nixlore.dev>
-In-Reply-To: <581046@nixpkgs.nixlore.dev>
-References: <581046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zulu{8,11,17,21,25,27}: update, add updateScript
+Date: Sat, 31 Oct 2026 20:27:29 +0000
+Message-ID: <581020.c6548723492@nixpkgs.nixlore.dev>
+In-Reply-To: <581020@nixpkgs.nixlore.dev>
+References: <581020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581020#issuecomment-6548723492
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 354fac4dc6ff113f8cd019c73aa344050c3271c7.
+Thanks. This will be really useful to keep the zulu JDKs up to date.
