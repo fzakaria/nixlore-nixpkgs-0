@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: add nix-update-script for auto update
-Date: Sat, 31 Oct 2026 02:01:14 +0000
-Message-ID: <578392.merged.1793412074@nixpkgs.nixlore.dev>
-In-Reply-To: <578392@nixpkgs.nixlore.dev>
-References: <578392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upterm: 0.29.0 -> 0.41.1; upterm: add debtquity as maintainer
+Date: Sat, 31 Oct 2026 04:10:50 +0000
+Message-ID: <578147.c6538835254@nixpkgs.nixlore.dev>
+In-Reply-To: <578147@nixpkgs.nixlore.dev>
+References: <578147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578392
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578147#issuecomment-6538835254
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2161f18f91af3169a559fded6d39761d69be930.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578147 --tests`
+Commit: `3fc0863411f3f48cff182c17c6fcd38d408c22f4`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- upterm.tests.version
+- upterm.tests.uptermd
+
+  ✅ 1 package built:
+
+- upterm
