@@ -1,15 +1,17 @@
-From: "lpn256" <lpn256@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n-m3u8dl-re: shaka-packager not found, init log failed in read-only nix store fs
-Date: Fri, 30 Oct 2026 22:05:35 +0000
-Message-ID: <580617.c6534493099@nixpkgs.nixlore.dev>
-In-Reply-To: <580617@nixpkgs.nixlore.dev>
-References: <580617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: add gpuCheck
+Date: Sat, 31 Oct 2026 18:39:14 +0000
+Message-ID: <580609.r5724338611@nixpkgs.nixlore.dev>
+In-Reply-To: <580609@nixpkgs.nixlore.dev>
+References: <580609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580617#issuecomment-6534493099
-X-GitHub-Login: lpn256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580609#pullrequestreview-5724338611
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adding, only Shaka is broken. Bento4 works fine.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
