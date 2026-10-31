@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610301 -> 0.1.202610311
-Date: Sat, 31 Oct 2026 14:16:41 +0000
-Message-ID: <581337.c6544556320@nixpkgs.nixlore.dev>
-In-Reply-To: <581337@nixpkgs.nixlore.dev>
-References: <581337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 7.5.0 -> 7.6.0
+Date: Sat, 31 Oct 2026 14:23:08 +0000
+Message-ID: <581324.c6544632756@nixpkgs.nixlore.dev>
+In-Reply-To: <581324@nixpkgs.nixlore.dev>
+References: <581324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581337#issuecomment-6544556320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581324#issuecomment-6544632756
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581337`
-Commit: `2d66f26f2c50ba1980f2ed16ebdbf97cea8d6e49`
+Command: `nixpkgs-review pr 581324 --tests`
+Commit: `667aae1df39de0df38e8fa8195715416e806778f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 1 package built:
 
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- prowler
+- matrix-hookshot
