@@ -1,111 +1,51 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] martin: fix build with newer gcc
-Date: Sat, 31 Oct 2026 15:48:52 +0000
-Message-ID: <581447.patch.b2d4db4b7bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <581447@nixpkgs.nixlore.dev>
-References: <581447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libselinux: add Python build frontend for bindings
+Date: Sat, 31 Oct 2026 15:49:19 +0000
+Message-ID: <581448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581447/commits/b2d4db4b7bd19f0433d84786a2ff86cea979351b
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581448
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/martin/fix-build-gcc15.patch | 40 ++++++++++++++++++++
- pkgs/by-name/ma/martin/package.nix           | 12 +++++-
- 2 files changed, 51 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ma/martin/fix-build-gcc15.patch
+Add the Python build frontend required by libselinux 3.11's bindings build.
 
-diff --git a/pkgs/by-name/ma/martin/fix-build-gcc15.patch b/pkgs/by-name/ma/martin/fix-build-gcc15.patch
-new file mode 100644
-index 000000000000..f7652350a010
---- /dev/null
-+++ b/pkgs/by-name/ma/martin/fix-build-gcc15.patch
-@@ -0,0 +1,40 @@
-+diff --git c/Cargo.lock i/Cargo.lock
-+index aefa9cb5..44d51258 100644
-+--- c/Cargo.lock
-++++ i/Cargo.lock
-+@@ -5257,18 +5257,18 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
-+ 
-+ [[package]]
-+ name = "libdeflate-sys"
-+-version = "1.24.0"
-++version = "1.26.1"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "805824325366c44599dfeb62850fe3c7d7b3e3d75f9ab46785bc7dba3676815c"
-++checksum = "d7870e5fbd2766179a937c725fb11f4ca0ef025d982beb61bd3ce755425bd19c"
-+ dependencies = [
-+  "cc",
-+ ]
-+ 
-+ [[package]]
-+ name = "libdeflater"
-+-version = "1.24.0"
-++version = "1.26.1"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "b270bcc7e9d6dce967a504a55b1b0444f966aa9184e8605b531bc0492abb30bb"
-++checksum = "0cbb8285d2e2bd4b8d4155840ae81929354b4ba0d7b3c272c84761ffa2141e1f"
-+ dependencies = [
-+  "libdeflate-sys",
-+ ]
-+diff --git c/deny.toml i/deny.toml
-+index 4bb3aeb5..57c1c379 100644
-+--- c/deny.toml
-++++ i/deny.toml
-+@@ -70,8 +70,6 @@ skip-tree = []
-+ deny = [
-+     # The last-known-good versions are pinned in `just update`; ban everything newer
-+     # until a release is verified to build on all targets (musl + Windows).
-+-    { crate = "libdeflater:>1.24.0", reason = "1.25.x bundles libdeflate 1.25, which does not compile under musl" },
-+-    { crate = "libdeflate-sys:>1.24.0", reason = "1.25.x bundles libdeflate 1.25, which does not compile under musl" },
-+     { crate = "freetype-sys:>0.20.1", reason = "newer releases bundle a libpng that fails to compile (missing zlib.h) on musl and Windows" },
-+     { crate = "freetype-rs:>0.35.0", reason = "newer releases depend on freetype-sys >0.20.1 which fails to compile on musl and Windows" },
-+     { crate = "sdf_glyph_renderer:>1.0.2", reason = "newer releases depend on freetype-rs >0.35.0 which fails to compile on musl and Windows" },
-diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
-index 3e2dad381de2..e980864b1f27 100644
---- a/pkgs/by-name/ma/martin/package.nix
-+++ b/pkgs/by-name/ma/martin/package.nix
-@@ -6,10 +6,15 @@
-   buildNpmPackage,
-   rustPlatform,
-   pkg-config,
-+
-+  aws-lc,
-   curl,
-   libuv,
-   libz,
-   openssl,
-+  sqlite,
-+  zstd,
-+
-   postgresql,
-   postgresqlTestHook,
-   nix-update-script,
-@@ -58,7 +63,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   patches = [ ./dont-build-webui.patch ];
- 
--  cargoHash = "sha256-p5sAkmMTirMdmXnVb2aqGKhPYpX/uluvzq0uw4W1Bt8=";
-+  cargoPatches = [ ./fix-build-gcc15.patch ];
-+
-+  cargoHash = "sha256-yZFVK6BaaGutxDWu0WFa6HZtdoIhgSADYclz+ULAy0s=";
- 
-   webui = buildNpmPackage {
-     pname = "martin-ui";
-@@ -99,10 +106,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    aws-lc
-     curl
-     libuv
-     libz
-     openssl
-+    sqlite
-+    zstd
-   ];
- 
-   nativeCheckInputs = [
+Assisted-by: Pi (gpt-6.1-sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581448
+base-commit: ce92d77f045a17c8e934ed60447c997e2c34e9a9
