@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashgbx: 4.4 -> 5.1
-Date: Fri, 30 Oct 2026 05:04:22 +0000
-Message-ID: <468780.closed.1793336662@nixpkgs.nixlore.dev>
-In-Reply-To: <468780@nixpkgs.nixlore.dev>
-References: <468780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
+Date: Sat, 31 Oct 2026 23:06:36 +0000
+Message-ID: <468565.c6550363696@nixpkgs.nixlore.dev>
+In-Reply-To: <468565@nixpkgs.nixlore.dev>
+References: <468565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468780
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#issuecomment-6550363696
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+distroshelf is `1.5.2` on master
