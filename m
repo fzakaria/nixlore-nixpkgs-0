@@ -1,15 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapv: 1.1.2.0 -> 1.1.3.0
-Date: Thu, 10 Dec 2026 05:11:15 +0000
-Message-ID: <577446.merged.1796879475@nixpkgs.nixlore.dev>
-In-Reply-To: <577446@nixpkgs.nixlore.dev>
-References: <577446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-hookshot: 7.5.0 -> 7.6.0
+Date: Sat, 31 Oct 2026 14:33:54 +0000
+Message-ID: <581423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577446
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 580fb7955c8f83d478072f08147816b455060a2e.
+Bot-based backport to `release-26.05`, triggered by a label in #581324.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581423
+base-commit: c93e21125adfeb24b802676df74b39233bf9abb6
