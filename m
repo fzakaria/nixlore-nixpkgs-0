@@ -1,17 +1,15 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcap: use new upstream source
-Date: Sat, 31 Oct 2026 11:57:35 +0000
-Message-ID: <581377.c6543059180@nixpkgs.nixlore.dev>
-In-Reply-To: <581377@nixpkgs.nixlore.dev>
-References: <581377@nixpkgs.nixlore.dev>
+Subject: Re: mesa: Cannot build without d3d12 and microsoft-experimental
+Date: Sat, 31 Oct 2026 11:58:55 +0000
+Message-ID: <581378.c6543072303@nixpkgs.nixlore.dev>
+In-Reply-To: <581378@nixpkgs.nixlore.dev>
+References: <581378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581377#issuecomment-6543059180
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581378#issuecomment-6543072303
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just pointing the existing updateScript at the new upstream repository should work: the tags there are in the format the update script expects (...except one older release with what looks like a mispaste or script error in its tag, `2.1.49^{}`).
-
-Ready for review, hopefully for real this time...
+This is really unsupported, but if you want to make your override work, you can simply `mkdir $spirv2dxil` in `postBuild`.
