@@ -1,27 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Sat, 31 Oct 2026 04:50:32 +0000
-Message-ID: <574229.rc4430583369@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.rc4290007324@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.rc4290007324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angular-cli: init at 22.2.3
+Date: Sat, 31 Oct 2026 11:05:41 +0000
+Message-ID: <574067.c6542576805@nixpkgs.nixlore.dev>
+In-Reply-To: <574067@nixpkgs.nixlore.dev>
+References: <574067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4430583369
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574067#issuecomment-6542576805
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
-> @@ -105,21 +122,27 @@ in
-> [...]
-> +      };
-> +      serviceConfig = {
-> +        StandardInput = "file:/dev/urandom";
-> +        # djbdns softlimit: -d DATALIMIT and -o250 open files.
-> +        LimitDATA = 3000000;
-> +        LimitNOFILE = 250;
-> +        ExecStart = "${lib.getExe' pkgs.daemontools "envuidgid"} dnscache ${lib.getExe' cfg.package "dnscache"}";
-> +      };
+v22.3.0 is out
 
-Any updates on this?
+https://github.com/angular/angular-cli/releases/tag/v22.3.0
