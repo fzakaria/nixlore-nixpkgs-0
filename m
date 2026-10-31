@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] freetube: 0.25.3 -> 0.25.3-unstable-2026-10-23
-Date: Sat, 31 Oct 2026 03:12:16 +0000
-Message-ID: <581185.merged.1793416336@nixpkgs.nixlore.dev>
-In-Reply-To: <581185@nixpkgs.nixlore.dev>
-References: <581185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimstack: init at 1.1.0
+Date: Sat, 31 Oct 2026 05:10:53 +0000
+Message-ID: <581142.rc4430635460@nixpkgs.nixlore.dev>
+In-Reply-To: <581142.patch.61b5921860b2@nixpkgs.nixlore.dev>
+References: <581142@nixpkgs.nixlore.dev> <581142.patch.61b5921860b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581185
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581142#discussion_r4430635460
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0d97283b57f13f9ce98472a486e742acf936ed38.
+> diff --git a/pkgs/by-name/ri/rimstack/package.nix b/pkgs/by-name/ri/rimstack/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  meta = {
+> +    description = "Mod manager for RimWorld";
+> +    homepage = "https://github.com/TheForgotten69/RimStack";
+> +    changelog = "https://github.com/TheForgotten69/RimStack/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ neolouker ];
+> +    mainProgram = "rimstack";
+> +    platforms = [ "x86_64-linux" ];
+
+Seems like this is available on darwin too
