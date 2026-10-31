@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsgolint: 7.0.2004 -> 7.0.2005
-Date: Sat, 31 Oct 2026 02:31:27 +0000
-Message-ID: <581117.merged.1793413887@nixpkgs.nixlore.dev>
-In-Reply-To: <581117@nixpkgs.nixlore.dev>
-References: <581117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: `__structuredAttrs` and split outputs
+Date: Sat, 31 Oct 2026 03:03:52 +0000
+Message-ID: <581116.c6538164112@nixpkgs.nixlore.dev>
+In-Reply-To: <581116@nixpkgs.nixlore.dev>
+References: <581116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581117
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581116#issuecomment-6538164112
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab7f6ed32a30fe29a71c0c6edb71154bed93ed1c.
+This will likely need a rebase following #577117
