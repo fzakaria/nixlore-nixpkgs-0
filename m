@@ -1,10 +1,12 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] kargo: 1.9.6 -> 1.9.9
-Date: Sat, 31 Oct 2026 18:42:39 +0000
-Message-ID: <581488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kargo: 1.9.6 -> 1.9.9
+Date: Sat, 31 Oct 2026 18:42:40 +0000
+Message-ID: <581488.patch.4cb229bbb125@nixpkgs.nixlore.dev>
+In-Reply-To: <581488@nixpkgs.nixlore.dev>
+References: <581488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581488/commits/4cb229bbb125f92c56904b3e80dc0c73a9a14dc5
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 fix #581342
 
-[CVE-2026-61850](https://tracker.security.nixos.org/suggestions/by-id/64029)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: only 26.05 is affected
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581488
-base-commit: 30e1640b918e1e4a4c56ccd69d1d3ad708d8cc0f
+ pkgs/by-name/ka/kargo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
+index 1c842c896b04..a8125ce94990 100644
+--- a/pkgs/by-name/ka/kargo/package.nix
++++ b/pkgs/by-name/ka/kargo/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "kargo";
+-  version = "1.9.6";
++  version = "1.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "akuity";
+     repo = "kargo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1r6XHtYbY107KwXHXv+AZd/y0TFa/LgU513bAhQPvPk=";
++    hash = "sha256-zqGXsqvdWA3H//+RrlX1b1IKRPmuqgsCwuPQr1rOlT8=";
+   };
+ 
+   vendorHash = "sha256-ir73yLXLOs6/6YX72EeyMcGLsImRkGmH4vppwKeOD+A=";
