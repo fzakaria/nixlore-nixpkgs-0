@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-10-06 -> 0-unstable-2026-10-14
-Date: Sat, 31 Oct 2026 14:13:15 +0000
-Message-ID: <573198.c6544514363@nixpkgs.nixlore.dev>
-In-Reply-To: <573198@nixpkgs.nixlore.dev>
-References: <573198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Sat, 31 Oct 2026 15:38:47 +0000
+Message-ID: <573087.c6545512089@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573198#issuecomment-6544514363
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6545512089
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-573198-to-release-26.05 origin/release-26.05
-cd .worktree/backport-573198-to-release-26.05
-git switch --create backport-573198-to-release-26.05
-git cherry-pick -x e42e09483fdc1e213a994dea8c940b5b817392bb
-```
+I love how they keep revamping the way the application is built every other patch release (it feels like). 2.2.2 -> 2.2.3 removes the Tauri build for desktop, and fully migrates to Electron (for desktop only, the Tauri source is still there for other platforms). I made a draft for this package [here](https://git.bartoostveen.nl/bart/nix-packages/src/commit/de49906ed8bffa99c3d53f56ff6ef7ecfd924614/pkgs/sable-next-desktop/package.nix). Note it depends on Electron 45, which does not have a source build or binary package in nixpkgs yet. It still needs work as `desktop-file-utils` does not get included in the final wrapped package yet, which is a problem, since the deep linking functionality depends on that, and the build does not run tests yet.
