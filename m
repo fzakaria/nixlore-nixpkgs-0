@@ -1,60 +1,56 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.wtforms-htmx-components: init at 0.3.0
-Date: Sat, 31 Oct 2026 18:52:24 +0000
-Message-ID: <581494.patch.37bced077480@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.pytest-mysql: init at 5.0.1
+Date: Sat, 31 Oct 2026 18:52:25 +0000
+Message-ID: <581494.patch.66e679d69da1@nixpkgs.nixlore.dev>
 In-Reply-To: <581494@nixpkgs.nixlore.dev>
 References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/37bced0774806496a272385ea84635cedb8fbe46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/66e679d69da1ec3fdf5026a21ff5518dfd9ca3f6
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wtforms-htmx-components/default.nix       | 61 +++++++++++++++++++
+ .../python-modules/pytest-mysql/default.nix   | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/wtforms-htmx-components/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-mysql/default.nix
 
-diff --git a/pkgs/development/python-modules/wtforms-htmx-components/default.nix b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+diff --git a/pkgs/development/python-modules/pytest-mysql/default.nix b/pkgs/development/python-modules/pytest-mysql/default.nix
 new file mode 100644
-index 000000000000..db6d548b5c37
+index 000000000000..6c930ca96754
 --- /dev/null
-+++ b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/pytest-mysql/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  uv-build,
-+  wtforms_3_3,
-+  wtforms-htmx,
-+  pytestCheckHook,
-+  flask,
++  mirakuru,
++  port-for,
++  pymysql,
 +  nix-update-script,
 +}:
 +
-+let
-+  wtforms = wtforms_3_3;
-+in
 +buildPythonPackage (finalAttrs: {
-+  pname = "wtforms-htmx-components";
-+  version = "0.3.0";
++  pname = "pytest-mysql";
++  version = "5.0.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "yaal-coop";
-+    repo = "wtforms-htmx-components";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1bPQpG8AFP5yNKubFNAHw+Y4kDxpPjFVZ+mA4XJyucc=";
++    owner = "dbfixtures";
++    repo = "pytest-mysql";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XmRu8lz2pIhOEsNT0DhD1Vypne1DkFL02KiVEsYb6Vk=";
 +  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.13.1,<0.14' 'uv_build'
++      --replace-fail "uv-build>=0.12,<0.13" "uv_build"
 +  '';
 +
 +  build-system = [
@@ -62,39 +58,42 @@ index 000000000000..db6d548b5c37
 +  ];
 +
 +  dependencies = [
-+    wtforms
-+    wtforms-htmx
++    mirakuru
++    port-for
++    pymysql
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    flask
-+  ];
++  # There seems to be no mysqlTestHook yet
++  doCheck = false;
++  pythonRemoveDeps = [ "pytest" ];
 +
 +  pythonImportsCheck = [
-+    "wtforms_htmx_components"
++    "pytest_mysql"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Ready-made interactive WTForms fields built on wtforms-htmx";
-+    homepage = "https://github.com/yaal-coop/wtforms-htmx-components";
-+    changelog = "https://github.com/yaal-coop/wtforms-htmx-components/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ erictapen ];
++    description = "This is a pytest plugin, that enables you to test your code that relies on a running MySQL Database. It allows you to specify fixtures for MySQL process and client";
++    homepage = "https://github.com/dbfixtures/pytest-mysql";
++    changelog = "https://github.com/dbfixtures/pytest-mysql/blob/${finalAttrs.src.rev}/CHANGES.rst";
++    license = with lib.licenses; [
++      # Project also contains a GPL3 file, but doesn't mention it in any source files
++      lgpl3Plus
++    ];
++    maintainers = [ ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a10200c491a..f69184608020 100644
+index f69184608020..189fac907854 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22989,6 +22989,8 @@ self: super: with self; {
+@@ -16819,6 +16819,8 @@ self: super: with self; {
  
-   wtforms-htmx = callPackage ../development/python-modules/wtforms-htmx { };
+   pytest-mypy-plugins = callPackage ../development/python-modules/pytest-mypy-plugins { };
  
-+  wtforms-htmx-components = callPackage ../development/python-modules/wtforms-htmx-components { };
++  pytest-mysql = callPackage ../development/python-modules/pytest-mysql { };
 +
-   wtforms-sqlalchemy = callPackage ../development/python-modules/wtforms-sqlalchemy { };
+   pytest-notebook = callPackage ../development/python-modules/pytest-notebook { };
  
-   wtforms_3_3 = callPackage ../development/python-modules/wtforms/3_3.nix { };
+   pytest-order = callPackage ../development/python-modules/pytest-order { };
