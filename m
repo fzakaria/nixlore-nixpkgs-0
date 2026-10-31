@@ -1,51 +1,38 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.werkzeug: 3.1.8 -> 3.1.9
-Date: Sat, 31 Oct 2026 08:37:23 +0000
-Message-ID: <581304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.werkzeug: 3.1.8 -> 3.1.9
+Date: Sat, 31 Oct 2026 08:37:24 +0000
+Message-ID: <581304.patch.50029a4dd891@nixpkgs.nixlore.dev>
+In-Reply-To: <581304@nixpkgs.nixlore.dev>
+References: <581304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581304/commits/50029a4dd89104a79aafff05cff812467bb9dff2
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://werkzeug.palletsprojects.com/en/stable/changes/#version-3-1-9
-
-Build `python3Packages.flask` and `python3Packages.quart` with this werkzeug version, which worked.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581304
-base-commit: dce530d7089cf928a86c8b76caf838d454e155ab
+ pkgs/development/python-modules/werkzeug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index 91f68d18880d..b68f0dc003f9 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -27,12 +27,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "werkzeug";
+-  version = "3.1.8";
++  version = "3.1.9";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-m61hpCaNrBEvHFzUYwpW7eYBtu1CAwBneoaQg9cKTEQ=";
++    hash = "sha256-Vcp8cKdWib6TeqJ/j/SwGPBv9IOPxzBFVgvw9aEpEGA=";
+   };
+ 
+   build-system = [ flit-core ];
