@@ -1,47 +1,45 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxModules.otel: fix build with gcc 16
-Date: Sat, 31 Oct 2026 19:04:10 +0000
-Message-ID: <581498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxModules.otel: fix build with gcc 16
+Date: Sat, 31 Oct 2026 19:04:11 +0000
+Message-ID: <581498.patch.cfd247fa6569@nixpkgs.nixlore.dev>
+In-Reply-To: <581498@nixpkgs.nixlore.dev>
+References: <581498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581498/commits/cfd247fa6569b92c7597223a8b2e08f0d65bca33
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581498
-base-commit: 362ea659da6dbb303e102f3bec6f19d304f0f626
+ pkgs/servers/http/nginx/modules/otel/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/servers/http/nginx/modules/otel/package.nix b/pkgs/servers/http/nginx/modules/otel/package.nix
+index b57658456203..e3ad3532bd50 100644
+--- a/pkgs/servers/http/nginx/modules/otel/package.nix
++++ b/pkgs/servers/http/nginx/modules/otel/package.nix
+@@ -3,6 +3,7 @@
+   c-ares,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   grpc,
+   lib,
+   mkNginxPlugin,
+@@ -27,6 +28,14 @@ mkNginxPlugin (finalAttrs: {
+     hash = "sha256-pGe+1nPH8zUQhcyVxH5/nxwNFMsoOYCUecuDVs1rS4o=";
+   };
+ 
++  patches = [
++    # Fix build with GCC16 / C++20
++    (fetchpatch {
++      url = "https://github.com/nginx/nginx-otel/commit/e3b6c98b1556e4c82cec39acc7be91a62449fa84.patch";
++      hash = "sha256-wdV9gLfl6dETkVlo2pnA2v2iPG3jXHfAe2Zf47lqdoM=";
++    })
++  ];
++
+   # nginx-otel can only be loaded dynamically.
+   dynamic = true;
+ 
