@@ -1,99 +1,50 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] various: fix system lib vendor build failures
-Date: Sat, 31 Oct 2026 15:40:32 +0000
-Message-ID: <581442.patch.bc55a93ea34a@nixpkgs.nixlore.dev>
-In-Reply-To: <581442@nixpkgs.nixlore.dev>
-References: <581442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [Backport release-26.05] ladybird: 0-unstable-2026-10-06 -> 0-unstable-2026-10-14
+Date: Sat, 31 Oct 2026 15:40:59 +0000
+Message-ID: <581424.c6545536295@nixpkgs.nixlore.dev>
+In-Reply-To: <581424@nixpkgs.nixlore.dev>
+References: <581424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581442/commits/bc55a93ea34a1b0d58bd344fa2be833edd3074f7
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424#issuecomment-6545536295
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ea/easytier/package.nix | 11 +++++++++++
- pkgs/by-name/le/leangz/package.nix   |  6 ++++++
- pkgs/by-name/re/redmine/package.nix  |  4 ++++
- 3 files changed, 21 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
-index 1f5d67f164df..4f5a0d49039a 100644
---- a/pkgs/by-name/ea/easytier/package.nix
-+++ b/pkgs/by-name/ea/easytier/package.nix
-@@ -5,6 +5,10 @@
-   fetchpatch2,
-   rustPlatform,
-   protobuf,
-+  pkg-config,
-+  aws-lc,
-+  zstd,
-+  sqlite,
-   nixosTests,
-   nix-update-script,
-   installShellFiles,
-@@ -48,6 +52,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rustPlatform.bindgenHook
-     installShellFiles
-     mold
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+    sqlite
-   ];
- 
-   buildNoDefaultFeatures = stdenv.hostPlatform.isMips;
-diff --git a/pkgs/by-name/le/leangz/package.nix b/pkgs/by-name/le/leangz/package.nix
-index 9d278567070f..6d2c60f5497d 100644
---- a/pkgs/by-name/le/leangz/package.nix
-+++ b/pkgs/by-name/le/leangz/package.nix
-@@ -3,6 +3,8 @@
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-+  pkg-config,
-+  zstd,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "leangz";
-@@ -20,6 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-diff --git a/pkgs/by-name/re/redmine/package.nix b/pkgs/by-name/re/redmine/package.nix
-index 4f8ba60776de..a0d02e9355ff 100644
---- a/pkgs/by-name/re/redmine/package.nix
-+++ b/pkgs/by-name/re/redmine/package.nix
-@@ -13,6 +13,8 @@
-   cargo,
-   rustPlatform,
-   buildRubyGem,
-+  pkg-config,
-+  oniguruma,
- }:
- 
- let
-@@ -48,9 +50,11 @@ let
-         nativeBuildInputs = [
-           cargo
-           rustc
-+          pkg-config
-           rustPlatform.cargoSetupHook
-           rustPlatform.bindgenHook
-         ];
-+        buildInputs = [ oniguruma ];
-         disallowedReferences = [
-           rustc.unwrapped
-         ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581424`
+Commit: [`2a5f671523a1214486807a6dda397b8de29e6f9c`](https://github.com/NixOS/nixpkgs/commit/2a5f671523a1214486807a6dda397b8de29e6f9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a5f671523a1214486807a6dda397b8de29e6f9c..pull/581424/head))
+Merge: [`44d61981e514cb63c43147fda45359bc931f8920`](https://github.com/NixOS/nixpkgs/commit/44d61981e514cb63c43147fda45359bc931f8920)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/41211060133/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- chromium-hsts-preload-list
+- pdfjs
+- ladybird
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- chromium-hsts-preload-list
+- pdfjs
+- ladybird
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- ladybird
+:white_check_mark: 2 packages built:
+
+- chromium-hsts-preload-list
+- pdfjs
