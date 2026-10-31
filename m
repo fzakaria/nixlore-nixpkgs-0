@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [26.05] croc: 10.4.3 -> 11.6.5
-Date: Sat, 31 Oct 2026 14:56:28 +0000
-Message-ID: <581426.c6545023909@nixpkgs.nixlore.dev>
-In-Reply-To: <581426@nixpkgs.nixlore.dev>
-References: <581426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.11.9 -> 0.14.11
+Date: Sat, 31 Oct 2026 15:05:49 +0000
+Message-ID: <581430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581426#issuecomment-6545023909
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581430
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update appflowy to the [latest version](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.11).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 581426`
-Commit: [`94873e95d8cfaccb3b130cc067e04b87e6fb1575`](https://github.com/NixOS/nixpkgs/commit/94873e95d8cfaccb3b130cc067e04b87e6fb1575) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94873e95d8cfaccb3b130cc067e04b87e6fb1575..pull/581426/head))
-Merge: [`3150b8ee9438acee7b73b93e9920dd5a7e330705`](https://github.com/NixOS/nixpkgs/commit/3150b8ee9438acee7b73b93e9920dd5a7e330705)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/41211973855/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- croc
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- croc
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- croc
+GitHub: https://github.com/NixOS/nixpkgs/pull/581430
+base-commit: 0fb9b63eea6aac82767ef23820a20f5c49e2a35f
