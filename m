@@ -1,36 +1,30 @@
-From: "J0schu" <joschu.dev@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add J0schu
-Date: Sat, 31 Oct 2026 10:41:15 +0000
-Message-ID: <581332.patch.bad88a8799c9@nixpkgs.nixlore.dev>
-In-Reply-To: <581332@nixpkgs.nixlore.dev>
-References: <581332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-notices: 1.3.0 -> 1.4.0
+Date: Sat, 31 Oct 2026 10:41:48 +0000
+Message-ID: <581278.c6542353797@nixpkgs.nixlore.dev>
+In-Reply-To: <581278@nixpkgs.nixlore.dev>
+References: <581278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581332/commits/bad88a8799c99e9a22d7acac8621accb355b50ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581278#issuecomment-6542353797
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7316a726db147dcb643fbb464d4522d03a268fd0)
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@felbinger wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a6066a2d7b27..1957f52ced5e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12011,6 +12011,12 @@
-     github = "j0hax";
-     githubId = 3802620;
-   };
-+  j0schu = {
-+    name = "Jonas";
-+    email = "Joschu2015@t-online.de";
-+    github = "J0schu";
-+    githubId = 56407950;
-+  };
-   j0xaf = {
-     email = "j0xaf@j0xaf.de";
-     name = "Jörn Gersdorf";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felbinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: felbinger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
