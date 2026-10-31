@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordcraft: 0.6.1 -> 0.18.0
-Date: Sat, 31 Oct 2026 06:11:37 +0000
-Message-ID: <580457.c6539938733@nixpkgs.nixlore.dev>
-In-Reply-To: <580457@nixpkgs.nixlore.dev>
-References: <580457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 1.19.0 -> 1.22.1
+Date: Sat, 31 Oct 2026 13:40:45 +0000
+Message-ID: <580474.c6544116841@nixpkgs.nixlore.dev>
+In-Reply-To: <580474@nixpkgs.nixlore.dev>
+References: <580474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580457#issuecomment-6539938733
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580474#issuecomment-6544116841
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3464
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580474`
+Commit: `4727f38459130acac227fd6ccd758299d59786de`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stretchly
