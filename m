@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonDocs: 3.15.1 -> 3.15.2
-Date: Sat, 31 Oct 2026 12:26:04 +0000
-Message-ID: <581209.merged.1793449564@nixpkgs.nixlore.dev>
-In-Reply-To: <581209@nixpkgs.nixlore.dev>
-References: <581209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] python3Packages.gluonts: 0.16.2 -> 0.17.0
+Date: Sat, 31 Oct 2026 17:27:56 +0000
+Message-ID: <581221.r5724054017@nixpkgs.nixlore.dev>
+In-Reply-To: <581221@nixpkgs.nixlore.dev>
+References: <581221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581209
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581221#pullrequestreview-5724054017
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6268f1270a9be2a69f1fa56df087f67853538191.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
