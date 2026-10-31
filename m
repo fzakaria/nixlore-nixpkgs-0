@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ubiquiti-community_unifi: 0.59.0 -> 0.60.0
-Date: Sat, 31 Oct 2026 04:56:10 +0000
-Message-ID: <581272.patch.5fbe5fde80c3@nixpkgs.nixlore.dev>
-In-Reply-To: <581272@nixpkgs.nixlore.dev>
-References: <581272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blackmagic-desktop-video,linuxPackages.decklink: 16.3 -> 16.6, unbreak
+Date: Sat, 31 Oct 2026 05:14:35 +0000
+Message-ID: <581261.c6539445521@nixpkgs.nixlore.dev>
+In-Reply-To: <581261@nixpkgs.nixlore.dev>
+References: <581261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581272/commits/5fbe5fde80c316b2576d25da9ff98a1b3fb61102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581261#issuecomment-6539445521
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 72c768cf5360..11bffc2c1838 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1463,11 +1463,11 @@
-     "vendorHash": null
-   },
-   "ubiquiti-community_unifi": {
--    "hash": "sha256-GQFSi57+oebB9OiySbDD6gu8YDqKWCkIx31yORJIpVk=",
-+    "hash": "sha256-j7xlpU194z8f/W7SxcdhDdywWEO9y4TAdeSeQKw0JkM=",
-     "homepage": "https://registry.terraform.io/providers/ubiquiti-community/unifi",
-     "owner": "ubiquiti-community",
-     "repo": "terraform-provider-unifi",
--    "rev": "v0.59.0",
-+    "rev": "v0.60.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-XH3Z47i7WTiZ+WrUadoRABcXD8ZkeXnJHINKkAHseE8="
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581261 --checkout commit`
+Commit: `0f8e28e67fe69c8ce09341baa2950d7ed30adc41`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- blackmagic-desktop-video
+- linuxKernel.packages.linux_6_12.decklink
+- linuxKernel.packages.linux_6_6.decklink
+- linuxKernel.packages.linux_7_2.decklink
+- linuxPackages.decklink (linuxKernel.packages.linux_6_18.decklink)
+- linuxKernel.packages.linux_6_1.decklink
+- linuxPackages_xanmod_latest.decklink (linuxKernel.packages.linux_xanmod_latest.decklink, linuxPackages_xanmod_stable.decklink)
+- linuxPackages_xanmod.decklink (linuxKernel.packages.linux_xanmod.decklink)
+- linuxPackages_zen.decklink (linuxKernel.packages.linux_zen.decklink)
+- linuxPackages_latest.decklink (linuxKernel.packages.linux_7_3.decklink)
