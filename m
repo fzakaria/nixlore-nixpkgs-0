@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.81.1
-Date: Sat, 31 Oct 2026 04:44:34 +0000
-Message-ID: <581270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.posthog: 7.71.0 -> 7.81.1
+Date: Sat, 31 Oct 2026 04:44:35 +0000
+Message-ID: <581270.patch.8684f1e808c4@nixpkgs.nixlore.dev>
+In-Reply-To: <581270@nixpkgs.nixlore.dev>
+References: <581270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581270/commits/8684f1e808c469fb6545c7c308feeb4c8df80f9f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,92 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/PostHog/posthog-python/compare/posthog-v7.71.0...posthog-v7.81.1
 
 Changelog: https://github.com/PostHog/posthog-python/blob/posthog-v7.81.1/posthog/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581270
-base-commit: 5cf1ba568dd5c875ad16fc959e5df930085be1d1
+ .../python-modules/posthog/default.nix        | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
+index 482c609ad659..86032f64d96d 100644
+--- a/pkgs/development/python-modules/posthog/default.nix
++++ b/pkgs/development/python-modules/posthog/default.nix
+@@ -3,23 +3,33 @@
+   anthropic,
+   backoff,
+   buildPythonPackage,
++  celery,
+   distro,
+   django,
+   djangorestframework,
++  fastapi,
+   fetchFromGitHub,
+   flask,
+   freezegun,
+   google-genai,
++  langchain-core,
+   mcp,
+-  mock,
+   openai,
+   opentelemetry-exporter-otlp,
++  opentelemetry-instrumentation,
++  opentelemetry-instrumentation-aiohttp-client,
++  opentelemetry-instrumentation-celery,
++  opentelemetry-instrumentation-django,
++  opentelemetry-instrumentation-flask,
++  opentelemetry-instrumentation-httpx,
++  opentelemetry-instrumentation-requests,
++  opentelemetry-instrumentation-sqlite3,
++  opentelemetry-instrumentation-system-metrics,
+   opentelemetry-sdk,
+   parameterized,
+   pytest-asyncio,
+   pytest-bdd,
+   pytestCheckHook,
+-  pythonAtLeast,
+   requests,
+   setuptools,
+   typing-extensions,
+@@ -28,14 +38,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "posthog";
+-  version = "7.71.0";
++  version = "7.81.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PostHog";
+     repo = "posthog-python";
+     tag = "posthog-v${finalAttrs.version}";
+-    hash = "sha256-4sc1PZaN/SdUk/akzyHhuPejUEDYyXuHlBxIw2LYOaA=";
++    hash = "sha256-Qeo4ZJ1EfgFNJW6a0u8ulU8VmRWrTn+UQS544Cwy3OI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -49,15 +59,26 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     anthropic
++    celery
+     django
+     djangorestframework
++    fastapi
+     flask
+     freezegun
+     google-genai
++    langchain-core
+     mcp
+-    mock
+     openai
+     opentelemetry-exporter-otlp
++    opentelemetry-instrumentation
++    opentelemetry-instrumentation-aiohttp-client
++    opentelemetry-instrumentation-celery
++    opentelemetry-instrumentation-django
++    opentelemetry-instrumentation-flask
++    opentelemetry-instrumentation-httpx
++    opentelemetry-instrumentation-requests
++    opentelemetry-instrumentation-sqlite3
++    opentelemetry-instrumentation-system-metrics
+     opentelemetry-sdk
+     parameterized
+     pytest-asyncio
