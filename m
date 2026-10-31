@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jeremy Fleischman" <me@jfly.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pybars3: add `meta.knownVulnerabilities`
-Date: Sat, 31 Oct 2026 23:24:21 +0000
-Message-ID: <581580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pybars3: add `meta.knownVulnerabilities`
+Date: Sat, 31 Oct 2026 23:24:22 +0000
+Message-ID: <581580.patch.df9cd344cbeb@nixpkgs.nixlore.dev>
+In-Reply-To: <581580@nixpkgs.nixlore.dev>
+References: <581580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581580/commits/df9cd344cbeb2eb5831ca5f2da4730303cb6bc65
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581431.
+Unfortunately, there's no patch, and it turns out that [pybars3 is now
+unsupported](https://github.com/wbond/pybars3/issues/88#issuecomment-5178690581).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+nixpkgs only needs pybars3 for kikit. I've reached out to kikit about
+dropping it: <https://github.com/yaqwsx/KiKit/issues/948>.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+refs: https://github.com/NixOS/nixpkgs/issues/581340
+(cherry picked from commit 5863113af4c15a7e440e33310fe7bbf1469feadb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581580
-base-commit: c1b620237bcd03ca99cf4577195969d357172785
+ pkgs/development/python-modules/pybars3/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pybars3/default.nix b/pkgs/development/python-modules/pybars3/default.nix
+index 7ebeeaee2fb3..b7e26a34227d 100644
+--- a/pkgs/development/python-modules/pybars3/default.nix
++++ b/pkgs/development/python-modules/pybars3/default.nix
+@@ -34,5 +34,8 @@ buildPythonPackage rec {
+       jfly
+       matusf
+     ];
++    knownVulnerabilities = [
++      "CVE-2026-119716: Code Injection via Bracketed Path Segments"
++    ];
+   };
+ }
