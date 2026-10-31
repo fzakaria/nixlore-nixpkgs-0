@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokemmo: 32920 -> 34702
-Date: Sat, 31 Oct 2026 11:18:59 +0000
-Message-ID: <581239.merged.1793445539@nixpkgs.nixlore.dev>
-In-Reply-To: <581239@nixpkgs.nixlore.dev>
-References: <581239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourseAllPlugins.rubyEnv: fix forced system libraries
+Date: Sat, 31 Oct 2026 12:05:44 +0000
+Message-ID: <581243.r5722643756@nixpkgs.nixlore.dev>
+In-Reply-To: <581243@nixpkgs.nixlore.dev>
+References: <581243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581239
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581243#pullrequestreview-5722643756
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 354781ddc20d136a75c9de036ef4ab89e7b6a9be.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
