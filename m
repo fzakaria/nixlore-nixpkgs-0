@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] javaPackages.compiler.openjdk25: 25.0.4.1+1 -> 25.0.5.0.3+1
-Date: Sat, 31 Oct 2026 19:34:22 +0000
-Message-ID: <581505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javaPackages.compiler.openjdk25: 25.0.4.1+1 -> 25.0.5.0.3+1
+Date: Sat, 31 Oct 2026 19:34:23 +0000
+Message-ID: <581505.patch.d53887d47dff@nixpkgs.nixlore.dev>
+In-Reply-To: <581505@nixpkgs.nixlore.dev>
+References: <581505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581505/commits/d53887d47dff5ca00ba04f348c6f4fc00c699756
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581438.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2d254a4cb858c88690884cc447eb58b36bb28d97)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581505
-base-commit: 87e0e6db42086d413de88b5d64b465f02e42c816
+ pkgs/development/compilers/openjdk/25/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/25/source.json b/pkgs/development/compilers/openjdk/25/source.json
+index 0fcde8a4e852..cdad02c29cee 100644
+--- a/pkgs/development/compilers/openjdk/25/source.json
++++ b/pkgs/development/compilers/openjdk/25/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-i5PZZbIcHviwOQ5I41LDJxjbS64AOXudk1cXXFUypUo=",
++  "hash": "sha256-T3PtP+V3bi7jYzNP26ab6QgeWot0iDtAVjs2FX469Ug=",
+   "owner": "openjdk",
+   "repo": "jdk25u",
+-  "rev": "refs/tags/jdk-25.0.4.1+1"
++  "rev": "refs/tags/jdk-25.0.5.0.3+1"
+ }
