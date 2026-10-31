@@ -1,51 +1,69 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.grad-cam: fix build
-Date: Sat, 31 Oct 2026 15:49:30 +0000
-Message-ID: <581451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.grad-cam: fix build
+Date: Sat, 31 Oct 2026 15:49:31 +0000
+Message-ID: <581451.patch.a4a817cc8693@nixpkgs.nixlore.dev>
+In-Reply-To: <581451@nixpkgs.nixlore.dev>
+References: <581451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581451/commits/a4a817cc8693fcc1ec0fa56a7cf5b67bded770cd
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch the 1.5.7 runtime sources from GitHub and use the declared headless OpenCV dependency.
-
 Assisted-by: Pi (gpt-6.1-sol)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581451
-base-commit: 2fa979f31fc99f727e6e00523bf5eac8bc375b75
+ .../python-modules/grad-cam/default.nix       | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/grad-cam/default.nix b/pkgs/development/python-modules/grad-cam/default.nix
+index e5fd9a439c68..a2ab800fe0fa 100644
+--- a/pkgs/development/python-modules/grad-cam/default.nix
++++ b/pkgs/development/python-modules/grad-cam/default.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   matplotlib,
+   numpy,
+-  opencv-python,
++  opencv-python-headless,
+   pillow,
+   scikit-learn,
+   torch,
+@@ -19,11 +19,19 @@ buildPythonPackage rec {
+   version = "1.5.7";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-9r4G+CZnei6SLDh535vjlEsUppZD2A577Jrfsm9rXkI=";
++  src = fetchFromGitHub {
++    owner = "jacobgil";
++    repo = "pytorch-grad-cam";
++    rev = "704393448a7b0c620ee2c2b9597723f1d7f17b3d";
++    hash = "sha256-qNmIl+kERDiJeig6A9UjnwUd7VaO91QqhwszaszLAow=";
+   };
+ 
++  # Runtime sources match the 1.5.7 sdist, but GitHub's setup.py still declares 1.5.5.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version='1.5.5'" "version='${version}'"
++  '';
++
+   nativeBuildInputs = [
+   ];
+ 
+@@ -38,7 +46,7 @@ buildPythonPackage rec {
+   dependencies = [
+     matplotlib
+     numpy
+-    opencv-python
++    opencv-python-headless
+     pillow
+     scikit-learn
+     torchvision
