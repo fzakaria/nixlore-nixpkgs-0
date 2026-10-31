@@ -1,49 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylance: 14.0.1 -> 14.0.2
-Date: Sat, 31 Oct 2026 12:35:33 +0000
-Message-ID: <581392.patch.9c05ab1baac2@nixpkgs.nixlore.dev>
-In-Reply-To: <581392@nixpkgs.nixlore.dev>
-References: <581392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cracklib: enable structuredAttrs
+Date: Sat, 31 Oct 2026 12:45:22 +0000
+Message-ID: <581393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581392/commits/9c05ab1baac2a60d4273069615d89bf4b7c1db1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581393
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 733c88f79c4e..c246271c899a 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -37,7 +37,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "14.0.1";
-+  version = "14.0.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "lancedb";
-     repo = "lance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jq/IxDX/wCJJC8UGX8DRMhEqlDUzt1bsdYDUwaPzb5A=";
-+    hash = "sha256-EGj0kF4x3+Oor1mD/E+QxgViCU7X8okX3cSOUNy7KD4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -57,7 +57,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-fKlCE50hAsMGB3v2tV+HOQ3BrDDBLALdDc5Ooj/BOqM=";
-+    hash = "sha256-pfTNiy+5dAP/VB+kjv5IjtEFEWhR8lUK9L7mcze0dMA=";
-   };
- 
-   # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581393
+base-commit: f6f31c0cf5c10dc0c507ca0c8e559e07aba16ce1
