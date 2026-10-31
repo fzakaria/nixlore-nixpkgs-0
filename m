@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixtract: fix system libs
-Date: Sat, 31 Oct 2026 15:22:10 +0000
-Message-ID: <577213.merged.1793460130@nixpkgs.nixlore.dev>
-In-Reply-To: <577213@nixpkgs.nixlore.dev>
-References: <577213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop yuriaisaka
+Date: Sat, 31 Oct 2026 20:00:34 +0000
+Message-ID: <577083.r5724701363@nixpkgs.nixlore.dev>
+In-Reply-To: <577083@nixpkgs.nixlore.dev>
+References: <577083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577213
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577083#pullrequestreview-5724701363
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 7c68145e86c5090c18b9e2c8992eabb916e4828f.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
