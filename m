@@ -1,31 +1,61 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] usbutils: enable structuredAttrs
-Date: Sat, 31 Oct 2026 12:59:50 +0000
-Message-ID: <581399.patch.100cca1868c2@nixpkgs.nixlore.dev>
-In-Reply-To: <581399@nixpkgs.nixlore.dev>
-References: <581399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3Packages.certifi_2026.07.22_=E2=86=92_20?= =?utf-8?q?26.10.23?=
+Date: Sat, 31 Oct 2026 13:00:55 +0000
+Message-ID: <581400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399/commits/100cca1868c26cb9d29695b02d70cbd1b11068d8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581400
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usbutils/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/us/usbutils/package.nix b/pkgs/by-name/us/usbutils/package.nix
-index ee58c21295cd..8bac4e1b0488 100644
---- a/pkgs/by-name/us/usbutils/package.nix
-+++ b/pkgs/by-name/us/usbutils/package.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
-     installManPage ../man/usbreset.1
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://www.linux-usb.org/";
-     description = "Tools for working with USB devices, such as lsusb";
+- Unstable (26.11)
+
+### Package name
+
+python3Packages.certifi
+
+### Upstream version
+
+2026.10.23
+
+### Nixpkgs version
+
+2026.07.22
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+The [commit](https://github.com/certifi/python-certifi/commit/b60466c9f2882d9cf088943c650b0faac06c080c) included in the latest release removes the affected eMudhra certificates
+
+### Notify maintainers
+
+@koral
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/581400
