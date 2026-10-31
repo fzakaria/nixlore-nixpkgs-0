@@ -1,49 +1,48 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] networkmanager: fix system CA path
-Date: Sat, 31 Oct 2026 12:31:54 +0000
-Message-ID: <581391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: fix system CA path
+Date: Sat, 31 Oct 2026 12:31:55 +0000
+Message-ID: <581391.patch.24eaa4498994@nixpkgs.nixlore.dev>
+In-Reply-To: <581391@nixpkgs.nixlore.dev>
+References: <581391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581391/commits/24eaa449899411a44778f06c8637467b3ea06158
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #579209
+Point NetworkManager's `system_ca_path` to the system CA bundle
+at `/etc/ssl/certs/ca-certificates.crt` instead of the certificates
+directory.
 
-## Things done
+On NixOS, `/etc/ssl/certs` contains symlinks to CA bundle files
+rather than individual certificates. Using the bundle path allows
+`wpa_supplicant` to verify EAP server certificates against the
+system trust store when `802-1x.system-ca-certs=true`, fixing
+eduroam authentication failures caused by missing issuer certificates.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+NetworkManager's documentation notes that `system-ca-path` can
+refer to a file containing a bundle of trusted CA certificates [1],
+but does not explicitly explain the limitations of the NixOS
+directory layout. I verified this fix on my system.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[1]: https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-dbus.html
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 015ace422930afff3e67b7bdfe736cfc25f1eb6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581391
-base-commit: f7b2b8e556bf6ee3b8a53bd62c1b5003694c05b2
+ pkgs/by-name/ne/networkmanager/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
+index fa7bfdfec1d8..f404c79f91de 100644
+--- a/pkgs/by-name/ne/networkmanager/package.nix
++++ b/pkgs/by-name/ne/networkmanager/package.nix
+@@ -86,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # System paths
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
++    (lib.mesonOption "system_ca_path" "/etc/ssl/certs/ca-certificates.crt")
+     (lib.mesonOption "systemdsystemunitdir" (
+       if withSystemd then "${placeholder "out"}/etc/systemd/system" else "no"
+     ))
