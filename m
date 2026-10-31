@@ -1,38 +1,89 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.boto3-stubs: 1.43.122 -> 1.43.123
-Date: Sat, 31 Oct 2026 10:56:54 +0000
-Message-ID: <581347.patch.ce51ad904328@nixpkgs.nixlore.dev>
-In-Reply-To: <581347@nixpkgs.nixlore.dev>
-References: <581347@nixpkgs.nixlore.dev>
+Subject: trilium-server: segfault
+Date: Sat, 31 Oct 2026 10:59:23 +0000
+Message-ID: <581349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581347/commits/ce51ad90432873d63241c5eb3353a28817c737f3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581349
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index e77b9d46b6f4..4f3a5a5773c8 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.122";
-+  version = "1.43.123";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-mEzHkUle9JMErRLwRhJV+bIaQnWdVmI7IIajl5InM30=";
-+    hash = "sha256-fgVl7yxSnEylafUbqtKvMGyOuj3bWBSo/8qMn7B8djo=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (26.11)
+
+### Describe the bug
+
+When running the `trilium-server` executable, the `node` process nearly immediately segfaults.
+
+I believe that this began with version 0.106.0 in #568646.
+
+### Steps to reproduce
+
+```
+nix-build -A nixosTests.trilium-server
+```
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+The Trilium server runs and responds to requests without segfaulting.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+default # [    7.920332] systemd[1]: trilium-server.service: Main process exited, code=dumped, status=11/SEGV
+default # [    7.922474] systemd[1]: trilium-server.service: Failed with result 'core-dump'.
+default # [    7.924849] systemd[1]: systemd-coredump@0-1-568_569-0.service: Deactivated successfully.
+nginx # [    7.923574] systemd-coredump[581]: Process 502 (node) of user 996 dumped core.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.57, NixOS, 26.11 (Zokor), 26.11.20261027.31ecbac`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/sxb2ijsbdhi8s1lvc6ph692nm84vms3y-source`
+
+### Notify maintainers
+
+@eliandoran @FliegendeWurst
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/581349
