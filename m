@@ -1,40 +1,32 @@
 From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.certbot: 5.6.0 -> 5.9.0
-Date: Sat, 31 Oct 2026 22:05:49 +0000
-Message-ID: <581554.patch.d65a87999d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.certbot-dns-cloudflare: unbreak
+Date: Sat, 31 Oct 2026 22:05:50 +0000
+Message-ID: <581554.patch.d9eaa1b1b0fb@nixpkgs.nixlore.dev>
 In-Reply-To: <581554@nixpkgs.nixlore.dev>
 References: <581554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581554/commits/d65a87999d6f2eabad60de698ed5b412964fa941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581554/commits/d9eaa1b1b0fb8e1d5fa0ccec39ac7e95623f2a9e
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/certbot/certbot/blob/v5.9.0/certbot/CHANGELOG.md
+Upstream moved to cloudflare>=4.0 (certbot/certbot#10182), and nixpkgs
+has cloudflare 5.9.0, so the plugin builds and its tests pass again.
 ---
- pkgs/development/python-modules/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/certbot-dns-cloudflare/default.nix           | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index 446c88fa3358..fb2712c610bc 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+index d9a162774bac..8690df293e68 100644
+--- a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+@@ -34,7 +34,5 @@ buildPythonPackage rec {
  
- buildPythonPackage (finalAttrs: {
-   pname = "certbot";
--  version = "5.6.0";
-+  version = "5.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-knaEk4bjC0cdnMiO4ENvaDm/i/3tn6ZOJPdyqJxLKOs=";
-+    hash = "sha256-Josk4he121DjSNGgP3aZwN9lHsX3H3YaKvghTycXvm0=";
+   meta = certbot.meta // {
+     description = "Cloudflare DNS Authenticator plugin for Certbot";
+-    # https://github.com/certbot/certbot/pull/10182
+-    broken = true;
    };
- 
-   sourceRoot = "${finalAttrs.src.name}/certbot";
+ }
