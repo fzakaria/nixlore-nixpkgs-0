@@ -1,214 +1,122 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rubyPackages.crass: security issues < 1.0.7
-Date: Sat, 31 Oct 2026 10:56:24 +0000
-Message-ID: <581346@nixpkgs.nixlore.dev>
+Subject: tesseract: security issues < 5.5.4
+Date: Sat, 31 Oct 2026 10:57:33 +0000
+Message-ID: <581348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581348
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3267)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3268)
 
-## [CVE-2026-61846](https://tracker.security.nixos.org/suggestions/by-id/64228) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-61846))
+## [CVE-2026-119341](https://tracker.security.nixos.org/suggestions/by-id/64223) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119341))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L
-- CVSS version (CVSS): 4.0
+**0.0 NONE** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): Low (L)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Crass: Deeply nested CSS blocks and functions can trigger a SystemStackError or excessive memory usage**
-Crass is a Ruby CSS parser that's fully compliant with the CSS Syntax Level 3 specification. Prior to 1.0.7, Crass recursively parses `CSS simple blocks and functions` without a depth guard. An attacker-controlled CSS value containing deeply nested blocks or functions can recurse until Ruby raises `SystemStackError`: stack level too deep, or cause excessive memory usage. Version 1.0.7 adds a configurable depth limit with a conservative default. This issue is fixed in version 1.0.7.
+**Tesseract: File-controlled pointers still reach `delete` in ADAPT_CLASS_STRUCT destructor**
+Tesseract is an open source OCR engine. Prior to 5.5.4, ReadAdaptedClass in src/classify/adaptive.cpp raw-reads an ADAPT_CLASS_STRUCT from a pre-adapted-template .a file without neutralizing TempProtos and Config pointer fields before any destructor path. When the legacy engine is selected, classify_use_pre_adapted_templates is enabled, and an attacker can write the output-basename .a file, the success or rejection path can pass file-controlled pointers to ~ADAPT_CLASS_STRUCT and operator delete, causing memory corruption and denial of service. This issue is fixed in version 5.5.4.
 
 ### References
 
-- [https://github.com/rgrove/crass/security/advisories/GHSA-6jxj-px6v-747w](https://github.com/rgrove/crass/security/advisories/GHSA-6jxj-px6v-747w) (`x_refsource_CONFIRM`)
-- [https://github.com/rgrove/crass/commit/cf68287356ec6e20d51cfc4a2d0c3912b7334e99](https://github.com/rgrove/crass/commit/cf68287356ec6e20d51cfc4a2d0c3912b7334e99) (`x_refsource_MISC`)
-- [https://github.com/rgrove/crass/releases/tag/v1.0.7](https://github.com/rgrove/crass/releases/tag/v1.0.7) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-357f-833m-3f83](https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-357f-833m-3f83) (`x_refsource_CONFIRM`)
+- [https://github.com/tesseract-ocr/tesseract/pull/4645](https://github.com/tesseract-ocr/tesseract/pull/4645) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/commit/614e971036d2b95d521057ff63d68d6612429b23](https://github.com/tesseract-ocr/tesseract/commit/614e971036d2b95d521057ff63d68d6612429b23) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4](https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4) (`x_refsource_MISC`)
 
-## [CVE-2026-61847](https://tracker.security.nixos.org/suggestions/by-id/64469) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-61847))
+## [CVE-2026-119339](https://tracker.security.nixos.org/suggestions/by-id/64596) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119339))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): Low (L)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**Crass: A large number of adjacent CSS comments can trigger a SystemStackError**
-Crass is a Ruby CSS parser that's fully compliant with the CSS Syntax Level 3 specification. Prior to 1.0.7, when the `:preserve_comments` option is not enabled, which is the default, Crass discards CSS comments by recursively consuming the next token. An attacker-provided stylesheet containing a very large number of adjacent comments can cause excessive recursion and trigger a `SystemStackError`, denying service to the parsing application. Preserving comments avoids this recursive path. This issue is fixed in version 1.0.7.
+**Tesseract: Crafted LSTM model (`WeightMatrix` mode byte) triggers `ASSERT_HOST` abort in `WeightMatrix::DeSerializeOld` under `FAST_FLOAT` — Denial of Service**
+Tesseract is an open source OCR engine. Prior to 5.5.4, WeightMatrix::DeSerialize trusts a mode byte from a traineddata LSTM network and calls WeightMatrix::DeSerializeOld when kDoubleFlag is clear. In default FAST_FLOAT builds, DeSerializeOld invokes ASSERT_HOST instead of returning an error, so loading a crafted model through TessBaseAPI::Init terminates the process and causes denial of service. This issue is fixed in version 5.5.4.
 
 ### References
 
-- [https://github.com/rgrove/crass/security/advisories/GHSA-wwpr-jff3-395c](https://github.com/rgrove/crass/security/advisories/GHSA-wwpr-jff3-395c) (`x_refsource_CONFIRM`)
-- [https://github.com/rgrove/crass/commit/25d78cc607c54262e9d43ea1930f3ba5bb03dfb5](https://github.com/rgrove/crass/commit/25d78cc607c54262e9d43ea1930f3ba5bb03dfb5) (`x_refsource_MISC`)
-- [https://github.com/rgrove/crass/releases/tag/v1.0.7](https://github.com/rgrove/crass/releases/tag/v1.0.7) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-h9g4-frjx-6cj3](https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-h9g4-frjx-6cj3) (`x_refsource_CONFIRM`)
+- [https://github.com/tesseract-ocr/tesseract/pull/4657](https://github.com/tesseract-ocr/tesseract/pull/4657) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/commit/c053424327352b9d5180aa7540c1f9e67c64f27e](https://github.com/tesseract-ocr/tesseract/commit/c053424327352b9d5180aa7540c1f9e67c64f27e) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4](https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4) (`x_refsource_MISC`)
 
-## [CVE-2026-61845](https://tracker.security.nixos.org/suggestions/by-id/64487) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-61845))
+## [CVE-2026-119340](https://tracker.security.nixos.org/suggestions/by-id/64418) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119340))
 
-**8.9 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): High (H)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): High (H)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**Crass: Large numeric exponents cause CPU and memory denial of service**
-Crass is a Ruby CSS parser that's fully compliant with the CSS Syntax Level 3 specification. Prior to 1.0.7, Crass converts `CSS scientific notation` number values with unbounded exponentiation before clamping the result to `Float::MAX`. Applications that use Crass to parse attacker-controlled CSS strings can be forced to spend disproportionate CPU and memory parsing a tiny input, potentially resulting in a crash. This issue is fixed in version 1.0.7.
+**Tesseract: GENERIC_2D_ARRAY DeSerializeSize signed integer comparison bypass allows negative dimensions**
+Tesseract is an open source OCR engine. Prior to 5.5.4, GENERIC_2D_ARRAY::DeSerializeSize in src/ccstruct/matrix.h reads matrix dimensions as signed int32_t values and compares them only with UINT16_MAX, allowing negative values to reach ResizeNoInit. Negative dimensions or a 65535 by 65535 product can create inconsistent allocation state and later out-of-bounds accesses while loading a crafted traineddata file, causing denial of service. This issue is fixed in version 5.5.4.
 
 ### References
 
-- [https://github.com/rgrove/crass/security/advisories/GHSA-6wmf-3r64-vcwv](https://github.com/rgrove/crass/security/advisories/GHSA-6wmf-3r64-vcwv) (`x_refsource_CONFIRM`)
-- [https://github.com/rgrove/crass/commit/ea6726b7f7cf7e85b23aa2240b8512b4f8d11ad9](https://github.com/rgrove/crass/commit/ea6726b7f7cf7e85b23aa2240b8512b4f8d11ad9) (`x_refsource_MISC`)
-- [https://github.com/rgrove/crass/releases/tag/v1.0.7](https://github.com/rgrove/crass/releases/tag/v1.0.7) (`x_refsource_MISC`)
-
-## [CVE-2026-61848](https://tracker.security.nixos.org/suggestions/by-id/64103) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-61848))
-
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): Low (L)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Crass: Non-ASCII characters cause superlinear CPU consumption**
-Crass is a Ruby CSS parser that's fully compliant with the CSS Syntax Level 3 specification. Prior to 1.0.7, when Crass parses input containing `non-ASCII characters`, inefficiencies in tracking the positions of `multi-byte characters` result in superlinear parsing time. An attacker-controlled CSS input consisting of many `non-ASCII characters` can therefore cause excessive CPU consumption and potentially denial of service. This issue is fixed in version 1.0.7.
-
-### References
-
-- [https://github.com/rgrove/crass/security/advisories/GHSA-8vfg-2r28-hvhj](https://github.com/rgrove/crass/security/advisories/GHSA-8vfg-2r28-hvhj) (`x_refsource_CONFIRM`)
-- [https://github.com/rgrove/crass/releases/tag/v1.0.7](https://github.com/rgrove/crass/releases/tag/v1.0.7) (`x_refsource_MISC`)
-- [http://github.com/rgrove/crass/commit/da29664648bf80a97a6439e030a4814291c9afa5](http://github.com/rgrove/crass/commit/da29664648bf80a97a6439e030a4814291c9afa5) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-6xhq-wvww-6xfg](https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-6xhq-wvww-6xfg) (`x_refsource_CONFIRM`)
+- [https://github.com/tesseract-ocr/tesseract/pull/4649](https://github.com/tesseract-ocr/tesseract/pull/4649) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/commit/048e92378f1a34dcdaf94bc515c7552ac01f08ef](https://github.com/tesseract-ocr/tesseract/commit/048e92378f1a34dcdaf94bc515c7552ac01f08ef) (`x_refsource_MISC`)
+- [https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4](https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `rubyPackages.crass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages.crass+in%3Atitle+-%3E+in%3Atitle))
-  - 1.0.6@master
-  - 1.0.6@release-26.05
-- `rubyPackages_3_3.crass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_3.crass+in%3Atitle+-%3E+in%3Atitle))
-  - 1.0.6@release-26.05
-- `rubyPackages_3_4.crass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_4.crass+in%3Atitle+-%3E+in%3Atitle))
-  - 1.0.6@master
-  - 1.0.6@release-26.05
-- `rubyPackages_4_0.crass` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_4_0.crass+in%3Atitle+-%3E+in%3Atitle))
-  - 1.0.6@master
-  - 1.0.6@release-26.05
+- `tesseract` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tesseract+in%3Atitle+-%3E+in%3Atitle))
+  - 5.5.3@master
+  - 5.5.3@release-26.05
+- `tesseract5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tesseract5+in%3Atitle+-%3E+in%3Atitle))
+  - 5.5.3@master
+  - 5.5.3@release-26.05
+
+## Affected package maintainers
+
+@PatrickDaG
 
 # Next steps
 
@@ -216,4 +124,4 @@ Crass is a Ruby CSS parser that's fully compliant with the CSS Syntax Level 3 sp
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581346
+GitHub: https://github.com/NixOS/nixpkgs/issues/581348
