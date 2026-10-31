@@ -1,67 +1,76 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.chromadb: remove not required posthog dependency
-Date: Sat, 31 Oct 2026 04:28:57 +0000
-Message-ID: <581266.patch.f1c170bb4706@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-webui: 0.12.3 -> 0.12.5
+Date: Sat, 31 Oct 2026 04:28:58 +0000
+Message-ID: <581266.patch.000671b2cca5@nixpkgs.nixlore.dev>
 In-Reply-To: <581266@nixpkgs.nixlore.dev>
 References: <581266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581266/commits/f1c170bb47069d7a22537f18def5c22aa8231b8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581266/commits/000671b2cca5595d376920aff78f06338a7540cc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/open-webui/open-webui/releases/tag/v0.12.5
+Changelog: https://github.com/open-webui/open-webui/releases/tag/v0.12.4
+Diff: https://github.com/open-webui/open-webui/compare/v0.12.3...v0.12.5
 ---
- pkgs/by-name/ve/vectorcode/package.nix               | 1 +
- pkgs/development/python-modules/chromadb/default.nix | 4 ----
- 2 files changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index b243d5f91518..574c2e67471c 100644
---- a/pkgs/by-name/ve/vectorcode/package.nix
-+++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -45,6 +45,7 @@ let
-         ];
-         dependencies = old.dependencies ++ [
-           self.chroma-hnswlib
-+          self.posthog
-         ];
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index f8479f58d5e3..a4b68b7c46b6 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.12.3";
++  version = "0.12.5";
  
-         # The base package disables additional tests, so explicitly override
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 1939b406b46c..cee16f554e1b 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -16,7 +16,6 @@
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-UQhaXOJhgP8icVLX0Uctloq6mSMzy7pQhcIZTV162vk=";
++    hash = "sha256-goF+GkNFiT0E6zu2+gZU6j0zfOiuqDa/UDNbD8H+kXg=";
+   };
  
-   # dependencies
-   bcrypt,
--  build,
-   fastapi,
-   grpcio,
-   httpx,
-@@ -32,7 +31,6 @@
-   opentelemetry-sdk,
-   orjson,
-   overrides,
--  posthog,
-   pybase64,
-   pydantic,
-   pydantic-settings,
-@@ -118,7 +116,6 @@ buildPythonPackage (finalAttrs: {
+   # we need datasets_3 for SpeechT5 embeddings
+@@ -35,7 +35,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
  
-   pythonRelaxDeps = [
-     "fastapi"
--    "posthog"
-   ];
+-    npmDepsHash = "sha256-AhZ6y7BExh7+CpCEo0gDeeu0eJ78SXzYG7HkqkCb0+s=";
++    npmDepsHash = "sha256-/TQOAtz5mVfglV0VdCvTxhtAPpTRZQq4chSp3qX+Kfo=";
  
-   build-system = [ rustPlatform.maturinBuildHook ];
-@@ -153,7 +150,6 @@ buildPythonPackage (finalAttrs: {
-     opentelemetry-sdk
-     orjson
-     overrides
--    posthog
-     pybase64
-     pydantic
-     pydantic-settings
+     npmFlags = [ "--force" ];
+ 
+@@ -43,12 +43,13 @@ let
+     # Until this is solved, running python packages from the browser will not work.
+     postPatch = ''
+       substituteInPlace package.json \
+-        --replace-fail "npm run pyodide:fetch && vite build" "vite build"
++        --replace-fail "npm run pyodide:fetch && " ""
+     '';
+ 
+-    env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
+-    env.ONNXRUNTIME_NODE_INSTALL_CUDA = "skip";
+-    env.NODE_OPTIONS = "--max-old-space-size=8192";
++    env = {
++      CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
++      ONNXRUNTIME_NODE_INSTALL_CUDA = "skip";
++    };
+ 
+     preBuild = ''
+       tar xf ${pyodide} -C static/
+@@ -126,6 +127,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       googleapis-common-protos
+       hiredis
+       httpx
++      httpx2
+       itsdangerous
+       joserfc
+       langchain
