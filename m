@@ -1,95 +1,76 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?In_JetBrains_IntelliJ_IDEA,_PyCharm,_PhpStorm,_RubyMine_and_Web?= =?utf-8?q?Storm_before_=E2=80=A6?=
-Date: Sat, 31 Oct 2026 11:02:41 +0000
-Message-ID: <581357@nixpkgs.nixlore.dev>
+Subject: uhttpd: HTTP request smuggling via ubus POST body parse-error desync
+Date: Sat, 31 Oct 2026 11:02:48 +0000
+Message-ID: <581358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581358
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3276)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3277)
 
-## [CVE-2026-118696](https://tracker.security.nixos.org/suggestions/by-id/64349) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118696))
+## [CVE-2026-55613](https://tracker.security.nixos.org/suggestions/by-id/64364) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-55613))
 
-**8.0 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N
-- CVSS version (CVSS): 3.1
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**In JetBrains IntelliJ IDEA, PyCharm, PhpStorm, RubyMine and WebStorm before …**
-In JetBrains IntelliJ IDEA, PyCharm, PhpStorm, RubyMine and WebStorm before 2026.3, 2026.2.4, 2026.1.5.1, and 2025.3.6.2; GoLand before 2026.3, 2026.2.4, 2026.1.5.1, and 2025.3.5.2; Rider before 2026.3, 2026.2.4, 2026.1.5.3, and 2025.3.5.3; CLion before 2026.3, 2026.2.4.1, 2026.1.5.2, and 2025.3.6.3; DataGrip before 2026.3, 2026.2.6.1, 2026.1.4.1, and 2025.3.6.1; RustRover before 2026.3, 2026.2.5, 2026.1.4.1, and 2025.3.7.1; DataSpell before 2026.1.3.1 and 2025.3.3.1, the embedded browser trusted revoked intermediate certificates
+**uhttpd: HTTP request smuggling via ubus POST body parse-error desync**
+uhttpd is a small HTTP server. In unpatched repository snapshots, `uh_ubus_data_send()` in `ubus.c` can desynchronize HTTP request boundaries when a `POST /ubus` JSON body arrives in multiple TCP segments. An initial segment completing a JSON object sets `du->jsobj`; a later segment takes the existing-object parse-error path and returns zero bytes consumed. The caller neither drains the remaining declared `Content-Length` nor sets `connection_close`. An HTTP request embedded in the unread body suffix is consequently processed as a new request on the same keep-alive connection. The reported reproducer returned a JSON-RPC parse error followed by a second HTTP response. This application-layer body-handler flaw is distinct from Transfer-Encoding header case handling and chunk-length state reset, and affects deployments enabling ubus, including the default OpenWrt configuration and potential proxy/CDN deployments. Repository patches 7b1bec45826bd78c8afc993435bdc0f1df2fe399 and b2285de129b9adc8b12f84f9a27c16c21f2b57a5 address this issue.
 
 ### References
 
-- https://www.jetbrains.com/privacy-security/issues-fixed/
-- https://blog.jetbrains.com/security/2026/10/compromised-emudhra-certificates-ides/
-- https://emudhra.com/en/post/certificate-security-incident
-- https://bugzilla.mozilla.org/show_bug.cgi?id=2083449
+- [https://github.com/openwrt/uhttpd/security/advisories/GHSA-wgwp-64hh-f52p](https://github.com/openwrt/uhttpd/security/advisories/GHSA-wgwp-64hh-f52p) (`x_refsource_CONFIRM`)
+- [https://github.com/openwrt/uhttpd/commit/7b1bec45826bd78c8afc993435bdc0f1df2fe399](https://github.com/openwrt/uhttpd/commit/7b1bec45826bd78c8afc993435bdc0f1df2fe399) (`x_refsource_MISC`)
+- [https://github.com/openwrt/uhttpd/commit/b2285de129b9adc8b12f84f9a27c16c21f2b57a5](https://github.com/openwrt/uhttpd/commit/b2285de129b9adc8b12f84f9a27c16c21f2b57a5) (`x_refsource_MISC`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `goland` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+goland+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.2.1@master
-- `pycharm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pycharm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.3@master
-- `datagrip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+datagrip+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.2@master
-- `phpstorm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+phpstorm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.0.1@master
-- `webstorm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+webstorm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.0.1@master
-- `dataspell` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dataspell+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.1.3@master
-- `pycharm-oss` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pycharm-oss+in%3Atitle+-%3E+in%3Atitle))
-  - 2025.3.3@master
-- `jetbrains.clion` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.clion+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.4@master
-  - 2026.2.0.1@release-26.05
-- `jetbrains.rider` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.rider+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.0.1@master
-  - 2026.2.0.1@release-26.05
-- `jetbrains.goland` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.goland+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.2.1@master
-  - 2026.2.2.1@release-26.05
-- `jetbrains.pycharm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.pycharm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.3@master
-  - 2026.2.0.1@release-26.05
-- `jetbrains.datagrip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.datagrip+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.2@master
-  - 2026.2.1@release-26.05
-- `jetbrains.phpstorm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.phpstorm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.0.1@master
-  - 2026.2.0.1@release-26.05
-- `jetbrains.webstorm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.webstorm+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.2.0.1@master
-  - 2026.2.0.1@release-26.05
-- `jetbrains.dataspell` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.dataspell+in%3Atitle+-%3E+in%3Atitle))
-  - 2026.1.3@master
-  - 2026.1.2@release-26.05
-- `jetbrains.pycharm-oss` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jetbrains.pycharm-oss+in%3Atitle+-%3E+in%3Atitle))
-  - 2025.3.3@master
-  - 2025.3.3@release-26.05
+- `uhttpd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+uhttpd+in%3Atitle+-%3E+in%3Atitle))
+  - 0-unstable-2026-10-10@master
+  - 0-unstable-2025-12-24@release-26.05
 
 ## Affected package maintainers
 
-@baldo, @theCapypara, @jamesward, @leona-ya, @Mic92, @tymscar, @raphaelr
+@haylinmoore
 
 # Next steps
 
@@ -97,4 +78,4 @@ In JetBrains IntelliJ IDEA, PyCharm, PhpStorm, RubyMine and WebStorm before 2026
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581357
+GitHub: https://github.com/NixOS/nixpkgs/issues/581358
