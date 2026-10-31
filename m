@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-09-21 -> 2026.1.0-unstable-2026-11-15
-Date: Sat, 31 Oct 2026 02:20:21 +0000
-Message-ID: <581228.c6537715910@nixpkgs.nixlore.dev>
-In-Reply-To: <581228@nixpkgs.nixlore.dev>
-References: <581228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pgsql-tools: use cacert bundle instead of vendored CA file
+Date: Sat, 31 Oct 2026 02:22:35 +0000
+Message-ID: <581232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581228#issuecomment-6537715910
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581232
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Manual backport of #578585.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 581228`
-Commit: [`69da008f345ad9bdc3390a43bb90c4f52a45f6f2`](https://github.com/NixOS/nixpkgs/commit/69da008f345ad9bdc3390a43bb90c4f52a45f6f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69da008f345ad9bdc3390a43bb90c4f52a45f6f2..pull/581228/head))
-Merge: [`c1631f145aa702aaa4177acd1e26c6512cd1e9a7`](https://github.com/NixOS/nixpkgs/commit/c1631f145aa702aaa4177acd1e26c6512cd1e9a7)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @nekowinston (79978224)
-Logs: https://github.com/nekowinston/nixpkgs-review-gha/actions/runs/41158596290/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- opentrack
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- opentrack
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- opentrack
+GitHub: https://github.com/NixOS/nixpkgs/pull/581232
+base-commit: fa1373130d5a21c040a47c5dbe1913d59ed91808
