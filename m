@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cxx: rename from pycxx
-Date: Sat, 31 Oct 2026 22:30:40 +0000
-Message-ID: <581449.r5725276824@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 23:08:19 +0000
+Message-ID: <581449.c6550381371@nixpkgs.nixlore.dev>
 In-Reply-To: <581449@nixpkgs.nixlore.dev>
 References: <581449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581449#pullrequestreview-5725276824
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581449#issuecomment-6550381371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> would have prefered commit being renamed from
 
-diff lgtm, would have prefered commit being renamed from, but that fine ig
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+I agree.
