@@ -1,51 +1,53 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Allsimon" <Allsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vl-convert-python: fix forced system libraries
-Date: Sat, 31 Oct 2026 22:26:58 +0000
-Message-ID: <581564.patch.eb5834ea6158@nixpkgs.nixlore.dev>
-In-Reply-To: <581564@nixpkgs.nixlore.dev>
-References: <581564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maven.buildMavenPackage: enable strictDeps and __structuredAttrs by default
+Date: Sat, 31 Oct 2026 22:30:58 +0000
+Message-ID: <581565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581564/commits/eb5834ea6158c39800bc7d2ff1291eb904c8a475
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581565
+X-GitHub-Login: Allsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vl-convert-python/default.nix   | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+- `maven.buildMavenPackage`: enable `strictDeps` by default (overridable via `strictDeps = false`), in line with `buildRustPackage` and `buildGoModule`. 21 of the 83 consumers already set it.
 
-diff --git a/pkgs/development/python-modules/vl-convert-python/default.nix b/pkgs/development/python-modules/vl-convert-python/default.nix
-index 3b9b13413fc4..c9379462be1e 100644
---- a/pkgs/development/python-modules/vl-convert-python/default.nix
-+++ b/pkgs/development/python-modules/vl-convert-python/default.nix
-@@ -5,6 +5,9 @@
-   rustPlatform,
-   protobuf,
-   libffi,
-+  pkg-config,
-+  sqlite,
-+  zstd,
-   callPackage,
-   librusty_v8 ? callPackage ./librusty_v8.nix { },
-   nix-update-script,
-@@ -37,9 +40,16 @@ buildPythonPackage rec {
-     rustPlatform.cargoSetupHook
-   ];
- 
--  nativeBuildInputs = [ protobuf ];
-+  nativeBuildInputs = [
-+    protobuf
-+    pkg-config
-+  ];
- 
--  buildInputs = [ libffi ];
-+  buildInputs = [
-+    libffi
-+    sqlite
-+    zstd
-+  ];
- 
-   pythonImportsCheck = [ "vl_convert" ];
- 
+Draft: the `strictDeps` change has not yet been checked against all consumers with `nixpkgs-review`.
+
+Disclosure: prepared with Claude Code (claude-opus-5-5), see the `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581565
+base-commit: 2dce2891375ec83303f2fa0798cb68002c07f4e0
