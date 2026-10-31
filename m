@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] komikku: 51.1.0 -> 51.2.1
-Date: Sat, 31 Oct 2026 18:52:46 +0000
-Message-ID: <581495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 51.1.0 -> 51.2.1
+Date: Sat, 31 Oct 2026 18:52:47 +0000
+Message-ID: <581495.patch.91c630cfb177@nixpkgs.nixlore.dev>
+In-Reply-To: <581495@nixpkgs.nixlore.dev>
+References: <581495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581495/commits/91c630cfb17708a6a44c560a25d60f0dc82d09ff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #579884.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f253fd277936096867ab32a0a7e4e8e251255a32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581495
-base-commit: 87e0e6db42086d413de88b5d64b465f02e42c816
+ pkgs/by-name/ko/komikku/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 7bcca0990aea..0c4ef00bfb71 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -25,14 +25,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "komikku";
+-  version = "51.1.0";
++  version = "51.2.1";
+   pyproject = false;
+ 
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I5qu1P6X4A8w3EfdlTPlSqvon+uqNfUx4KICWXoMaQk=";
++    hash = "sha256-H1MenTQKAEHZqGsczWe8tFKvyHhBZrnI3YbwjrgFcrY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,6 +60,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   dependencies = with python3.pkgs; [
+     beautifulsoup4
+     brotli
++    colorlog
+     colorthief
+     curl-cffi
+     dateparser
