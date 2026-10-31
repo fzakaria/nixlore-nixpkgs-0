@@ -1,15 +1,17 @@
-From: "Tomuus" <Tomuus@users.noreply.github.com>
+From: "acmdf" <acmdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.61.0 -> 3.0.0
-Date: Sat, 31 Oct 2026 11:36:06 +0000
-Message-ID: <577836.c6542853543@nixpkgs.nixlore.dev>
-In-Reply-To: <577836@nixpkgs.nixlore.dev>
-References: <577836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrocket: 23.09 -> 24.12
+Date: Sat, 31 Oct 2026 12:00:35 +0000
+Message-ID: <577876.rc4431619131@nixpkgs.nixlore.dev>
+In-Reply-To: <577876.rc4404584704@nixpkgs.nixlore.dev>
+References: <577876@nixpkgs.nixlore.dev> <577876.rc4404584704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577836#issuecomment-6542853543
-X-GitHub-Login: Tomuus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577876#discussion_r4431619131
+X-GitHub-Login: acmdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on aarch64-linux, built on x86_64-linux
+> diff --git a/pkgs/by-name/op/openrocket/use-nixpkgs-jogl.patch b/pkgs/by-name/op/openrocket/use-nixpkgs-jogl.patch
+
+good idea, perhaps we can also use this in the processing version
