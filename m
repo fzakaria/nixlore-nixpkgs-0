@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amdsmi: 7.2.3 -> 7.2.4
-Date: Fri, 30 Oct 2026 05:20:58 +0000
-Message-ID: <528724.closed.1793337658@nixpkgs.nixlore.dev>
-In-Reply-To: <528724@nixpkgs.nixlore.dev>
-References: <528724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorry: init at 3.1.1
+Date: Sat, 31 Oct 2026 09:02:14 +0000
+Message-ID: <528585.c6541454612@nixpkgs.nixlore.dev>
+In-Reply-To: <528585@nixpkgs.nixlore.dev>
+References: <528585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528724
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528585#issuecomment-6541454612
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> This PR was flagged with `7.unmaintained`, but the package already declares `maintainers = with lib.maintainers; [ shymega ];` in its `meta` block, so the label no longer reflects the current state of the code (it looks like it was applied before that commit and never re-evaluated). Removed the stale label rather than pushing a no-op change.
+
+it's based off the latest nixpkgs not the pr.
