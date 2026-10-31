@@ -1,16 +1,17 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
-Date: Thu, 29 Oct 2026 22:35:34 +0000
-Message-ID: <576986.c6510028709@nixpkgs.nixlore.dev>
-In-Reply-To: <576986@nixpkgs.nixlore.dev>
-References: <576986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.jujutsu: fix build
+Date: Sat, 31 Oct 2026 00:09:26 +0000
+Message-ID: <577054.c6536262533@nixpkgs.nixlore.dev>
+In-Reply-To: <577054@nixpkgs.nixlore.dev>
+References: <577054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6510028709
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577054#issuecomment-6536262533
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
-Since no packages will use `v2ray-rules-dat` after this PR is merged, should I remove it as well?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3463
