@@ -1,84 +1,59 @@
-From: "Emily" <vcs@emily.moe>
+From: "Aiden Schembri" <aiden.schembri.23@um.edu.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] treewide: drop simple `x86_64-darwin` mentions
-Date: Sat, 31 Oct 2026 14:36:49 +0000
-Message-ID: <581424.patch.14fa336ee4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] ladybird: pin Skia 148 for release-26.05
+Date: Sat, 31 Oct 2026 14:36:50 +0000
+Message-ID: <581424.patch.2a5f671523a1@nixpkgs.nixlore.dev>
 In-Reply-To: <581424@nixpkgs.nixlore.dev>
 References: <581424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424/commits/14fa336ee4b9e5dab77cbfbf7ed13f50bb051307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424/commits/2a5f671523a1214486807a6dda397b8de29e6f9c
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reproduce:
+Ladybird's vcpkg baseline requires Skia 148, while release-26.05 still
+packages Skia 144. Pin the required source for Ladybird and enable its
+external Vulkan headers without changing Skia for other release packages.
 
-    $ nix run nixpkgs/3b32825de172d0bc85664f495edb096b10862524#ast-grep \
-        -- scan --update-all --inline-rules '
-          id: nix-x86_64-darwin
-          language: nix
-          rule:
-            any:
-              - pattern: "\"x86_64-darwin\""
-                kind: list_expression > string_expression
-              - pattern:
-                  context: "{ \"x86_64-darwin\" = $EXPR; }"
-                  selector: binding
-              - pattern:
-                  context: "{ x86_64-darwin = $EXPR; }"
-                  selector: binding
-          fix:
-            template: ""
-        ' pkgs
-    $ nix run nixpkgs/3b32825de172d0bc85664f495edb096b10862524#ast-grep \
-        -- scan --update-all --inline-rules '
-          id: json-first-x86_64-darwin
-          language: json
-          rule:
-            kind: object > pair:nth-child(1)
-            has:
-              pattern: "\"x86_64-darwin\""
-              field: key
-          fix:
-            template: ""
-            expandEnd: { regex: "," }
-        ' pkgs
-    $ nix run nixpkgs/3b32825de172d0bc85664f495edb096b10862524#ast-grep \
-        -- scan --update-all --inline-rules '
-          id: json-x86_64-darwin
-          language: json
-          rule:
-            kind: object > pair
-            has:
-              pattern: "\"x86_64-darwin\""
-              field: key
-          fix:
-            template: ""
-            expandStart: { regex: "," }
-        ' pkgs
-    $ git restore pkgs/by-name/om/omnix/package.nix
-    $ git diff --name-only -z \
-        | nix shell nixpkgs/3b32825de172d0bc85664f495edb096b10862524#gnused \
-            -c xargs -0 sed -i '/^$/N; /^\n\? \+$/d'
-    $ treefmt
-
-(cherry picked from commit fdb820602ba46f2f08019e0629c65073675b32e3)
-
-Backport only the Ladybird change from this treewide commit.
+Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/la/ladybird/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/la/ladybird/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index da931a65c3e7..75bbd7e90ea6 100644
+index 75bbd7e90ea6..b73272f7a974 100644
 --- a/pkgs/by-name/la/ladybird/package.nix
 +++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -323,7 +323,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
--      "x86_64-darwin"
-       "aarch64-darwin"
-     ];
-     mainProgram = "Ladybird";
+@@ -5,6 +5,7 @@
+   darwinMinVersionHook,
+   cacert,
+   fetchFromGitHub,
++  fetchgit,
+   fetchzip,
+   pdfjs,
+   chromium-hsts-preload-list,
+@@ -200,10 +201,20 @@ stdenv.mkDerivation (finalAttrs: {
+     sdl3
+     simdutf
+     (skia.overrideAttrs (prev: {
++      # Use Ladybird's vcpkg baseline without updating Skia for other release packages.
++      version = "148-unstable-2026-04-14";
++      src = fetchgit {
++        url = "https://skia.googlesource.com/skia.git";
++        rev = "e7c90ecca9444fe09598f1630ab7cee2c0ee027a";
++        hash = "sha256-2+fxWqkNBStoN6l5Y3xMqkwvh69sCU6A//wz8fMnmjY=";
++      };
+       # Ladybird also uses Skia's color management API directly.
+-      gnFlags = prev.gnFlags ++ [
+-        "extra_cflags+=[\"-DSKCMS_DLL\"]"
+-      ];
++      gnFlags =
++        prev.gnFlags
++        ++ [ "extra_cflags+=[\"-DSKCMS_DLL\"]" ]
++        ++ lib.optionals stdenv.hostPlatform.isLinux [
++          "extra_cflags+=[\"-DSK_USE_EXTERNAL_VULKAN_HEADERS\"]"
++        ];
+       postInstall =
+         (prev.postInstall or "")
+         + lib.optionalString stdenv.hostPlatform.isDarwin ''
