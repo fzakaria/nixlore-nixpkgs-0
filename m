@@ -1,28 +1,24 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradle_(8|9): `aarch64-darwin` packages that depend on gradle fail to build
-Date: Sat, 31 Oct 2026 20:44:34 +0000
-Message-ID: <581487.c6548899958@nixpkgs.nixlore.dev>
-In-Reply-To: <581487@nixpkgs.nixlore.dev>
-References: <581487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vzvm: 1.0.0 -> 1.1.0
+Date: Sat, 31 Oct 2026 21:09:35 +0000
+Message-ID: <581479.rc4433310657@nixpkgs.nixlore.dev>
+In-Reply-To: <581479.rc4432996322@nixpkgs.nixlore.dev>
+References: <581479@nixpkgs.nixlore.dev> <581479.rc4432996322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581487#issuecomment-6548899958
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581479#discussion_r4433310657
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternative/more elegant solution: default to IPv4 in order to match existing sandbox filter. Avoid need to define custom sandbox profile.
+> diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
+> @@ -124,6 +124,14 @@ When switching an existing QEMU builder over, delete its data disk first (e.g.
+>  `sudo rm /var/lib/linux-builder/nixos.qcow2`): the vz builder reuses the file name
+>  but writes a raw image, and refuses to misread a genuine qcow2 left behind.
+>  
+> +The guest runs on demand: it boots on the first connection and keeps it on hold
+> +until the guest is ready (usually around ~12s). If there are no connections for
 
-```
-env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-  JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
-};
-
-```
-
-Explained in more detail here:
-* https://github.com/NixOS/nixpkgs/commit/e1c6a14f9b09e7ce5276b24dd644eadfd3da05a9
-* https://github.com/anthropics/sandbox-runtime/blob/bcad38810efcc2b7342bbc6ec26d15b7bbbabcfb/src/sandbox/macos-sandbox-utils.ts#L1098-L1115
-
-credit: @booxter
+Oh yes, sorry, it's the
+the well-known repeated word illusion!
