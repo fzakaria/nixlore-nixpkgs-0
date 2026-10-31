@@ -1,45 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aptakube: 1.21.4 -> 1.22.1
-Date: Sat, 31 Oct 2026 08:00:28 +0000
-Message-ID: <581294.patch.cc12a12c0c68@nixpkgs.nixlore.dev>
-In-Reply-To: <581294@nixpkgs.nixlore.dev>
-References: <581294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyclonedx-python: 7.5.0 -> 7.6.0
+Date: Sat, 31 Oct 2026 08:00:37 +0000
+Message-ID: <581283.c6540902459@nixpkgs.nixlore.dev>
+In-Reply-To: <581283@nixpkgs.nixlore.dev>
+References: <581283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581294/commits/cc12a12c0c68e0a4833aacddc515582ca543d22f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581283#issuecomment-6540902459
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-index c94b9f5b63bb..66c45b968a8f 100644
---- a/pkgs/by-name/ap/aptakube/package.nix
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -23,11 +23,11 @@ stdenvNoCC.mkDerivation (
-     sources = {
-       aarch64-darwin = {
-         name = "Aptakube_${finalAttrs.version}_universal.dmg";
--        hash = "sha256-ev58zJCqORu8jSPebBaa7HDcwXs+gpoJi3+194/1ZII=";
-+        hash = "sha256-I/rK8PH6rwi3er65tpmEBwUvoOrH7wU9trzxDu/KAVM=";
-       };
-       x86_64-linux = {
-         name = "aptakube_${finalAttrs.version}_amd64.deb";
--        hash = "sha256-oBQ5yZvmsbvD0EXMgfPUDANnkY3ixx9FYY4Qg+oi8r8=";
-+        hash = "sha256-roM0MJsqazteva6/VuDXMXKfJt/f5hOBmt9T6hW1bRY=";
-       };
-     };
- 
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "aptakube";
--    version = "1.21.4";
-+    version = "1.22.1";
- 
-     __structuredAttrs = true;
-     strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 581283`
+Commit: [`19b940e2a18ea0c00245fea4f6cd97e791cecbdd`](https://github.com/NixOS/nixpkgs/commit/19b940e2a18ea0c00245fea4f6cd97e791cecbdd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19b940e2a18ea0c00245fea4f6cd97e791cecbdd..pull/581283/head))
+Merge: [`331bc0a9f6c39ebffd50577f6ba0095a4fdced3a`](https://github.com/NixOS/nixpkgs/commit/331bc0a9f6c39ebffd50577f6ba0095a4fdced3a)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/41182541419/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- cyclonedx-python
+- sbom-compliance-tool
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- cyclonedx-python
+- sbom-compliance-tool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cyclonedx-python
