@@ -1,40 +1,24 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kew: 4.4.1 -> 4.4.2
-Date: Sat, 31 Oct 2026 11:41:21 +0000
-Message-ID: <581379.patch.c7eaf7efd022@nixpkgs.nixlore.dev>
-In-Reply-To: <581379@nixpkgs.nixlore.dev>
-References: <581379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.2.4133.76 -> 8.2.4133.83
+Date: Sat, 31 Oct 2026 11:43:56 +0000
+Message-ID: <581380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581379/commits/c7eaf7efd0222655a0719e4ca01daa3622a1af2c
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/ravachol/kew/releases/tag/v4.4.2
-Diff: https://codeberg.org/ravachol/kew/compare/v4.4.1...v4.4.2
----
- pkgs/by-name/ke/kew/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #570211.
 
-diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
-index b058cb9e64c9..b4fd92f41dcd 100644
---- a/pkgs/by-name/ke/kew/package.nix
-+++ b/pkgs/by-name/ke/kew/package.nix
-@@ -33,13 +33,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kew";
--  version = "4.4.1";
-+  version = "4.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "ravachol";
-     repo = "kew";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-N5N+/k6s4qjsnfaR7xLj73LkN9/KXDEthu7z3sV5bL8=";
-+    hash = "sha256-R0tsBPmAotX19gV2EwIOA3UBh/To3w4YL25bkA2ptYo=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581380
+base-commit: e3fb79ca95ef3745893aef57674336cd77f2c76f
