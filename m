@@ -1,53 +1,63 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [26.05] jetbrains.*: update all IDEs to latest version (October 2026)
-Date: Sat, 31 Oct 2026 12:08:31 +0000
-Message-ID: <581386@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] jetbrains.clion: 2026.2.0.1 -> 2026.2.4.1
+Date: Sat, 31 Oct 2026 12:08:32 +0000
+Message-ID: <581386.patch.6dffc90e9610@nixpkgs.nixlore.dev>
+In-Reply-To: <581386@nixpkgs.nixlore.dev>
+References: <581386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581386/commits/6dffc90e96107cffe59c0280d298163589ee9bf6
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates all JetBrains IDEs to their latest stable version.
-
-Fixes #581357 for 26.05
-
-master PR: #581385
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Different versions and package structure on master
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581386
-base-commit: 96024ce8c8f2dbdf0e5160de21713704d21b8530
+ .../editors/jetbrains/ides/clion.nix          | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/ides/clion.nix b/pkgs/applications/editors/jetbrains/ides/clion.nix
+index a3d191969cf3..bc1f773a57c7 100644
+--- a/pkgs/applications/editors/jetbrains/ides/clion.nix
++++ b/pkgs/applications/editors/jetbrains/ides/clion.nix
+@@ -21,20 +21,20 @@ let
+   # update-script-start: urls
+   urls = {
+     x86_64-linux = {
+-      url = "https://download.jetbrains.com/cpp/CLion-2026.2.0.1.tar.gz";
+-      hash = "sha256-3/SNgt6bpr0aIQWmTJnvkgftdZE0M5wcE/LDS1Hk4R0=";
++      url = "https://download.jetbrains.com/cpp/CLion-2026.2.4.1.tar.gz";
++      hash = "sha256-bdJNAPgwhSZWUx0LXktL3rXcEWX6DfyGjds+srfVSro=";
+     };
+     aarch64-linux = {
+-      url = "https://download.jetbrains.com/cpp/CLion-2026.2.0.1-aarch64.tar.gz";
+-      hash = "sha256-IG2U2v9mTk+GCbB9jJVoX5hKju37+DfqRiMtxu8b8bo=";
++      url = "https://download.jetbrains.com/cpp/CLion-2026.2.4.1-aarch64.tar.gz";
++      hash = "sha256-5pGfzKiLdBKbQgJAYKXQfloZBjNJbpPo9xJ/+sr+uwI=";
+     };
+     x86_64-darwin = {
+-      url = "https://download.jetbrains.com/cpp/CLion-2026.1.4.dmg";
+-      hash = "sha256-AJt+K1zv4eyjdzubUeFGwB9mqzvOeb3ffA2k0MajPBs=";
++      url = "https://download.jetbrains.com/cpp/CLion-2026.2.4.1.dmg";
++      hash = "sha256-59acQq6aQX3r/BRQYSxvNbjNOfvmCB3X4eD6GqQMdMM=";
+     };
+     aarch64-darwin = {
+-      url = "https://download.jetbrains.com/cpp/CLion-2026.2.0.1-aarch64.dmg";
+-      hash = "sha256-nkkJ80rc1bApEBMZT0ZjZQcnhkzAG3i1p9GhQUA4gT4=";
++      url = "https://download.jetbrains.com/cpp/CLion-2026.2.4.1-aarch64.dmg";
++      hash = "sha256-0zLkUy+xL3SAGgVwfHhPV88P9ziVEWgR+m6+Wi9WghY=";
+     };
+   };
+   # update-script-end: urls
+@@ -48,8 +48,8 @@ in
+   product = "CLion";
+ 
+   # update-script-start: version
+-  version = "2026.2.0.1";
+-  buildNumber = "262.8665.321";
++  version = "2026.2.4.1";
++  buildNumber = "262.11879.106";
+   # update-script-end: version
+ 
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
