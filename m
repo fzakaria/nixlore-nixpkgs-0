@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwhoisd: 0.1.2 -> 0.2.0
-Date: Sat, 31 Oct 2026 13:51:33 +0000
-Message-ID: <581286.merged.1793454693@nixpkgs.nixlore.dev>
-In-Reply-To: <581286@nixpkgs.nixlore.dev>
-References: <581286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synology-drive-client: 4.2.0-20058 -> 4.2.1-20062
+Date: Sat, 31 Oct 2026 13:55:49 +0000
+Message-ID: <581327.merged.1793454949@nixpkgs.nixlore.dev>
+In-Reply-To: <581327@nixpkgs.nixlore.dev>
+References: <581327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581286
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581327
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b61868f1a67613be0d9490a25bfc65fb4d0884.
+Merged into master as 7189dddd1d297985aa2a579bb0afd92de407409d.
