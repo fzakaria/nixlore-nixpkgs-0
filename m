@@ -1,25 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zulu{8,11,17,21,25,27}: update, add updateScript
-Date: Sat, 31 Oct 2026 19:26:18 +0000
-Message-ID: <581020.rc4433013108@nixpkgs.nixlore.dev>
-In-Reply-To: <581020.patch.39d41315a430@nixpkgs.nixlore.dev>
-References: <581020@nixpkgs.nixlore.dev> <581020.patch.39d41315a430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vermin: remove pythonMetadataCheckHook hack
+Date: Sat, 31 Oct 2026 19:37:54 +0000
+Message-ID: <581046.merged.1793475474@nixpkgs.nixlore.dev>
+In-Reply-To: <581046@nixpkgs.nixlore.dev>
+References: <581046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581020#discussion_r4433013108
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581046
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -32,23 +32,9 @@
->    ffmpeg,
->  }:
->  let
-> +  dists = (lib.importJSON ./sources/${featureVersion}.json).${if enableJavaFX then "fx" else "jdk"};
-
-```suggestion
-  dists = (lib.importJSON ./sources + "/${featureVersion}.json").${if enableJavaFX then "fx" else "jdk"};
-```
-This is the way it is done in other files. I think for older Nix compatibility
+Merged into staging as 354fac4dc6ff113f8cd019c73aa344050c3271c7.
