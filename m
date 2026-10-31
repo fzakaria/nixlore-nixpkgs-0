@@ -1,51 +1,51 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] openttd: make in-game manuals available
-Date: Sat, 31 Oct 2026 03:58:21 +0000
-Message-ID: <581254.patch.74d5920e9ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] openttd-jgrpp: build unit tests and add update script
+Date: Sat, 31 Oct 2026 03:58:22 +0000
+Message-ID: <581254.patch.2e0a3815a6d7@nixpkgs.nixlore.dev>
 In-Reply-To: <581254@nixpkgs.nixlore.dev>
 References: <581254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581254/commits/74d5920e9ea683d43f94970103942ae6d9dfe52f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581254/commits/2e0a3815a6d792879cdf72471044ba04b776e001
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openttd/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/op/openttd-jgrpp/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index 8884eba9b598..327c34117c70 100644
---- a/pkgs/by-name/op/openttd/package.nix
-+++ b/pkgs/by-name/op/openttd/package.nix
-@@ -124,16 +124,18 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
+index f94fb845871f..a47353de2cfd 100644
+--- a/pkgs/by-name/op/openttd-jgrpp/package.nix
++++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  nix-update-script,
+   openttd,
+   zstd,
+ }:
+@@ -19,6 +20,20 @@ openttd.overrideAttrs (oldAttrs: rec {
  
--  postInstall =
--    lib.optionalString withOpenGFX ''
--      cp -r ${openttd-opengfx}/* $out/share/games/openttd/baseset
--    ''
--    + lib.optionalString withOpenSFX ''
--      cp ${openttd-opensfx}/*.tar $out/share/games/openttd/baseset
--    ''
--    + lib.optionalString withOpenMSX ''
--      cp -r ${openttd-openmsx}/* $out/share/games/openttd/baseset
--    '';
-+  postInstall = ''
-+    ln -s $out/share/doc/${finalAttrs.pname}/* $out/share/games/openttd
-+  ''
-+  + lib.optionalString withOpenGFX ''
-+    cp -r ${openttd-opengfx}/* $out/share/games/openttd/baseset
-+  ''
-+  + lib.optionalString withOpenSFX ''
-+    cp ${openttd-opensfx}/*.tar $out/share/games/openttd/baseset
-+  ''
-+  + lib.optionalString withOpenMSX ''
-+    cp -r ${openttd-openmsx}/* $out/share/games/openttd/baseset
-+  '';
+   buildInputs = oldAttrs.buildInputs ++ [ zstd ];
  
-   passthru.updateScript = _experimental-update-script-combinators.sequence (
-     map
++  buildFlags = [
++    "all"
++    "openttd_test"
++  ];
++
++  passthru = oldAttrs.passthru // {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "jgrpp-(.*)"
++      ];
++    };
++  };
++
+   meta = {
+     homepage = "https://github.com/JGRennison/OpenTTD-patches";
+     changelog = "https://github.com/JGRennison/OpenTTD-patches/blob/jgrpp-${version}/jgrpp-changelog.md";
