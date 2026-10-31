@@ -1,47 +1,39 @@
-From: "poyo86" <poyo86@users.noreply.github.com>
+From: "poyo86" <232233992+poyo86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sc-controller: 0.7.2 -> 0.7.6
-Date: Sat, 31 Oct 2026 15:39:37 +0000
-Message-ID: <581441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sc-controller: 0.7.2 -> 0.7.6
+Date: Sat, 31 Oct 2026 15:39:38 +0000
+Message-ID: <581441.patch.81d8750bfb83@nixpkgs.nixlore.dev>
+In-Reply-To: <581441@nixpkgs.nixlore.dev>
+References: <581441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581441/commits/81d8750bfb834deb78d2cf35daf2edff079bdb58
 X-GitHub-Login: poyo86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581441
-base-commit: 97e1a088c8eea4b04750beee9eb5b26d990aa1d6
+ pkgs/by-name/sc/sc-controller/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
+index 48bc383b9bab..bbdc47f65bf7 100644
+--- a/pkgs/by-name/sc/sc-controller/package.nix
++++ b/pkgs/by-name/sc/sc-controller/package.nix
+@@ -21,14 +21,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sc-controller";
+-  version = "0.7.2";
++  version = "0.7.6";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "C0rn3j";
+     repo = "sc-controller";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Sp7sds+FoAOaSCwJuTxCijO5ZIU4JXhL47MGbAf/k1s=";
++    hash = "sha256-zxQiVLqpiKogrq1fEWwn3gJ2S9x7k2C7YE2kT+41X2o=";
+   };
+ 
+   nativeBuildInputs = [
