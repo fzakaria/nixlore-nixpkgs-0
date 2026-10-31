@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-float: 8.3.2 -> 8.3.3
-Date: Sat, 31 Oct 2026 19:27:43 +0000
-Message-ID: <581503.patch.48d5627ab405@nixpkgs.nixlore.dev>
-In-Reply-To: <581503@nixpkgs.nixlore.dev>
-References: <581503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sideswap: 1.9.0 -> 1.9.2
+Date: Sat, 31 Oct 2026 19:29:03 +0000
+Message-ID: <581480.c6548103426@nixpkgs.nixlore.dev>
+In-Reply-To: <581480@nixpkgs.nixlore.dev>
+References: <581480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581503/commits/48d5627ab40575d31fefd319243e6db3b42dfccc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581480#issuecomment-6548103426
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fast-float/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fast-float/package.nix b/pkgs/by-name/fa/fast-float/package.nix
-index 6bcc7673e6a4..16d900ff8577 100644
---- a/pkgs/by-name/fa/fast-float/package.nix
-+++ b/pkgs/by-name/fa/fast-float/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fast-float";
--  version = "8.3.2";
-+  version = "8.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "fastfloat";
-     repo = "fast_float";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HnxLKPATEMGZoUvsbtEv/inmQr4AzwWfChP3UDDeUJA=";
-+    hash = "sha256-6ugcfxXUk+8+YER3kBGE1Xz0a85rl2MTBUzvlsIJlBI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581480`
+Commit: `25e61914109b81f96f4166d5858ca11652aa6ce0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sideswap
+- sideswap.debug
+- sideswap.pubcache
