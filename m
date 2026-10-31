@@ -1,55 +1,47 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lazysql: 0.5.9 -> 0.7.0
-Date: Sat, 31 Oct 2026 20:35:40 +0000
-Message-ID: <581525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lazysql: 0.5.9 -> 0.7.0
+Date: Sat, 31 Oct 2026 20:35:41 +0000
+Message-ID: <581525.patch.fbb9fc6e2680@nixpkgs.nixlore.dev>
+In-Reply-To: <581525@nixpkgs.nixlore.dev>
+References: <581525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581525/commits/fbb9fc6e2680fe47c4b6e216f285b333171c028b
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jorgerojas26/lazysql/releases/tag/v0.7.0
+Changelog: https://github.com/jorgerojas26/lazysql/releases/tag/v0.7.0
 
-The r-ryantm PR #570472 does the same bump but is based on the file before its refactor (finalAttrs, versionCheckHook), so it conflicts; this one is on current master and supersedes it. It has no maintainer and I use it, so I add myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-`nixpkgs-review` on x86_64-linux: 1 package built (lazysql). `versionCheckHook` OK, `lazysql --version` prints 0.7.0.
-
-This change was prepared with the help of an AI assistant (see the `Assisted-by` trailer) and reviewed and tested by me.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581525
-base-commit: c223c9ebe860f80b13ddfe308fea11883462b756
+ pkgs/by-name/la/lazysql/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
+index c9fe82c40c8a..a8b1e0aa501f 100644
+--- a/pkgs/by-name/la/lazysql/package.nix
++++ b/pkgs/by-name/la/lazysql/package.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lazysql";
+-  version = "0.5.9";
++  version = "0.7.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
+     owner = "jorgerojas26";
+     repo = "lazysql";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A9arRNJXJGbb1xuSknTVhNNe+KGxFdtv4Qhpe9stRF8=";
++    hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
+   };
+ 
+-  vendorHash = "sha256-g2gXH0PzleT77ycLosflk7gyHL59mFtDD/6ImWtGg7o=";
++  vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
+ 
+   ldflags = [
+     "-X main.version=${finalAttrs.version}"
