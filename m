@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinymediamanager: 5.3.4 -> 5.3.5
-Date: Sat, 31 Oct 2026 06:01:44 +0000
-Message-ID: <581277.patch.fe05498d8e89@nixpkgs.nixlore.dev>
-In-Reply-To: <581277@nixpkgs.nixlore.dev>
-References: <581277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: fix darwin build
+Date: Sat, 31 Oct 2026 06:11:07 +0000
+Message-ID: <581275.c6539934126@nixpkgs.nixlore.dev>
+In-Reply-To: <581275@nixpkgs.nixlore.dev>
+References: <581275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581277/commits/fe05498d8e89ebd21bf6c8b8238f918baf883d23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581275#issuecomment-6539934126
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinymediamanager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tinymediamanager/package.nix b/pkgs/by-name/ti/tinymediamanager/package.nix
-index c92f785e99da..d167365bd532 100644
---- a/pkgs/by-name/ti/tinymediamanager/package.nix
-+++ b/pkgs/by-name/ti/tinymediamanager/package.nix
-@@ -48,15 +48,15 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "tinyMediaManager";
--  version = "5.3.4";
-+  version = "5.3.5";
- 
--  mvnHash = "sha256-XqRDPSL/6C2cAvi796kSjoQtfmUNLdMONVzw5a1kiuE=";
-+  mvnHash = "sha256-M6igPGVeK4OFAV51TQlaRAONxkRgTwaebpqpTFJ44Dg=";
- 
-   src = fetchFromGitLab {
-     owner = "tinyMediaManager";
-     repo = "tinyMediaManager";
-     tag = "tinyMediaManager-${version}";
--    hash = "sha256-zGR8iHs6zQNV0uwWD3/fFdplwwVrz828kg+w5Un2qVA=";
-+    hash = "sha256-yrLaF3XWvo36O1Pe6SN0M+HN88KeM4BPWpJZG4hAl3c=";
-   };
- 
-   # remove other builds from pom.xml to speed up build
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`404bb93`](https://github.com/Defelo/nixpkgs-review-gha/commit/404bb931a41762b9410c629b5a0a334164839f84))
+
+Command: `nixpkgs-review pr 581275`
+Commit: [`d54c49e8bde2395726974e1c660ae94f15cd6158`](https://github.com/NixOS/nixpkgs/commit/d54c49e8bde2395726974e1c660ae94f15cd6158) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d54c49e8bde2395726974e1c660ae94f15cd6158..pull/581275/head))
+Merge: [`3fbc578cc22e592110bd37bce011f36dcf29020c`](https://github.com/NixOS/nixpkgs/commit/3fbc578cc22e592110bd37bce011f36dcf29020c)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/41173850488/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ccache
+- ccacheWrapper
+- ccacheStdenv
+- ollama-vulkan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ccache
+- ccacheWrapper
+- ccacheStdenv
+- ollama-vulkan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- ccache
+- ccacheStdenv
+- ccacheWrapper
