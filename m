@@ -1,15 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rstudio{,-server}: 2026.09.0+174 -> 2026.10.1+239
-Date: Sat, 31 Oct 2026 18:24:49 +0000
-Message-ID: <580261.merged.1793471089@nixpkgs.nixlore.dev>
-In-Reply-To: <580261@nixpkgs.nixlore.dev>
-References: <580261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silverbullet-cli: drop in favour of rust port
+Date: Sat, 31 Oct 2026 18:42:52 +0000
+Message-ID: <580259.c6547596918@nixpkgs.nixlore.dev>
+In-Reply-To: <580259@nixpkgs.nixlore.dev>
+References: <580259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580261
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580259#issuecomment-6547596918
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c7596c2b2f9f8876a2e0dca6f27ed08d3326fd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580259`
+Commit: `f656ef56804c453d3041ebe390cb7940880bf64b`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- silverbullet-cli
+
+  ✅ 1 package built:
+
+- silverbullet
