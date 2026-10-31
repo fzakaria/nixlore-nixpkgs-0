@@ -1,55 +1,35 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] blackmagic-desktop-video,linuxPackages.decklink: 16.3 -> 16.6, unbreak
-Date: Sat, 31 Oct 2026 04:20:31 +0000
-Message-ID: <581261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] blackmagic-desktop-video: fix startup crash
+Date: Sat, 31 Oct 2026 04:20:32 +0000
+Message-ID: <581261.patch.bac09b2b28a2@nixpkgs.nixlore.dev>
+In-Reply-To: <581261@nixpkgs.nixlore.dev>
+References: <581261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581261/commits/bac09b2b28a2558b8f84dbca80445d61e1eecd70
 X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes a `DesktopVideoHelper` startup crash by moving `autoPatchelfHook` to `nativeBuildInputs`  - ensuring `patchelf` actually patches the `DesktopVideoHelper` binary.
-
-This also fixes an issue with decklink's kernel module signing, caused by #571181.
-
-Verified working in OBS with my Intensity Pro 4K and Linux kernel 7.3.6-xanmod1.
-
-Supersedes #558779
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581261
-base-commit: 153288a90e9228f67da0724445dd0eff35570892
+ pkgs/by-name/bl/blackmagic-desktop-video/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+index f9681707d819..0c07d00fc6f3 100644
+--- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
++++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+@@ -16,8 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "blackmagic-desktop-video";
+   version = "16.3";
+ 
+-  buildInputs = [
++  nativeBuildInputs = [
+     autoPatchelfHook
++  ];
++
++  buildInputs = [
+     libcxx
+     libGL
+     gcc.cc.lib
