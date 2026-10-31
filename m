@@ -1,15 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.2.4133.76 -> 8.2.4133.83
+Subject: [PATCH 1/1] soju: Switch default message store to db
 Date: Sat, 31 Oct 2026 11:48:15 +0000
-Message-ID: <581380.c6542968135@nixpkgs.nixlore.dev>
-In-Reply-To: <581380@nixpkgs.nixlore.dev>
-References: <581380@nixpkgs.nixlore.dev>
+Message-ID: <581381.patch.90a161cb9f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <581381@nixpkgs.nixlore.dev>
+References: <581381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581380#issuecomment-6542968135
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581381/commits/90a161cb9f0a0a28b1bff248c4c13c5c562d5994
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running nixpkgs-review-gha...
+---
+ nixos/modules/services/networking/soju.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
+index d769514d51a1..e87726d86fd1 100644
+--- a/nixos/modules/services/networking/soju.nix
++++ b/nixos/modules/services/networking/soju.nix
+@@ -88,7 +88,7 @@ in
+         "fs"
+         "memory"
+       ];
+-      default = "fs";
++      default = if versionAtLeast config.system.stateVersion "26.11" then "db" else "fs";
+       description = "Set the storage backend for IRC messages.";
+     };
+ 
