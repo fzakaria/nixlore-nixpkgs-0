@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] traefik: 3.7.14 -> 3.7.15
-Date: Sat, 31 Oct 2026 23:29:11 +0000
-Message-ID: <576021.c6550589122@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 23:29:18 +0000
+Message-ID: <576021.c6550590202@nixpkgs.nixlore.dev>
 In-Reply-To: <576021@nixpkgs.nixlore.dev>
 References: <576021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576021#issuecomment-6550589122
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576021#issuecomment-6550590202
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed GHSA-p8wx-ph99-xgcr / #581343
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-576021-to-release-26.05 origin/release-26.05
+cd .worktree/backport-576021-to-release-26.05
+git switch --create backport-576021-to-release-26.05
+git cherry-pick -x c96bb4171ac7e57ff6292b53b3e9290a5c26a99a
+```
