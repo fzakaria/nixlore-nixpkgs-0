@@ -1,99 +1,100 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python3Packages.wtforms: introduce separate package for 3.3.x
-Date: Sat, 31 Oct 2026 18:52:23 +0000
-Message-ID: <581494.patch.51b3d54c6637@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python3Packages.wtforms-htmx-components: init at 0.3.0
+Date: Sat, 31 Oct 2026 18:52:24 +0000
+Message-ID: <581494.patch.37bced077480@nixpkgs.nixlore.dev>
 In-Reply-To: <581494@nixpkgs.nixlore.dev>
 References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/51b3d54c6637f2c5224bf2fa4b8a46e7f46e7562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/37bced0774806496a272385ea84635cedb8fbe46
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/578423 shows that wtforms 3.3
-introduces a lot of breakage, but also canaille and its dependencies need it.
 ---
- .../python-modules/wtforms/3_3.nix            | 58 +++++++++++++++++++
+ .../wtforms-htmx-components/default.nix       | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/wtforms/3_3.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wtforms-htmx-components/default.nix
 
-diff --git a/pkgs/development/python-modules/wtforms/3_3.nix b/pkgs/development/python-modules/wtforms/3_3.nix
+diff --git a/pkgs/development/python-modules/wtforms-htmx-components/default.nix b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
 new file mode 100644
-index 000000000000..b73bad7f1a9e
+index 000000000000..db6d548b5c37
 --- /dev/null
-+++ b/pkgs/development/python-modules/wtforms/3_3.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  babel,
-+  hatchling,
-+  setuptools,
-+
-+  # dependencies
-+  markupsafe,
-+
-+  # optional-dependencies
-+  email-validator,
-+
-+  # tests
++  uv-build,
++  wtforms_3_3,
++  wtforms-htmx,
 +  pytestCheckHook,
++  flask,
++  nix-update-script,
 +}:
 +
++let
++  wtforms = wtforms_3_3;
++in
 +buildPythonPackage (finalAttrs: {
-+  pname = "wtforms";
-+  version = "3.3.1";
++  pname = "wtforms-htmx-components";
++  version = "0.3.0";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "wtforms";
-+    repo = "wtforms";
++    owner = "yaal-coop";
++    repo = "wtforms-htmx-components";
 +    tag = finalAttrs.version;
-+    hash = "sha256-4UmvzAcEt+dsXLGfAHgG/uN4QEh9uQvMgrjWJn65wIE=";
++    hash = "sha256-1bPQpG8AFP5yNKubFNAHw+Y4kDxpPjFVZ+mA4XJyucc=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'uv_build>=0.13.1,<0.14' 'uv_build'
++  '';
 +
 +  build-system = [
-+    babel
-+    hatchling
-+    setuptools
++    uv-build
 +  ];
 +
-+  dependencies = [ markupsafe ];
-+
-+  optional-dependencies = {
-+    email = [ email-validator ];
-+  };
++  dependencies = [
++    wtforms
++    wtforms-htmx
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++    flask
++  ];
 +
-+  pythonImportsCheck = [ "wtforms" ];
++  pythonImportsCheck = [
++    "wtforms_htmx_components"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Flexible forms validation and rendering library for Python";
-+    homepage = "https://github.com/wtforms/wtforms";
-+    changelog = "https://github.com/wtforms/wtforms/blob/${finalAttrs.src.tag}/CHANGES.rst";
++    description = "Ready-made interactive WTForms fields built on wtforms-htmx";
++    homepage = "https://github.com/yaal-coop/wtforms-htmx-components";
++    changelog = "https://github.com/yaal-coop/wtforms-htmx-components/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ erictapen ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b8bfb7ab135..6a10200c491a 100644
+index 6a10200c491a..f69184608020 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22991,6 +22991,8 @@ self: super: with self; {
+@@ -22989,6 +22989,8 @@ self: super: with self; {
  
+   wtforms-htmx = callPackage ../development/python-modules/wtforms-htmx { };
+ 
++  wtforms-htmx-components = callPackage ../development/python-modules/wtforms-htmx-components { };
++
    wtforms-sqlalchemy = callPackage ../development/python-modules/wtforms-sqlalchemy { };
  
-+  wtforms_3_3 = callPackage ../development/python-modules/wtforms/3_3.nix { };
-+
-   wunsen = callPackage ../development/python-modules/wunsen { };
- 
-   wurlitzer = callPackage ../development/python-modules/wurlitzer { };
+   wtforms_3_3 = callPackage ../development/python-modules/wtforms/3_3.nix { };
