@@ -1,53 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyelectra: migrate to finalAttrs
-Date: Sat, 31 Oct 2026 13:47:56 +0000
-Message-ID: <581410.patch.b1cf9732756c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyelectra: enable tests
+Date: Sat, 31 Oct 2026 13:47:57 +0000
+Message-ID: <581410.patch.08fbec38f78b@nixpkgs.nixlore.dev>
 In-Reply-To: <581410@nixpkgs.nixlore.dev>
 References: <581410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581410/commits/b1cf9732756cb7c5dc884576c16fb0f1d1acc541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581410/commits/08fbec38f78bb7a41d2df5425f8dbc06ee3b6e2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyelectra/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyelectra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyelectra/default.nix b/pkgs/development/python-modules/pyelectra/default.nix
-index 2e6f74509278..fac7be08981c 100644
+index fac7be08981c..201de2b0c55e 100644
 --- a/pkgs/development/python-modules/pyelectra/default.nix
 +++ b/pkgs/development/python-modules/pyelectra/default.nix
-@@ -6,7 +6,7 @@
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
++  pytestCheckHook,
    setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyelectra";
-   version = "1.2.14";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jafar-atili";
-     repo = "pyelectra";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Z07v5sj+HkTNA7DIHRBeYjJgSUy2k3R+3bbBFW9RrOE=";
-   };
+@@ -22,10 +23,9 @@ buildPythonPackage (finalAttrs: {
  
-@@ -28,10 +28,10 @@ buildPythonPackage rec {
-   doCheck = false;
+   dependencies = [ aiohttp ];
+ 
+-  pythonImportsCheck = [ "electrasmart" ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  # upstream has no tests
+-  doCheck = false;
++  pythonImportsCheck = [ "electrasmart" ];
  
    meta = {
--    changelog = "https://github.com/jafar-atili/pyElectra/releases/tag/${version}";
-+    changelog = "https://github.com/jafar-atili/pyElectra/releases/tag/${finalAttrs.src.tag}";
-     description = "Electra Smart Python Integration";
-     homepage = "https://github.com/jafar-atili/pyelectra";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+     changelog = "https://github.com/jafar-atili/pyElectra/releases/tag/${finalAttrs.src.tag}";
