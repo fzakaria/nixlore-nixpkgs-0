@@ -1,31 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rileyhammond13" <rileyhammond13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capacities: 1.71.32 -> 1.72.7
-Date: Sat, 31 Oct 2026 02:12:20 +0000
-Message-ID: <581230.patch.4d14b66b07ef@nixpkgs.nixlore.dev>
-In-Reply-To: <581230@nixpkgs.nixlore.dev>
-References: <581230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.bg-nvim: init at 0-unstable-2026-02-18
+Date: Sat, 31 Oct 2026 02:13:29 +0000
+Message-ID: <581231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581230/commits/4d14b66b07efd5e7c8416e7514e47b957b99ffdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581231
+X-GitHub-Login: rileyhammond13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/capacities/version.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/typicode/bg.nvim
 
-diff --git a/pkgs/by-name/ca/capacities/version.json b/pkgs/by-name/ca/capacities/version.json
-index 37709555c43d..aca7044d4b61 100644
---- a/pkgs/by-name/ca/capacities/version.json
-+++ b/pkgs/by-name/ca/capacities/version.json
-@@ -1,5 +1,5 @@
- {
--  "url": "https://web.archive.org/web/20261018115728/https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.71.32.AppImage",
--  "sha256": "0rbaq2bn3w1rci4ipjdhx2ryzq82anpyx6qd3y2cin6kv94zn1jf",
--  "version": "1.71.32"
-+  "url": "https://web.archive.org/web/20261031015941/https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.72.7.AppImage",
-+  "sha256": "141jqnrnihjy60390m2ggsflbfq8m7rb94ig44bghwh2g2v5m0ps",
-+  "version": "1.72.7"
- }
+Plugin syncs terminal background and cursor with neovim colorscheme.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581231
+base-commit: 1423a310132401937fb086a35147538b0c7d5bbf
