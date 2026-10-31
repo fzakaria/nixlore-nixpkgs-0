@@ -1,45 +1,51 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] openttd: enable tests
-Date: Sat, 31 Oct 2026 03:58:20 +0000
-Message-ID: <581254.patch.035c856db099@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] openttd: make in-game manuals available
+Date: Sat, 31 Oct 2026 03:58:21 +0000
+Message-ID: <581254.patch.74d5920e9ea6@nixpkgs.nixlore.dev>
 In-Reply-To: <581254@nixpkgs.nixlore.dev>
 References: <581254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581254/commits/035c856db0993ced734988e3cf765fbe8ce291c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581254/commits/74d5920e9ea683d43f94970103942ae6d9dfe52f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openttd/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/op/openttd/package.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index f2f70d74dd74..8884eba9b598 100644
+index 8884eba9b598..327c34117c70 100644
 --- a/pkgs/by-name/op/openttd/package.nix
 +++ b/pkgs/by-name/op/openttd/package.nix
-@@ -41,6 +41,7 @@ let
-     pname = "openttd-tools";
-     buildInputs = [ ];
-     cmakeFlags = oldAttrs.cmakeFlags or [ ] ++ [ (lib.cmakeBool "OPTION_TOOLS_ONLY" true) ];
-+    doCheck = false;
-     installPhase = ''
-       install -Dm555 src/strgen/strgen -t $out/bin
-       install -Dm555 src/settingsgen/settingsgen -t $out/bin
-@@ -112,6 +113,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withFluidSynth fluidsynth;
- 
-+  doCheck = true;
-+  # regression tests need a graphics set
-+  preCheck = ''
-+    ln -s ${openttd-opengfx}/* baseset
-+  '';
-+  postCheck = ''
-+    rm baseset/opengfx-*
-+  '';
+@@ -124,16 +124,18 @@ stdenv.mkDerivation (finalAttrs: {
    doInstallCheck = true;
    nativeInstallCheckInputs = [ versionCheckHook ];
  
+-  postInstall =
+-    lib.optionalString withOpenGFX ''
+-      cp -r ${openttd-opengfx}/* $out/share/games/openttd/baseset
+-    ''
+-    + lib.optionalString withOpenSFX ''
+-      cp ${openttd-opensfx}/*.tar $out/share/games/openttd/baseset
+-    ''
+-    + lib.optionalString withOpenMSX ''
+-      cp -r ${openttd-openmsx}/* $out/share/games/openttd/baseset
+-    '';
++  postInstall = ''
++    ln -s $out/share/doc/${finalAttrs.pname}/* $out/share/games/openttd
++  ''
++  + lib.optionalString withOpenGFX ''
++    cp -r ${openttd-opengfx}/* $out/share/games/openttd/baseset
++  ''
++  + lib.optionalString withOpenSFX ''
++    cp ${openttd-opensfx}/*.tar $out/share/games/openttd/baseset
++  ''
++  + lib.optionalString withOpenMSX ''
++    cp -r ${openttd-openmsx}/* $out/share/games/openttd/baseset
++  '';
+ 
+   passthru.updateScript = _experimental-update-script-combinators.sequence (
+     map
