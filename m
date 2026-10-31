@@ -1,30 +1,32 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/42] libmpd: unbreak on darwin
-Date: Sat, 31 Oct 2026 23:29:23 +0000
-Message-ID: <581583.patch.2311949694aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/42] magika-cli: unbreak on darwin
+Date: Sat, 31 Oct 2026 23:29:24 +0000
+Message-ID: <581583.patch.ec34e0fa8823@nixpkgs.nixlore.dev>
 In-Reply-To: <581583@nixpkgs.nixlore.dev>
 References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/2311949694aac344e9c6c2e5952fed9286a7033a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/ec34e0fa8823cdef3c9431b01332bf2cf597cf71
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libmpd/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ma/magika-cli/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libmpd/package.nix b/pkgs/by-name/li/libmpd/package.nix
-index 76d413d430cc..1b86235385c8 100644
---- a/pkgs/by-name/li/libmpd/package.nix
-+++ b/pkgs/by-name/li/libmpd/package.nix
-@@ -46,7 +46,5 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ doronbehar ];
-     platforms = lib.platforms.all;
--    # Getting DARWIN_NULL related errors
+diff --git a/pkgs/by-name/ma/magika-cli/package.nix b/pkgs/by-name/ma/magika-cli/package.nix
+index dc20c6b24b91..9650ace86de9 100644
+--- a/pkgs/by-name/ma/magika-cli/package.nix
++++ b/pkgs/by-name/ma/magika-cli/package.nix
+@@ -92,9 +92,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ];
+     mainProgram = "magika";
+     platforms = with lib.platforms; unix ++ windows;
+-
+-    # The package test fails on Darwin with this error, even though the build succeeds:
+-    # libc++abi: terminating due to uncaught exception of type std::__1::system_error: mutex lock failed: Invalid argument
 -    broken = stdenv.hostPlatform.isDarwin;
    };
  })
