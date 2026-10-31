@@ -1,284 +1,183 @@
-From: "benaryorg" <binary@benary.org>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ceph: 20.2.4 -> 21.2.0
-Date: Sat, 31 Oct 2026 13:39:47 +0000
-Message-ID: <581408.patch.41dc709c9572@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] WIP: ceph: fix 21.2.0 build
+Date: Sat, 31 Oct 2026 13:39:48 +0000
+Message-ID: <581408.patch.831e7f4edfbb@nixpkgs.nixlore.dev>
 In-Reply-To: <581408@nixpkgs.nixlore.dev>
 References: <581408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581408/commits/41dc709c957293a2e5850bbccfdb15e5c409f1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581408/commits/831e7f4edfbbabaac0c3e282b593e049cb963442
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: benaryorg <binary@benary.org>
+WIP because this is 100% LLM written; it builds and passes tests but
+I haven't had the time to clean it up yet, only reviewed whether
+it does something obviously wrong.
+
+* Install systemd units into `$out` again, by overriding the `pkg-config`
+  variables that upstream's `systemd/CMakeLists.txt` now reads with
+  `pkg_get_variable()`.
+  Since upstream requires CMake >= 3.22, policy `CMP0126` is `NEW`, so the
+  normal variable set by `pkg_get_variable()` shadows the
+  `-DSYSTEMD_SYSTEM_UNIT_DIR` cache variable, and the units would be
+  installed into systemd's own store path.
+  This replaces the revert of https://github.com/ceph/ceph/pull/43993,
+  which applied only with fuzz, and which put unit files into the `lib`
+  output, so that the build failed with a reference cycle between the
+  `out` and `lib` outputs (as reported in
+  https://github.com/NixOS/nixpkgs/issues/576414).
+* Move the shebangs of the vendored qatlib and QATzip `autogen.sh` above
+  their license headers with a vendored patch instead of `sed`, so that
+  it fails to apply once upstream includes the fix
+  (https://github.com/ceph/ceph/pull/73061).
+  Fixes https://github.com/NixOS/nixpkgs/issues/576414 for 21.2.0.
+* Explain why `pip` is needed, and drop `CMAKE_VERBOSE_MAKEFILE`.
+
+Assisted-By: Claude Opus 5.5 in Zoo Code
 ---
- pkgs/by-name/ce/ceph/ceph.nix                 | 16 +++++
- .../ce/ceph/patches/0003-dbstore-expat.patch  | 65 +++++++++++++++++++
- pkgs/by-name/ce/ceph/python-common.nix        | 14 ++--
- pkgs/by-name/ce/ceph/src.nix                  | 35 ++++------
- 4 files changed, 100 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/by-name/ce/ceph/patches/0003-dbstore-expat.patch
+ pkgs/by-name/ce/ceph/ceph.nix                 | 25 +++++++-----
+ .../patches/0004-qat-autogen-shebang.patch    | 40 +++++++++++++++++++
+ pkgs/by-name/ce/ceph/src.nix                  | 16 +++-----
+ 3 files changed, 60 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/by-name/ce/ceph/patches/0004-qat-autogen-shebang.patch
 
 diff --git a/pkgs/by-name/ce/ceph/ceph.nix b/pkgs/by-name/ce/ceph/ceph.nix
-index 7f0a51e8195e..03d11f7efc58 100644
+index 03d11f7efc58..278b2ec26ab9 100644
 --- a/pkgs/by-name/ce/ceph/ceph.nix
 +++ b/pkgs/by-name/ce/ceph/ceph.nix
-@@ -27,6 +27,7 @@
-   babeltrace,
-   ceph-boost,
-   bzip2,
-+  catch2_3,
-   cryptsetup,
-   cunit,
-   e2fsprogs,
-@@ -35,6 +36,7 @@
-   gperf,
-   graphviz,
-   gnugrep,
-+  grpc,
-   gtest,
-   icu,
-   kmod,
-@@ -52,6 +54,7 @@
-   oath-toolkit,
-   openldap,
-   parted,
-+  protobuf,
-   ceph-python-env,
-   rdkafka,
-   ceph-rocksdb,
-@@ -163,6 +166,7 @@ stdenv.mkDerivation {
+@@ -166,7 +166,9 @@ stdenv.mkDerivation {
      ceph-python-env
      ceph-python-env.pkgs.python # for the toPythonPath function
      ceph-python-env.pkgs.wrapPython
-+    ceph-python-env.pkgs.pip # for rados cython?
+-    ceph-python-env.pkgs.pip # for rados cython?
++    # `cmake/modules/Distutils.cmake` installs the Cython modules (e.g. `rados`, `rbd`)
++    # with `python -m pip install --no-build-isolation --no-deps`
++    ceph-python-env.pkgs.pip
      which
      (ensureNewerSourcesHook { year = "1980"; })
      # for building docs/man-pages presumably
-@@ -177,6 +181,7 @@ stdenv.mkDerivation {
-       babeltrace
-       ceph-boost
-       bzip2
-+      catch2_3
-       # Adding `ceph-python-env` here adds the env's `site-packages` to `PYTHONPATH` during the build.
-       # This is important, otherwise the build system may not find the Python deps and then
-       # silently skip installing ceph-volume and other Ceph python tools.
-@@ -185,6 +190,7 @@ stdenv.mkDerivation {
-       cunit
-       e2fsprogs # according to `debian/control` file, `ceph-volume` is supposed to use it
-       gperf
-+      grpc
-       gtest
-       icu
-       libcap
-@@ -203,6 +209,7 @@ stdenv.mkDerivation {
-       optLibs3
-       optYasm
-       parted # according to `debian/control` file, used by `src/ceph-volume/ceph_volume/util/disk.py`
-+      protobuf
-       rdkafka
-       ceph-rocksdb
-       snappy
-@@ -241,6 +248,11 @@ stdenv.mkDerivation {
+@@ -242,17 +244,23 @@ stdenv.mkDerivation {
+ 
+   inherit (ceph-python-env) sitePackages;
+ 
++  # `systemd/CMakeLists.txt` takes the unit dir from `pkg-config` with
++  # `pkg_get_variable()`, which sets a normal variable that shadows the
++  # `SYSTEMD_SYSTEM_UNIT_DIR` cache variable (CMake policy `CMP0126` is `NEW`
++  # since upstream requires CMake >= 3.22), so `-DSYSTEMD_SYSTEM_UNIT_DIR=...` is ignored,
++  # and the units would be installed into systemd's own store path.
++  # Overriding the `pkg-config` variables instead works.
++  env = {
++    PKG_CONFIG_SYSTEMD_SYSTEMD_SYSTEM_UNIT_DIR = "${placeholder "out"}/lib/systemd/system";
++    PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
++  };
++
+   # Picked up, amongst others, by `wrapPythonPrograms`.
+   pythonPath = [
+     ceph-python-env
      "${placeholder "out"}/${ceph-python-env.sitePackages}"
    ];
  
-+  postPatch = ''
-+    # apparently the fix for the messed up shebang was not backported to the then-unreleased 21.2.0
-+    sed -i -E '/^#([^!]|$)/d' src/qatlib/autogen.sh src/qatzip/autogen.sh
-+  '';
-+
+-  postPatch = ''
+-    # apparently the fix for the messed up shebang was not backported to the then-unreleased 21.2.0
+-    sed -i -E '/^#([^!]|$)/d' src/qatlib/autogen.sh src/qatzip/autogen.sh
+-  '';
+-
    # * `unset AS` because otherwise the Ceph CMake build errors with
    #       configure: error: No modern nasm or yasm found as required. Nasm should be v2.11.01 or later (v2.13 for AVX512) and yasm should be 1.2.0 or later.
    #   because the code at
-@@ -280,6 +292,9 @@ stdenv.mkDerivation {
- 
-   cmakeFlags = [
+@@ -294,14 +302,9 @@ stdenv.mkDerivation {
      (lib.cmakeOptionType "path" "CMAKE_INSTALL_DATADIR" "${placeholder "lib"}/lib")
-+    # avoid grpc conflicts, see https://github.com/protocolbuffers/protobuf/issues/18307#issuecomment-2813940391
-+    (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
-+    (lib.cmakeBool "CMAKE_VERBOSE_MAKEFILE" true) # remove
+     # avoid grpc conflicts, see https://github.com/protocolbuffers/protobuf/issues/18307#issuecomment-2813940391
+     (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
+-    (lib.cmakeBool "CMAKE_VERBOSE_MAKEFILE" true) # remove
  
      (lib.cmakeBool "WITH_CEPHFS_SHELL" true)
      (lib.cmakeBool "WITH_SYSTEMD" withSystemd)
-@@ -311,6 +326,7 @@ stdenv.mkDerivation {
-     # Use our own libraries, where possible
-     (lib.cmakeBool "WITH_SYSTEM_ARROW" true) # Only used if other options enable Arrow support.
-     (lib.cmakeBool "WITH_SYSTEM_BOOST" true)
-+    (lib.cmakeBool "WITH_SYSTEM_CATCH2" true)
-     (lib.cmakeBool "WITH_SYSTEM_GTEST" true)
-     (lib.cmakeBool "WITH_SYSTEM_ROCKSDB" true)
-     (lib.cmakeBool "WITH_SYSTEM_UTF8PROC" true)
-diff --git a/pkgs/by-name/ce/ceph/patches/0003-dbstore-expat.patch b/pkgs/by-name/ce/ceph/patches/0003-dbstore-expat.patch
+-    # Providing a type with this (as is the case with `lib.cmakeOptionType`) triggers an edge case.
+-    # This requires an upstream fix/patch as soon as upstream raises the minimum CMake version to 3.21 or higher.
+-    # See also: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4195176699
+-    "-DSYSTEMD_SYSTEM_UNIT_DIR=${placeholder "out"}/lib/systemd/system"
+     # `WITH_JAEGER` requires `thrift` as a depenedncy (fine), but the build fails with:
+     #     CMake Error at src/opentelemetry-cpp-stamp/opentelemetry-cpp-build-Release.cmake:49 (message):
+     #     Command failed: 2
+diff --git a/pkgs/by-name/ce/ceph/patches/0004-qat-autogen-shebang.patch b/pkgs/by-name/ce/ceph/patches/0004-qat-autogen-shebang.patch
 new file mode 100644
-index 000000000000..ef75a2d4538c
+index 000000000000..96fdace16ce5
 --- /dev/null
-+++ b/pkgs/by-name/ce/ceph/patches/0003-dbstore-expat.patch
-@@ -0,0 +1,65 @@
-+From aafe4fba5cd62d7075fd170e1319258fc3fa07ab Mon Sep 17 00:00:00 2001
-+From: benaryorg <binary@benary.org>
-+Date: Wed, 28 Oct 2026 20:44:38 +0000
-+Subject: [PATCH] rgw: allow dbstore-bin to link expat
++++ b/pkgs/by-name/ce/ceph/patches/0004-qat-autogen-shebang.patch
+@@ -0,0 +1,40 @@
++Move the shebang of the vendored qatlib and QATzip `autogen.sh` scripts
++above their license headers.
 +
-+```text
-+[ 98%] Linking CXX executable ../../../../bin/dbstore-bin
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: ../../../../lib/librgw_common.a(rgw_xml.cc.o): in function `RGWXMLParser::~RGWXMLParser()':
-+rgw_xml.cc:(.text+0xd01): undefined reference to `XML_ParserFree'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: ../../../../lib/librgw_common.a(rgw_xml.cc.o): in function `RGWXMLParser::RGWXMLParser()':
-+rgw_xml.cc:(.text+0x3790): undefined reference to `XML_ParserCreate'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: ../../../../lib/librgw_common.a(rgw_xml.cc.o): in function `RGWXMLParser::init()':
-+rgw_xml.cc:(.text+0x37f1): undefined reference to `XML_SetElementHandler'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: rgw_xml.cc:(.text+0x3804): undefined reference to `XML_SetCharacterDataHandler'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: rgw_xml.cc:(.text+0x3813): undefined reference to `XML_SetUserData'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: ../../../../lib/librgw_common.a(rgw_xml.cc.o): in function `RGWXMLParser::parse(char const*, int, int)':
-+rgw_xml.cc:(.text+0x38e1): undefined reference to `XML_Parse'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: rgw_xml.cc:(.text+0x3918): undefined reference to `XML_GetErrorCode'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: rgw_xml.cc:(.text+0x391f): undefined reference to `XML_ErrorString'
-+/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin/ld.bfd: rgw_xml.cc:(.text+0x392e): undefined reference to `XML_GetCurrentLineNumber'
-+collect2: error: ld returned 1 exit status
-+make[2]: *** [src/rgw/driver/dbstore/CMakeFiles/dbstore-bin.dir/build.make:162: bin/dbstore-bin] Error 1
-+make[1]: *** [CMakeFiles/Makefile2:12054: src/rgw/driver/dbstore/CMakeFiles/dbstore-bin.dir/all] Error 2
-+```
++With the shebang not on the first line, running `./autogen.sh` fails with
++`exec format error`, and `patchShebangs` does not rewrite it.
 +
-+Signed-off-by: benaryorg <binary@benary.org>
-+---
-+ src/rgw/CMakeLists.txt                | 1 +
-+ src/rgw/driver/dbstore/CMakeLists.txt | 8 +++++++-
-+ 2 files changed, 8 insertions(+), 1 deletion(-)
++Fixed upstream in qatlib and QATzip:
++* https://github.com/intel/qatlib/issues/128
++* https://github.com/intel/QATzip/issues/143
++and bumped in Ceph with https://github.com/ceph/ceph/pull/72402
++(backport pending in https://github.com/ceph/ceph/pull/73061).
 +
-+diff --git a/src/rgw/CMakeLists.txt b/src/rgw/CMakeLists.txt
-+index aebcc19d56ae1aa1a3e20edaf82c1ad6c08d508a..e64b14440c16fec945e46b1c113bf0710ad99bc6 100644
-+--- a/src/rgw/CMakeLists.txt
-++++ b/src/rgw/CMakeLists.txt
-+@@ -317,6 +317,7 @@ target_link_libraries(rgw_common
-+     OATH::OATH
-+     dmclock::dmclock
-+     ${CURL_LIBRARIES}
-++    expat
-+     ${EXPAT_LIBRARIES}
-+     ${ARROW_LIBRARIES}
-+     ${ARROW_FLIGHT_LIBRARIES}
-+diff --git a/src/rgw/driver/dbstore/CMakeLists.txt b/src/rgw/driver/dbstore/CMakeLists.txt
-+index 0226c3afb02039b4bdf9bd338908d72fe571449e..d6bb6bab75f4f82a1b5c370404442d50c1839412 100644
-+--- a/src/rgw/driver/dbstore/CMakeLists.txt
-++++ b/src/rgw/driver/dbstore/CMakeLists.txt
-+@@ -37,7 +37,13 @@ if(WITH_JAEGER)
-+   list(APPEND link_targets jaeger_base)
-+ endif()
-+ list(APPEND link_targets rgw_common)
-+-target_link_libraries(dbstore_lib PUBLIC ${link_targets})
-++find_package(EXPAT REQUIRED)
-++target_link_libraries(dbstore_lib
-++	PRIVATE
-++	${EXPAT_LIBRARIES}
-++	PUBLIC
-++	${link_targets}
-++)
++--- a/src/qatlib/autogen.sh
+++++ b/src/qatlib/autogen.sh
++@@ -1,3 +1,4 @@
+++#!/bin/sh
++ #################################################################
++ #
++ #   BSD LICENSE
++@@ -33,6 +34,5 @@
++ # 
++ #
++ #################################################################
++-#!/bin/sh
 + 
-+ set (CMAKE_LINK_LIBRARIES ${CMAKE_LINK_LIBRARIES} dbstore_lib)
-+ 
-+-- 
-+2.56.0
-+
-diff --git a/pkgs/by-name/ce/ceph/python-common.nix b/pkgs/by-name/ce/ceph/python-common.nix
-index 5782719df6b2..cf22193060ee 100644
---- a/pkgs/by-name/ce/ceph/python-common.nix
-+++ b/pkgs/by-name/ce/ceph/python-common.nix
-@@ -14,21 +14,13 @@ ceph-python.pkgs.buildPythonPackage (finalAttrs: {
- 
-   sourceRoot = "${ceph-src.name}/src/python-common";
- 
--  postPatch =
--    # upstream hardcodes a placeholder version which does not track the Ceph release
--    ''
--      substituteInPlace setup.py \
--        --replace-fail \
--          "version='1.0.0'" \
--          "version='${finalAttrs.version}'"
--    '';
--
-   build-system = with ceph-python.pkgs; [
-     setuptools
-   ];
- 
-   dependencies = with ceph-python.pkgs; [
-     pyyaml
-+    cryptography
-   ];
- 
-   pythonImportsCheck = [ "ceph" ];
-@@ -37,6 +29,10 @@ ceph-python.pkgs.buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  nativeBuildInputs = with ceph-python.pkgs; [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   disabledTests = [
-     # requires network access
-     "test_valid_addr"
++ autoreconf -if
++--- a/src/qatzip/autogen.sh
+++++ b/src/qatzip/autogen.sh
++@@ -1,3 +1,4 @@
+++#!/bin/sh
++ ################################################################
++ #   BSD LICENSE
++ #
++@@ -31,6 +32,5 @@
++ #   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ #
++ ################################################################
++-#!/bin/sh
++ mkdir -p m4
++ autoreconf -vif
 diff --git a/pkgs/by-name/ce/ceph/src.nix b/pkgs/by-name/ce/ceph/src.nix
-index b6e9c5f419e1..fd7029e6772f 100644
+index fd7029e6772f..90226de6e212 100644
 --- a/pkgs/by-name/ce/ceph/src.nix
 +++ b/pkgs/by-name/ce/ceph/src.nix
-@@ -6,11 +6,11 @@
- 
- applyPatches (final: {
-   pname = "ceph-src";
--  version = "20.2.4";
-+  version = "21.2.0";
- 
-   src = fetchurl {
-     url = "https://download.ceph.com/tarballs/ceph-${final.version}.tar.gz";
--    hash = "sha256-XzRWkkGiiQRGuTHwbNhE+TvKZl90CiBjFCnS1Vsemzc=";
-+    hash = "sha256-gtPAJgkWG94TDHxBwzxfiztZGFzep355KbveLLxm44U=";
-   };
- 
-   patches = [
-@@ -23,6 +23,16 @@ applyPatches (final: {
+@@ -23,16 +23,6 @@ applyPatches (final: {
        stripLen = 1;
        hash = "sha256-0jn5X4jIdluCufFXWHeO6skMz6XQpliHkC1tPLK6dbk=";
      })
-+    # revert the upstream change to the way the directory for systemd units is located
-+    # The new way seemingly cannot be overridden, and resolves to the location that *systemd* places its units.
-+    # With Nix guarding the access to /nix/store, this fails.
-+    # See: https://github.com/ceph/ceph/pull/43993
-+    (fetchpatch2 {
-+      name = "ceph-systemd-unit-dir.patch";
-+      url = "https://github.com/ceph/ceph/pull/43993.diff?full_index=1";
-+      hash = "sha256-00jW3Mp9q/Z1/83Dpu2Q7HJqeDQZPZCV8AsNznhUigw=";
-+      revert = true;
-+    })
+-    # revert the upstream change to the way the directory for systemd units is located
+-    # The new way seemingly cannot be overridden, and resolves to the location that *systemd* places its units.
+-    # With Nix guarding the access to /nix/store, this fails.
+-    # See: https://github.com/ceph/ceph/pull/43993
+-    (fetchpatch2 {
+-      name = "ceph-systemd-unit-dir.patch";
+-      url = "https://github.com/ceph/ceph/pull/43993.diff?full_index=1";
+-      hash = "sha256-00jW3Mp9q/Z1/83Dpu2Q7HJqeDQZPZCV8AsNznhUigw=";
+-      revert = true;
+-    })
      # arrow-cpp 24 dropped the `arrow/util/span.h` header and switched its
      # parquet encryption API from `arrow::util::span` to `std::span`.
      # Must be applied on top of the s3select patch above, which introduces the
-@@ -31,24 +41,7 @@ applyPatches (final: {
-     # fixes issues when python3 is not on the PATH
-     # See: https://github.com/ceph/ceph/pull/67904
+@@ -43,5 +33,11 @@ applyPatches (final: {
      ./patches/0001-mgr-python-interpreter.patch
--    # fixes compilation on the gcc version present in nixos-unstable
--    # See: https://github.com/ceph/ceph/pull/67081
--    (fetchpatch2 {
--      name = "ceph-20.2.1-backport-gcc16-fixes.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/ceph-20.2.1-backport-gcc16-fixes.patch?h=ceph&id=b158fda8a3e3834a7aa362954dc17077dc46f609";
--      hash = "sha256-uLl20Sdd+JJFWqbMHIZRt53OpGRXlTaceajgpzYCaTM=";
--      excludes = [
--        # these cause CMake dependency cycles
--        "src/test/CMakeLists.txt"
--        "src/rgw/CMakeLists.txt"
--      ];
--    })
--    # fixes compilation on the gcc version present in nixos-unstable
--    # See: https://github.com/ceph/ceph/pull/69166
--    (fetchpatch2 {
--      name = "ceph-20.2.4-radosgw-gcc16-fixes.patch";
--      url = "https://github.com/ceph/ceph/pull/69166.patch?full_index=1";
--      hash = "sha256-yaqOrmw0ZItT2efzNfpDqjTRsva8VN0R+TLqbTX0snc=";
--    })
-+    # allows bin/dbstore-bin to compile without linker errors due to missing expat
-+    ./patches/0003-dbstore-expat.patch
+     # allows bin/dbstore-bin to compile without linker errors due to missing expat
+     ./patches/0003-dbstore-expat.patch
++    # `./autogen.sh` of the vendored qatlib and QATzip fails with `exec format error`
++    # because the shebang is below the license header.
++    # Fixed upstream; remove when this patch fails to apply.
++    # See: https://tracker.ceph.com/issues/81385
++    # See: https://github.com/ceph/ceph/pull/73061
++    ./patches/0004-qat-autogen-shebang.patch
    ];
  })
