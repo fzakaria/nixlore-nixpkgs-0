@@ -1,51 +1,64 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hyprland: make module and package withUWSM work
-Date: Sat, 31 Oct 2026 12:09:24 +0000
-Message-ID: <581387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: make module and package withUWSM work
+Date: Sat, 31 Oct 2026 12:09:25 +0000
+Message-ID: <581387.patch.2864ba24960d@nixpkgs.nixlore.dev>
+In-Reply-To: <581387@nixpkgs.nixlore.dev>
+References: <581387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387/commits/2864ba24960d605b99cf5b81fcefbe99dcd73a71
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before, module and package didnt agree on withUWSM, they were different so rebuilds for non uwsm (the default). Now its a wrapper, so builds with uwsm but we remove the session file. No cache misses.
+Otherwise hydra cache mismatch.
 
 Fixes #581197
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581387
-base-commit: 57e6e4f760944b1f4dee80ab446426a3120f10fb
+ nixos/modules/programs/wayland/hyprland.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index 5b89dd1b2ad3..d15c6e373881 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -9,6 +9,19 @@ let
+   cfg = config.programs.hyprland;
+ 
+   wayland-lib = import ./lib.nix { inherit lib; };
++
++  hyprlandSessionPackage =
++    if cfg.withUWSM then
++      cfg.package
++    else
++      pkgs.symlinkJoin {
++        name = "${cfg.package.name}-no-uwsm";
++        paths = [ cfg.package ];
++        postBuild = ''
++          rm -f "$out/share/wayland-sessions/hyprland-uwsm.desktop"
++        '';
++        passthru.providedSessions = [ "hyprland" ];
++      };
+ in
+ {
+   options.programs.hyprland = {
+@@ -30,7 +43,6 @@ in
+           p:
+           wayland-lib.genFinalPackage p {
+             enableXWayland = cfg.xwayland.enable;
+-            withUWSM = cfg.withUWSM;
+           };
+       };
+ 
+@@ -86,7 +98,7 @@ in
+         };
+ 
+         # To make the Hyprland session available in DM
+-        services.displayManager.sessionPackages = [ cfg.package ];
++        services.displayManager.sessionPackages = [ hyprlandSessionPackage ];
+ 
+         systemd = lib.mkIf cfg.systemd.setPath.enable {
+           user.settings.Manager = {
