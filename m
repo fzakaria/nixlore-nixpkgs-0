@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyoverkiz: 2.2.2 -> 2.3.1
-Date: Sat, 31 Oct 2026 03:57:18 +0000
-Message-ID: <581253.patch.a95bd15ff142@nixpkgs.nixlore.dev>
-In-Reply-To: <581253@nixpkgs.nixlore.dev>
-References: <581253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] openttd{,-jgrpp}: modernize, add Darwin support
+Date: Sat, 31 Oct 2026 03:58:16 +0000
+Message-ID: <581254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581253/commits/a95bd15ff142ced475992aca42302ca32ed947d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581254
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Supersedes https://github.com/NixOS/nixpkgs/pull/412757
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index c33d22bcd401..3c1f9056dd0d 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyoverkiz";
--  version = "2.2.2";
-+  version = "2.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wEGD06A4ZzJ6lK4DMeqW/DwAvttGTEfjdRfV6NSv1KA=";
-+    hash = "sha256-MOXuqo8HYpzyQmICQox9LbZtvJugAy+hTsToQ04K2HU=";
-   };
- 
-   build-system = [ hatchling ];
+- Modernize to current nixpkgs standards
+- Fixes longstanding issues: add OpenGL, missing manuals, correcting some logic
+- Cleanup, remove some unneeded inputs
+- Add tests
+- Add Darwin support
+- Format with `pedantix`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581254
+base-commit: a9ec83ea40c334316f7c5a8efd32f6188a081de5
