@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleeting-plugin-aws: 1.3.0 -> 1.3.1
-Date: Sat, 31 Oct 2026 08:48:26 +0000
-Message-ID: <581310.patch.ba80637acbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <581310@nixpkgs.nixlore.dev>
-References: <581310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.314 -> 2.1.316
+Date: Sat, 31 Oct 2026 08:50:37 +0000
+Message-ID: <581308.c6541353214@nixpkgs.nixlore.dev>
+In-Reply-To: <581308@nixpkgs.nixlore.dev>
+References: <581308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581310/commits/ba80637acbf092abf9f28effa5bfabcc7b12bf41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581308#issuecomment-6541353214
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleeting-plugin-aws/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-index c71e713bf084..3729bfe8dba9 100644
---- a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-+++ b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fleeting-plugin-aws";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org/fleeting/plugins";
-     repo = "aws";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LgE31SrwPCWBjeKZhqIqDoNzvtnVMCP4u8Jb4emiIBg=";
-+    hash = "sha256-RrnABdWaySfWy+jpkGnJRsw30+Zq5i1+0LMtSCcod6s=";
-   };
- 
--  vendorHash = "sha256-ZEmJR38S2LKeBFogQ4nupupbYBPlWUhdACbLu36R4lY=";
-+  vendorHash = "sha256-3o/ycxNkV6gHzEOfS4fl8rYcWHBzG7dJfPZCEOoSiiM=";
- 
-   # Needed for "fleeting-plugin-aws -version" to not show "dev".
-   #
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581308`
+Commit: [`28d9d63ae8ff23cd53846b778a08695a86ec63aa`](https://github.com/NixOS/nixpkgs/commit/28d9d63ae8ff23cd53846b778a08695a86ec63aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28d9d63ae8ff23cd53846b778a08695a86ec63aa..pull/581308/head))
+Merge: [`8d374d817650bab06e35146a4eeb1cc00c435826`](https://github.com/NixOS/nixpkgs/commit/8d374d817650bab06e35146a4eeb1cc00c435826)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/41185819600/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
