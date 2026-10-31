@@ -1,15 +1,15 @@
-From: "matteobongio" <matteobongio@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.imageio
-Date: Sat, 31 Oct 2026 09:53:03 +0000
-Message-ID: <581123.c6541915120@nixpkgs.nixlore.dev>
-In-Reply-To: <581123@nixpkgs.nixlore.dev>
-References: <581123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.4.6 -> 3.5.6
+Date: Sat, 31 Oct 2026 11:36:51 +0000
+Message-ID: <581110.merged.1793446611@nixpkgs.nixlore.dev>
+In-Reply-To: <581110@nixpkgs.nixlore.dev>
+References: <581110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581123#issuecomment-6541915120
-X-GitHub-Login: matteobongio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581110
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also blocks waypaper 2.7 (nixos 26.05)
+Merged into master as 9a7d7ddec2bd9a4e1dedb7f9603208874fea1e42.
