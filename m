@@ -1,30 +1,30 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/42] lc0: unbreak on darwin
-Date: Sat, 31 Oct 2026 23:29:22 +0000
-Message-ID: <581583.patch.6b0be0824dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/42] libmpd: unbreak on darwin
+Date: Sat, 31 Oct 2026 23:29:23 +0000
+Message-ID: <581583.patch.2311949694aa@nixpkgs.nixlore.dev>
 In-Reply-To: <581583@nixpkgs.nixlore.dev>
 References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/6b0be0824daee55113fe227a71d1b11c8dd910fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/2311949694aac344e9c6c2e5952fed9286a7033a
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lc/lc0/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/li/libmpd/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/lc/lc0/package.nix b/pkgs/by-name/lc/lc0/package.nix
-index cc79a4b3665a..49871b183ca0 100644
---- a/pkgs/by-name/lc/lc0/package.nix
-+++ b/pkgs/by-name/lc/lc0/package.nix
-@@ -77,7 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ _9glenda ];
-     platforms = lib.platforms.unix;
-     license = lib.licenses.gpl3Plus;
+diff --git a/pkgs/by-name/li/libmpd/package.nix b/pkgs/by-name/li/libmpd/package.nix
+index 76d413d430cc..1b86235385c8 100644
+--- a/pkgs/by-name/li/libmpd/package.nix
++++ b/pkgs/by-name/li/libmpd/package.nix
+@@ -46,7 +46,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ doronbehar ];
+     platforms = lib.platforms.all;
+-    # Getting DARWIN_NULL related errors
 -    broken = stdenv.hostPlatform.isDarwin;
    };
- 
  })
