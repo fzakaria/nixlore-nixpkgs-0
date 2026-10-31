@@ -1,28 +1,32 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arctracker-link: init at 2.1.8
-Date: Sat, 31 Oct 2026 00:05:34 +0000
-Message-ID: <580698.c6536207456@nixpkgs.nixlore.dev>
-In-Reply-To: <580698@nixpkgs.nixlore.dev>
-References: <580698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama{,-cpu,-cuda,-rocm,-vulkan}: use strictDeps and structuredAttrs, migrate variants to by-name
+Date: Sat, 31 Oct 2026 00:28:02 +0000
+Message-ID: <580724.c6536493962@nixpkgs.nixlore.dev>
+In-Reply-To: <580724@nixpkgs.nixlore.dev>
+References: <580724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580698#issuecomment-6536207456
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580724#issuecomment-6536493962
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it needs additional configuration in home-manager to work:
+## `nixpkgs-review` result
 
-```nix
-  xdg.mimeApps = {
-    associations.added = {
-      "x-scheme-handler/arctracker-link" = "arctracker-link.desktop";
-    };
-    defaultApplications = {
-      "x-scheme-handler/arctracker-link" = "arctracker-link.desktop";
-    };
-  };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, for some reason, it modifies `/home/perchun/.config/mimeapps.list` and home-manager later complains that the file is different during rebuild.
+Command: `nixpkgs-review pr 580724`
+Commit: `a0fdc3b8f72528eda2dd4594bdbe9a7506bc779f`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-rocm
+- ollama-vulkan
