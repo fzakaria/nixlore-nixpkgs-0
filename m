@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
-Date: Sat, 31 Oct 2026 11:50:13 +0000
-Message-ID: <577368.merged.1793447413@nixpkgs.nixlore.dev>
-In-Reply-To: <577368@nixpkgs.nixlore.dev>
-References: <577368@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: patchelf failures caused by 0.19.2
+Date: Sat, 31 Oct 2026 12:30:04 +0000
+Message-ID: <577387.c6543376832@nixpkgs.nixlore.dev>
+In-Reply-To: <577387@nixpkgs.nixlore.dev>
+References: <577387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387#issuecomment-6543376832
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70821f7733de49f416750a5a174e54e88efa188f.
+> It's a complicated situation.
+> 
+> In the meantime I reverted patchelf back to 0.15.2 in the current staging-next cycle (as cross-linked above by GitHub).  Stable 26.11 is to be released in 2-3 weeks for now, which is pretty close for such a core package like patchelf is here.  Let's update the default to 0.19.3 right after the branch-off (in a couple weeks).
+
+Should we start creating PRs targeting staging-next to revert the commits above?
