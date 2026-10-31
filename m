@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-09-21 -> 2026.1.0-unstable-2026-10-24
-Date: Sat, 31 Oct 2026 05:17:38 +0000
-Message-ID: <578794.closed.1793423858@nixpkgs.nixlore.dev>
-In-Reply-To: <578794@nixpkgs.nixlore.dev>
-References: <578794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: fix CVE-2026-115504
+Date: Sat, 31 Oct 2026 09:26:21 +0000
+Message-ID: <578692.c6541676119@nixpkgs.nixlore.dev>
+In-Reply-To: <578692@nixpkgs.nixlore.dev>
+References: <578692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578794
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578692#issuecomment-6541676119
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks good, thanks. No idea why it failed when I tried the patch directly.
