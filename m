@@ -1,30 +1,37 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixos/canaille: don't include ldap dependencies as the module uses PostgreSQL
-Date: Sat, 31 Oct 2026 18:52:26 +0000
-Message-ID: <581494.patch.b0a34614604d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nixos/canaille: fix makeWrapperArgs
+Date: Sat, 31 Oct 2026 18:52:27 +0000
+Message-ID: <581494.patch.9bf113136013@nixpkgs.nixlore.dev>
 In-Reply-To: <581494@nixpkgs.nixlore.dev>
 References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/b0a34614604d96271c84e75d376a41afa405c52e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/9bf113136013c8a2ac2d6cc7913f57e128143f22
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/canaille.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/services/security/canaille.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/security/canaille.nix b/nixos/modules/services/security/canaille.nix
-index cddd794a86c3..88914a60f14f 100644
+index 88914a60f14f..d308aa4e2807 100644
 --- a/nixos/modules/services/security/canaille.nix
 +++ b/nixos/modules/services/security/canaille.nix
-@@ -43,7 +43,6 @@ let
-             ++ old.optional-dependencies.front
-             ++ old.optional-dependencies.oidc
-             ++ old.optional-dependencies.scim
--            ++ old.optional-dependencies.ldap
-             ++ old.optional-dependencies.sentry
-             ++ old.optional-dependencies.postgresql
+@@ -48,8 +48,12 @@ let
              ++ old.optional-dependencies.otp
+             ++ old.optional-dependencies.sms;
+           makeWrapperArgs = (old.makeWrapperArgs or [ ]) ++ [
+-            "--set CANAILLE_CONFIG /etc/canaille/config.toml"
+-            "--set SECRETS_DIR \"${secretsDir}\""
++            "--set"
++            "CANAILLE_CONFIG"
++            "/etc/canaille/config.toml"
++            "--set"
++            "SECRETS_DIR"
++            "\"${secretsDir}\""
+           ];
+         })
+       );
