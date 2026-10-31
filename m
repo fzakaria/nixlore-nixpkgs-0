@@ -1,27 +1,21 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uu-grep: init at 0.2.0
-Date: Sat, 31 Oct 2026 20:39:50 +0000
-Message-ID: <578261.c6548851570@nixpkgs.nixlore.dev>
-In-Reply-To: <578261@nixpkgs.nixlore.dev>
-References: <578261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
+Date: Sat, 31 Oct 2026 20:40:59 +0000
+Message-ID: <578265.r5724814474@nixpkgs.nixlore.dev>
+In-Reply-To: <578265@nixpkgs.nixlore.dev>
+References: <578265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578261#issuecomment-6548851570
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265#pullrequestreview-5724814474
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > only one test hits the mcp 2 field rename
+>
+> Can you link to an upstream issue for that?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+PostHog/posthog-python#1166
 
-Command: `nixpkgs-review pr 578261`
-Commit: `baf2e6ba7ec7aa772b6edd0b31f2675dbcb7bd39`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- uu-grep
+The test failure isn't a runtime issue with the mcp 2 field rename. The test is just malformed, and it was never caught upstream because it only surfaces when the test dep `fastmcp` 4 is missing (which is the case in nixpkgs).
