@@ -1,49 +1,67 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monolith: 2.10.1 -> 2.12.0
-Date: Sat, 31 Oct 2026 21:04:57 +0000
-Message-ID: <581538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monolith: 2.10.1 -> 2.12.0
+Date: Sat, 31 Oct 2026 21:04:58 +0000
+Message-ID: <581538.patch.79034dc222bc@nixpkgs.nixlore.dev>
+In-Reply-To: <581538@nixpkgs.nixlore.dev>
+References: <581538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581538/commits/79034dc222bc4394193560338fc2b698ea83411b
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some small packaging changes. I removed skipping CLI tests, as they now work.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581538
-base-commit: 8ecee91fda5906357725d0b8e286f5355807db32
+ pkgs/by-name/mo/monolith/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mo/monolith/package.nix b/pkgs/by-name/mo/monolith/package.nix
+index 8b1887f7ff38..a9980be4ec54 100644
+--- a/pkgs/by-name/mo/monolith/package.nix
++++ b/pkgs/by-name/mo/monolith/package.nix
+@@ -4,35 +4,36 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+-  openssl,
++  aws-lc,
++  cacert,
+   libiconv,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "monolith";
+-  version = "2.10.1";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Y2Z";
+     repo = "monolith";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7D/r9/uY1JcShKgfNUGVTn8P5kUAwUIa/xBbhpReeNw=";
++    hash = "sha256-YBfKqOX4auA3+LCq5aKfPNBmmVVCJHJI1H6lCw1g6O4=";
+   };
+ 
+-  cargoHash = "sha256-rIwlNXe7me3Ehj1EIYiOYo12FQqovmZT0ui58gFRWWw=";
+-
+-  env.OPENSSL_NO_VENDOR = true;
++  cargoHash = "sha256-oHHNDcZUqEgKGrHxADgjVMKpXdcpOH84NaKUDiX0FM4=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+-    openssl
++    aws-lc
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
+   ];
+ 
+-  checkFlags = [ "--skip=tests::cli" ];
++  nativeCheckInputs = [ cacert ];
++
++  __darwinAllowLocalNetworking = true;
+ 
+   passthru.updateScript = nix-update-script { };
+ 
