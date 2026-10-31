@@ -1,31 +1,26 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clevis: adopt
-Date: Sat, 31 Oct 2026 18:57:16 +0000
-Message-ID: <581497.patch.dbe5f84a797f@nixpkgs.nixlore.dev>
-In-Reply-To: <581497@nixpkgs.nixlore.dev>
-References: <581497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] canaille: 0.3.6 -> 0.4.3, fix build
+Date: Sat, 31 Oct 2026 18:59:02 +0000
+Message-ID: <581494.r5724428438@nixpkgs.nixlore.dev>
+In-Reply-To: <581494@nixpkgs.nixlore.dev>
+References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581497/commits/dbe5f84a797fe0b785eccc62ed3ac7e37c7bb674
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494#pullrequestreview-5724428438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clevis/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
-index 2feb220e5eeb..9c92fbb792eb 100644
---- a/pkgs/by-name/cl/clevis/package.nix
-+++ b/pkgs/by-name/cl/clevis/package.nix
-@@ -156,7 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     changelog = "https://github.com/latchset/clevis/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ gaelj ];
-     mainProgram = "clevis";
-   };
- })
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
