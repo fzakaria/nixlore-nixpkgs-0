@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rugbedbugg" <rugbedbugg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: arver: init at 1.5.0
-Date: Sat, 31 Oct 2026 11:02:53 +0000
-Message-ID: <576570.c6542549413@nixpkgs.nixlore.dev>
-In-Reply-To: <576570@nixpkgs.nixlore.dev>
-References: <576570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ly-lock: init at 0.1.1; nixos/ly-lock: init module
+Date: Sat, 31 Oct 2026 13:35:48 +0000
+Message-ID: <576925.c6544062699@nixpkgs.nixlore.dev>
+In-Reply-To: <576925@nixpkgs.nixlore.dev>
+References: <576925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576570#issuecomment-6542549413
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576925#issuecomment-6544062699
+X-GitHub-Login: rugbedbugg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/unit-tests-on-a-python-package-with-a-c-extension/80870/1
+@jm5905938  It has been fixed now
