@@ -1,15 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tootik:_0.24.1_=E2=86=92_0.25.5?=
-Date: Sat, 31 Oct 2026 18:37:55 +0000
-Message-ID: <581039.merged.1793471875@nixpkgs.nixlore.dev>
-In-Reply-To: <581039@nixpkgs.nixlore.dev>
-References: <581039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zulu{8,11,17,21,25,27}: update, add updateScript
+Date: Sat, 31 Oct 2026 19:26:18 +0000
+Message-ID: <581020.rc4433013108@nixpkgs.nixlore.dev>
+In-Reply-To: <581020.patch.39d41315a430@nixpkgs.nixlore.dev>
+References: <581020@nixpkgs.nixlore.dev> <581020.patch.39d41315a430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581039
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581020#discussion_r4433013108
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e12e9aebed7ec4b36f9ebceaebf3fb6cfda5aef.
+> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+> @@ -32,23 +32,9 @@
+>    ffmpeg,
+>  }:
+>  let
+> +  dists = (lib.importJSON ./sources/${featureVersion}.json).${if enableJavaFX then "fx" else "jdk"};
+
+```suggestion
+  dists = (lib.importJSON ./sources + "/${featureVersion}.json").${if enableJavaFX then "fx" else "jdk"};
+```
+This is the way it is done in other files. I think for older Nix compatibility
