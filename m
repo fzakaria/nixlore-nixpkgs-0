@@ -1,27 +1,25 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "LambdaBytes" <LambdaBytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] contract: fileSecrets
-Date: Sat, 31 Oct 2026 22:28:56 +0000
-Message-ID: <569488.rc4433535602@nixpkgs.nixlore.dev>
-In-Reply-To: <569488.rc4392814315@nixpkgs.nixlore.dev>
-References: <569488@nixpkgs.nixlore.dev> <569488.rc4392814315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sping: init at 1.6.0
+Date: Sat, 31 Oct 2026 23:27:56 +0000
+Message-ID: <569222.c6550577804@nixpkgs.nixlore.dev>
+In-Reply-To: <569222@nixpkgs.nixlore.dev>
+References: <569222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#discussion_r4433535602
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569222#issuecomment-6550577804
+X-GitHub-Login: LambdaBytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/contracts/definitions/file-secrets.nix b/lib/contracts/definitions/file-secrets.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  # }
-> +  # ```
-> +  interface = {
-> +    _file = ./file-secrets.nix;
-> +    options = {
-> +      request = mkOption {
-> +        description = "Request of the file secrets contract: the consumer states the file permissions it needs.";
-> +        type = types.submodule {
+Hi @Defelo,
 
-looks like [yes](https://github.com/KiaraGrouwstra/nixpkgs/commit/8bfc447d0982#diff-47db635204a17455b10589d42e847cd9af12db60871537231518b9a9ed47de0fR59-R64)
+Would you be willing to take a look at this PR when you have a moment? It adds sping, a Rust-based CLI for real-time network diagnostics.
+
+The previous review feedback has been addressed, and the latest nixpkgs-review passed on x86_64-linux, aarch64-linux, and aarch64-darwin.
+
+The official GitHub Actions Test workflow still appears to be awaiting maintainer approval, while the older runs expired after 30 days without executing any jobs.
+
+If you could help with the review and CI approval, or point me to another available committer, I’d really appreciate it.
+
+Thanks for your time!
