@@ -1,64 +1,42 @@
-From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hyprland: make module and package withUWSM work
-Date: Sat, 31 Oct 2026 12:09:25 +0000
-Message-ID: <581387.patch.2864ba24960d@nixpkgs.nixlore.dev>
-In-Reply-To: <581387@nixpkgs.nixlore.dev>
-References: <581387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextdns: fix darwin build and add version check
+Date: Sat, 31 Oct 2026 12:12:29 +0000
+Message-ID: <581384.c6543205685@nixpkgs.nixlore.dev>
+In-Reply-To: <581384@nixpkgs.nixlore.dev>
+References: <581384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387/commits/2864ba24960d605b99cf5b81fcefbe99dcd73a71
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581384#issuecomment-6543205685
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise hydra cache mismatch.
+## :white_check_mark: `nixpkgs-review` result
 
-Fixes #581197
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
+Command: `nixpkgs-review pr 581384`
+Commit: [`2c0e05505c46b152aa8a13477cfd5ac2d48ac15e`](https://github.com/NixOS/nixpkgs/commit/2c0e05505c46b152aa8a13477cfd5ac2d48ac15e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c0e05505c46b152aa8a13477cfd5ac2d48ac15e..pull/581384/head))
+Merge: [`ed6ad7223eb0e5042b6643d157763ea46d5a67b1`](https://github.com/NixOS/nixpkgs/commit/ed6ad7223eb0e5042b6643d157763ea46d5a67b1)
+
+Triggered by @stepbrobd (81826728)
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/41199718986/attempts/1
+
 ---
- nixos/modules/programs/wayland/hyprland.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index 5b89dd1b2ad3..d15c6e373881 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -9,6 +9,19 @@ let
-   cfg = config.programs.hyprland;
- 
-   wayland-lib = import ./lib.nix { inherit lib; };
-+
-+  hyprlandSessionPackage =
-+    if cfg.withUWSM then
-+      cfg.package
-+    else
-+      pkgs.symlinkJoin {
-+        name = "${cfg.package.name}-no-uwsm";
-+        paths = [ cfg.package ];
-+        postBuild = ''
-+          rm -f "$out/share/wayland-sessions/hyprland-uwsm.desktop"
-+        '';
-+        passthru.providedSessions = [ "hyprland" ];
-+      };
- in
- {
-   options.programs.hyprland = {
-@@ -30,7 +43,6 @@ in
-           p:
-           wayland-lib.genFinalPackage p {
-             enableXWayland = cfg.xwayland.enable;
--            withUWSM = cfg.withUWSM;
-           };
-       };
- 
-@@ -86,7 +98,7 @@ in
-         };
- 
-         # To make the Hyprland session available in DM
--        services.displayManager.sessionPackages = [ cfg.package ];
-+        services.displayManager.sessionPackages = [ hyprlandSessionPackage ];
- 
-         systemd = lib.mkIf cfg.systemd.setPath.enable {
-           user.settings.Manager = {
+- nextdns
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nextdns
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nextdns
