@@ -1,44 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] usbutils: enable strictDeps
-Date: Sat, 31 Oct 2026 12:59:49 +0000
-Message-ID: <581399.patch.307de60bacde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] usbutils: enable structuredAttrs
+Date: Sat, 31 Oct 2026 12:59:50 +0000
+Message-ID: <581399.patch.100cca1868c2@nixpkgs.nixlore.dev>
 In-Reply-To: <581399@nixpkgs.nixlore.dev>
 References: <581399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399/commits/307de60bacde1644dc0127bf2f8ef50c402e1338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399/commits/100cca1868c26cb9d29695b02d70cbd1b11068d8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/us/usbutils/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/us/usbutils/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/us/usbutils/package.nix b/pkgs/by-name/us/usbutils/package.nix
-index dd790cdc00d2..ee58c21295cd 100644
+index ee58c21295cd..8bac4e1b0488 100644
 --- a/pkgs/by-name/us/usbutils/package.nix
 +++ b/pkgs/by-name/us/usbutils/package.nix
-@@ -11,6 +11,7 @@
-   libusb1,
-   hwdata,
-   python3,
-+  bashNonInteractive,
- }:
+@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
+     installManPage ../man/usbreset.1
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -43,8 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libusb1
-     python3
-+  ]
-+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-+    bashNonInteractive
-   ];
- 
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   outputs = [
-     "out"
-     "man"
+   meta = {
+     homepage = "http://www.linux-usb.org/";
+     description = "Tools for working with USB devices, such as lsusb";
