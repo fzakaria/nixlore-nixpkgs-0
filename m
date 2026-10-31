@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zathuraPkgs.zathura_core: 2026.10.4 -> 2026.10.23
-Date: Sat, 31 Oct 2026 22:56:19 +0000
-Message-ID: <581570.patch.039e296d78e2@nixpkgs.nixlore.dev>
-In-Reply-To: <581570@nixpkgs.nixlore.dev>
-References: <581570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.1.5 -> 0.1.6
+Date: Sat, 31 Oct 2026 22:58:09 +0000
+Message-ID: <581559.c6550276600@nixpkgs.nixlore.dev>
+In-Reply-To: <581559@nixpkgs.nixlore.dev>
+References: <581559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581570/commits/039e296d78e2e8b6a3ca3a119ea89bb8c89aa2e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581559#issuecomment-6550276600
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 07c8a6ce2bd8..23d729fc855d 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -36,7 +36,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zathura";
--  version = "2026.10.4";
-+  version = "2026.10.23";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pwmt";
-     repo = "zathura";
-     tag = finalAttrs.version;
--    hash = "sha256-g3FWbuPI2fhBHIHRynDiRjB0eZOf4nAcVfg/OA2EEPw=";
-+    hash = "sha256-X0hMPUvJ7kzx+fyIibtNOYsk23lOhycRsuAZ+8ZKmA8=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 581559`
+Commit: [`eb5345af48bc1411d4988cccec90abd9d3fc6f2b`](https://github.com/NixOS/nixpkgs/commit/eb5345af48bc1411d4988cccec90abd9d3fc6f2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb5345af48bc1411d4988cccec90abd9d3fc6f2b..pull/581559/head))
+Merge: [`1c02f4b6e6dc3f5abb9e4c4256982e19216597ee`](https://github.com/NixOS/nixpkgs/commit/1c02f4b6e6dc3f5abb9e4c4256982e19216597ee)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/41248730317/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- t3code
