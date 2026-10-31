@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipe-viewer: 0.5.8 -> 0.6.0
-Date: Sat, 31 Oct 2026 15:15:34 +0000
-Message-ID: <581433.patch.3c416e2f1432@nixpkgs.nixlore.dev>
-In-Reply-To: <581433@nixpkgs.nixlore.dev>
-References: <581433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.certifi: 2026.07.22 -> 2026.10.23
+Date: Sat, 31 Oct 2026 15:15:37 +0000
+Message-ID: <581434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581433/commits/3c416e2f14325f9858cc9c7c2eb9565fe182fa76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581434
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipe-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes #581400
 
-diff --git a/pkgs/by-name/pi/pipe-viewer/package.nix b/pkgs/by-name/pi/pipe-viewer/package.nix
-index 06390e235191..8afe4556b082 100644
---- a/pkgs/by-name/pi/pipe-viewer/package.nix
-+++ b/pkgs/by-name/pi/pipe-viewer/package.nix
-@@ -43,13 +43,13 @@ let
- in
- perlPackages.buildPerlModule rec {
-   pname = "pipe-viewer";
--  version = "0.5.8";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "trizen";
-     repo = "pipe-viewer";
-     tag = version;
--    hash = "sha256-24y/4NfGAyGkn9kUnuEoibkzUPBkgabE/Jp7NUNIHco=";
-+    hash = "sha256-45oY/QJ8ta2VCXEmHQ5bvwVCY9JUXIp3CDCfLCCuU5I=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ] ++ lib.optionals withGtk3 [ wrapGAppsHook3 ];
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581434
+base-commit: fc992ac053a621b453506462a036229c5f80f6fb
