@@ -1,55 +1,53 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cf-terraforming: 0.29.0 -> 0.30.0
-Date: Sat, 31 Oct 2026 20:13:09 +0000
-Message-ID: <581518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cf-terraforming: 0.29.0 -> 0.30.0
+Date: Sat, 31 Oct 2026 20:13:10 +0000
+Message-ID: <581518.patch.e57c59ae1522@nixpkgs.nixlore.dev>
+In-Reply-To: <581518@nixpkgs.nixlore.dev>
+References: <581518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581518/commits/e57c59ae1522014da032a8f6418d07564f44b31a
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cloudflare/cf-terraforming/blob/v0.30.0/CHANGELOG.md
+Changelog: https://github.com/cloudflare/cf-terraforming/blob/v0.30.0/CHANGELOG.md
 
-Upstream now needs Go 1.27.3, so it builds with `buildGo127Module`. I use cf-terraforming every day for Cloudflare, so I also add myself as maintainer.
+Upstream now requires Go 1.27.3, so build with buildGo127Module.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-`nixpkgs-review` on x86_64-linux: 1 package built (cf-terraforming). `passthru.tests` (testVersion) pass, `cf-terraforming version` prints 0.30.0, `--help` works, bash/fish/zsh completions are installed.
-
-This change was prepared with the help of an AI assistant (see the `Assisted-by` trailer) and reviewed and tested by me.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581518
-base-commit: 46e29d6dc8cf8afc43773fcfb8b8d21c682fb362
+ pkgs/by-name/cf/cf-terraforming/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cf/cf-terraforming/package.nix b/pkgs/by-name/cf/cf-terraforming/package.nix
+index c944e4ccab0e..f682cd33d9cf 100644
+--- a/pkgs/by-name/cf/cf-terraforming/package.nix
++++ b/pkgs/by-name/cf/cf-terraforming/package.nix
+@@ -1,5 +1,5 @@
+ {
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   lib,
+   cf-terraforming,
+@@ -8,15 +8,15 @@
+   stdenv,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "cf-terraforming";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cf-terraforming";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-jq0xBmn+ZGYF6Yup/82wVYgtuIs9RcPHviGxj9JpTF0=";
++    sha256 = "sha256-ju/qOwwtBciEfBYZ9W82p2KUF0hoA1UKbt12QWhZ5PQ=";
+   };
+ 
+   vendorHash = "sha256-7/VRs7BEFLCx7sqIbOFA7b7tQwlpgzeWYUdgankHNCo=";
