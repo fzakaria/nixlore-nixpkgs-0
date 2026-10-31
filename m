@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
-Date: Sat, 31 Oct 2026 20:19:39 +0000
-Message-ID: <576986.r5724766091@nixpkgs.nixlore.dev>
-In-Reply-To: <576986@nixpkgs.nixlore.dev>
-References: <576986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libapparmor: enable structuredAttrs
+Date: Sat, 31 Oct 2026 20:40:26 +0000
+Message-ID: <577048.r5724826312@nixpkgs.nixlore.dev>
+In-Reply-To: <577048@nixpkgs.nixlore.dev>
+References: <577048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#pullrequestreview-5724766091
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577048#pullrequestreview-5724826312
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
