@@ -2,14 +2,14 @@ From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.20.8 -> 0.21.0
 Date: Sat, 31 Oct 2026 23:08:28 +0000
-Message-ID: <475256.c6550382835@nixpkgs.nixlore.dev>
+Message-ID: <475256.closed.1793488108@nixpkgs.nixlore.dev>
 In-Reply-To: <475256@nixpkgs.nixlore.dev>
 References: <475256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256#issuecomment-6550382835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.mautrix is 0.21.1 on master
+Closed without merging.
