@@ -1,96 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [26.05] jetbrains.*: update all IDEs to latest version (October 2026)
-Date: Sat, 31 Oct 2026 12:31:18 +0000
-Message-ID: <581386.c6543388895@nixpkgs.nixlore.dev>
-In-Reply-To: <581386@nixpkgs.nixlore.dev>
-References: <581386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] networkmanager: fix system CA path
+Date: Sat, 31 Oct 2026 12:31:54 +0000
+Message-ID: <581391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581386#issuecomment-6543388895
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581391
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Backport of #579209
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 581386`
-Commit: [`bfc6536f90d7dc47bcadca27553ead2a1aea6daf`](https://github.com/NixOS/nixpkgs/commit/bfc6536f90d7dc47bcadca27553ead2a1aea6daf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfc6536f90d7dc47bcadca27553ead2a1aea6daf..pull/581386/head))
-Merge: [`372f6cfa94571abf127ab5d307bb7e94e6333bac`](https://github.com/NixOS/nixpkgs/commit/372f6cfa94571abf127ab5d307bb7e94e6333bac)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @theCapypara (3512122)
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/41200308558/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:white_check_mark: 13 packages built:
-
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.datagrip
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- jetbrains.rider
-- jetbrains.clion
-
----
-### `aarch64-linux`
-:white_check_mark: 13 packages built:
-
-- jetbrains.datagrip
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.dataspell
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.mps
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- jetbrains.rider
-- jetbrains.clion
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
+GitHub: https://github.com/NixOS/nixpkgs/pull/581391
+base-commit: f7b2b8e556bf6ee3b8a53bd62c1b5003694c05b2
