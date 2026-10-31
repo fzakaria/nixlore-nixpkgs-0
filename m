@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] zsh-autosuggestions: add starryreverie to maintainer list, modernize
-Date: Sat, 31 Oct 2026 23:20:10 +0000
-Message-ID: <581578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zsh-autosuggestions: add starryreverie to maintainer list
+Date: Sat, 31 Oct 2026 23:20:11 +0000
+Message-ID: <581578.patch.f49d42c68bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <581578@nixpkgs.nixlore.dev>
+References: <581578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581578/commits/f49d42c68bcc21ac4575c9c41208b03eac1e55ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577295.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6965127013797bf1fe26cd55dda688132c507d55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581578
-base-commit: c1b620237bcd03ca99cf4577195969d357172785
+ pkgs/by-name/zs/zsh-autosuggestions/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/zs/zsh-autosuggestions/package.nix b/pkgs/by-name/zs/zsh-autosuggestions/package.nix
+index 4eafd01d2b21..2fb9f90f48cf 100644
+--- a/pkgs/by-name/zs/zsh-autosuggestions/package.nix
++++ b/pkgs/by-name/zs/zsh-autosuggestions/package.nix
+@@ -33,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/zsh-users/zsh-autosuggestions";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.loskutov ];
++    maintainers = with lib.maintainers; [
++      loskutov
++      starryreverie
++    ];
+   };
+ })
