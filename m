@@ -1,22 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytikz-allefeld: unbreak with dontCheckPythonMetadata
-Date: Sat, 31 Oct 2026 22:27:07 +0000
-Message-ID: <581534.rc4433527356@nixpkgs.nixlore.dev>
-In-Reply-To: <581534.patch.99a3a47bb165@nixpkgs.nixlore.dev>
-References: <581534@nixpkgs.nixlore.dev> <581534.patch.99a3a47bb165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: 14.17.0 -> 14.18.0
+Date: Sat, 31 Oct 2026 22:45:22 +0000
+Message-ID: <581551.r5725315967@nixpkgs.nixlore.dev>
+In-Reply-To: <581551@nixpkgs.nixlore.dev>
+References: <581551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581534#discussion_r4433527356
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581551#pullrequestreview-5725315967
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytikz-allefeld/default.nix b/pkgs/development/python-modules/pytikz-allefeld/default.nix
-> @@ -31,6 +31,9 @@ buildPythonPackage {
->  
->    pythonImportsCheck = [ "tikz" ];
->  
-> +  # https://pypi.org/project/pytikz/ is a different package
+Approved.
 
-How about we link to https://github.com/allefeld/pytikz/issues/12?
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
