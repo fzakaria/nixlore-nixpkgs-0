@@ -1,47 +1,88 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: 26.06 -> 26.10
-Date: Sat, 31 Oct 2026 14:55:43 +0000
-Message-ID: <581428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: 26.06 -> 26.10
+Date: Sat, 31 Oct 2026 14:55:44 +0000
+Message-ID: <581428.patch.537c3c6991cf@nixpkgs.nixlore.dev>
+In-Reply-To: <581428@nixpkgs.nixlore.dev>
+References: <581428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581428/commits/537c3c6991cf73e0191f094c7fcf5147ea333f20
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581428
-base-commit: 86dad2f2f4df602e34879aea941302964d103a3f
+ pkgs/by-name/op/openmolcas/nevpt2.patch | 21 ---------------------
+ pkgs/by-name/op/openmolcas/package.nix  | 10 +++++-----
+ 2 files changed, 5 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/by-name/op/openmolcas/nevpt2.patch b/pkgs/by-name/op/openmolcas/nevpt2.patch
+index a2ad9071c120..c2af9edcbdee 100644
+--- a/pkgs/by-name/op/openmolcas/nevpt2.patch
++++ b/pkgs/by-name/op/openmolcas/nevpt2.patch
+@@ -1,24 +1,3 @@
+---- a/src/gctime.c
+-+++ b/src/gctime.c
+-@@ -1,14 +1,15 @@
+-+#include <string.h>
+- typedef long f77_int;     /* Fortran integer type */
+- typedef char * f77_char;    /* Fortran character argument */
+- #define CH_F2C(X) ((char *) (X))  /* How to get char ptr from F77 argument */
+--gctime (fstr, lstr) f77_char *fstr; int lstr; {
+-+int gctime (fstr, lstr) f77_char *fstr; int lstr; {
+-    long time(), t;
+-    char *ctime();
+-    t = time ( (long *) 0);
+-    strcpy(CH_F2C(fstr),ctime(&t));
+-    return (0);
+-    }
+--gctime_(fstr, lstr) f77_char *fstr; int lstr; {
+-+int gctime_(fstr, lstr) f77_char *fstr; int lstr; {
+-    long time(), t;
+-    char *ctime();
+-    t = time ( (long *) 0);
+-
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+ @@ -1,4 +1,4 @@
+diff --git a/pkgs/by-name/op/openmolcas/package.nix b/pkgs/by-name/op/openmolcas/package.nix
+index 0c3bde714e77..d542e8263c30 100644
+--- a/pkgs/by-name/op/openmolcas/package.nix
++++ b/pkgs/by-name/op/openmolcas/package.nix
+@@ -54,8 +54,8 @@ let
+     src = fetchFromGitHub {
+       owner = "qcscine";
+       repo = "nevpt2";
+-      rev = "e1484fd4901ae93ab0188bde417cf5dc440a8a3b"; # Must match tag in cmake/custom/nevpt2.cmake
+-      hash = "sha256-Vl+FhwhJBbD/7U2CwsYE9BClSQYLJ8DKXV9EXxQUmz0=";
++      rev = "65a36d7db403d3b97089106a3ccc15344bf6bc86"; # Must match tag in cmake/custom/nevpt2.cmake
++      hash = "sha256-Ah2CjzW80KtRJoFPGYIKcY/vbn4IEWGFdf1TctQ4wD0=";
+     };
+     patches = [ ./nevpt2.patch ];
+     installPhase = ''
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmolcas";
+-  version = "26.06";
++  version = "26.10";
+ 
+   src = fetchFromGitLab {
+     owner = "Molcas";
+     repo = "OpenMolcas";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-y4eUfp8PIeWSuF4j9wT6C8z8rYFySUrNMa4ezI3/kXg=";
++    hash = "sha256-C67E4IrhVOkky1VsnbXykLKQDjToFpge587B0YJFV2c=";
+   };
+ 
+   patches = [
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     # Using env fails in the sandbox
+-    substituteInPlace Tools/pymolcas/export.py --replace \
++    substituteInPlace Tools/pymolcas/export.py --replace-fail \
+       "/usr/bin/env','python3" "python3"
+ 
+     # Pointing CMake to local QCMaquis and NEVPT2 archives
