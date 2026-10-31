@@ -1,55 +1,66 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ladybird: Missing origin-clean enforcement in CSSStyleSheet allows cross-origin CSS read and mutation
-Date: Sat, 31 Oct 2026 10:50:53 +0000
-Message-ID: <581334@nixpkgs.nixlore.dev>
+Subject: gettext: Directory traversal via the LANGUAGE environment variable
+Date: Sat, 31 Oct 2026 10:50:59 +0000
+Message-ID: <581335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581335
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3258)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3259)
 
-## [CVE-2026-119331](https://tracker.security.nixos.org/suggestions/by-id/63958) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119331))
+## [CVE-2026-84243](https://tracker.security.nixos.org/suggestions/by-id/63981) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-84243))
 
-**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N
+**7.0 HIGH** | CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**Ladybird: Missing origin-clean enforcement in CSSStyleSheet allows cross-origin CSS read and mutation**
-Ladybird is a truly independent web browser. Prior to the c0d68bddf3e3616e5173835f0f4c155ee9700d91 commit, CSSStyleSheet.cssRules, insertRule(), and deleteRule() in Libraries/LibWeb/CSS/CSSStyleSheet.cpp did not enforce the stylesheet origin-clean flag with the required SecurityError, even though cross-origin imported stylesheets were correctly marked non-origin-clean. A malicious page could read parsed rules from a stylesheet loaded without CORS and could insert or delete rules in the victim stylesheet, bypassing the Same-Origin Policy. Reading could expose selectors, generated content, feature markers, or other sensitive rule text, while mutation could alter page visibility or layout. The issue does not provide memory corruption, code execution, or persistence after the attacker page closes. This vulnerability is fixed by commit c0d68bddf3e3616e5173835f0f4c155ee9700d91.
+**gettext: Directory traversal via the LANGUAGE environment variable**
+The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to "..", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.
+
+The fix for CVE-2014-0475 rejects ".." path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.
+
+LANGUAGE is only used when the LC_MESSAGES locale is not "C", "C.<encoding>" or "POSIX", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.
 
 ### References
 
-- [https://github.com/LadybirdBrowser/ladybird/security/advisories/GHSA-xj66-c4cw-xwh3](https://github.com/LadybirdBrowser/ladybird/security/advisories/GHSA-xj66-c4cw-xwh3) (`x_refsource_CONFIRM`)
-- [https://github.com/LadybirdBrowser/ladybird/commit/c0d68bddf3e3616e5173835f0f4c155ee9700d91](https://github.com/LadybirdBrowser/ladybird/commit/c0d68bddf3e3616e5173835f0f4c155ee9700d91) (`x_refsource_MISC`)
+- https://sourceware.org/bugzilla/show_bug.cgi?id=17142 (`issue-tracking`)
+- https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0025 (`vendor-advisory`)
+- https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com (`mailing-list`, `patch`)
 
 ## Affected packages
 
-- `ladybird` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ladybird+in%3Atitle+-%3E+in%3Atitle))
-  - 0-unstable-2026-10-24@master
-  - 0-unstable-2026-05-04@release-26.05
+- `libc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libc+in%3Atitle+-%3E+in%3Atitle))
+  - 2.44-57@master
+  - 2.42-103@release-26.05
+- `glibc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+glibc+in%3Atitle+-%3E+in%3Atitle))
+  - 2.44-57@master
+  - 2.42-103@release-26.05
+- `glibc_multi` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+glibc_multi+in%3Atitle+-%3E+in%3Atitle))
+  - 2.44-57@master
+  - 2.42-103@release-26.05
 
 ## Affected package maintainers
 
-@schembriaiden, @06kellyjac, @fgaz
+@balsoft, @ConnorBaker, @andir, @pyrox0, @Ma27
 
 # Next steps
 
@@ -57,4 +68,4 @@ Ladybird is a truly independent web browser. Prior to the c0d68bddf3e3616e517383
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581334
+GitHub: https://github.com/NixOS/nixpkgs/issues/581335
