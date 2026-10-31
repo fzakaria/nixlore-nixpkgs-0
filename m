@@ -1,59 +1,51 @@
-From: "Saurabh" <jhanjeesaurabh@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mo-viewer: 1.7.0 -> 1.8.0
-Date: Sat, 31 Oct 2026 13:44:50 +0000
-Message-ID: <581409.patch.9c9a98ac32b3@nixpkgs.nixlore.dev>
-In-Reply-To: <581409@nixpkgs.nixlore.dev>
-References: <581409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyelectra: 1.2.9 -> 1.2.14
+Date: Sat, 31 Oct 2026 13:47:54 +0000
+Message-ID: <581410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409/commits/9c9a98ac32b36cdc41a678f2d8090f6a07a65e7d
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581410
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/k1LoW/mo/releases/tag/v1.8.0
+Diff: https://github.com/jafar-atili/pyelectra/compare/1.2.9...1.2.14
 
-Assisted-by: Pi-Bolt (OpenAI gpt-6.1-sol)
+Changelog: https://github.com/jafar-atili/pyElectra/releases/tag/1.2.14
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mo/mo-viewer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mo-viewer/package.nix b/pkgs/by-name/mo/mo-viewer/package.nix
-index 89c02e5e3b50..940fc7924741 100644
---- a/pkgs/by-name/mo/mo-viewer/package.nix
-+++ b/pkgs/by-name/mo/mo-viewer/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mo-viewer";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "mo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EaL0dU4rR3Kg5tuOHgu3374EACqr4X9zrrJ+tn0LEbw=";
-+    hash = "sha256-ITHJJT3xbA2HXwU2YVetyKlmNmlhwdFTiY0azH6Mgtk=";
-   };
- 
-   frontend = stdenvNoCC.mkDerivation (finalFrontendAttrs: {
-@@ -52,7 +52,7 @@ buildGoModule (finalAttrs: {
-       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
-       pnpm = pnpm_10;
-       fetcherVersion = 4;
--      hash = "sha256-onQyMpGWs+FQbKoPQQrm62ZcenKc7O6Pqiu2LqvZgpI=";
-+      hash = "sha256-PpDGiEZXh5vjaiIZku4fInnu9xrdMyY4RYCkw0Eapa4=";
-     };
- 
-     nativeBuildInputs = [
-@@ -74,7 +74,7 @@ buildGoModule (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-b9jVZg4PByGyF/dLn9w2PT5lHsQMLdnx4jGloRj8EJo=";
-+  vendorHash = "sha256-k5yOrB+3kVwC2DEJ63I+EycaT6BZPmkkRLixaDntETU=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.frontend} internal/static/dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/581410
+base-commit: 9be89854a8f71d0c80648692f65651a3f36c0886
