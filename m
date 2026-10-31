@@ -1,32 +1,31 @@
-From: "kaynetik" <aleksandar@nesovic.dev>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] croc: add kaynetik as maintainer
-Date: Sat, 31 Oct 2026 14:49:29 +0000
-Message-ID: <581426.patch.cf97b2db5429@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] croc: remove SuperSandro2000 from maintainers
+Date: Sat, 31 Oct 2026 14:49:30 +0000
+Message-ID: <581426.patch.1adc99d93547@nixpkgs.nixlore.dev>
 In-Reply-To: <581426@nixpkgs.nixlore.dev>
 References: <581426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581426/commits/cf97b2db5429ae1e5afbf24e90259b057c05e169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581426/commits/1adc99d93547f46fb0fa4c4eb8e109399e73d3b3
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: kaynetik <aleksandar@nesovic.dev>
-(cherry picked from commit 8d89e598786ce722016861b919505cfab4a235e7)
+(cherry picked from commit 715505d0c1780ed8c725d96f0a6f739d48953e23)
 ---
- pkgs/by-name/cr/croc/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/cr/croc/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/cr/croc/package.nix b/pkgs/by-name/cr/croc/package.nix
-index bf7b88f1ede5..7e7564eacc0a 100644
+index 7e7564eacc0a..6c54f91f9708 100644
 --- a/pkgs/by-name/cr/croc/package.nix
 +++ b/pkgs/by-name/cr/croc/package.nix
-@@ -72,6 +72,7 @@ buildGoModule (finalAttrs: {
+@@ -70,7 +70,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
        equirosa
-       SuperSandro2000
+-      SuperSandro2000
        ryan4yin
-+      kaynetik
+       kaynetik
      ];
-     mainProgram = "croc";
-   };
