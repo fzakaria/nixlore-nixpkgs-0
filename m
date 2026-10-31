@@ -1,50 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [Backport release-26.05] ladybird: 0-unstable-2026-10-06 -> 0-unstable-2026-10-14
-Date: Sat, 31 Oct 2026 15:40:59 +0000
-Message-ID: <581424.c6545536295@nixpkgs.nixlore.dev>
-In-Reply-To: <581424@nixpkgs.nixlore.dev>
-References: <581424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 4.10.1 -> 4.10.2
+Date: Sat, 31 Oct 2026 15:43:20 +0000
+Message-ID: <581443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581424#issuecomment-6545536295
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581443
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 581424`
-Commit: [`2a5f671523a1214486807a6dda397b8de29e6f9c`](https://github.com/NixOS/nixpkgs/commit/2a5f671523a1214486807a6dda397b8de29e6f9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a5f671523a1214486807a6dda397b8de29e6f9c..pull/581424/head))
-Merge: [`44d61981e514cb63c43147fda45359bc931f8920`](https://github.com/NixOS/nixpkgs/commit/44d61981e514cb63c43147fda45359bc931f8920)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/41211060133/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- chromium-hsts-preload-list
-- pdfjs
-- ladybird
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- chromium-hsts-preload-list
-- pdfjs
-- ladybird
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- ladybird
-:white_check_mark: 2 packages built:
-
-- chromium-hsts-preload-list
-- pdfjs
+GitHub: https://github.com/NixOS/nixpkgs/pull/581443
+base-commit: fc992ac053a621b453506462a036229c5f80f6fb
