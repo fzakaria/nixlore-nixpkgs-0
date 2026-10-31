@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tcpflow through 1.6.1 Out-of-Bounds Read via TCP Demultiplexer Payload Length
-Date: Sat, 31 Oct 2026 11:04:40 +0000
-Message-ID: <581365@nixpkgs.nixlore.dev>
+Subject: Jellyfin through 12.4 SSRF via Gzip-Compressed Data URI in SVG Profile Images
+Date: Sat, 31 Oct 2026 11:04:50 +0000
+Message-ID: <581366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581366
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3284)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3285)
 
-## [CVE-2026-119600](https://tracker.security.nixos.org/suggestions/by-id/64483) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119600))
+## [CVE-2026-119549](https://tracker.security.nixos.org/suggestions/by-id/64236) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119549))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,27 +49,31 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**tcpflow through 1.6.1 Out-of-Bounds Read via TCP Demultiplexer Payload Length**
-tcpflow through 1.6.1 contains an out-of-bounds read vulnerability that allows unauthenticated attackers to read process memory by sending packets with forged IP payload lengths. Attackers can inject crafted IPv4 or IPv6 TCP packets into captured traffic or pcap files to leak adjacent memory into reconstructed flow files or crash tcpflow.
+**Jellyfin through 12.4 SSRF via Gzip-Compressed Data URI in SVG Profile Images**
+Jellyfin through 12.4 contains a server-side request forgery vulnerability that lets authenticated users bypass SvgSecurityValidator by embedding gzip-compressed SVG in non-SVG image data URIs. Attackers can upload such profile images via POST /UserImage, then trigger unauthenticated rendering via GET /UserImage to fetch internal URLs, read local image files, or exhaust memory.
 
 ### References
 
-- https://github.com/simsong/tcpflow/issues/279 (`issue-tracking`)
-- https://github.com/simsong/tcpflow/blob/tcpflow-1.6.1/src/tcpdemux.cpp#L781 (`technical-description`)
-- https://github.com/simsong/tcpflow/blob/tcpflow-1.6.1/src/tcpdemux.cpp#L747 (`technical-description`)
-- https://hackmd.io/@haindpwn/tcpflow-ip-payload-length-oob-read (`third-party-advisory`)
-- https://github.com/simsong/tcpflow (`product`)
-- [VulnCheck Advisory: tcpflow through 1.6.1 Out-of-Bounds Read via TCP Demultiplexer Payload Length](https://www.vulncheck.com/advisories/tcpflow-through-1.6.1-out-of-bounds-read-via-tcp-demultiplexer-payload-length) (`third-party-advisory`)
+- https://github.com/jellyfin/jellyfin/blob/v12.4/src/Jellyfin.Drawing.Skia/SvgSecurityValidator.cs#L169-L173 (`technical-description`)
+- https://github.com/jellyfin/jellyfin/blob/v12.4/Jellyfin.Api/Controllers/ImageController.cs#L96 (`technical-description`)
+- [GitHub Security Advisory (GHSA-cf3c-8m59-2vhx)](https://github.com/jellyfin/jellyfin/security/advisories/GHSA-cf3c-8m59-2vhx) (`related`, `vendor-advisory`)
+- https://abraxaslabs.tech/research/jellyfin-svg-gzip (`third-party-advisory`)
+- https://github.com/jellyfin/jellyfin (`product`)
+- [VulnCheck Advisory: Jellyfin through 12.4 SSRF via Gzip-Compressed Data URI in SVG Profile Images](https://www.vulncheck.com/advisories/jellyfin-through-12.4-ssrf-via-gzip-compressed-data-uri-in-svg-profile-images) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `tcpflow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tcpflow+in%3Atitle+-%3E+in%3Atitle))
-  - 1.6.1-unstable-2026-01-29@master
-  - 1.6.1-unstable-2026-01-29@release-26.05
+- `jellyfin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jellyfin+in%3Atitle+-%3E+in%3Atitle))
+  - 12.4@master
+  - 10.11.11@release-26.05
 
 ## Affected package maintainers
 
-@7c6f434c, @obadz
+@purcell, @jojosch, @nyanloutre, @minijackson
 
 # Next steps
 
@@ -77,4 +81,4 @@ tcpflow through 1.6.1 contains an out-of-bounds read vulnerability that allows u
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581365
+GitHub: https://github.com/NixOS/nixpkgs/issues/581366
