@@ -1,56 +1,50 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/32] soapyaudio: 0.1.1 -> 0.1.2
-Date: Sat, 31 Oct 2026 12:31:27 +0000
-Message-ID: <581390.patch.3d4c3421a1d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/32] soapybladerf: use finalAttrs pattern
+Date: Sat, 31 Oct 2026 12:31:28 +0000
+Message-ID: <581390.patch.6ee3539533f5@nixpkgs.nixlore.dev>
 In-Reply-To: <581390@nixpkgs.nixlore.dev>
 References: <581390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/3d4c3421a1d4e25361b53da014588d4e60133f4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/6ee3539533f5d3fcb14f1e77ddd7076e2d47b47c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soapyaudio/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/by-name/so/soapybladerf/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/so/soapyaudio/package.nix b/pkgs/by-name/so/soapyaudio/package.nix
-index 2d9b8da84df3..1ed63407c06c 100644
---- a/pkgs/by-name/so/soapyaudio/package.nix
-+++ b/pkgs/by-name/so/soapyaudio/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   hamlib,
-@@ -16,23 +15,15 @@
+diff --git a/pkgs/by-name/so/soapybladerf/package.nix b/pkgs/by-name/so/soapybladerf/package.nix
+index 2228bfc01b69..86dc7aa84b92 100644
+--- a/pkgs/by-name/so/soapybladerf/package.nix
++++ b/pkgs/by-name/so/soapybladerf/package.nix
+@@ -9,18 +9,14 @@
+   soapysdr,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapyaudio";
--  version = "0.1.1";
-+  version = "0.1.2";
+-let
+-  version = "0.4.2";
+-
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "soapybladerf";
+-  inherit version;
++  version = "0.4.2";
  
    src = fetchFromGitHub {
      owner = "pothosware";
-     repo = "SoapyAudio";
-     tag = "soapy-audio-${finalAttrs.version}";
--    hash = "0minlsc1lvmqm20vn5hb4im7pz8qwklfy7sbr2xr73xkrbqdahc0";
-+    hash = "sha256-0o1HxqzYhZY2qbG/YG7VbWvXqDHBs0hkpw/xRDm5AdM=";
+     repo = "SoapyBladeRF";
+-    rev = "soapy-bladerf-${version}";
++    rev = "soapy-bladerf-${finalAttrs.version}";
+     sha256 = "sha256-lhTiu+iCdlLTY5ceND+F8HzKf2K9afuTi3cme6nGEMo=";
    };
  
--  patches = [
--    # CMake < 3.5.0 fix. Remove when (https://github.com/pothosware/SoapyAudio/pull/23 is merged && next version bump).
--    (fetchpatch {
--      url = "https://github.com/pothosware/SoapyAudio/pull/23/commits/265c6f043762810b369490398956c5e511ca5261.patch";
--      hash = "sha256-eqx/7i7jewkHm0M54rtEhznDRN9iPeIlgwHMJY9pN9g=";
--    })
--  ];
--
-   strictDeps = true;
-   __structuredAttrs = true;
- 
+@@ -49,4 +45,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ markuskowa ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
