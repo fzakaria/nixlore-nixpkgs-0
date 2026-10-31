@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
-Date: Sat, 31 Oct 2026 00:02:13 +0000
-Message-ID: <570679.merged.1793404933@nixpkgs.nixlore.dev>
-In-Reply-To: <570679@nixpkgs.nixlore.dev>
-References: <570679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goland: 2026.2.2.1 -> 2026.2.3
+Date: Sat, 31 Oct 2026 12:09:02 +0000
+Message-ID: <570742.c6543171485@nixpkgs.nixlore.dev>
+In-Reply-To: <570742@nixpkgs.nixlore.dev>
+References: <570742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570742#issuecomment-6543171485
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1415eeb789ea4290f2fa32fca0c6bd7626fc290.
+Replaced by https://github.com/NixOS/nixpkgs/pull/581385
