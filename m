@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimstack: init at 1.1.0
-Date: Sat, 31 Oct 2026 05:11:01 +0000
-Message-ID: <581142.r5721414606@nixpkgs.nixlore.dev>
-In-Reply-To: <581142@nixpkgs.nixlore.dev>
-References: <581142@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.fpdf2
+Date: Sat, 31 Oct 2026 05:20:14 +0000
+Message-ID: <581179.c6539495273@nixpkgs.nixlore.dev>
+In-Reply-To: <581179@nixpkgs.nixlore.dev>
+References: <581179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581142#pullrequestreview-5721414606
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581179#issuecomment-6539495273
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Already fixed in https://github.com/NixOS/nixpkgs/pull/580486
