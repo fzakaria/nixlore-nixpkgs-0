@@ -1,34 +1,27 @@
-From: "Yifei Sun" <ysun@duck.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextdns: add stepbrobd to maintainers
-Date: Sat, 31 Oct 2026 12:00:58 +0000
-Message-ID: <581384.patch.2c0e05505c46@nixpkgs.nixlore.dev>
-In-Reply-To: <581384@nixpkgs.nixlore.dev>
-References: <581384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 4.4.1 -> 4.4.2
+Date: Sat, 31 Oct 2026 12:07:07 +0000
+Message-ID: <581379.c6543153121@nixpkgs.nixlore.dev>
+In-Reply-To: <581379@nixpkgs.nixlore.dev>
+References: <581379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581384/commits/2c0e05505c46b152aa8a13477cfd5ac2d48ac15e
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581379#issuecomment-6543153121
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextdns/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextdns/package.nix b/pkgs/by-name/ne/nextdns/package.nix
-index e7ca221fd256..f959b118665f 100644
---- a/pkgs/by-name/ne/nextdns/package.nix
-+++ b/pkgs/by-name/ne/nextdns/package.nix
-@@ -35,7 +35,10 @@ buildGoModule (finalAttrs: {
-     description = "NextDNS DNS/53 to DoH Proxy";
-     homepage = "https://nextdns.io";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pnelson ];
-+    maintainers = with lib.maintainers; [
-+      pnelson
-+      stepbrobd
-+    ];
-     mainProgram = "nextdns";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581379`
+Commit: `c7eaf7efd0222655a0719e4ca01daa3622a1af2c`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- kew
