@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uhttpd: 0-unstable-2026-10-10 -> 0-unstable-2026-10-19
-Date: Sat, 31 Oct 2026 21:28:11 +0000
-Message-ID: <581546.patch.f25fdaf431ea@nixpkgs.nixlore.dev>
-In-Reply-To: <581546@nixpkgs.nixlore.dev>
-References: <581546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud35Packages.apps.recognize: init at 13.2.0, nextcloud34.packages.apps.recognize: 12.0.0 -> 12.0.3
+Date: Sat, 31 Oct 2026 21:29:00 +0000
+Message-ID: <581547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581546/commits/f25fdaf431ea9bf03712182b0ea24fed24e6a326
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581547
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73dfdbb910acf00618721b2e1ae24152b257771b)
----
- pkgs/by-name/uh/uhttpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/nextcloud/recognize/blob/v13.2.0/CHANGELOG.md
+Diff: https://github.com/nextcloud/recognize/compare/v12.0.0...v13.2.0
 
-diff --git a/pkgs/by-name/uh/uhttpd/package.nix b/pkgs/by-name/uh/uhttpd/package.nix
-index b7988af60504..7ba2008f6b2b 100644
---- a/pkgs/by-name/uh/uhttpd/package.nix
-+++ b/pkgs/by-name/uh/uhttpd/package.nix
-@@ -15,12 +15,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uhttpd";
--  version = "0-unstable-2026-10-10";
-+  version = "0-unstable-2026-10-19";
- 
-   src = fetchgit {
-     url = "https://git.openwrt.org/project/uhttpd.git";
--    rev = "7a06a9d5623af115d21a415866d85e7e903dcba5";
--    hash = "sha256-6RE2iJxvR/BgBOadiM4i+sw69Hmn2MpYHGH5Np0dQ7I=";
-+    rev = "ca796d7dec5697a2d1a7a42be79677f239b64282";
-+    hash = "sha256-jt1VLq+561y1k8uyChUwT2/TA/1iZYK8GgPi+i+5dUU=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581547
+base-commit: 053a4e5726023e1475f9e77bc445d7d706b197ae
