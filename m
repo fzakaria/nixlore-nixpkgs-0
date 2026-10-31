@@ -1,50 +1,37 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud35Packages.apps.recognize: init at 13.2.0, nextcloud34.packages.apps.recognize: 12.0.0 -> 12.0.3
-Date: Sat, 31 Oct 2026 21:29:00 +0000
-Message-ID: <581547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloud35Packages.apps.recognize: init at 13.2.0
+Date: Sat, 31 Oct 2026 21:29:01 +0000
+Message-ID: <581547.patch.85f54becb1ab@nixpkgs.nixlore.dev>
+In-Reply-To: <581547@nixpkgs.nixlore.dev>
+References: <581547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581547/commits/85f54becb1ab1e28fef2bef0501776873fa3c80b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/nextcloud/recognize/blob/v13.2.0/CHANGELOG.md
+
 Diff: https://github.com/nextcloud/recognize/compare/v12.0.0...v13.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581547
-base-commit: 053a4e5726023e1475f9e77bc445d7d706b197ae
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+index e58bc33e66fb..e5a10cdd6754 100644
+--- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
++++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+@@ -32,6 +32,11 @@ let
+       appHash = "sha256-1TpfDRMmJ7d5MPp0iTr/RpZHAG7LDsXof9u35O3+5Mg=";
+       modelHash = "sha256-+ec7kRPyWPVTk2wgRKMOP5mdmSnpv9mZmiRicEDKD6A=";
+     };
++    "35" = {
++      version = "13.2.0";
++      appHash = "sha256-xe/cizixT2W8bEwZ6oQBNo1x0T7C7DLdJRyWx+U6wKU=";
++      modelHash = "sha256-utc6hCdqb9J68r5/E216S7Ho2Sb6pEIzIHSYocy/WSY=";
++    };
+   };
+   currentVersionInfo =
+     latestVersionForNc.${ncVersion}
