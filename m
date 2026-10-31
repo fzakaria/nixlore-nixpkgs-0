@@ -1,55 +1,63 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/32] soapyhackrf: 0.3.4 -> 0.3.6
-Date: Sat, 31 Oct 2026 12:31:37 +0000
-Message-ID: <581390.patch.bb6b490c909b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/32] soapyplutosdr: move patches uppwards a bit
+Date: Sat, 31 Oct 2026 12:31:38 +0000
+Message-ID: <581390.patch.a4a14aa129a7@nixpkgs.nixlore.dev>
 In-Reply-To: <581390@nixpkgs.nixlore.dev>
 References: <581390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/bb6b490c909bfd3a7e3b7224abea455aaaf6d815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/a4a14aa129a76a79085e91e3fa1f4e07dc2e22cc
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Make version bumps that include patches addition / removal have
+a diff hunk that includes both changes together. Also, make it
+easier for reviewers to spot that a patch is kept as included
+when it should have in fact disappear along with the version
+bump.
 ---
- pkgs/by-name/so/soapyhackrf/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/so/soapyplutosdr/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/so/soapyhackrf/package.nix b/pkgs/by-name/so/soapyhackrf/package.nix
-index e7debd0ade85..9170639c80d6 100644
---- a/pkgs/by-name/so/soapyhackrf/package.nix
-+++ b/pkgs/by-name/so/soapyhackrf/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   hackrf,
-@@ -11,22 +10,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapyhackrf";
--  version = "0.3.4";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "pothosware";
-     repo = "SoapyHackRF";
-     tag = "soapy-hackrf-${finalAttrs.version}";
--    hash = "sha256-fzPYHJAPX8FkFxPXpLlUagTd/NoamRX0YnxHwkbV1nI=";
-+    hash = "sha256-5Cr46rfDczfUV1yLivxBYl90mqnzdHrxZZaIzuabFAE=";
+diff --git a/pkgs/by-name/so/soapyplutosdr/package.nix b/pkgs/by-name/so/soapyplutosdr/package.nix
+index 7b730ff9fb46..264d71fc8b9f 100644
+--- a/pkgs/by-name/so/soapyplutosdr/package.nix
++++ b/pkgs/by-name/so/soapyplutosdr/package.nix
+@@ -22,17 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-uXKvv/QRbYknqsLGlPFxSH7KLh0CucLjq4XEFFcieWw=";
    };
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/pothosware/SoapyHackRF/commit/143ff5e7e0f786e341df8846c04e8273c5183c26.patch";
--      hash = "sha256-8tMN6uEWUt1sUC45kBM6WHXDd/oTFyo6u+NpVPg+z5Q=";
--    })
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    libad9361
+-    libiio
+-    libusb1
+-    soapysdr
 -  ];
 -
-   strictDeps = true;
-   __structuredAttrs = true;
+   patches = [
+     # CMake < 3.5.0 fixes. Remove as soon as https://github.com/pothosware/SoapyPlutoSDR/pull/72 is merged and we do the next version bump.
+     (fetchpatch {
+@@ -45,6 +34,17 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    libad9361
++    libiio
++    libusb1
++    soapysdr
++  ];
++
+   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
+ 
+   meta = {
