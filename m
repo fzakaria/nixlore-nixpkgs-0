@@ -1,49 +1,39 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-mac-integration: 3.0.1 -> 3.0.2
-Date: Sat, 31 Oct 2026 16:53:38 +0000
-Message-ID: <581470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-mac-integration: 3.0.1 -> 3.0.2
+Date: Sat, 31 Oct 2026 16:53:39 +0000
+Message-ID: <581470.patch.be78b0293270@nixpkgs.nixlore.dev>
+In-Reply-To: <581470@nixpkgs.nixlore.dev>
+References: <581470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581470/commits/be78b02932702598dd06aa333113c627309435e7
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/GNOME/gtk-mac-integration/-/blob/fe19420ead80909f652fffbc43e606fbf3282c88/NEWS
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581470
-base-commit: b6d359b383cdee30c8c452c399ac6249679f2fc9
+ pkgs/by-name/gt/gtk-mac-integration/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk-mac-integration/package.nix b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+index 6cbfc252c252..12180b9cbe04 100644
+--- a/pkgs/by-name/gt/gtk-mac-integration/package.nix
++++ b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+@@ -13,14 +13,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk-mac-integration";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gtk-mac-integration";
+     rev = "gtk-mac-integration-${version}";
+-    hash = "sha256-6k0pikco+6/XIB4A5Ej0qffopjivnUZiga6XjO6ogGk=";
++    hash = "sha256-sjMJlBG3wOEQZTDBQD1rirMtoRaDlbwG6xvYxs4H9HU=";
+   };
+ 
+   nativeBuildInputs = [
