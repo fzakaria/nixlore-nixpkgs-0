@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bichon: 2.1.1 -> 2.2.0
-Date: Sat, 31 Oct 2026 16:52:01 +0000
-Message-ID: <581444.merged.1793465521@nixpkgs.nixlore.dev>
-In-Reply-To: <581444@nixpkgs.nixlore.dev>
-References: <581444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: fix build with newer gcc
+Date: Sat, 31 Oct 2026 16:54:21 +0000
+Message-ID: <581447.c6546366022@nixpkgs.nixlore.dev>
+In-Reply-To: <581447@nixpkgs.nixlore.dev>
+References: <581447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581444
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581447#issuecomment-6546366022
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ec172fae5c372911c8984afde9e0f64f7306d6.
+Going back to draft, because passthru.tests seems to be failing.
