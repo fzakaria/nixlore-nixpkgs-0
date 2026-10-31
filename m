@@ -1,54 +1,28 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] trusttunnel-endpoint: use system aws-lc
-Date: Sat, 31 Oct 2026 21:26:40 +0000
-Message-ID: <581545.patch.f714166ba2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <581545@nixpkgs.nixlore.dev>
-References: <581545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aws-lc: allow building with prefixed symbols
+Date: Sat, 31 Oct 2026 21:27:47 +0000
+Message-ID: <581545.rc4433361956@nixpkgs.nixlore.dev>
+In-Reply-To: <581545.patch.8e5d4ae1947a@nixpkgs.nixlore.dev>
+References: <581545@nixpkgs.nixlore.dev> <581545.patch.8e5d4ae1947a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581545/commits/f714166ba2e671d98ad910b42427460b5330cd3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581545#discussion_r4433361956
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs __darwinAllowLocalNetworking, otherwise tests would fail on darwin.
----
- pkgs/by-name/tr/trusttunnel-endpoint/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+> @@ -25,36 +41,69 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  '';
+> +
+>    cmakeFlags = [
+>      (lib.cmakeBool "BUILD_SHARED_LIBS" useSharedLibraries)
+> -    (lib.cmakeBool "DISABLE_GO" true)
+> -    (lib.cmakeBool "DISABLE_PERL" true)
+>      (lib.cmakeBool "GENERATE_RUST_BINDINGS" withRustBindings)
+> +    (lib.cmakeBool "ENABLE_DIST_PKG" true)
 
-diff --git a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-index b8bcd14c800a..45a5fc86c446 100644
---- a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-+++ b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-@@ -6,6 +6,8 @@
-   boringssl,
-   cacert,
-   python3,
-+  aws-lc,
-+  pkg-config,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -43,10 +45,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-+    pkg-config
-   ];
- 
-   buildInputs = [
-     boringssl
-+    aws-lc
-   ];
- 
-   nativeCheckInputs = [
-@@ -54,6 +58,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     python3
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+I'm not entirely sure if we should also default to true here for the unprefixed version.
+I don't know how much explodes if we do.
