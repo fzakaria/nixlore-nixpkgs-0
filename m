@@ -1,15 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelfmark: 1.4.0 -> 1.5.1
-Date: Fri, 30 Oct 2026 21:39:32 +0000
-Message-ID: <579860.c6534025197@nixpkgs.nixlore.dev>
-In-Reply-To: <579860@nixpkgs.nixlore.dev>
-References: <579860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 51.1.0 -> 51.2.1
+Date: Sat, 31 Oct 2026 10:57:06 +0000
+Message-ID: <579884.r5722435701@nixpkgs.nixlore.dev>
+In-Reply-To: <579884@nixpkgs.nixlore.dev>
+References: <579884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579860#issuecomment-6534025197
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579884#pullrequestreview-5722435701
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing new dependency on `publicsuffixlist`.
+Approved.
+
+Skimmed through the diff, tested for basic functionality. LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
