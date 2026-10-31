@@ -1,27 +1,51 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-sync-daemon: 6.50 -> 8.0
-Date: Sat, 31 Oct 2026 18:22:26 +0000
-Message-ID: <581481.c6547375506@nixpkgs.nixlore.dev>
-In-Reply-To: <581481@nixpkgs.nixlore.dev>
-References: <581481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd-initrd: add more disk discoverability
+Date: Sat, 31 Oct 2026 18:24:12 +0000
+Message-ID: <581485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581481#issuecomment-6547375506
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581485
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This allows for more disk discovery, aligned with the "DDI" functionality in upstream Systemd, which mean we can boot NixOS in more ways.
 
-Command: `nixpkgs-review pr 581481`
-Commit: `49936a60a3649051307a89302e851e63cc260e3a`
+My personal motivation, is to allow NixOS to see a rootfs/esp that is wedged into the single `userdata` partition of Android devices, which means a partition inside of a partition. This is a use-case that was supported by the addition of the `systemd-loop@.service` and https://github.com/systemd/systemd/commit/47d408163b0b71e5f8fed6b2e520c053cefc5780 upstream.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- profile-sync-daemon
+GitHub: https://github.com/NixOS/nixpkgs/pull/581485
+base-commit: 6f5ee22df105aa90c917678fbc8ac184f2e8e887
