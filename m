@@ -1,51 +1,39 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/darwin: include libplist in bootstrap tools
-Date: Sat, 31 Oct 2026 16:52:57 +0000
-Message-ID: <581469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/darwin: include libplist in bootstrap tools
+Date: Sat, 31 Oct 2026 16:52:58 +0000
+Message-ID: <581469.patch.f5216bc20399@nixpkgs.nixlore.dev>
+In-Reply-To: <581469@nixpkgs.nixlore.dev>
+References: <581469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581469/commits/f5216bc2039957ca55794f8dcbe7de2078ebb1df
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The community forked sigtool links against libplist.
-
-Confirmed with `freshBootstrapTools.test`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581469
-base-commit: 4786ae35d50405d22c416f51737f8da8ee469126
+ pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
+index ead8343515be..5d49a50c4985 100644
+--- a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
+@@ -22,6 +22,7 @@
+   ld64,
+   libffi,
+   libiconv,
++  libplist,
+   libxml2,
+   llvmPackages,
+   ncurses,
+@@ -180,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+       # copy sigtool
+       cp -d ${getBin darwin.sigtool}/bin/{codesign,sigtool} $out/bin
++      cp -d ${getLib libplist}/lib/libplist*.dylib $out/lib
+ 
+       # tools needed to unpack bootstrap archive
+       mkdir -p unpack/bin unpack/lib
