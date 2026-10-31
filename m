@@ -1,53 +1,40 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] various: fix builds and unbreak on darwin
-Date: Sat, 31 Oct 2026 23:28:46 +0000
-Message-ID: <581583@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] acme-dns: disable tests on darwin, unbreak
+Date: Sat, 31 Oct 2026 23:28:47 +0000
+Message-ID: <581583.patch.4c6f3a229b5f@nixpkgs.nixlore.dev>
+In-Reply-To: <581583@nixpkgs.nixlore.dev>
+References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/4c6f3a229b5f39bf0c705601777357c5789e2184
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #580596
-
-Unbreaks the following packages, which build and the binaries appear to run fine on aarch64-darwin:
-
-> dapl pomodoro omorfi motion magika-cli libmpd lc0 kea jp2a inav-blackbox-tools gwyddion grit gittyup git-instafix git-chain gapcast flitter flex-ndax evebox enigma element klog-rs jsign mole rso livedl fjo docuseal dnsmonster coturn conceal cod coan ciftilib chrony bigloo bic bettercap barrage azurehound alcom acme-dns
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581583
-base-commit: 16cd085d5605f6aa1d955ee589a62ba7943e861f
+ pkgs/by-name/ac/acme-dns/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acme-dns/package.nix b/pkgs/by-name/ac/acme-dns/package.nix
+index 52531d21e63e..5ab301f245e6 100644
+--- a/pkgs/by-name/ac/acme-dns/package.nix
++++ b/pkgs/by-name/ac/acme-dns/package.nix
+@@ -24,6 +24,9 @@ buildGoModule (finalAttrs: {
+     substituteInPlace $out/lib/systemd/system/acme-dns.service --replace-fail "/usr/local/bin/acme-dns" "$out/bin/acme-dns"
+   '';
+ 
++  # tests fail in the Darwin sandbox due to an attempt to access /etc/protocols
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
+   passthru.tests = { inherit (nixosTests) acme-dns; };
+ 
+   meta = {
+@@ -33,7 +36,5 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ emilylange ];
+     mainProgram = "acme-dns";
+-    # Tests time out on darwin.
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
