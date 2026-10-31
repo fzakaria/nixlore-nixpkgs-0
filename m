@@ -1,38 +1,83 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud34.packages.apps.recognize: 12.0.0 -> 12.0.3
-Date: Sat, 31 Oct 2026 21:29:02 +0000
-Message-ID: <581547.patch.482e9a879c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <581547@nixpkgs.nixlore.dev>
-References: <581547@nixpkgs.nixlore.dev>
+Subject: Build failure: gcc/libgcc regular-libdir-includedir.patch
+Date: Sat, 31 Oct 2026 21:30:03 +0000
+Message-ID: <581548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581547/commits/482e9a879c1da8c6cfa369b711a77ccebed99a6f
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581548
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nextcloud/recognize/blob/v12.0.3/CHANGELOG.md
+### Nixpkgs version
 
-Diff: https://github.com/nextcloud/recognize/compare/v12.0.0...v12.0.3
+- Unstable (26.11)
+
+### Steps to reproduce
+
+`nix build .#libgcc` with substituters disabled. You should expect to see a hash mismatch in a FOD for `regular-libdir-includedir.patch`.
+
+This patch is fetched 3 times in nixpkgs:
+
+* `pkgs/development/compilers/gcc/ng/common/libgcc/default.nix` In a `fetchpatch`, with the hash above
+* `pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix`, In a `fetchurl` (presumably for bootstrap reasons), with the hash above
+* `pkgs/development/compilers/gcc/ng/common/libssp/default.nix`, in a `fetchpatch`, with a different hash that is also out of date.
+
+https://sourceware.org/ has changed something in the way patches are rendered, but not in a way that appears to materially change the code being patched.
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/a9lsg0400h2z7nwywn3bj4kb935w9kvz-regular-libdir-includedir.patch.drv':
+         specified: sha256-Cn7rvg1FI7H/26GzSe4pv5VW/gvwbwGqivAqEeawkwk=
+            got:    sha256-unPDAwW0F6ZSjSNLRiO3zcTHPKZKflK+2Yu8SYX1e8Q=
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.59, NixOS, 26.05 (Yarara), 26.05.20261029.6f06d20`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/ydk30pf7qngrw0ws113m9p005p681rxy-source`
+```
+
+### Notify maintainers
+
+@Ericson2314 
+
 ---
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index e5a10cdd6754..24f196bb7278 100644
---- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -28,9 +28,9 @@ let
-       modelHash = "sha256-Yx/NJwtD4ltETpkzlcadZsFKqEmMneoZaXiHVSB1WoE=";
-     };
-     "34" = {
--      version = "12.0.0";
--      appHash = "sha256-1TpfDRMmJ7d5MPp0iTr/RpZHAG7LDsXof9u35O3+5Mg=";
--      modelHash = "sha256-+ec7kRPyWPVTk2wgRKMOP5mdmSnpv9mZmiRicEDKD6A=";
-+      version = "12.0.3";
-+      appHash = "sha256-9T/MP1jPjlkvTyO8pm4yW9aA70CAht/RYtjTragxs3A=";
-+      modelHash = "sha256-Owp6OBVDZyClp8nlVXNWncz4ZBFDZ7Gv38noUhBOW74=";
-     };
-     "35" = {
-       version = "13.2.0";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/581548
