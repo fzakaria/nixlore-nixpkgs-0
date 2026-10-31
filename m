@@ -1,47 +1,51 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eas-cli: 24.8.0 -> 27.2.0
-Date: Sat, 31 Oct 2026 00:34:53 +0000
-Message-ID: <581203.patch.56f1297ba4a0@nixpkgs.nixlore.dev>
-In-Reply-To: <581203@nixpkgs.nixlore.dev>
-References: <581203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgroundcontrol: fix build with GCC 16
+Date: Sat, 31 Oct 2026 00:37:38 +0000
+Message-ID: <581204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581203/commits/56f1297ba4a0a628aee64cd4953858b45ff0dafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581204
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/expo/eas-cli/releases/tag/v27.2.0
----
- pkgs/by-name/ea/eas-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream adds -Werror for linux-g++, and GCC 16's -Wunused-but-set-variable now warns on the increment-only actual_count in QGCTileCacheWorker.cpp.
 
-diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-index e208bc5be8c4..7c23ee996afd 100644
---- a/pkgs/by-name/ea/eas-cli/package.nix
-+++ b/pkgs/by-name/ea/eas-cli/package.nix
-@@ -11,12 +11,12 @@
-   python3,
- }:
- let
--  version = "24.8.0";
-+  version = "27.2.0";
-   src = fetchFromGitHub {
-     owner = "expo";
-     repo = "eas-cli";
-     rev = "v${version}";
--    hash = "sha256-HypTLf16HxL2Jile5ACulNJw8L6Xr+Bxgt6eNFRWYo8=";
-+    hash = "sha256-esdKou1O5ZiJqUsd8bFVmz8mVqq7wJdV7Lj6FdxB7kY=";
- 
-     # Remove after upstream updates to Yarn 4.15
-     # https://github.com/expo/eas-cli/blob/main/package.json#L38
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit src missingHashes;
--    hash = "sha256-oSy6t6vDeFVfkUp6Dw5PNt1+6MXx2FQIEnzJCPW0ufw=";
-+    hash = "sha256-cvr/hSI7VZepRt6uz7J2gkzPaWXq9kjJImTDM+dfOGs=";
-   };
- 
-   nativeBuildInputs = [
+Fixes #580600
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581204
+base-commit: 5ca6a0e6b5708e680a04112a6f09cd1edd1e1230
