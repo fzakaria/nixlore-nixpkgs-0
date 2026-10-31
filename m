@@ -1,17 +1,17 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-containers: 2.5.2 -> 2.5.3
-Date: Sat, 31 Oct 2026 14:47:11 +0000
-Message-ID: <581225.r5723360521@nixpkgs.nixlore.dev>
-In-Reply-To: <581225@nixpkgs.nixlore.dev>
-References: <581225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: 2026.9.1 -> 2026.10.1
+Date: Sat, 31 Oct 2026 15:47:17 +0000
+Message-ID: <581242.c6545606763@nixpkgs.nixlore.dev>
+In-Reply-To: <581242@nixpkgs.nixlore.dev>
+References: <581242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581225#pullrequestreview-5723360521
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581242#issuecomment-6545606763
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Not sure why it failed in GHA, it builds fine on my mac
 
-Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
+Probably a sandboxing issue. I'd suggest removing the offending test on Darwin.
