@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ccache: 4.14.1 -> 4.14.2
-Date: Sat, 31 Oct 2026 21:37:47 +0000
-Message-ID: <576177.c6549459811@nixpkgs.nixlore.dev>
-In-Reply-To: <576177@nixpkgs.nixlore.dev>
-References: <576177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcvt: enable structuredAttrs
+Date: Sat, 31 Oct 2026 22:09:50 +0000
+Message-ID: <576349.r5725182354@nixpkgs.nixlore.dev>
+In-Reply-To: <576349@nixpkgs.nixlore.dev>
+References: <576349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576177#issuecomment-6549459811
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576349#pullrequestreview-5725182354
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we revert to fix Darwin?
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
