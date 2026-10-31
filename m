@@ -1,56 +1,37 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] soapyremote: 0.5.2-unstable-2024-01-24 -> 0.5.3
-Date: Sat, 31 Oct 2026 12:31:46 +0000
-Message-ID: <581390.patch.66c3f5fbe21f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/32] soapyuhd: use finalAttrs pattern
+Date: Sat, 31 Oct 2026 12:31:47 +0000
+Message-ID: <581390.patch.139141d163d4@nixpkgs.nixlore.dev>
 In-Reply-To: <581390@nixpkgs.nixlore.dev>
 References: <581390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/66c3f5fbe21f4c74fdd75b05b1f24d37be355244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581390/commits/139141d163d4c684b705c8eed8df33c544ad96a8
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soapyremote/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/by-name/so/soapyuhd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/soapyremote/package.nix b/pkgs/by-name/so/soapyremote/package.nix
-index 75c56d2a57bb..4cedce98ff72 100644
---- a/pkgs/by-name/so/soapyremote/package.nix
-+++ b/pkgs/by-name/so/soapyremote/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
+diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
+index bd9ec6b16424..b72262a5ca3e 100644
+--- a/pkgs/by-name/so/soapyuhd/package.nix
++++ b/pkgs/by-name/so/soapyuhd/package.nix
+@@ -9,7 +9,7 @@
    soapysdr,
-   avahi,
-@@ -10,22 +9,15 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapyremote";
--  version = "0.5.2-unstable-2024-01-24";
-+  version = "0.5.3";
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "soapyuhd";
+   version = "0.4.1-unstable-2026-09-25";
  
-   src = fetchFromGitHub {
-     owner = "pothosware";
-     repo = "SoapyRemote";
--    rev = "54caa5b2af348906607c5516a112057650d0873d";
--    hash = "sha256-uekElbcbX2P5TEufWEoP6tgUM/4vxgSQZu8qaBCSo18=";
-+    tag = "soapy-remote-${finalAttrs.version}";
-+    hash = "sha256-+/EhkPJa6IctQ1T82AO0l1Y47YOMRjAoL/QEXnVHOd4=";
+@@ -44,4 +44,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ markuskowa ];
+     platforms = lib.platforms.unix;
    };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/pothosware/SoapyRemote/commit/40c3ef9053b63885b7444ce7e9ef00d2c7964c9d.patch";
--      hash = "sha256-kEx4gge+AQW/LSUyo+aWXlqDzXjoxCfn3pi2mk5xsNI=";
--    })
--  ];
--
-   strictDeps = true;
-   __structuredAttrs = true;
- 
+-}
++})
