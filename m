@@ -1,103 +1,51 @@
-From: "Twingate Build Bot" <build-bot@twingate.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twingate: 2026.239.6882 -> 2026.303.7126
-Date: Sat, 31 Oct 2026 19:52:23 +0000
-Message-ID: <581512.patch.10163bc8ce5b@nixpkgs.nixlore.dev>
-In-Reply-To: <581512@nixpkgs.nixlore.dev>
-References: <581512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] f3d: 4.0.0 -> 4.0.1
+Date: Sat, 31 Oct 2026 19:54:12 +0000
+Message-ID: <581513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581512/commits/10163bc8ce5b54ca25b7147eba771080ef9b1940
-X-GitHub-Login: twingate-build-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581513
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/twingate.nix  |  2 +-
- pkgs/by-name/tw/twingate/package.nix          | 39 +++++--------------
- 2 files changed, 11 insertions(+), 30 deletions(-)
+Diff: https://github.com/f3d-app/f3d/compare/v4.0.0...v4.0.1
 
-diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
-index 14baae06bc89..4e9edf6bb23d 100644
---- a/nixos/modules/services/networking/twingate.nix
-+++ b/nixos/modules/services/networking/twingate.nix
-@@ -17,7 +17,7 @@ in
-   config = lib.mkIf cfg.enable {
-     systemd.packages = [ cfg.package ];
-     systemd.services.twingate = {
--      serviceConfig.ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
-+      preStart = "cp -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
-       wantedBy = [ "multi-user.target" ];
-     };
- 
-diff --git a/pkgs/by-name/tw/twingate/package.nix b/pkgs/by-name/tw/twingate/package.nix
-index 64c9159b1591..b4c1c0d78f8c 100644
---- a/pkgs/by-name/tw/twingate/package.nix
-+++ b/pkgs/by-name/tw/twingate/package.nix
-@@ -12,25 +12,14 @@
-   nixosTests,
- }:
- 
--let
--  version = "2026.239.6882";
--
--  sources = {
--    x86_64-linux = {
--      url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
--      hash = "sha256-BLPXDW21LeidOAbwuTd+LrZo/hF3Zp6F56F015CXPm4=";
--    };
--    aarch64-linux = {
--      url = "https://binaries.twingate.com/client/linux/DEB/aarch64/${version}/twingate-arm64.deb";
--      hash = "sha256-EdCxpsTw1H2MS6tk++xKs66m/fXzP2wNGcv6PP/9G8I=";
--    };
--  };
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "twingate";
--  inherit version;
-+  version = "2026.302.7126";
- 
--  src = fetchurl sources.${stdenv.hostPlatform.system};
-+  src = fetchurl {
-+    url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
-+    hash = "sha256-7bsNBnDYCQnXUJJ+W8mh0I1txVUA+jmM2LXrY0KhCPQ=";
-+  };
- 
-   buildInputs = [
-     dbus
-@@ -54,30 +43,22 @@ stdenv.mkDerivation {
-   '';
- 
-   installPhase = ''
--    runHook preInstall
--
-     mkdir $out
-     mv etc $out/
-     mv usr/bin $out/bin
-     mv usr/sbin/* $out/bin
-     mv usr/lib $out/lib
-     mv usr/share $out/share
--
--    # 2026.188 renamed the CLI to `twingate-classic`
-+    # Expose the user-facing `twingate` command (no update-alternatives under Nix).
-     ln -s twingate-classic $out/bin/twingate
--
--    runHook postInstall
-   '';
- 
-   passthru.tests = { inherit (nixosTests) twingate; };
- 
--  meta = {
-+  meta = with lib; {
-     description = "Twingate Client";
-     homepage = "https://twingate.com";
--    license = lib.licenses.unfree;
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--    ];
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+Changelog: https://github.com/f3d-app/f3d/releases/tag/v4.0.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581513
+base-commit: a8b17ad0cef719ba987cd305795e883066ee540f
