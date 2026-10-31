@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felissedano" <felissedano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetuml: replace jdk dependency with zulu25 to match app java version
-Date: Sat, 31 Oct 2026 15:47:12 +0000
-Message-ID: <575034.c6545605842@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 16:28:13 +0000
+Message-ID: <575034.c6546073852@nixpkgs.nixlore.dev>
 In-Reply-To: <575034@nixpkgs.nixlore.dev>
 References: <575034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575034#issuecomment-6545605842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575034#issuecomment-6546073852
+X-GitHub-Login: felissedano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7878
+@NixOS/nixpkgs-merge-bot merge
