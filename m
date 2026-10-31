@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: 0.29.0 -> 0.30.0
-Date: Sat, 31 Oct 2026 11:21:13 +0000
-Message-ID: <581288.c6542719343@nixpkgs.nixlore.dev>
-In-Reply-To: <581288@nixpkgs.nixlore.dev>
-References: <581288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] vivaldi: 8.2.4133.52 -> 8.2.4133.76
+Date: Sat, 31 Oct 2026 11:26:03 +0000
+Message-ID: <581332.merged.1793445963@nixpkgs.nixlore.dev>
+In-Reply-To: <581332@nixpkgs.nixlore.dev>
+References: <581332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581288#issuecomment-6542719343
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581332
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as e3fb79ca95ef3745893aef57674336cd77f2c76f.
