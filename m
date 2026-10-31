@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstorm: 2026.2.0.1 -> 2026.2.3
-Date: Sat, 31 Oct 2026 12:09:29 +0000
-Message-ID: <570739.closed.1793448569@nixpkgs.nixlore.dev>
-In-Reply-To: <570739@nixpkgs.nixlore.dev>
-References: <570739@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: duckdb, aarch64 on hydra: log limit exceeded
+Date: Sat, 31 Oct 2026 15:02:54 +0000
+Message-ID: <570642.c6545100292@nixpkgs.nixlore.dev>
+In-Reply-To: <570642@nixpkgs.nixlore.dev>
+References: <570642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570739
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570642#issuecomment-6545100292
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+looks like https://github.com/NixOS/nixpkgs/pull/579992 solved this: duckdb now builds on aarch64-linux on staging-next: https://hydra.nixos.org/build/351610627. expect this to reach master in a week or so.
