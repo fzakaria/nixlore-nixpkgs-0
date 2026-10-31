@@ -1,15 +1,18 @@
-From: "ilyamiro" <ilyamiro@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] ski: 0.7.9 -> 0.7.10
-Date: Sat, 31 Oct 2026 20:47:10 +0000
-Message-ID: <581531.patch.d5dd6ee5f32c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] ski: init at 0.7.10
+Date: Sat, 31 Oct 2026 21:53:46 +0000
+Message-ID: <581531.r5725090599@nixpkgs.nixlore.dev>
 In-Reply-To: <581531@nixpkgs.nixlore.dev>
 References: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531/commits/d5dd6ee5f32c6c35e2392b66a4f8b567805f5f88
-X-GitHub-Login: ilyamiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#pullrequestreview-5725090599
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261031215346.80cn8LiUtXCA2Ikm_Ud8qJPFXrUmhS3CNr_9ejD7osE@z>
 
-[nixlore: commit d5dd6ee5f32c6c35e2392b66a4f8b567805f5f88 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
