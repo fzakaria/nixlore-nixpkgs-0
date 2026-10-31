@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.13 -> 3.7.14
-Date: Sat, 31 Oct 2026 23:52:18 +0000
-Message-ID: <581585.merged.1793490738@nixpkgs.nixlore.dev>
-In-Reply-To: <581585@nixpkgs.nixlore.dev>
-References: <581585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] various: fix builds and unbreak on darwin
+Date: Sat, 31 Oct 2026 23:52:50 +0000
+Message-ID: <581583.rc4433742843@nixpkgs.nixlore.dev>
+In-Reply-To: <581583@nixpkgs.nixlore.dev>
+References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581585
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#discussion_r4433742843
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a5e5c2547e2e53b832bce7f5a6979ec74f2921e5.
+> diff --git a/pkgs/by-name/mu/mucommander/package.nix b/pkgs/by-name/mu/mucommander/package.nix
+> @@ -53,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    meta = {
+> -    # last successful hydra build on darwin was in 2024
+>      broken = stdenv.hostPlatform.isDarwin;
+
+Looks like `mucommander` only had its comment removed.
