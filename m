@@ -1,49 +1,44 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] usbutils: enable strictDeps, enable structuredAttrs
-Date: Sat, 31 Oct 2026 12:59:48 +0000
-Message-ID: <581399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] usbutils: enable strictDeps
+Date: Sat, 31 Oct 2026 12:59:49 +0000
+Message-ID: <581399.patch.307de60bacde@nixpkgs.nixlore.dev>
+In-Reply-To: <581399@nixpkgs.nixlore.dev>
+References: <581399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399/commits/307de60bacde1644dc0127bf2f8ef50c402e1338
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581399
-base-commit: f6f31c0cf5c10dc0c507ca0c8e559e07aba16ce1
+ pkgs/by-name/us/usbutils/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/us/usbutils/package.nix b/pkgs/by-name/us/usbutils/package.nix
+index dd790cdc00d2..ee58c21295cd 100644
+--- a/pkgs/by-name/us/usbutils/package.nix
++++ b/pkgs/by-name/us/usbutils/package.nix
+@@ -11,6 +11,7 @@
+   libusb1,
+   hwdata,
+   python3,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,8 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libusb1
+     python3
++  ]
++  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++    bashNonInteractive
+   ];
+ 
++  strictDeps = true;
++
+   outputs = [
+     "out"
+     "man"
