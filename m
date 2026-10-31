@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lief: 0.17.0 -> 1.0.0
-Date: Wed, 23 Sep 2026 13:56:06 +0000
-Message-ID: <449113.closed.1790171766@nixpkgs.nixlore.dev>
-In-Reply-To: <449113@nixpkgs.nixlore.dev>
-References: <449113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wpewebkit: init at 2.50.4
+Date: Sat, 31 Oct 2026 13:55:01 +0000
+Message-ID: <449108.c6544275515@nixpkgs.nixlore.dev>
+In-Reply-To: <449108@nixpkgs.nixlore.dev>
+References: <449108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449113
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449108#issuecomment-6544275515
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, I just came across this and was attempting to package it again, since I want to use https://github.com/Igalia/cog
