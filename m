@@ -1,15 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: 32 -> 33
-Date: Sat, 31 Oct 2026 14:25:07 +0000
-Message-ID: <572050.closed.1793456707@nixpkgs.nixlore.dev>
-In-Reply-To: <572050@nixpkgs.nixlore.dev>
-References: <572050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zyris, zyris-lite: init at 0.3.0
+Date: Sat, 31 Oct 2026 17:39:36 +0000
+Message-ID: <571835.c6546877036@nixpkgs.nixlore.dev>
+In-Reply-To: <571835@nixpkgs.nixlore.dev>
+References: <571835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572050
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571835#issuecomment-6546877036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7879
