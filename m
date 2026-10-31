@@ -1,27 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goarista: fix update script, 0-unstable-2025-12-01 -> 0-unstable-2026-09-27
-Date: Sat, 31 Oct 2026 21:48:37 +0000
-Message-ID: <581549.c6549572537@nixpkgs.nixlore.dev>
-In-Reply-To: <581549@nixpkgs.nixlore.dev>
-References: <581549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] ski: init at 0.7.9
+Date: Sat, 31 Oct 2026 21:53:46 +0000
+Message-ID: <581531.r5725090599@nixpkgs.nixlore.dev>
+In-Reply-To: <581531@nixpkgs.nixlore.dev>
+References: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581549#issuecomment-6549572537
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#pullrequestreview-5725090599
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581549`
-Commit: `480433e9337d949fe62de6bacfbbe53d2a0d9338`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- goarista
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
