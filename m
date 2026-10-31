@@ -1,87 +1,100 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.pytest-scim2-server: 0.1.6 -> 0.3.0
-Date: Sat, 31 Oct 2026 18:52:20 +0000
-Message-ID: <581494.patch.d36a78b34b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.flask-wtforms-htmx: init at 0.1.0
+Date: Sat, 31 Oct 2026 18:52:21 +0000
+Message-ID: <581494.patch.9a2aab14abba@nixpkgs.nixlore.dev>
 In-Reply-To: <581494@nixpkgs.nixlore.dev>
 References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/d36a78b34b97352bf97a1b7685622696d4746192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/9a2aab14abba8ef551e0ba4385950aa93afc8924
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-scim2-server/default.nix           | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../flask-wtforms-htmx/default.nix            | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-wtforms-htmx/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-scim2-server/default.nix b/pkgs/development/python-modules/pytest-scim2-server/default.nix
-index 08a45f80ab2f..73ab9b8f5601 100644
---- a/pkgs/development/python-modules/pytest-scim2-server/default.nix
-+++ b/pkgs/development/python-modules/pytest-scim2-server/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  hatchling,
+diff --git a/pkgs/development/python-modules/flask-wtforms-htmx/default.nix b/pkgs/development/python-modules/flask-wtforms-htmx/default.nix
+new file mode 100644
+index 000000000000..ad58e10d6ddf
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-wtforms-htmx/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildPythonPackage,
 +  fetchFromGitHub,
 +  uv-build,
-   portpicker,
-   pytest,
-   scim2-server,
-@@ -11,20 +11,26 @@
-   cacert,
- }:
- 
--buildPythonPackage rec {
++  flask,
++  flask-wtf,
++  wtforms_3_3,
++  wtforms-htmx,
++  pytestCheckHook,
++  pytest-xdist,
++  nix-update-script,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "pytest-scim2-server";
--  version = "0.1.6";
-+  version = "0.3.0";
- 
-   pyproject = true;
- 
-   # Pypi doesn't link a VCS repository
--  src = fetchPypi {
--    pname = "pytest_scim2_server";
--    inherit version;
--    hash = "sha256-Diu8TPPELQG30NZvafI/t7IR+HzkI0sPsjcUFxwVPLw=";
++  pname = "flask-wtforms-htmx";
++  version = "0.1.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
 +  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = "pytest-scim2-server";
++    owner = "yaal-coop";
++    repo = "flask-wtforms-htmx";
 +    tag = finalAttrs.version;
-+    hash = "sha256-GKIFGuqPeTI6tMo5o08i/twkke95A9YVcNkcymRgGK8=";
-   };
- 
--  build-system = [ hatchling ];
++    hash = "sha256-jxTNjmGkBDzYVNKXO7Y44wBfc8DHwgKg4FJ9kLvKE2Y=";
++  };
++
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.12.13,<0.13.0' 'uv_build'
++      --replace-fail 'uv_build>=0.13.1,<0.14' 'uv_build'
 +  '';
 +
-+  build-system = [ uv-build ];
- 
-   dependencies = [
-     portpicker
-@@ -36,15 +42,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-     scim2-client
-   ]
--  ++ scim2-client.optional-dependencies.httpx;
-+  ++ scim2-client.optional-dependencies.httpx2;
- 
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-   pythonImportsCheck = [ "pytest_scim2_server" ];
- 
-   meta = {
--    homepage = "https://pypi.org/project/pytest-scim2-server";
-+    homepage = "https://github.com/pytest-dev/pytest-scim2-server";
-+    changelog = "https://github.com/pytest-dev/pytest-scim2-server/blob/${finalAttrs.src.tag}/CHANGES.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ erictapen ];
-   };
--}
++  build-system = [
++    uv-build
++  ];
++
++  dependencies = [
++    flask
++    (flask-wtf.override { wtforms = wtforms_3_3; })
++    wtforms-htmx
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++  ];
++
++  pythonImportsCheck = [
++    "flask_wtforms_htmx"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A drop-in FlaskForm that brings wtforms-htmx to Flask-WTF";
++    homepage = "https://github.com/yaal-coop/flask-wtforms-htmx";
++    changelog = "https://github.com/yaal-coop/flask-wtforms-htmx/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ erictapen ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9ca0ab1d53c..4a43dad844c7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6407,6 +6407,8 @@ self: super: with self; {
+ 
+   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
+ 
++  flask-wtforms-htmx = callPackage ../development/python-modules/flask-wtforms-htmx { };
++
+   flask-xml-rpc-re = callPackage ../development/python-modules/flask-xml-rpc-re { };
+ 
+   flatbencode = callPackage ../development/python-modules/flatbencode { };
