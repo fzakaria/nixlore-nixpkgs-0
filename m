@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oras: 1.3.5 -> 1.4.0
-Date: Sat, 31 Oct 2026 20:57:10 +0000
-Message-ID: <581535.patch.9b59848eb139@nixpkgs.nixlore.dev>
-In-Reply-To: <581535@nixpkgs.nixlore.dev>
-References: <581535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isd: 0.6.2 -> 0.6.3
+Date: Sat, 31 Oct 2026 20:58:06 +0000
+Message-ID: <581536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581535/commits/9b59848eb139e1cce35645c5c843e0ba631ff8b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581536
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/oras/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/or/oras/package.nix b/pkgs/by-name/or/oras/package.nix
-index 56891fd1de24..04a9112d4099 100644
---- a/pkgs/by-name/or/oras/package.nix
-+++ b/pkgs/by-name/or/oras/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "oras";
--  version = "1.3.5";
-+  version = "1.4.0";
- 
-   # required for tests
-   __darwinAllowLocalNetworking = true;
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "oras-project";
-     repo = "oras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2aey4mLcR7kqbuuoOWB9iO23BW5+3WcyAcadAR4YdPY=";
-+    hash = "sha256-uZBJAUY1OYCWGDXKQ3jQSIV7yvNe4t4PUYwm3v5bs6o=";
-   };
- 
--  vendorHash = "sha256-/6UP98RQQQbWLT6Q1BKu4QYlfktXbTICV64mBdbpp9k=";
-+  vendorHash = "sha256-pWuwi/TS+lIVtA1X6OtE2lMqQMD/qdLrPMCy8KJu4NU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+
+Updated to latest version
+Changelog: https://github.com/kainctl/isd/releases/tag/v0.6.3
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581536
+base-commit: 525c36f144c7963618352fc7e932631d8251dd04
