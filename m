@@ -1,15 +1,15 @@
-From: "mavam" <mavam@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pandoc_3.7.0.2_=E2=86=92_3.11?=
-Date: Thu, 22 Oct 2026 06:53:51 +0000
-Message-ID: <461018.c6334704032@nixpkgs.nixlore.dev>
-In-Reply-To: <461018@nixpkgs.nixlore.dev>
-References: <461018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: 0.18.0-unstable-2025-08-13 -> 0.19.2-unstable-2026-10-20
+Date: Sat, 31 Oct 2026 10:53:37 +0000
+Message-ID: <460897.closed.1793444017@nixpkgs.nixlore.dev>
+In-Reply-To: <460897@nixpkgs.nixlore.dev>
+References: <460897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461018#issuecomment-6334704032
-X-GitHub-Login: mavam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great to see this addressed soon; 3.7 is really outdated by now and I'm in need for several 3.8+ features.
+Closed without merging.
