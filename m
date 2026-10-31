@@ -1,39 +1,49 @@
-From: "Thomas Deutschmann" <whissi@whissi.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vmware-guest: use fuse3 for vmblock mount
-Date: Sat, 31 Oct 2026 04:28:00 +0000
-Message-ID: <581265.patch.32838d7c5e59@nixpkgs.nixlore.dev>
-In-Reply-To: <581265@nixpkgs.nixlore.dev>
-References: <581265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] open-webui: 0.12.3 -> 0.12.5
+Date: Sat, 31 Oct 2026 04:28:56 +0000
+Message-ID: <581266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581265/commits/32838d7c5e5970533d894d6ef2954ab0a89d3759
-X-GitHub-Login: Whissi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581266
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The removal of FUSE 2 from the NixOS base profile removed mount.fuse,
-causing the VMware vmblock mount to fail during boot and nixos-rebuild
-switch.
+posthog does not work with mcp 2, but it is actually not required.
 
-Use Type=fuse3 to invoke the available mount.fuse3 helper.
+## Things done
 
-Tested on an x86_64-linux VMware guest with a manual mount and a
-successful nixos-rebuild switch using the patched module.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/virtualisation/vmware-guest.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index 2281de15b79a..e36a2d17365d 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -77,7 +77,7 @@ in
-         unitConfig.ConditionVirtualization = "vmware";
-         what = getExe' cfg.package "vmware-vmblock-fuse";
-         where = "/run/vmblock-fuse";
--        type = "fuse";
-+        type = "fuse3";
-         options = "subtype=vmware-vmblock,default_permissions,allow_other";
-         wantedBy = [ "multi-user.target" ];
-       }
+GitHub: https://github.com/NixOS/nixpkgs/pull/581266
+base-commit: 805c00788569bff1ad0b93fc831372ea2e7e4a6f
