@@ -1,62 +1,51 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.scim2-server: 0.1.9 -> 0.8.5
-Date: Sat, 31 Oct 2026 18:52:17 +0000
-Message-ID: <581494.patch.380a12611e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.scim2-tester: 0.2.8 -> 0.6.4
+Date: Sat, 31 Oct 2026 18:52:18 +0000
+Message-ID: <581494.patch.a8dc1939e3ee@nixpkgs.nixlore.dev>
 In-Reply-To: <581494@nixpkgs.nixlore.dev>
 References: <581494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/380a12611e1f146646b8584362dd8b6aea46acec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494/commits/a8dc1939e3ee719e3ba53fc5c9d0c4cde7d8f2d0
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-scim/scim2-server/compare/0.1.9...0.8.5
+Diff: https://github.com/python-scim/scim2-tester/compare/0.2.8...0.6.4
 
-Changelog: https://github.com/python-scim/scim2-server/releases/tag/0.8.5
+Changelog: https://github.com/python-scim/scim2-tester/releases/tag/0.6.4
 ---
- .../python-modules/scim2-server/default.nix   | 43 +++++++++++++------
- 1 file changed, 29 insertions(+), 14 deletions(-)
+ .../python-modules/scim2-tester/default.nix           | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scim2-server/default.nix b/pkgs/development/python-modules/scim2-server/default.nix
-index 12fe4d1951c3..815c952d68e8 100644
---- a/pkgs/development/python-modules/scim2-server/default.nix
-+++ b/pkgs/development/python-modules/scim2-server/default.nix
-@@ -3,53 +3,68 @@
+diff --git a/pkgs/development/python-modules/scim2-tester/default.nix b/pkgs/development/python-modules/scim2-tester/default.nix
+index bedbcec478bf..43d6e44fc495 100644
+--- a/pkgs/development/python-modules/scim2-tester/default.nix
++++ b/pkgs/development/python-modules/scim2-tester/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
    buildPythonPackage,
+-  pythonOlder,
    fetchFromGitHub,
    uv-build,
--  scim2-filter-parser,
-   scim2-models,
--  werkzeug,
-+  precis-i18n,
-+  cryptography,
-   pytestCheckHook,
--  httpx,
-+  httpx2,
-   time-machine,
-+  aiosqlite,
-+  scim2-client,
-+  scim2-tester,
-+  werkzeug,
- }:
+   scim2-client,
+@@ -13,7 +12,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "scim2-server";
--  version = "0.1.9";
-+  version = "0.8.5";
+ buildPythonPackage rec {
+   pname = "scim2-tester";
+-  version = "0.2.8";
++  version = "0.6.4";
  
    pyproject = true;
  
-   src = fetchFromGitHub {
+@@ -21,12 +20,12 @@ buildPythonPackage rec {
      owner = "python-scim";
-     repo = "scim2-server";
--    tag = version;
--    hash = "sha256-wXs7E+7jke2y7Rndek4mj7jdhizNJPHpd16DafaY5+w=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZPhRwCLcpegKI+/wsTML4Xk/PQq/0maip1272FXsr1U=";
+     repo = "scim2-tester";
+     tag = version;
+-    hash = "sha256-mWlIZC7080YABBWT2oNDVyrV5YrRzkzCUSZZBK7NNVM=";
++    hash = "sha256-V57yIi/0SbvRxqtXbZ5TKbNzieVZpIhx3l0Kwm/N7JE=";
    };
  
    postPatch = ''
@@ -66,43 +55,17 @@ index 12fe4d1951c3..815c952d68e8 100644
    '';
  
    build-system = [ uv-build ];
+@@ -41,11 +40,11 @@ buildPythonPackage rec {
+     pytest-scim2-server
+     pytest-httpserver
+   ]
+-  ++ optional-dependencies.httpx;
++  ++ optional-dependencies.httpx2;
  
-   dependencies = [
--    scim2-filter-parser
-     scim2-models
--    werkzeug
-   ];
+   pythonImportsCheck = [ "scim2_tester" ];
  
-+  optional-dependencies = {
-+    precis = [ precis-i18n ];
-+    cursor = [ cryptography ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
--    httpx
-+    httpx2
-     time-machine
--  ];
-+    aiosqlite
-+    scim2-client
-+    (scim2-tester.overridePythonAttrs {
-+      # Avoid circular dependency
-+      doCheck = false;
-+    })
-+    werkzeug
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "scim2_server" ];
+-  optional-dependencies.httpx = scim2-client.optional-dependencies.httpx;
++  optional-dependencies.httpx2 = scim2-client.optional-dependencies.httpx2;
  
    meta = {
-     description = "Lightweight SCIM2 server prototype";
-     homepage = "https://github.com/python-scim/scim2-server";
--    changelog = "https://github.com/python-scim/scim2-server/releases/tag/${version}";
-+    changelog = "https://github.com/python-scim/scim2-server/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ erictapen ];
-   };
--}
-+})
+     description = "SCIM RFCs server compliance checker";
