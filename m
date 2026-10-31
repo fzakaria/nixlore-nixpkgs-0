@@ -1,16 +1,15 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: ensure bc is in PATH for scaling-settings.bash
-Date: Sat, 31 Oct 2026 20:54:25 +0000
-Message-ID: <578930.c6549004770@nixpkgs.nixlore.dev>
-In-Reply-To: <578930@nixpkgs.nixlore.dev>
-References: <578930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron_45: init at 45.2.1
+Date: Sat, 31 Oct 2026 21:06:44 +0000
+Message-ID: <578912.c6549137764@nixpkgs.nixlore.dev>
+In-Reply-To: <578912@nixpkgs.nixlore.dev>
+References: <578912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578930#issuecomment-6549004770
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578912#issuecomment-6549137764
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-went to check Steam, I last played Hollow Knight on july 18th, so around that time it worked for me ¯\_(ツ)_/¯
-thanks for the review!
+Building electron_45 on x86_64-linux ...
