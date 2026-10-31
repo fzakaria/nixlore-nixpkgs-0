@@ -1,88 +1,42 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmolcas: 26.06 -> 26.10
-Date: Sat, 31 Oct 2026 14:55:44 +0000
-Message-ID: <581428.patch.537c3c6991cf@nixpkgs.nixlore.dev>
-In-Reply-To: <581428@nixpkgs.nixlore.dev>
-References: <581428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [26.05] croc: 10.4.3 -> 11.6.5
+Date: Sat, 31 Oct 2026 14:56:28 +0000
+Message-ID: <581426.c6545023909@nixpkgs.nixlore.dev>
+In-Reply-To: <581426@nixpkgs.nixlore.dev>
+References: <581426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581428/commits/537c3c6991cf73e0191f094c7fcf5147ea333f20
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581426#issuecomment-6545023909
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmolcas/nevpt2.patch | 21 ---------------------
- pkgs/by-name/op/openmolcas/package.nix  | 10 +++++-----
- 2 files changed, 5 insertions(+), 26 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openmolcas/nevpt2.patch b/pkgs/by-name/op/openmolcas/nevpt2.patch
-index a2ad9071c120..c2af9edcbdee 100644
---- a/pkgs/by-name/op/openmolcas/nevpt2.patch
-+++ b/pkgs/by-name/op/openmolcas/nevpt2.patch
-@@ -1,24 +1,3 @@
----- a/src/gctime.c
--+++ b/src/gctime.c
--@@ -1,14 +1,15 @@
--+#include <string.h>
-- typedef long f77_int;     /* Fortran integer type */
-- typedef char * f77_char;    /* Fortran character argument */
-- #define CH_F2C(X) ((char *) (X))  /* How to get char ptr from F77 argument */
---gctime (fstr, lstr) f77_char *fstr; int lstr; {
--+int gctime (fstr, lstr) f77_char *fstr; int lstr; {
--    long time(), t;
--    char *ctime();
--    t = time ( (long *) 0);
--    strcpy(CH_F2C(fstr),ctime(&t));
--    return (0);
--    }
---gctime_(fstr, lstr) f77_char *fstr; int lstr; {
--+int gctime_(fstr, lstr) f77_char *fstr; int lstr; {
--    long time(), t;
--    char *ctime();
--    t = time ( (long *) 0);
--
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
- @@ -1,4 +1,4 @@
-diff --git a/pkgs/by-name/op/openmolcas/package.nix b/pkgs/by-name/op/openmolcas/package.nix
-index 0c3bde714e77..d542e8263c30 100644
---- a/pkgs/by-name/op/openmolcas/package.nix
-+++ b/pkgs/by-name/op/openmolcas/package.nix
-@@ -54,8 +54,8 @@ let
-     src = fetchFromGitHub {
-       owner = "qcscine";
-       repo = "nevpt2";
--      rev = "e1484fd4901ae93ab0188bde417cf5dc440a8a3b"; # Must match tag in cmake/custom/nevpt2.cmake
--      hash = "sha256-Vl+FhwhJBbD/7U2CwsYE9BClSQYLJ8DKXV9EXxQUmz0=";
-+      rev = "65a36d7db403d3b97089106a3ccc15344bf6bc86"; # Must match tag in cmake/custom/nevpt2.cmake
-+      hash = "sha256-Ah2CjzW80KtRJoFPGYIKcY/vbn4IEWGFdf1TctQ4wD0=";
-     };
-     patches = [ ./nevpt2.patch ];
-     installPhase = ''
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openmolcas";
--  version = "26.06";
-+  version = "26.10";
- 
-   src = fetchFromGitLab {
-     owner = "Molcas";
-     repo = "OpenMolcas";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-y4eUfp8PIeWSuF4j9wT6C8z8rYFySUrNMa4ezI3/kXg=";
-+    hash = "sha256-C67E4IrhVOkky1VsnbXykLKQDjToFpge587B0YJFV2c=";
-   };
- 
-   patches = [
-@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     # Using env fails in the sandbox
--    substituteInPlace Tools/pymolcas/export.py --replace \
-+    substituteInPlace Tools/pymolcas/export.py --replace-fail \
-       "/usr/bin/env','python3" "python3"
- 
-     # Pointing CMake to local QCMaquis and NEVPT2 archives
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581426`
+Commit: [`94873e95d8cfaccb3b130cc067e04b87e6fb1575`](https://github.com/NixOS/nixpkgs/commit/94873e95d8cfaccb3b130cc067e04b87e6fb1575) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94873e95d8cfaccb3b130cc067e04b87e6fb1575..pull/581426/head))
+Merge: [`3150b8ee9438acee7b73b93e9920dd5a7e330705`](https://github.com/NixOS/nixpkgs/commit/3150b8ee9438acee7b73b93e9920dd5a7e330705)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/41211973855/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- croc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- croc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- croc
