@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trnila" <trnila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixf: 2.9.3 -> 2.9.4
-Date: Sat, 31 Oct 2026 08:40:57 +0000
-Message-ID: <581306.patch.8232b9b2c199@nixpkgs.nixlore.dev>
-In-Reply-To: <581306@nixpkgs.nixlore.dev>
-References: <581306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 19.2.1 -> 19.5.2
+Date: Sat, 31 Oct 2026 08:41:16 +0000
+Message-ID: <581307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581306/commits/8232b9b2c199693c7d5f23bce3310a0a182f7690
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581307
+X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Changelog](https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v19.5.2/CHANGELOG.md?ref_type=tags) - No breaking change visible
+[Diff](https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v19.2.1...v19.5.2?from_project_id=250833)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 78bc5e96fcfe..96264a2c41d5 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -25,13 +25,13 @@
- let
-   nixComponents = nixVersions.latest.libs;
-   common = rec {
--    version = "2.9.3";
-+    version = "2.9.4";
- 
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
-       tag = version;
--      hash = "sha256-ud2XcAxUUYenNrGyrh4B9LrDcMZ6eJfPkL60lDcanDI=";
-+      hash = "sha256-iBoajmSfgWQ7dJGrL8I2qgK+TsS1lDTnGSTo/qwsfbc=";
-     };
- 
-     nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581307
+base-commit: 5772e19988afd8bb223da0e260075f69205ea0d6
