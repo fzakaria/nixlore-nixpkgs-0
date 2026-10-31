@@ -1,50 +1,110 @@
-From: "trnila" <trnila@users.noreply.github.com>
+From: "Daniel Trnka" <daniel.trnka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: 19.2.1 -> 19.5.2
-Date: Sat, 31 Oct 2026 08:41:16 +0000
-Message-ID: <581307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 19.2.1 -> 19.5.2
+Date: Sat, 31 Oct 2026 08:41:17 +0000
+Message-ID: <581307.patch.bdf1d26c9fae@nixpkgs.nixlore.dev>
+In-Reply-To: <581307@nixpkgs.nixlore.dev>
+References: <581307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581307/commits/bdf1d26c9fae397f018ebbd068f348dc4cae644d
 X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v19.5.2/CHANGELOG.md?ref_type=tags) - No breaking change visible
-[Diff](https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v19.2.1...v19.5.2?from_project_id=250833)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581307
-base-commit: 5772e19988afd8bb223da0e260075f69205ea0d6
+ .../gi/gitlab-runner/fix-shell-path.patch     |  4 ++--
+ pkgs/by-name/gi/gitlab-runner/package.nix     | 20 +++++++++++--------
+ .../gi/gitlab-runner/remove-bash-test.patch   | 14 ++-----------
+ 3 files changed, 16 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch b/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
+index b70b95e7be0b..52ce670efd2d 100644
+--- a/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
++++ b/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
+@@ -10,8 +10,8 @@ index 18d608445..f158ffc0b 100644
+  	"path"
+  	"runtime"
+  	"strconv"
+-@@ -307,7 +308,11 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (*common.Shell
+-
++@@ -519,7 +519,11 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (*common.Shell
++ 
+  	script.Command = "su"
+  	if runtime.GOOS == OSLinux {
+ -		script.Arguments = []string{"-s", "/bin/" + b.Shell, info.User, "-c", script.CmdLine}
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 372da9446b6b..c50d9a885163 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-  version = "19.2.1";
++  version = "19.5.2";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xPheMOKnRjt8+uoFTpV/ENe6NdyT9JZJZEmvbFdKcpA=";
++    hash = "sha256-4iBgXjvt0ZfyJdElv/kcItcdij8SjDhWkOk+PSjxWko=";
+   };
+ 
+-  vendorHash = "sha256-kznAIKiJUZUkoNQSsnl6pj4SZspErccc6rmGwuc7iKo=";
++  vendorHash = "sha256-Op1yK76t/v6zNn0D7hAf8QDdRPK0VcQP0Voy8Zt8J7c=";
+ 
+   # For patchShebangs
+   buildInputs = [ bash ];
+@@ -44,10 +44,14 @@ buildGoModule (finalAttrs: {
+     rm common/build_test.go
+     rm executors/custom/custom_test.go
+ 
+-    # Timing-dependent test causes spurious failures on Hydra.
+-    # Might be fixed upstream in this MR: https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/6623
+-    # Try dropping it on next major version bump
+-    rm executors/kubernetes/internal/watchers/pod_test.go
++    # Needs DNS
++    rm commands/helpers/probe_url_test.go
++
++    # Use bash from PATH instead of absolute paths
++    substituteInPlace executors/kubernetes/kubernetes_test.go \
++      --replace-fail \
++        '[]byte(shells.BashDetectShellScript)' \
++        '[]byte("exec bash \"$@\"\n")'
+   ''
+   + lib.optionalString (!stdenv.buildPlatform.isx86_64) ''
+     # Kubernetes tests actually work fine inside the network sandbox (they don't
+@@ -73,7 +77,7 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   postPatch = ''
+-    patchShebangs --build helpers/docker/auth/testdata/docker-credential-bin.sh
++    patchShebangs --build helpers/docker/auth/testdata/
+   '';
+ 
+   excludedPackages = [
+diff --git a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+index b4f349207ac9..325ffe0c0328 100644
+--- a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
++++ b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+@@ -1,16 +1,6 @@
+ diff --git a/shells/bash_test.go b/shells/bash_test.go
+-index ff4734ede..dd68bb7f0 100644
+---- a/shells/bash_test.go
+-+++ b/shells/bash_test.go
+-@@ -4,7 +4,6 @@ package shells
+- 
+- import (
+- 	"path"
+--	"runtime"
+- 	"testing"
+- 
+- 	"github.com/stretchr/testify/assert"
+-@@ -78,65 +77,6 @@ func TestBash_CheckForErrors(t *testing.T) {
++index 7c35616..5e761a1 100644
++@@ -123,65 +122,6 @@ func TestBash_CheckForErrors(t *testing.T) {
+  	}
+  }
+  
