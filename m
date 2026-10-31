@@ -1,43 +1,41 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: use system aws-lc
-Date: Sat, 31 Oct 2026 16:55:45 +0000
-Message-ID: <581471.patch.c640f5d5fec4@nixpkgs.nixlore.dev>
-In-Reply-To: <581471@nixpkgs.nixlore.dev>
-References: <581471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-tv: 2.2.9 -> 2.2.10
+Date: Sat, 31 Oct 2026 17:01:54 +0000
+Message-ID: <581458.c6546454400@nixpkgs.nixlore.dev>
+In-Reply-To: <581458@nixpkgs.nixlore.dev>
+References: <581458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581471/commits/c640f5d5fec4a7c5cd5e61f00e3517d5fba81358
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581458#issuecomment-6546454400
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, incl. aws-lc. this fixes
-the build on current staging-next.
+## `nixpkgs-review` result
 
-ref: https://github.com/axodotdev/cargo-dist/blob/5b14fb0a65229ed7f5d081b024ed8e64f5f42893/Cargo.lock#L147
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581458`
+Commit: `cc2bbfb8d22a6208f4a834e78b539884521742e6`
+
 ---
- pkgs/by-name/ca/cargo-dist/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/cargo-dist/package.nix b/pkgs/by-name/ca/cargo-dist/package.nix
-index b5b6934b446c..4b212a0b4645 100644
---- a/pkgs/by-name/ca/cargo-dist/package.nix
-+++ b/pkgs/by-name/ca/cargo-dist/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   nix-update-script,
-   pkg-config,
-+  aws-lc,
-   bzip2,
-   xz,
-   zstd,
-@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     bzip2
-     xz
-     zstd
+  ✅ 1 package built:
+
+- nix-search-tv
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- nix-search-tv
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- nix-search-tv
