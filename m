@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.duo-client: 5.5.0 -> 5.7.0
-Date: Sat, 31 Oct 2026 12:20:35 +0000
-Message-ID: <494671.c6543284714@nixpkgs.nixlore.dev>
-In-Reply-To: <494671@nixpkgs.nixlore.dev>
-References: <494671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pallets-sphinx-themes: 2.3.0 -> 2.5.0
+Date: Sat, 31 Oct 2026 12:33:21 +0000
+Message-ID: <494689.c6543408640@nixpkgs.nixlore.dev>
+In-Reply-To: <494689@nixpkgs.nixlore.dev>
+References: <494689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494671#issuecomment-6543284714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494689#issuecomment-6543408640
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 494671`
-Commit: [`432eb9e4fdb4d9ee067aa52eb9af3f34ce09d733`](https://github.com/NixOS/nixpkgs/commit/432eb9e4fdb4d9ee067aa52eb9af3f34ce09d733) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/432eb9e4fdb4d9ee067aa52eb9af3f34ce09d733..pull/494671/head))
-Merge: [`96ff988176050783811ba240c79a785412504059`](https://github.com/NixOS/nixpkgs/commit/96ff988176050783811ba240c79a785412504059)
+Command: `nixpkgs-review pr 494689 --eval local`
+Commit: [`69fd0f70bda631c072496b56a92476648453e7e1`](https://github.com/NixOS/nixpkgs/commit/69fd0f70bda631c072496b56a92476648453e7e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69fd0f70bda631c072496b56a92476648453e7e1..pull/494689/head))
+Merge: [`eda913096487c2c1ce7891e25c137e8009bae188`](https://github.com/NixOS/nixpkgs/commit/eda913096487c2c1ce7891e25c137e8009bae188)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41198911830/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41197826681/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/r9zvsbs2z18y06s029ndzsmwm4578bar-python3.14-duo-client-5.7.0-dist \
-  /nix/store/vfi9ash8ijz2xx7nk0g6wma2hgh883d3-python3.13-duo-client-5.7.0 \
-  /nix/store/bp7n2ibrmypqk72q3f3zs4y9mqgabxb7-python3.13-duo-client-5.7.0-dist \
-  /nix/store/sqynif030v2042dbimn39sbp3jrpaaid-authentik-2026.5.6 \
-  /nix/store/4nalf62h6db32bx63pgfknzz8yvzc5y5-python3.14-duo-client-5.7.0
+  /nix/store/p7caqbkc2wibgf33wbm6dsjyp3h3ylq2-python3.14-pallets-sphinx-themes-2.5.0-dist \
+  /nix/store/y8vz1z2gwmymp9v5qngsk9c8g24182zr-python3.14-pallets-sphinx-themes-2.5.0 \
+  /nix/store/yvf8p15azga2v6bdr0f5kz1a55plz1ax-python3.13-pallets-sphinx-themes-2.5.0-dist \
+  /nix/store/z464syk1nbr5vmh6ac7qs2amgsgiyw7c-python3.13-pallets-sphinx-themes-2.5.0
 ```
 - `aarch64-linux`
 ```shell
@@ -46,11 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7dsdsn0pvs6bgp699zmjqj2iyn6nk99k-python3.13-duo-client-5.7.0 \
-  /nix/store/3ga7a1l28iry6gc3ld1dz1kanhcxwax8-python3.14-duo-client-5.7.0-dist \
-  /nix/store/qs1pzrjpwv6191lv6vrx3ggq0w9fkh3i-authentik-2026.5.6 \
-  /nix/store/q1cyk68nmh46m547pdaw6bqgj2dwsi5b-python3.14-duo-client-5.7.0 \
-  /nix/store/74s42cbljzyrc16i7x1yb0205r23bp4x-python3.13-duo-client-5.7.0-dist
+  /nix/store/882znvjinjd9s56257yi99lhn4c4r4rz-python3.14-pallets-sphinx-themes-2.5.0 \
+  /nix/store/8j3l2n2wcfb13rccrzqrvd7pyh5vc38v-python3.13-pallets-sphinx-themes-2.5.0-dist \
+  /nix/store/3xhq2qm003vvl5insr4xqyx9mjmccn8c-python3.14-pallets-sphinx-themes-2.5.0-dist \
+  /nix/store/fqc74frs7z0rc6r2vl92isjqqniq6sar-python3.13-pallets-sphinx-themes-2.5.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -60,33 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hzynrq6gvnwjza3bxyc9qwdkb4gydyny-python3.13-duo-client-5.7.0 \
-  /nix/store/2qfi35gik5cxf4kp77y0dwagk2l7607d-python3.14-duo-client-5.7.0-dist \
-  /nix/store/6z52243jjy03340rwg3bpqsl8glp2ljc-python3.14-duo-client-5.7.0 \
-  /nix/store/3825c6ipz3q00d4nyd6w9v86hj2bjs6n-python3.13-duo-client-5.7.0-dist
+  /nix/store/wii8wlw7apqc7qfxd1x2nvkhshf4ikrq-python3.14-pallets-sphinx-themes-2.5.0-dist \
+  /nix/store/l12z2nf9cv52c2dahfaymy9vmddvyciz-python3.14-pallets-sphinx-themes-2.5.0 \
+  /nix/store/w4hi706h0dc3s4lzqfqgqrs9k3mflayg-python3.13-pallets-sphinx-themes-2.5.0 \
+  /nix/store/6xiwjp0fcx538glmp9v601c49zikbnck-python3.13-pallets-sphinx-themes-2.5.0-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python314Packages.duo-client
-- python313Packages.duo-client
-- authentik
+- python314Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.duo-client
-- python314Packages.duo-client
-- authentik
+- python314Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.duo-client
-- python314Packages.duo-client
+- python313Packages.pallets-sphinx-themes
+- python314Packages.pallets-sphinx-themes
