@@ -1,55 +1,109 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "Saurabh" <jhanjeesaurabh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mo-viewer: 1.6.9 -> 1.8.0
-Date: Sat, 31 Oct 2026 13:44:48 +0000
-Message-ID: <581409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mo-viewer: 1.6.9 -> 1.7.0
+Date: Sat, 31 Oct 2026 13:44:49 +0000
+Message-ID: <581409.patch.7800f1ee5060@nixpkgs.nixlore.dev>
+In-Reply-To: <581409@nixpkgs.nixlore.dev>
+References: <581409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409/commits/7800f1ee5060454f162d1f33de80aeb1757adb98
 X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/k1LoW/mo/releases/tag/v1.8.0
+Changelog: https://github.com/k1LoW/mo/releases/tag/v1.7.0
 
-The pnpm settings moved from `package.json` to `pnpm-workspace.yaml`, so the `jq` workaround for `pnpm.executionEnv` is no longer needed.
+Drop the obsolete pnpm.executionEnv workaround. Remove pnpm’s pinned Node runtime from both the frontend manifest and lockfile so the dependency store is platform-independent and the build uses nixpkgs Node.
 
-The frontend now pins its Node runtime in `devEngines.runtime`, which makes pnpm install an upstream glibc build of Node and run the build through it. That binary cannot be executed in the sandbox, so the generated `node_modules/.bin/node` shim is pointed at the nixpkgs Node instead.
-
-Assisted-by: Pi-Bolt (DeepSeek V4.1 Flash)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Pi-Bolt (DeepSeek V4.1 Flash, OpenAI)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581409
-base-commit: 332be32d7d0c4a8958a51915e145e99171b16107
+ pkgs/by-name/mo/mo-viewer/package.nix | 35 ++++++++++++++++++---------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mo-viewer/package.nix b/pkgs/by-name/mo/mo-viewer/package.nix
+index 4f3333831399..89c02e5e3b50 100644
+--- a/pkgs/by-name/mo/mo-viewer/package.nix
++++ b/pkgs/by-name/mo/mo-viewer/package.nix
+@@ -4,9 +4,10 @@
+   buildGoModule,
+   fetchFromGitHub,
+   fetchPnpmDeps,
++  applyPatches,
++  yq,
+   nodejs,
+   pnpm_10,
+-  jq,
+   pnpmConfigHook,
+   installShellFiles,
+   versionCheckHook,
+@@ -15,18 +16,34 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mo-viewer";
+-  version = "1.6.9";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "k1LoW";
+     repo = "mo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BXGMjybhKZzw+yae478EP2j3cKw/ZbJMrW342W8ZCmY=";
++    hash = "sha256-EaL0dU4rR3Kg5tuOHgu3374EACqr4X9zrrJ+tn0LEbw=";
+   };
+ 
+   frontend = stdenvNoCC.mkDerivation (finalFrontendAttrs: {
+     pname = "${finalAttrs.pname}-frontend";
+-    inherit (finalAttrs) version src;
++    inherit (finalAttrs) version;
++
++    src = applyPatches {
++      inherit (finalAttrs) src;
++      nativeBuildInputs = [ yq ];
++      postPatch = ''
++        pushd internal/frontend
++        yq 'del(.devEngines.runtime)' package.json > package.json.tmp
++        mv package.json.tmp package.json
++        yq -yi '
++          del(.importers["."].devDependencies.node)
++          | del(.packages | .[keys[] | select(startswith("node@runtime:"))])
++          | del(.snapshots | .[keys[] | select(startswith("node@runtime:"))])
++        ' pnpm-lock.yaml
++        popd
++      '';
++    };
+ 
+     pnpmRoot = "internal/frontend";
+ 
+@@ -35,21 +52,15 @@ buildGoModule (finalAttrs: {
+       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
+       pnpm = pnpm_10;
+       fetcherVersion = 4;
+-      hash = "sha256-jnajsNerQ6VCOvgP5PQSG/SL+98SD+AXQXg2s0fC9xE=";
++      hash = "sha256-onQyMpGWs+FQbKoPQQrm62ZcenKc7O6Pqiu2LqvZgpI=";
+     };
+ 
+     nativeBuildInputs = [
+       nodejs
+       pnpm_10
+       pnpmConfigHook
+-      jq
+     ];
+ 
+-    postPatch = ''
+-      jq 'del(.pnpm.executionEnv)' internal/frontend/package.json > internal/frontend/package.json.tmp
+-      mv internal/frontend/package.json.tmp internal/frontend/package.json
+-    '';
+-
+     buildPhase = ''
+       runHook preBuild
+       pnpm -C internal/frontend run build
+@@ -63,7 +74,7 @@ buildGoModule (finalAttrs: {
+     '';
+   });
+ 
+-  vendorHash = "sha256-v1EfsHryyLfv9/ZzVazSMFySio62upqsB33eLV6LZZU=";
++  vendorHash = "sha256-b9jVZg4PByGyF/dLn9w2PT5lHsQMLdnx4jGloRj8EJo=";
+ 
+   preBuild = ''
+     cp -r ${finalAttrs.frontend} internal/static/dist
