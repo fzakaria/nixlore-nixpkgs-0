@@ -1,44 +1,29 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/42] dnsmonster: set `__darwinAllowLocalNetworking`, unbreak on darwin
-Date: Sat, 31 Oct 2026 23:29:00 +0000
-Message-ID: <581583.patch.901cac8b38d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/42] docuseal: unbreak on darwin
+Date: Sat, 31 Oct 2026 23:29:01 +0000
+Message-ID: <581583.patch.8b5d3e447742@nixpkgs.nixlore.dev>
 In-Reply-To: <581583@nixpkgs.nixlore.dev>
 References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/901cac8b38d3c1e29c7e9862663a6fbb17e6606c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583/commits/8b5d3e4477424bc9eba2b72e793bfe438816fdad
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dn/dnsmonster/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/do/docuseal/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/dn/dnsmonster/package.nix b/pkgs/by-name/dn/dnsmonster/package.nix
-index 399198bb86fd..ecaa91b0f2a0 100644
---- a/pkgs/by-name/dn/dnsmonster/package.nix
-+++ b/pkgs/by-name/dn/dnsmonster/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   libpcap,
-@@ -35,13 +34,13 @@ buildGoModule (finalAttrs: {
-     "-X=github.com/mosajjal/dnsmonster/util.releaseVersion=${finalAttrs.version}"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-   meta = {
-     description = "Passive DNS Capture and Monitoring Toolkit";
-     homepage = "https://github.com/FenkoHQ/dnsmonster";
-     changelog = "https://github.com/FenkoHQ/dnsmonster/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ fab ];
+diff --git a/pkgs/by-name/do/docuseal/package.nix b/pkgs/by-name/do/docuseal/package.nix
+index ddcde1354d3b..600ee3dd6586 100644
+--- a/pkgs/by-name/do/docuseal/package.nix
++++ b/pkgs/by-name/do/docuseal/package.nix
+@@ -129,6 +129,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ stunkymonkey ];
+     platforms = lib.platforms.unix;
 -    broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "dnsmonster";
    };
  })
