@@ -1,53 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabularis: 0.29.0 -> 0.30.0
-Date: Sat, 31 Oct 2026 07:20:15 +0000
-Message-ID: <581288.patch.b05f1e4bbf9d@nixpkgs.nixlore.dev>
-In-Reply-To: <581288@nixpkgs.nixlore.dev>
-References: <581288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.7.2 -> 1.7.4
+Date: Sat, 31 Oct 2026 07:23:58 +0000
+Message-ID: <581282.c6540578111@nixpkgs.nixlore.dev>
+In-Reply-To: <581282@nixpkgs.nixlore.dev>
+References: <581282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581288/commits/b05f1e4bbf9d05e732ddd855cbfee2f41e075952
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581282#issuecomment-6540578111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabularis/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
-index f2f25e09b8f9..52451e17b662 100644
---- a/pkgs/by-name/ta/tabularis/package.nix
-+++ b/pkgs/by-name/ta/tabularis/package.nix
-@@ -20,26 +20,26 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tabularis";
--  version = "0.29.0";
-+  version = "0.30.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "TabularisDB";
-     repo = "tabularis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u/sNbmUXHE76aOh/MgujuWXA0TOgnAcLgxcHRo3EJTI=";
-+    hash = "sha256-KV/u7H56bqyN49lmhL9iz3H3IUCQdtg4NpcxgBg+mso=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-fJnlkmjSAlK5G7+y8LnEyW8IlRDP9kJqLC9wTEtzUq4=";
-+  cargoHash = "sha256-WpcQ2Tli9T7+per1xrWQkUCGSrUaNA8Fu4HUmAgaEJM=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-/E40mIMYLSQhoE/uxO6I+X3qdTdiyNOGKk1vI3FhJtA=";
-+    hash = "sha256-kucuLDfHJ1ckEyYRPWXNBb9Vj6KmDhnOsdv+dU2VkFU=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
