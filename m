@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedpl: 2022.11.1 -> 2022.14.0
-Date: Sat, 31 Oct 2026 02:02:48 +0000
-Message-ID: <580501.merged.1793412168@nixpkgs.nixlore.dev>
-In-Reply-To: <580501@nixpkgs.nixlore.dev>
-References: <580501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agentaps: 0.6.0 -> 0.7.0
+Date: Sat, 31 Oct 2026 17:24:17 +0000
+Message-ID: <580481.c6546707016@nixpkgs.nixlore.dev>
+In-Reply-To: <580481@nixpkgs.nixlore.dev>
+References: <580481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580481#issuecomment-6546707016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e30dba2f511ae725f0ba2a3a9cdd440eae0c9a.
+Build failure on aarch64-linux: https://github.com/drupol/nixpkgs-review-gha/actions/runs/40889076960/job/123500744698
