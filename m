@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] adslib, sbom-tool, shelfmark, navbar-card: enable strictDeps
-Date: Sat, 31 Oct 2026 23:14:43 +0000
-Message-ID: <581139.c6550447596@nixpkgs.nixlore.dev>
-In-Reply-To: <581139@nixpkgs.nixlore.dev>
-References: <581139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: patch python package versions
+Date: Sat, 31 Oct 2026 23:29:31 +0000
+Message-ID: <581161.r5725443513@nixpkgs.nixlore.dev>
+In-Reply-To: <581161@nixpkgs.nixlore.dev>
+References: <581161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581139#issuecomment-6550447596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581161#pullrequestreview-5725443513
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3466
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
