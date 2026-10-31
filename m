@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fb303: 2026.07.27.00 -> 2026.08.31.00
-Date: Sat, 31 Oct 2026 11:14:43 +0000
-Message-ID: <496500.c6542660950@nixpkgs.nixlore.dev>
-In-Reply-To: <496500@nixpkgs.nixlore.dev>
-References: <496500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspellDicts.en: 2020.12.07-0 -> 2026.02.25-0
+Date: Sat, 31 Oct 2026 11:55:44 +0000
+Message-ID: <496165.c6543041235@nixpkgs.nixlore.dev>
+In-Reply-To: <496165@nixpkgs.nixlore.dev>
+References: <496165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496500#issuecomment-6542660950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496165#issuecomment-6543041235
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 496500`
-Commit: [`33b376ee2e531ef35f68eb20ee285694eeae5e1e`](https://github.com/NixOS/nixpkgs/commit/33b376ee2e531ef35f68eb20ee285694eeae5e1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33b376ee2e531ef35f68eb20ee285694eeae5e1e..pull/496500/head))
-Merge: [`03b6908fb5fa3f9ab12fa35680d6d4c20d58a4dc`](https://github.com/NixOS/nixpkgs/commit/03b6908fb5fa3f9ab12fa35680d6d4c20d58a4dc)
+Command: `nixpkgs-review pr 496165 --eval local`
+Commit: [`1bbe255dbe3699db41ce3ac62477a0907dc3e74b`](https://github.com/NixOS/nixpkgs/commit/1bbe255dbe3699db41ce3ac62477a0907dc3e74b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bbe255dbe3699db41ce3ac62477a0907dc3e74b..pull/496165/head))
+Merge: [`740154e6a62bb1dbe99957172a28b846e44a622a`](https://github.com/NixOS/nixpkgs/commit/740154e6a62bb1dbe99957172a28b846e44a622a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41194015023/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41194630212/attempts/1
 
 Download packages from cache:
 
@@ -32,16 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4w79rz7cmb43adqd0jnzi4kl9b9wzy25-watchman-2026.07.27.00 \
-  /nix/store/wcd5iscasbihjz5c0a8bhsrgq7qk0j1c-python3.13-pywatchman-3.0.0-dist \
-  /nix/store/syxvxfcl1v3nl168rp1xh7qszb77mby3-rs-git-fsmonitor-0.2.0 \
-  /nix/store/jq6333yb9xc3h9da0cn87niwh8q4lk57-edencommon-2026.07.27.00-dev \
-  /nix/store/qdmw0px7mxh2nkjpw316cbpkw81r8sm3-python3.13-pywatchman-3.0.0 \
-  /nix/store/jjdn6p6dckrld1l7jbw38q5r99wk2nbx-python3.14-pywatchman-3.0.0 \
-  /nix/store/66lj8bipkyx9wr1kkalxvia6zj7bji7l-edencommon-2026.07.27.00 \
-  /nix/store/mmrdip2xd9jqwwj60pgnd1fnqxls6k3j-python3.14-pywatchman-3.0.0-dist \
-  /nix/store/diw1sz1r0712hi6224hz9kpqfkxbx924-fb303-2026.08.31.00 \
-  /nix/store/09d4hghrvb80pfivym5nw9rhj581w98a-fb303-2026.08.31.00-dev
+  /nix/store/n9v7kap2zmyxi9yd64ymb4w1q0xwda6j-perl5.42.3-Text-Aspell-0.09-devdoc \
+  /nix/store/24gbpimm021vfiqzxm95yyvdjwmjrs0p-retext-8.1.0 \
+  /nix/store/j00z1bbma29ilfazinasl2nn21npk2a5-python3.13-aspell-python-py3-1.15 \
+  /nix/store/7k8cd241n4kc8mqksacfhj5slmwlfns7-python3.14-aspell-python-py3-1.15-dist \
+  /nix/store/jqzibj6q18qjaq8s4lwp4kz8xp0znwdr-ding-1.9 \
+  /nix/store/qln6qbb8ziymlmq6r5d70q6nv1x79g8w-python3.13-aspell-python-py3-1.15-dist \
+  /nix/store/mka137qlq7fw428661rl76vwkg8zzwsr-aspell-dict-en-2026.02.25-0 \
+  /nix/store/jpvyq04iv2im26g58yqmyn10b8c4fcx3-python3.14-aspell-python-py3-1.15 \
+  /nix/store/pyj3511ll5fwsaag10x62qxy7aziqfpa-retext-8.1.0-dist \
+  /nix/store/phwyhagghbpc2x4abmbppavwrnh302q2-perl5.42.3-Text-Aspell-0.09
 ```
 - `aarch64-linux`
 ```shell
@@ -51,16 +51,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lzamcxhai7bsc0pl1khg2g68sx6lc6af-python3.13-pywatchman-3.0.0 \
-  /nix/store/bmfv957lyf6a0inwvw1x8j71cw52w9il-rs-git-fsmonitor-0.2.0 \
-  /nix/store/crbkv9jgvm05lwny4yn4mhwqfdkrcasd-python3.13-pywatchman-3.0.0-dist \
-  /nix/store/p9gb6a6i2qb52fhfzx740zdbchsxnlsr-edencommon-2026.07.27.00 \
-  /nix/store/wfk2p3kprlsg5h2nygg8swg86qwglwg1-python3.14-pywatchman-3.0.0-dist \
-  /nix/store/h4xhq1hk60sdcbn8107gmlpkm698xc5v-python3.14-pywatchman-3.0.0 \
-  /nix/store/ddisms6mqmmbxw9b4yc5dx2jwvfv8brd-edencommon-2026.07.27.00-dev \
-  /nix/store/irmr35x9g6kikc9djk9yscmclxs7alsl-fb303-2026.08.31.00 \
-  /nix/store/8idyklh8ncsr1qir7kkybjsrx9xrankc-fb303-2026.08.31.00-dev \
-  /nix/store/8gjg0mngyxlapz2zcvxgx6sifjqdcghq-watchman-2026.07.27.00
+  /nix/store/rlhifjj4mvzczjr9czrihdlwfssrkhvc-aspell-dict-en-2026.02.25-0 \
+  /nix/store/vm6z0w6jjz8a6hwl26r13ndgb1skfy4m-ding-1.9 \
+  /nix/store/nr2a0p13p8ma38dfzah9zf4fp1z6q3dm-retext-8.1.0-dist \
+  /nix/store/9s8b3wih9ir0z8vay8f7vxxxnfm6w4qy-perl5.42.3-Text-Aspell-0.09 \
+  /nix/store/fq73v5pcahgb4434r28nnqjc6birbkq6-python3.14-aspell-python-py3-1.15-dist \
+  /nix/store/vxf96n178bwdj0jh12yg9l977jvqwsx4-python3.13-aspell-python-py3-1.15-dist \
+  /nix/store/lc73f7c0rcy4lbbqzvw6xn9shkmr51sr-perl5.42.3-Text-Aspell-0.09-devdoc \
+  /nix/store/xn5dhhl12cqjhrvd88g0kc5a5s0i1iwk-python3.14-aspell-python-py3-1.15 \
+  /nix/store/a5yy5s51yqjspfvv9dwxdi1l4cn7h68k-python3.13-aspell-python-py3-1.15 \
+  /nix/store/gl7vwipd2sgaq3kwc2czswr5qf4apxff-retext-8.1.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -70,44 +70,60 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/i5a6p9x9w9m8c76n3nn25ymwd2i1ah99-fb303-2026.08.31.00 \
-  /nix/store/q1gcggilapk1zhfq4vn965ffi7w77662-fb303-2026.08.31.00-dev
+  /nix/store/1gcbyha84j13q6i91cjwva55di71dc2m-python3.13-aspell-python-py3-1.15 \
+  /nix/store/2r97ykyigxqbnyvh14gkws4cvsidhy86-python3.13-aspell-python-py3-1.15-dist \
+  /nix/store/9fx4fgm76yw05gymlma487nz9k8q2pan-python3.14-aspell-python-py3-1.15 \
+  /nix/store/c1h9j500qqkgb82rhdg1503b6zv9qjxg-aspell-dict-en-2026.02.25-0 \
+  /nix/store/zar02qvc8ndzsjr0ymdgygjnwh78zw46-perl5.42.3-Text-Aspell-0.09-devdoc \
+  /nix/store/mn8aswrzldh4hm2xg5sk7cqdkibj32r1-python3.14-aspell-python-py3-1.15-dist \
+  /nix/store/vafl07zmgwcw14nicx7b19mgkzl99c9z-perl5.42.3-Text-Aspell-0.09
 ```
 ---
 ### `x86_64-linux`
 
+  :x: 2 packages failed to build:
+
+- codespell
+- troubadix
+
   :white_check_mark: 6 packages built:
 
-- fb303
-- edencommon
-- rs-git-fsmonitor
-- watchman
-- python314Packages.pywatchman
-- python313Packages.pywatchman
+- aspellDicts.en
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
+- ding
+- retext
 
 ---
 ### `aarch64-linux`
 
+  :x: 2 packages failed to build:
+
+- codespell
+- troubadix
+
   :white_check_mark: 6 packages built:
 
-- edencommon
-- fb303
-- rs-git-fsmonitor
-- watchman
-- python314Packages.pywatchman
-- python313Packages.pywatchman
+- aspellDicts.en
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
+- ding
+- retext
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 5 packages failed to build:
+  :x: 3 packages failed to build:
 
-- edencommon
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- watchman
+- codespell
+- retext
+- troubadix
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- fb303
+- aspellDicts.en
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
