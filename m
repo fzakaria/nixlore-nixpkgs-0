@@ -1,27 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 7.5.0 -> 7.6.0
-Date: Sat, 31 Oct 2026 14:23:08 +0000
-Message-ID: <581324.c6544632756@nixpkgs.nixlore.dev>
-In-Reply-To: <581324@nixpkgs.nixlore.dev>
-References: <581324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awswrangler: 3.17.1 -> 3.18.0
+Date: Sat, 31 Oct 2026 14:24:18 +0000
+Message-ID: <581297.r5723240065@nixpkgs.nixlore.dev>
+In-Reply-To: <581297@nixpkgs.nixlore.dev>
+References: <581297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581324#issuecomment-6544632756
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581297#pullrequestreview-5723240065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good tome.
 
-Command: `nixpkgs-review pr 581324 --tests`
-Commit: `667aae1df39de0df38e8fa8195715416e806778f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- matrix-hookshot
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
