@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-yahoo: 5.9.1 -> 5.9.5
-Date: Sat, 31 Oct 2026 09:49:05 +0000
-Message-ID: <500076.c6541879796@nixpkgs.nixlore.dev>
-In-Reply-To: <500076@nixpkgs.nixlore.dev>
-References: <500076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-outlook: 5.9.1 -> 5.9.5
+Date: Sat, 31 Oct 2026 09:54:23 +0000
+Message-ID: <500077.c6541926450@nixpkgs.nixlore.dev>
+In-Reply-To: <500077@nixpkgs.nixlore.dev>
+References: <500077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500076#issuecomment-6541879796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500077#issuecomment-6541926450
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 500076`
-Commit: [`bdec153e11c82f4da98f1219bc8b61f3e5544e00`](https://github.com/NixOS/nixpkgs/commit/bdec153e11c82f4da98f1219bc8b61f3e5544e00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdec153e11c82f4da98f1219bc8b61f3e5544e00..pull/500076/head))
-Merge: [`54fca0b87e55983bfa2e5949e6d822c705a26c44`](https://github.com/NixOS/nixpkgs/commit/54fca0b87e55983bfa2e5949e6d822c705a26c44)
+Command: `nixpkgs-review pr 500077`
+Commit: [`44781429d4048800b139f83ffb8d970669cb404f`](https://github.com/NixOS/nixpkgs/commit/44781429d4048800b139f83ffb8d970669cb404f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44781429d4048800b139f83ffb8d970669cb404f..pull/500077/head))
+Merge: [`d083837e26e5c88c80b6a1512f142024ec0c0b0d`](https://github.com/NixOS/nixpkgs/commit/d083837e26e5c88c80b6a1512f142024ec0c0b0d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41188898379/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41188443748/attempts/1
 
 Download packages from cache:
 
@@ -75,11 +75,11 @@ nix-store -r \
 
   :white_check_mark: 7 packages built:
 
-- git-credential-aol
+- git-credential-gmail
 - git-credential-outlook
 - git-credential-yahoo
 - git-msgraph
-- git-credential-gmail
+- git-credential-aol
 - git-protonmail
 - git-credential-email
 
