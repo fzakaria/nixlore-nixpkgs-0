@@ -1,51 +1,57 @@
-From: "farbzen" <farbzen@users.noreply.github.com>
+From: "farbzen" <dev@farbzen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.pentatonic-nvim: init at 0-unstable-2026-10-31
-Date: Sat, 31 Oct 2026 19:24:31 +0000
-Message-ID: <581501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.pentatonic-nvim: init at 0-unstable-2026-10-31
+Date: Sat, 31 Oct 2026 19:24:32 +0000
+Message-ID: <581501.patch.c05b8bd5d5ff@nixpkgs.nixlore.dev>
+In-Reply-To: <581501@nixpkgs.nixlore.dev>
+References: <581501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581501/commits/c05b8bd5d5ff6dd8215d31b9783125cf7605dfd1
 X-GitHub-Login: farbzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added **vimPlugins.pentatonic-nvim**, a neovim plugin that adds a harmonic tone for every keystroke. 
-
 https://github.com/farbzen/pentatonic.nvim
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581501
-base-commit: ffa516de7612c4ac37f8544571f62246d20db8ba
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index e39dae4d31a0..491c2c4db3e4 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15120,6 +15120,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  pentatonic-nvim = buildVimPlugin {
++    pname = "pentatonic.nvim";
++    version = "0-unstable-2026-10-31";
++    src = fetchFromGitHub {
++      owner = "farbzen";
++      repo = "pentatonic.nvim";
++      rev = "fe3c350795baa9a7cabd1a9fa37198c6a4c30f05";
++      hash = "sha256-aahik42orj0OfyaSY43Ln14MaDosT92j8cWjUv6gyfI=";
++    };
++    meta.homepage = "https://github.com/farbzen/pentatonic.nvim/";
++    meta.license = getLicenseFromSpdxId "MIT";
++    meta.hydraPlatforms = [ ];
++  };
++
+   perfanno-nvim = buildVimPlugin {
+     pname = "perfanno.nvim";
+     version = "0-unstable-2026-01-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index a2f733044c42..7d89ff098e9f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1078,6 +1078,7 @@ https://github.com/lewis6991/pckr.nvim/,,
+ https://github.com/tmsvg/pear-tree/,,
+ https://github.com/steelsojka/pears.nvim/,,
+ https://github.com/toppair/peek.nvim/,,
++https://github.com/farbzen/pentatonic.nvim/,,
+ https://github.com/t-troebst/perfanno.nvim/,,
+ https://github.com/olimorris/persisted.nvim/,,
+ https://github.com/folke/persistence.nvim/,,
