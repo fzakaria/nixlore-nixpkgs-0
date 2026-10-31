@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-parler: 2.3 -> 2.4
-Date: Sat, 31 Oct 2026 04:13:43 +0000
-Message-ID: <520979.c6538863450@nixpkgs.nixlore.dev>
-In-Reply-To: <520979@nixpkgs.nixlore.dev>
-References: <520979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy-protobuf: 5.0.0 -> 5.1.0
+Date: Sat, 31 Oct 2026 05:24:14 +0000
+Message-ID: <520757.c6539529908@nixpkgs.nixlore.dev>
+In-Reply-To: <520757@nixpkgs.nixlore.dev>
+References: <520757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520979#issuecomment-6538863450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520757#issuecomment-6539529908
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 520979 --eval local`
-Commit: [`99d34dc9c03b378be8377265087219b4e3e552ba`](https://github.com/NixOS/nixpkgs/commit/99d34dc9c03b378be8377265087219b4e3e552ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99d34dc9c03b378be8377265087219b4e3e552ba..pull/520979/head))
-Merge: [`b75e1f42168c0e83e5f8d8c6bf27998aec64c6fc`](https://github.com/NixOS/nixpkgs/commit/b75e1f42168c0e83e5f8d8c6bf27998aec64c6fc)
+Command: `nixpkgs-review pr 520757 --eval local`
+Commit: [`5a8b7c886d8be5a4d1ccdec0902b1d7943486b42`](https://github.com/NixOS/nixpkgs/commit/5a8b7c886d8be5a4d1ccdec0902b1d7943486b42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a8b7c886d8be5a4d1ccdec0902b1d7943486b42..pull/520757/head))
+Merge: [`a1e28e64b249839d5adece8f62e78d35f42225ea`](https://github.com/NixOS/nixpkgs/commit/a1e28e64b249839d5adece8f62e78d35f42225ea)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41164704392/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41165862787/attempts/1
 
 Download packages from cache:
 
@@ -32,20 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5m45li0d6dbf2qc4kb2xka9ffg1n8247-python3.14-djangocms-alias-3.1.1 \
-  /nix/store/47k98vnn0s3c47w8y5k46d1k1xcxpnmd-lasuite-docs-5.7.0-dist \
-  /nix/store/x8730gr59w6hpb6ilizhs4hxq7mz3f58-python3.13-djangocms-alias-3.1.1 \
-  /nix/store/hihs23s89gygv9gs6c4z3fvaa3x9avkg-lasuite-drive-0.19.0-dist \
-  /nix/store/dfmzv8x81hg8zdhzgif4hxzqi1b7dip1-lasuite-drive-0.19.0 \
-  /nix/store/11d5z0vqgzgqcvnzq8ad7ialfb4fvwr8-python3.13-django-parler-2.4 \
-  /nix/store/fgnvk1fflk7ipwjsbvvrwqiy59acpnxr-lasuite-meet-1.36.3 \
-  /nix/store/l7lp1d56habs728nkkgjlyj2dzvxn5sj-python3.14-django-parler-2.4-dist \
-  /nix/store/5zrarzfscg2iydgi5d2rz2ksvsx7lywv-lasuite-docs-5.7.0 \
-  /nix/store/6v8s1ay8fbzcvz6kadn17g3mj11ghv2j-python3.14-djangocms-alias-3.1.1-dist \
-  /nix/store/yz5ic6qiaj9sqg5d7hxwy1y9zq6svrjy-python3.13-djangocms-alias-3.1.1-dist \
-  /nix/store/lxwhscbihpqg7hh9cxyjn88glhriagzh-python3.14-django-parler-2.4 \
-  /nix/store/f5dxii6byngdlj2pgnnwknm0ipfgz6c6-lasuite-meet-1.36.3-dist \
-  /nix/store/fkq90byag3d15iwjxkxcbai605brfiwq-python3.13-django-parler-2.4-dist
+  /nix/store/3awlpkivv5ql0fj3byw84hnlb3bmlmgp-python3.14-mypy-protobuf-5.1.0 \
+  /nix/store/81iibhk29n3xfsp3rcwcrbqggw4v2ncc-python3.14-mypy-protobuf-5.1.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -55,20 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3ai2i6z96a6mnd29jajlpvjwp0kwvaip-lasuite-meet-1.36.3-dist \
-  /nix/store/ymy91z85mqj4nnw9rkr4pdmz4rba23zk-lasuite-docs-5.7.0 \
-  /nix/store/hdazr97bgfplz9pdnh86wsx77d01z91n-python3.14-django-parler-2.4 \
-  /nix/store/3g48apbs4mf61yi815wawvi8rbznysm4-lasuite-docs-5.7.0-dist \
-  /nix/store/4ziqyi9v3zlcva02vkjx0fg5abjmsfv6-python3.13-django-parler-2.4-dist \
-  /nix/store/j7lh5pax202qrm40frbxil447c8cvnmv-python3.14-django-parler-2.4-dist \
-  /nix/store/dpw7jqzqad47a4ak4f6ycf57kygyawx1-python3.13-django-parler-2.4 \
-  /nix/store/cgy2fyjgiszyjrz8phd7mb811k5bgpdy-python3.13-djangocms-alias-3.1.1 \
-  /nix/store/sajxbmf7x9103xsq6iqcp71zmp8fvvv3-lasuite-meet-1.36.3 \
-  /nix/store/zz20facs47bb15xk5d927ibpkyrfb1ra-python3.14-djangocms-alias-3.1.1 \
-  /nix/store/xcd7j4nbrqncdl9828ag87zym5yd5aw5-python3.14-djangocms-alias-3.1.1-dist \
-  /nix/store/ns95ybxrw70pb361j2qkl8wilvpfr29k-lasuite-drive-0.19.0-dist \
-  /nix/store/bbq7mxx4pmj0kd2jnbb37q0dsbiy84sa-lasuite-drive-0.19.0 \
-  /nix/store/9ps2nkgk53v1qwvswlkv2bn779ydxzg5-python3.13-djangocms-alias-3.1.1-dist
+  /nix/store/32xa835g6wn6shz1fd8lnnz8shzfag1s-python3.14-mypy-protobuf-5.1.0-dist \
+  /nix/store/z14kc4gg4ds0kjkawj4f3q4lby4v1x9g-python3.14-mypy-protobuf-5.1.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -78,61 +54,176 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/db4vaf666p1bc253i2q9xng4xa1sp88b-python3.13-djangocms-alias-3.1.1-dist \
-  /nix/store/hh4znldd3vb245gzrhrl96yr2iyqpi7j-python3.13-djangocms-alias-3.1.1 \
-  /nix/store/7yn43abqfad70w6hn2ymhi1653g3pgzi-python3.14-djangocms-alias-3.1.1 \
-  /nix/store/z1jgwv5004xypz1bc92q0ra3c6ijq38j-python3.14-django-parler-2.4-dist \
-  /nix/store/4jnqn03s1kyg8f5530v9fj58fjh2170n-python3.14-djangocms-alias-3.1.1-dist \
-  /nix/store/g108mhmkblfm1r4w40zxq7pn9n20g263-python3.13-django-parler-2.4-dist \
-  /nix/store/5zfzl01a2ksfc0ad3aawk9051mpyjqr5-python3.13-django-parler-2.4 \
-  /nix/store/9dydi1j7r7simxxmq7sfg2ygp79chc0w-python3.14-django-parler-2.4
+  /nix/store/q7zza1p36x08dcm6zrvh1k61g4c2nbyh-python3.14-mypy-protobuf-5.1.0-dist \
+  /nix/store/zp9qgssvmkf6pyq28i5sbpvgjc451mx5-python3.14-mypy-protobuf-5.1.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 62 packages failed to build:
 
-- froide-govplan
-- froide
+- librelane
+- anki
+- mnemosyne
+- openroad
+- or-tools
+- ki-ng
+- modal
+- python-matter-server
+- python313Packages.amd-quark
+- python313Packages.apache-beam
+- python313Packages.dm-sonnet
+- python313Packages.home-assistant-chip-clusters
+- python313Packages.home-assistant-chip-wheels
+- python313Packages.matter-python-client
+- python313Packages.home-assistant-chip-core
+- python313Packages.modal
+- python313Packages.mypy-protobuf
+- python313Packages.mlcroissant
+- python313Packages.ortools
+- python313Packages.slothy
+- python313Packages.tensorflow-datasets
+- python313Packages.clu
+- python313Packages.python-matter-server
+- python314Packages.home-assistant-chip-clusters
+- python314Packages.home-assistant-chip-core
+- python314Packages.home-assistant-chip-wheels
+- python314Packages.matter-python-client
+- python314Packages.modal
+- python314Packages.mypy-protobuf
+- python314Packages.ortools
+- python314Packages.apache-beam
+- python314Packages.slothy
+- slothy
+- python314Packages.amd-quark
+- python314Packages.python-matter-server
+- tests.home-assistant-components.alexa
+- tests.home-assistant-components.automation
+- tests.home-assistant-components.cloud
+- tests.home-assistant-components.august
+- tests.home-assistant-components.google_assistant
+- tests.home-assistant-components.http
+- tests.home-assistant-components.loqed
+- tests.home-assistant-components.matter
+- tests.home-assistant-components.miele
+- tests.home-assistant-components.mobile_app
+- tests.home-assistant-components.monzo
+- tests.home-assistant-components.netatmo
+- tests.home-assistant-components.onedrive
+- tests.home-assistant-components.cast
+- tests.home-assistant-components.overseerr
+- tests.home-assistant-components.owntracks
+- tests.home-assistant-components.plaato
+- tests.home-assistant-components.rachio
+- tests.home-assistant-components.script
+- tests.home-assistant-components.switchbot_cloud
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.watts
+- tests.home-assistant-components.onedrive_for_business
+- tests.home-assistant-components.yale
+- tests.home-assistant-components.yolink
+- tests.home-assistant-components.withings
+- tests.home-assistant-components.toon
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 1 package built:
 
-- lasuite-drive
-- lasuite-docs
-- lasuite-meet
-- python314Packages.django-parler
-- python314Packages.djangocms-alias
-- python313Packages.django-parler
-- python313Packages.djangocms-alias
+- mypy-protobuf
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 59 packages failed to build:
 
-- froide-govplan
-- froide
+- anki
+- mnemosyne
+- modal
+- ki-ng
+- or-tools
+- openroad
+- librelane
+- python-matter-server
+- python313Packages.home-assistant-chip-clusters
+- python313Packages.home-assistant-chip-core
+- python313Packages.home-assistant-chip-wheels
+- python313Packages.matter-python-client
+- python313Packages.amd-quark
+- python313Packages.modal
+- python313Packages.mypy-protobuf
+- python313Packages.ortools
+- python313Packages.apache-beam
+- python313Packages.slothy
+- python313Packages.python-matter-server
+- python314Packages.amd-quark
+- python314Packages.apache-beam
+- python314Packages.home-assistant-chip-clusters
+- python314Packages.home-assistant-chip-wheels
+- python314Packages.matter-python-client
+- python314Packages.modal
+- python314Packages.mypy-protobuf
+- python314Packages.ortools
+- python314Packages.home-assistant-chip-core
+- python314Packages.slothy
+- slothy
+- python314Packages.python-matter-server
+- python313Packages.mlcroissant
+- tests.home-assistant-components.august
+- tests.home-assistant-components.cast
+- tests.home-assistant-components.cloud
+- tests.home-assistant-components.alexa
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.google_assistant
+- tests.home-assistant-components.loqed
+- tests.home-assistant-components.matter
+- tests.home-assistant-components.miele
+- tests.home-assistant-components.mobile_app
+- tests.home-assistant-components.monzo
+- tests.home-assistant-components.http
+- tests.home-assistant-components.onedrive
+- tests.home-assistant-components.onedrive_for_business
+- tests.home-assistant-components.overseerr
+- tests.home-assistant-components.owntracks
+- tests.home-assistant-components.plaato
+- tests.home-assistant-components.rachio
+- tests.home-assistant-components.script
+- tests.home-assistant-components.switchbot_cloud
+- tests.home-assistant-components.toon
+- tests.home-assistant-components.watts
+- tests.home-assistant-components.withings
+- tests.home-assistant-components.yale
+- tests.home-assistant-components.yolink
+- tests.home-assistant-components.netatmo
+- tests.home-assistant-components.automation
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 1 package built:
 
-- lasuite-docs
-- lasuite-meet
-- lasuite-drive
-- python314Packages.django-parler
-- python314Packages.djangocms-alias
-- python313Packages.django-parler
-- python313Packages.djangocms-alias
+- mypy-protobuf
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :x: 20 packages failed to build:
 
-- froide-govplan
+- anki
+- ki-ng
+- mnemosyne
+- modal
+- openroad
+- or-tools
+- python313Packages.amd-quark
+- python313Packages.apache-beam
+- python313Packages.mlcroissant
+- python313Packages.modal
+- python313Packages.mypy-protobuf
+- python313Packages.ortools
+- python313Packages.slothy
+- python314Packages.amd-quark
+- python314Packages.apache-beam
+- python314Packages.modal
+- python314Packages.mypy-protobuf
+- python314Packages.ortools
+- python314Packages.slothy
+- slothy
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.django-parler
-- python313Packages.djangocms-alias
-- python314Packages.django-parler
-- python314Packages.djangocms-alias
+- mypy-protobuf
