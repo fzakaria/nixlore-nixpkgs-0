@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parla: 0.10.2 -> 0.10.6
-Date: Sun, 01 Nov 2026 04:16:17 +0000
-Message-ID: <581643.patch.3a467b855010@nixpkgs.nixlore.dev>
-In-Reply-To: <581643@nixpkgs.nixlore.dev>
-References: <581643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: use zstd and fix openssl discovery
+Date: Sun, 01 Nov 2026 04:21:59 +0000
+Message-ID: <581612.c6553353928@nixpkgs.nixlore.dev>
+In-Reply-To: <581612@nixpkgs.nixlore.dev>
+References: <581612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581643/commits/3a467b855010920318af0bc1b6def0d5ada34778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581612#issuecomment-6553353928
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
-index 616b0d8be707..39d63c8c37ba 100644
---- a/pkgs/by-name/pa/parla/package.nix
-+++ b/pkgs/by-name/pa/parla/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parla";
--  version = "0.10.2";
-+  version = "0.10.6";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "trufae";
-     repo = "parla";
-     tag = finalAttrs.version;
--    hash = "sha256-UqKo++yqXwT+W8ljwJs2cwJ/EeHsxlo6xbzcFwfW7t0=";
-+    hash = "sha256-g72pZR6XTOUq4csXvcCeEOE7X+tz6gq1f0/SQOO2/fs=";
-   };
- 
-   nativeBuildInputs = [
+I built devenv on top of the prefix patch and it builds fine
