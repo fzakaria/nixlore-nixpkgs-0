@@ -1,15 +1,27 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-26.05] gomuks-web: 26.07 -> 26.10, gomuks-desktop: init at 26.10
-Date: Sun, 01 Nov 2026 19:49:18 +0000
-Message-ID: <579776.closed.1793562558@nixpkgs.nixlore.dev>
-In-Reply-To: <579776@nixpkgs.nixlore.dev>
-References: <579776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Sun, 01 Nov 2026 21:12:25 +0000
+Message-ID: <579760.rc4437367978@nixpkgs.nixlore.dev>
+In-Reply-To: <579760.rc4425302943@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev> <579760.rc4425302943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579776
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4437367978
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/services/identity.nix b/lib/services/identity.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +    Any modular service configuration is a valid value: the built-in
+> +    `absoluteServicePath` option serves as the tag that identifies it as one.
+> +    This is the same idiom as nixops4's resource reference type, which checks
+> +    for its `absoluteMemberPath` option.
+> +  */
+> +  modularService = lib.mkOptionType {
+> +    name = "modular-service";
+> +    description = "modular service reference";
+
+github tells me 'Failed to resolve thread' - but fair enough
