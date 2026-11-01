@@ -1,41 +1,49 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Exclude `networking.stevenblack` hosts from auto-complete
-Date: Sun, 01 Nov 2026 13:31:41 +0000
-Message-ID: <581759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intelephense: 1.18.2 -> 1.18.5
+Date: Sun, 01 Nov 2026 13:33:06 +0000
+Message-ID: <581760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581759
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581760
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To illustrate the issue:
+Release notes: https://github.com/bmewburn/vscode-intelephense/releases
 
-1. Set `networking.stevenblack.enable = true`
-2. Switch to the new configuration
-3. Open Bash or Zsh
-4. Type `ssh` followed by a space
-5. Press `Tab`
+## Things done
 
-At this point, all 73000+ hosts in the stevenblack blocklist are included in the list of completions, completely swamping any legitimate host names. It's extremely unlikely that anyone would want to SSH to any of the hosts which _[cannot be SSHed to](https://en.wikipedia.org/wiki/0.0.0.0),_ since they are assigned the IPv4 address 0.0.0.0. So these hosts should be excluded from all auto-complete lists.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-This seems low-risk enough that we probably don't need another flag to control this behaviour. But if it's deemed to be needed, it should probably default to the value of `networking.stevenblack.enable`, so that users get the most user friendly behaviour out of the box.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-## Additional info
-
-[Relevant line in the Zsh codebase](https://github.com/zsh-users/zsh/blob/3d7215cc8277b39cd1e24ce5a04376d45bfbabf0/Completion/Unix/Type/_hosts#L22), where it calls `getent hosts`. An implementation of this feature should retain the existing features in that script, including:
-
-- Read SSH `known_hosts` files
-- Remove comments from `/etc/hosts` lines
-- Filter in/out IPs based on the `use-ip` setting
-- Speed (a simple solution like passing the result through `grep` could possibly be much slower)
-
-Because of the complex script and >34k word `man zshcompsys`, I'm not sure what the best solution would be. Some possibilities:
-
-- Patch the `_hosts` script ([POC](https://gitlab.com/engmark/root/-/merge_requests/1412/diffs?commit_id=083090e4e5162d8fcb567cb6a0d2514cff2285b1)). It hasn't changed in nine years, so this might be stable enough.
-- Replace the `_hosts` script with a modified version. Less likely to break because of a Zsh upgrade, but we might miss any big improvements/bug fixes to the upstream script.
-- Patch `getent hosts` to exclude 0.0.0.0 IPs. This would probably have unintended consequences, so it's probably too risky.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581759
+GitHub: https://github.com/NixOS/nixpkgs/pull/581760
+base-commit: 65f6c6046d5ad698753400b1d85bd4a01c41fb49
