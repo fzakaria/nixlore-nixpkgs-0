@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-autosuggestions: add starryreverie to maintainer list, modernize
-Date: Sat, 31 Oct 2026 23:20:12 +0000
-Message-ID: <577295.c6550502866@nixpkgs.nixlore.dev>
-In-Reply-To: <577295@nixpkgs.nixlore.dev>
-References: <577295@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.gcc
+Date: Sun, 01 Nov 2026 06:43:52 +0000
+Message-ID: <577062.c6554570857@nixpkgs.nixlore.dev>
+In-Reply-To: <577062@nixpkgs.nixlore.dev>
+References: <577062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577295#issuecomment-6550502866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577062#issuecomment-6554570857
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #581578
+fixed in https://github.com/NixOS/nixpkgs/pull/577654
