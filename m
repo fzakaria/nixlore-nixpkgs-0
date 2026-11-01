@@ -1,51 +1,32 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lln-libparse: enable darwin support
-Date: Sun, 01 Nov 2026 02:47:56 +0000
-Message-ID: <581626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lln-libparse: enable darwin support
+Date: Sun, 01 Nov 2026 02:47:57 +0000
+Message-ID: <581626.patch.22f673d48ad9@nixpkgs.nixlore.dev>
+In-Reply-To: <581626@nixpkgs.nixlore.dev>
+References: <581626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581626/commits/22f673d48ad938a4350a11aa4ebe194710989691
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libparse-python was Linux-only with no reason given, which kept librelane off darwin. On aarch64-darwin it builds and its own test suite passes (51 tests, with both Python 3.13 and 3.14), and librelane then builds there too. Only `meta.platforms` changes, so nothing rebuilds on Linux.
-
-AI disclosure: made and tested with Claude Code (Claude Opus 5.5); I reviewed it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581626
-base-commit: 925d0c21b2827871792dca3e23117417378577d3
+ pkgs/development/python-modules/lln-libparse/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/lln-libparse/package.nix b/pkgs/development/python-modules/lln-libparse/package.nix
+index 0f0518aa804f..8574c56adfa0 100644
+--- a/pkgs/development/python-modules/lln-libparse/package.nix
++++ b/pkgs/development/python-modules/lln-libparse/package.nix
+@@ -46,6 +46,6 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/librelane/libparse-python";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ gonsolo ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })
