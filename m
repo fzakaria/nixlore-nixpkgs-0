@@ -1,13 +1,13 @@
-From: "iamppborah" <iamppborah@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] herdr-core, herdr-desktop: init
-Date: Sun, 01 Nov 2026 16:05:07 +0000
-Message-ID: <581031.c6560400761@nixpkgs.nixlore.dev>
-In-Reply-To: <581031@nixpkgs.nixlore.dev>
-References: <581031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphhopper: make the dependencies more stable to avoid constant hash changes
+Date: Sun, 01 Nov 2026 17:19:39 +0000
+Message-ID: <581051.c6561275228@nixpkgs.nixlore.dev>
+In-Reply-To: <581051@nixpkgs.nixlore.dev>
+References: <581051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581031#issuecomment-6560400761
-X-GitHub-Login: iamppborah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581051#issuecomment-6561275228
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581031`
-Commit: `fa13b4a99adab23b92750c6e4fc89e86c7bbca22`
+Command: `nixpkgs-review pr 581051`
+Commit: `6402b44dd9eb1c2ba374a11060c66a0edf05dcf5`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- herdr-core
-- herdr-desktop
-
-Built with `sandbox = true`.
+- graphhopper
