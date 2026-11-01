@@ -1,42 +1,15 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mo-viewer: 1.6.9 -> 1.8.0
-Date: Sun, 01 Nov 2026 05:40:55 +0000
-Message-ID: <581409.c6554025474@nixpkgs.nixlore.dev>
-In-Reply-To: <581409@nixpkgs.nixlore.dev>
-References: <581409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.41 -> 8.0.48
+Date: Sun, 01 Nov 2026 05:57:40 +0000
+Message-ID: <581406.merged.1793512660@nixpkgs.nixlore.dev>
+In-Reply-To: <581406@nixpkgs.nixlore.dev>
+References: <581406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409#issuecomment-6554025474
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581406
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the [nixpkgs-review results](https://github.com/NixOS/nixpkgs/pull/581409#issuecomment-6553544772) show, this fails on aarch64-linux and aarch64-darwin.
-`devEngines.runtime` makes pnpm add Node.js as a dependency in the lockfile, with a prebuilt binary for each platform, but pnpm fetches only for host (build) platform. So the content of `pnpmDeps` and its hash differs per platform.
-
-Instead, how about removing the Node.js runtime from `package.json` and `pnpm-lock.yaml`, like this:
-
-```nix
-frontend = stdenvNoCC.mkDerivation (finalFrontendAttrs: {
-  ...
-  src = applyPatches {
-    inherit (finalAttrs) src;
-    nativeBuildInputs = [ jq yq ];
-    postPatch = ''
-      pushd internal/frontend
-      jq 'del(.devEngines.runtime)' package.json > package.json.tmp
-      mv package.json.tmp package.json
-      yq -yi '
-        del(.importers["."].devDependencies.node)
-        | del(.packages | .[keys[] | select(startswith("node@runtime:"))])
-        | del(.snapshots | .[keys[] | select(startswith("node@runtime:"))])
-      ' pnpm-lock.yaml
-      popd
-    '';
-  };
-  ...
-});
-```
-
-With this, the `preBuild` symlink is no longer needed.
+Merged into master as ca7bdee7c1de1436b819fc4caf654ca797d1e5a0.
