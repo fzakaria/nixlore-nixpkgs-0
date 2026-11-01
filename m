@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sil: use --replace-fail
-Date: Sun, 01 Nov 2026 18:14:33 +0000
-Message-ID: <581868.patch.69770aaa6980@nixpkgs.nixlore.dev>
-In-Reply-To: <581868@nixpkgs.nixlore.dev>
-References: <581868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashsync: init at 1.0.0
+Date: Sun, 01 Nov 2026 18:14:53 +0000
+Message-ID: <581844.c6561914811@nixpkgs.nixlore.dev>
+In-Reply-To: <581844@nixpkgs.nixlore.dev>
+References: <581844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581868/commits/69770aaa6980b7a73f15a5fed146c06bd444afd0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581844#issuecomment-6561914811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sil/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/si/sil/package.nix b/pkgs/by-name/si/sil/package.nix
-index 94025ea419fe..4c3926e22ac8 100644
---- a/pkgs/by-name/si/sil/package.nix
-+++ b/pkgs/by-name/si/sil/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     # Allow usage of ANGBAND_PATH
--    substituteInPlace config.h --replace "#define FIXED_PATHS" ""
-+    substituteInPlace config.h --replace-fail "#define FIXED_PATHS" ""
-   '';
- 
-   buildFlags = [ "LIBS=-lXaw -lXext -lSM -lICE -lXmu -lXt -lX11 -lncurses" ];
+https://discourse.nixos.org/t/hashsync-copy-nix-closures-efficiently-via-ssh/80858/8
