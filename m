@@ -1,49 +1,45 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt6.{qtModule,qtbase}: enable structuredAttrs
-Date: Sun, 01 Nov 2026 12:46:30 +0000
-Message-ID: <581735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt6.{qtModule,qtbase}: enable structuredAttrs
+Date: Sun, 01 Nov 2026 12:46:31 +0000
+Message-ID: <581735.patch.6d30ce0c4dea@nixpkgs.nixlore.dev>
+In-Reply-To: <581735@nixpkgs.nixlore.dev>
+References: <581735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735/commits/6d30ce0c4deaf76c686bdebbccb967c0d2eaf9ee
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out from https://github.com/NixOS/nixpkgs/pull/550761
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581735
-base-commit: 7976810e45213102e4bd9d8e72efc460f9d266e3
+ pkgs/development/libraries/qt-6/modules/qtbase/default.nix | 2 ++
+ pkgs/development/libraries/qt-6/qtModule.nix               | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 99c435cd0943..9531036b0881 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -374,6 +374,8 @@ stdenv.mkDerivation {
+     inherit qtPluginPrefix qtQmlPrefix;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.qt.io/";
+     description = "Cross-platform application framework for C++";
+diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+index fe2257159dd7..ccc847be188f 100644
+--- a/pkgs/development/libraries/qt-6/qtModule.nix
++++ b/pkgs/development/libraries/qt-6/qtModule.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation (
+     separateDebugInfo = args.separateDebugInfo or true;
+ 
+     dontWrapQtApps = args.dontWrapQtApps or true;
++
++    __structuredAttrs = true;
+   }
+ )
+ // {
