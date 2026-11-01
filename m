@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lifx-emulator-core: 3.15.0 -> 3.15.2
-Date: Sun, 01 Nov 2026 10:00:10 +0000
-Message-ID: <581697.patch.40c28015a09c@nixpkgs.nixlore.dev>
-In-Reply-To: <581697@nixpkgs.nixlore.dev>
-References: <581697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.19.1 -> 0.29.3
+Date: Sun, 01 Nov 2026 10:01:59 +0000
+Message-ID: <581693.c6556462085@nixpkgs.nixlore.dev>
+In-Reply-To: <581693@nixpkgs.nixlore.dev>
+References: <581693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581697/commits/40c28015a09ce1c313163e3d97bd9f5e06adebc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581693#issuecomment-6556462085
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/lifx-emulator-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lifx-emulator-core/default.nix b/pkgs/development/python-modules/lifx-emulator-core/default.nix
-index a9964779c6a5..d576ec56e263 100644
---- a/pkgs/development/python-modules/lifx-emulator-core/default.nix
-+++ b/pkgs/development/python-modules/lifx-emulator-core/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lifx-emulator-core";
--  version = "3.15.0";
-+  version = "3.15.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Djelibeybi";
-     repo = "lifx-emulator";
-     tag = "core-v${finalAttrs.version}";
--    hash = "sha256-hAVFssX6rTTW99C0v/C3WBOZq5xkhAq0MEGIZwwH4bk=";
-+    hash = "sha256-tmBFtsfK0nwFkogvylyHSAyROp88E3MokMdUwWhBhZ4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/lifx-emulator-core";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 581693`
+Commit: [`b3f141beca52665696cd4605d112db81ddfe7066`](https://github.com/NixOS/nixpkgs/commit/b3f141beca52665696cd4605d112db81ddfe7066) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3f141beca52665696cd4605d112db81ddfe7066..pull/581693/head))
+Merge: [`dab062ae46bda33d78112b18850c9e2643c435cd`](https://github.com/NixOS/nixpkgs/commit/dab062ae46bda33d78112b18850c9e2643c435cd)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/41294610147/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- iwe
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- iwe
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- iwe
