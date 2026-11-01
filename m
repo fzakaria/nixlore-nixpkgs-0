@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow-heif: fix build with libheif 1.23.7
-Date: Sun, 01 Nov 2026 05:01:38 +0000
-Message-ID: <581634.c6553683117@nixpkgs.nixlore.dev>
-In-Reply-To: <581634@nixpkgs.nixlore.dev>
-References: <581634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parla: 0.10.2 -> 0.10.6
+Date: Sun, 01 Nov 2026 05:15:15 +0000
+Message-ID: <581643.merged.1793510115@nixpkgs.nixlore.dev>
+In-Reply-To: <581643@nixpkgs.nixlore.dev>
+References: <581643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581634#issuecomment-6553683117
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581643
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, merge it if staging-next needs this right now
+Merged into master as f521b8f259acf3082a1b6100065c5b2032583d81.
