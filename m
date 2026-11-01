@@ -1,34 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.10.15 -> 2026.10.29
-Date: Sun, 01 Nov 2026 11:20:31 +0000
-Message-ID: <581714.patch.74eda19b9aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <581714@nixpkgs.nixlore.dev>
-References: <581714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcraft: 0.17.0 -> 0.21.0
+Date: Sun, 01 Nov 2026 11:27:16 +0000
+Message-ID: <581703.c6557312243@nixpkgs.nixlore.dev>
+In-Reply-To: <581703@nixpkgs.nixlore.dev>
+References: <581703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581714/commits/74eda19b9aafcca99d391de6e0116663a2b6be90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581703#issuecomment-6557312243
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 13eed4ef6a4e..dc807f811ee0 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2923,9 +2923,9 @@
-   };
- 
-   sshclientconfig = rec {
--    version = "2026.10.15";
-+    version = "2026.10.29";
-     url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
--    hash = "sha256-UZL/JxyxCLCez8A5PPcbA0wNzRENMR4sB1HIxDeO0FY=";
-+    hash = "sha256-FfVUU9S6R54tAt4r8P5sC87Kjr5c6ybOshZhquKMYXs=";
-     meta = {
-       license = lib.licenses.cc0;
-       maintainers = with lib.maintainers; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`68fadf2`](https://github.com/Defelo/nixpkgs-review-gha/commit/68fadf24d8ed3093b1ed248658f8e264c388b7fb))
+
+Command: `nixpkgs-review pr 581703`
+Commit: [`e1993e35413e2ab71cd962a2430b39fb07e3a3bc`](https://github.com/NixOS/nixpkgs/commit/e1993e35413e2ab71cd962a2430b39fb07e3a3bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1993e35413e2ab71cd962a2430b39fb07e3a3bc..pull/581703/head))
+Merge: [`f4b86b122f57b4661f44cdcc2389a3455499f155`](https://github.com/NixOS/nixpkgs/commit/f4b86b122f57b4661f44cdcc2389a3455499f155)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/41298094127/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
