@@ -1,33 +1,51 @@
-From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.janeStreet.patdiff: fix build
-Date: Sun, 01 Nov 2026 23:30:30 +0000
-Message-ID: <581999.patch.85c3dab3f91d@nixpkgs.nixlore.dev>
-In-Reply-To: <581999@nixpkgs.nixlore.dev>
-References: <581999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-llvm: replace vendored patch with fetchpatch
+Date: Sun, 01 Nov 2026 23:32:09 +0000
+Message-ID: <582000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581999/commits/85c3dab3f91ddfc355d4e24f7e6770ebbafd4f3c
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582000
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`patdiff` no longer depends on pcre since 0.17.
+My [upstream PR](https://github.com/intel/llvm/pull/23628) was merged: remove the vendored patch file.
 
-Related: https://github.com/janestreet/patdiff/blob/db7c0c244f9c7e88aa6d91ecf68201ab1c1889b0/CHANGES.md?plain=1#L27
+Follow-up to https://github.com/NixOS/nixpkgs/pull/578539
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/ocaml-modules/janestreet/0.17.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-index e37d9c284622..7923d66f1f49 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-@@ -1028,7 +1028,6 @@ with self;
-     propagatedBuildInputs = [
-       core_unix
-       patience_diff
--      ocaml_pcre
-     ];
-     meta = {
-       description = "File Diff using the Patience Diff algorithm";
+GitHub: https://github.com/NixOS/nixpkgs/pull/582000
+base-commit: 935dd93624a5351110de9e3df94ba1cfce96f038
