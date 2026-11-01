@@ -1,64 +1,39 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] greptimedb: use system deps
-Date: Sun, 01 Nov 2026 15:25:20 +0000
-Message-ID: <581804.patch.30676b2023fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] albyhub: use system sqlite in ldk-node
+Date: Sun, 01 Nov 2026 15:25:21 +0000
+Message-ID: <581804.patch.6e2e299cdf0e@nixpkgs.nixlore.dev>
 In-Reply-To: <581804@nixpkgs.nixlore.dev>
 References: <581804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/30676b2023fc9fcabe59877d6e9bf2f4b74e5929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/6e2e299cdf0e673125928fdbc4f2f711ce176db8
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: K900 <me@0upti.me>
 ---
- pkgs/by-name/gr/greptimedb/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/by-name/al/albyhub/ldk-node/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/gr/greptimedb/package.nix b/pkgs/by-name/gr/greptimedb/package.nix
-index d5a8e95532b6..b023d0a5cf31 100644
---- a/pkgs/by-name/gr/greptimedb/package.nix
-+++ b/pkgs/by-name/gr/greptimedb/package.nix
-@@ -2,10 +2,14 @@
-   lib,
-   rustPlatform,
+diff --git a/pkgs/by-name/al/albyhub/ldk-node/default.nix b/pkgs/by-name/al/albyhub/ldk-node/default.nix
+index d1ae446b85bf..b197dc46a767 100644
+--- a/pkgs/by-name/al/albyhub/ldk-node/default.nix
++++ b/pkgs/by-name/al/albyhub/ldk-node/default.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
--  cmake,
-+  aws-lc,
-   pkg-config,
-   protobuf,
-   zlib,
-+  zstd,
-+  libgit2,
-+  oniguruma,
-+  rust-jemalloc-sys-unprefixed,
-   nix-update-script,
-   versionCheckHook,
+   cmake,
+   llvmPackages,
++  sqlite,
  }:
-@@ -42,16 +46,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
  
-   nativeBuildInputs = [
--    cmake
-     pkg-config
-     protobuf
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -30,6 +31,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
      rustPlatform.bindgenHook
    ];
  
--  buildInputs = [ zlib ];
--
--  # cmake is here only to build the vendored C sources of aws-lc-sys
--  dontUseCmakeConfigure = true;
-+  buildInputs = [
-+    zlib
-+    aws-lc
-+    zstd
-+    libgit2
-+    oniguruma
-+    rust-jemalloc-sys-unprefixed
-+  ];
++  buildInputs = [ sqlite ];
++
+   # Add CFLAGS to suppress the stringop-overflow error during aws-lc-sys compilation.
+   NIX_CFLAGS_COMPILE = "-Wno-error=stringop-overflow";
  
-   env = {
-     # Installed binaries are stripped during fixup, so delete.
