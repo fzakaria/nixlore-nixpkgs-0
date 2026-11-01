@@ -1,15 +1,15 @@
-From: "OleMussmann" <OleMussmann@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nps: 0.2.12 -> 0.2.14
-Date: Sun, 01 Nov 2026 19:23:22 +0000
-Message-ID: <581833.c6562713128@nixpkgs.nixlore.dev>
-In-Reply-To: <581833@nixpkgs.nixlore.dev>
-References: <581833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libpysal: 4.15.0 -> 4.15.1
+Date: Sun, 01 Nov 2026 19:27:20 +0000
+Message-ID: <581854.merged.1793561240@nixpkgs.nixlore.dev>
+In-Reply-To: <581854@nixpkgs.nixlore.dev>
+References: <581854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581833#issuecomment-6562713128
-X-GitHub-Login: OleMussmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581854
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1fcda63b2dcfbd6ce9dac88c7be4a076055ebdef.
