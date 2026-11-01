@@ -1,34 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt6.qtmultimedia: cleanup empty strings in env
-Date: Sun, 01 Nov 2026 12:46:32 +0000
-Message-ID: <581735.patch.4306386720b1@nixpkgs.nixlore.dev>
-In-Reply-To: <581735@nixpkgs.nixlore.dev>
-References: <581735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6.qtModule: always add pkg-config to nativeBuildInputs
+Date: Sun, 01 Nov 2026 12:47:05 +0000
+Message-ID: <581736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735/commits/4306386720b16f04a918ea5b2e16ee0bd76d723e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581736
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qt-6/modules/qtmultimedia/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Split from https://github.com/NixOS/nixpkgs/pull/550761
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-index 9ca66b53f4c5..723591c69b68 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-@@ -72,8 +72,8 @@ qtModule {
-     "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
-   ];
- 
--  env = {
--    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-include AudioToolbox/AudioToolbox.h";
--    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-framework AudioToolbox";
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    NIX_CFLAGS_COMPILE = "-include AudioToolbox/AudioToolbox.h";
-+    NIX_LDFLAGS = "-framework AudioToolbox";
-   };
- }
+It is used in 83 files in the Qt organization, and thus seems like a
+good fit to add to every Qt build.
+https://www.github.com/search?q=org%3Aqt+%2Ffind_package%5C%28pkgconfig%2F&type=code
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581736
+base-commit: 7976810e45213102e4bd9d8e72efc460f9d266e3
