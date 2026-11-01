@@ -1,61 +1,37 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: fix darwin builds and unbreak (4/4)
-Date: Sun, 01 Nov 2026 21:41:39 +0000
-Message-ID: <581958@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] git-instafix: unbreak on darwin
+Date: Sun, 01 Nov 2026 21:41:40 +0000
+Message-ID: <581957.patch.692133b9f11f@nixpkgs.nixlore.dev>
+In-Reply-To: <581957@nixpkgs.nixlore.dev>
+References: <581957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957/commits/692133b9f11f172053ba397d51d78c92c18f930e
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #580596
-Split out from #581583
-
-Unbreaks the following packages, fixing builds as needed. All of these build and run fine on aarch64-darwin:
-- inav-blackbox-tools
-- jp2a
-- kea
-- lc0
-- libmpd
-- magika-cli
-- omorfi
-- pomodoro
-- dapl
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581958
-base-commit: 81c451fe0ed6db58d0c6ea67bca3452bf50d7ae7
+ pkgs/by-name/gi/git-instafix/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-instafix/package.nix b/pkgs/by-name/gi/git-instafix/package.nix
+index 410e349fa4fa..cdb1c4d1f70e 100644
+--- a/pkgs/by-name/gi/git-instafix/package.nix
++++ b/pkgs/by-name/gi/git-instafix/package.nix
+@@ -5,7 +5,6 @@
+   oniguruma,
+   pkg-config,
+   rustPlatform,
+-  stdenv,
+   fetchFromGitHub,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -45,6 +44,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       mightyiam
+       quodlibetor
+     ];
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
