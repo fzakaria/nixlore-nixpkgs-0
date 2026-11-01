@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.4.2 -> 0.4.8
-Date: Sun, 01 Nov 2026 12:33:23 +0000
-Message-ID: <580908.merged.1793536403@nixpkgs.nixlore.dev>
-In-Reply-To: <580908@nixpkgs.nixlore.dev>
-References: <580908@nixpkgs.nixlore.dev>
+Subject: Re: PHPUnit vulnerable to code execution by other local users via shared temporary directory in PHPT code coverage handling
+Date: Sun, 01 Nov 2026 17:35:17 +0000
+Message-ID: <580853.closed.1793554517@nixpkgs.nixlore.dev>
+In-Reply-To: <580853@nixpkgs.nixlore.dev>
+References: <580853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580908
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580853
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e10e9435bc4cf473b62f8901e9bc2d1e5b6a7eaf.
+Closed.
