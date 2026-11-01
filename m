@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pillow-heif: fix build with libheif 1.23.7
-Date: Sun, 01 Nov 2026 05:39:35 +0000
-Message-ID: <581655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pillow-heif: fix build with libheif 1.23.7
+Date: Sun, 01 Nov 2026 05:39:36 +0000
+Message-ID: <581655.patch.4dcb301046da@nixpkgs.nixlore.dev>
+In-Reply-To: <581655@nixpkgs.nixlore.dev>
+References: <581655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581655/commits/4dcb301046daa0b79018d0f75c257631b7b34d80
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581634.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 36083be1c42ebdbd2117f68f4b65ccdde0d7e1bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581655
-base-commit: 09611e4033049305ee19f570894cccd5fb020280
+ .../python-modules/pillow-heif/default.nix         | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index d794dfcd11c5..84813360c1a4 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   cmake,
+@@ -37,6 +38,19 @@ buildPythonPackage rec {
+     hash = "sha256-jDQDcKsHKCG3RJ1AlMx+XB0R1/MhT+avI7/aBo8+sFo=";
+   };
+ 
++  patches = [
++    # fix compatibility with libheif 1.23.7
++    (fetchpatch {
++      url = "https://github.com/bigcat88/pillow_heif/commit/558ee2bfbe85a64b4371bcc1bc067883c5f9573d.diff";
++      excludes = [
++        "CHANGELOG.md"
++        "LICENSES_bundled.txt"
++        "libheif/*"
++      ];
++      hash = "sha256-ToIAnz4PH87gyIBTnB57n3hA9BZXxtw0tS9mW4LUAGA=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i '/addopts/d' pyproject.toml
+     substituteInPlace setup.py \
