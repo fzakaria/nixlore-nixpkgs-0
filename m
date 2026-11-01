@@ -1,48 +1,84 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joaosreis@outlook.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cadcraft: add macOS bundle
-Date: Sun, 01 Nov 2026 23:41:40 +0000
-Message-ID: <582007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cadcraft: add macOS bundle
+Date: Sun, 01 Nov 2026 23:41:41 +0000
+Message-ID: <582007.patch.f97066585512@nixpkgs.nixlore.dev>
+In-Reply-To: <582007@nixpkgs.nixlore.dev>
+References: <582007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582007/commits/f97066585512b66512d7fdf476369f0ca4220dff
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582007
-base-commit: ed568419e7bf8d7ef1d61798adbeb084d25af9fb
+ pkgs/by-name/ca/cadcraft/package.nix | 41 ++++++++++++++++++++++++----
+ 1 file changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cadcraft/package.nix b/pkgs/by-name/ca/cadcraft/package.nix
+index a98b4386c199..ca5e84c62a7b 100644
+--- a/pkgs/by-name/ca/cadcraft/package.nix
++++ b/pkgs/by-name/ca/cadcraft/package.nix
+@@ -19,6 +19,8 @@
+   wayland,
+   dbus,
+   nix-update-script,
++  xcbuild,
++  rcodesign,
+ }:
+ 
+ let
+@@ -63,6 +65,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+     patchelf
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    xcbuild
++    rcodesign
+   ];
+ 
+   desktopItems = [
+@@ -101,11 +107,36 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     })
+   ];
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    install -Dm644 packaging/linux/ai.storyteller.cadcraft.mime.xml $out/share/mime/packages/ai.storyteller.cadcraft.xml
+-    mkdir -p $out/share/icons
+-    cp -R assets/app-icon/hicolor $out/share/icons/
+-  '';
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 packaging/linux/ai.storyteller.cadcraft.mime.xml $out/share/mime/packages/ai.storyteller.cadcraft.xml
++      mkdir -p $out/share/icons
++      cp -R assets/app-icon/hicolor $out/share/icons/
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      APP="$out/Applications/CADCraft.app"
++
++      mkdir -p $APP/Contents/{MacOS,Resources}
++
++      ln -s $out/bin/cadcraft $out/Applications/CADCraft.app/Contents/MacOS/CADCraft
++
++      cp $NIX_BUILD_TOP/source/assets/app-icon/cadcraft.icns $APP/Contents/Resources/CADCraft.icns
++
++      sed -e "s/@VERSION@/${finalAttrs.version}/g" -e "s/@SHORT_VERSION@/${finalAttrs.version}/g" \
++        -e "s/@BUILD_SHA@/unknown}/g" \
++        "$NIX_BUILD_TOP/source/packaging/macos/Info.plist.in" >"$APP/Contents/Info.plist"
++      plutil -lint "$APP/Contents/Info.plist"
++
++      printf 'APPL????' >"$APP/Contents/PkgInfo"
++      rcodesign sign \
++        --code-signature-flags runtime \
++        --entitlements-xml-file "$NIX_BUILD_TOP/source/packaging/macos/entitlements.plist" \
++        "$APP/Contents/MacOS/CADCraft"
++      rcodesign sign \
++        --code-signature-flags runtime \
++        --entitlements-xml-file "$NIX_BUILD_TOP/source/packaging/macos/entitlements.plist" \
++        "$APP"
++    '';
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/cadcraft
