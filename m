@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwe: 0.19.1 -> 0.29.3
-Date: Sun, 01 Nov 2026 17:06:08 +0000
-Message-ID: <581693.c6561111468@nixpkgs.nixlore.dev>
-In-Reply-To: <581693@nixpkgs.nixlore.dev>
-References: <581693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 1.3.11 -> 1.4.62
+Date: Sun, 01 Nov 2026 17:16:13 +0000
+Message-ID: <581677.r5729307378@nixpkgs.nixlore.dev>
+In-Reply-To: <581677@nixpkgs.nixlore.dev>
+References: <581677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581693#issuecomment-6561111468
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581677#pullrequestreview-5729307378
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7884
+works for me
+
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
