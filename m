@@ -1,49 +1,67 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.anyio: 4.15.1 -> 4.16.0
-Date: Sun, 01 Nov 2026 12:56:26 +0000
-Message-ID: <581740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.anyio: 4.15.1 -> 4.16.0
+Date: Sun, 01 Nov 2026 12:56:27 +0000
+Message-ID: <581740.patch.95ad71869811@nixpkgs.nixlore.dev>
+In-Reply-To: <581740@nixpkgs.nixlore.dev>
+References: <581740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581740/commits/95ad718698111a9efdc6c8da5e2a9c14c95e779c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/agronholm/anyio/blob/4.16.0/docs/versionhistory.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581740
-base-commit: 7976810e45213102e4bd9d8e72efc460f9d266e3
+ pkgs/development/python-modules/anyio/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index c7b180dfa819..19e4054cbaed 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -3,7 +3,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+ 
+   # build-system
+   setuptools-scm,
+@@ -32,23 +31,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "4.15.1";
++  version = "4.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "agronholm";
+     repo = "anyio";
+     tag = version;
+-    hash = "sha256-cuTOVLyqLfp4LMuBd1BnFgey2gu3wehDk7VAb7yoqng=";
++    hash = "sha256-55tOEitGe9Fl76LR4RdP/1ixWI/HsQ1LxB6pY16uZvg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/agronholm/anyio/commit/818e4ac441fa27e9fac893496fc5a4fbe0a58689.patch";
+-      hash = "sha256-BKREdk6kUQHxX8ab1dijdvNwBHNcCHK25cqal7lDbqA=";
+-    })
+-  ];
+-
+   build-system = [ setuptools-scm ];
+ 
+   dependencies = [
+@@ -75,9 +67,6 @@ buildPythonPackage rec {
+ 
+   pytestFlags = [
+     "-Wignore::trio.TrioDeprecationWarning"
+-    # DeprecationWarning for asyncio.iscoroutinefunction is propagated from uvloop used internally
+-    # https://github.com/agronholm/anyio/commit/e7bb0bd496b1ae0d1a81b86de72312d52e8135ed
+-    "-Wignore::DeprecationWarning"
+   ];
+ 
+   disabledTestMarks = [
