@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtModule: always add pkg-config to nativeBuildInputs
-Date: Sun, 01 Nov 2026 15:04:38 +0000
-Message-ID: <581736.c6559700276@nixpkgs.nixlore.dev>
-In-Reply-To: <581736@nixpkgs.nixlore.dev>
-References: <581736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_6: 3.6.15 -> 3.6.16
+Date: Sun, 01 Nov 2026 15:06:30 +0000
+Message-ID: <581750.merged.1793545590@nixpkgs.nixlore.dev>
+In-Reply-To: <581750@nixpkgs.nixlore.dev>
+References: <581750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581736#issuecomment-6559700276
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why draft? Same question for https://github.com/NixOS/nixpkgs/pull/581735
+Merged into master as 5ca6ce805e0354ca2e4495e52b4ee12915a70ee0.
