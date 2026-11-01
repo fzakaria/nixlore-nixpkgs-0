@@ -1,21 +1,48 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm_1_12: init at 1.12.0
-Date: Sun, 01 Nov 2026 11:46:30 +0000
-Message-ID: <581676.c6557500025@nixpkgs.nixlore.dev>
-In-Reply-To: <581676@nixpkgs.nixlore.dev>
-References: <581676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode-desktop: fix signature on darwin
+Date: Sun, 01 Nov 2026 13:04:36 +0000
+Message-ID: <581680.c6558329315@nixpkgs.nixlore.dev>
+In-Reply-To: <581680@nixpkgs.nixlore.dev>
+References: <581680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581676#issuecomment-6557500025
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680#issuecomment-6558329315
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed the fixed patch here: https://github.com/oddlama/nixpkgs/tree/update/kanidm_1_12
+## `nixpkgs-review` result for [#581680](https://github.com/NixOS/nixpkgs/pull/581680)
 
-> I would like to understand what these patches are solving that can't be solved via migrations. Also whether it wouldn't be possible to at least move closer towards migrations.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-all the patches do is enable provisioning of oauth2 secret values and the idm_admin password. all other things are done via the supported kanidm API and are not related to these patches at all. Kandim always wants to be the source of truth for the secrets while declarative nix configs want to do the same so that's where the conflict comes from i guess. It's probably a good idea to look at migrations for kanidm provision instead of using the API, but they cannot solve the issue with the secrets.
+Command: `nixpkgs-review pr 581680`
+Commit: [`da66853f696eeebee79fccbe703ea007ad5da253`](https://github.com/NixOS/nixpkgs/commit/da66853f696eeebee79fccbe703ea007ad5da253) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da66853f696eeebee79fccbe703ea007ad5da253..pull/581680/head))
+Merge: [`cd35e2f047cdf1a09bd00fd343dcc25feda20908`](https://github.com/NixOS/nixpkgs/commit/cd35e2f047cdf1a09bd00fd343dcc25feda20908)
 
-Theoretically if kandim would support hashes for basic secrets (like authelia) we could get rid of the patches. Would be great if we could get that upstream, but I'm not sure if that will ever be realized at this time.
+Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/41306165244
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
