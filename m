@@ -1,26 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Tue, 20 Oct 2026 23:15:38 +0000
-Message-ID: <432111.r5592987244@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 18:53:28 +0000
+Message-ID: <432111.r5729724947@nixpkgs.nixlore.dev>
 In-Reply-To: <432111@nixpkgs.nixlore.dev>
 References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-5592987244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-5729724947
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+I have given this some thought, and given this is now `false` by default, I would say this is quite uncontroversial now.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Home manager provides a similar module, also defaulting to disabled: https://github.com/nix-community/home-manager/blob/095fef2f265c3c0da4fe315efba8f8a04495ab34/modules/misc/xdg/default.nix#L161-L181
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I don't see why NixOS itself couldn't offer the same thing here, so I will approve this.
+
+However, given the past discussion of this PR, I want to hear from @cafkafk and/or @SuperSandro2000 before considering merging.
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
