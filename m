@@ -1,27 +1,60 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atto: init at 1.22-unstable-2026-10-29
-Date: Sun, 01 Nov 2026 18:07:35 +0000
-Message-ID: <580825.rc4436765792@nixpkgs.nixlore.dev>
-In-Reply-To: <580825.rc4430739098@nixpkgs.nixlore.dev>
-References: <580825@nixpkgs.nixlore.dev> <580825.rc4430739098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytensor: 3.3.4 -> 3.3.5
+Date: Sun, 01 Nov 2026 20:02:52 +0000
+Message-ID: <580906.c6563158142@nixpkgs.nixlore.dev>
+In-Reply-To: <580906@nixpkgs.nixlore.dev>
+References: <580906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580825#discussion_r4436765792
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580906#issuecomment-6563158142
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atto/package.nix b/pkgs/by-name/at/atto/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    hash = "sha256-x/d4TRzkcysh6DL8LgoRAIF+c6A/uGsWW1sm5o0Tmp0=";
-> +  };
-> +
-> +  sourceRoot = "${finalAttrs.src.name}/usr.bin/atto";
-> +
-> +  outputs = [
-> +    "out"
-> +    "man"
+## `nixpkgs-review` result
 
-Oops
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580906`
+Commit: `ce209efa3e3546e1f799c988421ac02dc01b5b9f`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- python314Packages.better-optimize
+- python313Packages.better-optimize
+- python314Packages.pytensor
+- python313Packages.pytensor
+- python314Packages.pymc
+- python313Packages.pymc
+- python313Packages.bambi
+- python313Packages.nutpie
+
+---
+### `aarch64-linux`
+
+  ✅ 8 packages built:
+
+- python313Packages.better-optimize
+- python314Packages.better-optimize
+- python314Packages.pytensor
+- python313Packages.pytensor
+- python314Packages.pymc
+- python313Packages.pymc
+- python313Packages.bambi
+- python313Packages.nutpie
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python313Packages.better-optimize
+- python314Packages.better-optimize
+- python313Packages.pytensor
+- python314Packages.pytensor
+- python313Packages.pymc
+- python314Packages.pymc
