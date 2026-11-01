@@ -1,36 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysprof: fix loongarch64-linux build
-Date: Sun, 01 Nov 2026 14:21:33 +0000
-Message-ID: <581777.patch.8a3c1ab04b28@nixpkgs.nixlore.dev>
-In-Reply-To: <581777@nixpkgs.nixlore.dev>
-References: <581777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] thrift: 0.24.0 -> 0.25.0
+Date: Sun, 01 Nov 2026 14:21:40 +0000
+Message-ID: <581778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581777/commits/8a3c1ab04b28ed8af1229e812248b0b9a107e7d0
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/sysprof/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #572901.
 
-diff --git a/pkgs/by-name/sy/sysprof/package.nix b/pkgs/by-name/sy/sysprof/package.nix
-index 6570d84ff486..5b168ef9c324 100644
---- a/pkgs/by-name/sy/sysprof/package.nix
-+++ b/pkgs/by-name/sy/sysprof/package.nix
-@@ -70,6 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dsystemdunitdir=lib/systemd/system"
-     # In a separate libsysprof-capture package
-     "-Dinstall-static=false"
-+  ]
-+  # FAILED: [code=1] src/libsysprof/tests/test-flatpak-info
-+  # ld.bfd: src/libsysprof/tests/test-flatpak-info.p/test-flatpak-info.c.o: R_LARCH_ALIGN with offset 2 not aligned to instruction boundary
-+  # ld.bfd: BFD (GNU Binutils) 2.46 assertion fail /build/binutils-with-gold-2.46/bfd/elfnn-loongarch.c:4355
-+  # ld.bfd: src/libsysprof/tests/test-flatpak-info.p/test-flatpak-info.c.o: relocation R_LARCH_CALL36 right shift 2 error 0xffffffffffffeecb
-+  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
-+    (lib.mesonBool "tests" false)
-   ];
- 
-   passthru = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581778
+base-commit: fcfe55f739dc4ddc77bb300d5580f02112211331
