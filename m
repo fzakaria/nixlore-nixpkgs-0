@@ -1,85 +1,41 @@
-From: "Sebastian Kowalak" <contact+nix@skowalak.de>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paisa: node 22 -> node 24
-Date: Sun, 01 Nov 2026 20:08:56 +0000
-Message-ID: <581906.patch.03eb0782af72@nixpkgs.nixlore.dev>
-In-Reply-To: <581906@nixpkgs.nixlore.dev>
-References: <581906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 2.5.5 -> 2.5.6
+Date: Sun, 01 Nov 2026 20:09:08 +0000
+Message-ID: <581904.c6563230632@nixpkgs.nixlore.dev>
+In-Reply-To: <581904@nixpkgs.nixlore.dev>
+References: <581904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581906/commits/03eb0782af72fb062448ee9cdbb5e3da5ffc4054
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581904#issuecomment-6563230632
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switches NodeJS 22 for NodeJS 24 (upcoming EOL) which also matches what
-upstream pins. Also removes extra deps that are not needed (not building
-native canvas bindings) anymore.
----
- pkgs/by-name/pa/paisa/package.nix | 39 ++++---------------------------
- 1 file changed, 4 insertions(+), 35 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paisa/package.nix b/pkgs/by-name/pa/paisa/package.nix
-index 632350ef19c2..04ec7bfc3fd4 100644
---- a/pkgs/by-name/pa/paisa/package.nix
-+++ b/pkgs/by-name/pa/paisa/package.nix
-@@ -3,23 +3,13 @@
-   buildGoModule,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
-+  nodejs_24,
-   versionCheckHook,
--  node-gyp,
--  python3,
--  pkg-config,
--  cairo,
--  giflib,
--  libjpeg,
--  libpng,
--  librsvg,
--  pango,
--  pixman,
-   nixosTests,
- }:
- 
- let
--  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_22; };
-+  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_24; };
- in
- buildGoModule (finalAttrs: {
-   pname = "paisa";
-@@ -41,31 +31,10 @@ buildGoModule (finalAttrs: {
- 
-     npmDepsHash = "sha256-QkYtUk/JhL+KC8/9uSd/oGjsjdmwZl47W2oZh3oRGGA=";
- 
--    # canvas fails to build with Node 22 (upstream nan/V8 incompatibility).
--    # It is only used client-side via pdf-js, so the native binding is never
--    # loaded. Other install scripts in this tree are no-ops or re-run during
--    # `vite build`. See Automattic/node-canvas#2448.
-+    # canvas fails to build with GCC 16 on Node 24. Paisa uses PDF.js in the
-+    # browser, the optional native canvas binding is not needed.
-     npmFlags = [ "--ignore-scripts" ];
- 
--    buildInputs = [
--      # needed for building node-canvas from source which is a dependency of
--      # pdfjs
--      # https://github.com/Automattic/node-canvas/blob/master/Readme.md#compiling
--      cairo
--      giflib
--      libjpeg
--      libpng
--      librsvg
--      pango
--      pixman
--    ];
--
--    nativeBuildInputs = [
--      (python3.withPackages (ps: with ps; [ distutils ]))
--      pkg-config
--      node-gyp
--    ];
--
-     postBuild = ''
-       mkdir -p $out/web/
-       cp -r web/static $out/web/
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 581904`
+Commit: [`69906ad1f1342b2abda4e1656953b403beabb391`](https://github.com/NixOS/nixpkgs/commit/69906ad1f1342b2abda4e1656953b403beabb391) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69906ad1f1342b2abda4e1656953b403beabb391..pull/581904/head))
+Merge: [`99e91871c0a667b950d6e69ce73b9c40eed03070`](https://github.com/NixOS/nixpkgs/commit/99e91871c0a667b950d6e69ce73b9c40eed03070)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/41344745906/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sparrow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sparrow
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
