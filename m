@@ -1,61 +1,123 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cacert: Split blocklist option into `caCertificateBlocklistFailOnNonMatching` and `caCertificateBlocklistIgnoreNonMatching`
-Date: Sun, 01 Nov 2026 22:49:20 +0000
-Message-ID: <581985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] DO NOT MERGE WITHOUT UPDATE: cacert: add `blocklistIgnoreNonMatching`, `blocklistFailOnNonMatching`
+Date: Sun, 01 Nov 2026 22:49:21 +0000
+Message-ID: <581985.patch.d1561e56d6e4@nixpkgs.nixlore.dev>
+In-Reply-To: <581985@nixpkgs.nixlore.dev>
+References: <581985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581985/commits/d1561e56d6e46036cb3d74e8cfb11b940504773a
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #249080.
+DO NOT MERGE WITHOUT UPDATE
+  because this commit should be combined with
+  the one that updates do the version that has `buildcatrust` PR
+  https://github.com/nix-community/buildcatrust/pull/19 in it,
+  because the CLI flags change and `--blocklist` is an ambiguous
+  Python `argparse` prefix with that version;
+  then remove this note.
 
-Removes the security-update-breaking naming footgun explained in https://github.com/NixOS/nixpkgs/issues/249080#issuecomment-6563179501.
+Names in `blocklistIgnoreNonMatching` that match no certificate in the
+NSS store only produce a build-time warning instead of failing the build.
 
-The two options can be combined at will, e.g. if for some reason you really like the build/update-breaking behaviour of `caCertificateBlocklistFailOnNonMatching`, e.g. because you want to distrust a CA that Mozilla won't remove from the list, and want to be protect against that one being renamed at Mozilla, you can use `caCertificateBlocklistFailOnNonMatching` for that _in addition_ with normal CA-security mitigations via `caCertificateBlocklistIgnoreNonMatching` that are sensible for most users.
+`blocklistFailOnNonMatching` has the strict behaviour of `blacklist`,
+which is kept as a legacy name for it.
 
-## TODO
+Uses buildcatrust's new `--blocklist_ignoring_nonmatching_input`.
+Also pass `--blocklist_input` by its full name, because the abbreviation
+`--blocklist` is ambiguous since that buildcatrust version.
 
-* [ ] This needs to be merged first:
-  * https://github.com/nix-community/buildcatrust/pull/19
-* [ ] Then the commit in here (`DO NOT MERGE WITHOUT UPDATE: cacert: add `blocklistIgnoreNonMatching`, `blocklistFailOnNonMatching`) needs to be amended, to include the update of `buildcatrust` in nixpkgs that has the new flags.
+See https://github.com/NixOS/nixpkgs/issues/249080
 
-If the merge is done, anybody feel free to hijack this PR to put the new version in please, as i have time this weekend but probably not so much after.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-By: Claude Opus 5.5, human review
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581985
-base-commit: b865e2d83f00c08f640064ab67ca17b20f0fc653
+ pkgs/by-name/ca/cacert/package.nix | 52 ++++++++++++++++++++++++++++--
+ 1 file changed, 50 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index 0c5f16b2ab7a..2313ca856b3c 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -4,6 +4,13 @@
+   writeText,
+   fetchurl,
+   buildcatrust,
++  # CA names (or `buildcatrust` keys) to distrust.
++  # The build fails if one of them matches no certificate in the store.
++  blocklistFailOnNonMatching ? [ ],
++  # Like `blocklistFailOnNonMatching`, but names that match no certificate in the store
++  # (e.g. because upstream removed it) only produce a build-time warning.
++  blocklistIgnoreNonMatching ? [ ],
++  # Legacy name; behaves like `blocklistFailOnNonMatching`.
+   blacklist ? [ ],
+   extraCertificateFiles ? [ ],
+   extraCertificateStrings ? [ ],
+@@ -15,7 +22,12 @@
+ }:
+ 
+ let
+-  blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
++  blocklistFailOnNonMatchingFile = writeText "cacert-blocklist.txt" (
++    lib.concatStringsSep "\n" (blacklist ++ blocklistFailOnNonMatching)
++  );
++  blocklistIgnoreNonMatchingFile = writeText "cacert-blocklist-ignore-nonmatching.txt" (
++    lib.concatStringsSep "\n" blocklistIgnoreNonMatching
++  );
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+@@ -79,7 +91,8 @@ stdenv.mkDerivation {
+       --ca_bundle_input "${extraCertificatesBundle}" ${
+         lib.escapeShellArgs (map (arg: "${arg}") extraCertificateFiles)
+       } \
+-      --blocklist "${blocklist}" \
++      --blocklist_input "${blocklistFailOnNonMatchingFile}" \
++      --blocklist_ignoring_nonmatching_input "${blocklistIgnoreNonMatchingFile}" \
+       --ca_bundle_output ca-bundle.crt \
+       --ca_standard_bundle_output ca-no-trust-rules-bundle.crt \
+       --ca_unpacked_output unbundled \
+@@ -180,6 +193,41 @@ stdenv.mkDerivation {
+               touch "$out"
+             '';
+ 
++        # Test that `blocklistIgnoreNonMatching` distrusts the existing CAs and ignores nonexistent ones.
++        blocklist-ignore-nonmatching =
++          let
++            caName = "CFCA EV ROOT";
++            caFingerprint = "5C:C3:D7:8E:4E:1D:5E:45:54:7A:04:E6:87:3E:64:F9:0C:F9:53:6D:1C:CC:2E:F8:00:F3:55:C4:C5:FD:70:FD";
++          in
++          runCommand "verify-the-cacert-filter-ignore-nonmatching-output"
++            {
++              cacert = cacert.unbundled;
++              cacertWithExcludes =
++                (cacert.override {
++                  blocklistIgnoreNonMatching = [
++                    caName
++                    "This CA does not exist in the NSS store"
++                  ];
++                }).unbundled;
++
++              nativeBuildInputs = [ openssl ];
++            }
++            ''
++              ${isTrusted}
++
++              isTrusted "$cacert" "${caName}" "${caFingerprint}" || ({
++                echo "CA fingerprint ${caFingerprint} (${caName}) is missing from the CA bundle. Consider picking a different CA for the blacklist test." >&2
++                exit 1
++              })
++
++              isTrusted "$cacertWithExcludes" "${caName}" "${caFingerprint}" && ({
++                echo "CA fingerprint ${caFingerprint} (${caName}) is present in the cacertWithExcludes bundle." >&2
++                exit 1
++              })
++
++              touch "$out"
++            '';
++
+         # Test that we can add additional certificates to the store, and have them be trusted.
+         extra-certificates =
+           let
