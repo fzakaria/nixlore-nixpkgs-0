@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-benchmark: 5.3.0 -> 5.3.1
-Date: Sun, 01 Nov 2026 23:28:19 +0000
-Message-ID: <581998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-benchmark: 5.3.0 -> 5.3.1
+Date: Sun, 01 Nov 2026 23:28:20 +0000
+Message-ID: <581998.patch.678b674ac965@nixpkgs.nixlore.dev>
+In-Reply-To: <581998@nixpkgs.nixlore.dev>
+References: <581998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581998/commits/678b674ac965e952fd65c2c0c19245d1e4ac21a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ionelmc/pytest-benchmark/compare/v5.3.0...v5.3.1
 
 Changelog: https://github.com/ionelmc/pytest-benchmark/blob/v5.3.1/CHANGELOG.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581998
-base-commit: b865e2d83f00c08f640064ab67ca17b20f0fc653
+ pkgs/development/python-modules/pytest-benchmark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index 5bb2386b3dfa..f9a78280342c 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytest-benchmark";
+-  version = "5.3.0";
++  version = "5.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ionelmc";
+     repo = "pytest-benchmark";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-f3v+jAPMz4Cc+Al3pwqb887QzhGI5k5W80C4Vnk4qt4=";
++    hash = "sha256-PPrkvqfW0YOPgxJhiUDIQLw04oNX0kl4JoXakBO6Pok=";
+   };
+ 
+   build-system = [ setuptools ];
