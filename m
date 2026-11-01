@@ -1,38 +1,23 @@
-From: "MrAbhi19" <214151262+MrAbhi19@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netgen-vlsi: 1.5.325 -> 1.5.326
-Date: Sun, 01 Nov 2026 13:08:36 +0000
-Message-ID: <581749.patch.38bd44ce919f@nixpkgs.nixlore.dev>
-In-Reply-To: <581749@nixpkgs.nixlore.dev>
-References: <581749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: Fix and regenerate transitive broken packages
+Date: Sun, 01 Nov 2026 13:10:43 +0000
+Message-ID: <581743.rc4435762316@nixpkgs.nixlore.dev>
+In-Reply-To: <581743.patch.50e61f5c07b1@nixpkgs.nixlore.dev>
+References: <581743@nixpkgs.nixlore.dev> <581743.patch.50e61f5c07b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581749/commits/38bd44ce919fe12ac6bf720f95686e07d9c40e39
-X-GitHub-Login: MrAbhi19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581743#discussion_r4435762316
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netgen-vlsi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -446834,7 +446877,7 @@ self: {
+>        description = "Lua, an embeddable scripting language";
+>        license = lib.meta.getLicenseFromSpdxId "MIT";
+>      }
+> -  ) { inherit (pkgs) lua5_4; };
+> +  ) { lua = null; };
 
-diff --git a/pkgs/by-name/ne/netgen-vlsi/package.nix b/pkgs/by-name/ne/netgen-vlsi/package.nix
-index 1953693df98d..60cb4af95e4d 100644
---- a/pkgs/by-name/ne/netgen-vlsi/package.nix
-+++ b/pkgs/by-name/ne/netgen-vlsi/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "netgen";
--  version = "1.5.325";
-+  version = "1.5.326";
- 
-   src = fetchFromGitHub {
-     owner = "RTimothyEdwards";
-     repo = "netgen";
-     tag = finalAttrs.version;
--    hash = "sha256-kIf9ctMaP2GZQob5dRTbynKU4/cRBJ+wK0wf5nAepGM=";
-+    hash = "sha256-c+0iOylUJLIGudoEQH7JqsjY2tHJEPrKagsD3wZEu9c=";
-   };
- 
-   strictDeps = true;
+I think the lua related changes here cause the rebuilds, I'd leave them out of this PR.
