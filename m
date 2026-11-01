@@ -1,23 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] various: fix builds and unbreak on darwin
-Date: Sun, 01 Nov 2026 20:44:40 +0000
-Message-ID: <581583.c6563638544@nixpkgs.nixlore.dev>
-In-Reply-To: <581583@nixpkgs.nixlore.dev>
-References: <581583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-10-15 -> 0-unstable-2026-10-24
+Date: Sun, 01 Nov 2026 20:49:41 +0000
+Message-ID: <581556.c6563695283@nixpkgs.nixlore.dev>
+In-Reply-To: <581556@nixpkgs.nixlore.dev>
+References: <581556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#issuecomment-6563638544
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581556#issuecomment-6563695283
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of these packages were originally marked as broken because they had been failing to build for years, or never built correctly in the first place. If some of them are finally working again, that's great! However, we need to be careful not to revert the broken ones.
+## :white_check_mark: `nixpkgs-review` result
 
-To be honest, this PR really needs to be split into smaller chunks so it can be properly reviewed. I would love to test these thoroughly to verify that they actually function at runtime, not just build. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-I've personally marked hundreds of long-failing packages as broken, and while some might be working now due to tooling or dependency changes, others might just be flaky. Also, for the ones where tests are being disabled, we need to guarantee they actually work, which is something I'd like to check.
+Command: `nixpkgs-review pr 581556`
+Commit: [`d6d0410a7df298fc151e5f2bb9595ad1308e726c`](https://github.com/NixOS/nixpkgs/commit/d6d0410a7df298fc151e5f2bb9595ad1308e726c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6d0410a7df298fc151e5f2bb9595ad1308e726c..pull/581556/head))
+Merge: [`20e2f38025c569aefffb31aac26d512799a2c82b`](https://github.com/NixOS/nixpkgs/commit/20e2f38025c569aefffb31aac26d512799a2c82b)
 
-Batches of about 10 packages per PR would be a much more manageable amount. If you decide to keep this as one massive bulk PR, it is going to be extremely difficult to find a committer with the bandwidth to review and merge it.
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/41343273725/attempts/1
 
-I've looked through each package manually two times now, and every single commit was force-pushed again...
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.swanstation
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.swanstation
+- retroarch-free
+- retroarch-full
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
