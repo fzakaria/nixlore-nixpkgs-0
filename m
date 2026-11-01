@@ -1,12 +1,10 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astro-language-server: unpin node
-Date: Sun, 01 Nov 2026 16:46:35 +0000
-Message-ID: <581825.patch.f6b6724af07c@nixpkgs.nixlore.dev>
-In-Reply-To: <581825@nixpkgs.nixlore.dev>
-References: <581825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: use node 24
+Date: Sun, 01 Nov 2026 16:47:24 +0000
+Message-ID: <581826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581825/commits/f6b6724af07c5e6f8c7bd83c08d28d53de44f9cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581826
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +12,42 @@ Content-Transfer-Encoding: 8bit
 
 Node 22 will be removed soon as it will go end-of-life during release 26.11.
 
-The issue mentioned in the comment seems to have been fixed.
----
- pkgs/by-name/as/astro-language-server/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Upstream uses v24 in the current release.
 
-diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
-index 3420a5bd6ef2..5999b63bb708 100644
---- a/pkgs/by-name/as/astro-language-server/package.nix
-+++ b/pkgs/by-name/as/astro-language-server/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   pnpm_11,
--  nodejs-slim_22,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nodejs,
-@@ -11,9 +10,7 @@
-   fetchpatch2,
- }:
- let
--  # pnpm 11's bundled Node.js 24 has a libuv/kqueue bug on macOS, workaround copied from openclaw package
--  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
--
-+  pnpm = pnpm_11;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "astro-language-server";
+Tracking: #581880
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581826
+base-commit: 1df26385a88f10829ac24f6ea00e8fa123d3b90e
