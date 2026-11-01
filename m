@@ -1,17 +1,15 @@
-From: "baptiste0928" <baptiste0928@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.4.2 -> 1.4.4
-Date: Sun, 01 Nov 2026 12:45:55 +0000
-Message-ID: <577354.c6558126488@nixpkgs.nixlore.dev>
-In-Reply-To: <577354@nixpkgs.nixlore.dev>
-References: <577354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer-overriden-nixos: 1.5.4 -> 1.5.5
+Date: Sun, 01 Nov 2026 21:25:23 +0000
+Message-ID: <577512.c6564104145@nixpkgs.nixlore.dev>
+In-Reply-To: <577512@nixpkgs.nixlore.dev>
+References: <577512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577354#issuecomment-6558126488
-X-GitHub-Login: baptiste0928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577512#issuecomment-6564104145
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I tried using `nixpkgs-review-gha` to get the right hashes for all the dependent packages, but it didn't complete because the GHA runners ran out of memory. I didn't have time to try anything else.
-
-Since this really affects only rebuilds and most packages are still available from the binary cache, I agree it's okay to merge now and update the hashes later (probably the next time each package gets an update). Especially given this contains a security update.
+@yzhou216 Thank you for helping out. If you are interested in this update, please help review PR #581933.
