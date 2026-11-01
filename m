@@ -1,36 +1,29 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] jsign: unbreak on darwin
+Subject: [PATCH 4/9] evebox: unbreak on darwin
 Date: Sun, 01 Nov 2026 21:41:37 +0000
-Message-ID: <581956.patch.29cf888de499@nixpkgs.nixlore.dev>
-In-Reply-To: <581956@nixpkgs.nixlore.dev>
-References: <581956@nixpkgs.nixlore.dev>
+Message-ID: <581957.patch.189d662b418f@nixpkgs.nixlore.dev>
+In-Reply-To: <581957@nixpkgs.nixlore.dev>
+References: <581957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956/commits/29cf888de499f747694c1c23a7cf91aec7c492f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957/commits/189d662b418fae1bbe030bd19f055d868f352ef9
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/jsign/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/ev/evebox/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/js/jsign/package.nix b/pkgs/by-name/js/jsign/package.nix
-index fa3dffe7303d..49c2a3cbf0fa 100644
---- a/pkgs/by-name/js/jsign/package.nix
-+++ b/pkgs/by-name/js/jsign/package.nix
-@@ -1,5 +1,4 @@
- {
--  stdenv,
-   lib,
-   fetchFromGitHub,
-   fetchpatch2,
-@@ -61,7 +60,5 @@ maven.buildMavenPackage rec {
-       johnazoidberg
-     ];
-     mainProgram = "jsign";
--    # Build doesn't work, upstream says running the .jar is supported on darwin though
+diff --git a/pkgs/by-name/ev/evebox/package.nix b/pkgs/by-name/ev/evebox/package.nix
+index d666bc9398d7..298763fafdb6 100644
+--- a/pkgs/by-name/ev/evebox/package.nix
++++ b/pkgs/by-name/ev/evebox/package.nix
+@@ -24,6 +24,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://github.com/jasonish/evebox/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ felbinger ];
 -    broken = stdenv.hostPlatform.isDarwin;
    };
- }
+ })
