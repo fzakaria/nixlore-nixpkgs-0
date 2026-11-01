@@ -1,47 +1,42 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] cargo-binstall: 1.26.0 -> 1.26.2
-Date: Sun, 01 Nov 2026 20:10:47 +0000
-Message-ID: <581907.patch.ac77e723d278@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] cargo-binstall: use rustPackages_1_98.rustPlatform
+Date: Sun, 01 Nov 2026 20:10:48 +0000
+Message-ID: <581907.patch.385db042ac3a@nixpkgs.nixlore.dev>
 In-Reply-To: <581907@nixpkgs.nixlore.dev>
 References: <581907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907/commits/ac77e723d2783675b53ddf253f668db2966e3139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907/commits/385db042ac3a2123d3c42149106ddb2d1c7cb0d7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.26.0...v1.26.2
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.26.2
+Needs rustc>=1.96.1; might as well use the latest.
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit 8e103c103a2ff5d7011a1073392b18b77ed1b5b4)
+Not-cherry-picked-because: the default is fine on unstable
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-binstall/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index af7818175f57..ed39bdac7723 100644
+index ed39bdac7723..d94fb544f0cd 100644
 --- a/pkgs/by-name/ca/cargo-binstall/package.nix
 +++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -11,16 +11,16 @@
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  rustPlatform,
++  rustPackages_1_98,
+   fetchFromGitHub,
+   pkg-config,
+   bzip2,
+@@ -9,7 +9,7 @@
+   versionCheckHook,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
+-rustPlatform.buildRustPackage (finalAttrs: {
++rustPackages_1_98.rustPlatform.buildRustPackage (finalAttrs: {
    pname = "cargo-binstall";
--  version = "1.26.0";
-+  version = "1.26.2";
+   version = "1.26.2";
  
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FEz9SEPtAT24EZdWzJNWvSTsAK/rv6ozMH2CLHwGqrI=";
-+    hash = "sha256-nHDs3HoHKDzxKNH11X7wqUgD+8z9DWcjQYEShzzVuaw=";
-   };
- 
--  cargoHash = "sha256-rwS29DWB9Ygyq93rLaZQb0Sml4t+B20W3VQjhHve+J8=";
-+  cargoHash = "sha256-xJkrMHjbyv/nnmQv2Amru0FZGBdKtQaRvMxsw6oeb1k=";
- 
-   nativeBuildInputs = [
-     pkg-config
