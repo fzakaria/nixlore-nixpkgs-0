@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cxx: rename from pycxx
-Date: Sat, 31 Oct 2026 23:08:19 +0000
-Message-ID: <581449.c6550381371@nixpkgs.nixlore.dev>
-In-Reply-To: <581449@nixpkgs.nixlore.dev>
-References: <581449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.18.0 -> 0.19.0
+Date: Sun, 01 Nov 2026 00:40:04 +0000
+Message-ID: <581456.c6551288534@nixpkgs.nixlore.dev>
+In-Reply-To: <581456@nixpkgs.nixlore.dev>
+References: <581456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581449#issuecomment-6550381371
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581456#issuecomment-6551288534
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would have prefered commit being renamed from
-
-I agree.
+@NixOS/nixpkgs-merge-bot merge
