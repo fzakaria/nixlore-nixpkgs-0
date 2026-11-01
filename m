@@ -1,37 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tskit: 1.0.3 -> 1.0.4
-Date: Sun, 01 Nov 2026 17:53:18 +0000
-Message-ID: <581855.patch.b3606831b121@nixpkgs.nixlore.dev>
-In-Reply-To: <581855@nixpkgs.nixlore.dev>
-References: <581855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: add libstdc++ runtime dependency
+Date: Sun, 01 Nov 2026 17:54:32 +0000
+Message-ID: <581856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581855/commits/b3606831b121f3b2da15d7b2263a20235e0479d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581856
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tskit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Resolves #573990
 
-diff --git a/pkgs/development/python-modules/tskit/default.nix b/pkgs/development/python-modules/tskit/default.nix
-index 94e2b8705c59..a7482cfd93c6 100644
---- a/pkgs/development/python-modules/tskit/default.nix
-+++ b/pkgs/development/python-modules/tskit/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "tskit";
--  version = "1.0.3";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ijBbO89BRWiL4Xli9uoqwgqmXbRA7QwCtJ+bSjwAg2s=";
-+    hash = "sha256-d1iYUMwfaeqQR5StRo/KpRkL4J2HMCKSBleAFt0V6oQ=";
-   };
- 
-   postPatch = ''
+Bun's prebuilt Linux binary does not declare a dependency on `libstdc++.so.6`, which prevents loading native Node-API addons that depend on the C++ runtime.
+
+Add `libstdc++.so.6` to the binary's ELF dependencies before running autoPatchelfHook. This allows autoPatchelfHook to resolve the library and configure the appropriate runtime path.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581856
+base-commit: 2fa979f31fc99f727e6e00523bf5eac8bc375b75
