@@ -1,40 +1,49 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxicloud: 0.8.3 -> 0.10.0, use system aws-lc and zstd
-Date: Sun, 01 Nov 2026 20:16:51 +0000
-Message-ID: <581893.c6563322216@nixpkgs.nixlore.dev>
-In-Reply-To: <581893@nixpkgs.nixlore.dev>
-References: <581893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] neatvnc: 1.0.0 -> 1.0.4, wayvnc: 0.10.0 -> 0.10.2
+Date: Sun, 01 Nov 2026 20:18:24 +0000
+Message-ID: <581909.c6563339729@nixpkgs.nixlore.dev>
+In-Reply-To: <581909@nixpkgs.nixlore.dev>
+References: <581909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581893#issuecomment-6563322216
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581909#issuecomment-6563339729
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#581893](https://github.com/NixOS/nixpkgs/pull/581893)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
 
-Command: `nixpkgs-review pr 581893`
-Commit: [`c984ae63a1b77f9da311a8a0eb91132261126e37`](https://github.com/NixOS/nixpkgs/commit/c984ae63a1b77f9da311a8a0eb91132261126e37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c984ae63a1b77f9da311a8a0eb91132261126e37..pull/581893/head))
-Merge: [`d3cdc7855b6f9fd9a007f4defb849dcbc1fa80d0`](https://github.com/NixOS/nixpkgs/commit/d3cdc7855b6f9fd9a007f4defb849dcbc1fa80d0)
+Command: `nixpkgs-review pr 581909`
+Commit: [`981ef066faa081d439cc83b969f5ebccc4bc88c6`](https://github.com/NixOS/nixpkgs/commit/981ef066faa081d439cc83b969f5ebccc4bc88c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/981ef066faa081d439cc83b969f5ebccc4bc88c6..pull/581909/head))
+Merge: [`7b91e001913274224bb7f395f95b3a1a592ceecb`](https://github.com/NixOS/nixpkgs/commit/7b91e001913274224bb7f395f95b3a1a592ceecb)
 
-Logs: https://github.com/flashonfire/nixpkgs-review-gha/actions/runs/41341738290/attempts/1
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/41345532620/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 6 packages built:
 
-  :white_check_mark: 1 package built:
-
-- oxicloud
+- neatvnc
+- wayvnc
+- weston
+- xwayland-run
+- reframe
+- x11docker
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 6 packages built:
 
-  :white_check_mark: 1 package built:
-
-- oxicloud
+- neatvnc
+- wayvnc
+- reframe
+- weston
+- xwayland-run
+- x11docker
 
 ---
 ### `x86_64-darwin`
