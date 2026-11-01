@@ -1,49 +1,60 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsflash: 5.2.5 -> 6.0.1
-Date: Sun, 01 Nov 2026 17:28:11 +0000
-Message-ID: <581848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsflash: 5.2.5 -> 6.0.1
+Date: Sun, 01 Nov 2026 17:28:12 +0000
+Message-ID: <581848.patch.b55a7e729270@nixpkgs.nixlore.dev>
+In-Reply-To: <581848@nixpkgs.nixlore.dev>
+References: <581848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581848/commits/b55a7e7292706f2ce682f8760f49528b59594488
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/news-flash/news_flash_gtk/-/raw/v.6.0.1/data/io.gitlab.news_flash.NewsFlash.appdata.xml.in.in#:~:text=%3Crelease%20version=%226.0.0%22,%3C/release%3E
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581848
-base-commit: cb38c881df7a119f6d84b87e137a327d84cbb11a
+ pkgs/by-name/ne/newsflash/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
+index 6b8f0460e2db..083e5e66f0f3 100644
+--- a/pkgs/by-name/ne/newsflash/package.nix
++++ b/pkgs/by-name/ne/newsflash/package.nix
+@@ -18,7 +18,6 @@
+   gtksourceview5,
+   libadwaita,
+   libglycin,
+-  libxml2,
+   openssl,
+   sqlite,
+   webkitgtk_6_0,
+@@ -29,18 +28,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "newsflash";
+-  version = "5.2.5";
++  version = "6.0.1";
+ 
+   src = fetchFromGitLab {
+     owner = "news-flash";
+     repo = "news_flash_gtk";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-oii3/VIV0zivHz/ZscVtJVvPm4SSlzpR+o6t0cS8JO8=";
++    hash = "sha256-M7zPuJyIfjykYlVLmgCildjWmN2T8k4RMNzVQ7oit1g=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-hR0rfOOLTVt8FuTG0RT80iO8Tt4UwMZwk/VYsBAoLBw=";
++    hash = "sha256-y6lp3gXapHxWJK41P61jULHxe/MtoYGk2db2tBKM8sw=";
+   };
+ 
+   postPatch = ''
+@@ -77,7 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+     gtksourceview5
+     libadwaita
+     libglycin
+-    libxml2
+     openssl
+     sqlite
+     webkitgtk_6_0
