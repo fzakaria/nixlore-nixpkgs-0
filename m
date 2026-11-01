@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-etherscan-api: rename to etherscan-python
-Date: Sat, 31 Oct 2026 23:59:52 +0000
-Message-ID: <581590.c6550872016@nixpkgs.nixlore.dev>
-In-Reply-To: <581590@nixpkgs.nixlore.dev>
-References: <581590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.clx-sdk-xms: pin 1.0.0 release
+Date: Sun, 01 Nov 2026 00:02:45 +0000
+Message-ID: <581596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581590#issuecomment-6550872016
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581596
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Pin the 1.0.0 release commit so source metadata matches the package version. Also restore the standard Python package updater.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+ZHF: #584347
 
-Command: `nixpkgs-review pr 581590`
-Commit: [`fcf62f00039ac1907aff9ec877cdb8b0d54444d0`](https://github.com/NixOS/nixpkgs/commit/fcf62f00039ac1907aff9ec877cdb8b0d54444d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcf62f00039ac1907aff9ec877cdb8b0d54444d0..pull/581590/head))
-Merge: [`169089cec3b6f057b398d2d015d1f91a41209daa`](https://github.com/NixOS/nixpkgs/commit/169089cec3b6f057b398d2d015d1f91a41209daa)
+## Things done
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/41254655468/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- python313Packages.python-etherscan-api
-- python314Packages.python-etherscan-api
-:white_check_mark: 2 packages built:
-
-- python314Packages.etherscan-python
-- python313Packages.etherscan-python
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- python313Packages.python-etherscan-api
-- python314Packages.python-etherscan-api
-:white_check_mark: 2 packages built:
-
-- python314Packages.etherscan-python
-- python313Packages.etherscan-python
+GitHub: https://github.com/NixOS/nixpkgs/pull/581596
+base-commit: 459a5101a8597250b0bb68480548469e5c586002
