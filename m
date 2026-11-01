@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacious-plugins: 4.6.1 -> 4.6.2
-Date: Sun, 01 Nov 2026 20:35:47 +0000
-Message-ID: <581922.patch.965729f354ab@nixpkgs.nixlore.dev>
-In-Reply-To: <581922@nixpkgs.nixlore.dev>
-References: <581922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] omnidiff: init at 0.3.0
+Date: Sun, 01 Nov 2026 20:35:55 +0000
+Message-ID: <581923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581922/commits/965729f354abb6e312b23670ecf567f562e75e47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audacious-plugins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[OmniDiff](https://github.com/ivankovic/omnidiff) is a diff tool capable of handling formats other than text.
 
-diff --git a/pkgs/by-name/au/audacious-plugins/package.nix b/pkgs/by-name/au/audacious-plugins/package.nix
-index 9921fecc28ce..4e73a8212c53 100644
---- a/pkgs/by-name/au/audacious-plugins/package.nix
-+++ b/pkgs/by-name/au/audacious-plugins/package.nix
-@@ -46,13 +46,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "audacious-plugins";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "audacious-media-player";
-     repo = "audacious-plugins";
-     rev = "${pname}-${version}";
--    hash = "sha256-Gglg7ncrdlMdy8b16+CXxVeQinWrPaz0EoBebY6A8pk=";
-+    hash = "sha256-t1LcgugzV7ko8xZBM6x1ZdX+p5rwZulwDx0KY2CIdXw=";
-   };
- 
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581923
+base-commit: 4b41218d8f8f9441d397104d282d1fb96d4d0d61
