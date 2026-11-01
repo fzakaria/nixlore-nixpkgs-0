@@ -1,17 +1,31 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.1.5 -> 0.1.6
-Date: Sun, 01 Nov 2026 01:43:10 +0000
-Message-ID: <581559.r5725917556@nixpkgs.nixlore.dev>
-In-Reply-To: <581559@nixpkgs.nixlore.dev>
-References: <581559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 7.3.2 -> 7.3.3
+Date: Sun, 01 Nov 2026 02:01:42 +0000
+Message-ID: <581569.c6552087087@nixpkgs.nixlore.dev>
+In-Reply-To: <581569@nixpkgs.nixlore.dev>
+References: <581569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581559#pullrequestreview-5725917556
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581569#issuecomment-6552087087
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 0x4bs3nt <0x4bs3nt@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581569`
+Commit: `a981400f7af4b57a0b23e9ec9bac40f129832a03`
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- _64gram
+- ayugram-desktop
+- kotatogram-desktop
+- materialgram
+- telegram-desktop
