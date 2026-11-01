@@ -1,27 +1,53 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: add macOS bundle
-Date: Sun, 01 Nov 2026 23:06:42 +0000
-Message-ID: <581977.c6565254568@nixpkgs.nixlore.dev>
-In-Reply-To: <581977@nixpkgs.nixlore.dev>
-References: <581977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] linux: fix unknown type name `__u128` on aarch64
+Date: Sun, 01 Nov 2026 23:08:46 +0000
+Message-ID: <581990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581977#issuecomment-6565254568
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581990
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Linux 7.3 started using `__u128` in its arm64 `sigcontext.h` UAPI header (https://github.com/torvalds/linux/commit/d4bf9e08d412289ae7c9072378bed238c0274c55), which is pulled in by glibc's `signal.h`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`tools/` in the kernel source vendors its own `include/linux/types.h`, but that defines `__u128` only since Linux 7.3, causing kernel builds for Linux <7.3, e.g. 6.18, to fail.
 
-Command: `nixpkgs-review pr 581977`
-Commit: `584bd4c772f490f9e586d66386b496b32e13a53e`
+Hydra: https://hydra.nixos.org/build/351646338
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `linux_{6_1,6_6,6_12,6_18,7_2}`
+  - [x] aarch64-linux — `linux_{6_1,6_6,6_18,7_2}` (forgot about 6.12, but patch applies and should build)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- photocraft
+GitHub: https://github.com/NixOS/nixpkgs/pull/581990
+base-commit: 98f569ca50f8c517ec9926f42fca43130ed22f46
