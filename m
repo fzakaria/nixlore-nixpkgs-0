@@ -1,47 +1,35 @@
-From: "georgkrause" <georgkrause@users.noreply.github.com>
+From: "Francisco Sanabria" <fsanabria@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tine-outliner: init at 0.9.2
-Date: Sun, 01 Nov 2026 15:19:46 +0000
-Message-ID: <581800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add fcosanabria
+Date: Sun, 01 Nov 2026 15:19:47 +0000
+Message-ID: <581800.patch.46f58867db1d@nixpkgs.nixlore.dev>
+In-Reply-To: <581800@nixpkgs.nixlore.dev>
+References: <581800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581800/commits/46f58867db1de3238bb37aabdfa49383024e2dc0
 X-GitHub-Login: georgkrause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581800
-base-commit: 21734b677e01a83a0ed02f142af193186f74f1d5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..01f99d649759 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9439,6 +9439,12 @@
+     githubId = 62179193;
+     name = "Francesco Carmelo Capria";
+   };
++  fcosanabria = {
++    email = "fsanabria@mm.st";
++    github = "fcosanabria";
++    githubId = 37163970;
++    name = "Francisco Sanabria";
++  };
+   fd = {
+     email = "simon.menke@gmail.com";
+     github = "fd";
