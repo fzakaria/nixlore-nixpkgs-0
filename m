@@ -1,15 +1,15 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonshine: 0.16.0 -> 0.16.1
-Date: Sat, 31 Oct 2026 11:37:44 +0000
-Message-ID: <563172.c6542867788@nixpkgs.nixlore.dev>
-In-Reply-To: <563172@nixpkgs.nixlore.dev>
-References: <563172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/goeland: init
+Date: Sun, 01 Nov 2026 14:48:45 +0000
+Message-ID: <563136.merged.1793544525@nixpkgs.nixlore.dev>
+In-Reply-To: <563136@nixpkgs.nixlore.dev>
+References: <563136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563172#issuecomment-6542867788
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563136
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's an upstream issue - latest git does not have these problems.
+Merged into master as 4ad8328889c9fbb15277c129bd87cd98f850d728.
