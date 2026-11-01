@@ -1,19 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule.goModules: enable strictDeps, __structuredAttrs
-Date: Sat, 31 Oct 2026 06:04:42 +0000
-Message-ID: <555294.r5721568024@nixpkgs.nixlore.dev>
-In-Reply-To: <555294@nixpkgs.nixlore.dev>
-References: <555294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jenkins: Apply more hardening settings
+Date: Sun, 01 Nov 2026 17:47:00 +0000
+Message-ID: <555238.c6561589859@nixpkgs.nixlore.dev>
+In-Reply-To: <555238@nixpkgs.nixlore.dev>
+References: <555238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555294#pullrequestreview-5721568024
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555238#issuecomment-6561589859
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! The tests seem reasonably comprehensive. I also tried building the deps of various other popular packages and had no issues.
-
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+@felixsinger are you still working on this? There hasn't been any progress for a few months so I wanted to check if this is still an active work in progress or if we should close the PR.
