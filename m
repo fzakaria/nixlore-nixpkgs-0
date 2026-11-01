@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wechat: refactor and switch to deb source; support wayland
-Date: Sun, 01 Nov 2026 10:37:36 +0000
-Message-ID: <560225.merged.1793529456@nixpkgs.nixlore.dev>
-In-Reply-To: <560225@nixpkgs.nixlore.dev>
-References: <560225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.colormath: 3.0.0-unstable-2021-04-17 -> 3.0.0
+Date: Sun, 01 Nov 2026 21:16:52 +0000
+Message-ID: <560153.r5730313613@nixpkgs.nixlore.dev>
+In-Reply-To: <560153@nixpkgs.nixlore.dev>
+References: <560153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560225
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560153#pullrequestreview-5730313613
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa516de7612c4ac37f8544571f62246d20db8ba.
+Approved.
+
+Reviewed-by: JonathanReeve <JonathanReeve@users.noreply.github.com>
