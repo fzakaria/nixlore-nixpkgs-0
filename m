@@ -1,31 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams/libretro: add iedame
+Subject: [PATCH 0/1] [Backport release-26.05] linux_7_2: 7.2.14 -> 7.2.15
 Date: Sun, 01 Nov 2026 21:38:27 +0000
-Message-ID: <581952.patch.99d9fae38847@nixpkgs.nixlore.dev>
-In-Reply-To: <581952@nixpkgs.nixlore.dev>
-References: <581952@nixpkgs.nixlore.dev>
+Message-ID: <581953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581952/commits/99d9fae38847570763fe811a46c8c22454375fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581953
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc7bcf55474cd3bf029b636f098ed2b77a2102bb)
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #581940.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 781afa57f317..4a7021e4dcb9 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -430,6 +430,7 @@ with lib.maintainers;
-   libretro = {
-     members = [
-       aanderse
-+      iedame
-       igorcafe
-       thiagokokada
-     ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581953
+base-commit: cfb2c0bab96614c4f1c4cd247ac4a0c316536a9c
