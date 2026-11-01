@@ -1,34 +1,57 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_7_2: 7.2.14 -> 7.2.15
-Date: Sun, 01 Nov 2026 21:38:28 +0000
-Message-ID: <581953.patch.78aa04b1f0ad@nixpkgs.nixlore.dev>
-In-Reply-To: <581953@nixpkgs.nixlore.dev>
-References: <581953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headlines: 0.7.2 -> 0.8.0
+Date: Sun, 01 Nov 2026 21:40:27 +0000
+Message-ID: <581954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581953/commits/78aa04b1f0ad94eb82f2021fc7e3c7699911980b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581954
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c26f6eab2a6d3a7b5884bd787dc806b95cd03349)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream changed its dependencies in this release:
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5c59d61acb7f..9d82a7d994f0 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": true
-     },
-     "7.2": {
--        "version": "7.2.14",
--        "hash": "sha256:0zb4jym2dwk0z35bc17q43vbnjkm1l7ayyvv7w5y33asz4g8f6xv",
-+        "version": "7.2.15",
-+        "hash": "sha256:1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh",
-         "lts": false
-     },
-     "7.3": {
+- Add webkitgtk_6_0 and libsoup_3, which are now required. YouTube videos now play through a WebKit view.
+- Add glib for glib-compile-resources, and glib-networking so that libsoup has a TLS backend at runtime. Without it the app shows a blank page with "TLS support is not available".
+- Remove youtube-dl and ffmpeg from the wrapper PATH, as the source no longer calls them. youtube-dl is also marked insecure, which prevented the package from evaluating.
+- Remove the unused libmicrohttpd, curl, boost, websocketpp and gtkmm4. gtkmm is now only included on Windows.
+- Set DIST_BUILD, as upstream's build instructions do. Without it, a failed ASSERT raises SIGINT.
+
+Disclosure: this pull request summary was drafted with assistance from Claude Code (Claude Opus 5.5). All changes were reviewed and tested by me, and the commit carries an Assisted-by: trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581954
+base-commit: 8f3c0d18e29db046ed045e063fd2c55ce8f5160b
