@@ -1,143 +1,393 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] mautrix-telegram: 26.09 -> 26.11
-Date: Sun, 01 Nov 2026 14:10:08 +0000
-Message-ID: <581772.patch.9879a8e3ba4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos/mautrix: test telegram, signal and whatsapp bridges
+Date: Sun, 01 Nov 2026 14:10:09 +0000
+Message-ID: <581772.patch.d932734766b8@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/9879a8e3ba4c6c05b798124434bf343eebc256b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/d932734766b8d8ddc6b7f646663ea9e252e3d80c
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101141008.3hV_FB89yw1jix3Jhi9drjrShhPHbSTqYEJySPrn6cA@z>
+Message-ID: <20261101141009.AzTi0olgr5woXA1Jy8ezp7IILGcKT4dYIWsUu5fT-XU@z>
 
-Assisted-by: OpenCode (GPT-6.2 Sol)
+Assisted-by: opencode (GPT-6.1 Sol)
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- doc/release-notes/rl-2705.section.md           |  5 +++--
- .../manual/release-notes/rl-2705.section.md    |  3 ++-
- .../services/matrix/mautrix/telegram.md        | 12 +++++++++---
- .../services/matrix/mautrix/telegram.nix       | 18 +++++++++++++++---
- pkgs/by-name/ma/mautrix-telegram/package.nix   |  8 ++++----
- 5 files changed, 33 insertions(+), 13 deletions(-)
+ nixos/tests/all-tests.nix                    |   3 +
+ nixos/tests/matrix/mautrix.nix               | 262 +++++++++++++++++++
+ pkgs/by-name/ma/mautrix-signal/package.nix   |   3 +
+ pkgs/by-name/ma/mautrix-telegram/package.nix |   3 +
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix |  11 +-
+ 5 files changed, 279 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/matrix/mautrix.nix
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 565c1f67dd49..a643f4ca4701 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -24,9 +24,10 @@
- 
- - `rauthy` has been updated from 0.37 to 0.38, which contains breaking changes. See the [upstream changelog](https://github.com/sebadob/rauthy/releases/tag/v0.38.0) for more details.
- 
--- `mautrix-telegram` 26.09 replaces the Python bridge (0.15.3) with the Go rewrite.
-+- `mautrix-telegram` 26.11 replaces the Python bridge (0.15.3) with the Go rewrite.
-   To keep an existing bridge, stop the Python bridge and back up its database, configuration, and appservice registration.
--  Run 26.09 against the existing database to migrate it. Check the migrated configuration and verify the bridge works.
-+  Run an intermediate Go release ([26.09](https://github.com/mautrix/telegram/releases/tag/v0.2609.0), for example) against the existing database to migrate it. Check the migrated configuration and verify the bridge works before upgrading to 26.11.
-+  Do not point 26.11 directly at the Python database: [upstream removed the migration in 26.10](https://github.com/mautrix/telegram/releases/tag/v0.2610.0).
-   Migrating the bridge database does not delete messages from Telegram or from existing Matrix rooms. For a Telegram group that is not a supergroup, only one bridged user keeps the original portal room; other users get new rooms that do not inherit the original room history.
-   Starting with an empty bridge database instead loses the links between existing Matrix rooms and Telegram chats.
-   The old relaybot is not migrated. See the [upstream migration notes](https://github.com/mautrix/telegram/releases/tag/v0.2604.0) for relay setup and changes to group portals and management rooms.
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 093a45442139..d6e47c03e6e7 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -64,7 +64,8 @@
-   (`/var/lib/mautrix-meta-<name>`); relative paths are deprecated.
- 
- - **Before upgrading the Python Mautrix-Telegram bridge**, migrate its database
--  with the packaged Go bridge (26.09). Update the settings to the Go schema
-+  with an intermediate Go release. The packaged Go bridge (26.11) cannot
-+  migrate the Python database directly. Update the settings to the Go schema
-   and archive the old `config.json` only after verifying the migration. See
-   [Migrate from the Python bridge](#module-services-mautrix-telegram-migrate).
- 
-diff --git a/nixos/modules/services/matrix/mautrix/telegram.md b/nixos/modules/services/matrix/mautrix/telegram.md
-index 332b51b213dc..fa13211687bc 100644
---- a/nixos/modules/services/matrix/mautrix/telegram.md
-+++ b/nixos/modules/services/matrix/mautrix/telegram.md
-@@ -25,11 +25,17 @@ and `settings.homeserver.domain` if the defaults do not match your homeserver.
- ## Migrate from the Python bridge {#module-services-mautrix-telegram-migrate}
- 
- Stop the Python bridge and back up its database, configuration, and appservice
--registration. Run the packaged Go bridge (26.09) against the existing
--database to migrate it. Port the settings to NixOS: use `settings.network` for MTProto
-+registration. Run an intermediate Go release, such as
-+[26.09](https://github.com/mautrix/telegram/releases/tag/v0.2609.0), against the
-+existing database. Verify the migration before starting the packaged bridge:
-+Go releases starting with 26.10 cannot migrate the Python database.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index af6ef0de25b8..35b7620f9414 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1130,6 +1130,9 @@ in
+   mautrix-discord = runTest ./matrix/mautrix-discord.nix;
+   mautrix-meta-postgres = runTest ./matrix/mautrix-meta-postgres.nix;
+   mautrix-meta-sqlite = runTest ./matrix/mautrix-meta-sqlite.nix;
++  mautrix-signal = runTest (import ./matrix/mautrix.nix { bridgeType = "signal"; });
++  mautrix-telegram = runTest (import ./matrix/mautrix.nix { bridgeType = "telegram"; });
++  mautrix-whatsapp = runTest (import ./matrix/mautrix.nix { bridgeType = "whatsapp"; });
+   mealie = runTest ./mealie.nix;
+   mediamtx = runTest ./mediamtx.nix;
+   mediatomb = runTest ./mediatomb.nix;
+diff --git a/nixos/tests/matrix/mautrix.nix b/nixos/tests/matrix/mautrix.nix
+new file mode 100644
+index 000000000000..5bd49a6d2594
+--- /dev/null
++++ b/nixos/tests/matrix/mautrix.nix
+@@ -0,0 +1,262 @@
++# The external networks require real accounts. Exercise the Matrix side of each
++# bridge without logging in to Telegram, Signal, or WhatsApp.
++{ bridgeType }:
++{ lib, pkgs, ... }:
++let
++  unit = "mautrix-${bridgeType}";
++  dataDir = "/var/lib/${unit}";
++  rotationEnv = "/run/${unit}-tokens.env";
++  encryption = {
++    allow = false;
++    default = false;
++    require = false;
++  };
++in
++{
++  name = unit;
++  meta.maintainers = pkgs.${unit}.meta.maintainers;
 +
-+Port the migrated settings to NixOS: use `settings.network` for MTProto
- credentials and `settings.database` for the database connection. Preserve the
- original encryption pickle key if encryption was enabled. Archive the old
--`config.json` outside the bridge's data directory after verifying the migration.
-+`config.json` outside the bridge's data directory after verifying the migration;
-+the module refuses to start the Go bridge while that file remains. Moving the
-+file alone does not migrate the database.
- 
- Existing Telegram and Matrix messages are not erased by migration. In a
- multi-user bridge, only one user keeps the original portal for a Telegram group
-diff --git a/nixos/modules/services/matrix/mautrix/telegram.nix b/nixos/modules/services/matrix/mautrix/telegram.nix
-index 17314d682be2..e09ba19a286a 100644
---- a/nixos/modules/services/matrix/mautrix/telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix/telegram.nix
-@@ -23,9 +23,9 @@ in
-             && !(builtins.isString (cfg.settings.appservice.database or null));
-           message = ''
-             services.mautrix-telegram.settings still contains Python bridge options
--            (telegram, bridge.relaybot, or a string appservice.database). Back up
--            the database and configure the Go bridge using network and
--            database.{type,uri}.
-+            (telegram, bridge.relaybot, or a string appservice.database). Migrate the
-+            database with mautrix-telegram 26.04–26.09 before starting 26.11 and
-+            configure the Go bridge using network and database.{type,uri}.
-           '';
-         }
-       ];
-@@ -87,4 +87,16 @@ in
-     })
-   ];
- 
-+  # The old NixOS module generated this file for SQLite and PostgreSQL alike.
-+  # Do not open the database to determine whether the operator migrated it.
-+  systemd.services.mautrix-telegram = lib.mkIf cfg.enable {
-+    serviceConfig.ExecCondition = [
-+      (pkgs.writeShellScript "mautrix-telegram-check-migration" ''
-+        if [ -e config.json ]; then
-+          echo "Found legacy $PWD/config.json. Back up the bridge and migrate the Python database using mautrix-telegram 26.04–26.09. After verifying the migration, archive config.json outside the data directory and start the service again." >&2
-+          exit 1
-+        fi
-+      '')
++  nodes.machine = {
++    services.matrix-synapse = {
++      enable = true;
++      settings = {
++        server_name = "homeserver";
++        database.name = "sqlite3";
++        enable_registration = true;
++        # Test-only: no registration verification is needed in the isolated VM.
++        enable_registration_without_verification = true;
++        listeners = [
++          {
++            bind_addresses = [
++              "127.0.0.1"
++              "::1"
++            ];
++            port = 8008;
++            type = "http";
++            tls = false;
++            resources = [ { names = [ "client" ]; } ];
++          }
++        ];
++      };
++    };
++
++    services.${unit} = {
++      enable = true;
++      environmentFiles = [
++        (pkgs.writeText "mautrix-test-first.env" ''
++          BOT_DISPLAYNAME="First bridge bot"
++        '')
++        (pkgs.writeText "mautrix-test-secrets.env" ''
++          BOT_DISPLAYNAME="Test bridge bot"
++          MAUTRIX_BRIDGE_LOGIN_SHARED_SECRET=as_token:fallback
++          MAUTRIX_${lib.toUpper bridgeType}_BRIDGE_LOGIN_SHARED_SECRET=as_token:double-puppet-test-secret
++          TELEGRAM_API_ID=123456
++          TELEGRAM_API_HASH=0123456789abcdef0123456789abcdef
++          TGCFG_APPSERVICE__PORT=29317
++        '')
++      ]
++      ++ lib.optional (bridgeType == "whatsapp") rotationEnv;
++      settings = {
++        inherit encryption;
++        appservice.as_token = lib.mkIf (bridgeType == "whatsapp") "$AS_TOKEN";
++        appservice.hs_token = lib.mkIf (bridgeType == "whatsapp") "$HS_TOKEN";
++        env_config_prefix = lib.mkIf (bridgeType == "telegram") "TGCFG_";
++        # A successful ping to 29317 requires the upstream env override.
++        appservice.port = lib.mkIf (bridgeType == "telegram") 29316;
++        appservice.address = lib.mkIf (bridgeType == "telegram") "http://127.0.0.1:29317";
++        network = lib.optionalAttrs (bridgeType == "telegram") {
++          api_id = "json::$TELEGRAM_API_ID";
++          api_hash = "$TELEGRAM_API_HASH";
++        };
++        appservice.bot.displayname = "$BOT_DISPLAYNAME";
++        bridge = {
++          command_prefix = "!test";
++          permissions."@alice:homeserver" = "user";
++        };
++      };
++    };
++
++    systemd.tmpfiles.rules =
++      lib.optionals (bridgeType == "signal") [
++        "d ${dataDir} 0750 ${unit} ${unit} -"
++        ''f ${dataDir}/signal-registration.yaml 0600 ${unit} ${unit} - {"as_token":"legacy-as-token","hs_token":"legacy-hs-token","sender_localpart":"legacy_sender"}''
++      ]
++      ++ lib.optional (bridgeType == "whatsapp") (
++        "C ${rotationEnv} 0600 root root - "
++        + pkgs.writeText "initial-bridge-tokens" ''
++          AS_TOKEN=
++          HS_TOKEN=
++        ''
++      );
++
++    environment.systemPackages = [
++      pkgs.curl
++      pkgs.jq
++      pkgs.yq
 +    ];
 +  };
- }
++
++  testScript =
++    { nodes, ... }:
++    let
++      appservicePort =
++        if bridgeType == "telegram" then
++          "29317"
++        else
++          toString nodes.machine.services.${unit}.settings.appservice.port;
++      registrationFile = nodes.machine.services.${unit}.registrationFile;
++    in
++    ''
++      import json
++      import shlex
++      from urllib.parse import quote
++
++      def api_command(method, path, data=None, token=None):
++          args = ["curl", "--fail", "--silent", "--show-error", "-X", method]
++          if token:
++              args += ["-H", f"Authorization: Bearer {token}"]
++          if data is not None:
++              args += ["-H", "Content-Type: application/json", "--data", json.dumps(data)]
++          args += ["http://127.0.0.1:8008/_matrix/client/" + path]
++          return shlex.join(args)
++
++      def api(method, path, data=None, token=None):
++          return json.loads(machine.succeed(api_command(method, path, data, token)))
++
++      def config_value(expression):
++          return machine.succeed(f"yq -r {shlex.quote(expression)} ${dataDir}/config.yaml").strip()
++
++      def ping_bridge():
++          machine.wait_until_succeeds(api_command(
++              "POST", "v1/appservice/${bridgeType}/ping?user_id=" + quote(bot_id, safe=""),
++              {}, as_token,
++          ))
++
++      start_all()
++      bot_id = "@${bridgeType}bot:homeserver"
++
++      with subtest("cold boot registers the bridge before Synapse starts"):
++          machine.wait_for_unit("matrix-synapse.service")
++          machine.wait_for_unit("${unit}-registration.service")
++          machine.wait_for_unit("${unit}.service")
++          machine.wait_for_open_port(${appservicePort})
++          listeners = machine.succeed("ss -H -ltn 'sport = :${appservicePort}'").splitlines()
++          assert [line.split()[3] for line in listeners] == ["127.0.0.1:${appservicePort}"]
++          as_token = config_value(".appservice.as_token")
++          hs_token = config_value(".appservice.hs_token")
++          assert as_token and hs_token
++          ping_bridge()
++
++      with subtest("tokens, environment files, and registration permissions"):
++          registration = json.loads(machine.succeed("yq . ${registrationFile}"))
++          assert registration["as_token"] == as_token
++          assert registration["hs_token"] == hs_token
++          if "${bridgeType}" == "signal":
++              assert (as_token, hs_token) == ("legacy-as-token", "legacy-hs-token")
++              assert registration["sender_localpart"] == "legacy_sender"
++          assert registration["rate_limited"] is False
++          assert config_value(".homeserver.domain") == "homeserver"
++          assert config_value(".homeserver.address") == "http://127.0.0.1:8008"
++          assert config_value(".appservice.bot.displayname") == "Test bridge bot"
++          assert json.loads(config_value(".bridge.permissions")) == {"@alice:homeserver": "user"}
++          assert config_value(".double_puppet.secrets[\"homeserver\"]") == "as_token:double-puppet-test-secret"
++          pid = machine.succeed("systemctl show -p MainPID --value ${unit}.service").strip()
++          env_entries = f"tr '\\0' '\\n' </proc/{pid}/environ"
++          if "${bridgeType}" == "telegram":
++              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT=29317$'")
++          else:
++              machine.fail(env_entries + " | grep -q '^BOT_DISPLAYNAME='")
++              machine.fail(env_entries + " | grep -q '^MAUTRIX_.*BRIDGE_LOGIN_SHARED_SECRET='")
++          assert machine.succeed("stat -c %a ${dataDir}/config.yaml").strip() == "600"
++          assert machine.succeed("stat -c %a ${registrationFile}").strip() == "640"
++          machine.succeed("su matrix-synapse -s /bin/sh -c 'test -r ${registrationFile}'")
++          machine.fail("su matrix-synapse -s /bin/sh -c 'test -r ${dataDir}/config.yaml'")
++          machine.fail("su matrix-synapse -s /bin/sh -c 'test -r ${dirOf registrationFile}/config.yaml'")
++          machine.fail("su ${unit} -s /bin/sh -c 'test -w ${registrationFile}'")
++          machine.fail("su ${unit} -s /bin/sh -c 'test -w ${dirOf registrationFile}'")
++          # Old installations can have a group-readable database. Check access
++          # to the actual SQLite file without relying on migration to chmod it.
++          machine.succeed("chmod 0640 ${dataDir}/${unit}.db")
++          machine.fail("su matrix-synapse -s /bin/sh -c 'test -r ${dataDir}/${unit}.db'")
++
++      with subtest("the bridge bot answers Matrix messages without an external account"):
++          token = api("POST", "v3/register", {
++              "username": "alice", "password": "test-password",
++              "auth": {"type": "m.login.dummy"},
++          })["access_token"]
++          room = api("POST", "v3/createRoom", {
++              "is_direct": True, "invite": [bot_id],
++              "preset": "trusted_private_chat",
++          }, token)["room_id"]
++          room_path = "v3/rooms/" + quote(room, safe="")
++          api("PUT", room_path + "/send/m.room.message/help", {
++              "msgtype": "m.text", "body": "!test help",
++          }, token)
++          messages = api_command("GET", room_path + "/messages?dir=b&limit=20", token=token)
++          machine.wait_until_succeeds(
++              messages + " | jq -e " + shlex.quote(
++                  'any(.chunk[]; .sender == "' + bot_id + '" and .type == "m.room.message")'
++              )
++          )
++
++      with subtest("regenerating registration and restarting preserves tokens"):
++          machine.succeed("systemctl restart ${unit}-registration.service")
++          machine.succeed("systemctl restart ${unit}.service")
++          machine.wait_for_unit("${unit}.service")
++          assert config_value(".appservice.as_token") == as_token
++          assert config_value(".appservice.hs_token") == hs_token
++          registration = json.loads(machine.succeed("yq . ${registrationFile}"))
++          assert registration["as_token"] == as_token
++          assert registration["hs_token"] == hs_token
++          ping_bridge()
++    ''
++    + lib.optionalString (bridgeType == "whatsapp") ''
++
++      with subtest("failed preparation leaves the last published registration and config intact"):
++          machine.succeed("systemctl stop ${unit}.service")
++          checksum = "sha256sum ${registrationFile} ${dirOf registrationFile}/config.yaml"
++          previous = machine.succeed(checksum)
++          # An incomplete update: the required HS_TOKEN is absent.
++          machine.succeed("echo AS_TOKEN=new-test-as-token > ${rotationEnv}")
++          machine.fail("systemctl restart ${unit}-registration.service")
++          assert machine.succeed(checksum) == previous
++          assert not machine.succeed("find ${dirOf registrationFile} -name '.stage.*' -print").strip()
++          machine.succeed("systemctl is-active matrix-synapse.service")
++
++      with subtest("rotating both tokens reloads the bridge and Synapse"):
++          old_as, old_hs = as_token, hs_token
++          as_token, hs_token = "new-test-as-token", "new-test-hs-token"
++          machine.succeed(f"printf '%s\\n' AS_TOKEN={as_token} HS_TOKEN={hs_token} > ${rotationEnv}")
++          machine.succeed("systemctl restart ${unit}-registration.service")
++          machine.succeed("systemctl restart matrix-synapse.service")
++          machine.succeed("systemctl start ${unit}.service")
++          ping_bridge()
++          assert config_value(".appservice.as_token") == as_token
++          assert config_value(".appservice.hs_token") == hs_token
++
++          def ping_status(url, token):
++              cmd = shlex.join(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}",
++                                "-H", f"Authorization: Bearer {token}", "-H", "Content-Type: application/json",
++                                "--data", "{}", url])
++              return machine.succeed(cmd).strip()
++
++          synapse_ping = "http://127.0.0.1:8008/_matrix/client/v1/appservice/${bridgeType}/ping?user_id=" + quote(bot_id, safe="")
++          bridge_ping = "http://127.0.0.1:${appservicePort}/_matrix/app/v1/ping"
++          assert ping_status(synapse_ping, old_as) in ("401", "403")
++          assert ping_status(bridge_ping, hs_token) == "200"
++          assert ping_status(bridge_ping, old_hs) in ("401", "403")
++    ''
++    + lib.optionalString (bridgeType == "telegram") ''
++
++      with subtest("a legacy NixOS installation is stopped before opening the database"):
++          machine.succeed("systemctl stop ${unit}.service")
++          before = machine.succeed("sha256sum ${dataDir}/${unit}.db")
++          machine.succeed("install -m0600 -o ${unit} /dev/null ${dataDir}/config.json")
++          machine.succeed("systemctl start ${unit}.service")
++          assert machine.succeed("systemctl show -p Result --value ${unit}.service").strip() == "exec-condition"
++          assert machine.succeed("sha256sum ${dataDir}/${unit}.db") == before
++          # A migrated DB with the old config archived starts normally.
++          machine.succeed("mv ${dataDir}/config.json /root/ && systemctl start ${unit}.service")
++          ping_bridge()
++    '';
++}
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index c7620fa88159..effc442adf30 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -7,6 +7,7 @@
+   libsignal-ffi,
+   zlib,
+   versionCheckHook,
++  nixosTests,
+   # This option enables the use of an experimental pure-Go implementation of
+   # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
+   # is not recommended by the mautrix developers, but they are interested in
+@@ -68,6 +69,7 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   doInstallCheck = true;
++  passthru.tests.mautrix-signal = nixosTests.mautrix-signal;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+@@ -75,6 +77,7 @@ buildGoModule (finalAttrs: {
+     description = "Matrix-Signal puppeting bridge";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
++      eymeric
+       pentane
+       ma27
+       SchweGELBin
 diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-index 24584a181713..f3191a8fbd79 100644
+index f3191a8fbd79..e8ee4f9627ce 100644
 --- a/pkgs/by-name/ma/mautrix-telegram/package.nix
 +++ b/pkgs/by-name/ma/mautrix-telegram/package.nix
-@@ -10,9 +10,9 @@
+@@ -4,6 +4,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   olm,
++  nixosTests,
+   versionCheckHook,
+   withGoolm ? false,
+ }:
+@@ -46,6 +47,8 @@ buildGoModule (finalAttrs: {
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
- buildGoModule (finalAttrs: {
-   pname = "mautrix-telegram";
--  version = "26.09";
-+  version = "26.11";
-   # Git tags use a different version scheme from the bridge's reported version.
--  tag = "v0.2609.0";
-+  tag = "v0.2611.0";
++  passthru.tests.mautrix-telegram = nixosTests.mautrix-telegram;
++
+   tags = lib.optional withGoolm "goolm";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
-     owner = "mautrix";
-     repo = "telegram";
-     inherit (finalAttrs) tag;
--    hash = "sha256-M8kQap14MRh3tlqOe7JxLkJlsNsJY/COztv0AqvdgF0=";
-+    hash = "sha256-z3jfjQyh47scBjHNThLn5DluSSS4fT21NAibWyD5Iqc=";
+   meta = {
+diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+index 0e8df165bfc7..189cda5d2249 100644
+--- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
++++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   nix-update-script,
++  nixosTests,
+   buildGoModule,
+   fetchFromGitHub,
+   testers,
+@@ -40,9 +41,12 @@ buildGoModule (finalAttrs: {
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      package = mautrix-whatsapp;
+-      version = "v${finalAttrs.version}";
++    tests = {
++      version = testers.testVersion {
++        package = mautrix-whatsapp;
++        version = "v${finalAttrs.version}";
++      };
++      mautrix-whatsapp = nixosTests.mautrix-whatsapp;
+     };
    };
  
--  vendorHash = "sha256-qW/v/QmhQRF2SAMUNXE2mfVGVEp+DU3gESWVRKHqfGM=";
-+  vendorHash = "sha256-byvTXR7gy6b/TIVfJ8bwMC/D9vqn6iwjoxBE1gkBNBc=";
- 
-   ldflags = [
-     "-s"
+@@ -51,6 +55,7 @@ buildGoModule (finalAttrs: {
+     description = "Matrix-WhatsApp puppeting bridge";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
++      eymeric
+       vskilet
+       ma27
+       chvp
