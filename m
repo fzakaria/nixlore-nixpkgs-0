@@ -1,17 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: init at 0.14.8
-Date: Sun, 01 Nov 2026 14:42:39 +0000
-Message-ID: <581776.r5728663227@nixpkgs.nixlore.dev>
-In-Reply-To: <581776@nixpkgs.nixlore.dev>
-References: <581776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 156.0.4314.50 -> 156.0.4314.58
+Date: Sun, 01 Nov 2026 14:42:49 +0000
+Message-ID: <581781.r5728663823@nixpkgs.nixlore.dev>
+In-Reply-To: <581781@nixpkgs.nixlore.dev>
+References: <581781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581776#pullrequestreview-5728663227
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581781#pullrequestreview-5728663823
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
