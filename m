@@ -1,58 +1,58 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwe: 0.19.1 -> 0.29.3
-Date: Sun, 01 Nov 2026 09:41:55 +0000
-Message-ID: <581693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwe: 0.19.1 -> 0.29.3
+Date: Sun, 01 Nov 2026 09:41:56 +0000
+Message-ID: <581693.patch.fe37bad40a57@nixpkgs.nixlore.dev>
+In-Reply-To: <581693@nixpkgs.nixlore.dev>
+References: <581693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581693/commits/fe37bad40a5727bb2d7d7d98a83110d20d88c3e7
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://nixpkgs-update-logs.nixos.org/iwe/2026-10-29.log
-
-Diff: https://github.com/iwe-org/iwe/compare/iwe-v0.19.1...iwe-v0.29.3
-Changelog: https://github.com/iwe-org/iwe/releases/tag/iwe-v0.29.3
-
-- Add `gitMinimal` to `nativeCheckInputs` so the integration test suite can initialize a temporary repository in the sandbox.
-
-Supersedes #556353.
-
-Assisted-by: Crush (gemini-4-argon)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581693
-base-commit: 2039d2e7245ce6b6721a0148550deda01668ef58
+ pkgs/by-name/iw/iwe/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+index 3fb0acccc2ce..6c61a8064de4 100644
+--- a/pkgs/by-name/iw/iwe/package.nix
++++ b/pkgs/by-name/iw/iwe/package.nix
+@@ -3,21 +3,22 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  gitMinimal,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iwe";
+-  version = "0.19.1";
++  version = "0.29.3";
+ 
+   src = fetchFromGitHub {
+     owner = "iwe-org";
+     repo = "iwe";
+     tag = "iwe-v${finalAttrs.version}";
+-    hash = "sha256-rNhOwq9Hk+59MgS2lPL9UfsiJnaMJmDXZKAGZWpJhv4=";
++    hash = "sha256-M0V3oGe2btsA+CKCQFiVPOK/nt589TfHjqgm06Kr9m0=";
+   };
+ 
+-  cargoHash = "sha256-MGtm68g2msoCkceAn4ewp3x9hD8r9TEQAX/h1niQVb8=";
++  cargoHash = "sha256-XVemeR0tyDlzXYtjJzruH73XJnwRlR1AKeq8VD4yaOg=";
+ 
+   cargoBuildFlags = [
+     "--package=iwe"
+@@ -25,6 +26,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--package=iwes"
+   ];
+ 
++  nativeCheckInputs = [ gitMinimal ];
++  __darwinAllowLocalNetworking = true;
++
+   preCheck = ''
+     substituteInPlace crates/iwe/tests/common.rs --replace-fail \
+       'binary_path.push("target");' \
