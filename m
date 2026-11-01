@@ -1,46 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer: 1.5.4 -> 1.5.5
-Date: Sun, 01 Nov 2026 21:09:06 +0000
-Message-ID: <581933.c6563915077@nixpkgs.nixlore.dev>
-In-Reply-To: <581933@nixpkgs.nixlore.dev>
-References: <581933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden-cli: manually prune deps
+Date: Sun, 01 Nov 2026 21:12:45 +0000
+Message-ID: <581914.c6563959322@nixpkgs.nixlore.dev>
+In-Reply-To: <581914@nixpkgs.nixlore.dev>
+References: <581914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581933#issuecomment-6563915077
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581914#issuecomment-6563959322
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Also unpins the nodejs version
+> 
+> Can we do that in a separate commit?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Done
 
-Command: `nixpkgs-review pr 581933 --tests`
-Commit: `19dcbde3c6a9c757a0e30afe419451fa4c3b31df`
-
----
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- apptainer-overriden-nixos.tests.image-hello-cowsay
-- apptainer.tests.image-hello-cowsay
-
-  ✅ 2 packages built:
-
-- apptainer-overriden-nixos
-- apptainer
-
----
-### `aarch64-linux`
-
-  ✅ 2 tests built:
-
-- apptainer.tests.image-hello-cowsay
-- apptainer-overriden-nixos.tests.image-hello-cowsay
-
-  ✅ 2 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
+~~Edit: Please wait to merge, I have a few more size optimizations I want to try before merging this.~~ Saved just over 50mb additionally by deleting sourcemaps.
