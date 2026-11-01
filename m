@@ -1,44 +1,53 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "joostn" <joostn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build x86_64-linux desktop with 32-bit pulseaudio anymore
-Date: Sun, 01 Nov 2026 07:37:19 +0000
-Message-ID: <581666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speedcrunch: 0.12-unstable-2024-12-02 -> 1.1.0
+Date: Sun, 01 Nov 2026 07:40:48 +0000
+Message-ID: <581667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581666
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581667
+X-GitHub-Login: joostn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is such an annoying issue with such an odd edge case I am genuinely not sure what ought to be considered the root cause, nor am I sure that this isn't just something stupid I'm doing. So my apologies for the vague title...
+Changes copied from https://github.com/NixOS/nixpkgs/pull/578008/changes
+And I have updated it to fix the Darwin build. 
+Assisted-by: Claude Opus 5.5, OpenAI gpt-6.1-sol
 
-1. I am rebuilding my desktop from staging because I need https://github.com/NixOS/nixpkgs/pull/577654 for a different machine and I build all my machines off the same nixpkgs
-2. Desktop, an x86_64-linux, has `services.pulseaudio.support32Bit = true;` and `hardware.graphics.enable32Bit = true;` AND `services.pipewire = { enable = true; pulse.enable = true; };` (i don't know how many of these are necessary to reproduce this), and so finally we pull in `pkgs.pkgsi686Linux.pipewire` for `/etc/alsa/conf.d/49-pipewire-modules.conf`.
-3. `pkgsi686Linux.stdenv.buildPlatform` is set to `i686-linux` even if the actual build host is `x86_64-linux`. I can't tell if this is a consequence of https://github.com/NixOS/nixpkgs/issues/212494 or if this is genuinely intended.
-4.
-```
-/nix/store/fwjm7vnfffj70xr0qczdfcc44qnhclqm-nixos-system-clove-26.11pre-git.drv
-└───/nix/store/jygv0iq5ivx1vk67ybnq0fkrwmwfl1n2-etc.drv
-    └───/nix/store/vsmmzngc7811pf9lc9pvlp0938bvnh5m-etc-alsa-conf.d-49-pipewire-modules.conf.drv
-        └───/nix/store/8khfggb1d3y4v6cbv6zgb1d3d36x2lvs-pipewire-1.6.11.drv
-            └───/nix/store/xi54628ylkq1p50f7jx7n2d5g60nfwnd-gstreamer-1.28.8.drv
-                └───/nix/store/fan8ava7lzrgjf8sfh0qmyh2i0xzl7l2-rustc-wrapper-1.99.1.drv
-                    └───/nix/store/gay91w4g4bqvrlyzzx7hgk9p8z9nbgk7-rustc-1.99.1.drv
-                        └───/nix/store/w6mscb7ia5jnv38zajm4jclzscz0dzly-llvm-23.1.3.drv
-```
-5. llvm23 as built by gcc16 reliably takes more than 4G of memory to produce `RISCVInstructionSelector.cpp.o`, which causes the build with a 32 bit compiler executable to fail with `virtual memory exhausted: Cannot allocate memory`.
+Tested on linux and on nix-darwin.
 
-So that's not good.
+## Things done
 
-My obvious preference as the girl constantly beating the "cross should work" drum is to make `pkgsi686Linux` the same as a hypothetical `pkgsCross.i686-linux` with a real cross compiler, or perhaps even just the normal compiler with `-m32` shoved into the flags. I couldn't find any reference for why this wasn't the case, but based on the fact that even at the later-reverted merge commit of https://github.com/NixOS/nixpkgs/pull/303849, which claims to fix https://github.com/NixOS/nixpkgs/issues/212494, the build platform for this package is still marked as i686-linux... I'm getting the feeling this is actually intended.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Which I guess leaves us with the LLVM memory usage issue. This seems to have been reported upstream as https://github.com/llvm/llvm-project/issues/230790, so we could theoretically do something equivalent to the [netbsd workaround for this](https://github.com/NetBSD/pkgsrc-wip/commit/b996097944a8cf8a06a4e74720efc627bbdbd63d) but this is obviously not my preference. It's probably still correct to do this in general if nixpkgs is still supposed to support i686 build machines, but I would still like the other thing if it's not a huge problem.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Not sure where this leaves us, nor who is most appropriate to tag for comment. I'll ping @wolfgangwalther because of your involvement with packageset composability and since you were very helpful when I was mucking with postgresql cross, and @alyssais since you were very helpful when I was mucking with llvm cross. Hopefully we can get to the bottom of this...
-
-Minimal repro: `nix build github:nixos/nixpkgs/master#pkgsi686Linux.llvmPackages_23.llvm`
-
-eta: a different sufficient condition seems to be just building `pkgs.steam`, which wants the multiArch FHSEnv with gbm in it.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/581666
+GitHub: https://github.com/NixOS/nixpkgs/pull/581667
+base-commit: f13c7c828932258cfcf37a78573d18d27d818c33
