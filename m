@@ -1,55 +1,48 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] openroad: fix liberty float parsing on darwin
-Date: Sun, 01 Nov 2026 03:35:37 +0000
-Message-ID: <581637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openroad: fix liberty float parsing on darwin
+Date: Sun, 01 Nov 2026 03:35:38 +0000
+Message-ID: <581637.patch.341f9e046dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <581637@nixpkgs.nixlore.dev>
+References: <581637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581637/commits/341f9e046dd962251aa1723600b9b36519b4660a
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin, openroad 26Q2's OpenSTA can't read numbers from liberty files. The a5921d1 patch we apply makes `stringFloat` fall back to `strtof` where libc++ doesn't advertise `std::from_chars`, and that fallback treats every successful parse as a failure. With `src/sta/examples/example1.v` and `nangate45_typ.lib.gz`, `sta` prints 463,605 "is not a float" warnings and then crashes in `Table::findValueOrder2` on the empty tables. `openroad` crashes the same way.
-
-This adds OpenSTA's two follow-ups, 48febcf and ee5021d (both only `util/StringUtil.cc`), next to a5921d1. With them, `sta` and `openroad` print no warnings and report a slack of 9.83 ns (MET), the same as on Linux. Linux uses `std::from_chars` and is unaffected. Darwin doesn't run the test suite (`doCheck`), so nothing caught this.
-
-master has been on 26Q3 since #551828, and its OpenSTA already has all three commits, so there's nothing to cherry-pick. Two patches are the smallest fix for a stable branch, and librelane depends on openroad here.
-
-AI disclosure: made and tested with Claude Code (Claude Opus 5.5); I reviewed it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
+Not-cherry-picked-because: master has openroad 26Q3, which already includes these OpenSTA fixes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581637
-base-commit: 09611e4033049305ee19f570894cccd5fb020280
+ pkgs/by-name/op/openroad/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/op/openroad/package.nix b/pkgs/by-name/op/openroad/package.nix
+index c93e1076f5ed..f01593858448 100644
+--- a/pkgs/by-name/op/openroad/package.nix
++++ b/pkgs/by-name/op/openroad/package.nix
+@@ -115,6 +115,22 @@ stdenv.mkDerivation (finalAttrs: {
+       stripLen = 1;
+       extraPrefix = "src/sta/";
+     })
++    # Fix that strtof fallback, which rejects every valid float, so no
++    # liberty number parses on darwin.
++    # https://github.com/The-OpenROAD-Project/OpenSTA/commit/48febcf78
++    (fetchpatch {
++      url = "https://github.com/The-OpenROAD-Project/OpenSTA/commit/48febcf78552ffedb97816a556ca2226f4879a48.patch";
++      hash = "sha256-If8imik2+cKPhkmn03cvsfNKyvs3cYn4kkKiyJlvqiA=";
++      stripLen = 1;
++      extraPrefix = "src/sta/";
++    })
++    # https://github.com/The-OpenROAD-Project/OpenSTA/pull/426
++    (fetchpatch {
++      url = "https://github.com/The-OpenROAD-Project/OpenSTA/commit/ee5021dffcc65a9fe22e420ee15655e76362b03a.patch";
++      hash = "sha256-cCjRbD0Ti7NverJebyUojZd5C03GhQgbG+yzIsylU8g=";
++      stripLen = 1;
++      extraPrefix = "src/sta/";
++    })
+     # Replace deprecated sprintf with snprintf in Logger::error.
+     # macOS Apple SDK 14.4+ marks sprintf as deprecated, breaking -Werror builds.
+     # https://github.com/The-OpenROAD-Project/OpenROAD/pull/10127
