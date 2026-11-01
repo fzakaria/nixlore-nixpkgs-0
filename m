@@ -1,19 +1,15 @@
 From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] md-tui: 0.11.1 -> 0.11.2
-Date: Sun, 01 Nov 2026 18:31:52 +0000
-Message-ID: <581719.r5729614287@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 18:32:13 +0000
+Message-ID: <581719.c6562119868@nixpkgs.nixlore.dev>
 In-Reply-To: <581719@nixpkgs.nixlore.dev>
 References: <581719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581719#pullrequestreview-5729614287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581719#issuecomment-6562119868
 X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good to me, thanks for your contribution
-
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
