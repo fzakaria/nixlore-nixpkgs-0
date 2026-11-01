@@ -1,15 +1,15 @@
-From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.325 -> 1.5.326
-Date: Sun, 01 Nov 2026 13:38:07 +0000
-Message-ID: <581749.closed.1793540287@nixpkgs.nixlore.dev>
-In-Reply-To: <581749@nixpkgs.nixlore.dev>
-References: <581749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {qt6.qtbase,ibus}: systemd -> systemdLibs
+Date: Sun, 01 Nov 2026 13:40:10 +0000
+Message-ID: <581752.c6558726012@nixpkgs.nixlore.dev>
+In-Reply-To: <581752@nixpkgs.nixlore.dev>
+References: <581752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581749
-X-GitHub-Login: MrAbhi19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581752#issuecomment-6558726012
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Qt bits LGTM.
