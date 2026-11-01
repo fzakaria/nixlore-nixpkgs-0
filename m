@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: init at 0.14.8
-Date: Sun, 01 Nov 2026 18:42:33 +0000
-Message-ID: <581776.rc4436873215@nixpkgs.nixlore.dev>
-In-Reply-To: <581776.rc4436629692@nixpkgs.nixlore.dev>
-References: <581776@nixpkgs.nixlore.dev> <581776.rc4436629692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.genai-prices: 0.1.13 -> 0.2.1
+Date: Sun, 01 Nov 2026 18:47:08 +0000
+Message-ID: <581792.merged.1793558828@nixpkgs.nixlore.dev>
+In-Reply-To: <581792@nixpkgs.nixlore.dev>
+References: <581792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581776#discussion_r4436873215
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581792
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-terminal/package.nix b/pkgs/by-name/op/open-terminal/package.nix
-
-Indeed haha
+Merged into master as 45e095640ea40438939884be79c09338b53e85bc.
