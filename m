@@ -1,51 +1,52 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ansel: 0-unstable-2026-06-13 -> 0-unstable-2026-10-30, houskeeping, fix build
-Date: Sun, 01 Nov 2026 00:08:17 +0000
-Message-ID: <581597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ansel: 0-unstable-2026-06-13 -> 0-unstable-2026-10-30
+Date: Sun, 01 Nov 2026 00:08:18 +0000
+Message-ID: <581597.patch.1a557c400d6c@nixpkgs.nixlore.dev>
+In-Reply-To: <581597@nixpkgs.nixlore.dev>
+References: <581597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581597/commits/1a557c400d6c3f0b20f9793260669c5572077494
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Update ansel
-- Add gio-unix headers dependencies
-- Remove dead code
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The gio-unix headers are now required to build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581597
-base-commit: 459a5101a8597250b0bb68480548469e5c586002
+ pkgs/by-name/an/ansel/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
+index 412d2121aa49..8fa03f261c32 100644
+--- a/pkgs/by-name/an/ansel/package.nix
++++ b/pkgs/by-name/an/ansel/package.nix
+@@ -81,13 +81,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "ansel";
+-  version = "0-unstable-2026-06-13";
++  version = "0-unstable-2026-10-30";
+ 
+   src = fetchFromGitHub {
+     owner = "aurelienpierreeng";
+     repo = "ansel";
+-    rev = "2a9850bdc393d88f799b2cb3d80f22757d467d3e";
+-    hash = "sha256-hCleHtaqH9dRHDtOVuKN16L1jPMeYJbr4qSwVPLIgL8=";
++    rev = "11fe9d529a18ff4f23c440939f53593eb74212b1";
++    hash = "sha256-REOmcSQ5RpeBpkwk6Z4Rgul6OMELf4+bpAhZGSwr4w4=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -163,6 +163,11 @@ stdenv.mkDerivation {
+     x265
+   ];
+ 
++  postPatch = ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail "target_include_directories(ansel_deps INTERFACE" "target_include_directories(ansel_deps INTERFACE ${glib.dev}/include/gio-unix-2.0/"
++  '';
++
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH ":" "$out/lib/ansel"
