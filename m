@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exa-agent-skills: 2026.10.19-627da25 -> 2026.10.26-aa6d5e6
-Date: Sun, 01 Nov 2026 20:27:38 +0000
-Message-ID: <581918.patch.43033c9eebd2@nixpkgs.nixlore.dev>
-In-Reply-To: <581918@nixpkgs.nixlore.dev>
-References: <581918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] legendsviewer-next: unpin node
+Date: Sun, 01 Nov 2026 20:27:42 +0000
+Message-ID: <581919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581918/commits/43033c9eebd275c2958909a81138e4e5c9fd6783
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581919
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exa-agent-skills/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Node 22 will be removed soon as it will go end-of-life release 26.11.
+Doesn't seem to be a reason to pin nodejs anyway.
 
-diff --git a/pkgs/by-name/ex/exa-agent-skills/package.nix b/pkgs/by-name/ex/exa-agent-skills/package.nix
-index 80678d5169c7..959941e23be2 100644
---- a/pkgs/by-name/ex/exa-agent-skills/package.nix
-+++ b/pkgs/by-name/ex/exa-agent-skills/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "exa-agent-skills";
--  version = "2026.10.19-627da25";
-+  version = "2026.10.26-aa6d5e6";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "exa-labs";
-     repo = "agent-skills";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sFYvUOSfu0vCH/BvVX5zmHW2SXiaqmPKOIsiGEL2ruw=";
-+    hash = "sha256-VCmPju7jNEILe20RMsEVn5W6Y6iKNLQNLV2pO4eHt8I=";
-   };
- 
-   nativeBuildInputs = [ installAgentSkills ];
+Tracking: https://github.com/NixOS/nixpkgs/issues/581880
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581919
+base-commit: e64991c041857fe123b6314fa5b853e00360db69
