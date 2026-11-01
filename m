@@ -1,44 +1,30 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trimmomatic: 0.40 -> 0.41
-Date: Sun, 01 Nov 2026 21:13:10 +0000
-Message-ID: <581815.c6563964013@nixpkgs.nixlore.dev>
-In-Reply-To: <581815@nixpkgs.nixlore.dev>
-References: <581815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 0-unstable-2026-10-18 -> 0-unstable-2026-10-22
+Date: Sun, 01 Nov 2026 21:13:33 +0000
+Message-ID: <581793.c6563968315@nixpkgs.nixlore.dev>
+In-Reply-To: <581793@nixpkgs.nixlore.dev>
+References: <581793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581815#issuecomment-6563964013
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581793#issuecomment-6563968315
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Ra77a3l3-jar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 581815`
-Commit: [`831043d59b768fb709d38817dcf170415396909e`](https://github.com/NixOS/nixpkgs/commit/831043d59b768fb709d38817dcf170415396909e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/831043d59b768fb709d38817dcf170415396909e..pull/581815/head))
-Merge: [`c916ce26a4738c3ea72289655a2801b77ae70b01`](https://github.com/NixOS/nixpkgs/commit/c916ce26a4738c3ea72289655a2801b77ae70b01)
-
-Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/41350296330/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- trimmomatic
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- trimmomatic
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- trimmomatic
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
