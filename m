@@ -1,23 +1,114 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
-Date: Sun, 01 Nov 2026 14:53:16 +0000
-Message-ID: <578819.c6559568045@nixpkgs.nixlore.dev>
-In-Reply-To: <578819@nixpkgs.nixlore.dev>
-References: <578819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] htslib: 1.22 -> 1.24; samtools: 1.22.1 -> 1.24; bcftools: 1.22 -> 1.24
+Date: Sun, 01 Nov 2026 17:10:44 +0000
+Message-ID: <578983.c6561169527@nixpkgs.nixlore.dev>
+In-Reply-To: <578983@nixpkgs.nixlore.dev>
+References: <578983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6559568045
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578983#issuecomment-6561169527
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you run the following command and share its output?
+## `nixpkgs-review` result
 
-```bash
-LD_DEBUG=libs wine /path/to/thprac.exe > wine-ld-debug.log 2>&1
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm trying to verify which EGL implementation Wine actually loads. The Wine error occurs while querying EGL client extensions, before an EGL display is initialized, so the exact `libEGL.so.1` path is important.
+Command: `nixpkgs-review pr 578983`
+Commit: `1132b828b37ed3017f808fb0410c99adea1c928c`
 
-It would also be useful to compare the output with Mesa 26.2.3 (working) and 26.2.4 (failing), if possible.
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- hap-py
+- vep
+
+  ✅ 24 packages built:
+
+- angsd
+- bcftools
+- deeptools
+- delly
+- grenedalf
+- htslib
+- mosdepth
+- octopus-caller
+- perlPackages.BioDBHTS (perl5Packages.BioDBHTS)
+- python313Packages.cyvcf2
+- python313Packages.pybedtools
+- python313Packages.pysam
+- python313Packages.pywfa
+- python313Packages.htseq
+- python314Packages.cyvcf2
+- python314Packages.htseq
+- python314Packages.pybedtools
+- python314Packages.pysam
+- python314Packages.pywfa
+- salmon
+- samtools
+- tiddit
+- python313Packages.cnvkit
+- python314Packages.cnvkit
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- vep
+
+  ✅ 22 packages built:
+
+- angsd
+- bcftools
+- delly
+- grenedalf
+- mosdepth
+- htslib
+- perlPackages.BioDBHTS (perl5Packages.BioDBHTS)
+- python313Packages.cyvcf2
+- python313Packages.htseq
+- python313Packages.pybedtools
+- python313Packages.pysam
+- python313Packages.pywfa
+- deeptools
+- python314Packages.cyvcf2
+- python314Packages.htseq
+- python314Packages.pybedtools
+- python314Packages.pysam
+- python314Packages.pywfa
+- salmon
+- samtools
+- python314Packages.cnvkit
+- python313Packages.cnvkit
+
+---
+### `aarch64-darwin`
+
+  ✅ 21 packages built:
+
+- angsd
+- bcftools
+- delly
+- htslib
+- grenedalf
+- perlPackages.BioDBHTS (perl5Packages.BioDBHTS)
+- deeptools
+- python313Packages.cyvcf2
+- python313Packages.pybedtools
+- python313Packages.pysam
+- python313Packages.pywfa
+- python313Packages.htseq
+- python314Packages.cyvcf2
+- python314Packages.htseq
+- python314Packages.pybedtools
+- python314Packages.pysam
+- python314Packages.pywfa
+- salmon
+- samtools
+- python314Packages.cnvkit
+- python313Packages.cnvkit
