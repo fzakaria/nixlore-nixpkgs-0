@@ -1,15 +1,65 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxPackages.nvidiaPackages: fetch open kernel module sources from NVIDIA, move nvidia-modprobe into nvidiaPackages
-Date: Tue, 08 Dec 2026 08:50:42 +0000
-Message-ID: <566223.c7511452959@nixpkgs.nixlore.dev>
-In-Reply-To: <566223@nixpkgs.nixlore.dev>
-References: <566223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:05 +0000
+Message-ID: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-7511452959
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101141005.1rWUK9mnIpFH-95bTCdxHZEBgkrS6pYPGZ-uSaxyoyg@z>
 
-@81reap mkDriver now requires modprobeSha256, so a config without it fails at the call rather than at lib.getExe null, and nvidia.nix asserts that the selected package provides nvidia-modprobe with a message pointing at the README.
+Replace the individual bridge modules with services.mautrix.bridges, sharing instance management, secret substitution and Synapse registration while retaining network-specific configuration defaults.
+
+Superseed: #510662
+
+All tests are on  :
+- nixosTests.mautrix-discord
+- nixosTests.mautrix-meta-sqlite
+- nixosTests.mautrix-meta-postgres
+- nixosTests.mautrix-signal
+- nixosTests.mautrix-telegram
+- nixosTests.mautrix-whatsapp
+
+Fixes #338249
+
+> This is a WIP, but all reviews and tests in real-world infrastructures are welcome.
+This has been in production since 01/11/26 on my personal server.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581772
+base-commit: 36e6e0a18ae68a58501bf4497b7f34f7e2ed4797
