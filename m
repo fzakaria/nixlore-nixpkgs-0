@@ -1,10 +1,12 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord: use default Node.js version
-Date: Sun, 01 Nov 2026 21:54:05 +0000
-Message-ID: <581966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord: use default Node.js version
+Date: Sun, 01 Nov 2026 21:54:06 +0000
+Message-ID: <581966.patch.e39cb1854f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <581966@nixpkgs.nixlore.dev>
+References: <581966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581966/commits/e39cb1854f4fa586ae3949b2e7d20a8048b9612d
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Seems like Node 22 is not needed to run/build Webcord
 
-Effectively reverts https://github.com/NixOS/nixpkgs/pull/479371
-
-Tracking: #581880
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581966
-base-commit: 8f3c0d18e29db046ed045e063fd2c55ce8f5160b
+ pkgs/by-name/we/webcord/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/we/webcord/package.nix b/pkgs/by-name/we/webcord/package.nix
+index 3b233d4ae56b..be9931e8dd1c 100644
+--- a/pkgs/by-name/we/webcord/package.nix
++++ b/pkgs/by-name/we/webcord/package.nix
+@@ -8,11 +8,10 @@
+   xdg-utils,
+   electron_43,
+   makeDesktopItem,
+-  nodejs_22,
+   darwin,
+ }:
+ 
+-buildNpmPackage.override { nodejs = nodejs_22; } rec {
++buildNpmPackage rec {
+   pname = "webcord";
+   version = "4.14.0";
+ 
