@@ -1,15 +1,15 @@
-From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.325 -> 1.5.326
-Date: Sun, 01 Nov 2026 13:35:40 +0000
-Message-ID: <581749.c6558676730@nixpkgs.nixlore.dev>
-In-Reply-To: <581749@nixpkgs.nixlore.dev>
-References: <581749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.2.8 -> 0.2.9
+Date: Sun, 01 Nov 2026 13:36:43 +0000
+Message-ID: <581748.merged.1793540203@nixpkgs.nixlore.dev>
+In-Reply-To: <581748@nixpkgs.nixlore.dev>
+References: <581748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581749#issuecomment-6558676730
-X-GitHub-Login: MrAbhi19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really messed up this time. I misread the update logs and new release data, and thought that the bot failed to pick up the update, but I still missed the 1.5.327 version which was released 6 hours ago. I will close this PR. By the way, would you mind sharing your Matrix handle? That way I can check in with you first before opening PRs like this in the future.
+Merged into master as f76ece0142a0a3df459ce334b7e840d6dde6df23.
