@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalonetray: 0.8.5 -> 1.5.0
-Date: Sun, 01 Nov 2026 14:10:16 +0000
-Message-ID: <581403.merged.1793542216@nixpkgs.nixlore.dev>
-In-Reply-To: <581403@nixpkgs.nixlore.dev>
-References: <581403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.29.1 -> 1.29.2
+Date: Sun, 01 Nov 2026 18:35:00 +0000
+Message-ID: <581402.r5729634040@nixpkgs.nixlore.dev>
+In-Reply-To: <581402@nixpkgs.nixlore.dev>
+References: <581402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581403
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581402#pullrequestreview-5729634040
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c9f960b3dd96de240eca1cbc540da58d36bb499.
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
