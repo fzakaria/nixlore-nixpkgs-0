@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: enable structuredAttrs for wandb-core
-Date: Sun, 01 Nov 2026 12:21:31 +0000
-Message-ID: <581600.merged.1793535691@nixpkgs.nixlore.dev>
-In-Reply-To: <581600@nixpkgs.nixlore.dev>
-References: <581600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.20.2 -> 12.21.0
+Date: Sun, 01 Nov 2026 12:50:55 +0000
+Message-ID: <581603.r5728146609@nixpkgs.nixlore.dev>
+In-Reply-To: <581603@nixpkgs.nixlore.dev>
+References: <581603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581600
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581603#pullrequestreview-5728146609
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c01607942d1f4fe6f2bfb58080e2c76d90dce4.
+Approved.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
