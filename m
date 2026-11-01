@@ -1,80 +1,51 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joaosreis@outlook.pt>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightcraft: add macOS bundle
-Date: Sun, 01 Nov 2026 23:35:46 +0000
-Message-ID: <582001.patch.7b60fa903780@nixpkgs.nixlore.dev>
-In-Reply-To: <582001@nixpkgs.nixlore.dev>
-References: <582001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pamqp: 4.0.1 -> 5.0.0
+Date: Sun, 01 Nov 2026 23:35:59 +0000
+Message-ID: <582002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582001/commits/7b60fa9037804df667e323751f685dddfe0ce208
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582002
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightcraft/package.nix | 37 +++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+Diff: https://github.com/gmr/pamqp/compare/4.0.1...5.0.0
 
-diff --git a/pkgs/by-name/li/lightcraft/package.nix b/pkgs/by-name/li/lightcraft/package.nix
-index 5f25a7106d57..02291d24e7df 100644
---- a/pkgs/by-name/li/lightcraft/package.nix
-+++ b/pkgs/by-name/li/lightcraft/package.nix
-@@ -15,6 +15,8 @@
-   wayland,
-   dbus,
-   craft-fonts,
-+  xcbuild,
-+  rcodesign,
- 
-   nix-update-script,
- }:
-@@ -69,6 +71,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    xcbuild
-+    rcodesign
-   ];
- 
-   # Unused egui fork patches break cargo --offline.
-@@ -86,9 +92,34 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       $out/share/applications/ai.storyteller.lightcraft.desktop
-   '';
- 
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/lightcraft
--  '';
-+  postFixup =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/lightcraft
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      APP="$out/Applications/LightCraft.app"
-+
-+      mkdir -p $APP/Contents/{MacOS,Resources}
-+
-+      ln -s $out/bin/lightcraft $APP/Contents/MacOS/LightCraft
-+
-+      cp $NIX_BUILD_TOP/source/assets/app-icon/lightcraft.icns $APP/Contents/Resources/LightCraft.icns
-+
-+      sed -e "s/@VERSION@/${finalAttrs.version}/g" -e "s/@SHORT_VERSION@/${finalAttrs.version}/g" \
-+        -e "s/@BUILD_SHA@/unknown}/g" \
-+        "$NIX_BUILD_TOP/source/packaging/macos/Info.plist.in" >"$APP/Contents/Info.plist"
-+      plutil -lint "$APP/Contents/Info.plist"
-+
-+      printf 'APPL????' >"$APP/Contents/PkgInfo"
-+      rcodesign sign \
-+        --code-signature-flags runtime \
-+        --entitlements-xml-file "$NIX_BUILD_TOP/source/packaging/macos/entitlements.plist" \
-+        "$APP/Contents/MacOS/LightCraft"
-+      rcodesign sign \
-+        --code-signature-flags runtime \
-+        --entitlements-xml-file "$NIX_BUILD_TOP/source/packaging/macos/entitlements.plist" \
-+        "$APP"
-+    '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Changelog: https://github.com/gmr/pamqp/blob/5.0.0/docs/changelog.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582002
+base-commit: 935dd93624a5351110de9e3df94ba1cfce96f038
