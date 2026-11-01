@@ -1,13 +1,13 @@
-From: "judaew" <judaew@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.custom-css: init at unstable-2026-09-14
-Date: Sun, 01 Nov 2026 01:11:46 +0000
-Message-ID: <581608.c6551607231@nixpkgs.nixlore.dev>
-In-Reply-To: <581608@nixpkgs.nixlore.dev>
-References: <581608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] golangci-lint: 2.12.2 -> 2.13.1
+Date: Sun, 01 Nov 2026 01:20:19 +0000
+Message-ID: <581610.c6551694893@nixpkgs.nixlore.dev>
+In-Reply-To: <581610@nixpkgs.nixlore.dev>
+References: <581610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581608#issuecomment-6551607231
-X-GitHub-Login: judaew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581610#issuecomment-6551694893
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 581608 --additional-package emacs.pkgs.custom-css`
-Commit: `452e6c66440d6fd87af738e4d2d3fe4b1020d093`
+Command: `nixpkgs-review pr 581610`
+Commit: `69b80b658c7b2aa96806ab2384fff513f7a2e2ca`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  ✅ 2 packages built:
 
-- emacs.pkgs.custom-css
+- golangci-lint
+- golangci-lint-langserver
