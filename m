@@ -1,22 +1,19 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] various: fix darwin builds and unbreak (1/4)
-Date: Sun, 01 Nov 2026 22:51:35 +0000
-Message-ID: <581955.rc4437693931@nixpkgs.nixlore.dev>
-In-Reply-To: <581955.rc4437691126@nixpkgs.nixlore.dev>
-References: <581955@nixpkgs.nixlore.dev> <581955.rc4437691126@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 22:57:44 +0000
+Message-ID: <581955.rc4437713779@nixpkgs.nixlore.dev>
+In-Reply-To: <581955.patch.b3fa5367c45a@nixpkgs.nixlore.dev>
+References: <581955@nixpkgs.nixlore.dev> <581955.patch.b3fa5367c45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581955#discussion_r4437693931
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581955#discussion_r4437713779
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-> @@ -75,7 +75,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        Scrumplex
->        ImSapphire
->      ];
-> -    broken = stdenv.hostPlatform.isDarwin;
+> diff --git a/pkgs/by-name/be/bettercap/package.nix b/pkgs/by-name/be/bettercap/package.nix
 
-good catch, removed alcom
+```suggestion
+
+```
