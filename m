@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-fibers: 1.4.3 -> 2.0.0
-Date: Sun, 01 Nov 2026 01:05:07 +0000
-Message-ID: <581609.patch.7218902318c1@nixpkgs.nixlore.dev>
-In-Reply-To: <581609@nixpkgs.nixlore.dev>
-References: <581609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] golangci-lint: 2.12.2 -> 2.13.1
+Date: Sun, 01 Nov 2026 01:07:23 +0000
+Message-ID: <581610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581609/commits/7218902318c114c1cac5ec36345dc02853729d88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-fibers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #554561.
 
-diff --git a/pkgs/by-name/gu/guile-fibers/package.nix b/pkgs/by-name/gu/guile-fibers/package.nix
-index c22838c5418c..fc96eb0bf78b 100644
---- a/pkgs/by-name/gu/guile-fibers/package.nix
-+++ b/pkgs/by-name/gu/guile-fibers/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "guile-fibers";
--  version = "1.4.3";
-+  version = "2.0.0";
- 
-   src = fetchFromCodeberg {
-     owner = "guile";
-     repo = "fibers";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RiZYHnlvUd1/LAJ7YpOdoMFGpwtGsnp+aDQjxoBPCuA=";
-+    hash = "sha256-8SjXDkJ6iokC4xld1bUhCx2OIlVZopWy+xlpUvh4HbU=";
-   };
- 
-   strictDeps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581610
+base-commit: 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408
