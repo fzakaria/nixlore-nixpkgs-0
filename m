@@ -1,61 +1,59 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: fix darwin builds and unbreak (2/4)
-Date: Sun, 01 Nov 2026 21:41:28 +0000
-Message-ID: <581956@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] chrony: set `__darwinAllowLocalNetworking`, don't try to create /etc, unbreak
+Date: Sun, 01 Nov 2026 21:41:29 +0000
+Message-ID: <581955.patch.8bec9ea77202@nixpkgs.nixlore.dev>
+In-Reply-To: <581955@nixpkgs.nixlore.dev>
+References: <581955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581955/commits/8bec9ea772025459db6e273fef44e34d3901d5e0
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #580596
-Split out from #581583
-
-Unbreaks the following packages, fixing builds as needed. All of these build and run fine on aarch64-darwin:
-- cod
-- conceal
-- coturn
-- dnsmonster
-- fjo
-- livedl
-- rsop
-- mole
-- jsign
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Prevents chrony's install script from trying to create /etc at
+build-time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581956
-base-commit: d22de2da04d232ef9b12d3708a71677e8bf8de8c
+ pkgs/by-name/ch/chrony/makefile.patch | 4 ++--
+ pkgs/by-name/ch/chrony/package.nix    | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chrony/makefile.patch b/pkgs/by-name/ch/chrony/makefile.patch
+index be15ccb5cb22..322657275a18 100644
+--- a/pkgs/by-name/ch/chrony/makefile.patch
++++ b/pkgs/by-name/ch/chrony/makefile.patch
+@@ -11,10 +11,10 @@ index ef100a4..47f54f4 100644
+  LOCALSTATEDIR = @LOCALSTATEDIR@
+  CHRONYVARDIR = @CHRONYVARDIR@
+  DESTDIR =
+-@@ -86,9 +86,7 @@ getdate :
++@@ -86,9 +86,6 @@ getdate :
+  
+  install: chronyd chronyc
+- 	[ -d $(DESTDIR)$(SYSCONFDIR) ] || mkdir -p $(DESTDIR)$(SYSCONFDIR)
++-	[ -d $(DESTDIR)$(SYSCONFDIR) ] || mkdir -p $(DESTDIR)$(SYSCONFDIR)
+ -	[ -d $(DESTDIR)$(SBINDIR) ] || mkdir -p $(DESTDIR)$(SBINDIR)
+  	[ -d $(DESTDIR)$(BINDIR) ] || mkdir -p $(DESTDIR)$(BINDIR)
+ -	[ -d $(DESTDIR)$(CHRONYVARDIR) ] || mkdir -p $(DESTDIR)$(CHRONYVARDIR)
+diff --git a/pkgs/by-name/ch/chrony/package.nix b/pkgs/by-name/ch/chrony/package.nix
+index 6eb1cd4c2bb1..805f940ec7c0 100644
+--- a/pkgs/by-name/ch/chrony/package.nix
++++ b/pkgs/by-name/ch/chrony/package.nix
+@@ -64,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (nixosTests) chrony chrony-ptp;
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Sets your computer's clock from time servers on the Net";
+     homepage = "https://chrony-project.org/";
+@@ -77,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
+         darwin
+         illumos
+       ];
+-    broken = stdenv.hostPlatform.isDarwin;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+       vifino
