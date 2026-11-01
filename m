@@ -1,49 +1,50 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datafusion: add zstd to buildInputs
-Date: Sun, 01 Nov 2026 23:22:42 +0000
-Message-ID: <581995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datafusion: add zstd to buildInputs
+Date: Sun, 01 Nov 2026 23:22:43 +0000
+Message-ID: <581995.patch.1f06be60530b@nixpkgs.nixlore.dev>
+In-Reply-To: <581995@nixpkgs.nixlore.dev>
+References: <581995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581995/commits/1f06be60530bad64f2b6866bec1924815fb28341
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/351846923
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581995
-base-commit: 98f569ca50f8c517ec9926f42fca43130ed22f46
+ pkgs/development/python-modules/datafusion/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
+index 70b0d09267eb..463a91b51168 100644
+--- a/pkgs/development/python-modules/datafusion/default.nix
++++ b/pkgs/development/python-modules/datafusion/default.nix
+@@ -7,10 +7,11 @@
+   pythonOlder,
+ 
+   # nativeBuildInputs
++  pkg-config,
+   protoc,
+ 
+   # buildInputs
+-  protobuf,
++  pkgsHostTarget,
+ 
+   # dependencies
+   cloudpickle,
+@@ -49,11 +50,13 @@ buildPythonPackage (finalAttrs: {
+   nativeBuildInputs = with rustPlatform; [
+     cargoSetupHook
+     maturinBuildHook
++    pkg-config
+     protoc
+   ];
+ 
+   buildInputs = [
+-    protobuf
++    pkgsHostTarget.protobuf
++    pkgsHostTarget.zstd
+   ];
+ 
+   dependencies = [
