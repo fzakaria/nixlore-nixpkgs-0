@@ -1,27 +1,19 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansel: 0-unstable-2026-06-13 -> 0-unstable-2026-10-30, houskeeping, fix build
-Date: Sun, 01 Nov 2026 00:18:12 +0000
-Message-ID: <581597.c6551069051@nixpkgs.nixlore.dev>
-In-Reply-To: <581597@nixpkgs.nixlore.dev>
-References: <581597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatchling: 1.32.0 -> 1.33.0
+Date: Sun, 01 Nov 2026 00:19:41 +0000
+Message-ID: <581584.r5725590428@nixpkgs.nixlore.dev>
+In-Reply-To: <581584@nixpkgs.nixlore.dev>
+References: <581584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581597#issuecomment-6551069051
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581584#pullrequestreview-5725590428
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Base package builds fine for me.
 
-Command: `nixpkgs-review pr 581597`
-Commit: `cd88b672b9d05915ab695b492a149211b34419e4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ansel
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
