@@ -1,28 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] singularity: 4.4.1 -> 4.4.2
-Date: Sun, 01 Nov 2026 23:10:05 +0000
-Message-ID: <528612.c6565293138@nixpkgs.nixlore.dev>
-In-Reply-To: <528612@nixpkgs.nixlore.dev>
-References: <528612@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 23:34:09 +0000
+Message-ID: <528612.rc4437825088@nixpkgs.nixlore.dev>
+In-Reply-To: <528612.patch.3939b1c0c0bc@nixpkgs.nixlore.dev>
+References: <528612@nixpkgs.nixlore.dev> <528612.patch.3939b1c0c0bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#issuecomment-6565293138
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#discussion_r4437825088
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ nix run github:NixOS/nixpkgs/refs/pull/528612/head#singularity -- exec $(nix build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/528612/head#singularity.tests.image-hello-cowsay) hello
-> INFO:    Mounting image with FUSE.
-> WARNING: While checking for rootless overlay support: while looking for mount command: exec: "mount": executable file not found in $PATH
-> WARNING: passwd file doesn't exist in container, not updating
-> WARNING: group file doesn't exist in container, not updating
-> FATAL:   While running host post start tasks: while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH
-> ERROR:   Failed to clean up FUSE mount: while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH
-> ERROR:   While running host cleanup tasks: encountered errors during CleanupHost: [while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH]
-> ERROR:   Unprivileged host cleanup failed: host cleanup failed
-> FATAL:   host post start process failed: host post start tasks failed
-> ```
+> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+> @@ -82,6 +82,16 @@ let
+> [...]
+> +          # mksquashfs, fusermount, ...) only via the "root search path" and
+> +          # "user search path" directives, no longer via env.DefaultPath.
+> +          # Inject the Nixpkgs binary paths into both defaults.
+> +          "pkg/util/singularityconf/config.go" = [
+> +            # root search path
+> +            "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+> +            # user search path
+> +            "$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-Should be fixed now.
+This doesn't fit well with the `sourceFilesWithDefaultPaths` semantics (`systemBinPaths` prefixing `$PATH`), but is backport friendly.
+
+Let's merge this first, and I'll split `apptainer` and `singularity` later.
