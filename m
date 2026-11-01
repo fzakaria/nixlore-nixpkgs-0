@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.15 -> 3.7.16
-Date: Sun, 01 Nov 2026 02:38:08 +0000
-Message-ID: <581623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traefik: 3.7.15 -> 3.7.16
+Date: Sun, 01 Nov 2026 02:38:09 +0000
+Message-ID: <581623.patch.8a195175910d@nixpkgs.nixlore.dev>
+In-Reply-To: <581623@nixpkgs.nixlore.dev>
+References: <581623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581623/commits/8a195175910dcb6f6f7a681f5d17ebdeee280478
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578556.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: oh-my-pi (OpenAI gpt-6.1-sol)
+(cherry picked from commit a6fec9d6acfc2d639591568918d4295feead19b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581623
-base-commit: 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408
+ pkgs/by-name/tr/traefik/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index 267584137adf..4fbf64b795a4 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -8,12 +8,12 @@
+ 
+ buildGo126Module (finalAttrs: {
+   pname = "traefik";
+-  version = "3.7.15";
++  version = "3.7.16";
+ 
+   # Archive with static assets for webui
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-h793d5GKKTBhDbQfSzIOeSyh0c46qypJXv8htfKI9z4=";
++    hash = "sha256-gEVtpTABX8SN0ffWp9k4LXRm5mftuiDgDEDsFYSKE7U=";
+     stripRoot = false;
+   };
+ 
