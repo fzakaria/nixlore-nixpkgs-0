@@ -1,17 +1,23 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] googlesans{-static}: init at 14.000, googlesans-flex: init at 5.000
-Date: Sun, 01 Nov 2026 10:18:07 +0000
-Message-ID: <572304.rc4435220556@nixpkgs.nixlore.dev>
-In-Reply-To: <572304.patch.e905889b8379@nixpkgs.nixlore.dev>
-References: <572304@nixpkgs.nixlore.dev> <572304.patch.e905889b8379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-packages.ede: disable tests
+Date: Sun, 01 Nov 2026 13:25:57 +0000
+Message-ID: <572089.rc4435812202@nixpkgs.nixlore.dev>
+In-Reply-To: <572089.rc4229433069@nixpkgs.nixlore.dev>
+References: <572089@nixpkgs.nixlore.dev> <572089.rc4229433069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304#discussion_r4435220556
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572089#discussion_r4435812202
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/googlesans-static/package.nix b/pkgs/by-name/go/googlesans-static/package.nix
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1728,6 +1728,9 @@ with haskellLib;
+>    # Avoids infinite recursion
+>    hspec-core = dontCheck super.hspec-core;
+>  
+> +  # https://github.com/brendanhay/ede/pull/61
+> +  ede = lib.pipe super.ede [ markUnbroken dontCheck ];
 
-I think it's preferred ti put package like this in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix).
+The script has been fixed in #581743. You can rebase on latest master after its merge *reached haskell-updates* and then run the script again, which should bring this PR into a mergable state.
