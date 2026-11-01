@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.1 -> 0.6.2
-Date: Sun, 01 Nov 2026 22:06:44 +0000
-Message-ID: <581973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squashfuse: 0.6.1 -> 0.6.2
+Date: Sun, 01 Nov 2026 22:06:45 +0000
+Message-ID: <581973.patch.ebd575605ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <581973@nixpkgs.nixlore.dev>
+References: <581973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581973/commits/ebd575605ff5be6bcce25f8e63b8ec138d011c8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526982.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 440b74aa8a1a2708f08d3901ea554c4cea351f38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581973
-base-commit: 24bfaf4c566c5966c70eb98773582549485f510d
+ pkgs/by-name/sq/squashfuse/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sq/squashfuse/package.nix b/pkgs/by-name/sq/squashfuse/package.nix
+index 0289ea4bb083..7f6fd7d4aa46 100644
+--- a/pkgs/by-name/sq/squashfuse/package.nix
++++ b/pkgs/by-name/sq/squashfuse/package.nix
+@@ -16,13 +16,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+ 
+   pname = "squashfuse";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "vasi";
+     repo = "squashfuse";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-HuDVCO+hKdUKz0TMfHquI0eqFNAoNhPfY2VBM2kXupk=";
++    sha256 = "sha256-hlWmHMqWl8rApogsR9uG7ZaM5dUDoTBSjSjXCKd+FIA=";
+   };
+ 
+   nativeBuildInputs = [
