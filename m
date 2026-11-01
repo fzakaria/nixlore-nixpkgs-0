@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-supergrafx: 0-unstable-2026-04-20 -> 0-unstable-2026-10-06
-Date: Sun, 01 Nov 2026 21:16:32 +0000
-Message-ID: <573907.merged.1793567792@nixpkgs.nixlore.dev>
-In-Reply-To: <573907@nixpkgs.nixlore.dev>
-References: <573907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: remove unused libgcrypt dependency
+Date: Sun, 01 Nov 2026 22:29:01 +0000
+Message-ID: <573710.r5730570968@nixpkgs.nixlore.dev>
+In-Reply-To: <573710@nixpkgs.nixlore.dev>
+References: <573710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573907
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710#pullrequestreview-5730570968
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 618920b1cc87fdece4a3280cdb76b2aff22a0765.
+Sorry for letting you wait. This seems overall fine.
+
+It would be great if you could amend your commit message to also include at least some of the information you put in the pull request description.
+
+PS: You really didn't have to delete your perfectly good comment. It's part of the process :)
