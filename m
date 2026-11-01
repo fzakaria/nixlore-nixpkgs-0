@@ -1,51 +1,58 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencode-desktop: fix signature on darwin
-Date: Sun, 01 Nov 2026 09:49:58 +0000
-Message-ID: <581680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencode-desktop: fix signature on darwin
+Date: Sun, 01 Nov 2026 09:49:59 +0000
+Message-ID: <581680.patch.b973c6eff0ca@nixpkgs.nixlore.dev>
+In-Reply-To: <581680@nixpkgs.nixlore.dev>
+References: <581680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680/commits/b973c6eff0ca9999e380af7249683c6af594e148
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Resolves #580093
-
-Replaces the `autoSignDarwinBinariesHook`, which produces a broken signature, with `rcodesign`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581680
-base-commit: 635255b75828fcac40ae06d08e0352e8cac97612
+ pkgs/by-name/op/opencode-desktop/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+index 5c3e5132813d..1322ec17676c 100644
+--- a/pkgs/by-name/op/opencode-desktop/package.nix
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -3,7 +3,6 @@
+   autoPatchelfHook,
+   bun,
+   copyDesktopItems,
+-  darwin,
+   electron_44,
+   lib,
+   makeBinaryWrapper,
+@@ -11,6 +10,7 @@
+   models-dev,
+   nodejs,
+   opencode,
++  rcodesign,
+   stdenv,
+   stdenvNoCC,
+   writableTmpDirAsHomeHook,
+@@ -65,7 +65,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+     actool
+-    darwin.autoSignDarwinBinariesHook
+   ]
+   ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
+     autoPatchelfHook
+@@ -195,6 +194,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     "Applications/OpenCode.app/Contents/MacOS"
+   ];
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    ${lib.getExe rcodesign} sign "$out/Applications/OpenCode.app"
++  '';
++
+   meta = {
+     description = "AI coding agent desktop client";
+     homepage = "https://opencode.ai";
