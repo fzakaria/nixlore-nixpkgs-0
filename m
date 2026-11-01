@@ -1,52 +1,62 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: use zstd and fix openssl discovery
-Date: Sun, 01 Nov 2026 01:44:36 +0000
-Message-ID: <581612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devenv: use native zstd and aws-lc
+Date: Sun, 01 Nov 2026 01:44:37 +0000
+Message-ID: <581612.patch.84f55dc24634@nixpkgs.nixlore.dev>
+In-Reply-To: <581612@nixpkgs.nixlore.dev>
+References: <581612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581612/commits/84f55dc246342a05635611e71f5b7b4fa1d38ecb
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to cargoUseSystemLibs adding AWS_LC_SYS_USE_SYSTEM the build requires zstd and aws-lc, however having both aws-lc and openssl inbuild inputs messes with the dependency detection in openssl-sys, resulting in certain symbols not being exported in openssl.
-Therefore, enable dontCargoUseSystemLibs but still add zstd to build inputs and set ZSTD_SYS_USE_PKG_CONFIG.
-
-Fixes https://hydra.nixos.org/build/351609306
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581612
-base-commit: 35d5ba10d03cacc9ff105253ffadb65e20d73580
+ pkgs/by-name/de/devenv/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index a8aa99767ef7..c9b2dadf7bb3 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -11,6 +11,7 @@
+   testers,
+   cachix,
+   nixVersions,
++  aws-lc,
+   openssl,
+   dbus,
+   protobuf,
+@@ -19,6 +20,7 @@
+   glibcLocalesUtf8,
+   boehmgc,
+   libghostty-vt,
++  zstd,
+   llvmPackages,
+   nixd,
+   bash,
+@@ -68,7 +70,6 @@ buildRustPackage {
+   env = {
+     RUSTFLAGS = "--cfg tracing_unstable";
+     LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+-    OPENSSL_NO_VENDOR = "1";
+     DEVENV_IS_RELEASE = true;
+   };
+ 
+@@ -91,6 +92,7 @@ buildRustPackage {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     openssl
+     sqlite
+     dbus
+@@ -103,6 +105,7 @@ buildRustPackage {
+     nix_components.nix-cmd-c
+     nix_components.nix-fetchers-c
+     nix_components.nix-main-c
++    zstd
+   ];
+ 
+   nativeCheckInputs = [
