@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoist: 0.24.0 -> 0.25.0
-Date: Sun, 01 Nov 2026 09:07:18 +0000
-Message-ID: <581683.patch.60f052a7a2eb@nixpkgs.nixlore.dev>
-In-Reply-To: <581683@nixpkgs.nixlore.dev>
-References: <581683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeshift-minimal: fix build
+Date: Sun, 01 Nov 2026 09:08:39 +0000
+Message-ID: <581663.merged.1793524119@nixpkgs.nixlore.dev>
+In-Reply-To: <581663@nixpkgs.nixlore.dev>
+References: <581663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581683/commits/60f052a7a2eb2ed85073dc8af3940db7b05e25d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581663
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/todoist/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/to/todoist/package.nix b/pkgs/by-name/to/todoist/package.nix
-index eee43d18b738..2e5b44cd1070 100644
---- a/pkgs/by-name/to/todoist/package.nix
-+++ b/pkgs/by-name/to/todoist/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "todoist";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "sachaos";
-     repo = "todoist";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Q3sqgqN4xUGeVmncEAGDker6tau8h30zBPEjgLSxazI=";
-+    sha256 = "sha256-hTZELPYcsCgW3zEc07PeXyNZTRsf5lgFA53XlEdQek0=";
-   };
- 
--  vendorHash = "sha256-eVB5k/Z5Z6SsPqySPm4xZIh07c9xbijImRk8zdvY6tA=";
-+  vendorHash = "sha256-W+w8+4JP12GEJJyhetQIuPzFIIGhTh1r/nslLw+dnIc=";
- 
-   doCheck = false;
- 
+Merged into master as 22ae274b9b6eb74bfe892caf26dc70e988967936.
