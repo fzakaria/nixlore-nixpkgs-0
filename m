@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "oliverpool" <oliverpool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weblate-language-data: 2026.8 -> 2026.10
-Date: Fri, 30 Oct 2026 05:28:45 +0000
-Message-ID: <549530.closed.1793338125@nixpkgs.nixlore.dev>
-In-Reply-To: <549530@nixpkgs.nixlore.dev>
-References: <549530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 1.2.21 -> 1.2.26
+Date: Sun, 01 Nov 2026 12:13:03 +0000
+Message-ID: <549533.c6557775630@nixpkgs.nixlore.dev>
+In-Reply-To: <549533@nixpkgs.nixlore.dev>
+References: <549533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549530
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549533#issuecomment-6557775630
+X-GitHub-Login: oliverpool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseeded by #560021
