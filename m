@@ -1,15 +1,27 @@
-From: "sghng" <sghng@users.noreply.github.com>
+From: "judaew" <judaew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 2.2.1 -> 2.2.5
-Date: Sun, 01 Nov 2026 01:09:20 +0000
-Message-ID: <581607.c6551581517@nixpkgs.nixlore.dev>
-In-Reply-To: <581607@nixpkgs.nixlore.dev>
-References: <581607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.custom-css: init at unstable-2026-09-14
+Date: Sun, 01 Nov 2026 01:11:46 +0000
+Message-ID: <581608.c6551607231@nixpkgs.nixlore.dev>
+In-Reply-To: <581608@nixpkgs.nixlore.dev>
+References: <581608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581607#issuecomment-6551581517
-X-GitHub-Login: sghng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581608#issuecomment-6551607231
+X-GitHub-Login: judaew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenCode v2 is experiencing rapid iteration so sometimes we need a manual bump.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581608 --additional-package emacs.pkgs.custom-css`
+Commit: `452e6c66440d6fd87af738e4d2d3fe4b1020d093`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.custom-css
