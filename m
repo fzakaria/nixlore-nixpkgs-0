@@ -1,15 +1,21 @@
-From: "alexeyabel" <alexeyabel@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Window content is black on startup
-Date: Sun, 01 Nov 2026 22:25:33 +0000
-Message-ID: <581876.c6564795196@nixpkgs.nixlore.dev>
-In-Reply-To: <581876@nixpkgs.nixlore.dev>
-References: <581876@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Node.js 22 end-of-life
+Date: Sun, 01 Nov 2026 22:32:09 +0000
+Message-ID: <581880.c6564868313@nixpkgs.nixlore.dev>
+In-Reply-To: <581880@nixpkgs.nixlore.dev>
+References: <581880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581876#issuecomment-6564795196
-X-GitHub-Login: alexeyabel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581880#issuecomment-6564868313
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@w-lfchen I had repeated problems with Wayland 1-2 years ago and AFAIR had to disable gpu acceleration. In the past three months I had to fix `StartupWMClass` in the desktop file twice (a few weeks apart) because the application logo was not properly displayed. Now the error in this issue. I might have forgotten something. It just seems to be brittle. I don't remember having to manually fix things that often for any other application.
+For the `gsd` entry: https://github.com/NixOS/nixpkgs/pull/581972 replaces the archived GSD 2 package with OpenGSD Pi and keeps `gsd` as an alias to `opengsd`.
+
+The PR now replaces `nodejs_22` with Nixpkgs' default `nodejs`, validated with Node.js 24.21.0. The Linux build and runtime checks pass, including the native PTY module. Neither the build dependency graph nor the runtime closure contains Node.js 22.
+
+This addresses the `gsd` entry when the PR is merged.
+
+Assisted-by: Codex (gpt-6.1-sol)
