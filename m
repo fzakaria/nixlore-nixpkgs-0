@@ -1,73 +1,51 @@
-From: "Romain Gautier" <mail@romain.sh>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.13.2 -> 1.13.4
-Date: Sun, 01 Nov 2026 16:03:56 +0000
-Message-ID: <581816.patch.697658ef3371@nixpkgs.nixlore.dev>
-In-Reply-To: <581816@nixpkgs.nixlore.dev>
-References: <581816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cuda-pathfinder: 1.8.4 -> 1.8.5
+Date: Sun, 01 Nov 2026 16:06:45 +0000
+Message-ID: <581817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581816/commits/697658ef33712bbf19c338253d7e40604cce854d
-X-GitHub-Login: mykiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/php/frankenphp/releases/tag/v1.13.3
-https://github.com/php/frankenphp/releases/tag/v1.13.4
 
-Fixes GHSA-5f4m-ff4w-g458
-Fixes GHSA-rgpj-f2qx-xwhf
-Fixes GHSA-cm3q-jw2q-9rh5
-Fixes GHSA-8386-64gm-3m8q
-Fixes GHSA-pmvg-8483-mw84
-Fixes GHSA-h764-4wh7-m7j2
-Fixes GHSA-x6j6-qv7w-fq3c
+Diff: https://github.com/NVIDIA/cuda-python/compare/cuda-pathfinder-v1.8.4...cuda-pathfinder-v1.8.5
+Changelog: https://nvidia.github.io/cuda-python/cuda-pathfinder/1.8.5/release/1.8.5-notes.html
 
-pkg-config is now needed on all platforms, as the cbrotli Go binding
-resolves brotli through it.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fr/frankenphp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index e4ad1ee794ea..49ddab5e5150 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.13.2";
-+  version = "1.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "php";
-     repo = "frankenphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f9kDrUmlNXntEZepM7bCjeOpM9yW7yGu5c3Vu6W+SsY=";
-+    hash = "sha256-o5/WWa9T5WnjpJV+PGXZWHtkghbiYNQhRzy37YANEnU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
-@@ -44,7 +44,7 @@ buildGo127Module (finalAttrs: {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-ELSec+c6jITKWazfPNHdGExnXcupvSEwx/X2Tx7GQIU=";
-+  vendorHash = "sha256-JAQL48CEwyGsCkrZis8Mi8Ewzxt4SoMe3BzV/m5J4J4=";
- 
-   buildInputs = [
-     phpUnwrapped
-@@ -54,9 +54,9 @@ buildGo127Module (finalAttrs: {
-   ++ phpUnwrapped.buildInputs;
-   nativeBuildInputs = [
-     makeBinaryWrapper
-+    pkg-config
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    pkg-config
-     cctools
-     darwin.autoSignDarwinBinariesHook
-     libiconv
+GitHub: https://github.com/NixOS/nixpkgs/pull/581817
+base-commit: dee789d9a3eaf30abcf2a59ee84c62dadba075b2
