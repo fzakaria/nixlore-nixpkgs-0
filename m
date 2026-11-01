@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfjs: 6.4.299 -> 6.5.438
-Date: Sun, 01 Nov 2026 22:07:57 +0000
-Message-ID: <581901.merged.1793570877@nixpkgs.nixlore.dev>
-In-Reply-To: <581901@nixpkgs.nixlore.dev>
-References: <581901@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Window content is black on startup
+Date: Sun, 01 Nov 2026 22:25:33 +0000
+Message-ID: <581876.c6564795196@nixpkgs.nixlore.dev>
+In-Reply-To: <581876@nixpkgs.nixlore.dev>
+References: <581876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581876#issuecomment-6564795196
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c7fe019868371b486c5ee9f76eed1e6e75ea79f.
+@w-lfchen I had repeated problems with Wayland 1-2 years ago and AFAIR had to disable gpu acceleration. In the past three months I had to fix `StartupWMClass` in the desktop file twice (a few weeks apart) because the application logo was not properly displayed. Now the error in this issue. I might have forgotten something. It just seems to be brittle. I don't remember having to manually fix things that often for any other application.
