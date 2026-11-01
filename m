@@ -1,46 +1,103 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: fix darwin builds and unbreak (3/4)
-Date: Sun, 01 Nov 2026 23:37:57 +0000
-Message-ID: <581957.c6565601187@nixpkgs.nixlore.dev>
-In-Reply-To: <581957@nixpkgs.nixlore.dev>
-References: <581957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.49 -> 4.0.50
+Date: Sun, 01 Nov 2026 23:44:44 +0000
+Message-ID: <581950.c6565674707@nixpkgs.nixlore.dev>
+In-Reply-To: <581950@nixpkgs.nixlore.dev>
+References: <581950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957#issuecomment-6565601187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581950#issuecomment-6565674707
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
 
-Command: `nixpkgs-review pr 581957`
-Commit: [`77817ffddc110dc3e5ff3c0f8378c07aaf2236e9`](https://github.com/NixOS/nixpkgs/commit/77817ffddc110dc3e5ff3c0f8378c07aaf2236e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77817ffddc110dc3e5ff3c0f8378c07aaf2236e9..pull/581957/head))
-Merge: [`1b0338be0778a1072a8447bd4e07b6bc0943c4ff`](https://github.com/NixOS/nixpkgs/commit/1b0338be0778a1072a8447bd4e07b6bc0943c4ff)
+Command: `nixpkgs-review pr 581950`
+Commit: [`4e68f6396de2c8ed64b19b1bd57da45133970b1c`](https://github.com/NixOS/nixpkgs/commit/4e68f6396de2c8ed64b19b1bd57da45133970b1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e68f6396de2c8ed64b19b1bd57da45133970b1c..pull/581950/head))
+Merge: [`30d6e08de11e95a73dbb2919320eeb887fbe535d`](https://github.com/NixOS/nixpkgs/commit/30d6e08de11e95a73dbb2919320eeb887fbe535d)
 
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/41360939325/attempts/1
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/41356468776/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+:white_check_mark: 50 packages built:
+
+- bootiso
+- collectd
+- appvm
+- distrobuilder
+- fwanalyzer
+- fwup
+- gnome-boxes
+- gparted
+- gparted-full
+- OVMFFull
+- ipxe
+- impression
+- kraft
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- limine-full
+- memtest86-efi
+- mgmt
+- minikube
+- mtools
+- field-monitor
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- ocamlPackages.ocaml-solo5 (ocamlPackages_latest.ocaml-solo5)
+- librenms
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt-python
+- python313Packages.xen
+- python314Packages.libvirt-python
+- xen (python314Packages.xen)
+- qemu_xen
+- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_4_0.ruby-libvirt
+- solo5
+- syslinux
+- ubports-pdk
+- quickemu
+- virt-manager
+- virt-top
+- virt-viewer
+- unetbootin
+- wimlib
+- virtnbdbackup
+- xen-guest-agent
+- woeusb
+- quickgui
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+:x: 11 packages failed to build:
+
+- fwup
+- fwanalyzer
+- gparted
+- gparted-full
+- ipxe
+- limine-full
+- memtest86-efi
+- mtools
+- ubports-pdk
+- gnome-boxes
+- OVMFFull
 
 ---
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 9 packages built:
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
 
-- element
-- enigma
-- evebox
-- flitter
-- git-chain
-- git-instafix
-- gittyup
-- grit
-- klog-rs
+- OVMFFull
+- mtools
+- wimlib
