@@ -1,19 +1,32 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "sehHeiden" <sehHeiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] girara,zathuraPkgs: cleanup and modernize
-Date: Sun, 01 Nov 2026 04:34:25 +0000
-Message-ID: <568046.c6553457079@nixpkgs.nixlore.dev>
-In-Reply-To: <568046@nixpkgs.nixlore.dev>
-References: <568046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-{office,nx}: 2024.1234 -> 2026.1504
+Date: Sun, 01 Nov 2026 21:34:09 +0000
+Message-ID: <567623.c6564203861@nixpkgs.nixlore.dev>
+In-Reply-To: <567623@nixpkgs.nixlore.dev>
+References: <567623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046#issuecomment-6553457079
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567623#issuecomment-6564203861
+X-GitHub-Login: sehHeiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to merge, but first I don't understand why was `gtk-mac-integration` removed.
+Thanks — both points addressed.
 
-As far as I can tell, `gtk-mac-integration` is a gtk3 (or gtk2) thing, considering it defaults to gtk3 and there is no gtk4 version exposed. I don't have a mac to test, so if there's any regressions associated with removing this, please let me know and I'll add it back.
+- The PR template is back and filled in.
+- Now built and tested on x86_64-linux (details in the body): hashes recomputed and matching, both packages build, `ldd` clean for all six binaries, and textmaker from both packages starts and shows a working window. It was opened untested before, sorry about that.
+- Bumped to 1504 rather than 1502, which was already one service pack behind.
 
-Also, on further inspection, it appears to not support gtk4: https://gitlab.gnome.org/GNOME/gtk-mac-integration
+One question, because upstream's release timeline surprised me:
+
+```
+2026-04-11   Office 2024 revision 1234 uploaded   (what nixpkgs pins today)
+2026-09-27   this PR opened                        (2026.1502)
+2026-09-28   Office 2026 service pack 1504
+2026-10-05   Office 2024 revision 1238 uploaded    (newer than 1504)
+```
+
+So the 2024 line received a fresh revision a week after the 2026 service pack, and nine days after this PR was opened. I moved the default to 2026 following the edition bump in 53953bbd and left `officeVersion` as the opt-in for 2024 users.
+
+Is that the right call? Or should the 2024 line get its own attribute (`softmaker-office-2024`, pinned at 1238) so both editions stay installable without an override?
