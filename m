@@ -1,15 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-manager: remove unused nodejs_22 input
-Date: Sun, 01 Nov 2026 22:00:57 +0000
-Message-ID: <581959.merged.1793570457@nixpkgs.nixlore.dev>
-In-Reply-To: <581959@nixpkgs.nixlore.dev>
-References: <581959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: fix darwin builds and unbreak (1/4)
+Date: Sun, 01 Nov 2026 22:03:52 +0000
+Message-ID: <581955.rc4437542862@nixpkgs.nixlore.dev>
+In-Reply-To: <581955.patch.4f9ed0d5c4f9@nixpkgs.nixlore.dev>
+References: <581955@nixpkgs.nixlore.dev> <581955.patch.4f9ed0d5c4f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581959
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581955#discussion_r4437542862
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c134069e6ddfd67293afea272927dbd5bb91ca.
+> diff --git a/pkgs/by-name/ac/acme-dns/package.nix b/pkgs/by-name/ac/acme-dns/package.nix
+
+```suggestion
+  fetchFromGitHub,
+  iana-etc,
+  libredirect,
+```
