@@ -1,44 +1,21 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.14.2 -> 0.17.1
-Date: Sun, 01 Nov 2026 11:45:04 +0000
-Message-ID: <581691.c6557485899@nixpkgs.nixlore.dev>
-In-Reply-To: <581691@nixpkgs.nixlore.dev>
-References: <581691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_12: init at 1.12.0
+Date: Sun, 01 Nov 2026 11:46:30 +0000
+Message-ID: <581676.c6557500025@nixpkgs.nixlore.dev>
+In-Reply-To: <581676@nixpkgs.nixlore.dev>
+References: <581676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581691#issuecomment-6557485899
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581676#issuecomment-6557500025
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I pushed the fixed patch here: https://github.com/oddlama/nixpkgs/tree/update/kanidm_1_12
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`68fadf2`](https://github.com/Defelo/nixpkgs-review-gha/commit/68fadf24d8ed3093b1ed248658f8e264c388b7fb))
+> I would like to understand what these patches are solving that can't be solved via migrations. Also whether it wouldn't be possible to at least move closer towards migrations.
 
-Command: `nixpkgs-review pr 581691`
-Commit: [`9748008764729483b39748ae48efc676d67983d4`](https://github.com/NixOS/nixpkgs/commit/9748008764729483b39748ae48efc676d67983d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9748008764729483b39748ae48efc676d67983d4..pull/581691/head))
-Merge: [`e1987f63e5a2480681fe573bae01df98497db67f`](https://github.com/NixOS/nixpkgs/commit/e1987f63e5a2480681fe573bae01df98497db67f)
+all the patches do is enable provisioning of oauth2 secret values and the idm_admin password. all other things are done via the supported kanidm API and are not related to these patches at all. Kandim always wants to be the source of truth for the secrets while declarative nix configs want to do the same so that's where the conflict comes from i guess. It's probably a good idea to look at migrations for kanidm provision instead of using the API, but they cannot solve the issue with the secrets.
 
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/41300127036/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- spotifast
+Theoretically if kandim would support hashes for basic secrets (like authelia) we could get rid of the patches. Would be great if we could get that upstream, but I'm not sure if that will ever be realized at this time.
