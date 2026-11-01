@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kismet: 2025-09-R1 -> 2026-10-R1
-Date: Sun, 01 Nov 2026 18:39:49 +0000
-Message-ID: <581877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kismet: 2025-09-R1 -> 2026-10-R1
+Date: Sun, 01 Nov 2026 18:39:50 +0000
+Message-ID: <581877.patch.616532c90c52@nixpkgs.nixlore.dev>
+In-Reply-To: <581877@nixpkgs.nixlore.dev>
+References: <581877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581877/commits/616532c90c52498dbf75a5211ad441eed0e8ddc3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581284.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ed8a7e0df93f75a687845f19afb5be0c9e562ae7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581877
-base-commit: b2b11c1ec65a208b0fa280ef015469ff9dd76643
+ pkgs/by-name/ki/kismet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
+index 4f992ffb2e60..d2c6e895a263 100644
+--- a/pkgs/by-name/ki/kismet/package.nix
++++ b/pkgs/by-name/ki/kismet/package.nix
+@@ -34,13 +34,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kismet";
+-  version = "2025-09-R1";
++  version = "2026-10-R1";
+ 
+   src = fetchFromGitHub {
+     owner = "kismetwireless";
+     repo = "kismet";
+     tag = "kismet-${finalAttrs.version}";
+-    hash = "sha256-bwgeBIa5P1he0azWBu1YTXS9EGlHdJK8hS6A5Rj9XU4=";
++    hash = "sha256-thYxqddJuRUDRLx5lhuDEHOQIqYNuj/OHo/KJETXqnc=";
+   };
+ 
+   postPatch = ''
