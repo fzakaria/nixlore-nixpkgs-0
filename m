@@ -1,23 +1,53 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] googlesans{-static}: init at 14.000, googlesans-flex: init at 5.000
-Date: Sun, 01 Nov 2026 13:39:35 +0000
-Message-ID: <572304.rc4435859738@nixpkgs.nixlore.dev>
-In-Reply-To: <572304.rc4435220556@nixpkgs.nixlore.dev>
-References: <572304@nixpkgs.nixlore.dev> <572304.rc4435220556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch-assets: 1.22.0-unstable-2026-08-13 -> 1.22.0-unstable-2026-10-01
+Date: Sun, 01 Nov 2026 20:26:03 +0000
+Message-ID: <572161.c6563426853@nixpkgs.nixlore.dev>
+In-Reply-To: <572161@nixpkgs.nixlore.dev>
+References: <572161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304#discussion_r4435859738
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572161#issuecomment-6563426853
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/googlesans-static/package.nix b/pkgs/by-name/go/googlesans-static/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-I was wondering about it as well!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-My intention was not to bloat `all-packages.nix` any further unless necessary.
-There are instances of simple package overrides like [`p7zip-rar`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/p7/p7zip-rar/package.nix) and [`sfrotz`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sf/sfrotz/package.nix) and the `pkgs/by-name` README mentions such overrides as well:
-https://github.com/NixOS/nixpkgs/blob/0dec4b6e53a77551dc218f7ead7b0fca11bab0ec/pkgs/by-name/README.md?plain=1#L91-L105
+Command: `nixpkgs-review pr 572161`
+Commit: [`30e0d734f740ad97f202fc6211c3ff752f4e70cb`](https://github.com/NixOS/nixpkgs/commit/30e0d734f740ad97f202fc6211c3ff752f4e70cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e0d734f740ad97f202fc6211c3ff752f4e70cb..pull/572161/head))
+Merge: [`33501cc5ab7de8fa388a10c6d4980d92a9feb344`](https://github.com/NixOS/nixpkgs/commit/33501cc5ab7de8fa388a10c6d4980d92a9feb344)
 
-So I believe it's fine? Any clarification if I'm wrong would be appreciated though.
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/41343174075/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- retroarch-assets
+- retroarch
+- parallel-launcher
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- retroarch-assets
+- retroarch
+- retroarch-full
+- retroarch-free
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- retroarch-assets
