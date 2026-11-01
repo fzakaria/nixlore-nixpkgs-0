@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.easy-floorplan: 3.1.0 -> 3.2.0
-Date: Sun, 01 Nov 2026 13:06:25 +0000
-Message-ID: <581746.patch.30ca3cdd0adf@nixpkgs.nixlore.dev>
-In-Reply-To: <581746@nixpkgs.nixlore.dev>
-References: <581746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steghide: drop
+Date: Sun, 01 Nov 2026 13:07:09 +0000
+Message-ID: <581747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581746/commits/30ca3cdd0adf634b9eea2b438038c52177b85e63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581747
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/easy-floorplan/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There hasn't been any upstream maintenance since 2003, which you can see [here](https://steghide.sourceforge.net/) (this should probably have been the homepage instead of Github). This is not going to see any maintenance anymore, and if you click around on Sourceforge you find various people mentioning stuff not working.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-index 8c4d11b071cd..c09397dbabec 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "easy-floorplan";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nicosandller";
-     repo = "easy-floorplan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PavhBlVsuCL1cG2zVhiWKUmmsCbj9nEvXXXX8ehlL64=";
-+    hash = "sha256-Rx7FiIufLGE5zRZFoCQPQByYzs4LvH6XZSKlMlsxlZ0=";
-   };
- 
-   npmDepsHash = "sha256-hY9YRAac/gr2iOQD5ionYKh1mCh4tgXGIpXjFPjcHeE=";
+Relates to [579930](https://github.com/NixOS/nixpkgs/issues/579930)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581747
+base-commit: 349d70138110d7742c8bfdfff55fd78980930853
