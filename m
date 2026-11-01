@@ -1,62 +1,36 @@
-From: "whoomee" <git@miglix.eu>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: use native zstd and aws-lc
-Date: Sun, 01 Nov 2026 01:44:37 +0000
-Message-ID: <581612.patch.84f55dc24634@nixpkgs.nixlore.dev>
-In-Reply-To: <581612@nixpkgs.nixlore.dev>
-References: <581612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] golangci-lint: 2.12.2 -> 2.13.1
+Date: Sun, 01 Nov 2026 01:50:49 +0000
+Message-ID: <581610.c6551980683@nixpkgs.nixlore.dev>
+In-Reply-To: <581610@nixpkgs.nixlore.dev>
+References: <581610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581612/commits/84f55dc246342a05635611e71f5b7b4fa1d38ecb
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581610#issuecomment-6551980683
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devenv/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index a8aa99767ef7..c9b2dadf7bb3 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -11,6 +11,7 @@
-   testers,
-   cachix,
-   nixVersions,
-+  aws-lc,
-   openssl,
-   dbus,
-   protobuf,
-@@ -19,6 +20,7 @@
-   glibcLocalesUtf8,
-   boehmgc,
-   libghostty-vt,
-+  zstd,
-   llvmPackages,
-   nixd,
-   bash,
-@@ -68,7 +70,6 @@ buildRustPackage {
-   env = {
-     RUSTFLAGS = "--cfg tracing_unstable";
-     LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
--    OPENSSL_NO_VENDOR = "1";
-     DEVENV_IS_RELEASE = true;
-   };
- 
-@@ -91,6 +92,7 @@ buildRustPackage {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     openssl
-     sqlite
-     dbus
-@@ -103,6 +105,7 @@ buildRustPackage {
-     nix_components.nix-cmd-c
-     nix_components.nix-fetchers-c
-     nix_components.nix-main-c
-+    zstd
-   ];
- 
-   nativeCheckInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581610`
+Commit: `69b80b658c7b2aa96806ab2384fff513f7a2e2ca`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
