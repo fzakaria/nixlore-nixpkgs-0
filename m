@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roughenough: init at 2.2.0
-Date: Sat, 31 Oct 2026 23:57:13 +0000
-Message-ID: <577752.merged.1793491033@nixpkgs.nixlore.dev>
-In-Reply-To: <577752@nixpkgs.nixlore.dev>
-References: <577752@nixpkgs.nixlore.dev>
+Subject: Re: traefik: security issues < 3.7.14 (backport needed)
+Date: Sun, 01 Nov 2026 02:32:57 +0000
+Message-ID: <577777.c6552378418@nixpkgs.nixlore.dev>
+In-Reply-To: <577777@nixpkgs.nixlore.dev>
+References: <577777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577752
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577777#issuecomment-6552378418
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 459a5101a8597250b0bb68480548469e5c586002.
+#581585
