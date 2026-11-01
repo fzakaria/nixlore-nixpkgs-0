@@ -1,15 +1,31 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-explorer: 0-unstable-2026-10-23 -> 0-unstable-2026-10-29
-Date: Sun, 01 Nov 2026 12:31:35 +0000
-Message-ID: <581467.merged.1793536295@nixpkgs.nixlore.dev>
-In-Reply-To: <581467@nixpkgs.nixlore.dev>
-References: <581467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bepasty: fix build
+Date: Sun, 01 Nov 2026 16:26:21 +0000
+Message-ID: <581461.c6560652663@nixpkgs.nixlore.dev>
+In-Reply-To: <581461@nixpkgs.nixlore.dev>
+References: <581461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581467
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581461#issuecomment-6560652663
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b9ec7a57aaebcbf51b9587426114f0411912945.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581461`
+Commit: `e08f8ffd01f9f7b706748540ddf4c66a4d2c4089`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.xstatic-jquery-ui
+- python314Packages.xstatic-jquery-file-upload
+- python314Packages.xstatic-jquery-ui
+- python313Packages.xstatic-jquery-file-upload
+- bepasty
