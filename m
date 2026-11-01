@@ -1,47 +1,38 @@
-From: "VulpesDaemon" <VulpesDaemon@users.noreply.github.com>
+From: "VulpesDaemon" <vulpesdaemon7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] update purpur to 26.3
-Date: Sun, 01 Nov 2026 00:19:05 +0000
-Message-ID: <581601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update purpur to 26.3
+Date: Sun, 01 Nov 2026 00:19:06 +0000
+Message-ID: <581601.patch.1894b21bd615@nixpkgs.nixlore.dev>
+In-Reply-To: <581601@nixpkgs.nixlore.dev>
+References: <581601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581601/commits/1894b21bd615504116fc50f39e1deba7a3dd82ea
 X-GitHub-Login: VulpesDaemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581601
-base-commit: d357a2b54f0b6dc4aeb4e993190a52cf151b6f24
+ pkgs/by-name/pu/purpur/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pu/purpur/package.nix b/pkgs/by-name/pu/purpur/package.nix
+index 51fdcf6a53a2..fd4f06b3b9d9 100644
+--- a/pkgs/by-name/pu/purpur/package.nix
++++ b/pkgs/by-name/pu/purpur/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "purpur";
+-  version = "1.21.10r2535";
++  version = "26.3r2655";
+ 
+   src = fetchurl {
+     url = "https://api.purpurmc.org/v2/purpur/${
+       builtins.replaceStrings [ "r" ] [ "/" ] finalAttrs.version
+     }/download";
+-    sha256 = "sha256-QVl4Nnewi2OVeC5hUMsoZGxw7ZiLeUjAngGqWl6Q9Ug=";
++    sha256 = "sha256-1feff23a8c060b51d8732814a429d0eb1d0cecd4dc8f934cb2b139dfc4e69e57=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
