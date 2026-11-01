@@ -1,47 +1,38 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{google-cloud-artifact-registry: 1.22.0 -> 1.23.0,google-cloud-compute: 1.42.0 -> 1.56.0}
-Date: Sun, 01 Nov 2026 17:14:37 +0000
-Message-ID: <581842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-cloud-artifact-registry: 1.22.0 -> 1.23.0
+Date: Sun, 01 Nov 2026 17:14:38 +0000
+Message-ID: <581842.patch.b8d893a76946@nixpkgs.nixlore.dev>
+In-Reply-To: <581842@nixpkgs.nixlore.dev>
+References: <581842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581842/commits/b8d893a76946b8b5021f888f3658c2cf4b718515
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581842
-base-commit: a857a8e2b51d4df246b567ac8da5c84f747a4474
+ .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+index e10f2d5e3850..67aa528a6503 100644
+--- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
++++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-artifact-registry";
+-  version = "1.22.0";
++  version = "1.23.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "google_cloud_artifact_registry";
+     inherit version;
+-    hash = "sha256-DoFzqXrmld/PAsgyd6D9V04aOb5AnaY0W5Rb6+V3rZQ=";
++    hash = "sha256-PeA29DdEMfdCp8FH6Bm7FgpU0JiuEcVnq2XvHfX9JzQ=";
+   };
+ 
+   build-system = [ setuptools ];
