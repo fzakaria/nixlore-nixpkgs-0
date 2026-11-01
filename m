@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylint: 4.0.6-unstable-2026-07-14 -> 4.1.2
-Date: Fri, 30 Oct 2026 05:27:05 +0000
-Message-ID: <546660.closed.1793338025@nixpkgs.nixlore.dev>
-In-Reply-To: <546660@nixpkgs.nixlore.dev>
-References: <546660@nixpkgs.nixlore.dev>
+Subject: Re: thrift: security issues < 0.24.0
+Date: Sun, 01 Nov 2026 00:50:34 +0000
+Message-ID: <546584.c6551390702@nixpkgs.nixlore.dev>
+In-Reply-To: <546584@nixpkgs.nixlore.dev>
+References: <546584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546660
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546584#issuecomment-6551390702
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backported in #566086
