@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-simple-blog: fix build & modernise
-Date: Fri, 30 Oct 2026 22:15:23 +0000
-Message-ID: <553750.merged.1793398523@nixpkgs.nixlore.dev>
-In-Reply-To: <553750@nixpkgs.nixlore.dev>
-References: <553750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vlc: init module
+Date: Sun, 01 Nov 2026 17:18:48 +0000
+Message-ID: <554009.c6561265499@nixpkgs.nixlore.dev>
+In-Reply-To: <554009@nixpkgs.nixlore.dev>
+References: <554009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553750
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554009#issuecomment-6561265499
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e713931bc4065064cf6166466a2868c0505b05f.
+Given it has been a bit over a month without further reviews, I'll go ahead and merge this.
