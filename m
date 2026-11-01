@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neatvnc: 1.0.3 -> 1.0.4
-Date: Sun, 01 Nov 2026 20:11:01 +0000
-Message-ID: <581900.c6563253062@nixpkgs.nixlore.dev>
-In-Reply-To: <581900@nixpkgs.nixlore.dev>
-References: <581900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 2.5.5 -> 2.5.6
+Date: Sun, 01 Nov 2026 20:12:39 +0000
+Message-ID: <581904.c6563272443@nixpkgs.nixlore.dev>
+In-Reply-To: <581904@nixpkgs.nixlore.dev>
+References: <581904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581900#issuecomment-6563253062
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581904#issuecomment-6563272443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport in https://github.com/NixOS/nixpkgs/pull/581909
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7886
