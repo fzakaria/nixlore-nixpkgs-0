@@ -1,48 +1,20 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-10-15 -> 0-unstable-2026-10-24
-Date: Sun, 01 Nov 2026 20:49:41 +0000
-Message-ID: <581556.c6563695283@nixpkgs.nixlore.dev>
-In-Reply-To: <581556@nixpkgs.nixlore.dev>
-References: <581556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] various: fix builds and unbreak on darwin
+Date: Sun, 01 Nov 2026 20:50:24 +0000
+Message-ID: <581583.c6563703013@nixpkgs.nixlore.dev>
+In-Reply-To: <581583@nixpkgs.nixlore.dev>
+References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581556#issuecomment-6563695283
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#issuecomment-6563703013
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@iedame: Understandable, I'll split this PR up if that's desirable. I wanted to strike a balance of not creating 50 PRs, whilst not making it too much to review, and I'll admit I'm not too sure where the best line there is.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+On force pushing: is that not the norm in nixpkgs? I was of the impression that PRs were expected to have commits squashed up and such regularly. If that makes things harder to review, please point me in the right direction, as my goal isn't to make things hard :)
 
-Command: `nixpkgs-review pr 581556`
-Commit: [`d6d0410a7df298fc151e5f2bb9595ad1308e726c`](https://github.com/NixOS/nixpkgs/commit/d6d0410a7df298fc151e5f2bb9595ad1308e726c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6d0410a7df298fc151e5f2bb9595ad1308e726c..pull/581556/head))
-Merge: [`20e2f38025c569aefffb31aac26d512799a2c82b`](https://github.com/NixOS/nixpkgs/commit/20e2f38025c569aefffb31aac26d512799a2c82b)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/41343273725/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.swanstation
-- retroarch-free
-- retroarch-full
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.swanstation
-- retroarch-free
-- retroarch-full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+In the meantime, I'm running a build currently to see how many of the "broken on hydra since X" still build when reverted (wrt the discussion above)
