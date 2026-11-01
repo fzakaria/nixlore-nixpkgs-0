@@ -1,41 +1,64 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: 2.5.5 -> 2.5.6
-Date: Sun, 01 Nov 2026 20:09:08 +0000
-Message-ID: <581904.c6563230632@nixpkgs.nixlore.dev>
-In-Reply-To: <581904@nixpkgs.nixlore.dev>
-References: <581904@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-26.05] cargo-binstall: 1.19.1 -> 1.26.2
+Date: Sun, 01 Nov 2026 20:10:35 +0000
+Message-ID: <581907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581904#issuecomment-6563230632
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Manual backport of:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+- #529681
+- #533834
+- #541848
+- #545647
+- #555513
+- #560306
+- #567186
+- #570145
+- #571054
+- #573835
+- #575400
+- #581649
 
-Command: `nixpkgs-review pr 581904`
-Commit: [`69906ad1f1342b2abda4e1656953b403beabb391`](https://github.com/NixOS/nixpkgs/commit/69906ad1f1342b2abda4e1656953b403beabb391) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69906ad1f1342b2abda4e1656953b403beabb391..pull/581904/head))
-Merge: [`99e91871c0a667b950d6e69ce73b9c40eed03070`](https://github.com/NixOS/nixpkgs/commit/99e91871c0a667b950d6e69ce73b9c40eed03070)
+Fixes eMudhra issues (Tracking: https://github.com/NixOS/nixpkgs/issues/576485)
 
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/41344745906/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sparrow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sparrow
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/581907
+base-commit: 9a12ba9c8e26d025e01a3f2e510219b5b3b0227d
