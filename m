@@ -1,17 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2026.10.0 -> 2026.10.1
-Date: Sun, 01 Nov 2026 03:45:47 +0000
-Message-ID: <581323.r5726282643@nixpkgs.nixlore.dev>
-In-Reply-To: <581323@nixpkgs.nixlore.dev>
-References: <581323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sd-image: fix strict shell checking for `expand-root-partition`
+Date: Sun, 01 Nov 2026 05:04:25 +0000
+Message-ID: <581325.r5726569459@nixpkgs.nixlore.dev>
+In-Reply-To: <581325@nixpkgs.nixlore.dev>
+References: <581325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581323#pullrequestreview-5726282643
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581325#pullrequestreview-5726569459
+X-GitHub-Login: Squawkykaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Reviewed-by: Squawkykaka <Squawkykaka@users.noreply.github.com>
