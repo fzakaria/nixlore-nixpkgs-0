@@ -1,60 +1,62 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xorg-server: 21.1.24 -> 21.1.25
-Date: Sun, 01 Nov 2026 05:15:05 +0000
-Message-ID: <581653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xorg-server: 21.1.24 -> 21.1.25
+Date: Sun, 01 Nov 2026 05:15:06 +0000
+Message-ID: <581653.patch.7542f840fab8@nixpkgs.nixlore.dev>
+In-Reply-To: <581653@nixpkgs.nixlore.dev>
+References: <581653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581653/commits/7542f840fab82c975a82e5dada6cbf6f388c38e1
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-Xorg server bump held off due to regression with AMD GPUs and finally found the cause. Upstream cherry picked from master onto the 21.1 branch and had to revert, we are also picking up the revert as a patch so we don't face the same issue. Announcement shows 12 CVEs being patched with various improvements.
-
-Supersedes: #575526
-
-## Links
-Announcement:
-https://lists.x.org/archives/xorg-announce/2026-October/003748.html
-Revert Commit:
-https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd
-Main issue around the breakage:
-https://gitlab.freedesktop.org/xorg/xserver/-/work_items/1930
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581653
-base-commit: fb127223f4ca2c47f832241d71f08340be4118a1
+ pkgs/by-name/xo/xorg-server/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 9a9f64b499d4..f5731276d101 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -11,6 +11,7 @@
+   # deps
+   dbus,
+   dri-pkgconfig-stub,
++  fetchpatch,
+   font-util,
+   libdrm,
+   libepoxy,
+@@ -60,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
+   # necessary, these can be moved out of lockstep in order to merge updates
+   # quickly.
+-  version = "21.1.24";
++  version = "21.1.25";
+ 
+   outputs = [
+     "out"
+@@ -69,10 +70,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gk6zbKZcw7G5NlZtZ3qXhuE8Ec1YBulRrFXz9c45hK8=";
++    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
+   };
+ 
+-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
++  patches = [
++    # Revert "damage: Unlink a damage from the list it was actually inserted on"
++    # Upstream broke AMD drivers see issue below.
++    # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1930
++    (fetchpatch {
++      name = "revert-damage-unlink-abi-break.patch";
++      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
++      hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
++    })
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     ./darwin/bundle_main.patch
+     ./darwin/find-cpp.patch
+     ./darwin/stub.patch
