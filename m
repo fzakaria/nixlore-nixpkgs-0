@@ -1,15 +1,26 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xonsh: 0.24.2 -> 0.25.0
-Date: Sun, 01 Nov 2026 05:11:03 +0000
-Message-ID: <580562.c6553769873@nixpkgs.nixlore.dev>
-In-Reply-To: <580562@nixpkgs.nixlore.dev>
-References: <580562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weewx,nixos/weewx: init at 5.6.0, init module
+Date: Sun, 01 Nov 2026 05:12:24 +0000
+Message-ID: <580566.r5726586153@nixpkgs.nixlore.dev>
+In-Reply-To: <580566@nixpkgs.nixlore.dev>
+References: <580566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580562#issuecomment-6553769873
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580566#pullrequestreview-5726586153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
