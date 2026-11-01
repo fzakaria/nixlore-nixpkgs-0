@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/unpackerr: configure via environment variables
-Date: Sun, 01 Nov 2026 09:01:24 +0000
-Message-ID: <581672.patch.88d144b06a6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/unpackerr: add dataDir and logDir options
+Date: Sun, 01 Nov 2026 09:01:25 +0000
+Message-ID: <581672.patch.420bf30ed2cd@nixpkgs.nixlore.dev>
 In-Reply-To: <581672@nixpkgs.nixlore.dev>
 References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/88d144b06a6e5527c16e23f8b39a29b5948fa395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/420bf30ed2cdb459fafd9e59488aef72982a5236
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,135 +14,119 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- nixos/modules/services/misc/unpackerr.nix | 79 +++++++++++++++++++----
- 1 file changed, 67 insertions(+), 12 deletions(-)
+ nixos/modules/services/misc/unpackerr.nix | 60 ++++++++++++++++++++++-
+ 1 file changed, 59 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-index 9087e486615e..32a05d933b72 100644
+index 32a05d933b72..08703491a2cd 100644
 --- a/nixos/modules/services/misc/unpackerr.nix
 +++ b/nixos/modules/services/misc/unpackerr.nix
-@@ -2,23 +2,76 @@
-   config,
-   lib,
-   pkgs,
--  utils,
-   ...
- }:
- let
-   inherit (lib)
-+    concatMapAttrs
-+    elem
-     getExe
-     getExe'
-+    imap0
-+    isAttrs
-+    isList
-+    mergeAttrsList
+@@ -13,11 +13,13 @@ let
+     imap0
+     isAttrs
+     isList
++    literalMD
+     mergeAttrsList
      mkEnableOption
      mkIf
      mkOption
      mkPackageOption
-+    optionalAttrs
-+    toUpper
-+    ;
-+  inherit (lib.cli) toCommandLineShellGNU;
-+  inherit (lib.generators) mkValueStringDefault;
-+  inherit (lib.types)
-+    attrsOf
-+    bool
-+    float
-+    int
-+    listOf
-+    oneOf
-+    passwdEntry
-+    str
-+    submodule
++    optional
+     optionalAttrs
+     toUpper
      ;
--  inherit (lib.types) passwdEntry str;
- 
-   cfg = config.services.unpackerr;
--  configFormat = pkgs.formats.toml { };
--  configFile = configFormat.generate "unpackerr.conf" cfg.settings;
-+
-+  settingsType =
-+    oneOf [
-+      bool
-+      int
-+      float
-+      str
-+      (attrsOf settingsType)
-+      (listOf settingsType)
-+    ]
-+    // {
-+      description = "Unpackerr setting value";
-+    };
-+
-+  mapSettings = [
-+    "cmdhook"
-+    "custom_ids"
-+    "folder"
-+    "headers"
-+    "lidarr"
-+    "radarr"
-+    "readarr"
-+    "roles"
-+    "sonarr"
-+    "webhook"
-+  ];
-+  toEnv =
-+    keepCase: name: value:
-+    if isAttrs value then
-+      concatMapAttrs (
-+        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
-+      ) value
-+    else if isList value then
-+      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
-+    else
-+      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
- in
- {
-   options = {
-@@ -26,7 +79,7 @@ in
+@@ -26,9 +28,11 @@ let
+   inherit (lib.types)
+     attrsOf
+     bool
++    externalPath
+     float
+     int
+     listOf
++    nullOr
+     oneOf
+     passwdEntry
+     str
+@@ -79,7 +83,25 @@ in
        enable = mkEnableOption "Unpackerr";
  
        settings = mkOption {
--        type = configFormat.type;
-+        type = submodule { freeformType = settingsType; };
+-        type = submodule { freeformType = settingsType; };
++        type = submodule {
++          freeformType = settingsType;
++          options = {
++            log_file = mkOption {
++              default = if isNull cfg.logDir then null else "%L/%N/unpackerr.log";
++              defaultText = literalMD "`/var/log/unpackerr/unpackerr.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
++              description = "Path of Unpackerr's log file, derived from [](#opt-services.unpackerr.logDir).";
++              readOnly = true;
++              type = nullOr str;
++            };
++            webserver.log_file = mkOption {
++              default = if isNull cfg.logDir then null else "%L/%N/http.log";
++              defaultText = literalMD "`/var/log/unpackerr/http.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
++              description = "Path of Unpackerr's HTTP log file, derived from [](#opt-services.unpackerr.logDir).";
++              readOnly = true;
++              type = nullOr str;
++            };
++          };
++        };
          default = { };
          example = {
            radarr.main = {
-@@ -39,9 +92,10 @@ in
-           };
-         };
-         description = ''
--          Unpackerr TOML configuration as a Nix attribute set.
--          Refer to [Unpackerr docs](https://unpackerr.zip/docs/install/configuration) for details.
--          For setting secrets refer to this [section](https://unpackerr.zip/docs/install/configuration/#secrets-and-passwords).
-+          Unpackerr [settings](https://unpackerr.zip/docs/install/configuration),
-+          passed as `UN_*` environment variables that override the config file saved by its web UI.
-+          Names are a variable's segments with field names in lowercase,
-+          e.g. `sonarr.main.paths = [ "/downloads" ]` sets `UN_SONARR_main_PATHS_0`.
-         '';
+@@ -111,12 +133,47 @@ in
+         description = "Group under which Unpackerr runs.";
        };
  
-@@ -67,15 +121,16 @@ in
++      dataDir = mkOption {
++        default = "/var/lib/unpackerr";
++        description = ''
++          Directory for the config file saved by the web UI,
++          and for the history if [](#opt-services.unpackerr.logDir) is `null`.
++          If not `/var/lib/unpackerr`, it is bind-mounted there.
++        '';
++        type = externalPath;
++      };
++
++      logDir = mkOption {
++        default = null;
++        description = ''
++          Directory for the log files and the history,
++          or `null` to log only to the journal.
++          If not `/var/log/unpackerr`, it is bind-mounted there.
++        '';
++        example = "/var/log/unpackerr";
++        type = nullOr externalPath;
++      };
++
+       package = mkPackageOption pkgs "unpackerr" { };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+     systemd = {
++      mounts =
++        optional (cfg.dataDir != "/var/lib/unpackerr") {
++          options = "bind";
++          wantedBy = [ "local-fs.target" ];
++          what = cfg.dataDir;
++          where = "/var/lib/unpackerr";
++        }
++        ++ optional (!isNull cfg.logDir && cfg.logDir != "/var/log/unpackerr") {
++          options = "bind";
++          wantedBy = [ "local-fs.target" ];
++          what = cfg.logDir;
++          where = "/var/log/unpackerr";
++        };
++
+       services.unpackerr = {
          description = "Unpackerr Archive Extractor";
          after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-+        environment = toEnv false "UN" cfg.settings;
-         serviceConfig = {
-           Type = "exec";
-           User = cfg.user;
-           Group = cfg.group;
-           ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
--          ExecStart = utils.escapeSystemdExecArgs [
--            (getExe cfg.package)
--            "--config=${configFile}"
--          ];
-+          ExecStart = "${getExe cfg.package} ${
-+            toCommandLineShellGNU { } { config = "%S/%N/unpackerr.toml"; }
-+          }";
-+          StateDirectory = "%N";
+@@ -130,6 +187,7 @@ in
+           ExecStart = "${getExe cfg.package} ${
+             toCommandLineShellGNU { } { config = "%S/%N/unpackerr.toml"; }
+           }";
++          LogsDirectory = mkIf (!isNull cfg.logDir) "%N";
+           StateDirectory = "%N";
            Restart = "always";
          };
-       };
