@@ -1,43 +1,343 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [26.05] electron_45: init at 45.2.3
-Date: Sun, 01 Nov 2026 11:58:53 +0000
-Message-ID: <581617.c6557622737@nixpkgs.nixlore.dev>
-In-Reply-To: <581617@nixpkgs.nixlore.dev>
-References: <581617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: enable structuredAttrs for wandb-core
+Date: Sun, 01 Nov 2026 12:14:46 +0000
+Message-ID: <581600.c6557794437@nixpkgs.nixlore.dev>
+In-Reply-To: <581600@nixpkgs.nixlore.dev>
+References: <581600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581617#issuecomment-6557622737
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581600#issuecomment-6557794437
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not build yet.
-```
-Executing yarnBerryConfigHook
-Validating consistency between /build/src/electron/yarn.lock and /nix/store/kmmzzln0bmjpi3rj2bvzidadb1kw3095-offline/yarn.lock
-Validating consistency of missing-hashes.json
-➤ YN0000: Successfully set enableTelemetry to false
-➤ YN0000: Successfully set enableGlobalCache to false
-➤ YN0000: · Yarn 4.14.1
-➤ YN0000: ┌ Resolution step
-➤ YN0085: │ + typescript@patch:typescript@npm%3A7.0.2#optional!builtin<compat/typescript>::version=7.0.2&hash=5786d5
-➤ YN0085: │ - typescript@patch:typescript@npm%3A7.0.2#optional!builtin<compat/typescript>::version=7.0.2&hash=3bafbf
-➤ YN0000: └ Completed
-➤ YN0000: ┌ Fetch step
-➤ YN0001: │ Error: typescript@patch:typescript@npm%3A7.0.2#optional!builtin<compat/typescript>::version=7.0.2&hash=5786d5: ENOENT: no such file or directory, lstat '/node_modules/typescript/lib/_tsc.js'
-    at Bc (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:4:1321)
-    at Object.vje (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:4:1589)
-    at ps.lstatSync (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:148:205052)
-    at ps.lstatPromise (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:148:204825)
-    at bn.lstatPromise (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:9:2311)
-    at k1 (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:718:9044)
-    at mL (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:720:224)
-    at rP.patchPackage (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:724:2073)
-    at async S (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:197:1641)
-    at async x (/nix/store/jr0mbhgvqwj8rdgy3kisz9g7c61z4vcl-yarn-berry-offline-4.14.1/bin/yarn:197:1981)
-➤ YN0000: └ Completed in 0s 479ms
-➤ YN0000: · Failed with errors in 0s 599ms
-```
-Probably this: https://github.com/NixOS/nixpkgs/pull/554800#issuecomment-5384479868
-> The build error seems to be caused by a compatibility issue between TypeScript 7 and yarn < v4.17.1, see yarnpkg/berry#7190.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581600`
+Commit: `51d7532272aeed48682c8a8afc2fa3fcbaf2b6bd`
+
+---
+### `x86_64-linux`
+
+  ✅ 104 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.fireworks-ai
+- python313Packages.fastai
+- python313Packages.langchain-fireworks
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.cltk
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-core
+- python313Packages.argostranslate
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-cloud
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.spacy
+- python313Packages.pysbd
+- python313Packages.spacy-loggers
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.spacy-transformers
+- python313Packages.argos-translate-files
+- python313Packages.spacy-curated-transformers
+- python313Packages.llama-index-readers-txtai
+- python313Packages.translatehtml
+- python313Packages.wandb
+- python313Packages.llama-index-embeddings-openai
+- python314Packages.argostranslate
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-cli
+- python313Packages.spacy-lookups-data
+- python314Packages.cltk
+- python313Packages.llama-index
+- python314Packages.argos-translate-files
+- python314Packages.fireworks-ai
+- python314Packages.llama-index
+- python314Packages.llama-index-cli
+- python314Packages.llama-index-core
+- python314Packages.llama-index-embeddings-google-genai
+- python313Packages.textacy
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.skrl
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-llms-ollama
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-readers-database
+- python313Packages.torchtitan
+- python313Packages.libretranslate
+- python313Packages.textnets
+- python314Packages.libretranslate
+- python314Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-twitter
+- python314Packages.llama-index-llms-openai-like
+- python314Packages.llama-index-readers-txtai
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.pysbd
+- python314Packages.k-diffusion
+- python314Packages.spacy
+- python313Packages.llama-index-readers-s3
+- owocr
+- newelle
+- python314Packages.llama-index-readers-s3
+- python314Packages.spacy-transformers
+- python314Packages.llama-index-vector-stores-faiss
+- python314Packages.spacy-lookups-data
+- python314Packages.translatehtml
+- python314Packages.wandb
+- python314Packages.llama-index-graph-stores-neo4j
+- libretranslate
+- python314Packages.textacy
+- python314Packages.spacy-curated-transformers
+- python314Packages.spacy-loggers
+- python314Packages.llama-index-readers-json
+- python314Packages.fastai
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.langchain-fireworks
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.textnets
+- python314Packages.llama-index-readers-docling
+- python314Packages.kokoro
+- python313Packages.llama-index-readers-docling
+- python314Packages.torchtitan
+- python314Packages.llama-index-embeddings-huggingface
+- python313Packages.kokoro
+- python313Packages.llama-index-embeddings-huggingface
+- paperless-ngx
+- python314Packages.skrl
+- alpaca
+
+---
+### `aarch64-linux`
+
+  ✅ 104 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.fireworks-ai
+- python313Packages.cltk
+- python313Packages.argostranslate
+- python313Packages.fastai
+- python313Packages.langchain-fireworks
+- python313Packages.argos-translate-files
+- python313Packages.llama-index-core
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.pysbd
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.spacy
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.spacy-loggers
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-transformers
+- python313Packages.llama-cloud
+- python313Packages.llama-index-legacy
+- python313Packages.wandb
+- python313Packages.translatehtml
+- python314Packages.argostranslate
+- python313Packages.llama-index-cli
+- python313Packages.llama-index
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.spacy-lookups-data
+- newelle
+- python314Packages.llama-index-cli
+- python314Packages.llama-index-core
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-readers-twitter
+- python314Packages.llama-index-embeddings-google-genai
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python314Packages.fireworks-ai
+- python314Packages.llama-index
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-llms-ollama
+- python314Packages.langchain-fireworks
+- python314Packages.fastai
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-json
+- python314Packages.llama-index-readers-s3
+- python314Packages.argos-translate-files
+- python314Packages.llama-index-llms-openai-like
+- python313Packages.torchtitan
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.pysbd
+- python314Packages.llama-index-readers-twitter
+- python314Packages.spacy
+- python314Packages.libretranslate
+- python314Packages.spacy-loggers
+- python314Packages.spacy-lookups-data
+- python314Packages.spacy-transformers
+- python314Packages.llama-index-readers-txtai
+- python314Packages.cltk
+- libretranslate
+- python314Packages.translatehtml
+- python314Packages.wandb
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.llama-index-vector-stores-faiss
+- python313Packages.libretranslate
+- python314Packages.llama-index-readers-database
+- python314Packages.llama-index-node-parser-docling
+- python313Packages.textacy
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.spacy-curated-transformers
+- python314Packages.textacy
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.kokoro
+- python314Packages.textnets
+- python313Packages.textnets
+- python313Packages.llama-index-embeddings-huggingface
+- alpaca
+- python314Packages.torchtitan
+- python313Packages.kokoro
+- python314Packages.k-diffusion
+- python313Packages.llama-index-readers-docling
+- owocr
+- python314Packages.llama-index-readers-docling
+- python313Packages.skrl
+- python314Packages.skrl
+- paperless-ngx
+
+---
+### `aarch64-darwin`
+
+  ✅ 97 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.fireworks-ai
+- python313Packages.langchain-fireworks
+- python313Packages.fastai
+- python313Packages.kokoro
+- python313Packages.llama-index-core
+- python313Packages.llama-cloud
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-loggers
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.pysbd
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-readers-txtai
+- python313Packages.wandb
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.spacy-lookups-data
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-cli
+- python313Packages.llama-index
+- python313Packages.argostranslate
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-s3
+- python314Packages.argostranslate
+- python313Packages.cltk
+- python313Packages.translatehtml
+- python313Packages.argos-translate-files
+- python313Packages.textnets
+- python314Packages.cltk
+- python313Packages.spacy-transformers
+- python314Packages.fireworks-ai
+- python314Packages.llama-index-legacy
+- python314Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-google-genai
+- python314Packages.llama-index-readers-database
+- python314Packages.llama-index-core
+- python314Packages.k-diffusion
+- python314Packages.llama-index-embeddings-openai
+- python314Packages.llama-index-embeddings-openai-like
+- python313Packages.textacy
+- python314Packages.llama-index-graph-stores-neo4j
+- python314Packages.llama-index-readers-weather
+- python314Packages.llama-index-vector-stores-faiss
+- python314Packages.argos-translate-files
+- python314Packages.kokoro
+- python314Packages.llama-index-llms-openai
+- python314Packages.llama-index-readers-json
+- python314Packages.pysbd
+- python314Packages.spacy
+- python314Packages.spacy-curated-transformers
+- python314Packages.spacy-loggers
+- python314Packages.llama-index-llms-openai-like
+- python314Packages.spacy-transformers
+- python314Packages.llama-index-readers-txtai
+- python313Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-vector-stores-milvus
+- python314Packages.wandb
+- python314Packages.llama-index-llms-ollama
+- python314Packages.spacy-lookups-data
+- python314Packages.llama-index-cli
+- python314Packages.llama-index
+- python314Packages.llama-index-readers-twitter
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.translatehtml
+- python314Packages.llama-index-readers-file
+- python314Packages.llama-index-readers-s3
+- python314Packages.llama-index-graph-stores-neptune
+- python314Packages.llama-index-node-parser-docling
+- python314Packages.fastai
+- python314Packages.textacy
+- python314Packages.langchain-fireworks
+- python314Packages.llama-index-vector-stores-google
+- python314Packages.llama-index-vector-stores-qdrant
+- python314Packages.textnets
+- libretranslate
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.libretranslate
+- python313Packages.libretranslate
+- python314Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-docling
+- paperless-ngx
