@@ -1,38 +1,19 @@
 From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mlt: fix darwin build
-Date: Sun, 01 Nov 2026 02:23:19 +0000
-Message-ID: <581493.c6552293357@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 02:25:10 +0000
+Message-ID: <581493.r5726027214@nixpkgs.nixlore.dev>
 In-Reply-To: <581493@nixpkgs.nixlore.dev>
 References: <581493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581493#issuecomment-6552293357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581493#pullrequestreview-5726027214
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As expected this has no effect on the Linux side, and I am not 100% sure the change that made this needed yet, but it looks good to me.
 
-Command: `nixpkgs-review pr 581493`
-Commit: `3d806e16c26571d352c0c302228b7197b725f50f`
-
----
-### `x86_64-linux`
-
-  ✅ 12 packages built:
-
-- flowblade
-- kdePackages.mlt (qt6Packages.mlt)
-- krita-unwrapped
-- krita-plugin-gmic
-- krita
-- mlt
-- python314Packages.mlt
-- python313Packages.mlt
-- synfigstudio
-- shotcut
-- hikounomizu
-- kdePackages.kdenlive
+Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
