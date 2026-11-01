@@ -1,19 +1,27 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnidiff: init at 0.3.0
-Date: Sun, 01 Nov 2026 21:40:10 +0000
-Message-ID: <581923.r5730393328@nixpkgs.nixlore.dev>
-In-Reply-To: <581923@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: move libghostty-vt to a separate output instead of removing it
+Date: Sun, 01 Nov 2026 21:52:40 +0000
+Message-ID: <581938.c6564413625@nixpkgs.nixlore.dev>
+In-Reply-To: <581938@nixpkgs.nixlore.dev>
+References: <581938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#pullrequestreview-5730393328
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581938#issuecomment-6564413625
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: gbr-ufs <gbr-ufs@users.noreply.github.com>
+Command: `nixpkgs-review pr 581938`
+Commit: `2c4086c6448c67eaafec504dd3f2f11b3b0845d0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ghostty
