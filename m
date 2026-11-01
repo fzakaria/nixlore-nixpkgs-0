@@ -1,46 +1,38 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansel: remove dead code
-Date: Sun, 01 Nov 2026 00:08:19 +0000
-Message-ID: <581597.patch.cd88b672b9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <581597@nixpkgs.nixlore.dev>
-References: <581597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clx-sdk-xms: pin 1.0.0 release
+Date: Sun, 01 Nov 2026 00:08:46 +0000
+Message-ID: <581596.c6550965431@nixpkgs.nixlore.dev>
+In-Reply-To: <581596@nixpkgs.nixlore.dev>
+References: <581596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581597/commits/cd88b672b9d05915ab695b492a149211b34419e4
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581596#issuecomment-6550965431
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansel/package.nix | 17 -----------------
- 1 file changed, 17 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
-index 8fa03f261c32..9354c3a22088 100644
---- a/pkgs/by-name/an/ansel/package.nix
-+++ b/pkgs/by-name/an/ansel/package.nix
-@@ -62,23 +62,6 @@
-   wrapGAppsHook3,
-   x265,
- }:
--
--let
--  # requires libavif 0.x, see https://github.com/aurelienpierreeng/ansel/blob/e2c4a0a60cd80f741dd3d3c6ab72be9ac11234fb/src/CMakeLists.txt#L356
--  libavif_0_11 = libavif.overrideAttrs rec {
--    version = "0.11.1";
--
--    src = fetchFromGitHub {
--      owner = "AOMediaCodec";
--      repo = "libavif";
--      tag = "v${version}";
--      hash = "sha256-mUi0DU99XV3FzUZ8/9uJZU+W3fc6Bk6+y6Z78IRZ9Qs=";
--    };
--
--    patches = [ ];
--    doCheck = false;
--  };
--in
- stdenv.mkDerivation {
-   pname = "ansel";
-   version = "0-unstable-2026-10-30";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581596`
+Commit: [`fc277500a90a875820f2c7a61a6f2a6cccf066e8`](https://github.com/NixOS/nixpkgs/commit/fc277500a90a875820f2c7a61a6f2a6cccf066e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc277500a90a875820f2c7a61a6f2a6cccf066e8..pull/581596/head))
+Merge: [`33bbbcd31945f6c8fbe93e59bc0e02f9465862b7`](https://github.com/NixOS/nixpkgs/commit/33bbbcd31945f6c8fbe93e59bc0e02f9465862b7)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/41255024507/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.clx-sdk-xms
+- python313Packages.clx-sdk-xms
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.clx-sdk-xms
+- python313Packages.clx-sdk-xms
