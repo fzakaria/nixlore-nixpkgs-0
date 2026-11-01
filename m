@@ -1,30 +1,61 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] bigloo: unbreak on darwin
+Subject: [PATCH 0/9] various: fix darwin builds and unbreak (2/4)
 Date: Sun, 01 Nov 2026 21:41:28 +0000
-Message-ID: <581955.patch.1c2b10ceaad3@nixpkgs.nixlore.dev>
-In-Reply-To: <581955@nixpkgs.nixlore.dev>
-References: <581955@nixpkgs.nixlore.dev>
+Message-ID: <581956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581955/commits/1c2b10ceaad30082c91354a3b003c6a1478e960c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bigloo/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Tracking: #580596
+Split out from #581583
 
-diff --git a/pkgs/by-name/bi/bigloo/package.nix b/pkgs/by-name/bi/bigloo/package.nix
-index b1b40e8d0bfb..6e0b54cbca75 100644
---- a/pkgs/by-name/bi/bigloo/package.nix
-+++ b/pkgs/by-name/bi/bigloo/package.nix
-@@ -71,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ thoughtpolice ];
--    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64; # segfault during build
- 
-     longDescription = ''
-       Bigloo is a Scheme implementation devoted to one goal: enabling
+Unbreaks the following packages, fixing builds as needed. All of these build and run fine on aarch64-darwin:
+- cod
+- conceal
+- coturn
+- dnsmonster
+- fjo
+- livedl
+- rsop
+- mole
+- jsign
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581956
+base-commit: d22de2da04d232ef9b12d3708a71677e8bf8de8c
