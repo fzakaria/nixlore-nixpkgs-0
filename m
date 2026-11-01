@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bpftools: enable strictDeps, enable structuredAttrs, modernize
-Date: Sun, 01 Nov 2026 16:27:35 +0000
-Message-ID: <581764.c6560667130@nixpkgs.nixlore.dev>
-In-Reply-To: <581764@nixpkgs.nixlore.dev>
-References: <581764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apngopt: enable strictDeps, enable structuredAttrs
+Date: Sun, 01 Nov 2026 17:04:39 +0000
+Message-ID: <581766.r5729263189@nixpkgs.nixlore.dev>
+In-Reply-To: <581766@nixpkgs.nixlore.dev>
+References: <581766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764#issuecomment-6560667130
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581766#pullrequestreview-5729263189
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #576066 which includes similar changes
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
