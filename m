@@ -1,15 +1,15 @@
-From: "kibihrchak" <kibihrchak@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Window content is black on startup
-Date: Sun, 01 Nov 2026 20:00:34 +0000
-Message-ID: <581876.c6563131227@nixpkgs.nixlore.dev>
-In-Reply-To: <581876@nixpkgs.nixlore.dev>
-References: <581876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-twitter: drop
+Date: Sun, 01 Nov 2026 20:01:49 +0000
+Message-ID: <581889.merged.1793563309@nixpkgs.nixlore.dev>
+In-Reply-To: <581889@nixpkgs.nixlore.dev>
+References: <581889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581876#issuecomment-6563131227
-X-GitHub-Login: kibihrchak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581889
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a duplicate issue. #578970 provides a solution (deleting the cache directories).
+Merged into master as 5dd2409b5ecac947f2b543d8a07f04ab05a989dc.
