@@ -1,43 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lerc: 4.2.0 -> 4.3.0
-Date: Sun, 01 Nov 2026 23:37:06 +0000
-Message-ID: <582003.patch.c8db46b8bbe7@nixpkgs.nixlore.dev>
-In-Reply-To: <582003@nixpkgs.nixlore.dev>
-References: <582003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundcraft: add macOS bundle
+Date: Sun, 01 Nov 2026 23:38:57 +0000
+Message-ID: <582004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582003/commits/c8db46b8bbe71ee3fef5b41d64b6961e61106d9b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582004
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esri/lerc/compare/v4.2.0...v4.3.0
 
-Changelog: https://github.com/Esri/lerc/blob/v4.3.0/CHANGELOG.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/le/lerc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
-index bb308c0ea2b8..7925241cf31a 100644
---- a/pkgs/by-name/le/lerc/package.nix
-+++ b/pkgs/by-name/le/lerc/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lerc";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "esri";
-     repo = "lerc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ysD+0B5yMOdNOKe9MS2T8o0KgqygdxLYiLMr8XeG4JE=";
-+    hash = "sha256-ClrsgFGJCYDQD3Aorjqa+THiN+UPzrR+SomOqButX8Q=";
-   };
- 
-   # Required to get the freebsd-ports patch to apply.
+GitHub: https://github.com/NixOS/nixpkgs/pull/582004
+base-commit: 22aab81eb620f4f11168a2b8e8185d23ee2de476
