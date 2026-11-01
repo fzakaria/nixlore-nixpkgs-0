@@ -1,36 +1,61 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] fjo: unbreak on darwin
+Subject: [PATCH 0/9] various: fix darwin builds and unbreak (3/4)
 Date: Sun, 01 Nov 2026 21:41:33 +0000
-Message-ID: <581956.patch.9b188e7afe38@nixpkgs.nixlore.dev>
-In-Reply-To: <581956@nixpkgs.nixlore.dev>
-References: <581956@nixpkgs.nixlore.dev>
+Message-ID: <581957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956/commits/9b188e7afe38c3931f40d57d3db18c40f5c28974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fj/fjo/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Tracking: #580596
+Split out from #581583
 
-diff --git a/pkgs/by-name/fj/fjo/package.nix b/pkgs/by-name/fj/fjo/package.nix
-index f06c505c5ae1..7ed8f7e0b817 100644
---- a/pkgs/by-name/fj/fjo/package.nix
-+++ b/pkgs/by-name/fj/fjo/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   fetchFromCodeberg,
-   rustPlatform,
-   openssl,
-@@ -28,6 +27,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://codeberg.org/VoiDD/fjo";
-     license = lib.licenses.agpl3Only;
-     mainProgram = "berg";
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+Unbreaks the following packages, fixing builds as needed. All of these build and run fine on aarch64-darwin:
+- klog-rs
+- element
+- enigma
+- evebox
+- flitter
+- git-chain
+- git-instafix
+- gittyup
+- grit
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581957
+base-commit: d22de2da04d232ef9b12d3708a71677e8bf8de8c
