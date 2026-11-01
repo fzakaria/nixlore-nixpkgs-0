@@ -1,62 +1,64 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] matrix-authentication-service: use system aws-lc
-Date: Sun, 01 Nov 2026 15:25:16 +0000
-Message-ID: <581804.patch.8cf20d2c6cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pyqwest: use system aws-lc and zstd
+Date: Sun, 01 Nov 2026 15:25:17 +0000
+Message-ID: <581804.patch.419f6dfc5671@nixpkgs.nixlore.dev>
 In-Reply-To: <581804@nixpkgs.nixlore.dev>
 References: <581804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/8cf20d2c6cb0336de60cae72bc5ef0ac7f9e592d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/419f6dfc5671fe994c9039f7ceaa7e861ae8a18f
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../matrix-authentication-service/package.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ .../python-modules/pyqwest/default.nix            | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 25e98d0a9c9c..4462c3de90d8 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -10,6 +10,7 @@
-   pkg-config,
-   sqlite,
-   zstd,
-+  aws-lc,
-   stdenv,
-   open-policy-agent,
-   cctools,
-@@ -63,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     sqlite
-     zstd
-+    aws-lc
-   ];
+diff --git a/pkgs/development/python-modules/pyqwest/default.nix b/pkgs/development/python-modules/pyqwest/default.nix
+index 4a31f3f74d89..88e637418a62 100644
+--- a/pkgs/development/python-modules/pyqwest/default.nix
++++ b/pkgs/development/python-modules/pyqwest/default.nix
+@@ -3,12 +3,12 @@
+   buildPythonPackage,
+   fetchFromGitHub,
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-@@ -87,19 +89,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail ./share/policy.wasm "$out/share/$pname/policy.wasm"
+-  # build-system
+-  cmake,
+   rustPlatform,
++  pkg-config,
+ 
+   # dependencies
+   opentelemetry-api,
++  pkgsHostTarget,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -39,20 +39,21 @@ buildPythonPackage (finalAttrs: {
    '';
  
--  preBuild =
--    let
--      buildTarget = stdenv.buildPlatform.rust.rustcTarget;
--      buildTargetUnderscore = lib.replaceString "-" "_" buildTarget;
--    in
--    ''
--      make -C policies
--      (cd "$pnpmRoot" && npm run build)
--
--      # Fix aws-lc-sys cross-compilation
--      export CC_${buildTargetUnderscore}=$CC_FOR_BUILD
--      export CXX_${buildTargetUnderscore}=$CXX_FOR_BUILD
--    '';
-+  preBuild = ''
-+    make -C policies
-+    (cd "$pnpmRoot" && npm run build)
-+  '';
+   nativeBuildInputs = [
+-    # Only invoked by aws-lc-sys' build script; there is no top-level
+-    # CMakeLists.txt to configure.
+-    cmake
++    pkg-config
+     rustPlatform.bindgenHook
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+   ];
  
-   # Adapted from https://github.com/element-hq/matrix-authentication-service/blob/v0.20.0/.github/workflows/build.yaml#L75-L84
-   postInstall = ''
+-  dontUseCmakeConfigure = true;
+-
+   dependencies = [
+     opentelemetry-api
+   ];
+ 
++  buildInputs = [
++    pkgsHostTarget.aws-lc
++    pkgsHostTarget.zstd
++  ];
++
+   pythonImportsCheck = [ "pyqwest" ];
+ 
+   # The test suite spins up local HTTP/1, HTTP/2 and HTTP/3 servers through
