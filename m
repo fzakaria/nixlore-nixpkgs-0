@@ -1,27 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Sun, 01 Nov 2026 14:10:52 +0000
-Message-ID: <581772.r5728479546@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 14:16:17 +0000
+Message-ID: <581772.c6559145310@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-5728479546
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-6559145310
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101141052.0-usizwMhM6X2I9fkves5otLAj65WhIKs1afEuniDVw@z>
+Message-ID: <20261101141617.1ea84dE3_4seWdc9Rygx1hlWPj6GRoF1-teiVKSB8Ak@z>
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 581772`
+Commit: [`de1f18c17a655ad2a30eb7e15637eec8b1560e52`](https://github.com/NixOS/nixpkgs/commit/de1f18c17a655ad2a30eb7e15637eec8b1560e52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de1f18c17a655ad2a30eb7e15637eec8b1560e52..pull/581772/head))
+Merge: [`16f19a407b69814669faaa8004a9433271677085`](https://github.com/NixOS/nixpkgs/commit/16f19a407b69814669faaa8004a9433271677085)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/41314844715/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
