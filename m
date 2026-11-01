@@ -1,49 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 156.0.4314.50 -> 156.0.4314.58
-Date: Sun, 01 Nov 2026 14:37:24 +0000
-Message-ID: <581781.c6559392745@nixpkgs.nixlore.dev>
-In-Reply-To: <581781@nixpkgs.nixlore.dev>
-References: <581781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bolt-launcher: add extraPkgs, remove enableRS3
+Date: Sun, 01 Nov 2026 14:41:49 +0000
+Message-ID: <581786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581781#issuecomment-6559392745
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581786
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The RS3 client needs `openssl_1_1` and `gtk2`. `openssl_1_1` was already removed from the RS3 environment (#531289), which left `enableRS3` marked broken, and `gtk2` is being removed too (#410814).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Add an `extraPkgs` argument for the FHS environment, as steam, lutris and heroic have, so RS3 users can supply both libraries themselves, e.g. from nixos-26.05, while bolt-launcher itself stays current. Setting `enableRS3` now fails with a message explaining this.
 
-Command: `nixpkgs-review pr 581781`
-Commit: [`a2ca663397b83065242c5af21c499685b49f54db`](https://github.com/NixOS/nixpkgs/commit/a2ca663397b83065242c5af21c499685b49f54db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a2ca663397b83065242c5af21c499685b49f54db..pull/581781/head))
-Merge: [`523944f2b9acd866761abe23d593eaf761ccb7cd`](https://github.com/NixOS/nixpkgs/commit/523944f2b9acd866761abe23d593eaf761ccb7cd)
+> Not breaking in practice: enableRS3 has been marked broken since #531289 and can’t work, as the RS3 environment no longer contains OpenSSL 1.1. This replaces it with extraPkgs, so RS3 can work again on 26.11.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/41316719851/attempts/1
+The default package is unchanged.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- msedgedriver
-- microsoft-edge
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
+GitHub: https://github.com/NixOS/nixpkgs/pull/581786
+base-commit: 9bc180fd0302b7c300b565ef0814e8d9d2323428
