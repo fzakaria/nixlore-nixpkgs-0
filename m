@@ -1,67 +1,64 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.discogs-client: 2.9 -> 2.10
-Date: Fri, 30 Oct 2026 18:50:14 +0000
-Message-ID: <569557.c6530935670@nixpkgs.nixlore.dev>
-In-Reply-To: <569557@nixpkgs.nixlore.dev>
-References: <569557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:05 +0000
+Message-ID: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569557#issuecomment-6530935670
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Replace the individual bridge modules with services.mautrix.bridges, sharing instance management, secret substitution and Synapse registration while retaining network-specific configuration defaults.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+Superseed: #510662
 
-Command: `nixpkgs-review pr 569557`
-Commit: [`c0aa0fa986d0d228d1fe3c4402088292cf5cce59`](https://github.com/NixOS/nixpkgs/commit/c0aa0fa986d0d228d1fe3c4402088292cf5cce59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0aa0fa986d0d228d1fe3c4402088292cf5cce59..pull/569557/head))
-Merge: [`d9c4d624a3e02708da673b26c243108c3675c10e`](https://github.com/NixOS/nixpkgs/commit/d9c4d624a3e02708da673b26c243108c3675c10e)
+All tests are on  :
+- nixosTests.mautrix-discord
+- nixosTests.mautrix-meta-sqlite
+- nixosTests.mautrix-meta-postgres
+- nixosTests.mautrix-signal
+- nixosTests.mautrix-telegram
+- nixosTests.mautrix-whatsapp
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41099884464/attempts/1
+Fixes #338249
+
+> This is a WIP, but all reviews and tests in real-world infrastructures are welcome.
+This has been in production since 01/11/26 on my personal server.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 9 packages failed to build:
-
-- python313Packages.beets
-- python313Packages.discogs-client
-- python313Packages.beetcamp
-- beets
-- python314Packages.discogs-client
-- redlist
-- supergee
-- python314Packages.beets
-- python314Packages.beetcamp
-
----
-### `aarch64-linux`
-
-  :x: 9 packages failed to build:
-
-- beets
-- python313Packages.beets
-- python313Packages.discogs-client
-- python314Packages.beets
-- python314Packages.discogs-client
-- redlist
-- supergee
-- python313Packages.beetcamp
-- python314Packages.beetcamp
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 8 packages failed to build:
-
-- beets
-- python313Packages.beetcamp
-- python313Packages.beets
-- python313Packages.discogs-client
-- python314Packages.beetcamp
-- python314Packages.beets
-- python314Packages.discogs-client
-- redlist
+GitHub: https://github.com/NixOS/nixpkgs/pull/581772
+base-commit: 21258a802ccbeda6287f7f101b1134f833b7983e
