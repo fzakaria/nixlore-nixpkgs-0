@@ -1,47 +1,43 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] neatvnc: 1.0.0 -> 1.0.4, wayvnc: 0.10.0 -> 0.10.2
-Date: Sun, 01 Nov 2026 20:10:36 +0000
-Message-ID: <581909@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] cargo-binstall: 1.20.0 -> 1.20.1
+Date: Sun, 01 Nov 2026 20:10:37 +0000
+Message-ID: <581907.patch.4229c149be10@nixpkgs.nixlore.dev>
+In-Reply-To: <581907@nixpkgs.nixlore.dev>
+References: <581907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581909
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907/commits/4229c149be10164dcd925adc57ed50991f76be40
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8d22dcd8410fb905da80ed6a7dd8403691a1650f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581909
-base-commit: b2b11c1ec65a208b0fa280ef015469ff9dd76643
+ pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
+index 24d3c533228f..458c84524691 100644
+--- a/pkgs/by-name/ca/cargo-binstall/package.nix
++++ b/pkgs/by-name/ca/cargo-binstall/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-binstall";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cargo-bins";
+     repo = "cargo-binstall";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EnHBXdaER23fvYJ3iW4JqpE1Qap/sQottkqllNA2n18=";
++    hash = "sha256-G6uOBdLpn5Dp91XUL+DY4MY1dqXcs0OxpR4Ls1yTnS8=";
+   };
+ 
+-  cargoHash = "sha256-p/IfFnFB7vJPVJH2SvnLagXh9zxLgNxEcZILQcIqnVo=";
++  cargoHash = "sha256-x9HHo/y6ikCOY1O5kScTBOY/nzvJ0P8EIIU6eRgzzXI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
