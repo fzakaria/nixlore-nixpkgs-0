@@ -1,51 +1,49 @@
-From: "BlackHoleFox" <git@kitsune.earth>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nebula: 1.11.2 -> 1.12.0
-Date: Sun, 01 Nov 2026 12:45:29 +0000
-Message-ID: <581734.patch.c164e7944348@nixpkgs.nixlore.dev>
-In-Reply-To: <581734@nixpkgs.nixlore.dev>
-References: <581734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt6.{qtModule,qtbase}: enable structuredAttrs
+Date: Sun, 01 Nov 2026 12:46:30 +0000
+Message-ID: <581735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581734/commits/c164e7944348df8f24bae73645b06b69422f559c
-X-GitHub-Login: BlackHoleFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nebula/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Split out from https://github.com/NixOS/nixpkgs/pull/550761
 
-diff --git a/pkgs/by-name/ne/nebula/package.nix b/pkgs/by-name/ne/nebula/package.nix
-index efec8408fc31..2faafa6c6ab4 100644
---- a/pkgs/by-name/ne/nebula/package.nix
-+++ b/pkgs/by-name/ne/nebula/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   nixosTests,
-   withPkcs11 ? true,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "nebula";
--  version = "1.11.2";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "slackhq";
-     repo = "nebula";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jzXfKPefw+V2RQBUuxXWoKj1CsVrB4GHdzZJD0zZ0g8=";
-+    hash = "sha256-N50vOtzp1ZikqCkVoS2MRMCY2otg8QHAvVJwfgCbyRI=";
-   };
- 
--  vendorHash = "sha256-5+DTf3muD82UKZ+toBh1Ypz/5pvIVZIaqA5j3DBhppU=";
-+  vendorHash = "sha256-tmNpGNjMY5PtJO/DU+eoZy2Miqu2VzBTiHKThVCDVZs=";
- 
-   subPackages = [
-     "cmd/nebula"
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581735
+base-commit: 7976810e45213102e4bd9d8e72efc460f9d266e3
