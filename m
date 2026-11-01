@@ -1,50 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] singularity: 4.4.1 -> 4.4.2
-Date: Sun, 01 Nov 2026 22:47:29 +0000
-Message-ID: <528612.c6565039320@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 22:54:02 +0000
+Message-ID: <528612.c6565113363@nixpkgs.nixlore.dev>
 In-Reply-To: <528612@nixpkgs.nixlore.dev>
 References: <528612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#issuecomment-6565039320
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#issuecomment-6565113363
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528612 --tests`
-Commit: `f7a31aab7303b8062aa286b065a9443c183ac0fb`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- udocker.tests.version
-- singularity.tests.image-hello-cowsay
-- singularity-overriden-nixos.tests.image-hello-cowsay
-
-  ✅ 3 packages built:
-
-- singularity
-- singularity-overriden-nixos
-- udocker
-
----
-### `aarch64-linux`
-
-  ✅ 3 tests built:
-
-- singularity.tests.image-hello-cowsay
-- udocker.tests.version
-- singularity-overriden-nixos.tests.image-hello-cowsay
-
-  ✅ 3 packages built:
-
-- singularity
-- singularity-overriden-nixos
-- udocker
+```
+$ nix run github:NixOS/nixpkgs/refs/pull/528612/head#singularity -- exec $(nix build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/528612/head#singularity.tests.image-hello-cowsay) hello
+INFO:    Mounting image with FUSE.
+WARNING: While checking for rootless overlay support: while looking for mount command: exec: "mount": executable file not found in $PATH
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+FATAL:   While running host post start tasks: while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH
+ERROR:   Failed to clean up FUSE mount: while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH
+ERROR:   While running host cleanup tasks: encountered errors during CleanupHost: [while unmounting fuse directory: /tmp/rootfs-391786260/root: fusermount not available while trying to perform unmount: exec: "fusermount": executable file not found in $PATH]
+ERROR:   Unprivileged host cleanup failed: host cleanup failed
+FATAL:   host post start process failed: host post start tasks failed
+```
