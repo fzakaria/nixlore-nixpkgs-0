@@ -1,64 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keeper-commander: init at 18.1.12
-Date: Thu, 10 Dec 2026 07:28:42 +0000
-Message-ID: <599253.c7578650936@nixpkgs.nixlore.dev>
-In-Reply-To: <599253@nixpkgs.nixlore.dev>
-References: <599253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:05 +0000
+Message-ID: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253#issuecomment-7578650936
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101141005.W8ZqltJCNrWWLjfnq3pL4qLmW3iPSahoNoOikz43ACo@z>
 
-## :x: `nixpkgs-review` result
+Replace the individual bridge modules with services.mautrix.bridges, sharing instance management, secret substitution and Synapse registration while retaining network-specific configuration defaults.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Superseed: #510662
 
-Command: `nixpkgs-review pr 599253`
-Commit: [`c69593776b34e4448c233e0eedc28aa1f1cc948a`](https://github.com/NixOS/nixpkgs/commit/c69593776b34e4448c233e0eedc28aa1f1cc948a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c69593776b34e4448c233e0eedc28aa1f1cc948a..pull/599253/head))
-Merge: [`ad37e09f0bd3ee2c36134c419227a22030bd5855`](https://github.com/NixOS/nixpkgs/commit/ad37e09f0bd3ee2c36134c419227a22030bd5855)
+All tests are on  :
+- nixosTests.mautrix-discord
+- nixosTests.mautrix-meta-sqlite
+- nixosTests.mautrix-meta-postgres
+- nixosTests.mautrix-signal
+- nixosTests.mautrix-telegram
+- nixosTests.mautrix-whatsapp
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/48493418195/attempts/1
+Fixes #338249
+
+> This is a WIP, but all reviews and tests in real-world infrastructures are welcome.
+This has been in production since 01/11/26 on my personal server.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 7 packages built:
-
-- python313Packages.keeper-mlkem
-- python313Packages.keeper-pam-webrtc-rs
-- python314Packages.keeper-mlkem
-- python314Packages.keeper-pam-webrtc-rs
-- python313Packages.keeper-secrets-manager-core
-- python314Packages.keeper-secrets-manager-core
-- keeper-commander
-
----
-### `aarch64-linux`
-:white_check_mark: 7 packages built:
-
-- python313Packages.keeper-mlkem
-- python313Packages.keeper-pam-webrtc-rs
-- python314Packages.keeper-mlkem
-- python314Packages.keeper-pam-webrtc-rs
-- python314Packages.keeper-secrets-manager-core
-- python313Packages.keeper-secrets-manager-core
-- keeper-commander
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- keeper-commander
-:white_check_mark: 8 packages built:
-
-- python313Packages.keeper-mlkem
-- python313Packages.keeper-pam-webrtc-rs
-- python313Packages.keeper-secrets-manager-core
-- python313Packages.pyobjc-framework-LocalAuthentication
-- python314Packages.keeper-mlkem
-- python314Packages.keeper-pam-webrtc-rs
-- python314Packages.keeper-secrets-manager-core
-- python314Packages.pyobjc-framework-LocalAuthentication
+GitHub: https://github.com/NixOS/nixpkgs/pull/581772
+base-commit: 696cd32ccac649d67917cd8922f65ea52caf20f7
