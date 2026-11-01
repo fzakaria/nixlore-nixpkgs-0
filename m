@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxst: 0.5.0 -> 0.5.4
-Date: Sun, 01 Nov 2026 18:51:19 +0000
-Message-ID: <579006.merged.1793559079@nixpkgs.nixlore.dev>
-In-Reply-To: <579006@nixpkgs.nixlore.dev>
-References: <579006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] losslesscut: 3.70.1 -> 3.70.2-unstable-2026-10-24 (bump Electron to 45)
+Date: Sun, 01 Nov 2026 22:13:51 +0000
+Message-ID: <578915.c6564659318@nixpkgs.nixlore.dev>
+In-Reply-To: <578915@nixpkgs.nixlore.dev>
+References: <578915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579006
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915#issuecomment-6564659318
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81d74f363539519db801366edf7e225198b12e46.
+Why does this PR depend on the darwin fix? Can we do it without the darwin fix?
