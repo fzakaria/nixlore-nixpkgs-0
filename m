@@ -1,51 +1,45 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Test driver doctests
-Date: Sun, 01 Nov 2026 17:12:37 +0000
-Message-ID: <581841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] test-driver: add doctesting in checkphase
+Date: Sun, 01 Nov 2026 17:12:38 +0000
+Message-ID: <581841.patch.7d47ee089504@nixpkgs.nixlore.dev>
+In-Reply-To: <581841@nixpkgs.nixlore.dev>
+References: <581841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581841/commits/7d47ee0895042078253f708bb56fb568263a8d8f
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added doctests to some free pure functions. These do at the same time explain input/output behavior very well but also protect against regression in a trivial way.
-
-Also factored out some functions that are pure but were embedded in code that has side effects. This might be a great way to more disciplined specification inbetween shell-heavy interaction.
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581841
-base-commit: addb72b9dc28908bc5d4833491724e6f37ba392a
+ nixos/lib/test-driver/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index 2c06392d065a..fdb946e28dc5 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -10,6 +10,7 @@
+   junit-xml,
+   ptpython,
+   pydantic,
++  pytest,
+   python,
+   ovmfvartool,
+   remote-pdb,
+@@ -80,11 +81,14 @@ buildPythonApplication {
+   doCheck = true;
+ 
+   nativeCheckInputs = [
++    pytest
+     ruff
+     ty
+   ];
+ 
+   checkPhase = ''
++    echo -e "\x1b[32m## run doctests\x1b[0m"
++    pytest --doctest-modules -p no:cacheprovider test_driver
+     echo -e "\x1b[32m## run ty\x1b[0m"
+     # Installation adds the driver to PYTHONPATH; keep ty imports in the source tree.
+     PYTHONPATH=".:$PYTHONPATH" ty check --error-on-warning test_driver extract-docstrings.py
