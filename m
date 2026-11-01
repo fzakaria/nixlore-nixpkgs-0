@@ -1,69 +1,53 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockatrice: 3.0.0 -> 3.1.2
-Date: Sun, 01 Nov 2026 17:55:15 +0000
-Message-ID: <581857.patch.999162441802@nixpkgs.nixlore.dev>
-In-Reply-To: <581857@nixpkgs.nixlore.dev>
-References: <581857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scanpy: 1.12.4 -> 1.12.5
+Date: Sun, 01 Nov 2026 17:56:40 +0000
+Message-ID: <581858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581857/commits/999162441802bd0fa5821aaa75354f7802194b7c
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581858
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream uses Qt 6 now, and works fine with the latest protobuf.
----
- pkgs/by-name/co/cockatrice/package.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/co/cockatrice/package.nix b/pkgs/by-name/co/cockatrice/package.nix
-index a7420fd71091..c6d45cf3c561 100644
---- a/pkgs/by-name/co/cockatrice/package.nix
-+++ b/pkgs/by-name/co/cockatrice/package.nix
-@@ -1,36 +1,33 @@
- {
-   lib,
-   stdenv,
--  qt5,
-+  qt6,
-   fetchFromGitHub,
-   cmake,
--  protobuf_21,
-+  protobuf,
- }:
--let
--  protobuf = protobuf_21;
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockatrice";
--  version = "2026-05-08-Release-3.0.0";
-+  version = "2026-10-25-Release-3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "Cockatrice";
-     repo = "Cockatrice";
-     rev = finalAttrs.version;
--    sha256 = "sha256-jLHGWtHbJTQ5Gefrnd8aUq1K3f2QzyE4YU5bW//gH4Y=";
-+    sha256 = "sha256-yyvdg1PFdNnSGqXW37AebjA6sH3XadCBQI6AvdFwCPQ=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
--    qt5.wrapQtAppsHook
-+    qt6.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    qt5.qtbase
--    qt5.qtmultimedia
-+    qt6.qtbase
-+    qt6.qtmultimedia
-     protobuf
--    qt5.qttools
--    qt5.qtwebsockets
-+    qt6.qttools
-+    qt6.qtwebsockets
-   ];
- 
-   meta = {
+Diff: https://github.com/scverse/scanpy/compare/1.12.4...1.12.5
+Changelog: https://github.com/scverse/scanpy/releases/tag/1.12.5
+
+cc @bcdarwin
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581858
+base-commit: e0df79fa3a6ffcd48f248e4cd0a1cf08ddd6fb70
