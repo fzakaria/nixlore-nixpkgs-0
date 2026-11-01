@@ -1,67 +1,21 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: add libstdc++ runtime dependency
-Date: Sun, 01 Nov 2026 20:11:39 +0000
-Message-ID: <581856.c6563260675@nixpkgs.nixlore.dev>
-In-Reply-To: <581856@nixpkgs.nixlore.dev>
-References: <581856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/forgejo: add mailers option, fix sendmail
+Date: Sun, 01 Nov 2026 20:33:32 +0000
+Message-ID: <581865.c6563513035@nixpkgs.nixlore.dev>
+In-Reply-To: <581865@nixpkgs.nixlore.dev>
+References: <581865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581856#issuecomment-6563260675
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581865#issuecomment-6563513035
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What's the motivation behind using sendmail instead of SMTP? I don't see a point to doing so when SMTP is much simpler and easy to set up, without needing to make all these involved changes.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For me it was, that I would have had to set up an additional noreply address with forgejo as owner, which I didn't want to do. Seemed simpler to me earlier today, also it was solved for gitea already. After that I stopped thinking about motivations to be honest… 
 
-Command: `nixpkgs-review pr 581856`
-Commit: `4dca7bce9c56dff3e7b971dac2ba21378410cfef`
+> Also, since this messes with the permissions, it would be nice to have a test that at least checks that the forgejo service can use the sendmail binary, even if we don't test with a full mailserver and everything. Plus, this would need a working sendmail setup, so there should be an assert for it as well, no?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 41 packages built:
-
-- anytype
-- balatro-mod-manager
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beam29Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.livebook
-- bend2
-- bun
-- cline
-- context-mode
-- convertx
-- cyberstrike
-- degit
-- equibop
-- filen-cli
-- ghui
-- gitlab-ci-local
-- gitlab-duo
-- gleam
-- goofcord
-- gowebly
-- handy
-- home-assistant-custom-lovelace-modules.navbar-card
-- hunk
-- iloader
-- jxscout
-- kulala-core
-- kulala-fmt
-- models-dev
-- mystmd
-- omp
-- opencode
-- opencode-desktop
-- proton-drive-cli
-- surrealist
-- swagger-typescript-api
-- vimPlugins.kulala-nvim
-- windmill
-- zerobyte
+Yes, I agree, good ideas! Can provide both.
