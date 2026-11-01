@@ -1,48 +1,32 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencode-desktop: fix signature on darwin
-Date: Sun, 01 Nov 2026 13:04:36 +0000
-Message-ID: <581680.c6558329315@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 13:29:19 +0000
+Message-ID: <581680.r5728282514@nixpkgs.nixlore.dev>
 In-Reply-To: <581680@nixpkgs.nixlore.dev>
 References: <581680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680#issuecomment-6558329315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680#pullrequestreview-5728282514
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#581680](https://github.com/NixOS/nixpkgs/pull/581680)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+makes sense, thanks
 
-Command: `nixpkgs-review pr 581680`
-Commit: [`da66853f696eeebee79fccbe703ea007ad5da253`](https://github.com/NixOS/nixpkgs/commit/da66853f696eeebee79fccbe703ea007ad5da253) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da66853f696eeebee79fccbe703ea007ad5da253..pull/581680/head))
-Merge: [`cd35e2f047cdf1a09bd00fd343dcc25feda20908`](https://github.com/NixOS/nixpkgs/commit/cd35e2f047cdf1a09bd00fd343dcc25feda20908)
+unblocking: `nixpkgs-review` only proves it builds, there's no way to confirm if notifications actually work now.
 
-Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/41306165244
+maybe something like ...
 
----
-### `x86_64-linux`
+```nix
+doInstallCheck = true;
+installCheckPhase = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+  codesign --verify --deep --strict "$out/Applications/OpenCode.app"
+'';
+```
 
-  :white_check_mark: 1 package built:
+none of the packages doing `rcodesign sign` today (itsycal, wezterm, ...) check the signature in `installCheckPhase`, so this would be new. and it needs `/usr/bin/codesign` reachable from the darwin build sandbox, which I'm not sure it is, so it may only work with `sandbox = false`.
 
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
