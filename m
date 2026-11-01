@@ -1,86 +1,62 @@
-From: "Gabriel Santos" <gabrielsantosdesouza@disroot.org>
+From: =?utf-8?q?J=C3=A9r=C3=B4me_Prudent?= <jprudent@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] omnidiff: init at 0.3.0
-Date: Sun, 01 Nov 2026 20:35:56 +0000
-Message-ID: <581923.patch.805e7ec8d769@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] omnidiff: 0.3.0 -> 0.5.0
+Date: Sun, 01 Nov 2026 20:35:57 +0000
+Message-ID: <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
 In-Reply-To: <581923@nixpkgs.nixlore.dev>
 References: <581923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923/commits/805e7ec8d76971c8339d6de0f25ed74fb271e3bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923/commits/3ddc5400d46788e8a7c4e41f5ad0b4d6c81eb54d
 X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add pkg-config and oniguruma: rustPlatform sets
+RUSTONIG_SYSTEM_LIBONIG=1, and syntect enables the onig backend, so
+onig_sys otherwise fails to find the system library.
 ---
- pkgs/by-name/om/omnidiff/package.nix | 61 ++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/om/omnidiff/package.nix
+ pkgs/by-name/om/omnidiff/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
-new file mode 100644
-index 000000000000..9a1e46301033
---- /dev/null
+index 9a1e46301033..3aa56efdaa6c 100644
+--- a/pkgs/by-name/om/omnidiff/package.nix
 +++ b/pkgs/by-name/om/omnidiff/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  fetchFromGitHub,
-+  git,
-+  installShellFiles,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "omnidiff";
-+  version = "0.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ivankovic";
-+    repo = "omnidiff";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UKVsTsWot1EJWU0k2atnomcPDlUEbJl2xk03K+SfNeI=";
-+  };
-+
-+  cargoHash = "sha256-XUZPUVamZ/edJueCELqW2+j0Mh4fXUST/VIN2y/17mo=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [ git ];
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "omnidiff"
+@@ -4,12 +4,14 @@
+   installShellFiles,
+   lib,
+   nix-update-script,
++  oniguruma,
++  pkg-config,
+   rustPlatform,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "omnidiff";
+-  version = "0.3.0";
++  version = "0.5.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,12 +19,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "ivankovic";
+     repo = "omnidiff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UKVsTsWot1EJWU0k2atnomcPDlUEbJl2xk03K+SfNeI=";
++    hash = "sha256-6hJwBCZa7rJNpLmh/RjpasoSvX7XzzSdk5oRU1c9Zio=";
+   };
+ 
+-  cargoHash = "sha256-XUZPUVamZ/edJueCELqW2+j0Mh4fXUST/VIN2y/17mo=";
++  cargoHash = "sha256-Ea6cHAlPOGJKNp49fqKYZPHEo/1HiA+/HwevqGHYBl4=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
 +  ];
 +
-+  cargoTestFlags = [
-+    "--lib"
-+    "omnidiff"
-+  ];
-+
-+  useNextest = true;
-+
-+  postInstall = ''
-+    $out/bin/omnidiff util man > omnidiff.1
-+    installManPage omnidiff.1
-+    installShellCompletion --cmd omnidiff \
-+      --bash <($out/bin/omnidiff util completions bash) \
-+      --zsh <($out/bin/omnidiff util completions zsh) \
-+      --fish <($out/bin/omnidiff util completions fish)
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Content-aware diff tool";
-+    homepage = "https://ivankovic.github.io/omnidiff/";
-+    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ gs-101 ];
-+    mainProgram = "omnidiff";
-+    platforms = lib.platforms.linux ++ lib.platforms.windows;
-+  };
-+})
++  buildInputs = [ oniguruma ];
+ 
+   nativeCheckInputs = [ git ];
+ 
