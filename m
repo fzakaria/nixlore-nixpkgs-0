@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{pcre-light,regex-pcre}: mark broken
-Date: Sun, 01 Nov 2026 10:28:14 +0000
-Message-ID: <581507.merged.1793528894@nixpkgs.nixlore.dev>
-In-Reply-To: <581507@nixpkgs.nixlore.dev>
-References: <581507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.46 -> 1.47
+Date: Sun, 01 Nov 2026 15:14:25 +0000
+Message-ID: <581517.c6559818566@nixpkgs.nixlore.dev>
+In-Reply-To: <581517@nixpkgs.nixlore.dev>
+References: <581517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581507
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581517#issuecomment-6559818566
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06639ebdbaab357cd027dd734f8ccf4ef64815d7.
+Not sure if this is a me issue but installing the vulkan layer and then running a test vulkan program with `ENABLE_VULKAN_RENDERDOC_CAPTURE=1` no longer works?
+
+Looking at `/home/user/.local/share/vulkan/implicit_layer.d/renderdoc_capture.json` after installing everything looks fine, so this seems like an upstream issue?
