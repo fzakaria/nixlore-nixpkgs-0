@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] cargo-binstall: 1.20.1 -> 1.21.0
+Subject: [PATCH 2/6] neatvnc: 1.0.1 -> 1.0.2
 Date: Sun, 01 Nov 2026 20:10:38 +0000
-Message-ID: <581907.patch.5a67c8927586@nixpkgs.nixlore.dev>
-In-Reply-To: <581907@nixpkgs.nixlore.dev>
-References: <581907@nixpkgs.nixlore.dev>
+Message-ID: <581909.patch.1fdce2633b25@nixpkgs.nixlore.dev>
+In-Reply-To: <581909@nixpkgs.nixlore.dev>
+References: <581909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907/commits/5a67c8927586561e32cebf76f70beac9d88506ad
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581909/commits/1fdce2633b25f2e7888a3cc4ff67c23ce649a2c2
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8354b5c0884a97fe1e7a69e040d7737389deb246)
+(cherry picked from commit 6edfbffddbc03aa2ff9471991d0de297b42af1dc)
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/neatvnc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index 458c84524691..92faf3a87a94 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index a04d3e9cda22..f66c8092d7f8 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -20,13 +20,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-binstall";
--  version = "1.20.1";
-+  version = "1.21.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neatvnc";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G6uOBdLpn5Dp91XUL+DY4MY1dqXcs0OxpR4Ls1yTnS8=";
-+    hash = "sha256-6msYAVCN1i2srA4DquqcdJxUrJP1jub34c/a/4RbWCg=";
+     owner = "any1";
+     repo = "neatvnc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ZQdx3NvoFh+lubF1tglYBeEBb4XpD5I1mN3ufibD+uA=";
++    hash = "sha256-nXb8ETCWjpRgpDmgJxLdjJun2S6xXGgbOslJleHi/Do=";
    };
  
--  cargoHash = "sha256-x9HHo/y6ikCOY1O5kScTBOY/nzvJ0P8EIIU6eRgzzXI=";
-+  cargoHash = "sha256-r9iGWxrLlD83QtvZuWXIxjI2S0RO1GNwOed531FVvJk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   strictDeps = true;
