@@ -1,27 +1,24 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] openroad: fix liberty float parsing on darwin
-Date: Sun, 01 Nov 2026 03:41:47 +0000
-Message-ID: <581637.c6552990533@nixpkgs.nixlore.dev>
-In-Reply-To: <581637@nixpkgs.nixlore.dev>
-References: <581637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-34 -> 7.1.2-35
+Date: Sun, 01 Nov 2026 03:42:47 +0000
+Message-ID: <581639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581637#issuecomment-6552990533
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #581598.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 581637`
-Commit: `d20793c7de34de28e4bd985dd33e82cb53cee018`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- openroad
+GitHub: https://github.com/NixOS/nixpkgs/pull/581639
+base-commit: 9f0f2ad1b4560a702294dd1d3c9621757289b466
