@@ -1,55 +1,104 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "Daniel Albert" <git@esclear.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgmodeler: 1.2.3 -> 2.0.0
-Date: Sun, 01 Nov 2026 00:34:30 +0000
-Message-ID: <581604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgmodeler: 1.2.3 -> 2.0.0
+Date: Sun, 01 Nov 2026 00:34:31 +0000
+Message-ID: <581604.patch.ab2e7f285ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <581604@nixpkgs.nixlore.dev>
+References: <581604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581604/commits/ab2e7f285ccc4881954d982c22a35e85c0a90451
 X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates `pgmodeler` to the [latest release, 2.0.0](https://github.com/nullptrlabs/pgmodeler/releases/tag/v2.0.0).
-
-> pgModeler 2.0.0 is a major release and the direct successor to the 1.2.x series. The headline addition is multi-scene support, letting a single model split its canvas across multiple scenes so very large databases stay manageable to browse and edit. This cycle also brings a complete visual redesign of the application, a full translation of the interface into dozens of languages, initial PostgreSQL 18 support including temporal keys, and a substantial round of performance work targeting large models. Alongside the application itself, pgModeler now ships in two editions — Community and Plus — detailed below, with pgModeler Plus gaining a mature Git-based versioning workflow and an improved SSH tunnel plugin.
-
-This is the community edition. I'm not sure whether that warrants renaming the package.
-
-The repository has moved from [the pgmodeler organization](https://github.com/pgmodeler/) to [one under the name of their company](https://github.com/nullptrlabs/pgmodeler) (see [here](https://github.com/pgmodeler/)).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581604
-base-commit: 3a18c8bd3fbe564db8a4cd5a5a35a704d67e9bbc
+ pkgs/by-name/pg/pgmodeler/package.nix | 39 +++++++++++++++------------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgmodeler/package.nix b/pkgs/by-name/pg/pgmodeler/package.nix
+index 343182f58b4a..235e2249727f 100644
+--- a/pkgs/by-name/pg/pgmodeler/package.nix
++++ b/pkgs/by-name/pg/pgmodeler/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  cmake,
+   copyDesktopItems,
+   fetchFromGitHub,
+   makeDesktopItem,
+@@ -13,44 +14,48 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pgmodeler";
+-  version = "1.2.3";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "pgmodeler";
++    owner = "nullptrlabs";
+     repo = "pgmodeler";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-WA3EOJm9RrKk7DrzdrpiihW+LhJOvvE2uajGwPCsBIk=";
++    sha256 = "sha256-4xXtUnvW8mhUYPsICrXDIMM9+tHdq7qdRdsI7Irjw2E=";
+   };
+ 
+   nativeBuildInputs = [
++    cmake
+     pkg-config
+-    qt6.qmake
++    qt6.qttools
+     qt6.wrapQtAppsHook
+     copyDesktopItems
+   ];
+ 
+-  qmakeFlags = [
+-    "pgmodeler.pro"
+-    "CONFIG+=release"
++  postPatch = ''
++    patchShebangs getbuildnum.sh
++    substituteInPlace BuildConfs.cmake \
++      --replace-fail 'set(CMAKE_C_COMPILER /usr/bin/clang)' "" \
++      --replace-fail 'set(CMAKE_CXX_COMPILER /usr/bin/clang++)' ""
++  '';
++
++  cmakeFlags = [
++    "-DPGM_PREFIX=${placeholder "out"}${lib.optionalString stdenv.hostPlatform.isDarwin "/Applications/pgModeler.app/Contents"}"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    "PGSQL_INC=${lib.getDev libpq}/include"
+-    "PGSQL_LIB=${lib.getLib libpq}/lib/libpq.dylib"
+-    "XML_INC=${libxml2.dev}/include/libxml2"
+-    "XML_LIB=${libxml2.out}/lib/libxml2.dylib"
+-    "PREFIX=${placeholder "out"}/Applications/pgModeler.app/Contents"
++    "-DPGSQL_INC=${lib.getDev libpq}/include"
++    "-DPGSQL_LIBS=${lib.getLib libpq}/lib/libpq.dylib"
++    "-DXML2_INC=${libxml2.dev}/include/libxml2"
++    "-DXML2_LIBS=${libxml2.out}/lib/libxml2.dylib"
+   ];
+ 
+   buildInputs = [
+     qt6.qtbase
+     qt6.qtsvg
+     libpq
++    libxml2
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    cups
+-    libxml2
+-  ];
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
+ 
+   desktopItems = [
+     (makeDesktopItem {
+@@ -66,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postInstall = ''
+-    install -Dm444 apps/pgmodeler/res/windows_ico.ico $out/share/icons/hicolor/256x256/apps/pgmodeler.ico
++    install -Dm444 ${finalAttrs.src}/apps/pgmodeler/res/pgmodeler.ico $out/share/icons/hicolor/256x256/apps/pgmodeler.ico
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/bin
