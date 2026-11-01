@@ -1,31 +1,17 @@
-From: "rntpts" <git@rntpts.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tinygo: enable structuredAttrs
-Date: Sun, 01 Nov 2026 18:53:41 +0000
-Message-ID: <581881.patch.f63cf85adda9@nixpkgs.nixlore.dev>
-In-Reply-To: <581881@nixpkgs.nixlore.dev>
-References: <581881@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Node.js 22 end-of-life
+Date: Sun, 01 Nov 2026 18:54:23 +0000
+Message-ID: <581880.c6562377459@nixpkgs.nixlore.dev>
+In-Reply-To: <581880@nixpkgs.nixlore.dev>
+References: <581880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581881/commits/f63cf85adda95da4e9a5c163cddd5ab08e25bdf1
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581880#issuecomment-6562377459
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinygo/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Adding the last mentions here: please scroll up to see the context and the package involved :).
 
-diff --git a/pkgs/by-name/ti/tinygo/package.nix b/pkgs/by-name/ti/tinygo/package.nix
-index a189fe1198d8..729b6b5b7f6b 100644
---- a/pkgs/by-name/ti/tinygo/package.nix
-+++ b/pkgs/by-name/ti/tinygo/package.nix
-@@ -40,6 +40,8 @@ buildGoModule (finalAttrs: {
-   pname = "tinygo";
-   version = "0.43.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "tinygo-org";
-     repo = "tinygo";
+@rhysmdnz @jojosch @airone01 @jackrosenberg @SigmaSquadron @beardhatcode @brianmay @emilylange @EtienneLescot @dguenther @emilytrau @skowalak @adamcstephens @qrzbing @JulienMalka @linsui @bittner @TomaSajt @prusnak @camillemndn @fallenbagel @Moraxyc @MrSom3body @hesiod @Silver-Golden @fugidev @dav-wolff @pineapplehunter @tebriel @reckenrode @Samasaur1 @stephank @jvanbruegge @ryand56 @kuglimon @eclairevoyant @huantianad @NotAShelf @xanderio @Mynacol @jlbribeiro
