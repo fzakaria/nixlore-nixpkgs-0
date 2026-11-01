@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_113{, -bin}: 1.13.2 -> 1.13.3
-Date: Sun, 01 Nov 2026 11:02:15 +0000
-Message-ID: <579566.merged.1793530935@nixpkgs.nixlore.dev>
-In-Reply-To: <579566@nixpkgs.nixlore.dev>
-References: <579566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsnow: 3.9.7 -> 3.9.9
+Date: Sun, 01 Nov 2026 13:39:23 +0000
+Message-ID: <579572.r5728322769@nixpkgs.nixlore.dev>
+In-Reply-To: <579572@nixpkgs.nixlore.dev>
+References: <579572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579566
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579572#pullrequestreview-5728322769
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eafe72598a3a03bcf35e3c4032be8ae43a8f9028.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
