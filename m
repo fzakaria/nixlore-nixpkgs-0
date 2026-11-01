@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] tzdata: 2026e -> 2026f
-Date: Sun, 01 Nov 2026 12:02:29 +0000
-Message-ID: <581726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: 2026e -> 2026f
+Date: Sun, 01 Nov 2026 12:02:30 +0000
+Message-ID: <581726.patch.b0137e1827f0@nixpkgs.nixlore.dev>
+In-Reply-To: <581726@nixpkgs.nixlore.dev>
+References: <581726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581726/commits/b0137e1827f01ee271bc430a3f996c2fa974ebf7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #580455.
+https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/LPANPBYMCHJI4WKAII4J6BVXLCFVGRHM/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2cae0dd7567e318a2c82ca1705436389d9fe29ae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581726
-base-commit: c790404221d586feb16c20d8d27ca1c22e535e86
+ pkgs/by-name/tz/tzdata/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index bd2f940b4bce..c998729e2f1a 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -8,16 +8,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tzdata";
+-  version = "2026e";
++  version = "2026f";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
+-      hash = "sha256-smiCgF8mqsWdWyIpeOZYBIS4NMzcmL6J3y8FptxTplI=";
++      hash = "sha256-AbSpHOxRZ+1IwR6Kt48gSM6teM6UsMr8rQroxaMETT0=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
+-      hash = "sha256-zD0nyioNg5lQRVG5IJcNgK+Dv7nCFugIKhVJGSGTXVQ=";
++      hash = "sha256-WhjaATk2ee8lWSFNxodWP389BWkfb1i3+8AWbz55bNY=";
+     })
+   ];
+ 
