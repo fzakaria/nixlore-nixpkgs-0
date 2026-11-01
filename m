@@ -1,17 +1,15 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixf: 2.9.3 -> 2.9.4
-Date: Sun, 01 Nov 2026 09:39:56 +0000
-Message-ID: <581306.r5727416404@nixpkgs.nixlore.dev>
-In-Reply-To: <581306@nixpkgs.nixlore.dev>
-References: <581306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kismet: 2025-09-R1 -> 2026-10-R1
+Date: Sun, 01 Nov 2026 11:39:05 +0000
+Message-ID: <581284.c6557428379@nixpkgs.nixlore.dev>
+In-Reply-To: <581284@nixpkgs.nixlore.dev>
+References: <581284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581306#pullrequestreview-5727416404
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581284#issuecomment-6557428379
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: inclyc <inclyc@users.noreply.github.com>
+@ofborg build kismet.tests
