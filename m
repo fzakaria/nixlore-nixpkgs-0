@@ -1,32 +1,19 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode-desktop: fix signature on darwin
-Date: Sun, 01 Nov 2026 13:29:19 +0000
-Message-ID: <581680.r5728282514@nixpkgs.nixlore.dev>
-In-Reply-To: <581680@nixpkgs.nixlore.dev>
-References: <581680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kafka-python: 3.0.11 -> 3.0.12
+Date: Sun, 01 Nov 2026 14:47:12 +0000
+Message-ID: <581654.r5728680926@nixpkgs.nixlore.dev>
+In-Reply-To: <581654@nixpkgs.nixlore.dev>
+References: <581654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581680#pullrequestreview-5728282514
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581654#pullrequestreview-5728680926
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-makes sense, thanks
+[Changelog](https://github.com/dpkp/kafka-python/compare/3.0.11...3.0.12)
 
-unblocking: `nixpkgs-review` only proves it builds, there's no way to confirm if notifications actually work now.
-
-maybe something like ...
-
-```nix
-doInstallCheck = true;
-installCheckPhase = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-  codesign --verify --deep --strict "$out/Applications/OpenCode.app"
-'';
-```
-
-none of the packages doing `rcodesign sign` today (itsycal, wezterm, ...) check the signature in `installCheckPhase`, so this would be new. and it needs `/usr/bin/codesign` reachable from the darwin build sandbox, which I'm not sure it is, so it may only work with `sandbox = false`.
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>
