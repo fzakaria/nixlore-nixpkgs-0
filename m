@@ -1,15 +1,23 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord-canary: 1.0.2365 fails to launch Uncaught Error: "discord_utils" resolved outside the native module directories
-Date: Sun, 01 Nov 2026 09:23:41 +0000
-Message-ID: <580512.closed.1793525021@nixpkgs.nixlore.dev>
-In-Reply-To: <580512@nixpkgs.nixlore.dev>
-References: <580512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.chromadb: update dependencies
+Date: Sun, 01 Nov 2026 12:29:59 +0000
+Message-ID: <580508.rc4435593464@nixpkgs.nixlore.dev>
+In-Reply-To: <580508.rc4416357728@nixpkgs.nixlore.dev>
+References: <580508@nixpkgs.nixlore.dev> <580508.rc4416357728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580512
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580508#discussion_r4435593464
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -48,6 +44,8 @@
+>  
+>    # optional dependencies
+>    chroma-hnswlib,
+> +  fastapi,
+> +  opentelemetry-instrumentation-fastapi,
+
+Yes, let's do that.
