@@ -1,57 +1,184 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perry: init at 0.5.1664
-Date: Sun, 01 Nov 2026 22:41:51 +0000
-Message-ID: <581982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perry: init at 0.5.1664
+Date: Sun, 01 Nov 2026 22:41:52 +0000
+Message-ID: <581982.patch.9cf7560eb06c@nixpkgs.nixlore.dev>
+In-Reply-To: <581982@nixpkgs.nixlore.dev>
+References: <581982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581982/commits/9cf7560eb06ca99f82e30e0d4a39a047ad66d652
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A native TypeScript/JavaScript compiler written in Rust. Compiles TypeScript/JavaScript directly to executables using SWC and LLVM.
-
-https://www.perryts.com/ https://github.com/PerryTS/perry
-
-An earlier attempt (#514630) was closed by its author due to lack of time to maintain it. This is rewritten for current upstream and I am taking over maintenance.
-
-## Notes
-- Upstream pins `nightly-2026-10-04` (`-Z use-sync-unwind` in `.cargo/config.toml`, `float_algebraic` in perry-runtime). I build with `RUSTC_BOOTSTRAP=1` on the nixpkgs rustc.
-- clang is a runtime dependency. This is why the closure is ~2.8 GiB.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581982
-base-commit: 54de6a06226b3ac00fa6446a28b3087205fe7042
+ pkgs/by-name/pe/perry/package.nix | 159 ++++++++++++++++++++++++++++++
+ 1 file changed, 159 insertions(+)
+ create mode 100644 pkgs/by-name/pe/perry/package.nix
+
+diff --git a/pkgs/by-name/pe/perry/package.nix b/pkgs/by-name/pe/perry/package.nix
+new file mode 100644
+index 000000000000..7c94e5fba302
+--- /dev/null
++++ b/pkgs/by-name/pe/perry/package.nix
+@@ -0,0 +1,159 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  runCommand,
++  fetchFromGitHub,
++  llvmPackages_22,
++  libffi,
++  libxml2,
++  zlib,
++  cmake,
++  makeBinaryWrapper,
++  versionCheckHook,
++  nix-update-script,
++  openssl,
++  pkg-config,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "perry";
++  version = "0.5.1664";
++
++  src = fetchFromGitHub {
++    owner = "PerryTS";
++    repo = "perry";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hZw7ht6qbvU6KxYLmAxIRibmWNffDyBRDCC5o3/27s0=";
++  };
++
++  cargoHash = "sha256-Pa0G2TKrWDIgYUNPPkU3RAUbcQRI6LTsXEjk03mMY+g=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    llvmPackages_22.clang # perry-runtime's build.rs compiles perry_trap.ll
++    cmake
++    pkg-config
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    llvmPackages_22.llvm
++    libffi
++    libxml2
++    zlib
++    openssl
++  ];
++
++  env = {
++    LLVM_SYS_221_PREFIX = "${lib.getDev llvmPackages_22.llvm}";
++    # Perry pins a nightly toolchain (-Z use-sync-unwind, float_algebraic)
++    RUSTC_BOOTSTRAP = 1;
++    OPENSSL_NO_VENDOR = 1;
++  };
++
++  postBuild = ''
++    patchShebangs scripts/gc_call_effects/sidecars.sh
++
++    scripts/gc_call_effects/sidecars.sh \
++      target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release
++  '';
++
++  # perry links user programs against these archives at compile time, and
++  # shells out to clang (assembler for the statepoint rewrite) and cc (linker)
++  postInstall = ''
++    install -Dm644 target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/libperry_*.a* \
++      -t $out/lib
++
++    wrapProgram $out/bin/perry \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          stdenv.cc
++          llvmPackages_22.clang
++        ]
++      } \
++      --suffix LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]} \
++      --set-default PERRY_LLVM_CLANG ${lib.getExe llvmPackages_22.clang} \
++      --set-default PERRY_RUNTIME_DIR $out/lib \
++      --set-default PERRY_NO_TELEMETRY 1
++  '';
++
++  # strip would rewrite the archives and invalidate their .gc-effects sidecars
++  stripExclude = [ "*.a" ];
++
++  # upstream runtime tests must run single-threaded and the gap suite needs
++  # node 26.12.1 as an oracle, so the test suite is not run here.
++  doCheck = false;
++
++  __structuredAttrs = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests = {
++      # Compiles and runs a program that throws and catches an exception.
++      # Perry's exception handling relies on the unwind tables requested by
++      # upstream's .cargo/config.toml, so this fails if the build loses them
++      # (a plain hello world would not notice).
++      hello =
++        runCommand "perry-hello-test"
++          {
++            nativeBuildInputs = [ finalAttrs.finalPackage ];
++          }
++          ''
++            cat > hello.ts <<'EOF'
++            try {
++              throw new Error("boom");
++            } catch (e) {
++              console.log("caught:", (e as Error).message);
++            }
++            EOF
++
++            perry compile hello.ts -o hello
++            [ "$(./hello)" = "caught: boom" ]
++
++            touch $out
++          '';
++
++      # Uses Node built-in modules that perry resolves to the separately
++      # installed libperry_ext_*.a archives. Checks that perry finds them via
++      # PERRY_RUNTIME_DIR and that linking against OpenSSL works.
++      node-modules =
++        runCommand "perry-node-modules-test"
++          {
++            nativeBuildInputs = [ finalAttrs.finalPackage ];
++          }
++          ''
++            cat > mods.ts <<'EOF'
++            import { createHash } from "node:crypto";
++            import { gunzipSync, gzipSync } from "node:zlib";
++
++            console.log(createHash("sha256").update("perry").digest("hex"));
++            console.log(gunzipSync(gzipSync("hello")).toString());
++            EOF
++
++            perry compile mods.ts -o mods
++            ./mods > output
++
++            # sha256("perry")
++            grep -qx f7eab37c35b6adc939351d80469308c73c8ac17e7fa9a2b0ac631c8f3f52446a output
++            grep -qx hello output
++
++            touch $out
++          '';
++    };
++  };
++
++  meta = {
++    description = "Compiles TypeScript/JavaScript directly to executables using SWC and LLVM.";
++    homepage = "https://www.perryts.com";
++    downloadPage = "https://github.com/PerryTS/perry/releases";
++    changelog = "https://github.com/PerryTS/perry/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mirdukkkkk ];
++    mainProgram = "perry";
++    platforms = lib.platforms.linux;
++  };
++})
