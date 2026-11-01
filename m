@@ -1,27 +1,52 @@
-From: "TimaFrolov" <TimaFrolov@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.56.0.1 -> 0.57.0
-Date: Sun, 01 Nov 2026 09:33:15 +0000
-Message-ID: <581675.c6555582355@nixpkgs.nixlore.dev>
-In-Reply-To: <581675@nixpkgs.nixlore.dev>
-References: <581675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifast: 0.14.2 -> 0.17.1
+Date: Sun, 01 Nov 2026 09:34:21 +0000
+Message-ID: <581691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581675#issuecomment-6555582355
-X-GitHub-Login: TimaFrolov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581691
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+- https://github.com/crmne/spotifast/releases/tag/v0.17.1
+- https://github.com/crmne/spotifast/releases/tag/v0.17.0
+- https://github.com/crmne/spotifast/releases/tag/v0.16.0
+- https://github.com/crmne/spotifast/releases/tag/v0.15.0
+- Skip the soloist test https://github.com/crmne/spotifast/commit/fdbb61230b78648b76ff53611b80d882caea8d73
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 581675`
-Commit: `f55a5a83543d2ba08ab130452625848554545d84`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- hyprlandPlugins.hy3
+GitHub: https://github.com/NixOS/nixpkgs/pull/581691
+base-commit: c0d4384ef7517afbcbee8d276d5ce02b6a4dc58e
