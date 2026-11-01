@@ -1,40 +1,50 @@
-From: "JyJyJcr" <82190170+JyJyJcr@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curlMinimal: add optional Apple SecTrust support
-Date: Sun, 01 Nov 2026 15:55:13 +0000
-Message-ID: <581814.patch.daa2d86d7d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <581814@nixpkgs.nixlore.dev>
-References: <581814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trimmomatic: 0.40 -> 0.41
+Date: Sun, 01 Nov 2026 15:56:43 +0000
+Message-ID: <581815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581814/commits/daa2d86d7d9e9e13dba3c8fd40b923006065e5f7
-X-GitHub-Login: JyJyJcr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581815
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Upgrade to new verison
+Requires >=jre_25 (maven_4)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f30e69b78bbe..b25b4f616885 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -55,6 +55,7 @@
-   zlib,
-   zstdSupport ? false,
-   zstd,
-+  applesectrustSupport ? false,
- 
-   # for passthru.tests
-   coeurl,
-@@ -227,6 +228,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (gnutlsSupport && !stdenv.hostPlatform.isDarwin) [
-     "--with-ca-path=/etc/ssl/certs"
-+  ]
-+  ++ lib.optionals (applesectrustSupport && stdenv.hostPlatform.isDarwin) [
-+    "--with-apple-sectrust"
-   ];
- 
-   # takes 14 minutes on a 24 core and because many other packages depend on curl
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581815
+base-commit: d22de2da04d232ef9b12d3708a71677e8bf8de8c
