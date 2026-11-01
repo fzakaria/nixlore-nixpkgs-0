@@ -1,40 +1,49 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-vlsi: 8.3.685 -> 8.3.689
-Date: Sun, 01 Nov 2026 03:06:04 +0000
-Message-ID: <581630.patch.c80f1cebf658@nixpkgs.nixlore.dev>
-In-Reply-To: <581630@nixpkgs.nixlore.dev>
-References: <581630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.15 -> 3.7.16
+Date: Sun, 01 Nov 2026 03:14:13 +0000
+Message-ID: <581623.c6552750740@nixpkgs.nixlore.dev>
+In-Reply-To: <581623@nixpkgs.nixlore.dev>
+References: <581623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581630/commits/c80f1cebf6581622733c7b52cf025c8af3afe8c0
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581623#issuecomment-6552750740
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408 → 8a195175910dcb6f6f7a681f5d17ebdeee280478
 
-diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-index 138bca4e6218..b70d1d78bdc3 100644
---- a/pkgs/by-name/ma/magic-vlsi/package.nix
-+++ b/pkgs/by-name/ma/magic-vlsi/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "magic-vlsi";
--  version = "8.3.685";
-+  version = "8.3.689";
- 
-   src = fetchFromGitHub {
-     owner = "RTimothyEdwards";
-     repo = "magic";
-     tag = finalAttrs.version;
--    hash = "sha256-iDgeDfKdkHVwLmGe1fsHz1O7QbtoCVQRCjfLIF5qLGg=";
-+    hash = "sha256-oY1em2QKD5ocycT54Fn3c3ywGmw47xCcecEFthsnpiI=";
-     leaveDotGit = true;
-   };
- 
+Expand this for a reproducible command.
+```sh
+npb --base 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408 --head 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408 --patch 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408...8a195175910dcb6f6f7a681f5d17n
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 2 packages
+- `traefik.tests.traefik`
+- `traefik`
+
+### `aarch64-linux`
+
+✅ → ✅ · 2 packages
+- `traefik.tests.traefik`
+- `traefik`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `traefik`
+
+### `x86_64-darwin`
+
+✅ → ✅ · 1 package
+- `traefik`
