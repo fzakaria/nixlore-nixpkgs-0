@@ -1,17 +1,54 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build x86_64-linux desktop with 32-bit pulseaudio anymore
-Date: Sun, 01 Nov 2026 17:37:10 +0000
-Message-ID: <581666.c6561478268@nixpkgs.nixlore.dev>
-In-Reply-To: <581666@nixpkgs.nixlore.dev>
-References: <581666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.10.3 -> 2026.10.7
+Date: Sun, 01 Nov 2026 18:26:15 +0000
+Message-ID: <581699.c6562048979@nixpkgs.nixlore.dev>
+In-Reply-To: <581699@nixpkgs.nixlore.dev>
+References: <581699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581666#issuecomment-6561478268
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581699#issuecomment-6562048979
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which I guess leaves us with the LLVM memory usage issue. This seems to have been reported upstream as https://github.com/llvm/llvm-project/issues/230790, so we could theoretically do something equivalent to the [netbsd workaround for this](https://github.com/NetBSD/pkgsrc-wip/commit/b996097944a8cf8a06a4e74720efc627bbdbd63d) but this is obviously not my preference. It's probably still correct to do this in general if nixpkgs is still supposed to support i686 build machines, but I would still like the other thing if it's not a huge problem.
+## `nixpkgs-review` result
 
-this has been worked around on staging-next in [`65c7ca8` (#580394)](https://github.com/NixOS/nixpkgs/pull/580394/commits/65c7ca86a440d125bfac446103ec475210aac6f7), [`ecee760` (#580394)](https://github.com/NixOS/nixpkgs/pull/580394/commits/ecee7602721112cfa6a04012798ac937dd036548), and [`232fc0e` (#580394)](https://github.com/NixOS/nixpkgs/pull/580394/commits/232fc0e035d7e2af17b755acc3ad2b02a193d9ed). not pretty, but ostensibly works. this was triggered by the fact that rustc has switched to building with llvm 23 this cycle, instead of 21, to fix some bugs that were starting to appear with the old version of llvm we default to globally.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581699`
+Commit: `1c31daf31a5c8b58116321cc38bcf2b07cdc1cd7`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- aurral
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+
+aurral
+<pre>- 2
++ 1
+
+ ❯ .tests/download/album-source-grabs.test.ts:2455:10
+    2453|   };
+    2454|   while (payload) payload = await processUsenetPipelinePayload(payload…
+    2455|   assert.equal(append.mock.calls.length, 2);
+       |          ^
+    2456|   for (const id of ids) {
+    2457|     const job = downloadTracker.getJob(id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 363 passed (364)
+      Tests  1 failed | 2591 passed (2592)
+   Start at  18:24:33
+   Duration  95.60s (tests 43%, import 32%, transform 23%, setup 2%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.</pre>
