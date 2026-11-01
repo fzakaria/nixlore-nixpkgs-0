@@ -1,35 +1,66 @@
 From: "Vadym-Valdis Yudaiev" <judaew@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add judaew
-Date: Sun, 01 Nov 2026 01:01:00 +0000
-Message-ID: <581608.patch.013ccecfa376@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emacsPackages.custom-css: init at unstable-2024-01-03
+Date: Sun, 01 Nov 2026 01:01:01 +0000
+Message-ID: <581608.patch.6b622145112b@nixpkgs.nixlore.dev>
 In-Reply-To: <581608@nixpkgs.nixlore.dev>
 References: <581608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581608/commits/013ccecfa37694426c697a21ffe8ea17fad18f48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581608/commits/6b622145112b2beb92c094ac5f871eb23069a11d
 X-GitHub-Login: judaew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../manual-packages/custom-css/package.nix    | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/custom-css/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6d26cf7b7477..869696412e6e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14572,6 +14572,12 @@
-     githubId = 1189739;
-     name = "Julio Borja Barra";
-   };
-+  judaew = {
-+    name = "Vadym-Valdis Yudaiev";
-+    github = "judaew";
-+    githubId = 41125715;
-+    keys = [ { fingerprint = "ABB7 9CDD 371D 1A36 AC91  B5E0 E85E F1C4 A188 CE00"; } ];
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/custom-css/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/custom-css/package.nix
+new file mode 100644
+index 000000000000..c4635528ddf9
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/custom-css/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  melpaBuild,
++  emacs,
++  pkg-config,
++}:
++
++melpaBuild {
++  pname = "custom-css";
++  version = "0-unstable-2024-01-03";
++
++  src = fetchFromGitHub {
++    owner = "florommel";
++    repo = "custom-css";
++    rev = "dd980c8494bc4244eaff11bef3e2e62ca7aef5f2";
++    hash = "sha256-FiWdj++QK9Bov9gfe7KQH8wcD0xctaJzYb43/1XhFj0=";
 +  };
-   jue89 = {
-     email = "me@jue.yt";
-     github = "jue89";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = lib.filter (x: x.pname == "gtk+3") emacs.buildInputs;
++
++  preBuild = ''
++    make
++  '';
++
++  files = ''
++    (:defaults "custom-css-module.so")
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Style Emacs's GTK widgets with custom CSS";
++    homepage = "https://github.com/florommel/custom-css";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ judaew ];
++  };
++}
