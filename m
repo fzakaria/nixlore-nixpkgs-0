@@ -1,19 +1,28 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 2.2.1 -> 2.2.5
-Date: Sun, 01 Nov 2026 13:48:27 +0000
-Message-ID: <581607.r5728364478@nixpkgs.nixlore.dev>
-In-Reply-To: <581607@nixpkgs.nixlore.dev>
-References: <581607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.685 -> 8.3.689
+Date: Sun, 01 Nov 2026 13:48:35 +0000
+Message-ID: <581630.c6558824631@nixpkgs.nixlore.dev>
+In-Reply-To: <581630@nixpkgs.nixlore.dev>
+References: <581630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581607#pullrequestreview-5728364478
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581630#issuecomment-6558824631
+X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thankss
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Command: `nixpkgs-review pr 581630`
+Commit: `c80f1cebf6581622733c7b52cf025c8af3afe8c0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- librelane
+- magic-vlsi
