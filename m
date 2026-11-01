@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
-Date: Sat, 31 Oct 2026 22:46:25 +0000
-Message-ID: <562933.c6550157865@nixpkgs.nixlore.dev>
-In-Reply-To: <562933@nixpkgs.nixlore.dev>
-References: <562933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xray: add extraSettingsFiles option
+Date: Sun, 01 Nov 2026 09:53:08 +0000
+Message-ID: <562600.c6555761059@nixpkgs.nixlore.dev>
+In-Reply-To: <562600@nixpkgs.nixlore.dev>
+References: <562600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#issuecomment-6550157865
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562600#issuecomment-6555761059
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflicts, added some more cleanup, re-tested (on `x86_64-linux`).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7880
