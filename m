@@ -1,49 +1,48 @@
-From: "baptiste0928" <baptiste0928@users.noreply.github.com>
+From: "Baptiste Girardeau" <contact@bgirardeau.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] macmon: 0.8.2 -> 0.10.0
-Date: Sun, 01 Nov 2026 12:33:27 +0000
-Message-ID: <581732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] macmon: 0.8.2 -> 0.10.0
+Date: Sun, 01 Nov 2026 12:33:28 +0000
+Message-ID: <581732.patch.c58452db10bd@nixpkgs.nixlore.dev>
+In-Reply-To: <581732@nixpkgs.nixlore.dev>
+References: <581732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581732/commits/c58452db10bd85201543128c3ba8aef2567fcdfa
 X-GitHub-Login: baptiste0928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/vladkens/macmon/releases/tag/v0.10.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581732
-base-commit: e10e9435bc4cf473b62f8901e9bc2d1e5b6a7eaf
+ pkgs/by-name/ma/macmon/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/macmon/package.nix b/pkgs/by-name/ma/macmon/package.nix
+index a33c974be45b..8e1d31a97944 100644
+--- a/pkgs/by-name/ma/macmon/package.nix
++++ b/pkgs/by-name/ma/macmon/package.nix
+@@ -8,16 +8,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "macmon";
+-  version = "0.8.2";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vladkens";
+     repo = "macmon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tdWuxpV+AAN189etks6LVo4OYDYQNd9dzfopECFgoR8=";
++    hash = "sha256-/nZTmnM2OT/iDB+vmVd5SptCOCUUF4yn2/Yu45At/0E=";
+   };
+ 
+-  cargoHash = "sha256-U71Qrplz2CY5CiYpDjFrtWQOy1J4HE3tMhnRbLXUD7k=";
++  cargoHash = "sha256-hk3PCNLfUrOT+wT8ZLWd2KZWTYK7Kv8+2a1jBIO7Ti8=";
++
++  checkFlags = [
++    # Reads launchd through /bin/ps, which is unavailable in the sandbox
++    "--skip=procs::tests::samples_current_process"
++  ];
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
