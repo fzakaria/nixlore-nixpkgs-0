@@ -1,17 +1,19 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-phonenumber-field: 8.5.0 -> 9.0.0
-Date: Sun, 01 Nov 2026 18:55:29 +0000
-Message-ID: <581369.r5729737933@nixpkgs.nixlore.dev>
-In-Reply-To: <581369@nixpkgs.nixlore.dev>
-References: <581369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: make module and package withUWSM work
+Date: Sun, 01 Nov 2026 19:47:35 +0000
+Message-ID: <581387.r5729916184@nixpkgs.nixlore.dev>
+In-Reply-To: <581387@nixpkgs.nixlore.dev>
+References: <581387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581369#pullrequestreview-5729737933
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387#pullrequestreview-5729916184
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+LGTM. Hyprland doesn't really need UWSM, it's just nice for proper session integration in systemd.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
