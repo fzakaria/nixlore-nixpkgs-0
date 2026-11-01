@@ -1,38 +1,27 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xvfb: avoid rebuild temporarily
-Date: Sun, 01 Nov 2026 05:15:07 +0000
-Message-ID: <581653.patch.fce1357434d6@nixpkgs.nixlore.dev>
-In-Reply-To: <581653@nixpkgs.nixlore.dev>
-References: <581653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-connect: init at 1.8.4
+Date: Sun, 01 Nov 2026 05:24:22 +0000
+Message-ID: <581651.c6553891337@nixpkgs.nixlore.dev>
+In-Reply-To: <581651@nixpkgs.nixlore.dev>
+References: <581651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581653/commits/fce1357434d62e862ada95317f11892734ee6d34
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581651#issuecomment-6553891337
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xv/xvfb/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index 934fade5a795..d5b82ed8a5b8 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -38,7 +38,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xvfb";
- 
--  inherit (xorg-server) src version;
-+  # TODO: commented out for rebuild avoidance after xorg-server update. revert
-+  # on staging.
-+  # inherit (xorg-server) src version;
-+  version = "21.1.24";
-+  src = fetchurl {
-+    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Gk6zbKZcw7G5NlZtZ3qXhuE8Ec1YBulRrFXz9c45hK8=";
-+  };
- 
-   strictDeps = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581651`
+Commit: `f46c8e2517d8c389d6fca3a6d253ec15d99e3f55`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-connect
