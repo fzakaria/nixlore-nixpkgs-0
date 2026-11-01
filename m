@@ -1,38 +1,47 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: 0.22.2 -> 0.22.3
-Date: Sun, 01 Nov 2026 15:23:49 +0000
-Message-ID: <581803.patch.106c96592617@nixpkgs.nixlore.dev>
-In-Reply-To: <581803@nixpkgs.nixlore.dev>
-References: <581803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] various: add missing system deps
+Date: Sun, 01 Nov 2026 15:25:15 +0000
+Message-ID: <581804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581803/commits/106c96592617c45f8657c439c896be179d2b5159
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotosocial/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index c65ac3fa4767..dbd5ac0c5775 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -23,13 +23,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "gotosocial";
--  version = "0.22.2";
-+  version = "0.22.3";
- 
-   src = fetchFromCodeberg {
-     owner = "superseriousbusiness";
-     repo = "gotosocial";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gzTiXcDiE7QwX/xcvtLOroDd1p1TU+XyH/On00Q51gU=";
-+    hash = "sha256-kDFfM47FQzZzkMUEPnYFi0Frm2DNL240O3T4qggYn8I=";
-   };
- 
-   vendorHash = null;
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581804
+base-commit: 61120be5a35579f57c68b3e764a1678d3732d13e
