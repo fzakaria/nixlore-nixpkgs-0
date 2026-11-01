@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "josh" <joshzhaa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] golangci-lint: 2.12.2 -> 2.13.1
-Date: Sun, 01 Nov 2026 01:07:23 +0000
-Message-ID: <581610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 2.12.2 -> 2.13.0
+Date: Sun, 01 Nov 2026 01:07:24 +0000
+Message-ID: <581610.patch.69b80b658c7b@nixpkgs.nixlore.dev>
+In-Reply-To: <581610@nixpkgs.nixlore.dev>
+References: <581610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581610/commits/69b80b658c7b2aa96806ab2384fff513f7a2e2ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554561.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/golangci/golangci-lint/releases/tag/v2.13.0
+Changelog: https://github.com/golangci/golangci-lint/releases/tag/v2.13.1
+Diff: https://github.com/golangci/golangci-lint/compare/v2.12.2...v2.13.1
+(cherry picked from commit f63564163d49383eaddf89f826c528802840dd7f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581610
-base-commit: 39d1a6c4566dfdb75a27ae40a2ae3aad4df77408
+ pkgs/by-name/go/golangci-lint/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
+index b1449652acfc..f8bb4241f2b3 100644
+--- a/pkgs/by-name/go/golangci-lint/package.nix
++++ b/pkgs/by-name/go/golangci-lint/package.nix
+@@ -4,7 +4,7 @@
+   # rather than buildGoLatestModule.
+   # This can be bumped when the release notes of golangci-lint detail support for
+   # new version of go.
+-  buildGo126Module,
++  buildGo127Module,
+   buildPackages,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -12,18 +12,18 @@
+   stdenv,
+ }:
+ 
+-buildGo126Module (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "golangci-lint";
+-  version = "2.12.2";
++  version = "2.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qR7fp1x2S+EwEAcplRHTvA3jWwLr/XSiYKSZtAwkrNU=";
++    hash = "sha256-8nWHSMAwIILfKMPfxWKMimxWt9N+kUsZEAaoAOPbRBE=";
+   };
+ 
+-  vendorHash = "sha256-AG5wtLwWLz55bdp1oi3cW+9O3yj1W1P7MV9zxym7Pb4=";
++  vendorHash = "sha256-yZRqfht5rY2yyoZNtYttE57sB7EYjk71yrKw8dLYzNk=";
+ 
+   subPackages = [ "cmd/golangci-lint" ];
+ 
