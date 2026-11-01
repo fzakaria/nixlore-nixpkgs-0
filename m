@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycparser: 3.00 -> 3.12
-Date: Sat, 31 Oct 2026 19:37:54 +0000
-Message-ID: <580376.merged.1793475474@nixpkgs.nixlore.dev>
-In-Reply-To: <580376@nixpkgs.nixlore.dev>
-References: <580376@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.fpdf2 2.8.9
+Date: Sun, 01 Nov 2026 13:50:40 +0000
+Message-ID: <580380.c6558847340@nixpkgs.nixlore.dev>
+In-Reply-To: <580380@nixpkgs.nixlore.dev>
+References: <580380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580376
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580380#issuecomment-6558847340
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a4063e845156d93c18b0a7fd9074dd56950c968d.
+Fixed in https://github.com/NixOS/nixpkgs/pull/580486
