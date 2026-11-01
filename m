@@ -1,19 +1,17 @@
-From: "ndenissov" <ndenissov@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.63.1 -> 5.127.0
-Date: Sun, 01 Nov 2026 09:26:09 +0000
-Message-ID: <572202.rc4434903582@nixpkgs.nixlore.dev>
-In-Reply-To: <572202.rc4432934157@nixpkgs.nixlore.dev>
-References: <572202@nixpkgs.nixlore.dev> <572202.rc4432934157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] googlesans{-static}: init at 14.000, googlesans-flex: init at 5.000
+Date: Sun, 01 Nov 2026 10:18:07 +0000
+Message-ID: <572304.rc4435220556@nixpkgs.nixlore.dev>
+In-Reply-To: <572304.patch.e905889b8379@nixpkgs.nixlore.dev>
+References: <572304@nixpkgs.nixlore.dev> <572304.patch.e905889b8379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572202#discussion_r4434903582
-X-GitHub-Login: ndenissov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304#discussion_r4435220556
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
+> diff --git a/pkgs/by-name/go/googlesans-static/package.nix b/pkgs/by-name/go/googlesans-static/package.nix
 
-Added a comment. If I understand correctly, inheriting `electron.meta.platforms` isn't suitable here because:
-- **Linux:** The source is an `amd64` `.deb`. Since `app.asar` contains no native `.node` addons, it runs on `x86_64-linux` and `aarch64-linux` via the host electron. Other architectures in `electron.meta.platforms` (32-bit, RISC-V, MIPS, etc.) are unsupported.
-- **Darwin:** Uses the official standalone `.dmg` with its own runtime, without relying on nixpkgs electron at all.
+I think it's preferred ti put package like this in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix).
