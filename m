@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hydra-core: 1.3.5 -> 1.3.8
-Date: Sat, 31 Oct 2026 16:28:39 +0000
-Message-ID: <565710.c6546078443@nixpkgs.nixlore.dev>
-In-Reply-To: <565710@nixpkgs.nixlore.dev>
-References: <565710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk27: init at 27.0.1.1+4
+Date: Sun, 01 Nov 2026 10:29:18 +0000
+Message-ID: <565775.r5727600704@nixpkgs.nixlore.dev>
+In-Reply-To: <565775@nixpkgs.nixlore.dev>
+References: <565775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565710#issuecomment-6546078443
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565775#pullrequestreview-5727600704
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-torchrl is already broken on master
+This can be merged despite feature freeze. (No breaking changes afaict)
