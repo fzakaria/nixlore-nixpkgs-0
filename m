@@ -1,25 +1,48 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer: 1.5.4 -> 1.5.5
-Date: Sun, 01 Nov 2026 21:53:49 +0000
-Message-ID: <581933.r5730451802@nixpkgs.nixlore.dev>
-In-Reply-To: <581933@nixpkgs.nixlore.dev>
-References: <581933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden-cli: manually prune deps
+Date: Sun, 01 Nov 2026 21:54:16 +0000
+Message-ID: <581914.c6564431303@nixpkgs.nixlore.dev>
+In-Reply-To: <581914@nixpkgs.nixlore.dev>
+References: <581914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581933#pullrequestreview-5730451802
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581914#issuecomment-6564431303
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-```
-$ nix run github:NixOS/nixpkgs/refs/pull/581933/head#apptainer -- exec $(nix build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/581933/head#apptainer.tests.image-hello-cowsay) hello
-INFO:    gocryptfs not found, will not be able to use gocryptfs
-WARNING: passwd file doesn't exist in container, not updating
-WARNING: group file doesn't exist in container, not updating
-Hello, world!
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Command: `nixpkgs-review pr 581914`
+Commit: [`dfc22baa9d3babc36668bdb3c62863a578769113`](https://github.com/NixOS/nixpkgs/commit/dfc22baa9d3babc36668bdb3c62863a578769113) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfc22baa9d3babc36668bdb3c62863a578769113..pull/581914/head))
+Merge: [`7df22900531c357aa666c750c35379bab26e77aa`](https://github.com/NixOS/nixpkgs/commit/7df22900531c357aa666c750c35379bab26e77aa)
+
+Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/41353561409
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-cli
