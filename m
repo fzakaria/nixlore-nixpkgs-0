@@ -1,49 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bpftools: enable strictDeps, enable structuredAttrs, modernize
-Date: Sun, 01 Nov 2026 13:42:46 +0000
-Message-ID: <581764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bpftools: enable strictDeps
+Date: Sun, 01 Nov 2026 13:42:47 +0000
+Message-ID: <581764.patch.23c0d826889e@nixpkgs.nixlore.dev>
+In-Reply-To: <581764@nixpkgs.nixlore.dev>
+References: <581764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764/commits/23c0d826889e1458ce5c244e60470a443f48cb2e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master, and with separateDebugInfo disabled, because that breaks CA).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581764
-base-commit: 7976810e45213102e4bd9d8e72efc460f9d266e3
+ pkgs/by-name/bp/bpftools/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/bp/bpftools/package.nix b/pkgs/by-name/bp/bpftools/package.nix
+index ea8d3e8ea331..20cee875785c 100644
+--- a/pkgs/by-name/bp/bpftools/package.nix
++++ b/pkgs/by-name/bp/bpftools/package.nix
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+       openssl
+       readline
+     ];
++  strictDeps = true;
+ 
+   preConfigure = ''
+     patchShebangs scripts/bpf_doc.py
