@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerstation: 0.8.4 -> 0.9.0
-Date: Sun, 01 Nov 2026 19:30:48 +0000
-Message-ID: <581896.patch.e3e220a3b91a@nixpkgs.nixlore.dev>
-In-Reply-To: <581896@nixpkgs.nixlore.dev>
-References: <581896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.flipr-api: drop
+Date: Sun, 01 Nov 2026 19:36:35 +0000
+Message-ID: <581897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581896/commits/e3e220a3b91a22c888affef32578af2d47c4df35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581897
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/powerstation/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `python3Packages.flipr-api`: drop
 
-diff --git a/pkgs/by-name/po/powerstation/package.nix b/pkgs/by-name/po/powerstation/package.nix
-index c66676120b54..d73d51982b8a 100644
---- a/pkgs/by-name/po/powerstation/package.nix
-+++ b/pkgs/by-name/po/powerstation/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "powerstation";
--  version = "0.8.4";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "PowerStation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BrldZ2adw+tQKjm83E7PTFDMVwp7In0ggwOu+dAR+Hs=";
-+    hash = "sha256-IRfSTlgmCekhbAL4lzE19fbbJ3sfCbx/JiYchp8WAj8=";
-   };
- 
--  cargoHash = "sha256-DFYgJMgpD9Y8f6FFxtugZC9pHyUIspHXGkr/WZ/R05k=";
-+  cargoHash = "sha256-tPDGzkhkuWad7zylHxhB4yz/kWuMj7ZAFaZuOBZLTco=";
- 
-   nativeBuildInputs = [
-     cmake
+The [upstream repository](https://github.com/cnico/flipr-api) was archived on 23 May 2026. A note was added noting that the company providing the API was liquidated and it does not work anymore.
+
+#### Home-Assistant Side Effects
+Home Assistant has a component for `flipr`.
+I have re-ran `pkgs/servers/home-assistant/update-component-packages.py`.
+The deprecation of this package has been accounted for upstream, but it is not yet present in a release.
+- https://github.com/home-assistant/core/pull/187403
+
+#### Tracking
+- https://github.com/NixOS/nixpkgs/issues/579923
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581897
+base-commit: 1fcda63b2dcfbd6ce9dac88c7be4a076055ebdef
