@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtb: fix updateScript with version-regex
-Date: Sun, 01 Nov 2026 12:29:24 +0000
-Message-ID: <576226.merged.1793536164@nixpkgs.nixlore.dev>
-In-Reply-To: <576226@nixpkgs.nixlore.dev>
-References: <576226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rift-wm: 0.6.7 -> 0.8.5
+Date: Sun, 01 Nov 2026 14:43:15 +0000
+Message-ID: <576297.c6559457635@nixpkgs.nixlore.dev>
+In-Reply-To: <576297@nixpkgs.nixlore.dev>
+References: <576297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576226
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576297#issuecomment-6559457635
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 978dbc4580133b5e3ee6ab991eeedbb0d4f2b2c0.
+@eveeifyeve Could you pls update this to `0.7.2` before merging? Thanks.
+
+Also FYI, for `0.7.2` you may need to skip another test:
+```
+actor::reactor::tests::named_pin_reload_moves_immediately_without_growing_catalog
+```
+For me, this builds: https://github.com/cybardev/nix-channel/blob/dcbe47cd/pkg/rift-wm/package.nix
