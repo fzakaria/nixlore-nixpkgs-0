@@ -1,30 +1,36 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] enigma: unbreak on darwin
-Date: Sun, 01 Nov 2026 21:41:36 +0000
-Message-ID: <581957.patch.15829222b6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <581957@nixpkgs.nixlore.dev>
-References: <581957@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] jsign: unbreak on darwin
+Date: Sun, 01 Nov 2026 21:41:37 +0000
+Message-ID: <581956.patch.29cf888de499@nixpkgs.nixlore.dev>
+In-Reply-To: <581956@nixpkgs.nixlore.dev>
+References: <581956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957/commits/15829222b6ada1ab7a271effeac4e82cdcbeab44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956/commits/29cf888de499f747694c1c23a7cf91aec7c492f5
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/enigma/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/js/jsign/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/en/enigma/package.nix b/pkgs/by-name/en/enigma/package.nix
-index 6020e4f75a6c..77f2f45c9b5c 100644
---- a/pkgs/by-name/en/enigma/package.nix
-+++ b/pkgs/by-name/en/enigma/package.nix
-@@ -75,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-       free
-     ]; # source + bundles libs + art
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/js/jsign/package.nix b/pkgs/by-name/js/jsign/package.nix
+index fa3dffe7303d..49c2a3cbf0fa 100644
+--- a/pkgs/by-name/js/jsign/package.nix
++++ b/pkgs/by-name/js/jsign/package.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   lib,
+   fetchFromGitHub,
+   fetchpatch2,
+@@ -61,7 +60,5 @@ maven.buildMavenPackage rec {
+       johnazoidberg
+     ];
+     mainProgram = "jsign";
+-    # Build doesn't work, upstream says running the .jar is supported on darwin though
 -    broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [ iblech ];
-     homepage = "https://www.nongnu.org/enigma/";
    };
+ }
