@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: 3.1.1 -> 3.1.2
-Date: Sun, 01 Nov 2026 21:38:25 +0000
-Message-ID: <581951.patch.bf35be288ea8@nixpkgs.nixlore.dev>
-In-Reply-To: <581951@nixpkgs.nixlore.dev>
-References: <581951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teams/libretro: add iedame
+Date: Sun, 01 Nov 2026 21:38:26 +0000
+Message-ID: <581952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581951/commits/bf35be288ea85b5c69a40b156fce59c2e437be46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rambox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #581937.
 
-diff --git a/pkgs/by-name/ra/rambox/package.nix b/pkgs/by-name/ra/rambox/package.nix
-index be178e008b2b..4b9ef52c7834 100644
---- a/pkgs/by-name/ra/rambox/package.nix
-+++ b/pkgs/by-name/ra/rambox/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "rambox";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchurl {
-     url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
--    hash = "sha256-u/g1WDA/Tgfprykh2dcHYB2cvABp6UBJVJKS19rAyF8=";
-+    hash = "sha256-pkEcISP1DbiaBQk2tqjpnAlTHMqdb4n3vjMsBLu5+3c=";
-   };
- 
-   desktopItem = makeDesktopItem {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581952
+base-commit: cfb2c0bab96614c4f1c4cd247ac4a0c316536a9c
