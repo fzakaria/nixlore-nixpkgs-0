@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: init at 0.14.8
-Date: Sun, 01 Nov 2026 17:26:35 +0000
-Message-ID: <581776.r5729341769@nixpkgs.nixlore.dev>
-In-Reply-To: <581776@nixpkgs.nixlore.dev>
-References: <581776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fbc: enable strictDeps, enable structuredAttrs, modernize
+Date: Sun, 01 Nov 2026 17:32:42 +0000
+Message-ID: <581768.r5729362254@nixpkgs.nixlore.dev>
+In-Reply-To: <581768@nixpkgs.nixlore.dev>
+References: <581768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581776#pullrequestreview-5729341769
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581768#pullrequestreview-5729362254
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+LGTM. Checked `fbc`, `pkgsCross.aarch64-multiplatform.fbc`, `pkgsCross.ppc64-elfv1.fbc`.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
