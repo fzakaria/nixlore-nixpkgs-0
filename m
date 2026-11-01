@@ -1,19 +1,27 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "TimaFrolov" <TimaFrolov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: split patchelf invocation for non-PIE binary
-Date: Sun, 01 Nov 2026 09:32:27 +0000
-Message-ID: <581673.r5727211377@nixpkgs.nixlore.dev>
-In-Reply-To: <581673@nixpkgs.nixlore.dev>
-References: <581673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.56.0.1 -> 0.57.0
+Date: Sun, 01 Nov 2026 09:33:15 +0000
+Message-ID: <581675.c6555582355@nixpkgs.nixlore.dev>
+In-Reply-To: <581675@nixpkgs.nixlore.dev>
+References: <581675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581673#pullrequestreview-5727211377
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581675#issuecomment-6555582355
+X-GitHub-Login: TimaFrolov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested locally, it indeed sigsegvs without this patch, and works fine with it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Command: `nixpkgs-review pr 581675`
+Commit: `f55a5a83543d2ba08ab130452625848554545d84`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hyprlandPlugins.hy3
