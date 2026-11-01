@@ -1,21 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: init at 0.14.8
-Date: Sun, 01 Nov 2026 18:36:20 +0000
-Message-ID: <581776.rc4436853155@nixpkgs.nixlore.dev>
-In-Reply-To: <581776.rc4436629692@nixpkgs.nixlore.dev>
-References: <581776@nixpkgs.nixlore.dev> <581776.rc4436629692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qdrant-client: 1.19.1 -> 1.20.0
+Date: Sun, 01 Nov 2026 18:41:31 +0000
+Message-ID: <581818.merged.1793558491@nixpkgs.nixlore.dev>
+In-Reply-To: <581818@nixpkgs.nixlore.dev>
+References: <581818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581776#discussion_r4436853155
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581818
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-terminal/package.nix b/pkgs/by-name/op/open-terminal/package.nix
-
-Hi,
-
-This is super extra nit :D 
-
-Best Regards
+Merged into master as 2c84f94f597f822d7029c37213202975c8894f49.
