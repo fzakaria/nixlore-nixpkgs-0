@@ -1,30 +1,36 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] rsop: unbreak on darwin
+Subject: [PATCH 2/9] element: unbreak on darwin
 Date: Sun, 01 Nov 2026 21:41:35 +0000
-Message-ID: <581956.patch.8ac495fafb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <581956@nixpkgs.nixlore.dev>
-References: <581956@nixpkgs.nixlore.dev>
+Message-ID: <581957.patch.ffc716fd90f4@nixpkgs.nixlore.dev>
+In-Reply-To: <581957@nixpkgs.nixlore.dev>
+References: <581957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956/commits/8ac495fafb1ca7e9f6e23c4669691f04af492ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581957/commits/ffc716fd90f4db9d4e64f8cedc1a59accc4f6387
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rs/rsop/package.nix | 2 --
+ pkgs/by-name/el/element/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rsop/package.nix b/pkgs/by-name/rs/rsop/package.nix
-index a2f582dd5a6b..98afcc4a805f 100644
---- a/pkgs/by-name/rs/rsop/package.nix
-+++ b/pkgs/by-name/rs/rsop/package.nix
-@@ -45,7 +45,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ];
-     maintainers = with lib.maintainers; [ nikstur ];
-     mainProgram = "rsop";
--    # last successful hydra build on darwin was in 2025
+diff --git a/pkgs/by-name/el/element/package.nix b/pkgs/by-name/el/element/package.nix
+index 30ffe6316b1a..53e5bb469a52 100644
+--- a/pkgs/by-name/el/element/package.nix
++++ b/pkgs/by-name/el/element/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+ }:
+@@ -24,6 +23,5 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/gennaro-tedesco/element";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.j0hax ];
 -    broken = stdenv.hostPlatform.isDarwin;
    };
  })
