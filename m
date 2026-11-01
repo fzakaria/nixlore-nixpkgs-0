@@ -1,42 +1,49 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 3.0.3 -> 3.0.4
-Date: Sun, 01 Nov 2026 16:22:16 +0000
-Message-ID: <581820.patch.8b1e681d6002@nixpkgs.nixlore.dev>
-In-Reply-To: <581820@nixpkgs.nixlore.dev>
-References: <581820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop wizeman
+Date: Sun, 01 Nov 2026 16:27:56 +0000
+Message-ID: <581821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581820/commits/8b1e681d6002662100bfcdf6bae6f9ff7f285a18
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581821
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/metabrainz/picard/releases/tag/release-3.0.4
-Diff: https://github.com/metabrainz/picard/compare/release-3.0.3...release-3.0.4
----
- pkgs/by-name/pi/picard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Removing myself from the maintainer list. No package, module or team in the tree references this entry anymore, so it's just an unused entry.
 
-diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
-index c4d101332538..c2ca1fd1a402 100644
---- a/pkgs/by-name/pi/picard/package.nix
-+++ b/pkgs/by-name/pi/picard/package.nix
-@@ -17,7 +17,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "picard";
--  version = "3.0.3";
-+  version = "3.0.4";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "metabrainz";
-     repo = "picard";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-4WNkUQ/lz5iYGIW3i57vZm2/111lExtUeo4SIxSwHqs=";
-+    hash = "sha256-4i7JjUfO7eyVwrRHs3SMKwl66LjGzVWYQEAPnFNoMJ8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581821
+base-commit: f0cfe4b67a24a9c7792fda5731bce77c5e90aaab
