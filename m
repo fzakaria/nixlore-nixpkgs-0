@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mango: 0.18.3 -> 0.18.4
-Date: Sun, 01 Nov 2026 23:25:22 +0000
-Message-ID: <581996.patch.35084a4d3344@nixpkgs.nixlore.dev>
-In-Reply-To: <581996@nixpkgs.nixlore.dev>
-References: <581996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deckcraft: add macOS bundle
+Date: Sun, 01 Nov 2026 23:28:02 +0000
+Message-ID: <581997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581996/commits/35084a4d3344b9deddb0aa441a4710d0eaf9a140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581997
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mango/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add macOS app bundle for deckcraft.
 
-diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
-index 198f2a9e7a5c..a62cd3077354 100644
---- a/pkgs/by-name/ma/mango/package.nix
-+++ b/pkgs/by-name/ma/mango/package.nix
-@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
-   pname = "mango";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "mangowm";
-     repo = "mango";
-     tag = finalAttrs.version;
--    hash = "sha256-zqhXTuAJ+Mvxu6JSX0MrwsGhpVxkhKAJFMX1mOXjkZg=";
-+    hash = "sha256-0MRMHabwVDRG52oLuAFnlPXKtSnuuTDy4ws2mXq1fjg=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581997
+base-commit: fb5c4451d5cf2f886dd2ef8c92704001a591a454
