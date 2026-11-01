@@ -1,92 +1,36 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/tests/unpackerr: clean up
+Subject: [PATCH 1/1] gemini-cli-bin: 0.64.0 -> 0.66.0
 Date: Sun, 01 Nov 2026 09:01:26 +0000
-Message-ID: <581672.patch.9caba1e50dec@nixpkgs.nixlore.dev>
-In-Reply-To: <581672@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev>
+Message-ID: <581682.patch.a6bf2c35b023@nixpkgs.nixlore.dev>
+In-Reply-To: <581682@nixpkgs.nixlore.dev>
+References: <581682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/9caba1e50dec73210d02a48a758e022bc913d825
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581682/commits/a6bf2c35b02341b863314cd6079386dcf78deffe
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- nixos/tests/unpackerr.nix | 57 ++++++++++++++++++---------------------
- 1 file changed, 26 insertions(+), 31 deletions(-)
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/unpackerr.nix b/nixos/tests/unpackerr.nix
-index 6e25ce1fb9dc..8f631d4a30b9 100644
---- a/nixos/tests/unpackerr.nix
-+++ b/nixos/tests/unpackerr.nix
-@@ -1,42 +1,37 @@
--{ lib, ... }:
--
--{
-+{ hostPkgs, lib, ... }: {
-   name = "unpackerr";
-   meta.maintainers = with lib.maintainers; [
-     connor-grady
-     Wekuz
-   ];
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+index 2c29c5c2bb68..1737266a7a49 100644
+--- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
++++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+@@ -11,11 +11,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gemini-cli-bin";
+-  version = "0.64.0";
++  version = "0.66.0";
  
--  nodes.machine =
--    { pkgs, ... }:
--    {
--      environment.systemPackages = with pkgs; [ zip ];
--
--      systemd.tmpfiles.settings."10-unpackerr"."/srv/unpackerr".d = {
--        mode = "0775";
--        user = "unpackerr";
--        group = "users";
--      };
-+  nodes.machine = {
-+    systemd.tmpfiles.settings.unpackerr."/srv/unpackerr".d.user = "unpackerr";
+   src = fetchzip {
+     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
+-    hash = "sha256-4xBGPuIIryOJLBLVlZWLsVmHnJWCsLQVXeSL17ATFQE=";
++    hash = "sha256-0NK5zUYbJh26hBQ/TeAda1i7VkUPZIM2HpRjzRHZRVs=";
+     stripRoot = false;
+   };
  
--      services.unpackerr = {
--        enable = true;
--        group = "users";
--        settings = {
--          start_delay = "15s";
--          folder = [
--            {
--              path = "/srv/unpackerr";
--            }
--          ];
--        };
-+    services.unpackerr = {
-+      enable = true;
-+      settings = {
-+        start_delay = "15s";
-+        folder.downloads.path = "/srv/unpackerr";
-       };
-     };
-+  };
-+
-+  testScript =
-+    let
-+      archive = hostPkgs.runCommand "unpackerr-test.zip" { nativeBuildInputs = [ hostPkgs.zip ]; } ''
-+        echo unpackerr-test > file.txt
-+        zip -b "$TMPDIR" "$out" file.txt
-+      '';
-+    in
-+    ''
-+      with subtest("Unpackerr watches the configured folder"):
-+        machine.wait_for_unit("unpackerr.service")
-+        machine.wait_until_succeeds("journalctl --unit unpackerr.service --invocation 0 --grep 'Watching \\(fsnotify\\): /srv/unpackerr$'")
- 
--  testScript = ''
--    machine.wait_for_unit("unpackerr.service")
--    machine.wait_until_succeeds("journalctl -u unpackerr.service --grep '\\[Folder\\] Watching \\(fsnotify\\)'", timeout=60)
--    machine.succeed("echo unpackerr-test > /tmp/file.txt && cd /tmp && zip /srv/unpackerr/test.zip ./file.txt && rm ./file.txt")
--    machine.wait_until_succeeds("[[ -d /srv/unpackerr/test ]]", timeout=120)
--    machine.succeed("""[[ 'unpackerr-test' == "$(< /srv/unpackerr/test/file.txt)" ]]""")
--  '';
-+      with subtest("Unpackerr extracts an archive added to the folder"):
-+        machine.succeed("cp ${archive} /srv/unpackerr/test.zip")
-+        machine.wait_for_file("/srv/unpackerr/test/file.txt")
-+        assert machine.succeed("cat /srv/unpackerr/test/file.txt") == "unpackerr-test\n"
-+    '';
- }
