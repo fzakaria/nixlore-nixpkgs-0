@@ -1,15 +1,17 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {,nixos/}postfix: remove setgid from sendmail wrapper, remove mailq wrapper
-Date: Sat, 31 Oct 2026 20:11:14 +0000
-Message-ID: <570671.c6548552830@nixpkgs.nixlore.dev>
-In-Reply-To: <570671@nixpkgs.nixlore.dev>
-References: <570671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dolibarr: support extra fonts + passthru script to make compatible fonts
+Date: Sun, 01 Nov 2026 15:27:03 +0000
+Message-ID: <570923.c6559967203@nixpkgs.nixlore.dev>
+In-Reply-To: <570923@nixpkgs.nixlore.dev>
+References: <570923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570671#issuecomment-6548552830
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570923#issuecomment-6559967203
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very much understandable. There is movement upstream to get rid of the sgid requirement altogether using a new `postdmux` helper service in [this thread](https://www.mail-archive.com/postfix-users@postfix.org/msg108314.html), which is why I have mostly let this sit after I got it working. Hopefully we can get rid of all security wrappers for postfix soon-ish.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7882
