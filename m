@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {qt6.qtbase,ibus}: systemd -> systemdLibs
-Date: Sun, 01 Nov 2026 20:20:14 +0000
-Message-ID: <581752.merged.1793564414@nixpkgs.nixlore.dev>
-In-Reply-To: <581752@nixpkgs.nixlore.dev>
-References: <581752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.heroku_heroku: 5.4.1 -> 5.4.2
+Date: Sun, 01 Nov 2026 21:30:05 +0000
+Message-ID: <581739.merged.1793568605@nixpkgs.nixlore.dev>
+In-Reply-To: <581739@nixpkgs.nixlore.dev>
+References: <581739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581752
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581739
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b865e2d83f00c08f640064ab67ca17b20f0fc653.
+Merged into master as 0dc7d4dc47b5ba765152fc6f805b81e71d34d4f1.
