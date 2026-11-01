@@ -1,27 +1,17 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "rub-br" <rub-br@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stretchly: 1.19.0 -> 1.22.1
-Date: Sat, 31 Oct 2026 13:40:45 +0000
-Message-ID: <580474.c6544116841@nixpkgs.nixlore.dev>
-In-Reply-To: <580474@nixpkgs.nixlore.dev>
-References: <580474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
+Date: Sun, 01 Nov 2026 09:31:21 +0000
+Message-ID: <580470.c6556139338@nixpkgs.nixlore.dev>
+In-Reply-To: <580470@nixpkgs.nixlore.dev>
+References: <580470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580474#issuecomment-6544116841
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#issuecomment-6556139338
+X-GitHub-Login: rub-br
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Your comment refers to this same PR?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 580474`
-Commit: `4727f38459130acac227fd6ccd758299d59786de`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- stretchly
+Whoops, I initially just used the existing commit message that was cherry-picked. Please see the updated message and see if it is sufficient.
