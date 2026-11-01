@@ -1,38 +1,32 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bitwarden-cli: unpin nodejs version
-Date: Sun, 01 Nov 2026 20:18:08 +0000
-Message-ID: <581914.patch.8e8dfb5473b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bitwarden-cli: Delete sourcemaps before install
+Date: Sun, 01 Nov 2026 20:18:09 +0000
+Message-ID: <581914.patch.e2a208698fef@nixpkgs.nixlore.dev>
 In-Reply-To: <581914@nixpkgs.nixlore.dev>
 References: <581914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581914/commits/8e8dfb5473b47e550d5943121f1d5b7cb61a11bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581914/commits/e2a208698fef2ff945fc82ee25506b107e1e2a9d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Saves just over 50mb of closure size, and they are unneeded at runtime.
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 083cbf002550..40543fdf4639 100644
+index 40543fdf4639..a8601c4b1425 100644
 --- a/pkgs/by-name/bi/bitwarden-cli/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
-   perl,
-   xcbuild,
-   writableTmpDirAsHomeHook,
-@@ -28,7 +27,6 @@ buildNpmPackage (finalAttrs: {
-     rm -r bitwarden_license
+@@ -75,6 +75,8 @@ buildNpmPackage (finalAttrs: {
+     shopt -u globstar
+     # Save closure size by pruning all non-production dependencies before installation
+     npm prune --omit=dev --offline --ignore-scripts --legacy-peer-deps
++    # Delete all JS sourcemaps, since they are unnneeded.
++    find . -type f -name '*.map' -delete
    '';
  
--  nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
- 
-   npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
+   postInstall = ''
