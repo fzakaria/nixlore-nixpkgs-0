@@ -1,52 +1,48 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fittrackee: 1.3.6 -> 1.3.8
-Date: Sun, 01 Nov 2026 16:51:42 +0000
-Message-ID: <581830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fittrackee: 1.3.6 -> 1.3.8
+Date: Sun, 01 Nov 2026 16:51:43 +0000
+Message-ID: <581830.patch.3a97efd7fd3d@nixpkgs.nixlore.dev>
+In-Reply-To: <581830@nixpkgs.nixlore.dev>
+References: <581830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581830/commits/3a97efd7fd3d42e74857157adff9bead93965111
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://codeberg.org/FitTrackee/FitTrackee/releases/tag/v1.3.7
-changelog: https://codeberg.org/FitTrackee/FitTrackee/releases/tag/v1.3.8
-
-Addresses: GHSA-ff84-h4hf-gmxv
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581830
-base-commit: 84358a3ae6b738c4e538a243cf93a876170a9558
+ pkgs/by-name/fi/fittrackee/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
+index ba024c58d314..4176082aedb5 100644
+--- a/pkgs/by-name/fi/fittrackee/package.nix
++++ b/pkgs/by-name/fi/fittrackee/package.nix
+@@ -12,14 +12,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "fittrackee";
+-  version = "1.3.6";
++  version = "1.3.8";
+   pyproject = true;
+ 
+   src = fetchFromCodeberg {
+     owner = "FitTrackee";
+     repo = "FitTrackee";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bDhjz95gEyfTYxT6XOAvF3I0xqgKCojIz16SXLSGBbo=";
++    hash = "sha256-wuNaclwnGYpqSlgtVasvoJPbO5k/zFzFREpaBEJKnhY=";
+   };
+ 
+   makeCacheWritable = true;
+@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-hbiNdpQz7OJ7zz0uRr+q/5t969zBB8GLfBktY+9ownw=";
++    hash = "sha256-TALvLIFL1sj/k8wOHbn1AkdXU3khnykPL63pH77Ws20=";
+     sourceRoot = "${finalAttrs.src.name}/fittrackee_client";
+   };
+ 
