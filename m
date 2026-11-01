@@ -1,17 +1,15 @@
-From: "gurkulsahoo08" <gurkulsahoo08@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpaste: 45.5 -> 50.11
-Date: Sun, 01 Nov 2026 15:16:27 +0000
-Message-ID: <581644.c6559843083@nixpkgs.nixlore.dev>
-In-Reply-To: <581644@nixpkgs.nixlore.dev>
-References: <581644@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openssl
+Date: Sun, 01 Nov 2026 16:17:06 +0000
+Message-ID: <581645.c6560543797@nixpkgs.nixlore.dev>
+In-Reply-To: <581645@nixpkgs.nixlore.dev>
+References: <581645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581644#issuecomment-6559843083
-X-GitHub-Login: gurkulsahoo08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581645#issuecomment-6560543797
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also see previous bump PRs.
-
-In relation to the patch (I fixed it) because everything else matches
+it's dependent on your kernel, and already fixed on staging-next. #579040
