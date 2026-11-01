@@ -1,15 +1,29 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Sun, 01 Nov 2026 14:17:42 +0000
-Message-ID: <524420.r5728533441@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 14:19:42 +0000
+Message-ID: <524420.rc4436016505@nixpkgs.nixlore.dev>
+In-Reply-To: <524420.patch.4808a47370c9@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev> <524420.patch.4808a47370c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#pullrequestreview-5728533441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4436016505
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -0,0 +1,356 @@
+> [...]
+> +            rule = "Host(`${replaceStrings [ "https://" "http://" ] [ "" "" ] cfg.domain}`)";
+> +            service = "pelican";
+> +            tls.certResolver = "letsencrypt";
+> +          };
+> +
+> +          services.pelican.loadBalancer = {
+> +            passHostHeader = true;
+> +            servers = [ { url = "http://127.0.0.1:${toString cfg.port}"; } ];
+
+```suggestion
+            servers = [ { url = "http://127.0.0.1:${toString cfg.caddyPort}"; } ];
+```
