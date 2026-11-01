@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlfluff: 4.4.0 -> 4.5.0
-Date: Sun, 01 Nov 2026 05:48:35 +0000
-Message-ID: <581657.patch.7b6262197528@nixpkgs.nixlore.dev>
-In-Reply-To: <581657@nixpkgs.nixlore.dev>
-References: <581657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/sshd: add mldsa44-ed25519 host key
+Date: Sun, 01 Nov 2026 05:50:27 +0000
+Message-ID: <581658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581657/commits/7b6262197528e9db767a988268019de9e8812e69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581658
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlfluff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was introduced in https://www.openssh.org/txt/release-10.6.
 
-diff --git a/pkgs/by-name/sq/sqlfluff/package.nix b/pkgs/by-name/sq/sqlfluff/package.nix
-index 842824c6b688..e9888a40f9c1 100644
---- a/pkgs/by-name/sq/sqlfluff/package.nix
-+++ b/pkgs/by-name/sq/sqlfluff/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sqlfluff";
--  version = "4.4.0";
-+  version = "4.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlfluff";
-     repo = "sqlfluff";
-     tag = finalAttrs.version;
--    hash = "sha256-Z58+idvOCmNMgfrMnd3wjudDb7BseOZk4ismbwXD57E=";
-+    hash = "sha256-14oLCcH558F4TsvifXOrYDnMNS7LfX0yUW5+Sv/TEV8=";
-   };
- 
-   pythonRelaxDeps = [ "click" ];
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581658
+base-commit: 3342b958bf1be1ba723b78980e13be5c1b4b36f0
