@@ -1,36 +1,17 @@
-From: "alsaghir" <ahmedalsaghirxyz@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-app: fix libssl/onnxruntime loading
-Date: Sun, 01 Nov 2026 11:50:51 +0000
-Message-ID: <581720.patch.bf400370f2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <581720@nixpkgs.nixlore.dev>
-References: <581720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Fix relative imports to work with nix and lix
+Date: Sun, 01 Nov 2026 11:51:55 +0000
+Message-ID: <581707.c6557552810@nixpkgs.nixlore.dev>
+In-Reply-To: <581707@nixpkgs.nixlore.dev>
+References: <581707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581720/commits/bf400370f2fc30b01085a9c043e61ae69e438af7
-X-GitHub-Login: alsaghir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581707#issuecomment-6557552810
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-copilot-app/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Or maybe... `allowBroken` just doesn't allow `meta.problems.broken`? There possibly is just a new nixpkgs option that we ought to use instead...
 
-diff --git a/pkgs/by-name/gi/github-copilot-app/package.nix b/pkgs/by-name/gi/github-copilot-app/package.nix
-index a231170516a5..2d993fdbf304 100644
---- a/pkgs/by-name/gi/github-copilot-app/package.nix
-+++ b/pkgs/by-name/gi/github-copilot-app/package.nix
-@@ -78,6 +78,13 @@ stdenv.mkDerivation {
-     libayatana-appindicator
-   ];
- 
-+  # Microsoft.AI.Foundry.Local.Core.so dlopen()s libssl; its RUNPATH is only $ORIGIN,
-+  # and autoPatchelf replaces it, so re-add $ORIGIN for the bundled libonnxruntime.so.
-+  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [
-+    "$ORIGIN"
-+    "${lib.getLib openssl_3_5}/lib"
-+  ];
-+
-   dontStrip = true;
-   strictDeps = true;
-   __structuredAttrs = true;
+Seems like there is `config.problems` indeed, but I did not look further into that. We might just need to change `allowBroken` to that instead.
