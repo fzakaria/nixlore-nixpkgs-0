@@ -1,36 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli-bin: 0.64.0 -> 0.66.0
-Date: Sun, 01 Nov 2026 09:01:26 +0000
-Message-ID: <581682.patch.a6bf2c35b023@nixpkgs.nixlore.dev>
-In-Reply-To: <581682@nixpkgs.nixlore.dev>
-References: <581682@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/tests/unpackerr: cover file mode, settings, state, and logs
+Date: Sun, 01 Nov 2026 09:01:27 +0000
+Message-ID: <581672.patch.5eba09ed8a05@nixpkgs.nixlore.dev>
+In-Reply-To: <581672@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581682/commits/a6bf2c35b02341b863314cd6079386dcf78deffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/5eba09ed8a05fd32f34e902c7a95f46455dc379f
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/unpackerr.nix | 55 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 2c29c5c2bb68..1737266a7a49 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.64.0";
-+  version = "0.66.0";
- 
-   src = fetchzip {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
--    hash = "sha256-4xBGPuIIryOJLBLVlZWLsVmHnJWCsLQVXeSL17ATFQE=";
-+    hash = "sha256-0NK5zUYbJh26hBQ/TeAda1i7VkUPZIM2HpRjzRHZRVs=";
-     stripRoot = false;
+diff --git a/nixos/tests/unpackerr.nix b/nixos/tests/unpackerr.nix
+index 8f631d4a30b9..9c18e6fed775 100644
+--- a/nixos/tests/unpackerr.nix
++++ b/nixos/tests/unpackerr.nix
+@@ -12,26 +12,79 @@
+       enable = true;
+       settings = {
+         start_delay = "15s";
++        file_mode = "0600";
+         folder.downloads.path = "/srv/unpackerr";
++        webserver = {
++          ui_password = "noauth";
++          upstreams = [ "127.0.0.1/32" ];
++        };
+       };
+     };
++
++    specialisation.customDirs.configuration.services.unpackerr = {
++      dataDir = "/srv/unpackerr-data";
++      logDir = "/srv/unpackerr-logs";
++    };
    };
  
+   testScript =
++    { nodes, ... }:
+     let
++      inherit (nodes.machine.system.build) toplevel;
+       archive = hostPkgs.runCommand "unpackerr-test.zip" { nativeBuildInputs = [ hostPkgs.zip ]; } ''
+         echo unpackerr-test > file.txt
+         zip -b "$TMPDIR" "$out" file.txt
+       '';
+     in
+     ''
+-      with subtest("Unpackerr watches the configured folder"):
++      import json
++
++      def wait_for_unpackerr():
+         machine.wait_for_unit("unpackerr.service")
++        machine.wait_for_open_port(5656)
+         machine.wait_until_succeeds("journalctl --unit unpackerr.service --invocation 0 --grep 'Watching \\(fsnotify\\): /srv/unpackerr$'")
+ 
++      def api(path, curl_args=""):
++        return json.loads(machine.succeed(f"curl --fail --silent {curl_args} http://127.0.0.1:5656/api/{path}"))
++
++      with subtest("Unpackerr watches the configured folder"):
++        wait_for_unpackerr()
++
+       with subtest("Unpackerr extracts an archive added to the folder"):
+         machine.succeed("cp ${archive} /srv/unpackerr/test.zip")
+         machine.wait_for_file("/srv/unpackerr/test/file.txt")
+         assert machine.succeed("cat /srv/unpackerr/test/file.txt") == "unpackerr-test\n"
++
++      with subtest("Extracted files use the configured file mode"):
++        mode = machine.succeed("stat --format %a /srv/unpackerr/test/file.txt").strip()
++        assert mode == "600", f"expected mode 600, got {mode}"
++
++      with subtest("Settings saved through the web UI survive a restart"):
++        general = api("config/general") | {"interval": "5m", "startDelay": "45s"}
++        api("config/general", f"--request PUT --json '{json.dumps(general)}'")
++        machine.succeed("systemctl restart unpackerr.service")
++        wait_for_unpackerr()
++        assert api("config/general/live")["interval"] == "5m", "the web UI setting was lost"
++
++      with subtest("Settings from Nix override settings saved through the web UI"):
++        assert api("config/general/live")["startDelay"] == "15s", "the web UI setting overrode Nix"
++
++      with subtest("Unpackerr's state and logs move to custom directories"):
++        machine.succeed("systemctl stop unpackerr.service")
++        machine.succeed("mv /var/lib/unpackerr /srv/unpackerr-data")
++        machine.succeed("${toplevel}/specialisation/customDirs/bin/switch-to-configuration test")
++        machine.succeed("systemctl start unpackerr.service")
++        wait_for_unpackerr()
++        machine.succeed("findmnt --noheadings --output SOURCE --mountpoint /var/lib/unpackerr | grep -F '[/srv/unpackerr-data]'")
++        machine.succeed("findmnt --noheadings --output SOURCE --mountpoint /var/log/unpackerr | grep -F '[/srv/unpackerr-logs]'")
++        assert api("config/general/live")["interval"] == "5m", "Unpackerr's state did not carry over"
++        machine.succeed("test -e /srv/unpackerr-logs/unpackerr.log -a -e /srv/unpackerr-logs/http.log")
++
++      with subtest("Reloading Unpackerr reopens its log files"):
++        pid = machine.succeed("systemctl show --property MainPID --value unpackerr.service")
++        machine.succeed("mv /var/log/unpackerr/unpackerr.log /var/log/unpackerr/unpackerr.log.1")
++        machine.succeed("systemctl reload unpackerr.service")
++        machine.wait_for_file("/var/log/unpackerr/unpackerr.log")
++        assert machine.succeed("systemctl show --property MainPID --value unpackerr.service") == pid, "reload restarted Unpackerr"
+     '';
+ }
