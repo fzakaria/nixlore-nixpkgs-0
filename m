@@ -1,67 +1,57 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pgbadger: use regular callPackage
-Date: Sun, 01 Nov 2026 20:08:00 +0000
-Message-ID: <581905.patch.858ea973bf60@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fasm: use regular callPackage
+Date: Sun, 01 Nov 2026 20:08:01 +0000
+Message-ID: <581905.patch.d15228dee579@nixpkgs.nixlore.dev>
 In-Reply-To: <581905@nixpkgs.nixlore.dev>
 References: <581905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581905/commits/858ea973bf601b6a52bc2ee7ee367f508e533196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581905/commits/d15228dee579e5c83bca2e7ea350b366438b1287
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pgbadger/default.nix | 11 ++++-------
- pkgs/top-level/all-packages.nix      |  2 +-
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/fasm/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix             |  4 +---
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
-index 17de3ebf1f7a..ebb9b9ed1f4a 100644
---- a/pkgs/tools/misc/pgbadger/default.nix
-+++ b/pkgs/tools/misc/pgbadger/default.nix
-@@ -1,18 +1,15 @@
+diff --git a/pkgs/development/compilers/fasm/default.nix b/pkgs/development/compilers/fasm/default.nix
+index 02776217b25a..e51392b0ca3e 100644
+--- a/pkgs/development/compilers/fasm/default.nix
++++ b/pkgs/development/compilers/fasm/default.nix
+@@ -1,11 +1,14 @@
  {
--  buildPerlPackage,
-+  lib,
-   bzip2,
-   fetchFromGitHub,
--  JSONXS,
--  lib,
-+  perlPackages,
-   nix-update-script,
-   pgbadger,
--  PodMarkdown,
-   testers,
--  TextCSV_XS,
-   which,
+-  stdenv,
+   lib,
+-  fasm-bin,
+-  isx86_64,
++  stdenv,
++  pkgsi686Linux,
++  isx86_64 ? stdenv.hostPlatform.isx86_64,
  }:
  
--buildPerlPackage rec {
-+perlPackages.buildPerlPackage rec {
-   pname = "pgbadger";
-   version = "13.2";
+-stdenv.mkDerivation {
++let
++  inherit (pkgsi686Linux) fasm-bin;
++in
++pkgsi686Linux.stdenv.mkDerivation {
+   inherit (fasm-bin) version src meta;
  
-@@ -31,7 +28,7 @@ buildPerlPackage rec {
- 
-   env.PERL_MM_OPT = "INSTALL_BASE=${placeholder "out"}";
- 
--  buildInputs = [
-+  buildInputs = with perlPackages; [
-     JSONXS
-     PodMarkdown
-     TextCSV_XS
+   pname = "fasm";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 100be78b1c59..df1c057e89cb 100644
+index df1c057e89cb..f403a52e7acb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2447,7 +2447,7 @@ with pkgs;
+@@ -3029,9 +3029,7 @@ with pkgs;
  
-   nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
+   elmPackages = recurseIntoAttrs (callPackage ../development/compilers/elm { });
  
--  pgbadger = perlPackages.callPackage ../tools/misc/pgbadger { };
-+  pgbadger = callPackage ../tools/misc/pgbadger { };
+-  fasm = pkgsi686Linux.callPackage ../development/compilers/fasm {
+-    inherit (stdenv.hostPlatform) isx86_64;
+-  };
++  fasm = callPackage ../development/compilers/fasm { };
+   filecheck = with python3Packages; toPythonApplication filecheck;
  
-   # ntfsprogs are merged into ntfs-3g
-   ntfsprogs = pkgs.ntfs3g;
+   flutterPackages-bin = recurseIntoAttrs (callPackage ../development/compilers/flutter { });
