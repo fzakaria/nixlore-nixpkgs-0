@@ -1,55 +1,45 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chezmoi: 2.73.3 -> 2.74.0
-Date: Sun, 01 Nov 2026 20:41:46 +0000
-Message-ID: <581926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chezmoi: 2.73.3 -> 2.74.0
+Date: Sun, 01 Nov 2026 20:41:47 +0000
+Message-ID: <581926.patch.63697d8c32cc@nixpkgs.nixlore.dev>
+In-Reply-To: <581926@nixpkgs.nixlore.dev>
+References: <581926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581926/commits/63697d8c32cc44218d32be5a8e5e7ed1d4562427
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twpayne/chezmoi/releases/tag/v2.74.0
+Changelog: https://github.com/twpayne/chezmoi/releases/tag/v2.74.0
 
-Note: 2.74.0 removes the deprecated `remove` command (use `forget` or `destroy`). I use chezmoi myself, so I also add myself as maintainer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Built on x86_64-linux. `chezmoi --version` prints v2.74.0, and an `init` / `add` / `managed` smoke test in a temp home works. `nixpkgs-review` built 1 package.
-
-This change was prepared with the help of an AI assistant (see the `Assisted-by` trailer) and reviewed and tested by me.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581926
-base-commit: e64991c041857fe123b6314fa5b853e00360db69
+ pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
+index 7dee114b35f0..2c2507667dbe 100644
+--- a/pkgs/by-name/ch/chezmoi/package.nix
++++ b/pkgs/by-name/ch/chezmoi/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "chezmoi";
+-  version = "2.73.3";
++  version = "2.74.0";
+ 
+   src = fetchFromGitHub {
+     owner = "twpayne";
+     repo = "chezmoi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y6jXngROGFU6cH4V5wmLAHFFNVIf++joHIqsKhXYC0g=";
++    hash = "sha256-eGhM+N0TKb9vg8j39rry+Trbssn4r/BJLipwYoTfzIc=";
+   };
+ 
+-  vendorHash = "sha256-ukLTgpSIRZQWZriZFCfqh6Z4+48e710BpJvgXfS3dOM=";
++  vendorHash = "sha256-ISXhn12APVR54t73ROZzUVoN8JmHJ2cnRJwaHiSdHvg=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
