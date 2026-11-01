@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mtools: fix license, remove outdated patch, adopt
-Date: Sat, 31 Oct 2026 23:34:23 +0000
-Message-ID: <567661.merged.1793489663@nixpkgs.nixlore.dev>
-In-Reply-To: <567661@nixpkgs.nixlore.dev>
-References: <567661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Sun, 01 Nov 2026 03:28:12 +0000
+Message-ID: <567960.c6552876127@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567661
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6552876127
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29132741648c027aec86366f00d38efccd42c012.
+I'd like to merge
+* https://github.com/NixOS/nixpkgs/pull/565775
