@@ -1,39 +1,27 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixos/mautrix: clarify pickle key migration errors
-Date: Sun, 01 Nov 2026 14:10:15 +0000
-Message-ID: <581772.patch.c7e0ac60b85a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:52 +0000
+Message-ID: <581772.r5728479546@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/c7e0ac60b85a0321c0039d653b3f37f8f1717925
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-5728479546
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101141052.oRiyyRcrkLzyyze-Yx6rE_DYqx1Rb8hVFfeY8tjDQno@z>
 
-Assisted-by: OpenCode (GPT-6.2 Sol)
----
- nixos/modules/services/matrix/mautrix/common.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/matrix/mautrix/common.nix b/nixos/modules/services/matrix/mautrix/common.nix
-index e5504bf8be46..deababcd9c37 100644
---- a/nixos/modules/services/matrix/mautrix/common.nix
-+++ b/nixos/modules/services/matrix/mautrix/common.nix
-@@ -481,7 +481,14 @@ let
-                 "generate"
-               ])
-             );
--          message = "${optionPath}: encrypted bridges require a persistent settings.encryption.pickle_key. Reference a secret from environmentFiles; for an existing database, reuse the original key.";
-+          message =
-+            "${optionPath}: encrypted bridges require a persistent settings.encryption.pickle_key. Reference a secret from environmentFiles; for an existing database, reuse the original key."
-+            +
-+              lib.optionalString (registrationName == "meta")
-+                " If this instance used the old Meta module default, reuse \"mautrix.bridge.e2ee\" for that existing database only."
-+            +
-+              lib.optionalString (registrationName == "telegram")
-+                " If you migrated from Python, use the key in the configuration written by the intermediate Go release.";
-         }
-         {
-           assertion = builtins.match "[a-zA-Z0-9_-]+" unit != null && builtins.stringLength unit <= 31;
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
