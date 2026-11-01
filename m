@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librelane: 3.0.14 -> 3.0.17
-Date: Sun, 01 Nov 2026 02:45:11 +0000
-Message-ID: <581625.patch.80cb99e802da@nixpkgs.nixlore.dev>
-In-Reply-To: <581625@nixpkgs.nixlore.dev>
-References: <581625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lln-libparse: enable darwin support
+Date: Sun, 01 Nov 2026 02:47:56 +0000
+Message-ID: <581626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581625/commits/80cb99e802da3053f3df00534defdcc84b04dd7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581626
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librelane/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+libparse-python was Linux-only with no reason given, which kept librelane off darwin. On aarch64-darwin it builds and its own test suite passes (51 tests, with both Python 3.13 and 3.14), and librelane then builds there too. Only `meta.platforms` changes, so nothing rebuilds on Linux.
 
-diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
-index bcecb4b61386..59e31e53706c 100644
---- a/pkgs/by-name/li/librelane/package.nix
-+++ b/pkgs/by-name/li/librelane/package.nix
-@@ -23,7 +23,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "librelane";
--  version = "3.0.14";
-+  version = "3.0.17";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "librelane";
-     repo = "librelane";
-     tag = finalAttrs.version;
--    hash = "sha256-/ZzATYRi9JH6YyFWnI4lLkQ2/e2B0xa7WEI65a/ArJI=";
-+    hash = "sha256-/vJzgyBtaBqN2pfTz7gt+a6eXma09one5wZdN30sa3I=";
-   };
- 
-   build-system = [
+AI disclosure: made and tested with Claude Code (Claude Opus 5.5); I reviewed it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581626
+base-commit: 925d0c21b2827871792dca3e23117417378577d3
