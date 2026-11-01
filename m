@@ -1,58 +1,64 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fastcrw: use system aws-lc
-Date: Sun, 01 Nov 2026 15:25:19 +0000
-Message-ID: <581804.patch.f4999a89ba7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] greptimedb: use system deps
+Date: Sun, 01 Nov 2026 15:25:20 +0000
+Message-ID: <581804.patch.30676b2023fc@nixpkgs.nixlore.dev>
 In-Reply-To: <581804@nixpkgs.nixlore.dev>
 References: <581804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/f4999a89ba7eff1e3981435de6e8d62fce9aeb9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581804/commits/30676b2023fc9fcabe59877d6e9bf2f4b74e5929
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: K900 <me@0upti.me>
 ---
- pkgs/by-name/fa/fastcrw/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/gr/greptimedb/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fastcrw/package.nix b/pkgs/by-name/fa/fastcrw/package.nix
-index 748a99ae12b1..9efba5751680 100644
---- a/pkgs/by-name/fa/fastcrw/package.nix
-+++ b/pkgs/by-name/fa/fastcrw/package.nix
-@@ -3,7 +3,8 @@
+diff --git a/pkgs/by-name/gr/greptimedb/package.nix b/pkgs/by-name/gr/greptimedb/package.nix
+index d5a8e95532b6..b023d0a5cf31 100644
+--- a/pkgs/by-name/gr/greptimedb/package.nix
++++ b/pkgs/by-name/gr/greptimedb/package.nix
+@@ -2,10 +2,14 @@
+   lib,
    rustPlatform,
    fetchFromGitHub,
-   cacert,
 -  cmake,
 +  aws-lc,
-+  pkg-config,
-   versionCheckHook,
+   pkg-config,
+   protobuf,
+   zlib,
++  zstd,
++  libgit2,
++  oniguruma,
++  rust-jemalloc-sys-unprefixed,
    nix-update-script,
+   versionCheckHook,
  }:
-@@ -22,13 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -42,16 +46,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
  
-   cargoHash = "sha256-VEbM7WvJHhfbbW+9c7fwl5NoFYmDvfQwVKR1R/S+JfU=";
- 
--  # aws-lc-sys drives its C build through cmake and generates its bindings.
    nativeBuildInputs = [
 -    cmake
+     pkg-config
+     protobuf
      rustPlatform.bindgenHook
-+    pkg-config
    ];
  
+-  buildInputs = [ zlib ];
+-
+-  # cmake is here only to build the vendored C sources of aws-lc-sys
 -  dontUseCmakeConfigure = true;
-+  buildInputs = [ aws-lc ];
++  buildInputs = [
++    zlib
++    aws-lc
++    zstd
++    libgit2
++    oniguruma
++    rust-jemalloc-sys-unprefixed
++  ];
  
-   # The crw-cli journeys drive the built binary against local mock servers, but
-   # rustls still refuses to construct a client without a system trust store.
-@@ -59,6 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=scrape_with_impersonated_pin_400s_on_absent_tier_or_contradiction"
-     "--skip=scrape_with_renderer_unavailable_returns_400"
-     "--skip=v2_extract_blank_system_prompt_is_tolerated"
-+
-+    # racy test
-+    "--skip=with_timeout_falls_back_to_default_client_on_invalid_user_agent"
-   ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   env = {
+     # Installed binaries are stripped during fixup, so delete.
