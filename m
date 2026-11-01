@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-08-21 -> 0-unstable-2026-10-30
-Date: Sun, 01 Nov 2026 21:10:07 +0000
-Message-ID: <581573.merged.1793567407@nixpkgs.nixlore.dev>
-In-Reply-To: <581573@nixpkgs.nixlore.dev>
-References: <581573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.localthings: 0.34.0 -> 0.35.0
+Date: Sun, 01 Nov 2026 22:13:35 +0000
+Message-ID: <581595.merged.1793571215@nixpkgs.nixlore.dev>
+In-Reply-To: <581595@nixpkgs.nixlore.dev>
+References: <581595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581573
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581595
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eae9043b2c8af0d77c11229280b0bbe5a4f34a35.
+Merged into master as 15efd51e83b93fdf1263fab88576fab2dfa7671c.
