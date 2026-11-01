@@ -1,44 +1,42 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] electron-chromedriver_43: 43.8.3 -> 43.8.6
-Date: Sun, 01 Nov 2026 20:43:50 +0000
-Message-ID: <581928.patch.99a708aa1ce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] electron_44-bin: 44.9.3 -> 44.10.1
+Date: Sun, 01 Nov 2026 20:43:51 +0000
+Message-ID: <581928.patch.e7104f408d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <581928@nixpkgs.nixlore.dev>
 References: <581928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581928/commits/99a708aa1ce6fc5391b0bfc36f6ffc3d9ef0c0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581928/commits/e7104f408d7b0a5abce559096022eca4d46581a6
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.8.6
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.3...v43.8.6
+- Changelog: https://github.com/electron/electron/releases/tag/v44.10.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.9.3...v44.10.1
 ---
- .../tools/electron/chromedriver/info.json            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index dccd62c08015..86f80e68b9cb 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -41,13 +41,13 @@
-     },
-     "43": {
-         "hashes": {
--            "aarch64-darwin": "37e278ec348a0a97b45f36f9e4a43f6b1f57c6b70baa1e91ec895cac9e912547",
--            "aarch64-linux": "929cda53a3a544cb6a3b03e75e3d0ff9f44c077be89ce0a6c66287199cd51940",
--            "armv7l-linux": "4d35c68f3015b1b12c4cd58744df2e6ca66fd6ef901a76d66f3aaf88a1207d5e",
--            "headers": "1k3idywwl7fxqjxx7i8r5la1h6v4fvmxs4lvfwipxx59vjnmncki",
--            "x86_64-linux": "110d5bf9d1e03841cdc29ae5bb6f997913b02f34de4caeedddf7e2c7b20ee396"
-+            "aarch64-darwin": "1a2e7f6fd4b7c2c975b4e0d59f48788841ff60be832d6257ccadeb50dfa0ebd3",
-+            "aarch64-linux": "7f06d1ab63ad547b7daf2f1a98713f9e1ad272d5096a64e5b5935e67a1998391",
-+            "armv7l-linux": "06279f83086814e23cc2711401d59b6756196eff6667f500a903ff913b4c6230",
-+            "headers": "1sw96vz2y7n1kzazh0228j1pz0z8jhk24yp1m1ls6lwxjcixiwvi",
-+            "x86_64-linux": "bd70933be73d3eeb8e7e3b51e92796e68c10c66788a214211270174c78f6368e"
-         },
--        "version": "43.8.3"
-+        "version": "43.8.6"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 179d96867647..4f8310f2ac8b 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -51,12 +51,12 @@
      },
      "44": {
+         "hashes": {
+-            "aarch64-darwin": "4af51382278d00291dfcda265eddd9bab6e98cebb09f46aadc8438bf606de162",
+-            "aarch64-linux": "8e70d53d920d84db869023280e5a1fbda82ecc58fea4443748e58309a3c80238",
+-            "headers": "0q32b3nnz6m4a58fbgrqb5riqz9kg1d58hkhfhq5nfs2fs2y9x13",
+-            "x86_64-linux": "6e7fd2d450d442507b846ace4ae6e2bd17e1b1653e86a033b5231abfc23e6df4"
++            "aarch64-darwin": "687f922034f1e991ab34ed7f47c4cb4e5c5e85e974b0ce155c22ce6d6f699aa3",
++            "aarch64-linux": "0e16c008d628a9c8758ee75b6e2faf2f2ee5365e7e522f0884c8e52d0d551d2c",
++            "headers": "01giz7ha44qa3c52yx04rn31hr28lpiv20j14rl2jkjx64rzkhmf",
++            "x86_64-linux": "2be868b71b0aa71f30e6b5567a106a35a049385e963183c074aad1975ead5167"
+         },
+-        "version": "44.9.3"
++        "version": "44.10.1"
+     },
+     "45": {
          "hashes": {
