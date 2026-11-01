@@ -1,55 +1,53 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] js-beautify: 1.15.4 -> 2.0.3
-Date: Sun, 01 Nov 2026 20:41:58 +0000
-Message-ID: <581927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] js-beautify: 1.15.4 -> 2.0.3
+Date: Sun, 01 Nov 2026 20:41:59 +0000
+Message-ID: <581927.patch.551ab2cb9d68@nixpkgs.nixlore.dev>
+In-Reply-To: <581927@nixpkgs.nixlore.dev>
+References: <581927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581927/commits/551ab2cb9d6877fd3854a7fbb51435f44472dfb1
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/beautifier/js-beautify/blob/v2.0.3/CHANGELOG.md
+Changelog: https://github.com/beautifier/js-beautify/blob/v2.0.3/CHANGELOG.md
 
-Major update. 2.0.1 raised the minimum Node.js version to 22; nixpkgs builds it with the default Node.js, so this is fine. Supersedes #538791.
+Note that 2.0.1 raised the minimum Node.js version to 22, and nixpkgs
+ships a newer nodejs.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Built on x86_64-linux. `js-beautify`, `css-beautify` and `html-beautify` print 2.0.3 and format JS, CSS and HTML samples correctly. `nixpkgs-review` built 1 package.
-
-This change was prepared with the help of an AI assistant (see the `Assisted-by` trailer) and reviewed and tested by me.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581927
-base-commit: e64991c041857fe123b6314fa5b853e00360db69
+ pkgs/by-name/js/js-beautify/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/js/js-beautify/package.nix b/pkgs/by-name/js/js-beautify/package.nix
+index ee2257e2a3c4..6ee25e440b84 100644
+--- a/pkgs/by-name/js/js-beautify/package.nix
++++ b/pkgs/by-name/js/js-beautify/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "js-beautify";
+-  version = "1.15.4";
++  version = "2.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "beautifier";
+     repo = "js-beautify";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7heFAt8ArwBox0R2UFAYyzqyARPLnVtlWmPr0txuxOM=";
++    hash = "sha256-Qp9ZYHEdWgjTwvnPScCQOId/SQU/d1z+75UY61Kj8kc=";
+   };
+ 
+   dontNpmBuild = true;
+@@ -34,7 +34,7 @@ buildNpmPackage (finalAttrs: {
+     runHook postBuild
+   '';
+ 
+-  npmDepsHash = "sha256-Tr8kYawvPBt+jC7SW8dnKJVWynQyOpKbRD8yd+qbvIs=";
++  npmDepsHash = "sha256-TyercBuuaZWVg+F89s90eOvDCMloDWPMnUQwoPG4Ixg=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
