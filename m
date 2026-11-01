@@ -1,30 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: 2.9.1-unstable-2026-10-10 -> 2.9.1-unstable-2026-10-27
-Date: Sun, 01 Nov 2026 09:59:51 +0000
-Message-ID: <581647.c6555825740@nixpkgs.nixlore.dev>
-In-Reply-To: <581647@nixpkgs.nixlore.dev>
-References: <581647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.35 -> 1.2.37
+Date: Sun, 01 Nov 2026 10:00:39 +0000
+Message-ID: <581624.c6556448530@nixpkgs.nixlore.dev>
+In-Reply-To: <581624@nixpkgs.nixlore.dev>
+References: <581624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581647#issuecomment-6555825740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581624#issuecomment-6556448530
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SeTSeR wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: SeTSeR is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: SeTSeR is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 581624`
+Commit: [`5ee8d82c18d61b2309cb5c9412f513e11de33bd6`](https://github.com/NixOS/nixpkgs/commit/5ee8d82c18d61b2309cb5c9412f513e11de33bd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ee8d82c18d61b2309cb5c9412f513e11de33bd6..pull/581624/head))
+Merge: [`e75578037852e6d4d9b0296b53ff94ff30e98267`](https://github.com/NixOS/nixpkgs/commit/e75578037852e6d4d9b0296b53ff94ff30e98267)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/41294119800/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- lsp-plugins
+- pulseeffects-legacy
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- lsp-plugins
+- pulseeffects-legacy
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
