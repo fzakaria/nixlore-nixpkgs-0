@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynacat: 3.0.1 -> 3.0.2
-Date: Sat, 31 Oct 2026 22:36:20 +0000
-Message-ID: <580812.merged.1793486180@nixpkgs.nixlore.dev>
-In-Reply-To: <580812@nixpkgs.nixlore.dev>
-References: <580812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docmost: init at 0.97.0
+Date: Sun, 01 Nov 2026 05:55:49 +0000
+Message-ID: <580800.c6554146674@nixpkgs.nixlore.dev>
+In-Reply-To: <580800@nixpkgs.nixlore.dev>
+References: <580800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580812
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580800#issuecomment-6554146674
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73d4e7c9a7415772c3ea7b63bae99f9d5494e8bc.
+the extra commits should be squashed into a single commit + the maintainer commit
