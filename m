@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxai: 2.4.0 -> 2.5.0
-Date: Sun, 01 Nov 2026 17:35:36 +0000
-Message-ID: <581850.patch.46bd931d764f@nixpkgs.nixlore.dev>
-In-Reply-To: <581850@nixpkgs.nixlore.dev>
-References: <581850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: use node 24
+Date: Sun, 01 Nov 2026 17:38:39 +0000
+Message-ID: <581826.c6561495719@nixpkgs.nixlore.dev>
+In-Reply-To: <581826@nixpkgs.nixlore.dev>
+References: <581826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581850/commits/46bd931d764fbe8132b192a63506149ff596534b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581826#issuecomment-6561495719
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-index 5caace278ac3..e25c5225ea6d 100644
---- a/pkgs/by-name/tm/tmuxai/package.nix
-+++ b/pkgs/by-name/tm/tmuxai/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tmuxai";
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "alvinunreal";
-     repo = "tmuxai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KMPtHiPbh/nPMLoNzmYHw/UQ29j6n8Z3HddA4B/uA6c=";
-+    hash = "sha256-Ktzmcl5J3YHOoU2wvO3rCHYFlO5rOMtR61n5iMt48KE=";
-   };
- 
--  vendorHash = "sha256-9tMT84mf8XfDOn55JNtHhLa4F4Y+0j0vpn14JtICzvY=";
-+  vendorHash = "sha256-qIEjJFqdSkHd8+ZyKZL0anG54jmkpCZmvJTsVCzvGBA=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581826 --tests`
+Commit: `9fc6e2d010071cfd4670f9f7dc84ec7136041b18`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- mastodon.tests.mastodon.standard
+- mastodon.tests.mastodon.remote-databases
+
+  ✅ 2 packages built:
+
+- chuckya
+- mastodon
+
+---
+### `aarch64-linux`
+
+  ✅ 2 tests built:
+
+- mastodon.tests.mastodon.standard
+- mastodon.tests.mastodon.remote-databases
+
+  ✅ 2 packages built:
+
+- mastodon
+- chuckya
