@@ -1,37 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: dim log timer
-Date: Sun, 01 Nov 2026 21:27:49 +0000
-Message-ID: <581943.patch.045ca2d4ec27@nixpkgs.nixlore.dev>
-In-Reply-To: <581943@nixpkgs.nixlore.dev>
-References: <581943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mold-unwrapped: fix mold-wrapper.so usage
+Date: Sun, 01 Nov 2026 21:27:57 +0000
+Message-ID: <581944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581943/commits/045ca2d4ec27d274db4d6451628f14e6bbe5769f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581944
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 509e09e6 we have a prefix like `[2.00s]` that shows the elapsed
-seconds of a test for each log-message.
+This also adds a test for `mold -run` and installs missing manpages.
 
-While it's arguably useful information, for me it's noise that I only
-care about in some specific cases which is why I'd prefer to have this
-dimmed as all the serial output.
+Fixes https://github.com/NixOS/nixpkgs/pull/571336#issuecomment-6534809376 by @trofi
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/lib/test-driver/src/test_driver/logger.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-index 64cb7e512a34..ea2d241deaab 100644
---- a/nixos/lib/test-driver/src/test_driver/logger.py
-+++ b/nixos/lib/test-driver/src/test_driver/logger.py
-@@ -242,7 +242,7 @@ class TerminalLogger(AbstractLogger):
-         elapsed = time.monotonic() - self._start_time
-         if "machine" in attributes:
-             message = f"{attributes['machine']}: {message}"
--        return f"[{elapsed:.2f}s] {message}"
-+        return Style.DIM + f"[{elapsed:.2f}s]" + Style.RESET_ALL + f" {message}"  # ty: ignore[unsupported-operator]
- 
-     @staticmethod
-     def _eprint(*args: object, **kwargs: Any) -> None:
+GitHub: https://github.com/NixOS/nixpkgs/pull/581944
+base-commit: 101a4098170f42680b7b6a0ecc5a30ebf2687960
