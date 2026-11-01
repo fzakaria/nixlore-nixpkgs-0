@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonar-scanner-cli-minimal: 8.2.0.6438 -> 8.3.0.16463
-Date: Sun, 01 Nov 2026 07:26:34 +0000
-Message-ID: <581665.patch.c5220c027529@nixpkgs.nixlore.dev>
-In-Reply-To: <581665@nixpkgs.nixlore.dev>
-References: <581665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeshift-minimal: fix build
+Date: Sun, 01 Nov 2026 07:26:48 +0000
+Message-ID: <581663.c6554952493@nixpkgs.nixlore.dev>
+In-Reply-To: <581663@nixpkgs.nixlore.dev>
+References: <581663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581665/commits/c5220c02752959ddbe35b7504a2640195077d415
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581663#issuecomment-6554952493
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonar-scanner-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sonar-scanner-cli/package.nix b/pkgs/by-name/so/sonar-scanner-cli/package.nix
-index 7a97494681b4..4208f9e379be 100644
---- a/pkgs/by-name/so/sonar-scanner-cli/package.nix
-+++ b/pkgs/by-name/so/sonar-scanner-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "sonar-scanner-cli";
--  version = "8.2.0.6438";
-+  version = "8.3.0.16463";
- 
-   src = fetchFromGitHub {
-     owner = "SonarSource";
-     repo = "sonar-scanner-cli";
-     tag = version;
--    hash = "sha256-la4I8YBKWXsiIXOUV0IIXBKeeeEEHNXe1RPap/wlZDA=";
-+    hash = "sha256-JBG0BRWD+7JV2exufFfm6yoXIFWD6mv0/4YSz+swbmg=";
-   };
- 
--  mvnHash = "sha256-wGNpvYm4BV2Tv8yt+ssecS1CQnB7xqwjUrfOchg51Pk=";
-+  mvnHash = "sha256-07eMgS63BiDv9lqFTnapweWz/t+UaiL61RHU2vEviRk=";
- 
-   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 581663`
+Commit: [`6f1a699c607960e39ee08c358d61b754091ec87b`](https://github.com/NixOS/nixpkgs/commit/6f1a699c607960e39ee08c358d61b754091ec87b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f1a699c607960e39ee08c358d61b754091ec87b..pull/581663/head))
+Merge: [`5cf58d9aebac1df9d697f570c81e10067edada7d`](https://github.com/NixOS/nixpkgs/commit/5cf58d9aebac1df9d697f570c81e10067edada7d)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/41284625271/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- timeshift
+- timeshift-minimal
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- timeshift
+- timeshift-minimal
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
