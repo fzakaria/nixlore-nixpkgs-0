@@ -1,17 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashsync: init at 1.0.0
-Date: Sun, 01 Nov 2026 18:32:25 +0000
-Message-ID: <581844.c6562122413@nixpkgs.nixlore.dev>
-In-Reply-To: <581844@nixpkgs.nixlore.dev>
-References: <581844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunxi-tools: enable Darwin support
+Date: Sun, 01 Nov 2026 18:35:23 +0000
+Message-ID: <581845.merged.1793558123@nixpkgs.nixlore.dev>
+In-Reply-To: <581845@nixpkgs.nixlore.dev>
+References: <581845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581844#issuecomment-6562122413
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581845
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There do not seem to be any users outside of yourself.
-
-I submitted the PR [on request from someone](https://discourse.nixos.org/t/hashsync-copy-nix-closures-efficiently-via-ssh/80858/2), but OK :man_shrugging:
+Merged into master as 6ce37f3d465f98d0849c3afbfc8e603c9d08ecc6.
