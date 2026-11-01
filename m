@@ -1,51 +1,46 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: fix darwin builds and unbreak (4/4)
-Date: Sun, 01 Nov 2026 23:35:52 +0000
-Message-ID: <581958.c6565578761@nixpkgs.nixlore.dev>
-In-Reply-To: <581958@nixpkgs.nixlore.dev>
-References: <581958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: fix darwin builds and unbreak (2/4)
+Date: Sun, 01 Nov 2026 23:36:07 +0000
+Message-ID: <581956.c6565581216@nixpkgs.nixlore.dev>
+In-Reply-To: <581956@nixpkgs.nixlore.dev>
+References: <581956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581958#issuecomment-6565578761
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581956#issuecomment-6565581216
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 581958`
-Commit: [`4c844ea2a6b3ce3352946754b71cfe5dd2e09ae2`](https://github.com/NixOS/nixpkgs/commit/4c844ea2a6b3ce3352946754b71cfe5dd2e09ae2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c844ea2a6b3ce3352946754b71cfe5dd2e09ae2..pull/581958/head))
-Merge: [`2db3e4613e60b876508e10b4174aad9c4dd501db`](https://github.com/NixOS/nixpkgs/commit/2db3e4613e60b876508e10b4174aad9c4dd501db)
-
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/41360956340/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pomodoro
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pomodoro
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 10 packages built:
-
-- dapl
-- dapl-native
-- inav-blackbox-tools
-- jp2a
-- kea
-- lc0
-- libmpd
-- magika-cli
-- omorfi
-- pomodoro
+Failure logs of `cod`
+```
+  cod> 2026/11/01 23:20:37 Printing logs of failed test
+  cod> --- FAIL: TestExampleConfiguration (0.07s)
+  cod>     lib.go:176:
+  cod>            Error Trace:    lib.go:176
+  cod>                                                    lib.go:153
+  cod>                                                    example_configuration_test.go:30
+  cod>            Error:          Received unexpected error:
+  cod>                            "cod example-config --create" error: exit status 1; output: "cod: error: user: unknown userid 56931\n"
+  cod>            Test:           TestExampleConfiguration
+  cod>     lib.go:204:
+  cod>            Error Trace:    lib.go:204
+  cod>                                                    panic.go:694
+  cod>                                                    testing.go:1022
+  cod>                                                    lib.go:176
+  cod>                                                    lib.go:153
+  cod>                                                    example_configuration_test.go:30
+  cod>            Error:          Received unexpected error:
+  cod>                            open /tmp/cod-test-473630082/wd/test-data/TestExampleConfiguration/data/cod/log: no such file or directory
+  cod>            Test:           TestExampleConfiguration
+  cod> 2026/11/01 23:20:37 Printing logs of failed test
+  cod> --- FAIL: TestLearn (0.03s)
+  cod>     lib.go:176:
+  cod>            Error Trace:    lib.go:176
+  cod>                                                    lib.go:153
+  cod>                                                    learn_test.go:37
+  cod>            Error:          Received unexpected error:
+  cod>                            "cod init 24099 bash" error: exit status 1; output: "cod: error: user: unknown userid 56931\n"
+  cod>            Test:           TestLearn
+```
+Hm. Works on my Mac, but not in GHA
