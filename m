@@ -1,45 +1,34 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qt6.{qtModule,qtbase}: enable structuredAttrs
-Date: Sun, 01 Nov 2026 12:46:31 +0000
-Message-ID: <581735.patch.6d30ce0c4dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qt6.qtmultimedia: cleanup empty strings in env
+Date: Sun, 01 Nov 2026 12:46:32 +0000
+Message-ID: <581735.patch.4306386720b1@nixpkgs.nixlore.dev>
 In-Reply-To: <581735@nixpkgs.nixlore.dev>
 References: <581735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735/commits/6d30ce0c4deaf76c686bdebbccb967c0d2eaf9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581735/commits/4306386720b16f04a918ea5b2e16ee0bd76d723e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtbase/default.nix | 2 ++
- pkgs/development/libraries/qt-6/qtModule.nix               | 2 ++
- 2 files changed, 4 insertions(+)
+ .../libraries/qt-6/modules/qtmultimedia/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-index 99c435cd0943..9531036b0881 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-@@ -374,6 +374,8 @@ stdenv.mkDerivation {
-     inherit qtPluginPrefix qtQmlPrefix;
+diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
+index 9ca66b53f4c5..723591c69b68 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
+@@ -72,8 +72,8 @@ qtModule {
+     "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+   ];
+ 
+-  env = {
+-    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-include AudioToolbox/AudioToolbox.h";
+-    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-framework AudioToolbox";
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_CFLAGS_COMPILE = "-include AudioToolbox/AudioToolbox.h";
++    NIX_LDFLAGS = "-framework AudioToolbox";
    };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://www.qt.io/";
-     description = "Cross-platform application framework for C++";
-diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-index fe2257159dd7..ccc847be188f 100644
---- a/pkgs/development/libraries/qt-6/qtModule.nix
-+++ b/pkgs/development/libraries/qt-6/qtModule.nix
-@@ -63,6 +63,8 @@ stdenv.mkDerivation (
-     separateDebugInfo = args.separateDebugInfo or true;
- 
-     dontWrapQtApps = args.dontWrapQtApps or true;
-+
-+    __structuredAttrs = true;
-   }
- )
- // {
+ }
