@@ -1,45 +1,42 @@
-From: "ajs124" <git@ajs124.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2026e -> 2026f
-Date: Sun, 01 Nov 2026 12:02:30 +0000
-Message-ID: <581726.patch.b0137e1827f0@nixpkgs.nixlore.dev>
-In-Reply-To: <581726@nixpkgs.nixlore.dev>
-References: <581726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htmx-lsp: 0.1.0-unstable-2025-06-14 -> 0.2.0-unstable-2025-10-18
+Date: Sun, 01 Nov 2026 12:06:05 +0000
+Message-ID: <581722.c6557698898@nixpkgs.nixlore.dev>
+In-Reply-To: <581722@nixpkgs.nixlore.dev>
+References: <581722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581726/commits/b0137e1827f01ee271bc430a3f996c2fa974ebf7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581722#issuecomment-6557698898
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/LPANPBYMCHJI4WKAII4J6BVXLCFVGRHM/
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit 2cae0dd7567e318a2c82ca1705436389d9fe29ae)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581722`
+Commit: [`37fe97949bbc87fa934aba751d694f7972d1e6b1`](https://github.com/NixOS/nixpkgs/commit/37fe97949bbc87fa934aba751d694f7972d1e6b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37fe97949bbc87fa934aba751d694f7972d1e6b1..pull/581722/head))
+Merge: [`ff813397bf6b420a493d97d50d801f330810eb50`](https://github.com/NixOS/nixpkgs/commit/ff813397bf6b420a493d97d50d801f330810eb50)
+
+Triggered by @drawbu (69208565)
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/41304286745/attempts/1
+
 ---
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index bd2f940b4bce..c998729e2f1a 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026e";
-+  version = "2026f";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-smiCgF8mqsWdWyIpeOZYBIS4NMzcmL6J3y8FptxTplI=";
-+      hash = "sha256-AbSpHOxRZ+1IwR6Kt48gSM6teM6UsMr8rQroxaMETT0=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-zD0nyioNg5lQRVG5IJcNgK+Dv7nCFugIKhVJGSGTXVQ=";
-+      hash = "sha256-WhjaATk2ee8lWSFNxodWP389BWkfb1i3+8AWbz55bNY=";
-     })
-   ];
- 
+- htmx-lsp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- htmx-lsp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- htmx-lsp
