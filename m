@@ -1,52 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apptainer: 1.5.4 -> 1.5.5
-Date: Sun, 01 Nov 2026 21:02:59 +0000
-Message-ID: <581933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apptainer: 1.5.4 -> 1.5.5
+Date: Sun, 01 Nov 2026 21:03:00 +0000
+Message-ID: <581933.patch.fbbb64e58bf1@nixpkgs.nixlore.dev>
+In-Reply-To: <581933@nixpkgs.nixlore.dev>
+References: <581933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581933/commits/fbbb64e58bf146fa7db2884b11991743e966e23b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/apptainer/apptainer/compare/v1.5.4...v1.5.5
 
-- **apptainer: 1.5.4 -> 1.5.5**
-- **{apptainer,singularity}: bump tests memSize for high core-count builders**
-
+Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.5.5
 ---
+ pkgs/applications/virtualization/singularity/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/581933
-base-commit: 2d371d090f76169b55f3e2cc68fb53d73f325ea1
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 6642aae164ea..f34c00b840cb 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,14 +9,14 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.5.4";
++        version = "1.5.5";
+         projectName = "apptainer";
+ 
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           tag = "v${version}";
+-          hash = "sha256-ru0dAuR6Q6NoYnLtEGm9/SiXPk6u1Lw3dcckkuqB7Cs=";
++          hash = "sha256-oV1LzCBYbMFbKGhli6eCbpMoyB1KeccnaEi+xHJ431g=";
+         };
+ 
+         # Override vendorHash with overrideAttrs.
