@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.685 -> 8.3.689
-Date: Sun, 01 Nov 2026 13:52:14 +0000
-Message-ID: <581630.r5728378492@nixpkgs.nixlore.dev>
-In-Reply-To: <581630@nixpkgs.nixlore.dev>
-References: <581630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.20.2 -> 12.21.0
+Date: Sun, 01 Nov 2026 13:58:11 +0000
+Message-ID: <581603.merged.1793541491@nixpkgs.nixlore.dev>
+In-Reply-To: <581603@nixpkgs.nixlore.dev>
+References: <581603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581630#pullrequestreview-5728378492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581603
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 7516fbb7436cbf7ad7a0c62c0f160f8c1ae1b593.
