@@ -1,31 +1,62 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dumbpipe: add kangazero as maintainer
-Date: Fri, 11 Dec 2026 07:55:20 +0000
-Message-ID: <600662.patch.41125719e7af@nixpkgs.nixlore.dev>
-In-Reply-To: <600662@nixpkgs.nixlore.dev>
-References: <600662@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:05 +0000
+Message-ID: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600662/commits/41125719e7af9f8357663df8743b9706b10b82d6
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101141005.IKRV7lLAzaBuq4YzrUdf38QmapcBagClPJfJ6F5-Hbs@z>
+
+This PR shares configuration, secret substitution, and application-service registration across the Discord, Meta, Signal, Telegram, and WhatsApp bridges. It keeps the existing services.mautrix-* option paths and one module per bridge.
+
+The bridges now listen on loopback by default. A separate, network-isolated service generates each registration. Synapse can read the registration without gaining access to the bridge’s private state, and the bridge daemon cannot edit the published registration. Environment files are loaded only by the registration service unless native environment overrides are enabled explicitly.
+
+Upgrade notes: Telegram switches from Python 0.15.3 to Go 26.11. To keep an existing Python bridge database, migrate it with an intermediate Go release such as 26.09 before starting 26.11. Existing encrypted Meta instances must keep their current pickle key. See the NixOS release notes for changes to listener defaults, custom data directories, and registration paths.
+
+Validation: All six x86_64-linux NixOS VM tests passed: Discord, Meta SQLite, Meta PostgreSQL, Signal, Telegram, and WhatsApp. The tests cover two bridges sharing a Synapse instance, registration access controls, token rotation, and recovery from registration failure. The Telegram unit tests, package version check, and NixOS HTML manual build also passed. The VM tests exercise the Matrix side; they do not test live accounts on external networks or a full migration of a production Python database.
+
+Supersedes #510662
+Fixes #338249
+
+> This is a WIP, but all reviews and tests in real-world infrastructures are welcome.
+This has been in production since 01/11/26 on my personal server.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/du/dumbpipe/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/du/dumbpipe/package.nix b/pkgs/by-name/du/dumbpipe/package.nix
-index 4a23b6cd5a97..742326bb5a1e 100644
---- a/pkgs/by-name/du/dumbpipe/package.nix
-+++ b/pkgs/by-name/du/dumbpipe/package.nix
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20
-       mit
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ kangazero ];
-     mainProgram = "dumbpipe";
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/581772
+base-commit: bd00476e0645261d316f162f1c100baba5f80f8a
