@@ -1,26 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.6.0 -> 0.7.0
-Date: Sun, 01 Nov 2026 12:32:48 +0000
-Message-ID: <577927.rc4435601655@nixpkgs.nixlore.dev>
-In-Reply-To: <577927.rc4363926055@nixpkgs.nixlore.dev>
-References: <577927@nixpkgs.nixlore.dev> <577927.rc4363926055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_7: 3.7.2 -> 3.7.3
+Date: Sun, 01 Nov 2026 14:52:59 +0000
+Message-ID: <577613.c6559564960@nixpkgs.nixlore.dev>
+In-Reply-To: <577613@nixpkgs.nixlore.dev>
+References: <577613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577927#discussion_r4435601655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577613#issuecomment-6559564960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -117,16 +117,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      owner = "ggml-org";
->      repo = "llama.cpp";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
-> +    hash = "sha256-pEDYgI3AMTU+cekvRX7NNt5wddznydQSNuerswvEpsA=";
->    };
->  
->    patches = [
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Addressed in #578328.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-577613-to-release-26.05 origin/release-26.05
+cd .worktree/backport-577613-to-release-26.05
+git switch --create backport-577613-to-release-26.05
+git cherry-pick -x 2b138d5075649f2928af11fd63d07a765bef8ebc
+```
