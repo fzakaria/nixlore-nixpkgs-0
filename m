@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-34 -> 7.1.2-35
-Date: Sun, 01 Nov 2026 03:42:51 +0000
-Message-ID: <581598.c6552999265@nixpkgs.nixlore.dev>
-In-Reply-To: <581598@nixpkgs.nixlore.dev>
-References: <581598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: 0.24.0 -> 0.24.1
+Date: Sun, 01 Nov 2026 05:58:54 +0000
+Message-ID: <581586.r5726686564@nixpkgs.nixlore.dev>
+In-Reply-To: <581586@nixpkgs.nixlore.dev>
+References: <581586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581598#issuecomment-6552999265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581586#pullrequestreview-5726686564
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #581639
+Approved.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
