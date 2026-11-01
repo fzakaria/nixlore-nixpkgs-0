@@ -1,61 +1,82 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "Santhosh Raju" <santhosh.raju@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yopass: 14.9.0 -> 16.0.1
-Date: Sun, 01 Nov 2026 15:00:29 +0000
-Message-ID: <581794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yopass: 14.9.0 -> 16.0.1
+Date: Sun, 01 Nov 2026 15:00:30 +0000
+Message-ID: <581794.patch.6604d1a7461c@nixpkgs.nixlore.dev>
+In-Reply-To: <581794@nixpkgs.nixlore.dev>
+References: <581794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581794/commits/6604d1a7461ca01434fad74dd0c5c679207b1fdf
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/jhaals/yopass/releases/tag/16.0.1
-- https://github.com/jhaals/yopass/releases/tag/16.0.0
-- https://github.com/jhaals/yopass/releases/tag/15.1.0
-- https://github.com/jhaals/yopass/releases/tag/15.0.0
-- https://github.com/jhaals/yopass/releases/tag/14.10.1
+Changelog: https://github.com/jhaals/yopass/releases/tag/16.0.1
 
-Breaking changes
-- `OIDC_ALLOWED_DOMAIN` now aborts startup and must become `OIDC_ALLOWED_DOMAINS`.
-- Boolean settings must be literally `true`/`false`
-- A disk file store directory must exist and be private to the service account.
+Upstream now requires Go 1.27.3, hence buildGoLatestModule, and added
+a go.work for the AWS CDK deployment that makes `go mod vendor` refuse
+to run, hence GOWORK=off.
 
-Upstream now requires Go 1.27.3, hence `buildGoLatestModule`, and added a `go.work` for the AWS CDK deployment that makes `go mod vendor` refuse to run, hence `GOWORK=off`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5 / Fable 5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581794
-base-commit: 0134fe0dcb73c4dd7192d157313c8416b0960412
+ pkgs/by-name/yo/yopass/package.nix | 14 +++++++++-----
+ pkgs/by-name/yo/yopass/website.nix |  2 +-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/yo/yopass/package.nix b/pkgs/by-name/yo/yopass/package.nix
+index 7ebac527f019..b477322d8a6f 100644
+--- a/pkgs/by-name/yo/yopass/package.nix
++++ b/pkgs/by-name/yo/yopass/package.nix
+@@ -1,5 +1,5 @@
+ {
+-  buildGoModule,
++  buildGoLatestModule,
+   callPackage,
+   fetchFromGitHub,
+   makeBinaryWrapper,
+@@ -7,23 +7,27 @@
+   nixosTests,
+ }:
+ let
+-  version = "14.9.0";
++  version = "16.0.1";
+   src = fetchFromGitHub {
+     owner = "jhaals";
+     repo = "yopass";
+     tag = version;
+-    hash = "sha256-QGa6T0XNQaYIKyhGSnBNMjEaJk9JgEldxdv974lMtBU=";
++    hash = "sha256-wnVoEOfx2OKkkm3FAZEIntt2xq0Kqi4RhCjLjeeHsFM=";
+   };
+ 
+   website = callPackage ./website.nix { inherit src version; };
+ in
+-buildGoModule (finalAttrs: {
++buildGoLatestModule (finalAttrs: {
+   inherit version src;
+   pname = "yopass";
+ 
+   __structuredAttrs = true;
+ 
+-  vendorHash = "sha256-CFo/rI6M7pbjVK0AtL92UyehNgobfWkw61tDNvqpCLY=";
++  # go.work only adds deploy/cdk (AWS Lambda deployment); go mod vendor
++  # refuses to run in workspace mode.
++  env.GOWORK = "off";
++
++  vendorHash = "sha256-FwKL2yQ62wZnDouQv3xt4cRi4rf+42SMSzXbm/T52+k=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+diff --git a/pkgs/by-name/yo/yopass/website.nix b/pkgs/by-name/yo/yopass/website.nix
+index 185f607699df..dcb86bf21f6e 100644
+--- a/pkgs/by-name/yo/yopass/website.nix
++++ b/pkgs/by-name/yo/yopass/website.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-/SHl/U/iVdzF+PojOFdO3z/yX4uuts438DKQcycn8Ik=";
++    hash = "sha256-pu/XLl7xgpVPWTqPB6Fkr6GZhbtQZjCQ1xccCgFmIRo=";
+   };
+ 
+   nativeBuildInputs = [
