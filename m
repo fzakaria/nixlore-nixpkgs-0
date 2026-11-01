@@ -1,101 +1,2753 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "Tristin Stagg" <tristinstagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trios: init at 1.7.0
-Date: Sun, 01 Nov 2026 20:40:39 +0000
-Message-ID: <581925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trios: init at 1.7.0
+Date: Sun, 01 Nov 2026 20:40:40 +0000
+Message-ID: <581925.patch.4d4b4f706354@nixpkgs.nixlore.dev>
+In-Reply-To: <581925@nixpkgs.nixlore.dev>
+References: <581925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581925/commits/4d4b4f706354498051e832698e119ce0c0935984
 X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `trios` 1.7.0, a Linux Flutter mod manager for Starsector, and lists me (`twstagg`) as a maintainer.
-
-The package builds upstream tag `1.7.0` with `flutter347.buildFlutterApplication`. pub2nix needs the dependency graph at evaluation time, so the package carries upstream's `pubspec.lock` rendered as `pubspec.lock.json` plus SRI hashes for its three git dependencies. Both files come from the package's update helpers.
-
-`flutter build linux` calls CMake directly, so the cmake builder's setup hook never sets the search paths; `preBuild` provides `CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` for the native dependencies. pub2nix also supplies `.dart_tool/package_config.json`, so the exact Flutter SDK pin in upstream's `pubspec.yaml` doesn't trigger dependency resolution during the build. I didn't need the Clang warning suppression upstream uses for older compilers.
-
-Homepage: <https://github.com/wispborne/TriOS>
-Changelog: <https://github.com/wispborne/TriOS/releases/tag/1.7.0>
-
-## Testing
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A trios -o result-trios
-...
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#trios
-...
-```
-Built and launched under Xvfb on `x86_64-linux` with XDG data, config and state directories pointed at a scratch location. `nixpkgs-vet` validates, `nixfmt --check` is clean, `desktop-file-validate` exits 0.
-
-No vendored 7-Zip binaries are left in `$out`. The wrapper provides `7zz`, `xdg-utils`, `gio`, `ps`, `update-desktop-database` and `java`, and `TRIOS_7ZZ` points straight at the packaged `7zz`. With the read-only Starsector store path selected, TriOS scans mods under `$XDG_DATA_HOME/starsector/mods` without permission errors, and selecting a different, writable game directory keeps upstream's `<gameDir>/mods`. The game-version fallback reads `starsector.log` from the redirected XDG location when the obfuscation jar isn't there. The committed lock and hash files reproduce byte-for-byte from the generators.
-
-## Notes for reviewers
-
-Upstream bundles 7-Zip binaries. The first patch makes TriOS prefer a system `7zz` or `7zzs` over its bundled copy, and the package deletes the bundled Linux binaries and puts nixpkgs' `7zz` on `PATH`. The second patch redirects mods, saves and logs to Starsector's XDG locations only when the selected game directory resolves to `STARSECTOR_DIR`, so a second writable installation stays on upstream's normal paths. Both changes are also proposed upstream in [wispborne/TriOS#271](https://github.com/wispborne/TriOS/pull/271), and the patches can come out here if that merges.
-
-The TriOS Community License v1.0 applies Apache-2.0 to TriOS source, binaries and documentation with extra restrictions on "Extensive Use". I marked it `free = false` and `redistributable = true`: those terms aren't DFSG-free, but packaging the software isn't Extensive Use. Starsector is unfree and isn't a dependency of the default package. If you have it, opt in with `trios.override { starsectorPath = "${pkgs.starsector}/share/starsector"; }`. The argument is named `starsectorPath` so `callPackage` doesn't put the game into every TriOS closure.
-
-Crash reporting is off upstream by default. `allowCrashReporting` starts `false` and Sentry only initialises if the user turns it on.
-
-`meta.sourceProvenance` includes `binaryBytecode` for `JpsAtHome.jar` and `TriOS-Companion-Mod.jar`, which upstream ships prebuilt. The companion mod's source is in the repository, but rebuilding it needs the Starsector API jars and `lw_Console.jar` from Console Commands. JpsAtHome's source isn't in the release.
-
-The JDK is a runtime dependency: `libdartjni.so` needs `libjvm.so` and has a RUNPATH into the JDK, and TriOS's process detector uses the `java` executable. `openjdk_headless` would only save about 4 MiB over `openjdk`.
-
-The Dart hook sets `__structuredAttrs` and `strictDeps`. Under structured attributes the Dart hook's `pubspecLockFilePath` comes out empty, so the expression points it at the committed lock file. The desktop entry comes from `makeDesktopItem`; its `Categories=Game` has no trailing semicolon and it adds `Version=1.5`, both of which `desktop-file-validate` accepts.
-
-`passthru.updateScript` bumps the source version and regenerates both dependency files. Its three-component version regex picks release tags and excludes `-previewN`. `platforms = lib.platforms.linux`, since upstream builds a Linux target.
-
-## AI disclosure
-
-My LLM and I wrote the packaging based on upstream's Flutter build, and a second pass verified it on Qwen3.8-Flash-Yamz. Afterwards, I proof-read it, and I ran the checks above.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581925`
-Commit: `4d4b4f706354498051e832698e119ce0c0935984`
-
+Assisted-by: pi:Qwen3.8-Flash-Yamz
 ---
-### `x86_64-linux`
+ pkgs/by-name/tr/trios/git-hashes.json         |    5 +
+ pkgs/by-name/tr/trios/package.nix             |  212 ++
+ .../trios/patches/0001-use-system-7zip.patch  |   78 +
+ .../0002-support-read-only-nix-install.patch  |  199 ++
+ pkgs/by-name/tr/trios/pubspec.lock.json       | 2201 +++++++++++++++++
+ 5 files changed, 2695 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trios/git-hashes.json
+ create mode 100644 pkgs/by-name/tr/trios/package.nix
+ create mode 100644 pkgs/by-name/tr/trios/patches/0001-use-system-7zip.patch
+ create mode 100644 pkgs/by-name/tr/trios/patches/0002-support-read-only-nix-install.patch
+ create mode 100644 pkgs/by-name/tr/trios/pubspec.lock.json
 
-  ✅ 1 package built:
-
-- trios
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/581925
-base-commit: 2a170b512fd8be94027fa92647f78d85cb983c93
+diff --git a/pkgs/by-name/tr/trios/git-hashes.json b/pkgs/by-name/tr/trios/git-hashes.json
+new file mode 100644
+index 000000000000..d965330a6d80
+--- /dev/null
++++ b/pkgs/by-name/tr/trios/git-hashes.json
+@@ -0,0 +1,5 @@
++{
++  "irondash_engine_context": "sha256-uCmpMcIcqwaGkUEL7gzbM+5HGBpSXzOGw98XHI29EiM=",
++  "open_filex": "sha256-U6h3yAw0L7ZoQdviAz9YRuHBy9TwGVLQiRTH+Hl9R0g=",
++  "window_size": "sha256-Y113BPSxlNnera/3Dq2BYAX1YiGbCrVgJsfClnLNhjk="
++}
+diff --git a/pkgs/by-name/tr/trios/package.nix b/pkgs/by-name/tr/trios/package.nix
+new file mode 100644
+index 000000000000..509136d5590c
+--- /dev/null
++++ b/pkgs/by-name/tr/trios/package.nix
+@@ -0,0 +1,212 @@
++{
++  _7zz,
++  _experimental-update-script-combinators,
++  copyDesktopItems,
++  curl,
++  dart,
++  desktop-file-utils,
++  fetchFromGitHub,
++  flutter347,
++  glib,
++  gtk3,
++  jdk,
++  lib,
++  libx11,
++  makeDesktopItem,
++  nix-update-script,
++  procps,
++  runCommand,
++  starsectorPath ? null,
++  webkitgtk_4_1,
++  xdg-utils,
++  yq-go,
++  zlib,
++}:
++
++flutter347.buildFlutterApplication (finalAttrs: {
++  pname = "trios";
++
++  # Upstream tags carry no `v` prefix; `-previewN` tags are GitHub prereleases.
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "wispborne";
++    repo = "TriOS";
++    tag = finalAttrs.version;
++    hash = "sha256-x1yY03Cc4b4nj252BAgqnZhsii637SiAeYS82rzYt+0=";
++  };
++
++  # Under __structuredAttrs the builder never gets pubspecLockFilePath from
++  # passAsFile, so the ./pubspec.lock symlink it makes comes out empty.
++  env.pubspecLockFilePath = "${finalAttrs.passthru.pubspecLockFile}";
++
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
++  # Native dependencies of the Linux embedder and its plugins (crashpad's CMake
++  # also looks for ZLIB). The JDK is runtime, not just build: libdartjni.so from
++  # the `jni` plugin has NEEDED libjvm.so with a RUNPATH into it, and a JRE saves
++  # 4 MiB, not worth the surgery.
++  buildInputs = [
++    curl
++    gtk3
++    jdk
++    libx11
++    webkitgtk_4_1
++    zlib
++  ];
++
++  # `flutter build linux` invokes CMake itself, so the cmake builder's setup hook
++  # never wires up the dependency search paths and FindZLIB fails.
++  preBuild = ''
++    export CMAKE_INCLUDE_PATH="${lib.makeSearchPathOutput "dev" "include" finalAttrs.buildInputs}"
++    export CMAKE_LIBRARY_PATH="${lib.makeSearchPath "lib" finalAttrs.buildInputs}";
++  '';
++
++  # pub2nix needs the dependency graph at eval time and Nix cannot read inside
++  # the tarball then, so the lock has to be in-tree. It is generated, not edited:
++  # see passthru.pubspecSource and the update script below.
++  pubspecLock = lib.importJSON finalAttrs.passthru.pubspecLockFile;
++  gitHashes = lib.importJSON ./git-hashes.json;
++
++  patches = [
++    # Look for a system 7-Zip instead of the binary bundled under assets/.
++    ./patches/0001-use-system-7zip.patch
++    # Support a game installed in a read-only prefix: STARSECTOR_DIR selects it
++    # and the mods directory follows the game's own XDG redirect.
++    ./patches/0002-support-read-only-nix-install.patch
++  ];
++
++  postPatch = ''
++    # Upstream's vendored 7-Zip binaries, unused here (see patch 0001). -f so an
++    # upstream rename cannot break the build.
++    rm -vf \
++      assets/linux/7zip/{x64,arm64}/7zzs \
++      assets/macos/7zip/7zz \
++      assets/windows/7zip/{7z.exe,7z.dll,7-zip.dll}
++    rm -rfv assets/windows/7zip/Codecs
++  '';
++
++  # Tools TriOS shells out to at runtime: 7zz (patch 0001), xdg-utils and
++  # update-desktop-database (url_launcher, open_filex), gio and ps (game
++  # detection), and java (JpsProcessDetector is built with the literal 'java').
++  #
++  # Starsector is unfree so it is not a dependency; consumers opt in with
++  #     trios.override { starsectorPath = "${pkgs.starsector}/share/starsector"; }
++  # which rebuilds when starsector changes instead of pinning a store path. The
++  # argument is deliberately not named `starsector`: callPackage would fill it
++  # from the package set and pull the game into every closure.
++  extraWrapProgramArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      _7zz
++      desktop-file-utils
++      glib
++      jdk
++      procps
++      xdg-utils
++    ])
++    "--set-default"
++    "TRIOS_7ZZ"
++    (lib.getExe _7zz)
++  ]
++  ++ lib.optionals (starsectorPath != null) [
++    "--set-default"
++    "STARSECTOR_DIR"
++    starsectorPath
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "trios";
++      exec = "TriOS %u";
++      icon = "trios";
++      desktopName = "TriOS";
++      genericName = "Starsector mod manager";
++      comment = "Install, configure and manage Starsector mods";
++      categories = [ "Game" ];
++      keywords = [
++        "starsector"
++        "mods"
++        "modmanager"
++      ];
++      mimeTypes = [ "x-scheme-handler/starsector-mod" ];
++      # TriOS' GTK application id, so the DE matches the window to the icon.
++      startupWMClass = "org.wisp.trios";
++      terminal = false;
++    })
++  ];
++
++  postInstall = ''
++    install -Dm644 assets/images/telos_faction_crest.png \
++      "$out/share/icons/hicolor/128x128/apps/trios.png"
++  '';
++
++  passthru = {
++    pubspecLockFile = ./pubspec.lock.json;
++    # Upstream's pubspec.lock rendered as JSON; the update script writes this
++    # output over the committed file, so they cannot drift.
++    pubspecSource =
++      runCommand "trios-pubspec.lock.json"
++        {
++          inherit (finalAttrs) src;
++          nativeBuildInputs = [ yq-go ];
++        }
++        ''
++          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
++        '';
++
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script {
++        # Anchored to three components to pin the tag shape.
++        extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
++      })
++
++      (
++        (_experimental-update-script-combinators.copyAttrOutputToFile "trios.pubspecSource" finalAttrs.passthru.pubspecLockFile)
++        // {
++          supportedFeatures = [ ];
++        }
++      )
++      {
++        command = [
++          dart.fetchGitHashesScript
++          "--input"
++          finalAttrs.passthru.pubspecLockFile
++          "--output"
++          ./git-hashes.json
++        ];
++        supportedFeatures = [ ];
++      }
++    ];
++  };
++
++  meta = {
++    description = "Mod manager for the game Starsector";
++    homepage = "https://github.com/wispborne/TriOS";
++    changelog = "https://github.com/wispborne/TriOS/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mkLicense {
++      shortName = "trios-community-1.0";
++      fullName = "TriOS Community License v1.0";
++      url = "https://github.com/wispborne/TriOS/blob/${finalAttrs.version}/LICENSE.txt";
++      # Apache-2.0 plus "Extensive Use" conditions (derivatives stay open and
++      # free), so not DFSG-free. Building a package is not Extensive Use.
++      free = false;
++      redistributable = true;
++    };
++    mainProgram = "TriOS";
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      # JpsAtHome.jar and TriOS-Companion-Mod.jar ship prebuilt. Both are TriOS'
++      # own work (the licence covers binaries) and the companion jar holds only
++      # wisp/trios classes, but neither can be rebuilt here: the mod compiles
++      # against Starsector's API jars plus the third-party Console Commands jar.
++      binaryBytecode
++    ];
++    maintainers = [ lib.maintainers.twstagg ];
++  };
++})
+diff --git a/pkgs/by-name/tr/trios/patches/0001-use-system-7zip.patch b/pkgs/by-name/tr/trios/patches/0001-use-system-7zip.patch
+new file mode 100644
+index 000000000000..3b6d69cf5446
+--- /dev/null
++++ b/pkgs/by-name/tr/trios/patches/0001-use-system-7zip.patch
+@@ -0,0 +1,78 @@
++diff --git a/lib/compression/seven_zip/seven_zip.dart b/lib/compression/seven_zip/seven_zip.dart
++index 8eb7e403..0e5700ae 100644
++--- a/lib/compression/seven_zip/seven_zip.dart
+++++ b/lib/compression/seven_zip/seven_zip.dart
++@@ -50,6 +50,51 @@ class SevenZipReadFile implements ArchiveReadFile<SevenZipEntry> {
++ class SevenZip implements ArchiveInterface {
++   late final File sevenZipExecutable;
++ 
+++  /// Environment variable used to point TriOS at a specific 7-Zip binary.
+++  static const systemBinaryEnvVar = 'TRIOS_7ZZ';
+++
+++  /// Binary names used by the 7-Zip packages shipped by Linux distributions and
+++  /// Homebrew. `7zz` is the upstream name; `7zzs` is the statically linked
+++  /// build some distributions ship.
+++  static const _systemBinaryNames = ['7zz', '7zzs'];
+++
+++  /// Looks for a 7-Zip binary provided by the system, returning null when no
+++  /// usable one is found so that the bundled binary is used instead.
+++  ///
+++  /// Source-based package managers (notably Nixpkgs) build their own 7-Zip and
+++  /// cannot ship the prebuilt binary committed under `assets/`, so honour
+++  /// [systemBinaryEnvVar] first and then fall back to a `PATH` lookup.
+++  static File? findSystemSevenZip() {
+++    final fromEnv = Platform.environment[systemBinaryEnvVar];
+++    if (fromEnv != null && fromEnv.isNotEmpty) {
+++      final candidate = File(fromEnv);
+++      if (candidate.existsSync()) {
+++        Fimber.i('Using $systemBinaryEnvVar: ${candidate.path}');
+++        return candidate;
+++      }
+++      Fimber.w(
+++        '$systemBinaryEnvVar points to ${candidate.path}, which does not '
+++        'exist; falling back to a PATH lookup.',
+++      );
+++    }
+++
+++    final pathSeparator = Platform.isWindows ? ';' : ':';
+++    for (final dir in (Platform.environment['PATH'] ??
+++        '').split(pathSeparator)) {
+++      if (dir.isEmpty) {
+++        continue;
+++      }
+++      for (final name in _systemBinaryNames) {
+++        final candidate = File(p.join(dir, name));
+++        if (candidate.existsSync()) {
+++          Fimber.i('Found system 7-Zip at ${candidate.path}');
+++          return candidate;
+++        }
+++      }
+++    }
+++    return null;
+++  }
+++
++   SevenZip() {
++     final assetsPath = getAssetsPath();
++     sevenZipExecutable = switch (currentPlatform) {
++@@ -57,6 +102,10 @@ class SevenZip implements ArchiveInterface {
++         "$assetsPath/windows/7zip/7z.exe",
++       ).normalize,
++       TargetPlatform.linux => () {
+++        final systemExecutable = findSystemSevenZip();
+++        if (systemExecutable != null) {
+++          return systemExecutable;
+++        }
++         final platform = Process.runSync('uname', [
++           '-m',
++         ]).stdout.toString().trim();
++@@ -77,6 +126,10 @@ class SevenZip implements ArchiveInterface {
++         return executable;
++       }(),
++       TargetPlatform.macOS => () {
+++        final systemExecutable = findSystemSevenZip();
+++        if (systemExecutable != null) {
+++          return systemExecutable;
+++        }
++         final executable = assetsPath
++             .toDirectory()
++             .resolve("macos/7zip/7zz")
+diff --git a/pkgs/by-name/tr/trios/patches/0002-support-read-only-nix-install.patch b/pkgs/by-name/tr/trios/patches/0002-support-read-only-nix-install.patch
+new file mode 100644
+index 000000000000..ee83c352c2ee
+--- /dev/null
++++ b/pkgs/by-name/tr/trios/patches/0002-support-read-only-nix-install.patch
+@@ -0,0 +1,199 @@
++diff --git a/lib/onboarding/onboarding_page.dart b/lib/onboarding/onboarding_page.dart
++index b6640168..bb454fb9 100644
++--- a/lib/onboarding/onboarding_page.dart
+++++ b/lib/onboarding/onboarding_page.dart
++@@ -47,6 +47,11 @@ class _OnboardingCarouselState extends ConsumerState<OnboardingCarousel> {
++     super.initState();
++     final settings = ref.read(appSettings);
++     gameDirPath = ref.read(AppState.gameFolder).value?.path;
+++    // On first run, honour STARSECTOR_DIR so a read-only install is found
+++    // without the user having to locate it by hand.
+++    if (gameDirPath == null || gameDirPath!.isEmpty) {
+++      gameDirPath = gameDirFromEnvironment();
+++    }
++     textEditingController = TextEditingController(text: gameDirPath);
++     enableMultipleVersions = settings.keepLastNVersions != 1;
++     lastNVersionsSetting = enableMultipleVersions
++@@ -179,8 +184,11 @@ class _OnboardingCarouselState extends ConsumerState<OnboardingCarousel> {
++                 IconButton(
++                   icon: const Icon(Icons.folder),
++                   onPressed: () async {
++-                    var newGameDir = await FilePicker.platform
++-                        .getDirectoryPath();
+++                    var newGameDir =
+++                        await FilePicker.platform.getDirectoryPath(
+++                          initialDirectory:
+++                              gameDirPath ?? gameDirFromEnvironment(),
+++                        );
++                     if (newGameDir == null) return;
++                     setState(() {
++                       textEditingController.text = newGameDir;
++diff --git a/lib/trios/app_state.dart b/lib/trios/app_state.dart
++index c220f277..cfeed91c 100644
++--- a/lib/trios/app_state.dart
+++++ b/lib/trios/app_state.dart
++@@ -309,10 +309,19 @@ class AppState {
++     return true;
++   });
++ 
++-  static final gameFolder = FutureProvider<Directory?>(
++-    (ref) async =>
++-        ref.watch(appSettings.select((value) => value.gameDir))?.toDirectory(),
++-  );
+++  static final gameFolder = FutureProvider<Directory?>((ref) async {
+++    final configured = ref.watch(
+++      appSettings.select((value) => value.gameDir),
+++    );
+++    if (configured != null && configured.path.isNotEmpty) {
+++      return configured;
+++    }
+++    // Nothing configured yet (a fresh install leaves gameDir empty): fall back
+++    // to a read-only install advertised through STARSECTOR_DIR. Resolved on
+++    // every read rather than persisted, so an updated game path is followed
+++    // instead of going stale.
+++    return gameDirFromEnvironment()?.toDirectory();
+++  });
++ 
++   static final modsFolder = FutureProvider<Directory?>((ref) async {
++     // Compute the *effective* mods path based on settings,
++diff --git a/lib/utils/platform_paths.dart b/lib/utils/platform_paths.dart
++index 47aaff34..fd28c75c 100644
++--- a/lib/utils/platform_paths.dart
+++++ b/lib/utils/platform_paths.dart
++@@ -28,7 +28,14 @@ File getLogPath(Directory gamePath, {TargetPlatform? platform}) {
++     TargetPlatform.windows => generateGameCorePath(
++       gamePath,
++     )!.resolve("starsector.log"),
++-    TargetPlatform.linux => gamePath.resolve("starsector.log"),
+++    TargetPlatform.linux =>
+++      // A read-only install is given its log directory by the launcher
+++      // (-Dcom.fs.starfarer.settings.paths.logs), so the log the game actually
+++      // writes is not next to the game folder.
+++      (isEnvAdvertisedGameRoot(gamePath)
+++              ? xdgStarsectorHome()?.resolve("starsector.log")
+++              : null) ??
+++          gamePath.resolve("starsector.log"),
++     TargetPlatform.macOS => gamePath.resolve("logs/starsector.log"),
++     _ => throw UnsupportedError("Platform not supported: $platform"),
++   }.toFile().normalize;
++@@ -59,6 +66,18 @@ bool isGameExecutableADirectory() {
++   };
++ }
++ 
+++/// The game folder from [gameDirEnvVar], but only if it is set and looks like a
+++/// Starsector installation. Lets a read-only install (Nixpkgs, for example)
+++/// point TriOS at the game from its own configuration instead of having a store
+++/// path baked into the application.
+++String? gameDirFromEnvironment() {
+++  final candidate = gameDirFromEnvironmentRaw();
+++  if (candidate == null) {
+++    return null;
+++  }
+++  return validateGameRootFolderPath(candidate) ? candidate : null;
+++}
+++
++ /// WARNING: This checks to see if things are set up according to DEFAULTS.
++ /// It does not check for custom exe paths, and will fail on Arch Linux because
++ /// its script doesn't end in .sh.
++diff --git a/lib/utils/util.dart b/lib/utils/util.dart
++index 92380c7f..5f735eef 100644
++--- a/lib/utils/util.dart
+++++ b/lib/utils/util.dart
++@@ -79,8 +79,84 @@ Directory? generateGameCorePath(Directory gamePath) {
++   }
++ }
++ 
+++/// Environment variable pointing TriOS at a Starsector installation that lives
+++/// outside the user's reach for writes — a Nixpkgs store path, for example.
+++const gameDirEnvVar = 'STARSECTOR_DIR';
+++
+++/// The raw [gameDirEnvVar] value, or null when unset. Use
+++/// `gameDirFromEnvironment()` from `platform_paths.dart` for a validated one.
+++String? gameDirFromEnvironmentRaw() {
+++  final candidate = Platform.environment[gameDirEnvVar];
+++  if (candidate == null || candidate.isEmpty) {
+++    return null;
+++  }
+++  return candidate;
+++}
+++
+++/// The XDG base directory for user-specific data, or null when it cannot be
+++/// determined. Follows the Base Directory Specification: `$XDG_DATA_HOME`,
+++/// falling back to `$HOME/.local/share`.
+++Directory? xdgDataHome() {
+++  final fromEnv = Platform.environment['XDG_DATA_HOME'];
+++  if (fromEnv != null && fromEnv.isNotEmpty) {
+++    return Directory(fromEnv);
+++  }
+++  final home = Platform.environment['HOME'];
+++  if (home == null || home.isEmpty) {
+++    return null;
+++  }
+++  return Directory(p.join(home, ".local", "share"));
+++}
+++
+++/// [path] with symlinks resolved, falling back to an absolute lexical path when
+++/// it cannot be resolved (it may not exist yet).
+++String _resolvedPath(String path) {
+++  try {
+++    return Directory(path).resolveSymbolicLinksSync();
+++  } catch (_) {
+++    return Directory(path).absolute.normalize.path;
+++  }
+++}
+++
+++/// Whether [gamePath] is the installation advertised through [gameDirEnvVar].
+++///
+++/// Distributions such as Nixpkgs install the game into a read-only prefix and
+++/// hand the game its writable directories via
+++///   -Dcom.fs.starfarer.settings.paths.mods=<data home>/starsector/mods
+++///   -Dcom.fs.starfarer.settings.paths.saves=<data home>/starsector/saves
+++///   -Dcom.fs.starfarer.settings.paths.logs=<data home>/starsector
+++/// so that is where TriOS has to read and write them. This is deliberately
+++/// gated on the *selected* game folder being that installation, compared with
+++/// symlinks resolved so a profile symlink and the store path it points at
+++/// compare equal: a second, writable copy the user picked keeps upstream's
+++/// layout, where mods, saves and the log sit next to the game.
+++bool isEnvAdvertisedGameRoot(Directory gamePath) {
+++  final fromEnv = gameDirFromEnvironmentRaw();
+++  if (fromEnv == null) {
+++    return false;
+++  }
+++  return p.equals(_resolvedPath(gamePath.path), _resolvedPath(fromEnv));
+++}
+++
+++/// The per-user Starsector directory the game is pointed at when it is installed
+++/// read-only, i.e. `$XDG_DATA_HOME/starsector`, or null when it cannot be
+++/// determined.
+++Directory? xdgStarsectorHome() {
+++  final dataHome = xdgDataHome();
+++  if (dataHome == null) {
+++    return null;
+++  }
+++  return Directory(p.join(dataHome.path, "starsector")).normalize;
+++}
+++
++ Directory? generateModsFolderPath(Directory gamePath) {
++   if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
+++    if (isEnvAdvertisedGameRoot(gamePath)) {
+++      final home = xdgStarsectorHome();
+++      if (home != null) {
+++        return Directory(p.join(home.path, "mods")).normalize;
+++      }
+++    }
++     return Directory(p.join(gamePath.path, "mods")).normalize;
++   } else {
++     return null;
++@@ -89,6 +165,12 @@ Directory? generateModsFolderPath(Directory gamePath) {
++ 
++ Directory? generateSavesFolderPath(Directory gamePath) {
++   if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
+++    if (isEnvAdvertisedGameRoot(gamePath)) {
+++      final home = xdgStarsectorHome();
+++      if (home != null) {
+++        return Directory(p.join(home.path, "saves")).normalize;
+++      }
+++    }
++     return Directory(p.join(gamePath.path, "saves")).normalize;
++   } else {
++     return null;
+diff --git a/pkgs/by-name/tr/trios/pubspec.lock.json b/pkgs/by-name/tr/trios/pubspec.lock.json
+new file mode 100644
+index 000000000000..9ce5d5fcb2b9
+--- /dev/null
++++ b/pkgs/by-name/tr/trios/pubspec.lock.json
+@@ -0,0 +1,2201 @@
++{
++  "packages": {
++    "_fe_analyzer_shared": {
++      "dependency": "transitive",
++      "description": {
++        "name": "_fe_analyzer_shared",
++        "sha256": "a49d6cf99e8d8e7a8e93668d09ced0bbdb954d0b4fccc2f5f9241c6b87fad95c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "99.0.0"
++    },
++    "analyzer": {
++      "dependency": "transitive",
++      "description": {
++        "name": "analyzer",
++        "sha256": "663efa951fb8a45e06f491223a604c93820598f20e6a99c25617a1576065e8b7",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "12.1.0"
++    },
++    "ansicolor": {
++      "dependency": "transitive",
++      "description": {
++        "name": "ansicolor",
++        "sha256": "50e982d500bc863e1d703448afdbf9e5a72eb48840a4f766fa361ffd6877055f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.3"
++    },
++    "app_links": {
++      "dependency": "direct main",
++      "description": {
++        "name": "app_links",
++        "sha256": "3462d9defc61565fde4944858b59bec5be2b9d5b05f20aed190adb3ad08a7abc",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "7.0.0"
++    },
++    "app_links_linux": {
++      "dependency": "transitive",
++      "description": {
++        "name": "app_links_linux",
++        "sha256": "f5f7173a78609f3dfd4c2ff2c95bd559ab43c80a87dc6a095921d96c05688c81",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.3"
++    },
++    "app_links_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "app_links_platform_interface",
++        "sha256": "05f5379577c513b534a29ddea68176a4d4802c46180ee8e2e966257158772a3f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.2"
++    },
++    "app_links_web": {
++      "dependency": "transitive",
++      "description": {
++        "name": "app_links_web",
++        "sha256": "af060ed76183f9e2b87510a9480e56a5352b6c249778d07bd2c95fc35632a555",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.4"
++    },
++    "archive": {
++      "dependency": "direct main",
++      "description": {
++        "name": "archive",
++        "sha256": "a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.0.9"
++    },
++    "args": {
++      "dependency": "transitive",
++      "description": {
++        "name": "args",
++        "sha256": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.7.0"
++    },
++    "async": {
++      "dependency": "transitive",
++      "description": {
++        "name": "async",
++        "sha256": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.13.1"
++    },
++    "async_extension": {
++      "dependency": "transitive",
++      "description": {
++        "name": "async_extension",
++        "sha256": "bfc1e4dc894f5d761ef3fb35e004678b6171d44f1170a84749ce8d2ee8cacb74",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.22"
++    },
++    "async_task": {
++      "dependency": "direct main",
++      "description": {
++        "name": "async_task",
++        "sha256": "c4c6e0f5c0216605cc388dc522f76da2e795ad8aaba7839b15fdb261bee8a7b3",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.2"
++    },
++    "boolean_selector": {
++      "dependency": "transitive",
++      "description": {
++        "name": "boolean_selector",
++        "sha256": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.2"
++    },
++    "build": {
++      "dependency": "transitive",
++      "description": {
++        "name": "build",
++        "sha256": "a156715e7cd728130c592f30552575908aae5b100005fbc1f0fb16b3c03a3d10",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.0.6"
++    },
++    "build_config": {
++      "dependency": "transitive",
++      "description": {
++        "name": "build_config",
++        "sha256": "4070d2a59f8eec34c97c86ceb44403834899075f66e8a9d59706f8e7834f6f71",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.0"
++    },
++    "build_daemon": {
++      "dependency": "transitive",
++      "description": {
++        "name": "build_daemon",
++        "sha256": "bf05f6e12cfea92d3c09308d7bcdab1906cd8a179b023269eed00c071004b957",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.1.1"
++    },
++    "build_runner": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "build_runner",
++        "sha256": "1523ce62448ebac2c15a8ba5fbad8acac169788658a7dd2a1c2d9c2a9318b9a6",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.15.0"
++    },
++    "built_collection": {
++      "dependency": "transitive",
++      "description": {
++        "name": "built_collection",
++        "sha256": "376e3dd27b51ea877c28d525560790aee2e6fbb5f20e2f85d5081027d94e2100",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "5.1.1"
++    },
++    "built_value": {
++      "dependency": "transitive",
++      "description": {
++        "name": "built_value",
++        "sha256": "34e4067d30ce212937df995f03b69992eea683539ceeac7f679a1f1eba055b56",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "8.12.6"
++    },
++    "characters": {
++      "dependency": "transitive",
++      "description": {
++        "name": "characters",
++        "sha256": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.4.1"
++    },
++    "checked_yaml": {
++      "dependency": "transitive",
++      "description": {
++        "name": "checked_yaml",
++        "sha256": "959525d3162f249993882720d52b7e0c833978df229be20702b33d48d91de70f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.4"
++    },
++    "cli_config": {
++      "dependency": "transitive",
++      "description": {
++        "name": "cli_config",
++        "sha256": "ac20a183a07002b700f0c25e61b7ee46b23c309d76ab7b7640a028f18e4d99ec",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "cli_util": {
++      "dependency": "transitive",
++      "description": {
++        "name": "cli_util",
++        "sha256": "ff6785f7e9e3c38ac98b2fb035701789de90154024a75b6cb926445e83197d1c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.4.2"
++    },
++    "clock": {
++      "dependency": "transitive",
++      "description": {
++        "name": "clock",
++        "sha256": "fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.2"
++    },
++    "code_assets": {
++      "dependency": "transitive",
++      "description": {
++        "name": "code_assets",
++        "sha256": "83ccdaa064c980b5596c35dd64a8d3ecc68620174ab9b90b6343b753aa721687",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.0"
++    },
++    "collection": {
++      "dependency": "direct main",
++      "description": {
++        "name": "collection",
++        "sha256": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.19.1"
++    },
++    "console": {
++      "dependency": "transitive",
++      "description": {
++        "name": "console",
++        "sha256": "e04e7824384c5b39389acdd6dc7d33f3efe6b232f6f16d7626f194f6a01ad69a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.1.0"
++    },
++    "convert": {
++      "dependency": "transitive",
++      "description": {
++        "name": "convert",
++        "sha256": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.2"
++    },
++    "coverage": {
++      "dependency": "transitive",
++      "description": {
++        "name": "coverage",
++        "sha256": "956a3de0725ca232ad353565a8290d3357592bf4250f6f298a185e2d949c5d3d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.15.1"
++    },
++    "cross_file": {
++      "dependency": "direct main",
++      "description": {
++        "name": "cross_file",
++        "sha256": "28bb3ae56f117b5aec029d702a90f57d285cd975c3c5c281eaca38dbc47c5937",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.3.5+2"
++    },
++    "crypto": {
++      "dependency": "direct main",
++      "description": {
++        "name": "crypto",
++        "sha256": "c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.7"
++    },
++    "csslib": {
++      "dependency": "transitive",
++      "description": {
++        "name": "csslib",
++        "sha256": "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.2"
++    },
++    "csv": {
++      "dependency": "direct main",
++      "description": {
++        "name": "csv",
++        "sha256": "c6aa2679b2a18cb57652920f674488d89712efaf4d3fdf2e537215b35fc19d6c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.0.0"
++    },
++    "cupertino_ui": {
++      "dependency": "transitive",
++      "description": {
++        "name": "cupertino_ui",
++        "sha256": "7ed8ce4159d342eec4c65f4ea6eec57adaf9365404378541f38efc1da20a5b3d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.0"
++    },
++    "dart_extensions_methods": {
++      "dependency": "direct main",
++      "description": {
++        "name": "dart_extensions_methods",
++        "sha256": "bef567e30143b6bb360ac5b79b4a4c90b51c69d20055331ff0bc4fc06e960197",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.0"
++    },
++    "dart_mappable": {
++      "dependency": "direct main",
++      "description": {
++        "name": "dart_mappable",
++        "sha256": "960746478faaa68ed6b9d3c6fd03c87c7b8614e6c33e75fe1b0c6d7a60adcf29",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.8.0"
++    },
++    "dart_mappable_builder": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "dart_mappable_builder",
++        "sha256": "eb89efebad96bae52333ae4bd6b8fdcfb44c921f8a38f44893f2c72ed15c860c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.8.0"
++    },
++    "dart_style": {
++      "dependency": "transitive",
++      "description": {
++        "name": "dart_style",
++        "sha256": "a4c1ccfee44c7e75ed80484071a5c142a385345e658fd8bd7c4b5c97e7198f98",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.8"
++    },
++    "dbus": {
++      "dependency": "transitive",
++      "description": {
++        "name": "dbus",
++        "sha256": "d0c98dcd4f5169878b6cf8f6e0a52403a9dff371a3e2f019697accbf6f44a270",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.7.12"
++    },
++    "defer_pointer": {
++      "dependency": "direct main",
++      "description": {
++        "name": "defer_pointer",
++        "sha256": "d69e6f8c1d0f052d2616cc1db3782e0ea73f42e4c6f6122fd1a548dfe79faf02",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.0.2"
++    },
++    "desktop_drop": {
++      "dependency": "direct main",
++      "description": {
++        "name": "desktop_drop",
++        "sha256": "aa1e797255bfbc76f9eb5aa4f61e5b68dbf69962ab1be6495816d2f251bc0d1f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.7.1"
++    },
++    "device_info_plus": {
++      "dependency": "direct overridden",
++      "description": {
++        "name": "device_info_plus",
++        "sha256": "98f28b42168cc509abc92f88518882fd58061ea372d7999aecc424345c7bff6a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "11.5.0"
++    },
++    "device_info_plus_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "device_info_plus_platform_interface",
++        "sha256": "e1ea89119e34903dca74b883d0dd78eb762814f97fb6c76f35e9ff74d261a18f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "7.0.3"
++    },
++    "dropdown_button2": {
++      "dependency": "direct main",
++      "description": {
++        "name": "dropdown_button2",
++        "sha256": "24f5b775483a9b3c508092766798c10e3f23127e66b3f4a305b5bfb59ff1debc",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.0"
++    },
++    "dynamic_library": {
++      "dependency": "direct main",
++      "description": {
++        "name": "dynamic_library",
++        "sha256": "e1cc28338fa5d69e1fcc94d1fde09ccb7495904df5f233aad4339f4d4e0f7cbd",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.9.0"
++    },
++    "equatable": {
++      "dependency": "transitive",
++      "description": {
++        "name": "equatable",
++        "sha256": "3e0141505477fd8ad55d6eb4e7776d3fe8430be8e497ccb1521370c3f21a3e2b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.8"
++    },
++    "fake_async": {
++      "dependency": "transitive",
++      "description": {
++        "name": "fake_async",
++        "sha256": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.3"
++    },
++    "ffi": {
++      "dependency": "direct main",
++      "description": {
++        "name": "ffi",
++        "sha256": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.0"
++    },
++    "ffigen": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "ffigen",
++        "sha256": "b7803707faeec4ce3c1b0c2274906504b796e3b70ad573577e72333bd1c9b3ba",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "20.1.1"
++    },
++    "file": {
++      "dependency": "transitive",
++      "description": {
++        "name": "file",
++        "sha256": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "7.0.1"
++    },
++    "file_picker": {
++      "dependency": "direct main",
++      "description": {
++        "name": "file_picker",
++        "sha256": "57d9a1dd5063f85fa3107fb42d1faffda52fdc948cefd5fe5ea85267a5fc7343",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "10.3.10"
++    },
++    "fixnum": {
++      "dependency": "transitive",
++      "description": {
++        "name": "fixnum",
++        "sha256": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.1"
++    },
++    "fl_chart": {
++      "dependency": "direct main",
++      "description": {
++        "name": "fl_chart",
++        "sha256": "b938f77d042cbcd822936a7a359a7235bad8bd72070de1f827efc2cc297ac888",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.0"
++    },
++    "flutter": {
++      "dependency": "direct main",
++      "description": "flutter",
++      "source": "sdk",
++      "version": "0.0.0"
++    },
++    "flutter_animate": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_animate",
++        "sha256": "7befe2d3252728afb77aecaaea1dec88a89d35b9b1d2eea6d04479e8af9117b5",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.5.2"
++    },
++    "flutter_color": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_color",
++        "sha256": "e8cf938a475560a9eb8175f4219a59ff651bc5bafcdc01f089c56e44249342a8",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.0"
++    },
++    "flutter_hooks": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_hooks",
++        "sha256": "8ae1f090e5f4ef5cfa6670ce1ab5dddadd33f3533a7f9ba19d9f958aa2a89f42",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.21.3+1"
++    },
++    "flutter_inappwebview": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_inappwebview",
++        "sha256": "80092d13d3e29b6227e25b67973c67c7210bd5e35c4b747ca908e31eb71a46d5",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.1.5"
++    },
++    "flutter_inappwebview_android": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_android",
++        "sha256": "62557c15a5c2db5d195cb3892aab74fcaec266d7b86d59a6f0027abd672cddba",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.3"
++    },
++    "flutter_inappwebview_internal_annotations": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_internal_annotations",
++        "sha256": "e30fba942e3debea7b7e6cdd4f0f59ce89dd403a9865193e3221293b6d1544c6",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.0"
++    },
++    "flutter_inappwebview_ios": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_ios",
++        "sha256": "5818cf9b26cf0cbb0f62ff50772217d41ea8d3d9cc00279c45f8aabaa1b4025d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.2"
++    },
++    "flutter_inappwebview_macos": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_macos",
++        "sha256": "c1fbb86af1a3738e3541364d7d1866315ffb0468a1a77e34198c9be571287da1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.2"
++    },
++    "flutter_inappwebview_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_platform_interface",
++        "sha256": "cf5323e194096b6ede7a1ca808c3e0a078e4b33cc3f6338977d75b4024ba2500",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.0+1"
++    },
++    "flutter_inappwebview_web": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_web",
++        "sha256": "55f89c83b0a0d3b7893306b3bb545ba4770a4df018204917148ebb42dc14a598",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.2"
++    },
++    "flutter_inappwebview_windows": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_inappwebview_windows",
++        "sha256": "8b4d3a46078a2cdc636c4a3d10d10f2a16882f6be607962dbfff8874d1642055",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.6.0"
++    },
++    "flutter_launcher_icons": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "flutter_launcher_icons",
++        "sha256": "10f13781741a2e3972126fae08393d3c4e01fa4cd7473326b94b72cf594195e7",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.14.4"
++    },
++    "flutter_linkify": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_linkify",
++        "sha256": "74669e06a8f358fee4512b4320c0b80e51cffc496607931de68d28f099254073",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.0.0"
++    },
++    "flutter_lints": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "flutter_lints",
++        "sha256": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.0.0"
++    },
++    "flutter_localizations": {
++      "dependency": "transitive",
++      "description": "flutter",
++      "source": "sdk",
++      "version": "0.0.0"
++    },
++    "flutter_markdown_plus": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_markdown_plus",
++        "sha256": "039177906850278e8fb1cd364115ee0a46281135932fa8ecea8455522166d2de",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.7"
++    },
++    "flutter_plugin_android_lifecycle": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_plugin_android_lifecycle",
++        "sha256": "38d1c268de9097ff59cf0e844ac38759fc78f76836d37edad06fa21e182055a0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.34"
++    },
++    "flutter_riverpod": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_riverpod",
++        "sha256": "56e81e662e6e54e59b231da57e90ac0d06ac67d8e3f2273c129a37ae6282b40c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.4.2"
++    },
++    "flutter_shaders": {
++      "dependency": "transitive",
++      "description": {
++        "name": "flutter_shaders",
++        "sha256": "34794acadd8275d971e02df03afee3dee0f98dbfb8c4837082ad0034f612a3e2",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.1.3"
++    },
++    "flutter_staggered_grid_view": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_staggered_grid_view",
++        "sha256": "19e7abb550c96fbfeb546b23f3ff356ee7c59a019a651f8f102a4ba9b7349395",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.7.0"
++    },
++    "flutter_svg": {
++      "dependency": "direct main",
++      "description": {
++        "name": "flutter_svg",
++        "sha256": "35882981abcbfb8c15b286f0cd690ff25bac12d95eff3e25ee207f37d4c42e7f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.0"
++    },
++    "flutter_test": {
++      "dependency": "direct dev",
++      "description": "flutter",
++      "source": "sdk",
++      "version": "0.0.0"
++    },
++    "flutter_web_plugins": {
++      "dependency": "transitive",
++      "description": "flutter",
++      "source": "sdk",
++      "version": "0.0.0"
++    },
++    "frontend_server_client": {
++      "dependency": "transitive",
++      "description": {
++        "name": "frontend_server_client",
++        "sha256": "f64a0333a82f30b0cca061bc3d143813a486dc086b574bfb233b7c1372427694",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.0.0"
++    },
++    "get_it": {
++      "dependency": "transitive",
++      "description": {
++        "name": "get_it",
++        "sha256": "568d62f0e68666fb5d95519743b3c24a34c7f19d834b0658c46e26d778461f66",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "9.2.1"
++    },
++    "glob": {
++      "dependency": "transitive",
++      "description": {
++        "name": "glob",
++        "sha256": "c3f1ee72c96f8f78935e18aa8cecced9ab132419e8625dc187e1c2408efc20de",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.3"
++    },
++    "google_fonts": {
++      "dependency": "direct main",
++      "description": {
++        "name": "google_fonts",
++        "sha256": "e3cb3ee6b47fd2472c23de6da5744796a4da195137759ddb3fbcc9467b7b3c7d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "8.2.1"
++    },
++    "graphs": {
++      "dependency": "transitive",
++      "description": {
++        "name": "graphs",
++        "sha256": "741bbf84165310a68ff28fe9e727332eef1407342fca52759cb21ad8177bb8d0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.2"
++    },
++    "gtk": {
++      "dependency": "transitive",
++      "description": {
++        "name": "gtk",
++        "sha256": "e8ce9ca4b1df106e4d72dad201d345ea1a036cc12c360f1a7d5a758f78ffa42c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.0"
++    },
++    "hashlib": {
++      "dependency": "direct main",
++      "description": {
++        "name": "hashlib",
++        "sha256": "c05b8214e288e23995c389ad65032066f02ada9f692511d3e5e4bf0949e7ef20",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.4"
++    },
++    "hashlib_codecs": {
++      "dependency": "transitive",
++      "description": {
++        "name": "hashlib_codecs",
++        "sha256": "b4a8e11faaeb47cc8ec073571b479aed94deb97cc9464c2234b3d211c4ec9d57",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.2"
++    },
++    "hooks": {
++      "dependency": "transitive",
++      "description": {
++        "name": "hooks",
++        "sha256": "025f060e86d2d4c3c47b56e33caf7f93bf9283340f26d23424ebcfccf34f621e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.3"
++    },
++    "hooks_riverpod": {
++      "dependency": "direct main",
++      "description": {
++        "name": "hooks_riverpod",
++        "sha256": "fce693abc6289c8bb42348eae520b979f7edbaae0c1b77b946ef058d0693f6f6",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.4.2"
++    },
++    "html": {
++      "dependency": "direct main",
++      "description": {
++        "name": "html",
++        "sha256": "6d1264f2dffa1b1101c25a91dff0dc2daee4c18e87cd8538729773c073dbf602",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.15.6"
++    },
++    "http": {
++      "dependency": "transitive",
++      "description": {
++        "name": "http",
++        "sha256": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.6.0"
++    },
++    "http_multi_server": {
++      "dependency": "transitive",
++      "description": {
++        "name": "http_multi_server",
++        "sha256": "aa6199f908078bb1c5efb8d8638d4ae191aac11b311132c3ef48ce352fb52ef8",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.2"
++    },
++    "http_parser": {
++      "dependency": "transitive",
++      "description": {
++        "name": "http_parser",
++        "sha256": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.1.2"
++    },
++    "image": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "image",
++        "sha256": "f9881ff4998044947ec38d098bc7c8316ae1186fa786eddffdb867b9bc94dfce",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.8.0"
++    },
++    "intl": {
++      "dependency": "direct main",
++      "description": {
++        "name": "intl",
++        "sha256": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.20.3"
++    },
++    "io": {
++      "dependency": "transitive",
++      "description": {
++        "name": "io",
++        "sha256": "dfd5a80599cf0165756e3181807ed3e77daf6dd4137caaad72d0b7931597650b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.5"
++    },
++    "irondash_engine_context": {
++      "dependency": "direct overridden",
++      "description": {
++        "path": "engine_context/dart",
++        "ref": "220bd911fae213282932b964322f9cc4c274f649",
++        "resolved-ref": "220bd911fae213282932b964322f9cc4c274f649",
++        "url": "https://github.com/orestesgaolin/irondash.git"
++      },
++      "source": "git",
++      "version": "0.5.5"
++    },
++    "irondash_message_channel": {
++      "dependency": "transitive",
++      "description": {
++        "name": "irondash_message_channel",
++        "sha256": "b4101669776509c76133b8917ab8cfc704d3ad92a8c450b92934dd8884a2f060",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.7.0"
++    },
++    "jni": {
++      "dependency": "transitive",
++      "description": {
++        "name": "jni",
++        "sha256": "d2c361082d554d4593c3012e26f6b188f902acd291330f13d6427641a92b3da1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.14.2"
++    },
++    "json_annotation": {
++      "dependency": "direct main",
++      "description": {
++        "name": "json_annotation",
++        "sha256": "2a743920d81b7910627f68ee2c9ac1fc0bfee32b9fc3403587d7c6791ca12f80",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.12.0"
++    },
++    "json_serializable": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "json_serializable",
++        "sha256": "ffcd10cde35a93b2abbbcc26bd9971f4ca93763e8abe78d855e3c4177797e501",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.14.0"
++    },
++    "ktx": {
++      "dependency": "direct main",
++      "description": {
++        "name": "ktx",
++        "sha256": "6b591e080d6b13fb275df40f416b1a1de58871469cbd0ce2d922c384c6bd4b01",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.6"
++    },
++    "leak_tracker": {
++      "dependency": "transitive",
++      "description": {
++        "name": "leak_tracker",
++        "sha256": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "11.0.2"
++    },
++    "leak_tracker_flutter_testing": {
++      "dependency": "transitive",
++      "description": {
++        "name": "leak_tracker_flutter_testing",
++        "sha256": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.10"
++    },
++    "leak_tracker_testing": {
++      "dependency": "transitive",
++      "description": {
++        "name": "leak_tracker_testing",
++        "sha256": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.2"
++    },
++    "linkify": {
++      "dependency": "transitive",
++      "description": {
++        "name": "linkify",
++        "sha256": "4139ea77f4651ab9c315b577da2dd108d9aa0bd84b5d03d33323f1970c645832",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "5.0.0"
++    },
++    "lints": {
++      "dependency": "transitive",
++      "description": {
++        "name": "lints",
++        "sha256": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.1.0"
++    },
++    "listen": {
++      "dependency": "transitive",
++      "description": {
++        "name": "listen",
++        "sha256": "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.1"
++    },
++    "logger": {
++      "dependency": "direct main",
++      "description": {
++        "name": "logger",
++        "sha256": "25aee487596a6257655a1e091ec2ae66bc30e7af663592cc3a27e6591e05035c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.7.0"
++    },
++    "logging": {
++      "dependency": "transitive",
++      "description": {
++        "name": "logging",
++        "sha256": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.0"
++    },
++    "markdown": {
++      "dependency": "transitive",
++      "description": {
++        "name": "markdown",
++        "sha256": "ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "7.3.1"
++    },
++    "matcher": {
++      "dependency": "transitive",
++      "description": {
++        "name": "matcher",
++        "sha256": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.12.20"
++    },
++    "material_color_utilities": {
++      "dependency": "direct main",
++      "description": {
++        "name": "material_color_utilities",
++        "sha256": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.13.0"
++    },
++    "material_symbols_icons": {
++      "dependency": "direct main",
++      "description": {
++        "name": "material_symbols_icons",
++        "sha256": "bd513edc2bc9b034108d5518c48cf5cebbb67d0653728cc452368cb27ca80bb0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.2960.0"
++    },
++    "material_ui": {
++      "dependency": "direct main",
++      "description": {
++        "name": "material_ui",
++        "sha256": "d9b4f6c69b80bc83d0a14357c86e4c14c8076e807ae73cf2960c8560f623995f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.0"
++    },
++    "meta": {
++      "dependency": "transitive",
++      "description": {
++        "name": "meta",
++        "sha256": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.19.0"
++    },
++    "mime": {
++      "dependency": "transitive",
++      "description": {
++        "name": "mime",
++        "sha256": "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.0"
++    },
++    "msgpack_dart": {
++      "dependency": "direct main",
++      "description": {
++        "name": "msgpack_dart",
++        "sha256": "c2d235ed01f364719b5296aecf43ac330f0d7bc865fa134d0d7910a40454dffb",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.1"
++    },
++    "msix": {
++      "dependency": "direct dev",
++      "description": {
++        "name": "msix",
++        "sha256": "b6b08e7a7b5d1845f2b1d31216d5b1fb558e98251efefe54eb79ed00d27bc2ac",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.16.13"
++    },
++    "multi_split_view": {
++      "dependency": "direct main",
++      "description": {
++        "name": "multi_split_view",
++        "sha256": "06f5126a65d3010ce0a9d5c003e793041fe99377b23e3534bb05059f79a580e9",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.6.1"
++    },
++    "mutex": {
++      "dependency": "direct main",
++      "description": {
++        "name": "mutex",
++        "sha256": "8827da25de792088eb33e572115a5eb0d61d61a3c01acbc8bcbe76ed78f1a1f2",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.0"
++    },
++    "native_toolchain_c": {
++      "dependency": "transitive",
++      "description": {
++        "name": "native_toolchain_c",
++        "sha256": "6ba77bb18063eebe9de401f5e6437e95e1438af0a87a3a39084fbd37c90df572",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.17.6"
++    },
++    "node_preamble": {
++      "dependency": "transitive",
++      "description": {
++        "name": "node_preamble",
++        "sha256": "6e7eac89047ab8a8d26cf16127b5ed26de65209847630400f9aefd7cd5c730db",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.2"
++    },
++    "objective_c": {
++      "dependency": "transitive",
++      "description": {
++        "name": "objective_c",
++        "sha256": "100a1c87616ab6ed41ec263b083c0ef3261ee6cd1dc3b0f35f8ddfa4f996fe52",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "9.3.0"
++    },
++    "open_filex": {
++      "dependency": "direct main",
++      "description": {
++        "path": ".",
++        "ref": "3ed35135c0e2c0e4b75f16fb462be362a0423e71",
++        "resolved-ref": "3ed35135c0e2c0e4b75f16fb462be362a0423e71",
++        "url": "https://github.com/xvrh/open_file"
++      },
++      "source": "git",
++      "version": "4.5.0"
++    },
++    "package_config": {
++      "dependency": "transitive",
++      "description": {
++        "name": "package_config",
++        "sha256": "f096c55ebb7deb7e384101542bfba8c52696c1b56fca2eb62827989ef2353bbc",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.0"
++    },
++    "package_info_plus": {
++      "dependency": "transitive",
++      "description": {
++        "name": "package_info_plus",
++        "sha256": "468c26b4254ab01979fa5e4a98cb343ea3631b9acee6f21028997419a80e1a20",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "9.0.1"
++    },
++    "package_info_plus_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "package_info_plus_platform_interface",
++        "sha256": "202a487f08836a592a6bd4f901ac69b3a8f146af552bbd14407b6b41e1c3f086",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.1"
++    },
++    "palette_generator": {
++      "dependency": "direct main",
++      "description": {
++        "name": "palette_generator",
++        "sha256": "4420f7ccc3f0a4a906144e73f8b6267cd940b64f57a7262e95cb8cec3a8ae0ed",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.3.3+7"
++    },
++    "path": {
++      "dependency": "direct main",
++      "description": {
++        "name": "path",
++        "sha256": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.9.1"
++    },
++    "path_drawing": {
++      "dependency": "direct main",
++      "description": {
++        "name": "path_drawing",
++        "sha256": "bbb1934c0cbb03091af082a6389ca2080345291ef07a5fa6d6e078ba8682f977",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.1"
++    },
++    "path_parsing": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_parsing",
++        "sha256": "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.0"
++    },
++    "path_provider": {
++      "dependency": "direct main",
++      "description": {
++        "name": "path_provider",
++        "sha256": "50c5dd5b6e1aaf6fb3a78b33f6aa3afca52bf903a8a5298f53101fdaee55bbcd",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.5"
++    },
++    "path_provider_android": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_provider_android",
++        "sha256": "149441ca6e4f38193b2e004c0ca6376a3d11f51fa5a77552d8bd4d2b0c0912ba",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.23"
++    },
++    "path_provider_foundation": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_provider_foundation",
++        "sha256": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.6.0"
++    },
++    "path_provider_linux": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_provider_linux",
++        "sha256": "f7a1fe3a634fe7734c8d3f2766ad746ae2a2884abe22e241a8b301bf5cac3279",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.1"
++    },
++    "path_provider_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_provider_platform_interface",
++        "sha256": "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.2"
++    },
++    "path_provider_windows": {
++      "dependency": "transitive",
++      "description": {
++        "name": "path_provider_windows",
++        "sha256": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.0"
++    },
++    "pausable_timer": {
++      "dependency": "transitive",
++      "description": {
++        "name": "pausable_timer",
++        "sha256": "6ef1a95441ec3439de6fb63f39a011b67e693198e7dae14e20675c3c00e86074",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.0+3"
++    },
++    "petitparser": {
++      "dependency": "transitive",
++      "description": {
++        "name": "petitparser",
++        "sha256": "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "7.0.2"
++    },
++    "pixel_snap": {
++      "dependency": "transitive",
++      "description": {
++        "name": "pixel_snap",
++        "sha256": "677410ea37b07cd37ecb6d5e6c0d8d7615a7cf3bd92ba406fd1ac57e937d1fb0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.1.5"
++    },
++    "platform": {
++      "dependency": "transitive",
++      "description": {
++        "name": "platform",
++        "sha256": "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.6"
++    },
++    "platform_info": {
++      "dependency": "direct main",
++      "description": {
++        "name": "platform_info",
++        "sha256": "99274ab08fb3b88527b51c998d34a10c46582242c34a869bbfaac84a891ae216",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "5.0.0"
++    },
++    "plist_parser": {
++      "dependency": "direct main",
++      "description": {
++        "name": "plist_parser",
++        "sha256": "bd54826ac383526262e90cfe68779b73c817721de2efd769d070e2ff637af71c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.7"
++    },
++    "plugin_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "plugin_platform_interface",
++        "sha256": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.8"
++    },
++    "pool": {
++      "dependency": "transitive",
++      "description": {
++        "name": "pool",
++        "sha256": "978783255c543aa3586a1b3c21f6e9d720eb315376a915872c61ef8b5c20177d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.5.2"
++    },
++    "posix": {
++      "dependency": "transitive",
++      "description": {
++        "name": "posix",
++        "sha256": "185ef7606574f789b40f289c233efa52e96dead518aed988e040a10737febb07",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.5.0"
++    },
++    "preact_signals": {
++      "dependency": "transitive",
++      "description": {
++        "name": "preact_signals",
++        "sha256": "ad45313c86b2228536a16d3dfc86da8263705d4acb4136c42907378de6910d8c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.9.4"
++    },
++    "pub_semver": {
++      "dependency": "transitive",
++      "description": {
++        "name": "pub_semver",
++        "sha256": "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.0"
++    },
++    "pubspec_parse": {
++      "dependency": "transitive",
++      "description": {
++        "name": "pubspec_parse",
++        "sha256": "0560ba233314abbed0a48a2956f7f022cce7c3e1e73df540277da7544cad4082",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.5.0"
++    },
++    "quiver": {
++      "dependency": "transitive",
++      "description": {
++        "name": "quiver",
++        "sha256": "ea0b925899e64ecdfbf9c7becb60d5b50e706ade44a85b2363be2a22d88117d2",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.2"
++    },
++    "record_use": {
++      "dependency": "transitive",
++      "description": {
++        "name": "record_use",
++        "sha256": "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.6.0"
++    },
++    "riverpod": {
++      "dependency": "transitive",
++      "description": {
++        "name": "riverpod",
++        "sha256": "84351b3472a447f7b89f961f95c73287009d58c59d8cc1267425d995f78e50f1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.4.2"
++    },
++    "rxdart": {
++      "dependency": "direct main",
++      "description": {
++        "name": "rxdart",
++        "sha256": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.28.0"
++    },
++    "scaled_app": {
++      "dependency": "direct main",
++      "description": {
++        "name": "scaled_app",
++        "sha256": "e56145496f51d1f14cb48d8dfd71795ed37a2adabd5228dd21dad20be1914e69",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.1"
++    },
++    "screen_retriever": {
++      "dependency": "direct main",
++      "description": {
++        "name": "screen_retriever",
++        "sha256": "570dbc8e4f70bac451e0efc9c9bb19fa2d6799a11e6ef04f946d7886d2e23d0c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "screen_retriever_linux": {
++      "dependency": "transitive",
++      "description": {
++        "name": "screen_retriever_linux",
++        "sha256": "f7f8120c92ef0784e58491ab664d01efda79a922b025ff286e29aa123ea3dd18",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "screen_retriever_macos": {
++      "dependency": "transitive",
++      "description": {
++        "name": "screen_retriever_macos",
++        "sha256": "71f956e65c97315dd661d71f828708bd97b6d358e776f1a30d5aa7d22d78a149",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "screen_retriever_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "screen_retriever_platform_interface",
++        "sha256": "ee197f4581ff0d5608587819af40490748e1e39e648d7680ecf95c05197240c0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "screen_retriever_windows": {
++      "dependency": "transitive",
++      "description": {
++        "name": "screen_retriever_windows",
++        "sha256": "449ee257f03ca98a57288ee526a301a430a344a161f9202b4fcc38576716fe13",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.2.0"
++    },
++    "sentry": {
++      "dependency": "transitive",
++      "description": {
++        "name": "sentry",
++        "sha256": "f04095a25ff02b202a914174c73ec309570aa93d61098cb4a0a9e715b4aaa465",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "9.20.0"
++    },
++    "sentry_flutter": {
++      "dependency": "direct main",
++      "description": {
++        "name": "sentry_flutter",
++        "sha256": "4f0a914d8c37e5015d7b86dd42b92dd265948fd31875b43e62ddfc2e7bea0e41",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "9.20.0"
++    },
++    "shelf": {
++      "dependency": "transitive",
++      "description": {
++        "name": "shelf",
++        "sha256": "e7dd780a7ffb623c57850b33f43309312fc863fb6aa3d276a754bb299839ef12",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.4.2"
++    },
++    "shelf_packages_handler": {
++      "dependency": "transitive",
++      "description": {
++        "name": "shelf_packages_handler",
++        "sha256": "89f967eca29607c933ba9571d838be31d67f53f6e4ee15147d5dc2934fee1b1e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.2"
++    },
++    "shelf_static": {
++      "dependency": "transitive",
++      "description": {
++        "name": "shelf_static",
++        "sha256": "c87c3875f91262785dade62d135760c2c69cb217ac759485334c5857ad89f6e3",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.3"
++    },
++    "shelf_web_socket": {
++      "dependency": "transitive",
++      "description": {
++        "name": "shelf_web_socket",
++        "sha256": "3632775c8e90d6c9712f883e633716432a27758216dfb61bd86a8321c0580925",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.0"
++    },
++    "signals_core": {
++      "dependency": "transitive",
++      "description": {
++        "name": "signals_core",
++        "sha256": "ea427bd53619e69e6f6cf244177e3b72870e433065c807600fb496fd80611c9f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.2.1"
++    },
++    "signals_flutter": {
++      "dependency": "direct main",
++      "description": {
++        "name": "signals_flutter",
++        "sha256": "7c83418f47e3538685217e583f0fbd17a29716fa1a9ce2247e2455786e8ea81a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.3.0"
++    },
++    "sky_engine": {
++      "dependency": "transitive",
++      "description": "flutter",
++      "source": "sdk",
++      "version": "0.0.0"
++    },
++    "source_gen": {
++      "dependency": "transitive",
++      "description": {
++        "name": "source_gen",
++        "sha256": "ec37cc0e6694374cbef59ed79685572c870a54ede6fa30a3e420feb3adffea02",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.2.3"
++    },
++    "source_helper": {
++      "dependency": "transitive",
++      "description": {
++        "name": "source_helper",
++        "sha256": "4227d54ceefd0bb8ca4c8fcb96e1719dc53f1ee1b6e2ca9d7a6069da160e4eae",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.3.12"
++    },
++    "source_map_stack_trace": {
++      "dependency": "transitive",
++      "description": {
++        "name": "source_map_stack_trace",
++        "sha256": "c0713a43e323c3302c2abe2a1cc89aa057a387101ebd280371d6a6c9fa68516b",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.2"
++    },
++    "source_maps": {
++      "dependency": "transitive",
++      "description": {
++        "name": "source_maps",
++        "sha256": "190222579a448b03896e0ca6eca5998fa810fda630c1d65e2f78b3f638f54812",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.10.13"
++    },
++    "source_span": {
++      "dependency": "transitive",
++      "description": {
++        "name": "source_span",
++        "sha256": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.10.2"
++    },
++    "stack_trace": {
++      "dependency": "transitive",
++      "description": {
++        "name": "stack_trace",
++        "sha256": "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.12.1"
++    },
++    "state_notifier": {
++      "dependency": "transitive",
++      "description": {
++        "name": "state_notifier",
++        "sha256": "b8677376aa54f2d7c58280d5a007f9e8774f1968d1fb1c096adcb4792fba29bb",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.0"
++    },
++    "stream_channel": {
++      "dependency": "transitive",
++      "description": {
++        "name": "stream_channel",
++        "sha256": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.4"
++    },
++    "stream_transform": {
++      "dependency": "transitive",
++      "description": {
++        "name": "stream_transform",
++        "sha256": "ad47125e588cfd37a9a7f86c7d6356dde8dfe89d071d293f80ca9e9273a33871",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.1"
++    },
++    "string_scanner": {
++      "dependency": "transitive",
++      "description": {
++        "name": "string_scanner",
++        "sha256": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.4.1"
++    },
++    "stringr": {
++      "dependency": "direct main",
++      "description": {
++        "name": "stringr",
++        "sha256": "31bc22634dc3a1399e66c668787939726965ecbc9c390ee876b99e2e11a9c4d3",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.2"
++    },
++    "styled_text": {
++      "dependency": "direct main",
++      "description": {
++        "name": "styled_text",
++        "sha256": "fd624172cf629751b4f171dd0ecf9acf02a06df3f8a81bb56c0caa4f1df706c3",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "8.1.0"
++    },
++    "super_clipboard": {
++      "dependency": "direct main",
++      "description": {
++        "name": "super_clipboard",
++        "sha256": "e73f3bb7e66cc9260efa1dc507f979138e7e106c3521e2dda2d0311f6d728a16",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.9.1"
++    },
++    "super_drag_and_drop": {
++      "dependency": "direct main",
++      "description": {
++        "name": "super_drag_and_drop",
++        "sha256": "8946913a021cb617c35e36cfe57e8b817335643d7ee9bbc83d6e11760136bd1c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.9.1"
++    },
++    "super_native_extensions": {
++      "dependency": "transitive",
++      "description": {
++        "name": "super_native_extensions",
++        "sha256": "b9611dcb68f1047d6f3ef11af25e4e68a21b1a705bbcc3eb8cb4e9f5c3148569",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.9.1"
++    },
++    "term_glyph": {
++      "dependency": "transitive",
++      "description": {
++        "name": "term_glyph",
++        "sha256": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.2"
++    },
++    "test": {
++      "dependency": "transitive",
++      "description": {
++        "name": "test",
++        "sha256": "ca578dc12bb8b2f40b67b7d3bd2fac4f31c01a6ff7130a14e2597b919934507f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.31.1"
++    },
++    "test_api": {
++      "dependency": "transitive",
++      "description": {
++        "name": "test_api",
++        "sha256": "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.7.12"
++    },
++    "test_core": {
++      "dependency": "transitive",
++      "description": {
++        "name": "test_core",
++        "sha256": "d2e98ec12998368dc59ddd47ab709f2cd55acd6b66dc7db764455a44082f4bc5",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.6.18"
++    },
++    "text_search": {
++      "dependency": "direct main",
++      "description": {
++        "name": "text_search",
++        "sha256": "09838e68bdf2747b436523cee19471a0603e6387265fa5885bb4f2d7e7add934",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.2"
++    },
++    "toastification": {
++      "dependency": "direct main",
++      "description": {
++        "name": "toastification",
++        "sha256": "66c96678e3dece8ba24de3ea31634bd65a80aaecb8105f9bafe946e5f0d7590a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.0"
++    },
++    "tuple": {
++      "dependency": "transitive",
++      "description": {
++        "name": "tuple",
++        "sha256": "a97ce2013f240b2f3807bcbaf218765b6f301c3eff91092bcfa23a039e7dd151",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.2"
++    },
++    "type_plus": {
++      "dependency": "transitive",
++      "description": {
++        "name": "type_plus",
++        "sha256": "d5d1019471f0d38b91603adb9b5fd4ce7ab903c879d2fbf1a3f80a630a03fcc9",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.1"
++    },
++    "typed_data": {
++      "dependency": "transitive",
++      "description": {
++        "name": "typed_data",
++        "sha256": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.4.0"
++    },
++    "universal_platform": {
++      "dependency": "transitive",
++      "description": {
++        "name": "universal_platform",
++        "sha256": "64e16458a0ea9b99260ceb5467a214c1f298d647c659af1bff6d3bf82536b1ec",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.0"
++    },
++    "url_launcher": {
++      "dependency": "direct main",
++      "description": {
++        "name": "url_launcher",
++        "sha256": "f6a7e5c4835bb4e3026a04793a4199ca2d14c739ec378fdfe23fc8075d0439f8",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.3.2"
++    },
++    "url_launcher_android": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_android",
++        "sha256": "3bb000251e55d4a209aa0e2e563309dc9bb2befea2295fd0cec1f51760aac572",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.3.29"
++    },
++    "url_launcher_ios": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_ios",
++        "sha256": "580fe5dfb51671ae38191d316e027f6b76272b026370708c2d898799750a02b0",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.4.1"
++    },
++    "url_launcher_linux": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_linux",
++        "sha256": "d5e14138b3bc193a0f63c10a53c94b91d399df0512b1f29b94a043db7482384a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.2"
++    },
++    "url_launcher_macos": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_macos",
++        "sha256": "368adf46f71ad3c21b8f06614adb38346f193f3a59ba8fe9a2fd74133070ba18",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.2.5"
++    },
++    "url_launcher_platform_interface": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_platform_interface",
++        "sha256": "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.3.2"
++    },
++    "url_launcher_web": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_web",
++        "sha256": "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.4.3"
++    },
++    "url_launcher_windows": {
++      "dependency": "transitive",
++      "description": {
++        "name": "url_launcher_windows",
++        "sha256": "712c70ab1b99744ff066053cbe3e80c73332b38d46e5e945c98689b2e66fc15f",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.5"
++    },
++    "uuid": {
++      "dependency": "direct main",
++      "description": {
++        "name": "uuid",
++        "sha256": "1fef9e8e11e2991bb773070d4656b7bd5d850967a2456cfc83cf47925ba79489",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "4.5.3"
++    },
++    "vector_graphics": {
++      "dependency": "transitive",
++      "description": {
++        "name": "vector_graphics",
++        "sha256": "2306c03da2ba81724afeb589c351ebbc0aa7d86005925be8f8735856dbe5e42d",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.2"
++    },
++    "vector_graphics_codec": {
++      "dependency": "transitive",
++      "description": {
++        "name": "vector_graphics_codec",
++        "sha256": "99fd9fbd34d9f9a32efd7b6a6aae14125d8237b10403b422a6a6dfeac2806146",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.13"
++    },
++    "vector_graphics_compiler": {
++      "dependency": "transitive",
++      "description": {
++        "name": "vector_graphics_compiler",
++        "sha256": "b9b3f391857781aa96acacef96066f2f49b4cd03cf9fce3ca4d8da2ef5ea129e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.3"
++    },
++    "vector_math": {
++      "dependency": "transitive",
++      "description": {
++        "name": "vector_math",
++        "sha256": "f36f9f3be64c6198714492bb455c11056e33e2f85d9a0b676a48301e44fdcf47",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.4.2"
++    },
++    "vm_service": {
++      "dependency": "transitive",
++      "description": {
++        "name": "vm_service",
++        "sha256": "0016aef94fc66495ac78af5859181e3f3bf2026bd8eecc72b9565601e19ab360",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "15.2.0"
++    },
++    "vs_scrollbar": {
++      "dependency": "direct main",
++      "description": {
++        "name": "vs_scrollbar",
++        "sha256": "6a2df5e2597064e8dbb8fc3679065d8e748d711fa979f045328c98b7100b1665",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.0"
++    },
++    "watcher": {
++      "dependency": "transitive",
++      "description": {
++        "name": "watcher",
++        "sha256": "1398c9f081a753f9226febe8900fce8f7d0a67163334e1c94a2438339d79d635",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.1"
++    },
++    "web": {
++      "dependency": "transitive",
++      "description": {
++        "name": "web",
++        "sha256": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.1"
++    },
++    "web_socket": {
++      "dependency": "transitive",
++      "description": {
++        "name": "web_socket",
++        "sha256": "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.0.1"
++    },
++    "web_socket_channel": {
++      "dependency": "transitive",
++      "description": {
++        "name": "web_socket_channel",
++        "sha256": "d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.0.3"
++    },
++    "webkit_inspection_protocol": {
++      "dependency": "transitive",
++      "description": {
++        "name": "webkit_inspection_protocol",
++        "sha256": "87d3f2333bb240704cd3f1c6b5b7acd8a10e7f0bc28c28dcf14e782014f4a572",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.2.1"
++    },
++    "win32": {
++      "dependency": "direct main",
++      "description": {
++        "name": "win32",
++        "sha256": "d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "5.15.0"
++    },
++    "win32_registry": {
++      "dependency": "direct main",
++      "description": {
++        "name": "win32_registry",
++        "sha256": "6f1b564492d0147b330dd794fee8f512cec4977957f310f9951b5f9d83618dae",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.1.0"
++    },
++    "window_manager": {
++      "dependency": "direct main",
++      "description": {
++        "name": "window_manager",
++        "sha256": "7eb6d6c4164ec08e1bf978d6e733f3cebe792e2a23fb07cbca25c2872bfdbdcd",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "0.5.1"
++    },
++    "window_size": {
++      "dependency": "direct main",
++      "description": {
++        "path": "plugins/window_size",
++        "ref": "5c51870ced62a00e809ba4b81a846a052d241c9f",
++        "resolved-ref": "5c51870ced62a00e809ba4b81a846a052d241c9f",
++        "url": "https://github.com/google/flutter-desktop-embedding.git"
++      },
++      "source": "git",
++      "version": "0.1.0"
++    },
++    "xdg_directories": {
++      "dependency": "transitive",
++      "description": {
++        "name": "xdg_directories",
++        "sha256": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.0"
++    },
++    "xml": {
++      "dependency": "direct main",
++      "description": {
++        "name": "xml",
++        "sha256": "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "6.6.1"
++    },
++    "xmlstream": {
++      "dependency": "transitive",
++      "description": {
++        "name": "xmlstream",
++        "sha256": "cfc14e3f256997897df9481ae630d94c2d85ada5187ebeb868bb1aabc2c977b4",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.1.1"
++    },
++    "yaml": {
++      "dependency": "transitive",
++      "description": {
++        "name": "yaml",
++        "sha256": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "3.1.3"
++    },
++    "yaml_edit": {
++      "dependency": "transitive",
++      "description": {
++        "name": "yaml_edit",
++        "sha256": "07c9e63ba42519745182b88ca12264a7ba2484d8239958778dfe4d44fe760488",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.2.4"
++    }
++  },
++  "sdks": {
++    "dart": ">=3.13.1 <4.0.0",
++    "flutter": "3.47.1"
++  }
++}
