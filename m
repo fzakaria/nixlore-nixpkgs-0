@@ -1,43 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cuda-pathfinder: 1.8.4 -> 1.8.5
-Date: Sun, 01 Nov 2026 16:06:46 +0000
-Message-ID: <581817.patch.3a21c169849d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cuda-pathfinder: add cuda to meta.teams
+Date: Sun, 01 Nov 2026 16:06:47 +0000
+Message-ID: <581817.patch.93fbc8ba11d2@nixpkgs.nixlore.dev>
 In-Reply-To: <581817@nixpkgs.nixlore.dev>
 References: <581817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581817/commits/3a21c169849dfe64f2b8ed86e6580c3b22d42559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581817/commits/93fbc8ba11d2b210513178cace4be541c038e0a5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/cuda-python/compare/cuda-pathfinder-v1.8.4...cuda-pathfinder-v1.8.5
-
-Changelog: https://nvidia.github.io/cuda-python/cuda-pathfinder/1.8.5/release/1.8.5-notes.html
 ---
- pkgs/development/python-modules/cuda-pathfinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cuda-pathfinder/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/cuda-pathfinder/default.nix b/pkgs/development/python-modules/cuda-pathfinder/default.nix
-index 7980f2909b20..83dd01980ac8 100644
+index 83dd01980ac8..0d8a909148cd 100644
 --- a/pkgs/development/python-modules/cuda-pathfinder/default.nix
 +++ b/pkgs/development/python-modules/cuda-pathfinder/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cuda-pathfinder";
--  version = "1.8.4";
-+  version = "1.8.5";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-       sed -i 's/^ref-names: .*$/ref-names: tag: cuda-pathfinder-v${finalAttrs.version}/' "$out/.git_archival.txt"
-       grep -qx 'ref-names: tag: cuda-pathfinder-v${finalAttrs.version}' "$out/.git_archival.txt"
-     '';
--    hash = "sha256-gfnensDuY7PnwGlzKx6wiCW1Pe0UZVMM40XmooQfa2o=";
-+    hash = "sha256-WyFS2sxi1xgAU5SeokrPmJtgC1MzCIC4IAwMFOBAT2s=";
+@@ -60,6 +60,7 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://nvidia.github.io/cuda-python/cuda-pathfinder/${finalAttrs.version}/release/${finalAttrs.version}-notes.html";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
++    teams = [ lib.teams.cuda ];
+     platforms = lib.platforms.linux;
    };
- 
-   sourceRoot = "${finalAttrs.src.name}/cuda_pathfinder";
+ })
