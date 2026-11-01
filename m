@@ -1,34 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-tera: 0.1.0 -> 0.1.2
-Date: Sun, 01 Nov 2026 18:56:49 +0000
-Message-ID: <581883.patch.1c28e274b5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <581883@nixpkgs.nixlore.dev>
-References: <581883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kismet: 2025-09-R1 -> 2026-10-R1
+Date: Sun, 01 Nov 2026 18:57:21 +0000
+Message-ID: <581877.c6562411478@nixpkgs.nixlore.dev>
+In-Reply-To: <581877@nixpkgs.nixlore.dev>
+References: <581877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581883/commits/1c28e274b5fc5081f851b4c343d836ca9128bdf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581877#issuecomment-6562411478
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 13eed4ef6a4e..aab0dc9be35a 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -3134,9 +3134,9 @@
-   };
- 
-   tera = {
--    version = "0.1.0";
-+    version = "0.1.2";
-     url = "github:uncenter/tree-sitter-tera";
--    hash = "sha256-1Gb947YJnEFrCVKAuz06kwJdKD9PMab/alFJtyYjBso=";
-+    hash = "sha256-zjD92no4d2aGb4HDR0sbnvV/igwsUbO19QnSnT0QtTg=";
-     meta = {
-       license = lib.licenses.mit;
-     };
+@ofborg build kismet.tests
