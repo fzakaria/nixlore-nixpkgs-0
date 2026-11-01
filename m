@@ -1,44 +1,22 @@
-From: "erdosxx" <erdosxx@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.14-posthog-7.71.0.drv
-Date: Sun, 01 Nov 2026 09:17:41 +0000
-Message-ID: <581042.c6556009442@nixpkgs.nixlore.dev>
-In-Reply-To: <581042@nixpkgs.nixlore.dev>
-References: <581042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] qt6Packages: Cross fixes
+Date: Sun, 01 Nov 2026 09:35:24 +0000
+Message-ID: <581017.c6556175306@nixpkgs.nixlore.dev>
+In-Reply-To: <581017@nixpkgs.nixlore.dev>
+References: <581017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581042#issuecomment-6556009442
-X-GitHub-Login: erdosxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581017#issuecomment-6556175306
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## The cause of error
-open-webui 0.12.3 still expects the legacy mcp 1.x function name (streamablehttp_client). That is why
-posthog which still depends to mcp 1.x gives the error message.
-In mcp 2.x (Nixpkgs currently uses mcp 2.3.0), the function was renamed from streamablehttp_client to
- streamable_http_client.
+> Without your PR when I apply the same kind of fix like pyqt5 has
 
-Interim solution for this is using overlay as following.
-```nix
-  python314 = prev.python314.override {
-    packageOverrides = pfinal: pprev: {
-      posthog = pprev.posthog.overridePythonAttrs (old: {
-        meta =
-          old.meta
-          // {
-            broken = false;
-          };
-        doCheck = false;
-      });
+My PR is in lower priority then fixing cross compilation, let's postpone these pyqt6 changes and merge the others. I've seen the changes here already suggested too many times already:
 
-      mcp = pprev.mcp.overridePythonAttrs (old: {
-        postPatch =
-          (old.postPatch or "")
-          + ''
-            echo "streamablehttp_client = streamable_http_client" >> src/mcp/client/streamable_http.py
-          '';
-        doCheck = false;
-      });
-    };
-  };
-```
+- https://github.com/NixOS/nixpkgs/pull/561181
+- https://github.com/NixOS/nixpkgs/pull/550761
+
+So undraft the PR?
