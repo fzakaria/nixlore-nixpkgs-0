@@ -1,51 +1,75 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avd-fw: 0.1 -> 0.2
-Date: Sun, 01 Nov 2026 02:35:22 +0000
-Message-ID: <581622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avd-fw: 0.1 -> 0.2
+Date: Sun, 01 Nov 2026 02:35:23 +0000
+Message-ID: <581622.patch.164f05465736@nixpkgs.nixlore.dev>
+In-Reply-To: <581622@nixpkgs.nixlore.dev>
+References: <581622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581622/commits/164f05465736f9216bdc7010c84d4f369b2971aa
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now uses git to get version info, so need to patch that. They also now allow specification of the codecs included in the firmware blob through a meson option.
+Upstream now uses git to get version info, so need to patch that.
 
-I am not a lawyer, but from what I can see, while ffmpeg is able to enable some of these patented codecs, there may be a difference here because we are providing binaries for hardware blocks, not just software decoders. Be conservative and only enable the free codecs by default.
+There's now also a meson option which allows specifying the codecs that
+should be supported.
 
-## Things done
+This ends up as bitflags in the firmware, is read by the kernel driver
+and exposed from there.
+That functionality requires at least the asahi-7.2.15-1 kernel.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I am not a lawyer, but from what I can see, while ffmpeg is able to
+enable some of these patented codecs, there may be a difference here
+because we are providing binaries for hardware blocks, not just software
+decoders. Be conservative and only enable the free codecs by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581622
-base-commit: 76f7e4e0060cf20ac81da55217cf9b2a02f8dc18
+ pkgs/by-name/av/avd-fw/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/av/avd-fw/package.nix b/pkgs/by-name/av/avd-fw/package.nix
+index 98bcc545c6ec..06cd45997aae 100644
+--- a/pkgs/by-name/av/avd-fw/package.nix
++++ b/pkgs/by-name/av/avd-fw/package.nix
+@@ -5,11 +5,12 @@
+   pkgsCross,
+   meson,
+   ninja,
++  codecs ? [ "all_free" ],
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "avd-fw";
+-  version = "0.1";
++  version = "0.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -18,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "AsahiLinux";
+     repo = "avd-fw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cq/gOgmbCg5IX0GSiS7Z5lBhpursB1Num8LSANw5fpI=";
++    hash = "sha256-ib8vn/PbBNv3BWPuWmRZ+dXEcPuJ21Wl+cynf0WPySc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,10 +28,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     meson
+   ];
+ 
++  postPatch = ''
++    meson rewrite kwargs set project / version '${finalAttrs.version}'
++  '';
++
++  mesonBuildType = "release";
+   mesonFlags = [
+     "--cross-file=arm-none-eabi-gcc.ini"
+-    "--buildtype"
+-    "release"
++    (lib.mesonOption "video-codecs" (lib.concatStringsSep "," codecs))
+   ];
+ 
+   meta = {
