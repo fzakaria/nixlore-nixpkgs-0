@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] thrift: 0.24.0 -> 0.25.0
-Date: Sun, 01 Nov 2026 14:21:40 +0000
-Message-ID: <581778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thrift: 0.24.0 -> 0.25.0
+Date: Sun, 01 Nov 2026 14:21:41 +0000
+Message-ID: <581778.patch.379de9b2a34b@nixpkgs.nixlore.dev>
+In-Reply-To: <581778@nixpkgs.nixlore.dev>
+References: <581778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581778/commits/379de9b2a34b01b04c2ea8370b20ce1ce57f9fff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #572901.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0a6d667715f430e9551ce40bec2b9e146c8e03fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581778
-base-commit: fcfe55f739dc4ddc77bb300d5580f02112211331
+ pkgs/by-name/th/thrift/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
+index a2c19935a86c..52de46be885a 100644
+--- a/pkgs/by-name/th/thrift/package.nix
++++ b/pkgs/by-name/th/thrift/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "thrift";
+-  version = "0.24.0";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "thrift";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+o/2exHsunjQBGjXrNQ1pQ5TKV53++qCxIMeVyOh5QY=";
++    hash = "sha256-ZXGxpjqQq+qlxEDM4tWOF1hHGZsy3s/K0c2bIxMky10=";
+   };
+ 
+   postPatch =
