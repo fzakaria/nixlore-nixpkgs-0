@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kismet: 2025-09-R1 -> 2026-10-R1
-Date: Sun, 01 Nov 2026 18:39:50 +0000
-Message-ID: <581877.patch.616532c90c52@nixpkgs.nixlore.dev>
-In-Reply-To: <581877@nixpkgs.nixlore.dev>
-References: <581877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-api-core: 2.29.0 -> 2.43.2
+Date: Sun, 01 Nov 2026 18:41:04 +0000
+Message-ID: <581875.r5729674147@nixpkgs.nixlore.dev>
+In-Reply-To: <581875@nixpkgs.nixlore.dev>
+References: <581875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581877/commits/616532c90c52498dbf75a5211ad441eed0e8ddc3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581875#pullrequestreview-5729674147
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed8a7e0df93f75a687845f19afb5be0c9e562ae7)
----
- pkgs/by-name/ki/kismet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
-index 4f992ffb2e60..d2c6e895a263 100644
---- a/pkgs/by-name/ki/kismet/package.nix
-+++ b/pkgs/by-name/ki/kismet/package.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kismet";
--  version = "2025-09-R1";
-+  version = "2026-10-R1";
- 
-   src = fetchFromGitHub {
-     owner = "kismetwireless";
-     repo = "kismet";
-     tag = "kismet-${finalAttrs.version}";
--    hash = "sha256-bwgeBIa5P1he0azWBu1YTXS9EGlHdJK8hS6A5Rj9XU4=";
-+    hash = "sha256-thYxqddJuRUDRLx5lhuDEHOQIqYNuj/OHo/KJETXqnc=";
-   };
- 
-   postPatch = ''
+The PR's base branch is set to `master`, but this PR causes 1215 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
