@@ -1,49 +1,44 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] {super,prusa}-slicer: split package definitions
-Date: Sun, 01 Nov 2026 21:06:36 +0000
-Message-ID: <581801.c6563884574@nixpkgs.nixlore.dev>
-In-Reply-To: <581801@nixpkgs.nixlore.dev>
-References: <581801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trimmomatic: 0.40 -> 0.41
+Date: Sun, 01 Nov 2026 21:13:10 +0000
+Message-ID: <581815.c6563964013@nixpkgs.nixlore.dev>
+In-Reply-To: <581815@nixpkgs.nixlore.dev>
+References: <581815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581801#issuecomment-6563884574
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581815#issuecomment-6563964013
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · d357a2b54f0b6dc4aeb4e993190a52cf151b6f24 → 294a9509a85bfb978203753228de61bd03345935
+## :x: `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base d357a2b54f0b6dc4aeb4e993190a52cf151b6f24 --head 294a9509a85bfb978203753228de61bd03345935 -s aarch64-linux -s x86_64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-### `aarch64-linux`
+Command: `nixpkgs-review pr 581815`
+Commit: [`831043d59b768fb709d38817dcf170415396909e`](https://github.com/NixOS/nixpkgs/commit/831043d59b768fb709d38817dcf170415396909e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/831043d59b768fb709d38817dcf170415396909e..pull/581815/head))
+Merge: [`c916ce26a4738c3ea72289655a2801b77ae70b01`](https://github.com/NixOS/nixpkgs/commit/c916ce26a4738c3ea72289655a2801b77ae70b01)
 
-✅ → ✅ · 4 packages (3 unique)
-- `prusa-slicer`
-- `super-slicer-beta`
-- `super-slicer` = `super-slicer-latest`
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/41350296330/attempts/1
 
-➖ → ✅ · 2 packages
-- `nanosvg-fltk`
-- `wxwidgets-prusa3d`
-
+---
 ### `x86_64-linux`
 
-✅ → ✅ · 4 packages (3 unique)
-- `prusa-slicer`
-- `super-slicer-beta`
-- `super-slicer` = `super-slicer-latest`
+  :x: 1 package failed to build:
 
-➖ → ✅ · 2 packages
-- `nanosvg-fltk`
-- `wxwidgets-prusa3d`
+- trimmomatic
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- trimmomatic
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- trimmomatic
