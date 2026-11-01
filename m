@@ -1,15 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDictsChromium.de-de: 145.0.7632.45 -> 156.0.8078.79
-Date: Sun, 01 Nov 2026 15:08:43 +0000
-Message-ID: <581742.closed.1793545723@nixpkgs.nixlore.dev>
-In-Reply-To: <581742@nixpkgs.nixlore.dev>
-References: <581742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.11.2 -> 1.12.0
+Date: Sun, 01 Nov 2026 17:21:11 +0000
+Message-ID: <581734.c6561293466@nixpkgs.nixlore.dev>
+In-Reply-To: <581734@nixpkgs.nixlore.dev>
+References: <581734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581742
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581734#issuecomment-6561293466
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+These changes are not anywhere as breaking as the Nebula 1.11.x changes that changed ICMP behavior and necessitated changing tests, so this is good to merge. It looks like it's only "breaking" in terms of config strictness. Should be good to merge.
