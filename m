@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arntanguy" <arntanguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bombsquad: 1.8.6 -> 1.8.10
-Date: Thu, 10 Dec 2026 04:54:14 +0000
-Message-ID: <600162.patch.1d2ae1281088@nixpkgs.nixlore.dev>
-In-Reply-To: <600162@nixpkgs.nixlore.dev>
-References: <600162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dartsim: build with c++17
+Date: Sun, 01 Nov 2026 21:29:33 +0000
+Message-ID: <581945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600162/commits/1d2ae12810881f907c90af66fcd7006d7c8135db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581945
+X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bombsquad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes
+```
+dartsim> /build/source/dart/optimizer/Function.cpp: In lambda function:
+dartsim> /build/source/dart/optimizer/Function.cpp:132:19: error: implicit capture of 'this' via '[=]' is deprecated in C++20 [-Werror=deprecated]
+dartsim>   132 |   mCostFunction = [=](const Eigen::VectorXd&) {
+dartsim>       |                   ^
+dartsim> /build/source/dart/optimizer/Function.cpp:132:19: note: add explicit 'this' or '*this' capture
+```
+`stdenv` now builds with `c++20` by default, which is not supported by dartsim.
 
-diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-index 096f56b6f1b8..95d567bf65c3 100644
---- a/pkgs/by-name/bo/bombsquad/package.nix
-+++ b/pkgs/by-name/bo/bombsquad/package.nix
-@@ -27,7 +27,7 @@ let
-     {
-       x86_64-linux = {
-         name = "BombSquad_Linux_x86_64";
--        hash = "sha256-7Y29LfPD5xbnmtCscfo7i03QgAnSPGI9WSR1pwBb8kg=";
-+        hash = "sha256-djIwSkib3jU+w3yO4vRkQ+J0gcjEnRmDc9Z0B8aPFkU=";
-       };
-       aarch64-linux = {
-         name = "BombSquad_Linux_Arm64";
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Note: This version trails behind the latest version by one since the latest
-   # version sometimes gets replaced for minor updates. The builds in /old/ are
-   # stable.
--  version = "1.8.6";
-+  version = "1.8.10";
- 
-   src = fetchurl {
-     url = "https://files.ballistica.net/bombsquad/builds/old/${archive.name}_${finalAttrs.version}.tar.gz";
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581945
+base-commit: ed398e88c57ab179a9e9854e8a9fb4477e284168
