@@ -1,50 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openroad: 26Q2 -> 26Q3
-Date: Sun, 01 Nov 2026 11:44:48 +0000
-Message-ID: <551828.c6557483287@nixpkgs.nixlore.dev>
-In-Reply-To: <551828@nixpkgs.nixlore.dev>
-References: <551828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 3x-ui: init at 3.6.0
+Date: Sun, 01 Nov 2026 20:22:00 +0000
+Message-ID: <551655.rc4437194097@nixpkgs.nixlore.dev>
+In-Reply-To: <551655.rc3889386294@nixpkgs.nixlore.dev>
+References: <551655@nixpkgs.nixlore.dev> <551655.rc3889386294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551828#issuecomment-6557483287
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551655#discussion_r4437194097
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/_3/_3x-ui/package.nix b/pkgs/by-name/_3/_3x-ui/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +}:
+> +let
+> +  version = "3.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "MHSanaei";
+> +    repo = "3x-ui";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551828`
-Commit: `770d66252b987c5bfaef69951ef77c76e02e8fbc`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.libparse-python
-- python313Packages.libparse-python
-- klayout
-- openroad
-- librelane
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.libparse-python
-- python313Packages.libparse-python
-- klayout
-- openroad
-- librelane
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- klayout
-- openroad
+Ping
