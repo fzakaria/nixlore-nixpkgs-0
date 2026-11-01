@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 2.65.0 -> 2.66.0
-Date: Sat, 31 Oct 2026 19:17:22 +0000
-Message-ID: <580114.merged.1793474242@nixpkgs.nixlore.dev>
-In-Reply-To: <580114@nixpkgs.nixlore.dev>
-References: <580114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 15.0 -> 15.1
+Date: Sun, 01 Nov 2026 16:15:01 +0000
+Message-ID: <580115.c6560518827@nixpkgs.nixlore.dev>
+In-Reply-To: <580115@nixpkgs.nixlore.dev>
+References: <580115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580114
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580115#issuecomment-6560518827
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82b4f37580dfea2872d0d49a43b279a73e9df278.
+@NixOS/nixpkgs-merge-bot merge
