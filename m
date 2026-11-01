@@ -1,53 +1,122 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] linux: fix unknown type name `__u128` on aarch64
-Date: Sun, 01 Nov 2026 23:08:46 +0000
-Message-ID: <581990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: fix unknown type name `__u128` on aarch64
+Date: Sun, 01 Nov 2026 23:08:47 +0000
+Message-ID: <581990.patch.cba4a701ff62@nixpkgs.nixlore.dev>
+In-Reply-To: <581990@nixpkgs.nixlore.dev>
+References: <581990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581990/commits/cba4a701ff62b2709557912cd51c420c9f7f09b6
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux 7.3 started using `__u128` in its arm64 `sigcontext.h` UAPI header (https://github.com/torvalds/linux/commit/d4bf9e08d412289ae7c9072378bed238c0274c55), which is pulled in by glibc's `signal.h`.
+Linux 7.3 started using `__u128` in its arm64 `sigcontext.h` UAPI
+header [1], which is pulled in by glibc's `signal.h`.
 
-`tools/` in the kernel source vendors its own `include/linux/types.h`, but that defines `__u128` only since Linux 7.3, causing kernel builds for Linux <7.3, e.g. 6.18, to fail.
+`tools/` in the kernel source vendors its own `include/linux/types.h`,
+but that defines `__u128` only since Linux 7.3, causing kernel builds
+for Linux <7.3, e.g. 6.18, to fail [2].
 
-Hydra: https://hydra.nixos.org/build/351646338
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux — `linux_{6_1,6_6,6_12,6_18,7_2}`
-  - [x] aarch64-linux — `linux_{6_1,6_6,6_18,7_2}` (forgot about 6.12, but patch applies and should build)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://github.com/torvalds/linux/commit/d4bf9e08d412289ae7c9072378bed238c0274c55
+[2] https://hydra.nixos.org/build/351646338
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581990
-base-commit: 98f569ca50f8c517ec9926f42fca43130ed22f46
+ pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
+ pkgs/top-level/linux-kernels.nix          | 9 +++++++++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 12cf001b6503..d2271a4a1e9f 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -32,4 +32,13 @@
+     name = "c23-compat-libbpf";
+     patch = ./C23-compat-6.1.patch;
+   };
++
++  tools_128bit_types = rec {
++    name = "tools-add-128-bit-integer-types-for-aarch64";
++    patch = fetchpatch {
++      name = name + ".patch";
++      url = "https://github.com/torvalds/linux/commit/10a47fb67340bca274276faf855d7d460afd9a7a.patch";
++      hash = "sha256-w6ZnvodW2kS3bqtZVvVN5qDt1Zc7fJvnywki3MBsER0=";
++    };
++  };
+ }
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index a91b74e41b09..60f9ad96f1ef 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -49,6 +49,7 @@ in
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
+             kernelPatches.libbpf_C23_compat
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -57,6 +58,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -65,6 +67,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -73,6 +76,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -81,6 +85,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -115,6 +120,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+ 
+@@ -126,6 +132,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+         linux_xanmod_stable = xanmodKernels {
+@@ -133,6 +140,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+         linux_xanmod_latest = xanmodKernels {
+@@ -140,6 +148,7 @@ in
+           kernelPatches = [
+             kernelPatches.bridge_stp_helper
+             kernelPatches.request_key_helper
++            kernelPatches.tools_128bit_types
+           ];
+         };
+       }
