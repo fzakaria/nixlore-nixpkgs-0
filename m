@@ -1,52 +1,30 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attic-server: use system sqlite and zstd
-Date: Mon, 02 Nov 2026 20:39:23 +0000
-Message-ID: <582403.patch.ada56e923a53@nixpkgs.nixlore.dev>
-In-Reply-To: <582403@nixpkgs.nixlore.dev>
-References: <582403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: 0.4.3 -> 1.0.0
+Date: Mon, 02 Nov 2026 20:39:54 +0000
+Message-ID: <582398.c6587919225@nixpkgs.nixlore.dev>
+In-Reply-To: <582398@nixpkgs.nixlore.dev>
+References: <582398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582403/commits/ada56e923a538e60e961e4e4a538e5f0b9e968c2
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582398#issuecomment-6587919225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, incl. sqlite and zstd.
-this fixes the build on current staging-next.
+@saschagrunert wants to merge this PR.
 
-https://hydra.nixos.org/build/351600317
----
- pkgs/by-name/at/attic-client/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
-index 38a5ca86c26e..d5bdff845577 100644
---- a/pkgs/by-name/at/attic-client/package.nix
-+++ b/pkgs/by-name/at/attic-client/package.nix
-@@ -5,6 +5,8 @@
-   nixVersions,
-   nixosTests,
-   boost,
-+  sqlite,
-+  zstd,
-   pkg-config,
-   stdenv,
-   installShellFiles,
-@@ -35,7 +37,14 @@ rustPlatform.buildRustPackage {
-     installShellFiles
-   ];
- 
--  buildInputs = lib.optional needNixInclude nix ++ [ boost ];
-+  buildInputs = [
-+    boost
-+  ]
-+  ++ lib.optionals needNixInclude [ nix ]
-+  ++ lib.optionals (lib.elem "attic-server" crates) [
-+    sqlite
-+    zstd
-+  ];
- 
-   cargoBuildFlags = lib.concatMapStrings (c: "-p ${c} ") crates;
-   cargoHash = "sha256-UGgM78QEWJ2QgbQhxEI+yLYXH6T4ey+1oenPTMlJ3GU=";
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
