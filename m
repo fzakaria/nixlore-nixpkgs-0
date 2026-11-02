@@ -1,41 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: 1.2.0 -> 1.6.1
-Date: Mon, 02 Nov 2026 19:57:07 +0000
-Message-ID: <582346.c6587042641@nixpkgs.nixlore.dev>
-In-Reply-To: <582346@nixpkgs.nixlore.dev>
-References: <582346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] t3code: use nixpkgs Chromium for browser previews
+Date: Mon, 02 Nov 2026 20:09:41 +0000
+Message-ID: <582335.r5742661611@nixpkgs.nixlore.dev>
+In-Reply-To: <582335@nixpkgs.nixlore.dev>
+References: <582335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582346#issuecomment-6587042641
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#pullrequestreview-5742661611
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+the packaged-browser approach addresses the missing libraries and ELF interpreter behind #582297.
 
-Command: `nixpkgs-review pr 582346`
-Commit: `dbc559a530571e3c2a992a9fb2afb95f8ebb512a`
+however, please update the apparmor integration for the new exec location. `PreviewBrowserHost.ts` generates a profile matching only `/**/tools/chrome-headless-shell/*/*/chrome-headless-shell`, whereas this change launches the browser from `/nix/store/…/libexec/t3code-browser/chrome-headless-shell`. on Ubuntu hosts enforcing user namespace restrictions, the profile will no longer cover the browser.
 
----
-### `x86_64-linux`
+make the profile cover the packaged executable and handle updating an already installed profile. 
 
-  ✅ 1 package built:
+the separate installedBrowser lookup in `cli/browser.ts` should also use the packaged executable, otherwise setup continues diagnosing stale cached downloads.
 
-- seagoat
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- seagoat
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- seagoat
+please add Closes #582297 to the description as well.
