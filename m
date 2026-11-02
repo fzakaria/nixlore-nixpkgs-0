@@ -1,53 +1,88 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/btrfs-assistant: init module
-Date: Mon, 02 Nov 2026 22:58:42 +0000
-Message-ID: <582450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] btrfs-assistant: 2.3.2 -> 3.0.0
+Date: Mon, 02 Nov 2026 22:58:43 +0000
+Message-ID: <582450.patch.2f665899386d@nixpkgs.nixlore.dev>
+In-Reply-To: <582450@nixpkgs.nixlore.dev>
+References: <582450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582450/commits/2f665899386d5aeebbcac684e8651a85eb2a4ac5
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #582442 (the first commit is that PR and will drop out after a rebase).
-
-Adds `programs.btrfs-assistant`. Btrfs Assistant 3.0.0 talks to a root helper that the system bus starts on demand, so the package has to be registered in `services.dbus.packages` and `systemd.packages`, and polkit has to be enabled. The module does all of this with one option.
-
-Tested with `nixos-rebuild test`: the GUI starts, Unlock asks for authorization, and the helper is activated over D-Bus.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582450
-base-commit: 921b9e93f0f9bfd334a424b9808334fbbb5edc75
+ pkgs/by-name/bt/btrfs-assistant/package.nix | 28 ++++++++++++---------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btrfs-assistant/package.nix b/pkgs/by-name/bt/btrfs-assistant/package.nix
+index 82306e4dff3a..137f2d6adcfc 100644
+--- a/pkgs/by-name/bt/btrfs-assistant/package.nix
++++ b/pkgs/by-name/bt/btrfs-assistant/package.nix
+@@ -5,6 +5,7 @@
+   btrfs-progs,
+   cmake,
+   coreutils,
++  diffutils,
+   git,
+   pkg-config,
+   qt6,
+@@ -16,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "btrfs-assistant";
+-  version = "2.3.2";
++  version = "3.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "btrfs-assistant";
+     repo = "btrfs-assistant";
+     rev = finalAttrs.version;
+-    hash = "sha256-dug56EbUp2Bn84MFSDN3+EWPm+e9CZm//BFNqLA65xE=";
++    hash = "sha256-FYSpsDLXmf2NBR97+M59ECmE3ClTlQCWm+mmxY8r/mw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,20 +45,23 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals enableSnapper [ snapper ];
+ 
+   postPatch = ''
+-    substituteInPlace src/org.btrfs-assistant.pkexec.policy \
+-      --replace-fail '/usr/bin' "$out/bin"
+-
+     substituteInPlace src/main.cpp \
+       --replace-fail '/usr/share/btrfs-assistant/translations' "$out/share/btrfs-assistant/translations"
+ 
+-    substituteInPlace src/btrfs-assistant \
+-      --replace-fail 'btrfs-assistant-bin' "$out/bin/btrfs-assistant-bin"
+-
+-    substituteInPlace src/btrfs-assistant-launcher \
+-      --replace-fail 'btrfs-assistant' "$out/bin/btrfs-assistant"
++    substituteInPlace src/helper/main.cpp \
++      --replace-fail '/usr/bin:/usr/sbin:/bin:/sbin' "${
++        lib.makeBinPath (
++          [
++            btrfs-progs
++            util-linux
++            diffutils
++          ]
++          ++ lib.optionals enableSnapper [ snapper ]
++        )
++      }"
+   ''
+   + lib.optionalString enableSnapper ''
+-    substituteInPlace src/main.cpp \
++    substituteInPlace src/core/CoreService.cpp \
+       --replace-fail '/usr/bin/snapper' "${lib.getExe snapper}"
+ 
+     substituteInPlace src/btrfs-assistant.conf \
+@@ -71,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.com/btrfs-assistant/btrfs-assistant";
+     changelog = "https://gitlab.com/btrfs-assistant/btrfs-assistant/-/blob/${finalAttrs.version}/changelog";
+     license = lib.licenses.gpl3Only;
+-    mainProgram = "btrfs-assistant-bin";
++    mainProgram = "btrfs-assistant";
+     maintainers = with lib.maintainers; [ khaneliman ];
+     platforms = lib.platforms.linux;
+   };
