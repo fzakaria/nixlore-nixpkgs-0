@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallutils: 5.14.5 -> 5.14.6
-Date: Thu, 10 Dec 2026 04:29:33 +0000
-Message-ID: <600150.patch.bb153d5b822b@nixpkgs.nixlore.dev>
-In-Reply-To: <600150@nixpkgs.nixlore.dev>
-References: <600150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sandhole: 0.10.4 -> 0.10.5
+Date: Mon, 02 Nov 2026 18:17:08 +0000
+Message-ID: <582340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600150/commits/bb153d5b822b6fd530bc0e6a20974da437b68344
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582340
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wallutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://codeberg.org/sandhole/sandhole/compare/v0.10.4...v0.10.5
 
-diff --git a/pkgs/by-name/wa/wallutils/package.nix b/pkgs/by-name/wa/wallutils/package.nix
-index 2cfe3acd6ff3..9b4a67e10890 100644
---- a/pkgs/by-name/wa/wallutils/package.nix
-+++ b/pkgs/by-name/wa/wallutils/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wallutils";
--  version = "5.14.5";
-+  version = "5.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "wallutils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f8Truo75qYR8shs8hcD2JRLsJtEc7qsn+rPs8yu8Tlk=";
-+    hash = "sha256-EP4JjIZgm3jzqULXg4NViN5IoHlNiHc5G/6Tw3H44B8=";
-   };
- 
-   vendorHash = null;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582340
+base-commit: 1926f1ebb431c3f785e98e4c02c172bbd95a0028
