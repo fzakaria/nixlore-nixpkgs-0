@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.7.2 -> 0.7.4
-Date: Mon, 02 Nov 2026 21:06:22 +0000
-Message-ID: <582255.r5743345134@nixpkgs.nixlore.dev>
-In-Reply-To: <582255@nixpkgs.nixlore.dev>
-References: <582255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 14.0.1 -> 14.0.2
+Date: Mon, 02 Nov 2026 21:35:14 +0000
+Message-ID: <582245.r5743689011@nixpkgs.nixlore.dev>
+In-Reply-To: <582245@nixpkgs.nixlore.dev>
+References: <582245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582255#pullrequestreview-5743345134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582245#pullrequestreview-5743689011
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
