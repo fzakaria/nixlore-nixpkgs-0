@@ -1,40 +1,44 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4
-Date: Mon, 02 Nov 2026 18:41:46 +0000
-Message-ID: <582349.patch.0f6cfbbb9787@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] stalwart_1_0.webui: 2.0.0 -> 2.0.5
+Date: Mon, 02 Nov 2026 18:41:47 +0000
+Message-ID: <582349.patch.e62b413a2f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <582349@nixpkgs.nixlore.dev>
 References: <582349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349/commits/0f6cfbbb9787797a874c9991e1400437c27fd493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349/commits/e62b413a2f8c98881efbf9e0a94857d1353fa1a5
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/stalwartlabs/spam-filter/compare/v3.0.3...v3.0.4
-* changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.4
+* diff: https://github.com/stalwartlabs/webui/compare/v2.0.0...v2.0.5
+* changelog: https://github.com/stalwartlabs/webui/releases/tag/v2.0.5
 ---
- pkgs/by-name/st/stalwart_1_0/spam-filter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stalwart_1_0/webui.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart_1_0/spam-filter.nix b/pkgs/by-name/st/stalwart_1_0/spam-filter.nix
-index 0da84172239c..41da0fb611d5 100644
---- a/pkgs/by-name/st/stalwart_1_0/spam-filter.nix
-+++ b/pkgs/by-name/st/stalwart_1_0/spam-filter.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "spam-filter";
--  version = "3.0.3";
-+  version = "3.0.4";
+diff --git a/pkgs/by-name/st/stalwart_1_0/webui.nix b/pkgs/by-name/st/stalwart_1_0/webui.nix
+index 1f897bd16127..1c9e38c263f0 100644
+--- a/pkgs/by-name/st/stalwart_1_0/webui.nix
++++ b/pkgs/by-name/st/stalwart_1_0/webui.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "webui";
+-  version = "2.0.0";
++  version = "2.0.5";
  
    src = fetchFromGitHub {
      owner = "stalwartlabs";
-     repo = "spam-filter";
+     repo = "webui";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-guNyl8SpdCT2gM+kA0vqN/JIUCqD7T1yPtbzUh6n37w=";
-+    hash = "sha256-nfhbbUrhuEWFfMm/MwSW4jc1GZ5fdJQxK6S8lLTnrpE=";
+-    hash = "sha256-aV88bOi9zInbxm0dttDWW+2R44QvqeG/NnNwlurbZjY=";
++    hash = "sha256-3kOGg3RGSJeGK4/hX/yxSPcpOs7VhyYCtC7HwuKlk/U=";
    };
  
+-  npmDepsHash = "sha256-OUnppxKgBmTmzwc4VKuzcYQR7K3aLE3hTbl3zEPyr9Q=";
++  npmDepsHash = "sha256-AOgnRg8lcNvQUm7kAgdPKgttBj78pUz0oFU26C/7Z6A=";
    __structuredAttrs = true;
+ 
+   env = {
