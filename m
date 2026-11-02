@@ -1,15 +1,16 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: escape "%" for systemd-tmpfiles
-Date: Mon, 02 Nov 2026 09:03:07 +0000
-Message-ID: <576733.c6573168704@nixpkgs.nixlore.dev>
-In-Reply-To: <576733@nixpkgs.nixlore.dev>
-References: <576733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 2.1.3 -> 2.1.7
+Date: Mon, 02 Nov 2026 11:04:58 +0000
+Message-ID: <576825.c6575552416@nixpkgs.nixlore.dev>
+In-Reply-To: <576825@nixpkgs.nixlore.dev>
+References: <576825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576733#issuecomment-6573168704
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576825#issuecomment-6575552416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya sorry, I totally forgot about this PR :sweat_smile:
+Successfully created backport PR for `release-26.05`:
+- #582191
