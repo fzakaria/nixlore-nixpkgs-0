@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 4.2.3 -> 4.2.4
-Date: Mon, 02 Nov 2026 17:19:15 +0000
-Message-ID: <582277.c6583550176@nixpkgs.nixlore.dev>
-In-Reply-To: <582277@nixpkgs.nixlore.dev>
-References: <582277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-headless: enable rubberband filter
+Date: Mon, 02 Nov 2026 18:16:48 +0000
+Message-ID: <582261.r5741230095@nixpkgs.nixlore.dev>
+In-Reply-To: <582261@nixpkgs.nixlore.dev>
+References: <582261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582277#issuecomment-6583550176
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582261#pullrequestreview-5741230095
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7889
+Not what I was expecting to ever end up in headless, but sure if it's required by a headless application in nixpkgs.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
