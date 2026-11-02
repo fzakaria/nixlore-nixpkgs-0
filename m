@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emcee: 0.8.0 -> 0.9.0
-Date: Mon, 02 Nov 2026 21:16:36 +0000
-Message-ID: <582138.r5743466122@nixpkgs.nixlore.dev>
-In-Reply-To: <582138@nixpkgs.nixlore.dev>
-References: <582138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20261014 -> 20261102-1
+Date: Mon, 02 Nov 2026 21:17:28 +0000
+Message-ID: <582149.r5743477676@nixpkgs.nixlore.dev>
+In-Reply-To: <582149@nixpkgs.nixlore.dev>
+References: <582149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582138#pullrequestreview-5743466122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582149#pullrequestreview-5743477676
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
