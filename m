@@ -1,23 +1,29 @@
-From: "freekvh" <freekvh@users.noreply.github.com>
+From: "toimine" <toimine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Window is empty
-Date: Mon, 02 Nov 2026 09:13:33 +0000
-Message-ID: <578970.c6573363381@nixpkgs.nixlore.dev>
-In-Reply-To: <578970@nixpkgs.nixlore.dev>
-References: <578970@nixpkgs.nixlore.dev>
+Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
+Date: Mon, 02 Nov 2026 09:25:49 +0000
+Message-ID: <578819.c6573603463@nixpkgs.nixlore.dev>
+In-Reply-To: <578819@nixpkgs.nixlore.dev>
+References: <578819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578970#issuecomment-6573363381
-X-GitHub-Login: freekvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6573603463
+X-GitHub-Login: toimine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this issue too, `rm -rf "$HOME/.config/obsidian/"{Cache,"Code Cache",GPUCache}` got it working again, indeed
+That was me running:
+```
+LD_DEBUG=libs wine '/path/to/thprac.exe' 2>&1 | grep -E 'libEGL|libGL|libGLX|calling init' > ./log.txt
+```
 
-Obsidian 1.14.5 (NixOS unstable [though issue was also present on stable], rest of system is on NixOS current stable (26.05), Gnome 50, Wayland.)
+This is me running:
+```
+LD_DEBUG=libs wine '/path/to/thprac.exe' > wine-ld-debug.log 2>&1
+```
 
-$ nix-store -q --references $(which obsidian)
-/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57
-/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20
-/nix/store/mxck1k73lpbm9lc4imw5fpz8mq3asxi2-electron-43.8.3
-/nix/store/4nnrzx6icxz2rnv090i0r4f4lhbx1dv1-obsidian-1.14.5
+[26.2.3.log](https://github.com/user-attachments/files/34264816/26.2.3.log)
+
+[26.2.4.log](https://github.com/user-attachments/files/34264818/26.2.4.log)
+
+Same results as above.
