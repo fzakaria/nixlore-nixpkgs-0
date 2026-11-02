@@ -1,27 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-eval: 0.2.3 -> 0.2.4
-Date: Mon, 02 Nov 2026 21:43:57 +0000
-Message-ID: <578073.rc4448139423@nixpkgs.nixlore.dev>
-In-Reply-To: <578073.patch.f6e3f610e5d0@nixpkgs.nixlore.dev>
-References: <578073@nixpkgs.nixlore.dev> <578073.patch.f6e3f610e5d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.connectrpc: 0.11.1 -> 0.12.1
+Date: Mon, 02 Nov 2026 22:19:42 +0000
+Message-ID: <578312.c6589913481@nixpkgs.nixlore.dev>
+In-Reply-To: <578312@nixpkgs.nixlore.dev>
+References: <578312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578073#discussion_r4448139423
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312#issuecomment-6589913481
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pure-eval/default.nix b/pkgs/development/python-modules/pure-eval/default.nix
-> @@ -7,16 +7,17 @@
-> [...]
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "pure-eval";
-> -  version = "0.2.3";
-> +  version = "0.2.4";
->    format = "setuptools";
-> +  __structuredAttrs = true;
-
-Ah, this should be removed now.
+It's now at 0.13.0
