@@ -1,49 +1,43 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/55] treewide: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:40 +0000
-Message-ID: <582104@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/55] aube: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:41 +0000
+Message-ID: <582104.patch.df3cc249f836@nixpkgs.nixlore.dev>
+In-Reply-To: <582104@nixpkgs.nixlore.dev>
+References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/df3cc249f8365a844b5967c680e5ee19f6d06ac1
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #576784
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582104
-base-commit: 54198f261796dc0e9f13263e03f7190459a3f506
+ pkgs/by-name/au/aube/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
+index 26379169406e..44fb242de115 100644
+--- a/pkgs/by-name/au/aube/package.nix
++++ b/pkgs/by-name/au/aube/package.nix
+@@ -23,7 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-vYbbnEpVWG6kjnycl1kk3D+lXuzTzOKuilA0ImBHYAI=";
+ 
+-  nativeBuildInputs = [ cmake ]; # libz-ng-sys
++  nativeBuildInputs = [
++    cmake # libz-ng-sys
++    cacert
++  ];
+ 
+   nativeCheckInputs = [
+     gitMinimal
+@@ -45,8 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
