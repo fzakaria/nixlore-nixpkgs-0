@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapfilter: 2.8.5 -> 2.8.6
-Date: Mon, 02 Nov 2026 06:38:18 +0000
-Message-ID: <582030.merged.1793601498@nixpkgs.nixlore.dev>
-In-Reply-To: <582030@nixpkgs.nixlore.dev>
-References: <582030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.13.13 -> 0.13.14
+Date: Mon, 02 Nov 2026 07:33:50 +0000
+Message-ID: <582021.r5733283788@nixpkgs.nixlore.dev>
+In-Reply-To: <582021@nixpkgs.nixlore.dev>
+References: <582021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582030
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582021#pullrequestreview-5733283788
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b0870def640ffff5d17f11bb406baac04aa32aa.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
