@@ -1,17 +1,27 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: remove gtk2 dependency
-Date: Mon, 02 Nov 2026 12:34:34 +0000
-Message-ID: <582158.r5736622650@nixpkgs.nixlore.dev>
-In-Reply-To: <582158@nixpkgs.nixlore.dev>
-References: <582158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build eigenwallet from source and update to 5.0.2
+Date: Mon, 02 Nov 2026 12:36:03 +0000
+Message-ID: <582175.c6577306962@nixpkgs.nixlore.dev>
+In-Reply-To: <582175@nixpkgs.nixlore.dev>
+References: <582175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582158#pullrequestreview-5736622650
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582175#issuecomment-6577306962
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Bad3r <Bad3r@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582175`
+Commit: `45c7f0c592dccae73773aeaabe8315f09e634931`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eigenwallet
