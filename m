@@ -1,50 +1,57 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "Gabriel Santos" <gabrielsantosdesouza@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cocogitto: un-vendor libgit2 and libz, enable __structuredAttrs
-Date: Mon, 02 Nov 2026 11:40:44 +0000
-Message-ID: <582199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cocogitto: un-vendor libgit2 and libz, enable __structuredAttrs
+Date: Mon, 02 Nov 2026 11:40:45 +0000
+Message-ID: <582199.patch.2654d93164ae@nixpkgs.nixlore.dev>
+In-Reply-To: <582199@nixpkgs.nixlore.dev>
+References: <582199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582199/commits/2654d93164ae3ebc2d99b7064347aa5ced378c14
 X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #570939
-- #570946
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582199
-base-commit: 805c00788569bff1ad0b93fc831372ea2e7e4a6f
+ pkgs/by-name/co/cocogitto/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cocogitto/package.nix b/pkgs/by-name/co/cocogitto/package.nix
+index c28b37b44f0d..eb95536d5358 100644
+--- a/pkgs/by-name/co/cocogitto/package.nix
++++ b/pkgs/by-name/co/cocogitto/package.nix
+@@ -1,5 +1,7 @@
+ {
+   lib,
++  libz,
++  pkg-config,
+   rustPlatform,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -11,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cocogitto";
+   version = "7.0.0";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "cocogitto";
+     repo = "cocogitto";
+@@ -24,9 +28,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # and might be failing to create the test repository it works in.
+   doCheck = false;
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
+ 
+-  buildInputs = [ libgit2 ];
++  buildInputs = [
++    libgit2
++    libz
++  ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd cog \
