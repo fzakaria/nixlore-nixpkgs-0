@@ -1,17 +1,27 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Mon, 02 Nov 2026 10:46:11 +0000
-Message-ID: <581542.r5735378690@nixpkgs.nixlore.dev>
-In-Reply-To: <581542@nixpkgs.nixlore.dev>
-References: <581542@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 10:55:24 +0000
+Message-ID: <581542.rc4441522997@nixpkgs.nixlore.dev>
+In-Reply-To: <581542.patch.ef5fe2b16f5b@nixpkgs.nixlore.dev>
+References: <581542@nixpkgs.nixlore.dev> <581542.patch.ef5fe2b16f5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#pullrequestreview-5735378690
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4441522997
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -945,14 +950,22 @@ The following situations are fully or partially exempt:
+> [...]
+>  
+> +* Any form of automation (including LLMs) may be used to generate the summary (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
+> +  Disclosure of this is not required.
+> +  Whether automation is used or not, adhering to our [commit conventions](#commit-conventions) remains required.
+> +
+> +* Contributors may trigger LLM-based automated reviews on their own draft PRs.
+> +  Before marking their PR ready for review, they must summarise, in their own words, all issues raised by automated reviews that they judge to be still outstanding.
+> +  If possible, they must also mark as resolved or hide issues that they consider resolved, irrelevant, or otherwise not worth addressing.
 
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+LLMs have trained on a ocean of nits in nixpkgs, i think we should empower the author in dismissing outstanding nits.
