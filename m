@@ -1,43 +1,52 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: 2.3.4 -> 2.3.5 https://github.com/miniflux/v2/releases/tag/2.3.5
-Date: Mon, 02 Nov 2026 12:43:59 +0000
-Message-ID: <582220.patch.8cb1758916de@nixpkgs.nixlore.dev>
-In-Reply-To: <582220@nixpkgs.nixlore.dev>
-References: <582220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_23: 23.1.3 -> 23.1.5
+Date: Mon, 02 Nov 2026 12:45:29 +0000
+Message-ID: <582221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582220/commits/8cb1758916dea525be47d833ebe83b67bcbb752a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582221
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf7a642a34b19f7c012046ae3b899cb716aebc69)
----
- pkgs/by-name/mi/miniflux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://discourse.llvm.org/t/llvm-23-1-4-released/92564
+https://discourse.llvm.org/t/llvm-23-1-5-released/92716
 
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 14d002729bbd..bbd9980fb08b 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "miniflux";
--  version = "2.3.4";
-+  version = "2.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     tag = finalAttrs.version;
--    hash = "sha256-IUgl9SlzFus6mdmkzRk8I/teZlv1pZAOENCMLeAZdKY=";
-+    hash = "sha256-qia5Xnmku0w6o2UVfxKvAHicF/1pAKcXIfQf8A/wmVM=";
-   };
- 
--  vendorHash = "sha256-u/BWeI0kby5yIPKJnYP/E1xC/ILhd50Pr+jriOFq2qU=";
-+  vendorHash = "sha256-st4lJ12JwHv1AwxNEEzus+8GkDn5C3bmBJjJtzVt1v0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+for testing, built `fd` (exercising rustc, etc.) as well as all of `llvmPackages_23`. only flang failed, which was already broken; see #551239.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582221
+base-commit: 9040a045b8219bb18ab0db35b8f1a69000340d96
