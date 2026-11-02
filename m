@@ -1,15 +1,17 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-browser: init at 1.23.4b
-Date: Mon, 02 Nov 2026 14:47:55 +0000
-Message-ID: <578360.closed.1793630875@nixpkgs.nixlore.dev>
-In-Reply-To: <578360@nixpkgs.nixlore.dev>
-References: <578360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: 0.16.22 -> 0.16.26
+Date: Mon, 02 Nov 2026 18:46:06 +0000
+Message-ID: <578402.r5741602345@nixpkgs.nixlore.dev>
+In-Reply-To: <578402@nixpkgs.nixlore.dev>
+References: <578402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578402#pullrequestreview-5741602345
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
