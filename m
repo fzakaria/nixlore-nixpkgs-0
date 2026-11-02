@@ -1,49 +1,37 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcss: fix CVE-2026-116740
-Date: Mon, 02 Nov 2026 20:51:19 +0000
-Message-ID: <582411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcss: fix CVE-2026-116740
+Date: Mon, 02 Nov 2026 20:51:20 +0000
+Message-ID: <582411.patch.83350f457693@nixpkgs.nixlore.dev>
+In-Reply-To: <582411@nixpkgs.nixlore.dev>
+References: <582411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582411/commits/83350f457693584dc1625c7f7b3b5eec02c33643
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #579710
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582411
-base-commit: bece1aabedb3f675df2034ff51b459685e251072
+ pkgs/by-name/li/libcss/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/li/libcss/package.nix b/pkgs/by-name/li/libcss/package.nix
+index 9e749639bcfb..d0d54d55d0c1 100644
+--- a/pkgs/by-name/li/libcss/package.nix
++++ b/pkgs/by-name/li/libcss/package.nix
+@@ -20,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # CVE-2026-116740: NULL pointer dereference in media query parser
++    # remove on next release
++    (fetchpatch {
++      name = "fix-null-pointer-dereference.patch";
++      url = "https://github.com/netsurf-browser/libcss/commit/006ffc4096040da13690abc380e5f828ec08284d.patch";
++      hash = "sha256-/e2lPBwATfgHx59CsT29XcDLGVPUGX/jalpbKquNnME=";
++    })
++
+     # select: computed: Squash -Wcalloc-transposed-args (gcc-14)
+     # remove on next release
+     ./fix-calloc-transposed-args-computed.patch
