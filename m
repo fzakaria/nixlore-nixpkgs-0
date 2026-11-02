@@ -1,55 +1,47 @@
-From: "whoomee" <git@miglix.eu>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] build2: use libpkg-config
-Date: Mon, 02 Nov 2026 02:10:32 +0000
-Message-ID: <582048.patch.81c11c713a39@nixpkgs.nixlore.dev>
-In-Reply-To: <582048@nixpkgs.nixlore.dev>
-References: <582048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ddd: 3.4.0 -> 3.4.1
+Date: Mon, 02 Nov 2026 02:12:31 +0000
+Message-ID: <582049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582048/commits/81c11c713a3958469b0294f9b7b09d3b06a7a5ea
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582049
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream forked libpkgconf because of frequent compatibility issues.
-Fixes the breakage introduced through updating libpkgconf to 3.0.8.
----
- pkgs/by-name/bu/build2/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/bu/build2/package.nix b/pkgs/by-name/bu/build2/package.nix
-index 7e70389f408e..38916326c0ec 100644
---- a/pkgs/by-name/bu/build2/package.nix
-+++ b/pkgs/by-name/bu/build2/package.nix
-@@ -6,7 +6,7 @@
-   fetchurl,
-   fixDarwinDylibNames,
-   libbutl,
--  libpkgconf,
-+  libpkg-config,
-   buildPackages,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   enableStatic ? !enableShared,
-@@ -45,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-   disallowedReferences = [
-     build2-bootstrap
-     libbutl.dev
--    libpkgconf.dev
-   ];
-   buildInputs = [
-     libbutl
--    libpkgconf
-+    libpkg-config
-   ];
- 
-   # Build2 uses @rpath on darwin
-@@ -71,8 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   build2ConfigureFlags = [
-     "config.bin.lib=${configSharedStatic enableShared enableStatic}"
--    "config.cc.poptions+=-I${lib.getDev libpkgconf}/include/pkgconf"
--    "config.build2.libpkgconf=true"
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582049
+base-commit: ae8789a5e797eb673d808fb02276d16f30ebd458
