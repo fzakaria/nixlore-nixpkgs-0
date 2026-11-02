@@ -1,22 +1,44 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] etcd*: update
-Date: Mon, 02 Nov 2026 10:33:56 +0000
-Message-ID: <581879.c6574964823@nixpkgs.nixlore.dev>
-In-Reply-To: <581879@nixpkgs.nixlore.dev>
-References: <581879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.9 -> 12.0.11
+Date: Mon, 02 Nov 2026 12:29:40 +0000
+Message-ID: <581887.c6577169110@nixpkgs.nixlore.dev>
+In-Reply-To: <581887@nixpkgs.nixlore.dev>
+References: <581887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581879#issuecomment-6574964823
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581887#issuecomment-6577169110
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-> <blockquote>
->
-> [!CAUTION]
-> 6f7fa716c90e37fc6d3247d1d43ad3e99a55360f given in b7b6623525dc00f5052631d6452195317edf36e4 not found in any pickable branch.
-> </blockquote>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-This is intentional, https://github.com/NixOS/nixpkgs/pull/581874 isn't merged yet
+Command: `nixpkgs-review pr 581887`
+Commit: [`72592a49f97777fb79b400e646f6987585b0aaa9`](https://github.com/NixOS/nixpkgs/commit/72592a49f97777fb79b400e646f6987585b0aaa9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72592a49f97777fb79b400e646f6987585b0aaa9..pull/581887/head))
+Merge: [`c1199ab63290e3bd0fa86c11a21f2875567f09a0`](https://github.com/NixOS/nixpkgs/commit/c1199ab63290e3bd0fa86c11a21f2875567f09a0)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41444163257/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
