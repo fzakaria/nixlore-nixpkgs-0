@@ -1,48 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: 4.4.2 -> 4.6.0
-Date: Mon, 02 Nov 2026 10:39:09 +0000
-Message-ID: <582186.patch.b51386a83d71@nixpkgs.nixlore.dev>
-In-Reply-To: <582186@nixpkgs.nixlore.dev>
-References: <582186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Release-26.05] singularity: 4.4.1 -> 4.4.2
+Date: Mon, 02 Nov 2026 10:41:21 +0000
+Message-ID: <582184.c6575109254@nixpkgs.nixlore.dev>
+In-Reply-To: <582184@nixpkgs.nixlore.dev>
+References: <582184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582186/commits/b51386a83d7143e373e0c6a15e9ad3c6b255d61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582184#issuecomment-6575109254
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sylabs/singularity/compare/v4.4.2...v4.6.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/sylabs/singularity/releases/tag/v4.6.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582184 --tests`
+Commit: `1de145019fcb212aae9d2ee3ad8382ba77fd1c96`
+
 ---
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index fdac8c6cbc94..12e6f4fb22b1 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -46,19 +46,19 @@ let
-     (callPackage
-       (import ./generic.nix rec {
-         pname = "singularity-ce";
--        version = "4.4.2";
-+        version = "4.6.0";
-         projectName = "singularity";
- 
-         src = fetchFromGitHub {
-           owner = "sylabs";
-           repo = "singularity";
-           tag = "v${version}";
--          hash = "sha256-cXWDRpRj8QTdbr7pNz9JeHwAV8gRASHCFq4gXPEbqfg=";
-+          hash = "sha256-fh2MTS44V79AjI9T753TzezbXSnjphNy0CsZXoaJk9A=";
-         };
- 
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-4PoFLMkZfYsHpFLn/rfVSqct3LwhLzJ94bVfmHDxPYQ=";
-+        vendorHash = "sha256-cx9lIbQKVE2IzeW4GJkhinDYE53e49IZoyu9Fv4WrK0=";
- 
-         extraConfigureFlags = [
-           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
+  ✅ 3 tests built:
+
+- udocker.tests.version
+- singularity-overriden-nixos.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity-overriden-nixos
+- singularity
+- udocker
+
+---
+### `aarch64-linux`
+
+  ✅ 3 tests built:
+
+- udocker.tests.version
+- singularity-overriden-nixos.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
