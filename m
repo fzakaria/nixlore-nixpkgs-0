@@ -1,17 +1,30 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkProtonBinDerivation: re-apply wine.inf when the prefix version changes
-Date: Mon, 02 Nov 2026 22:20:37 +0000
-Message-ID: <581490.c6589930693@nixpkgs.nixlore.dev>
-In-Reply-To: <581490@nixpkgs.nixlore.dev>
-References: <581490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 51.1.0 -> 51.2.1
+Date: Mon, 02 Nov 2026 22:23:01 +0000
+Message-ID: <581495.c6589981057@nixpkgs.nixlore.dev>
+In-Reply-To: <581495@nixpkgs.nixlore.dev>
+References: <581495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581490#issuecomment-6589930693
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581495#issuecomment-6589981057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am wondering how the other wine distributions in nixpkgs are handling that, as the issue does not sound very proton-ge specific to me. Does it maybe make sense to solve it for all of them the same way with some common function? And if there is already a solution for others, we might want to use that here if feasible.
+@Gliczy wants to merge this PR.
 
-This is a good question, I would assume this applies to other proton distributions. If we confirm this, we could use the proposed [mkProtonBinDerivation](https://github.com/NixOS/nixpkgs/pull/580401) to handle it all in a single place.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Gliczy is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
