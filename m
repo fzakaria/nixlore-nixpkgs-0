@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sniproxy: 0.7.0 -> 0.24.2, switch to the maintained fork
-Date: Mon, 02 Nov 2026 17:32:48 +0000
-Message-ID: <582315.merged.1793640768@nixpkgs.nixlore.dev>
-In-Reply-To: <582315@nixpkgs.nixlore.dev>
-References: <582315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krill: 0.16.0 -> 0.16.1
+Date: Mon, 02 Nov 2026 17:33:34 +0000
+Message-ID: <582316.r5740658644@nixpkgs.nixlore.dev>
+In-Reply-To: <582316@nixpkgs.nixlore.dev>
+References: <582316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582315
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582316#pullrequestreview-5740658644
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 382c433a25cd603ac1a9e42b7f3f4a681ed89c3e.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
