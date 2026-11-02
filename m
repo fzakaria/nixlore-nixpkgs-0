@@ -1,52 +1,72 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-nixos-26.05] linux: enable structured attributes; enable strictDeps
-Date: Mon, 02 Nov 2026 07:40:05 +0000
-Message-ID: <582122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildLinux: enable structured attributes
+Date: Mon, 02 Nov 2026 07:40:06 +0000
+Message-ID: <582122.patch.df5fd58de930@nixpkgs.nixlore.dev>
+In-Reply-To: <582122@nixpkgs.nixlore.dev>
+References: <582122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582122/commits/df5fd58de93061ef4e2c016fa54fe42fa2758aab
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/commit/0ef03d68fe9558fdb537896efe84bc0423b5267b (https://github.com/NixOS/nixpkgs/pull/571141) and https://github.com/NixOS/nixpkgs/pull/581314.
-
-At first, I thought of just backporting the latter and resolving the conflict, but I think backporting the former wouldn't hurt either.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-(cherry picked from commit 0ef03d6)
-
+(cherry picked from commit 0ef03d68fe9558fdb537896efe84bc0423b5267b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582122
-base-commit: 40d2ab56d9cb427e52f97a607e3c97c64fe3f212
+ pkgs/os-specific/linux/kernel/generic.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index f1e46a32b9c1..9f9bdd85374f 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -155,7 +155,6 @@ lib.makeOverridable (
+ 
+     configfile = stdenv.mkDerivation {
+       inherit
+-        ignoreConfigErrors
+         autoModules
+         preferBuiltin
+         kernelArch
+@@ -181,7 +180,10 @@ lib.makeOverridable (
+         rustc-unwrapped
+       ];
+ 
+-      env.RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
++      env = {
++        RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
++        inherit ignoreConfigErrors;
++      };
+ 
+       makeFlags = import ./common-flags.nix {
+         inherit
+@@ -215,17 +217,16 @@ lib.makeOverridable (
+           export buildRoot="''${buildRoot:-build}"
+ 
+           # Get a basic config file for later refinement with $generateConfig.
+-          make $makeFlags \
++          make "''${makeFlags[@]}" \
+               -C . O="$buildRoot" ${kernelBaseConfig} \
+               ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
+-              $makeFlags
+ 
+           # Create the config file.
+           echo "generating kernel configuration..."
+           ln -s "${kernelIntermediateConfig}" "$buildRoot/kernel-config"
+           DEBUG=1 ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
+             KERNEL_CONFIG="$buildRoot/kernel-config" AUTO_MODULES=$autoModules \
+-            PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="$makeFlags" \
++            PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="''${makeFlags[*]@Q}" \
+             perl -w $generateConfig
+         ''
+         + lib.optionalString stdenv.cc.isClang ''
+@@ -251,6 +252,8 @@ lib.makeOverridable (
+ 
+       enableParallelBuilding = true;
+ 
++      __structuredAttrs = true;
++
+       passthru = rec {
+         module = import ../../../../nixos/modules/system/boot/kernel_config.nix;
+         # used also in apache
