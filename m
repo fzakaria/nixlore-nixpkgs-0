@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qtile-extras: fix tests with pytest 9
-Date: Mon, 02 Nov 2026 12:25:12 +0000
-Message-ID: <579639.merged.1793622312@nixpkgs.nixlore.dev>
-In-Reply-To: <579639@nixpkgs.nixlore.dev>
-References: <579639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation/podman: use stable path for catatonit
+Date: Mon, 02 Nov 2026 13:38:54 +0000
+Message-ID: <579651.c6578605596@nixpkgs.nixlore.dev>
+In-Reply-To: <579651@nixpkgs.nixlore.dev>
+References: <579651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579639
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579651#issuecomment-6578605596
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 714f8b0d5da57da75b662071839f27acf92c2447.
+I plan to merge this in a few days if no one raises any issues until then
