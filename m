@@ -1,37 +1,39 @@
-From: "Artemis" <artemis1855@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelf: 0.19.2 -> 0.19.3
-Date: Mon, 02 Nov 2026 11:51:26 +0000
-Message-ID: <582200.patch.9ea4515fa87d@nixpkgs.nixlore.dev>
-In-Reply-To: <582200@nixpkgs.nixlore.dev>
-References: <582200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goupile: 3.12.9 -> 3.12.10
+Date: Mon, 02 Nov 2026 11:52:42 +0000
+Message-ID: <582195.c6576455027@nixpkgs.nixlore.dev>
+In-Reply-To: <582195@nixpkgs.nixlore.dev>
+References: <582195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582200/commits/9ea4515fa87d44b0a6ad63916b079cf4196e1e54
-X-GitHub-Login: Artemis1855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582195#issuecomment-6576455027
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/patchelf/blob/0.19.3/ChangeLog.md
----
- pkgs/development/tools/misc/patchelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
-index 260271e221ff..783c72f97050 100644
---- a/pkgs/development/tools/misc/patchelf/default.nix
-+++ b/pkgs/development/tools/misc/patchelf/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "patchelf";
--  version = "0.19.2";
-+  version = "0.19.3";
- 
-   src = fetchurl {
-     url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-1K2aTlxongkRnOLzCpSw6LT5jHhZASPqIWZeNMaSiAE=";
-+    hash = "sha256-INviPp28StdpB4qGetACwEKXoGn/k8lftyJC3VXU3W8=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 582195 -a goupile.passthru.tests`
+Commit: [`9988a01ad08fb2aaa31c41824471fa322f50b326`](https://github.com/NixOS/nixpkgs/commit/9988a01ad08fb2aaa31c41824471fa322f50b326) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9988a01ad08fb2aaa31c41824471fa322f50b326..pull/582195/head))
+Merge: [`d06599a469913b2a220214380e433b77fffae0d2`](https://github.com/NixOS/nixpkgs/commit/d06599a469913b2a220214380e433b77fffae0d2)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41439030572/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- goupile
+- goupile.passthru.tests.goupile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- goupile
+- goupile.passthru.tests.goupile
