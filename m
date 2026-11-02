@@ -1,43 +1,44 @@
 From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bruno: unpin nodejs_22
-Date: Mon, 02 Nov 2026 03:50:10 +0000
-Message-ID: <582079.patch.b90d18a6fca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bruno-cli: unpin nodejs_22
+Date: Mon, 02 Nov 2026 03:50:11 +0000
+Message-ID: <582079.patch.5679a190fd82@nixpkgs.nixlore.dev>
 In-Reply-To: <582079@nixpkgs.nixlore.dev>
 References: <582079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582079/commits/b90d18a6fca30caa62e7d440a5afb39f2fda3150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582079/commits/5679a190fd8271062d0514a64b53e9617838dfa5
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/bruno/package.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/by-name/br/bruno-cli/package.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 5aca9aeb4c82..e7526e2c3448 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -5,7 +5,6 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
+index ec7f87bb4cd6..c0441bdccf7d 100644
+--- a/pkgs/by-name/br/bruno-cli/package.nix
++++ b/pkgs/by-name/br/bruno-cli/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   clang_20,
    buildNpmPackage,
-   nix-update-script,
 -  nodejs_22,
-   electron,
-   makeWrapper,
-   copyDesktopItems,
-@@ -34,8 +33,6 @@ buildNpmPackage rec {
-     '';
-   };
+   bruno,
+   pkg-config,
+   pango,
+@@ -29,9 +28,6 @@ buildNpmPackage {
+     npmDepsFetcherVersion
+     ;
  
+-  # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
 -  nodejs = nodejs_22;
 -
-   npmDepsFetcherVersion = 2;
-   npmDepsHash = "sha256-knLLTC6xAw1ycqYLYfNtnZsfTjRHuV6vAXc8JQ6u8HM=";
+   npmWorkspace = "packages/bruno-cli";
    npmFlags = [ "--legacy-peer-deps" ];
-@@ -94,16 +91,7 @@ buildNpmPackage rec {
+ 
+@@ -56,16 +52,7 @@ buildNpmPackage {
  
    env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
  
