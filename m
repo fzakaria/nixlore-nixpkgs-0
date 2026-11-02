@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r-syntax: 0.1.4 -> 0.1.5
-Date: Mon, 02 Nov 2026 20:53:35 +0000
-Message-ID: <581983.merged.1793652815@nixpkgs.nixlore.dev>
-In-Reply-To: <581983@nixpkgs.nixlore.dev>
-References: <581983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.168.0 -> 0.169.0
+Date: Mon, 02 Nov 2026 21:02:01 +0000
+Message-ID: <582014.r5743290113@nixpkgs.nixlore.dev>
+In-Reply-To: <582014@nixpkgs.nixlore.dev>
+References: <582014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582014#pullrequestreview-5743290113
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a81d5e3ba5b49c4cc68eb0b177695b2f057c22a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
