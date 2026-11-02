@@ -1,48 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.shtab:_1.11.0_=E2=86=92_1.14.1?=
-Date: Mon, 02 Nov 2026 15:45:34 +0000
-Message-ID: <582286@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.shtab:_1.11.0_=E2=86=92_1.14.1?=
+Date: Mon, 02 Nov 2026 15:45:35 +0000
+Message-ID: <582286.patch.59d99ce03119@nixpkgs.nixlore.dev>
+In-Reply-To: <582286@nixpkgs.nixlore.dev>
+References: <582286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582286/commits/59d99ce03119e31f4cb3610cb12f7f5286f0c4cc
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tqdm/shtab/compare/v1.11.0...v1.14.1
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582286
-base-commit: cd808d879224026945743fff6bad7f4d9432c32e
+ pkgs/development/python-modules/shtab/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
+index e6a8548f8a64..6d293e0d90f3 100644
+--- a/pkgs/development/python-modules/shtab/default.nix
++++ b/pkgs/development/python-modules/shtab/default.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   buildPythonPackage,
+   fetchFromGitHub,
++  click,
+   installShellFiles,
+   pytestCheckHook,
+   pytest-cov-stub,
+@@ -16,14 +17,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "shtab";
+-  version = "1.11.0";
++  version = "1.14.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tqdm";
+     repo = "shtab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mbki7g0BuMfrSa107nXuvySbxp1AVhGfWFJSVQe6sYE=";
++    hash = "sha256-y/7bk2VC66Zs9l298XiDQUeiDoo20DcSuNhQn0Jf2/o=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,6 +35,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     bashInteractive
++    click
+     fish
+     pytestCheckHook
+     pytest-cov-stub
