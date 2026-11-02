@@ -1,32 +1,51 @@
-From: "Omer Faruk Oruc" <omerfarukoruc35@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] deskflow: run the unit tests one at a time
-Date: Mon, 02 Nov 2026 13:12:52 +0000
-Message-ID: <582228.patch.dc4b271732b7@nixpkgs.nixlore.dev>
-In-Reply-To: <582228@nixpkgs.nixlore.dev>
-References: <582228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccusage: 20.0.37 -> 20.0.47
+Date: Mon, 02 Nov 2026 13:48:52 +0000
+Message-ID: <582238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582228/commits/dc4b271732b70798497d47749956dce1de3db2c3
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582238
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ef6637e0d700ccfbfad2bf3cee648a882320833)
----
- pkgs/by-name/de/deskflow/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/ccusage/ccusage/compare/v20.0.37...v20.0.47
 
-diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-index a68bcfe8c895..0ec0cce76c0e 100644
---- a/pkgs/by-name/de/deskflow/package.nix
-+++ b/pkgs/by-name/de/deskflow/package.nix
-@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   doCheck = true;
-+  # LoggerTests and ComputerTests share tmp/test/Deskflow.conf: https://github.com/deskflow/deskflow/issues/10352
-+  enableParallelChecking = false;
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+Changelog: https://github.com/ccusage/ccusage/releases/tag/v20.0.47
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582238
+base-commit: 87c4351ac59c5b4436a3555c603778f51bc2f0dc
