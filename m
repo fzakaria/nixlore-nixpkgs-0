@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmx-lsp: 0.1.0-unstable-2025-06-14 -> 0.2.0-unstable-2025-10-18
-Date: Mon, 02 Nov 2026 19:54:58 +0000
-Message-ID: <581722.r5742486777@nixpkgs.nixlore.dev>
-In-Reply-To: <581722@nixpkgs.nixlore.dev>
-References: <581722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.10.15 -> 2026.10.29
+Date: Mon, 02 Nov 2026 20:03:37 +0000
+Message-ID: <581714.merged.1793649817@nixpkgs.nixlore.dev>
+In-Reply-To: <581714@nixpkgs.nixlore.dev>
+References: <581714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581722#pullrequestreview-5742486777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581714
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bad0339b3cd5270d6078a022e5dc1860dc7d0994.
