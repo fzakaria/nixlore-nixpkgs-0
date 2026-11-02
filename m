@@ -1,55 +1,152 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "Priyanshu Tripathi" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix-endpoint-analysis: init at 26.2.3
-Date: Mon, 02 Nov 2026 20:15:11 +0000
-Message-ID: <582393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix-endpoint-analysis: init at 26.2.3
+Date: Mon, 02 Nov 2026 20:15:12 +0000
+Message-ID: <582393.patch.f2b3da7a7cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <582393@nixpkgs.nixlore.dev>
+References: <582393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582393/commits/f2b3da7a7cc7bd023e9bcef69e9f9f6c64067d17
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EPA plugin used by `citrix-workspace`.
-
-Note that this is not the latest version of the package, which is `26.8.2`. I couldn't get that to work on my system, it kept erroring out, with no visible error log (`~/.citrix/nsgcepa.txt` had the same logs at both versions).
-
-Anyway, this is just one version behind and it works. I can give the version bump a shot later (unless someone beats me to it).
-
-cc. @khaneliman @flacks (`citrix-workspace` maintainers)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582393
-base-commit: 9fda0a6b128e02ed3fd80b9b4e96d93369092c3b
+ .../ci/citrix-endpoint-analysis/package.nix   | 127 ++++++++++++++++++
+ 1 file changed, 127 insertions(+)
+ create mode 100644 pkgs/by-name/ci/citrix-endpoint-analysis/package.nix
+
+diff --git a/pkgs/by-name/ci/citrix-endpoint-analysis/package.nix b/pkgs/by-name/ci/citrix-endpoint-analysis/package.nix
+new file mode 100644
+index 000000000000..faecc160ef37
+--- /dev/null
++++ b/pkgs/by-name/ci/citrix-endpoint-analysis/package.nix
+@@ -0,0 +1,127 @@
++{
++  buildFHSEnv,
++  lib,
++  requireFile,
++  runCommand,
++  stdenvNoCC,
++
++  dpkg,
++  gnupg,
++  gpgme,
++  patchelf,
++  ...
++}:
++let
++  pname = "citrix-endpoint-analysis";
++  version = "26.2.3";
++
++  unwrapped = stdenvNoCC.mkDerivation {
++    name = "${pname}-${version}-unwrapped";
++    inherit version;
++
++    src = requireFile rec {
++      name = "${pname}-${version}.deb";
++      hash = "sha256-R2Y/l8p7g9pshOuYV9G7Y+VviSIPZtoynAw7V8f5AlQ=";
++
++      message = ''
++        In order to use Citrix Endpoint Analysis, you need to comply with the
++        Citrix EULA and download the 64-bit binaries, .deb (v${version}) from:
++
++        ${meta.homepage}
++
++        Once you have downloaded the file, please use the following command and re-run the
++        installation:
++
++        nix-prefetch-url --name ${name} file://$PWD/nsepa.deb
++      '';
++    };
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    nativeBuildInputs = [ dpkg ];
++
++    dontConfigure = true;
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p "$out"/opt/Citrix
++      cp -r opt/Citrix/Browser-EPA "$out"/opt/Citrix/
++      rm "$out"/opt/Citrix/Browser-EPA/startnsgcepa.sh
++
++      install -m444 -Dt "$out"/share/applications opt/Citrix/Browser-EPA/nsgcepa.desktop
++      substituteInPlace "$out"/share/applications/nsgcepa.desktop \
++        --replace-fail "/opt/Citrix/Browser-EPA/nsgcepa" "nsgcepa"
++
++      runHook postInstall
++    '';
++
++    doInstallCheck = true;
++    nativeInstallCheckInputs = [ gnupg ];
++    installCheckPhase = ''
++      runHook preInstallCheck
++
++      export GNUPGHOME="$(mktemp -d)"
++      gpg --import "$out"/opt/Citrix/Browser-EPA/pubkey.asc
++      gpg --verify "$out"/opt/Citrix/Browser-EPA/LinuxClientLibrary.so{.sig,}
++
++      runHook postInstallCheck
++    '';
++
++    inherit meta;
++  };
++
++  # nsgcepa links against libgpgme.so.11, which was shipped with `gpgme_1`.
++  # `gpgme` 2.x persists the same symbol versions, so we can symlink to it.
++  gpgme-compat = runCommand "libgpgme-so-11-compat" { nativeBuildInputs = [ patchelf ]; } ''
++    mkdir -p "$out"/lib
++    patchelf --set-soname libgpgme.so.11 \
++      --output "$out"/lib/libgpgme.so.11 \
++      ${lib.getLib gpgme}/lib/libgpgme.so.45
++  '';
++
++  meta = {
++    description = "Citrix Endpoint Analysis client for NetScaler Gateway";
++    homepage = "https://www.citrix.com/downloads/citrix-endpoint-analysis/plug-ins/EPA-Clients-Linux.html";
++    license = lib.licenses.unfree;
++    mainProgram = "nsgcepa";
++    maintainers = with lib.maintainers; [ despsyched ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++in
++buildFHSEnv {
++  inherit pname version meta;
++
++  targetPkgs =
++    pkgs: with pkgs; [
++      curl
++      glib
++      gpgme
++      gpgme-compat
++      gtk3
++      libayatana-appindicator
++      libnotify
++      libproxy
++      libuuid
++      libx11
++      libxml2_13
++      libxscrnsaver
++      networkmanager
++      openssl
++      (pugixml.override { shared = true; })
++      webkitgtk_4_1
++    ];
++
++  extraBwrapArgs = [ "--ro-bind ${unwrapped}/opt /opt" ];
++  runScript = "/opt/Citrix/Browser-EPA/nsgcepa";
++  executableName = "nsgcepa";
++
++  extraInstallCommands = ''
++    cp -r ${unwrapped}/share "$out"/
++  '';
++
++  passthru = { inherit unwrapped; };
++}
