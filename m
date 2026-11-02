@@ -1,49 +1,82 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] julia_110{,-bin}: 1.10.12 -> 1.10.14
-Date: Mon, 02 Nov 2026 08:47:43 +0000
-Message-ID: <582143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] julia_110: 1.10.12 -> 1.10.14
+Date: Mon, 02 Nov 2026 08:47:44 +0000
+Message-ID: <582143.patch.dd67aee356ff@nixpkgs.nixlore.dev>
+In-Reply-To: <582143@nixpkgs.nixlore.dev>
+References: <582143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582143/commits/dd67aee356ff15bf4c6cb884da4f79d09e6d2e8d
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already included upstream patch is dropped, perl shebang fix is applied on 1.10 now as well
+upstream includes the glibc longjmp pointer mangling stackwalk patch now
 
-## Things done
+apply the curl cd2nroff perl shebang fix on 1.10 as well, probably the
+same logic from 1.11+ branches was backported to 1.10
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+also drop the obsolete 1.10.12 curl version from knownVulnerabilities
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582143
-base-commit: 42465bc1f13c06e0b06c32ae1f81f17c9455698f
+ pkgs/development/compilers/julia/default.nix | 13 +++----------
+ pkgs/development/compilers/julia/generic.nix | 14 +++++++++-----
+ 2 files changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
+index 0b4bd7270ebd..238e835734fa 100644
+--- a/pkgs/development/compilers/julia/default.nix
++++ b/pkgs/development/compilers/julia/default.nix
+@@ -77,10 +77,10 @@ in
+   julia_110 = wrapJulia (
+     callPackage
+       (import ./generic.nix {
+-        version = "1.10.12";
+-        hash = "sha256-KIFenIPyMWflO9SnnAhea5VHrigIrLI0FatcVYqFzuw=";
++        version = "1.10.14";
++        hash = "sha256-dwFSM8jHZ7qhaeKjJJOadofG5BjVlokQKskjzyRJopk=";
+         knownVulnerabilities = [
+-          "Julia 1.10 vendors outdated security dependencies (MbedTLS 2.28.10, curl 8.4.0 in Julia 1.10.12, curl 8.7.1 in Julia 1.10.13). See https://julialang.org/downloads/."
++          "Julia 1.10 vendors outdated security dependencies (MbedTLS 2.28.10, curl 8.7.1). See https://julialang.org/downloads/."
+         ];
+         patches = [
+           # Revert https://github.com/JuliaLang/julia/pull/55354
+@@ -91,13 +91,6 @@ in
+             revert = true;
+             hash = "sha256-gXC3LE3AuHMlSdA4dW+rbAhJpSB6ZMaz9X1qrHDPX7Y=";
+           })
+-          # stackwalk: derive glibc longjmp pointer mangling
+-          # https://github.com/JuliaLang/julia/pull/62775
+-          # Probably not needed after the next release on this branch (1.10.13+)
+-          (fetchpatch2 {
+-            url = "https://github.com/JuliaLang/julia/commit/cf08907c8fc7ffc64dc664e2dd7469707824b601.patch?full_index=1";
+-            hash = "sha256-1Dq5gEo+MiBoIZq8xBHNONwDrwLLQ3Yr6qQh6EJKCCQ=";
+-          })
+         ];
+       })
+       {
+diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+index ba50e0f70de0..1ce1a561f986 100644
+--- a/pkgs/development/compilers/julia/generic.nix
++++ b/pkgs/development/compilers/julia/generic.nix
+@@ -105,11 +105,15 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     patchShebangs .
+   ''
+-  + lib.optionalString (lib.versionAtLeast version "1.11") ''
+-    substituteInPlace deps/curl.mk \
+-      --replace-fail 'jxf $(notdir $<)' \
+-                     'jxf $(notdir $<) && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" curl-$(CURL_VER)/scripts/cd2nroff'
+-  ''
++  +
++    # curl's cd2nroff script is invoked with a `#!/usr/bin/env perl` shebang after
++    # its source is extracted, so `patchShebangs` can't reach it; fix it up during
++    # the extraction step itself.
++    ''
++      substituteInPlace deps/curl.mk \
++        --replace-fail 'jxf $(notdir $<)' \
++                       'jxf $(notdir $<) && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" curl-$(CURL_VER)/scripts/cd2nroff'
++    ''
+   + lib.optionalString (lib.versionOlder version "1.12") ''
+     substituteInPlace deps/tools/common.mk \
+       --replace-fail "CMAKE_COMMON := " "CMAKE_COMMON := ${lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10"} "
