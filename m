@@ -1,54 +1,34 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] garage_1: mark as eol, nixos/garage: improve and fix option descriptions
-Date: Mon, 02 Nov 2026 00:03:19 +0000
-Message-ID: <582016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/tests: remove garage_1 test
+Date: Mon, 02 Nov 2026 00:03:20 +0000
+Message-ID: <582016.patch.0a725ba95f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <582016@nixpkgs.nixlore.dev>
+References: <582016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582016/commits/0a725ba95f4aebcc05f9d1cfabc3b0d93d8b3bee
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was confirmed in the garage matrix room that garage_1 can be considered EoL at this point.
-
-Marking as EoL gives Users the chance to still perform an update. Though to be fair that will be rather painful given that it will no longer be cached by hydra.
-It should be dropped at a later point in time.
-
-I've also cleaned up our docs and fixed some links while at it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+garage_1 will be marked as EoL and the test therefore will no longer run.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582016
-base-commit: 44aab8c72ccb99a96d9d220483edb2dd72313fdc
+ nixos/tests/all-tests.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2a8a0124cfad..24706e550423 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -724,10 +724,6 @@ in
+   ft2-clone = runTest ./ft2-clone.nix;
+   galene = discoverTests (import ./galene.nix { inherit runTest; });
+   gancio = runTest ./gancio.nix;
+-  garage_1 = import ./garage {
+-    inherit runTest;
+-    package = pkgsLinux.garage_1;
+-  };
+   garage_2 = import ./garage {
+     inherit runTest;
+     package = pkgsLinux.garage_2;
