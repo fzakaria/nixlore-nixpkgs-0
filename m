@@ -1,19 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.10.0 -> 26.11.0
-Date: Mon, 02 Nov 2026 17:46:46 +0000
-Message-ID: <582119.r5740820772@nixpkgs.nixlore.dev>
-In-Reply-To: <582119@nixpkgs.nixlore.dev>
-References: <582119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: remove gtk2 dependency
+Date: Mon, 02 Nov 2026 19:50:35 +0000
+Message-ID: <582158.r5742435468@nixpkgs.nixlore.dev>
+In-Reply-To: <582158@nixpkgs.nixlore.dev>
+References: <582158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582119#pullrequestreview-5740820772
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582158#pullrequestreview-5742435468
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`actual-client` seems to work
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
