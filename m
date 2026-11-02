@@ -1,17 +1,17 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysk: 3.8.1 -> 3.8.2
-Date: Mon, 02 Nov 2026 19:43:53 +0000
-Message-ID: <582326.r5742356213@nixpkgs.nixlore.dev>
-In-Reply-To: <582326@nixpkgs.nixlore.dev>
-References: <582326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.14.9 -> 0.15.0
+Date: Mon, 02 Nov 2026 19:46:20 +0000
+Message-ID: <582324.r5742385274@nixpkgs.nixlore.dev>
+In-Reply-To: <582324@nixpkgs.nixlore.dev>
+References: <582324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582326#pullrequestreview-5742356213
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582324#pullrequestreview-5742385274
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: k0ral <k0ral@users.noreply.github.com>
+Reviewed-by: berbiche <berbiche@users.noreply.github.com>
