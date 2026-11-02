@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Test driver doctests
-Date: Mon, 02 Nov 2026 08:05:53 +0000
-Message-ID: <581841.rc4440070545@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 08:13:51 +0000
+Message-ID: <581841.rc4440127181@nixpkgs.nixlore.dev>
 In-Reply-To: <581841.rc4437327181@nixpkgs.nixlore.dev>
 References: <581841@nixpkgs.nixlore.dev> <581841.rc4437327181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581841#discussion_r4440070545
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581841#discussion_r4440127181
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            tuple_from_line(line)
 > +            parsed
 
-the assert in old line 473 could never fire in this context, because `tuple_from_line` was only called after filtering `None` values out in old line 480. As `tuple_from_line` was not used elsewhere, the assert was dead code in this case.
+Ahh you're right, apologies, resolving.
