@@ -1,51 +1,74 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paseo{,-hub}: upgrade to nodejs 26
-Date: Mon, 02 Nov 2026 02:45:42 +0000
-Message-ID: <582064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paseo: upgrade nodejs to v26
+Date: Mon, 02 Nov 2026 02:45:43 +0000
+Message-ID: <582064.patch.6a95e294dbf4@nixpkgs.nixlore.dev>
+In-Reply-To: <582064@nixpkgs.nixlore.dev>
+References: <582064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582064/commits/6a95e294dbf482f47a2757143ec1b3ebb09608ae
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #581880
-
-LLM assisted bump and testing of outputs. No significant closure growth.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-By: OpenAI GPT-6.1 Sol high in omp/18.14.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582064
-base-commit: 0a8cebe781f96e0f733579a33d04748e43194bd6
+ pkgs/by-name/pa/paseo/desktop.nix | 2 ++
+ pkgs/by-name/pa/paseo/package.nix | 8 +++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paseo/desktop.nix b/pkgs/by-name/pa/paseo/desktop.nix
+index b5b249d65abe..ed5dbf2fb262 100644
+--- a/pkgs/by-name/pa/paseo/desktop.nix
++++ b/pkgs/by-name/pa/paseo/desktop.nix
+@@ -2,6 +2,7 @@
+   meta,
+   nodejs,
+   npmDeps,
++  npmDepsFetcherVersion,
+   src,
+   version,
+ 
+@@ -27,6 +28,7 @@ buildNpmPackage {
+     src
+     nodejs
+     npmDeps
++    npmDepsFetcherVersion
+     ;
+ 
+   __structuredAttrs = true;
+diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
+index 1c65426d59bb..39881dba0faa 100644
+--- a/pkgs/by-name/pa/paseo/package.nix
++++ b/pkgs/by-name/pa/paseo/package.nix
+@@ -7,7 +7,7 @@
+   libuv,
+   makeWrapper,
+   nix-update-script,
+-  nodejs_22,
++  nodejs_26,
+   python3,
+   stdenv,
+ }:
+@@ -26,9 +26,10 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-gtmTf6gbCczT18jk4ZYrNhcW3b6it1yVCnvZqa6gOsA=";
+   };
+ 
+-  nodejs = nodejs_22;
++  nodejs = nodejs_26;
+ 
+-  npmDepsHash = "sha256-6C4Rjh0mRVrC9akBVGK0NZaCaLJhwKObT7HrgPmcvyw=";
++  npmDepsFetcherVersion = 2;
++  npmDepsHash = "sha256-uIw3h6ObE0ojmKDFzZlNJjGyxHUPYXN0xKLjlcrrIws=";
+ 
+   npmRebuildFlags = [ "--ignore-scripts" ];
+ 
+@@ -107,6 +108,7 @@ buildNpmPackage (finalAttrs: {
+         meta
+         nodejs
+         npmDeps
++        npmDepsFetcherVersion
+         src
+         version
+         ;
