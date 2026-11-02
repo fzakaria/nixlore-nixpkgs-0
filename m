@@ -1,13 +1,13 @@
-From: "ndossche" <ndossche@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php: add missing phase hooks
-Date: Mon, 02 Nov 2026 10:17:54 +0000
-Message-ID: <581941.rc4441180720@nixpkgs.nixlore.dev>
-In-Reply-To: <581941.patch.1bd9ffc55d41@nixpkgs.nixlore.dev>
-References: <581941@nixpkgs.nixlore.dev> <581941.patch.1bd9ffc55d41@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 10:30:05 +0000
+Message-ID: <581941.rc4441293440@nixpkgs.nixlore.dev>
+In-Reply-To: <581941.rc4441180720@nixpkgs.nixlore.dev>
+References: <581941@nixpkgs.nixlore.dev> <581941.rc4441180720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581941#discussion_r4441180720
-X-GitHub-Login: ndossche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581941#discussion_r4441293440
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      NO_INTERACTON=yes make test --show-diff
 
-```suggestion
-      NO_INTERACTON=yes make test TESTS="--show-diff"
-```
+Thank you, fixed.
