@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 1.12.4 -> 1.13.0
-Date: Mon, 02 Nov 2026 16:37:03 +0000
-Message-ID: <580511.merged.1793637423@nixpkgs.nixlore.dev>
-In-Reply-To: <580511@nixpkgs.nixlore.dev>
-References: <580511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.chromadb: update dependencies
+Date: Mon, 02 Nov 2026 16:41:07 +0000
+Message-ID: <580508.c6582678760@nixpkgs.nixlore.dev>
+In-Reply-To: <580508@nixpkgs.nixlore.dev>
+References: <580508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580511
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580508#issuecomment-6582678760
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d9d2aa716063bd5ab9dd65e1dbbc677b80ac25.
+resolved merge conflict since https://github.com/NixOS/nixpkgs/pull/581266 got merged
