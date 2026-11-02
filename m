@@ -1,76 +1,41 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.4 -> 2.3.5
-Date: Mon, 02 Nov 2026 13:52:21 +0000
-Message-ID: <582220.c6578882820@nixpkgs.nixlore.dev>
-In-Reply-To: <582220@nixpkgs.nixlore.dev>
-References: <582220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-pages: 0.9.1 -> 0.10.2
+Date: Mon, 02 Nov 2026 13:52:46 +0000
+Message-ID: <582216.c6578890958@nixpkgs.nixlore.dev>
+In-Reply-To: <582216@nixpkgs.nixlore.dev>
+References: <582216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582220#issuecomment-6578882820
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216#issuecomment-6578890958
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 582220`
-Commit: [`8cb1758916dea525be47d833ebe83b67bcbb752a`](https://github.com/NixOS/nixpkgs/commit/8cb1758916dea525be47d833ebe83b67bcbb752a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cb1758916dea525be47d833ebe83b67bcbb752a..pull/582220/head))
-Merge: [`72c751a3c66fa91ae83f8939f2ad0f95beac9444`](https://github.com/NixOS/nixpkgs/commit/72c751a3c66fa91ae83f8939f2ad0f95beac9444)
+Command: `nixpkgs-review pr 582216 -a git-pages.tests`
+Commit: [`e4604cf010217f86d7f4e32189bbb1bfaa8fe902`](https://github.com/NixOS/nixpkgs/commit/e4604cf010217f86d7f4e32189bbb1bfaa8fe902) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4604cf010217f86d7f4e32189bbb1bfaa8fe902..pull/582216/head))
+Merge: [`be13e7ee8e06b626e862d94858ddcab4ece9cf27`](https://github.com/NixOS/nixpkgs/commit/be13e7ee8e06b626e862d94858ddcab4ece9cf27)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41456128597/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41455875251/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/8fdjdgg1rpvh7a4570pxqd410kmp0jhg-miniflux-2.3.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/85i9v1pmyj2mqnp4rky1bg82igymcxlk-miniflux-2.3.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/g07kxbmicynp5h2cnkv16zxzvxizwzdn-miniflux-2.3.5
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- miniflux
+- git-pages
+- git-pages-cli
+- git-pages.tests.git-pages-modular
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- miniflux
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- miniflux
+- git-pages
+- git-pages-cli
+- git-pages.tests.git-pages-modular
