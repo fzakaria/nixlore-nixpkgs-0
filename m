@@ -1,40 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losslesscut: 3.70.1 -> 3.70.2-unstable-2026-10-24 (bump Electron to 45)
-Date: Mon, 02 Nov 2026 10:47:04 +0000
-Message-ID: <578915.c6575218342@nixpkgs.nixlore.dev>
-In-Reply-To: <578915@nixpkgs.nixlore.dev>
-References: <578915@nixpkgs.nixlore.dev>
+Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
+Date: Mon, 02 Nov 2026 15:35:35 +0000
+Message-ID: <578819.c6581189660@nixpkgs.nixlore.dev>
+In-Reply-To: <578819@nixpkgs.nixlore.dev>
+References: <578819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915#issuecomment-6575218342
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6581189660
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for the additional details. I think your Mesa source bisect may not be conclusive because you were building older Mesa commits using the newer Nixpkgs package recipe. Changes in the build configuration, patches or dependencies could make even an otherwise working upstream Mesa revision fail.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+I compared the Nixpkgs changes between `b2433d2` and `fec112a`. The Mesa package itself only changes its version and source hash, with no apparent recipe changes. This makes an upstream Mesa regression plausible, although other changes in the overall package environment may still matter.
 
-Command: `nixpkgs-review pr 578915`
-Commit: [`d4af0d0d6fbce200235b6078c6fd7725f32c9050`](https://github.com/NixOS/nixpkgs/commit/d4af0d0d6fbce200235b6078c6fd7725f32c9050) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4af0d0d6fbce200235b6078c6fd7725f32c9050..pull/578915/head))
-Merge: [`8a7c83620e2420233ac88f842fc604283c6feb2c`](https://github.com/NixOS/nixpkgs/commit/8a7c83620e2420233ac88f842fc604283c6feb2c)
+I also compared the `LD_DEBUG=libs` logs. Wine loads the expected Mesa EGL vendor library in both cases, so this doesn't look like a library search path issue.
 
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/41034841574/attempts/3
+One useful next step would be to check the EGL client extensions and native OpenGL initialization on both versions:
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+**1. EGL client extensions**
+```bash
+eglinfo -c
+```
+In particular, does `EGL_KHR_client_get_all_proc_addresses` appear in both versions?
 
-- losslesscut
+**2. Native EGL/GLX initialization**
+```bash
+eglinfo -B
+glxinfo -B
+```
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- losslesscut
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Wine checks `EGL_KHR_client_get_all_proc_addresses` through `eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS)` before creating an EGL display. Comparing these results should help narrow down whether the regression is in Mesa's EGL client extension handling or somewhere else in the graphics stack.
