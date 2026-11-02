@@ -1,38 +1,32 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/55] super-productivity: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:16 +0000
-Message-ID: <582104.patch.1b0fa3c64d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/55] python3Packages.banks: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:20:17 +0000
+Message-ID: <582104.patch.82ee28e1c8aa@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/1b0fa3c64d5706b7ab226bf65adbf7541530e14b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/82ee28e1c8aa2f4d595dbe90cbc4316eb3608725
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/super-productivity/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/banks/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 4b9b34ae9c9c..43c93a651fcd 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -42,6 +42,7 @@ buildNpmPackage (finalAttrs: {
-       inherit (finalAttrs) version src;
+diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
+index 993a4c630749..88e68fa99d67 100644
+--- a/pkgs/development/python-modules/banks/default.nix
++++ b/pkgs/development/python-modules/banks/default.nix
+@@ -29,8 +29,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-+8TDRnZGPYDG0WFDVvr7Fj+JKT4+/RRjNEs+dqPHtAw=";
+   };
  
-       nativeBuildInputs = [
-+        cacert
-         prefetch-npm-deps
-         rsync
-       ];
-@@ -55,7 +56,6 @@ buildNpmPackage (finalAttrs: {
-         # this flag.
-         FORCE_EMPTY_CACHE = true;
-         NPM_FETCHER_VERSION = "2";
--        SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-       };
+-  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
++  nativeBuildInputs = [ cacert ];
+   build-system = [ hatchling ];
  
-       buildPhase = ''
+   dependencies = [
