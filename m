@@ -1,44 +1,49 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux: enable strictDeps
-Date: Mon, 02 Nov 2026 07:40:07 +0000
-Message-ID: <582122.patch.66cf38e12fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <582122@nixpkgs.nixlore.dev>
-References: <582122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] send: 3.4.27 -> 3.5.0
+Date: Mon, 02 Nov 2026 07:43:22 +0000
+Message-ID: <582123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582122/commits/66cf38e12fb126549bc9bf3de003fb0b94a505ae
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582123
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f64ec742590f755a532f3e14b8e5f678d443521)
----
- pkgs/os-specific/linux/kernel/build.nix   | 1 +
- pkgs/os-specific/linux/kernel/generic.nix | 1 +
- 2 files changed, 2 insertions(+)
+#581880
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 91340c212afd..f9af2040c338 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -187,6 +187,7 @@ lib.makeOverridable (
-     inherit pname version src;
- 
-     __structuredAttrs = true;
-+    strictDeps = true;
- 
-     enableParallelBuilding = true;
- 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 9f9bdd85374f..77e165b03e37 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -253,6 +253,7 @@ lib.makeOverridable (
-       enableParallelBuilding = true;
- 
-       __structuredAttrs = true;
-+      strictDeps = true;
- 
-       passthru = rec {
-         module = import ../../../../nixos/modules/system/boot/kernel_config.nix;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582123
+base-commit: c66f0214574521edb73a4baccc90d0905891a021
