@@ -1,30 +1,37 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme-dns: removed outdated broken flag for Darwin
-Date: Mon, 02 Nov 2026 18:20:19 +0000
-Message-ID: <582342.patch.844091c74a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <582342@nixpkgs.nixlore.dev>
-References: <582342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mako: changed systemdMinimal to systemdLibs
+Date: Mon, 02 Nov 2026 18:23:13 +0000
+Message-ID: <582343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582342/commits/844091c74a1b23f3850a4b9e91a4c6bd76cdec19
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582343
+X-GitHub-Login: BrockoliniMorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acme-dns/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Mako doesn't need the executables of systemd, only the libraries. Tested on NixOS x86_64-linux, builds fine and functions the same.
 
-diff --git a/pkgs/by-name/ac/acme-dns/package.nix b/pkgs/by-name/ac/acme-dns/package.nix
-index 52531d21e63e..9cc3049b623f 100644
---- a/pkgs/by-name/ac/acme-dns/package.nix
-+++ b/pkgs/by-name/ac/acme-dns/package.nix
-@@ -33,7 +33,5 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ emilylange ];
-     mainProgram = "acme-dns";
--    # Tests time out on darwin.
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582343
+base-commit: 2791c343e4075d8eee27d8a6b2bd8792111fe717
