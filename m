@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] girara,zathuraPkgs: cleanup and modernize
-Date: Mon, 02 Nov 2026 00:20:14 +0000
-Message-ID: <568046.merged.1793578814@nixpkgs.nixlore.dev>
-In-Reply-To: <568046@nixpkgs.nixlore.dev>
-References: <568046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: make compound licenses the default
+Date: Mon, 02 Nov 2026 07:28:13 +0000
+Message-ID: <568049.r5733240965@nixpkgs.nixlore.dev>
+In-Reply-To: <568049@nixpkgs.nixlore.dev>
+References: <568049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568049#pullrequestreview-5733240965
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79c73e9978f1519e83acbf95b396087a4d2cfb5b.
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
