@@ -1,82 +1,49 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc_1_98: use llvmPackages_22
-Date: Mon, 02 Nov 2026 13:12:57 +0000
-Message-ID: <582229.patch.6787b0ed0b71@nixpkgs.nixlore.dev>
-In-Reply-To: <582229@nixpkgs.nixlore.dev>
-References: <582229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-26.05] docker-compose: {5.4.0 -> 5.6.1,move to by-name,cleanup}
+Date: Mon, 02 Nov 2026 13:13:22 +0000
+Message-ID: <582230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582229/commits/6787b0ed0b71d37ca74a81afad1571441d784830
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582230
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See item number 2 at the top of the file, and
-https://github.com/rust-lang/rust/blob/1.98.1/.gitmodules#L28.
+Bump for security reasons. See [this comment](https://github.com/NixOS/nixpkgs/pull/581285#issuecomment-6577086036). Master PR #581285
 
-Fixes cargo-binstall 1.26.1, which failed to compile its `adler32furious`
-dependency because of the following error (caused by the LLVM version mismatch):
+## Things done
 
-```
-intrinsic signature mismatch for `llvm.x86.avx512.vpdpbusd.256`:
-expected signature `<8 x i32> (<8 x i32>, <8 x i32>, <8 x i32>)`,
-found `<8 x i32> (<8 x i32>, <32 x i8>, <32 x i8>)`
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(cherry picked from commit aa0cf492b8fbf63b2bfb5ad0fbe070c5a85ba1fb)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/compilers/rust/1_98.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/1_98.nix b/pkgs/development/compilers/rust/1_98.nix
-index 66fd5d234524..9f98311a6fb8 100644
---- a/pkgs/development/compilers/rust/1_98.nix
-+++ b/pkgs/development/compilers/rust/1_98.nix
-@@ -25,7 +25,7 @@
-   pkgsTargetTarget,
-   makeRustPlatform,
-   wrapRustcWith,
--  llvmPackages,
-+  llvmPackages_22,
-   llvm,
-   cargo-auditable,
-   wrapCCWith,
-@@ -35,7 +35,7 @@
- let
-   llvmSharedFor =
-     pkgSet:
--    pkgSet.llvmPackages.libllvm.override (
-+    pkgSet.llvmPackages_22.libllvm.override (
-       {
-         enableSharedLibraries = true;
-       }
-@@ -43,7 +43,7 @@ let
-         # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-         stdenv = pkgSet.stdenv.override {
-           allowedRequisites = null;
--          cc = pkgSet.pkgsBuildHost.llvmPackages.clangUseLLVM;
-+          cc = pkgSet.pkgsBuildHost.llvmPackages_22.clangUseLLVM;
-         };
-       }
-     );
-@@ -56,8 +56,9 @@ import ./default.nix
-     llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-     llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-     llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-+    llvmPackages = llvmPackages_22;
- 
--    inherit llvmPackages cargo-auditable;
-+    inherit cargo-auditable;
- 
-     # For use at runtime
-     llvmShared = llvmSharedFor pkgsHostTarget;
-@@ -93,7 +94,7 @@ import ./default.nix
- 
-   (
-     removeAttrs args [
--      "llvmPackages"
-+      "llvmPackages_22"
-       "llvm"
-       "wrapCCWith"
-       "overrideCC"
+GitHub: https://github.com/NixOS/nixpkgs/pull/582230
+base-commit: 41dcd6261aee8fbdb17022a103e474a7a41a425b
