@@ -1,25 +1,39 @@
-From: "LambdaBytes" <LambdaBytes@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sping: init at 1.6.0
-Date: Sat, 31 Oct 2026 23:27:56 +0000
-Message-ID: <569222.c6550577804@nixpkgs.nixlore.dev>
-In-Reply-To: <569222@nixpkgs.nixlore.dev>
-References: <569222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] contract: fileSecrets
+Date: Mon, 02 Nov 2026 16:20:09 +0000
+Message-ID: <569488.rc4444815675@nixpkgs.nixlore.dev>
+In-Reply-To: <569488.rc4391460192@nixpkgs.nixlore.dev>
+References: <569488@nixpkgs.nixlore.dev> <569488.rc4391460192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569222#issuecomment-6550577804
-X-GitHub-Login: LambdaBytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#discussion_r4444815675
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Defelo,
+> diff --git a/lib/contracts/definitions/file-secrets.nix b/lib/contracts/definitions/file-secrets.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  # ```
+> +  interface = {
+> +    _file = ./file-secrets.nix;
+> +    options = {
+> +      request = mkOption {
+> +        description = "Request of the file secrets contract: the consumer states the file permissions it needs.";
+> +        type = types.submodule {
+> +          options = {
 
-Would you be willing to take a look at this PR when you have a moment? It adds sping, a Rust-based CLI for real-time network diagnostics.
+> another question from lassulus: doesn't nixos already use systemd LoadCredential or tmpfiles.d for secrets?
 
-The previous review feedback has been addressed, and the latest nixpkgs-review passed on x86_64-linux, aarch64-linux, and aarch64-darwin.
+i think the premise behind this question is: if these formats might already consume given types/formats, what point is there in standardizing?
+to this, i'd say that these are a downstream use-case that might use given types/formats, perhaps similar to how `response` might offer a given type - but having use-cases is a prerequisite to contracts adding value, with in these cases standardizing the request type as the value (for this PR so far - the follow-up would add default providers to contracts).
+that maybe brings this down to:
 
-The official GitHub Actions Test workflow still appears to be awaiting maintainer approval, while the older runs expired after 30 days without executing any jobs.
+> it might also be preferable to have this handled in systemd rather than by the provider? (in which case, how much of this might even be left...? - @lassulus would like throw out mode + owner + group)
 
-If you could help with the review and CI approval, or point me to another available committer, I’d really appreciate it.
+`LoadCredential` I would see as a downstream use-case common to this kind of contract in NixOS, while `tmpfiles.d` would seem like one potential provider. as such, i think these in fact strengthen the case for the contract, in the sense neither subsume its function. permissions seem handled differently in `tmpfiles.d`, [age/sops](https://gist.github.com/KiaraGrouwstra/d44171f5f8482f7c480c66686866cd4a#file-usage-without-contracts-nix), `pkgs.writeText`, as well as in clients to vault/openbao, which is exactly the point - we have a case where we can factor logic between consumers vs providers, and might as well take it.
 
-Thanks for your time!
+> is this not specific at least to nixos (/ finix?)
+
+this point i can maybe make more clear, i'll push an update on this
