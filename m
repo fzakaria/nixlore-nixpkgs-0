@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.vcrpy: 8.3.0 -> 9.4.2
-Date: Mon, 02 Nov 2026 18:07:22 +0000
-Message-ID: <582337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.vcrpy: 8.3.0 -> 9.4.2
+Date: Mon, 02 Nov 2026 18:07:23 +0000
+Message-ID: <582337.patch.24dc4829de39@nixpkgs.nixlore.dev>
+In-Reply-To: <582337@nixpkgs.nixlore.dev>
+References: <582337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582337/commits/24dc4829de39dd22174f6594fca2d6336d61e26e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,71 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/kevin1024/vcrpy/compare/v8.3.0...v9.4.2
 
 Changelog: https://github.com/kevin1024/vcrpy/blob/v9.4.2/docs/changelog.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582337
-base-commit: a7e8b4ff9881a5217105df4aa9fe0cad3202c1e0
+ pkgs/development/python-modules/vcrpy/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
+index 9d80b8fc1620..1982f1028aa0 100644
+--- a/pkgs/development/python-modules/vcrpy/default.nix
++++ b/pkgs/development/python-modules/vcrpy/default.nix
+@@ -7,47 +7,40 @@
+   pytest-httpbin,
+   pytestCheckHook,
+   pyyaml,
+-  six,
+   urllib3,
+-  yarl,
+   wrapt,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "vcrpy";
+-  version = "8.3.0";
++  version = "9.4.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kevin1024";
+     repo = "vcrpy";
+     tag = "v${version}";
+-    hash = "sha256-WQLWUr1EgOibdAVVASxMzeFi1YikYAjjye/NtCEJ6Kk=";
++    hash = "sha256-Ya9hUxzfjIf7wtRey63SiCbdtiL8Msb7/o9B+1hFZ94=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     pyyaml
+-    six
+-    urllib3
+     wrapt
+-    yarl
+   ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-httpbin
+     pytestCheckHook
++    urllib3
+   ];
+ 
+   disabledTestPaths = [ "tests/integration" ];
+ 
+   disabledTests = [
+     "TestVCRConnection"
+-    # https://github.com/kevin1024/vcrpy/issues/645
+-    "test_get_vcr_with_matcher"
+-    "test_testcase_playback"
+   ];
+ 
+   pythonImportsCheck = [ "vcr" ];
+@@ -55,7 +48,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Automatically mock your HTTP interactions to simplify and speed up testing";
+     homepage = "https://github.com/kevin1024/vcrpy";
+-    changelog = "https://github.com/kevin1024/vcrpy/releases/tag/${src.tag}";
++    changelog = "https://github.com/kevin1024/vcrpy/blob/${src.tag}/docs/changelog.rst";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
