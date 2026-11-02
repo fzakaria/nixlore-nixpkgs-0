@@ -1,26 +1,50 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] whisparr_2: 2.0.0.2151 -> 2.2.0-develop.404, build from source
-Date: Mon, 02 Nov 2026 18:00:24 +0000
-Message-ID: <580770.rc4445876048@nixpkgs.nixlore.dev>
-In-Reply-To: <580770.rc4443374906@nixpkgs.nixlore.dev>
-References: <580770@nixpkgs.nixlore.dev> <580770.rc4443374906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-machines: 358 -> 359
+Date: Mon, 02 Nov 2026 18:07:31 +0000
+Message-ID: <580799.c6584567972@nixpkgs.nixlore.dev>
+In-Reply-To: <580799@nixpkgs.nixlore.dev>
+References: <580799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580770#discussion_r4445876048
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580799#issuecomment-6584567972
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisparr_2/package.nix b/pkgs/by-name/wh/whisparr_2/package.nix
-> @@ -1,97 +1,189 @@
->  {
-> +  buildDotnetModule,
-> +  dotnetCorePackages,
-> +  fetchFromGitHub,
-> +  fetchYarnDeps,
-> +  ffmpeg-headless,
+## `nixpkgs-review` result
 
-`radarr`/`sonarr` have moved off of `Servarr.FFprobe` on their develop branches; I think we're just waiting for a stable release to get minted with the changes. This build targets a dev release, so it picks up the change early. Hopefully we can drop `servarr-ffmpeg` completely from nixpkgs soon, since it is 4 major versions behind `ffmpeg-headless` at this point.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-On `withFFmpeg`, some feedback would actually be very appreciated. I was thinking more about [this comment](https://github.com/NixOS/nixpkgs/pull/541612#discussion_r4135356066) on my source `whisparr_3` build, and I'm not actually sure why we would ever want to use the bundled `ffprobe`, both from a security and simplicity perspective. It seems like it was added to `sonarr` without discussion, copied to `radarr` without discussion, and then I cargo-culted to `whisparr_3`.
+Command: `nixpkgs-review pr 580799 --package cockpit-podman --package cockpit-machines --package nixosTests.cockpit --package cockpit-zfs --package cockpit-files --package cockpit`
+Commit: `af77692ea84d7f3525cdf4aaf3b225b0d232d161`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.cockpit
+
+  ✅ 5 packages built:
+
+- cockpit-files
+- cockpit-machines
+- cockpit-podman
+- cockpit-zfs
+- cockpit
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.cockpit
+
+  ✅ 5 packages built:
+
+- cockpit-machines
+- cockpit-podman
+- cockpit-zfs
+- cockpit-files
+- cockpit
