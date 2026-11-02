@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 14.8.0 -> 14.9.1
-Date: Mon, 02 Nov 2026 21:39:36 +0000
-Message-ID: <582203.merged.1793655576@nixpkgs.nixlore.dev>
-In-Reply-To: <582203@nixpkgs.nixlore.dev>
-References: <582203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.174 -> 0.2.176
+Date: Mon, 02 Nov 2026 21:44:00 +0000
+Message-ID: <582204.merged.1793655840@nixpkgs.nixlore.dev>
+In-Reply-To: <582204@nixpkgs.nixlore.dev>
+References: <582204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582204
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63dd67f48402ea1f547108aac3bc749e06e3484a.
+Merged into master as 5a1d23139522f1f340e2e177b07835cc241ccc04.
