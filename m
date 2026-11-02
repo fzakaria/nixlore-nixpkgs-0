@@ -1,17 +1,15 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cockpit-machines: 358 -> 359
-Date: Mon, 02 Nov 2026 18:07:57 +0000
-Message-ID: <580799.r5741094791@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:08:09 +0000
+Message-ID: <580799.c6584582702@nixpkgs.nixlore.dev>
 In-Reply-To: <580799@nixpkgs.nixlore.dev>
 References: <580799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580799#pullrequestreview-5741094791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580799#issuecomment-6584582702
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
