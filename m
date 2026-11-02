@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/goeland: init
-Date: Sun, 01 Nov 2026 14:48:45 +0000
-Message-ID: <563136.merged.1793544525@nixpkgs.nixlore.dev>
-In-Reply-To: <563136@nixpkgs.nixlore.dev>
-References: <563136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.fastmcp: 3.4.7 -> 4.0.10
+Date: Mon, 02 Nov 2026 17:19:52 +0000
+Message-ID: <563493.c6583563547@nixpkgs.nixlore.dev>
+In-Reply-To: <563493@nixpkgs.nixlore.dev>
+References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563136
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#issuecomment-6583563547
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad8328889c9fbb15277c129bd87cd98f850d728.
+as long as this PR may need some more review time before it can get merged (is that so? not sure, but open for a bit now), should we maybe split it up into fixing fastmcp (-slim) version 3.x, which could be merged directly and would fix a bunch of packages, and then the update to fastmcp 4.x, which will be merged when reviews are done?
+
+This way, quite a few packages will work again, right? Or am I overlooking something?
