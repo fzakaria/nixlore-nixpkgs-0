@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.59 -> 0.4.61
-Date: Mon, 02 Nov 2026 00:44:59 +0000
-Message-ID: <581932.merged.1793580299@nixpkgs.nixlore.dev>
-In-Reply-To: <581932@nixpkgs.nixlore.dev>
-References: <581932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.garmin_connect: 3.0.20 -> 3.0.21
+Date: Mon, 02 Nov 2026 00:49:24 +0000
+Message-ID: <581910.merged.1793580564@nixpkgs.nixlore.dev>
+In-Reply-To: <581910@nixpkgs.nixlore.dev>
+References: <581910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581910
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c826d324093bcd7360ac59840f814b0bd3125ab.
+Merged into master as 577e5b3393ab727c2cd3768ef981a7ba7d8c120d.
