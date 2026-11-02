@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytest-recording: fix test failure
-Date: Mon, 02 Nov 2026 17:57:50 +0000
-Message-ID: <581988.rc4445847071@nixpkgs.nixlore.dev>
-In-Reply-To: <581988.patch.01662759c314@nixpkgs.nixlore.dev>
-References: <581988@nixpkgs.nixlore.dev> <581988.patch.01662759c314@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:27:50 +0000
+Message-ID: <581988.rc4446181717@nixpkgs.nixlore.dev>
+In-Reply-To: <581988.rc4445847071@nixpkgs.nixlore.dev>
+References: <581988@nixpkgs.nixlore.dev> <581988.rc4445847071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581988#discussion_r4445847071
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581988#discussion_r4446181717
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # fixes test_pytest_vcr_incompatibility test
 
-I assume this only fixes it because it removes the reference to pluggy? After all, `git bisect` points to fe4909ad88eb8d8e21e25af5bfdd5d1748f2c4e9 being the culprit.
+Can't check right now, but I thought the offending line changed in the patch was something related to importing some vcr module.
+I'm not quite sure how that relates to a pluggy update, but it seems plausible.
