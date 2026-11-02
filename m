@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansilove: 4.2.2 -> 4.2.3
-Date: Mon, 02 Nov 2026 21:27:54 +0000
-Message-ID: <582059.r5743601762@nixpkgs.nixlore.dev>
-In-Reply-To: <582059@nixpkgs.nixlore.dev>
-References: <582059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-clipboard-rs: 0.9.4 -> 0.9.5
+Date: Mon, 02 Nov 2026 21:28:38 +0000
+Message-ID: <582062.r5743610714@nixpkgs.nixlore.dev>
+In-Reply-To: <582062@nixpkgs.nixlore.dev>
+References: <582062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582059#pullrequestreview-5743601762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582062#pullrequestreview-5743610714
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
