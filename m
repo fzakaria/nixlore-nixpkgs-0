@@ -1,72 +1,47 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gremlinpython: 3.8.0 -> 3.8.2
-Date: Mon, 02 Nov 2026 20:33:26 +0000
-Message-ID: <582399.patch.6ed07a8e49b2@nixpkgs.nixlore.dev>
-In-Reply-To: <582399@nixpkgs.nixlore.dev>
-References: <582399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] universal-android-debloater: 1.2.0 -> 1.3.1, uad-cli: init at 1.3.1
+Date: Mon, 02 Nov 2026 20:35:23 +0000
+Message-ID: <582392.c6587829175@nixpkgs.nixlore.dev>
+In-Reply-To: <582392@nixpkgs.nixlore.dev>
+References: <582392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582399/commits/6ed07a8e49b29fca895a4cd0e103a500189ebf46
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582392#issuecomment-6587829175
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gremlinpython/default.nix  | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
-index 19881387cec4..bf2ea26c0709 100644
---- a/pkgs/development/python-modules/gremlinpython/default.nix
-+++ b/pkgs/development/python-modules/gremlinpython/default.nix
-@@ -18,14 +18,14 @@ buildPythonPackage rec {
-   __structuredAttrs = true;
- 
-   pname = "gremlinpython";
--  version = "3.8.0";
-+  version = "3.8.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "tinkerpop";
-     tag = version;
--    hash = "sha256-dslSvtne+0mobjhjZDiO7crQE3aW5wEMWw7l3LkBTV8=";
-+    hash = "sha256-5lAcBFDj1babD6qklSnevL5Ad570I2gTJF3BcuDZfao=";
-   };
- 
-   patches = [
-@@ -39,9 +39,6 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     cd gremlin-python/src/main/python
--
--    substituteInPlace gremlin_python/__init__.py \
--      --replace-fail ".dev1" ""
-   '';
- 
-   build-system = [ setuptools ];
-@@ -71,14 +68,14 @@ buildPythonPackage rec {
- 
-   # many tests expect a running tinkerpop server
-   disabledTestPaths = [
--    "tests/driver/test_client.py"
--    "tests/driver/test_driver_remote_connection.py"
--    "tests/driver/test_driver_remote_connection_http.py"
--    "tests/driver/test_driver_remote_connection_threaded.py"
--    "tests/driver/test_web_socket_client_behavior.py"
--    "tests/process/test_dsl.py"
--    "tests/process/test_traversal.py" # dead locks
--    "tests/structure/io/test_functionalityio.py"
-+    "tests/integration/driver/test_client.py"
-+    "tests/integration/driver/test_driver_remote_connection.py"
-+    "tests/integration/driver/test_driver_remote_connection_http.py"
-+    "tests/integration/driver/test_driver_remote_connection_threaded.py"
-+    "tests/integration/driver/test_web_socket_client_behavior.py"
-+    "tests/integration/process/test_dsl.py"
-+    "tests/integration/process/test_traversal.py" # dead locks
-+    "tests/integration/structure/io/test_functionalityio.py"
-   ];
- 
-   disabledTests = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 582392`
+Commit: [`5e81ca2144a4b33ec0f2f24f9c57d4ba9e004c60`](https://github.com/NixOS/nixpkgs/commit/5e81ca2144a4b33ec0f2f24f9c57d4ba9e004c60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e81ca2144a4b33ec0f2f24f9c57d4ba9e004c60..pull/582392/head))
+Merge: [`88a055e7f743b0fc3e6e91471ee41399cc91bd55`](https://github.com/NixOS/nixpkgs/commit/88a055e7f743b0fc3e6e91471ee41399cc91bd55)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/41517659798/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- uad-cli
+- universal-android-debloater
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- uad-cli
+- universal-android-debloater
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- universal-android-debloater
+:white_check_mark: 1 package built:
+
+- uad-cli
