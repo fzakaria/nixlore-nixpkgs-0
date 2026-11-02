@@ -1,15 +1,54 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-pages: 0.9.1 -> 0.10.2
-Date: Mon, 02 Nov 2026 14:06:34 +0000
-Message-ID: <582216.c6579175730@nixpkgs.nixlore.dev>
-In-Reply-To: <582216@nixpkgs.nixlore.dev>
-References: <582216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.3.6 -> 3.3.7
+Date: Mon, 02 Nov 2026 14:13:20 +0000
+Message-ID: <582201.c6579322027@nixpkgs.nixlore.dev>
+In-Reply-To: <582201@nixpkgs.nixlore.dev>
+References: <582201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216#issuecomment-6579175730
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582201#issuecomment-6579322027
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6411089643 means this should wait till branch off? I am not sure.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582201`
+Commit: `af0c58785c60b49da1fc644e3c58872344314090`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.pytensor
+- python313Packages.pytensor
+- python314Packages.pymc
+- python313Packages.pymc
+- python313Packages.bambi
+- python313Packages.nutpie
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.pytensor
+- python313Packages.pytensor
+- python313Packages.pymc
+- python314Packages.pymc
+- python313Packages.bambi
+- python313Packages.nutpie
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python314Packages.pytensor
+- python313Packages.pytensor
+- python314Packages.pymc
+- python313Packages.pymc
