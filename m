@@ -1,15 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/toxvpn: run as non-root, nixos/tests/toxvpn: init
-Date: Sun, 01 Nov 2026 09:14:52 +0000
-Message-ID: <555867.merged.1793524492@nixpkgs.nixlore.dev>
-In-Reply-To: <555867@nixpkgs.nixlore.dev>
-References: <555867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfuse: 0.6.2 -> 0.6.3
+Date: Mon, 02 Nov 2026 11:01:32 +0000
+Message-ID: <556038.c6575487408@nixpkgs.nixlore.dev>
+In-Reply-To: <556038@nixpkgs.nixlore.dev>
+References: <556038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555867
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556038#issuecomment-6575487408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db0747b104e0d36bea2f74246292fb8b34b54ff2.
+Successfully created backport PR for `release-26.05`:
+- #582190
