@@ -1,69 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] singularity: fix tests.image-hello-cowsay
-Date: Mon, 02 Nov 2026 10:30:48 +0000
-Message-ID: <582184.patch.1de145019fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <582184@nixpkgs.nixlore.dev>
-References: <582184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ccl 1.14 arm64
+Date: Mon, 02 Nov 2026 10:31:36 +0000
+Message-ID: <582183.r5735196149@nixpkgs.nixlore.dev>
+In-Reply-To: <582183@nixpkgs.nixlore.dev>
+References: <582183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582184/commits/1de145019fcb212aae9d2ee3ad8382ba77fd1c96
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582183#pullrequestreview-5735196149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since SingularityCE 4.4.2, helper binaries (mksquashfs, unsquashfs, ...)
-are located via the "root search path" / "user search path" config
-directives instead of $PATH, so the wrapped PATH was ignored and
-mksquashfs could not be found. Inject the Nixpkgs binary paths into the
-search-path defaults in config.go.
+Thanks for contributing to the documentation.
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 3939b1c0c0bcbee26e566d34f876a8098bc4b2d4)
----
- .../virtualization/singularity/packages.nix   | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index 3970040a3394..69c7b02d1bb1 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -43,7 +43,7 @@ let
-       };
- 
-   singularity =
--    callPackage
-+    (callPackage
-       (import ./generic.nix rec {
-         pname = "singularity-ce";
-         version = "4.4.2";
-@@ -82,8 +82,28 @@ let
-           "internal/pkg/util/env/clean.go" = [
-             "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-           ];
-+          # Since 4.4.2, SingularityCE locates helper binaries (mount,
-+          # mksquashfs, fusermount, ...) only via the "root search path" and
-+          # "user search path" directives, no longer via env.DefaultPath.
-+          # root search path (user search path is handled in postPatch below)
-+          "pkg/util/singularityconf/config.go" = [
-+            "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-+          ];
-         };
--      };
-+      }
-+    ).overrideAttrs
-+      (prevAttrs: {
-+        postPatch =
-+          prevAttrs.postPatch or ""
-+          # Inject the Nixpkgs binary paths into the default user search path,
-+          # after "$PATH" to keep the pre-4.4.2 lookup order.
-+          + ''
-+            substituteInPlace pkg/util/singularityconf/config.go \
-+              --replace-fail \
-+                '"$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"' \
-+                "\"\$PATH:$systemDefaultPath''${systemDefaultPath:+:}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin''${inputsDefaultPath:+:}$inputsDefaultPath\""
-+          '';
-+      });
- 
-   genOverridenNixos =
-     package: packageName:
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
