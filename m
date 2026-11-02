@@ -1,47 +1,33 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/team-list: sync node from github
-Date: Mon, 02 Nov 2026 02:34:08 +0000
-Message-ID: <582055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/team-list: sync node from github
+Date: Mon, 02 Nov 2026 02:34:09 +0000
+Message-ID: <582055.patch.eccbcc07e36e@nixpkgs.nixlore.dev>
+In-Reply-To: <582055@nixpkgs.nixlore.dev>
+References: <582055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582055/commits/eccbcc07e36ed1041dd78aac7d6105fe38b719b6
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582055
-base-commit: 23dd4b81a01bef4c2bf561c5963d5bdc5bccb18f
+ maintainers/team-list.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 0fd0042f38b7..4baa2c4a5c53 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -601,9 +601,7 @@ with lib.maintainers;
+   };
+ 
+   node = {
+-    members = [ winter ];
+-    scope = "Maintain Node.js runtimes and build tooling.";
+-    shortName = "Node.js";
++    github = "node";
+     enableFeatureFreezePing = true;
+   };
+ 
