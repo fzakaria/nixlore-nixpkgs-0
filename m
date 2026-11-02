@@ -1,52 +1,43 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Adam Thompson-Sharpe" <hi@adamts.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ki: fix build with gitpython 3.1.57+
-Date: Mon, 02 Nov 2026 21:55:26 +0000
-Message-ID: <582429.patch.0ad40ebad94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.anki-mac-helper: fix build
+Date: Mon, 02 Nov 2026 21:55:27 +0000
+Message-ID: <582429.patch.b0a6de8790c2@nixpkgs.nixlore.dev>
 In-Reply-To: <582429@nixpkgs.nixlore.dev>
 References: <582429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582429/commits/0ad40ebad94fa4a7870cbf2f40e4d201ad5096dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582429/commits/b0a6de8790c2cdec5f0feb99428f7993e8af962d
 X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2dc6671b7301ecf0083fb1492dbf9a6b3773db0)
----
- .../ki/ki/fix-gitpython-remote-url-type.patch       | 13 +++++++++++++
- pkgs/by-name/ki/ki/package.nix                      |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
+This was broken since the upstream version in pyproject.toml does not
+match the version of Anki. At the time of writing, upstream Anki is at
+version 26.09.3 while this package is at version 0.1.1.
 
-diff --git a/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch b/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
-new file mode 100644
-index 000000000000..94151fc9f0b5
---- /dev/null
-+++ b/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
-@@ -0,0 +1,13 @@
-+diff --git a/ki/__init__.py b/ki/__init__.py
-+index a9e4877..09ea9c1 100644
-+--- a/ki/__init__.py
-++++ b/ki/__init__.py
-+@@ -1460,7 +1460,7 @@ def _pull2(kirepo: KiRepo, col: Collection) -> Collection:
-+ 
-+     # Create git remote pointing to `remote_repo`, which represents the current
-+     # state of the Anki SQLite3 database, and pull it into `lca_repo`.
-+-    anki_remote = lca_repo.create_remote(REMOTE_NAME, F.gitd(remote_repo))
-++    anki_remote = lca_repo.create_remote(REMOTE_NAME, str(F.gitd(remote_repo)))
-+     anki_remote.fetch()
-+ 
-+     # Handle deleted files, preferring `theirs`.
-diff --git a/pkgs/by-name/ki/ki/package.nix b/pkgs/by-name/ki/ki/package.nix
-index 3806ca6a23f3..5905cedee601 100644
---- a/pkgs/by-name/ki/ki/package.nix
-+++ b/pkgs/by-name/ki/ki/package.nix
-@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication {
-     ./fix-beartype-error.patch
-     ./replace-deprecated-distutils-with-setuptools.patch
-     ./update-to-newer-anki-versions.patch
-+    ./fix-gitpython-remote-url-type.patch
-   ];
+(cherry picked from commit f4c03a7c7fd41f19a2b54b48393f1c7ecaf20771)
+
+[Uses substituteInPlace since pyprojectVersionPatchHook is not on
+ release-26.05]
+---
+ pkgs/development/python-modules/anki-mac-helper/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/anki-mac-helper/default.nix b/pkgs/development/python-modules/anki-mac-helper/default.nix
+index 9197c5e2cdad..9358c6cb1da7 100644
+--- a/pkgs/development/python-modules/anki-mac-helper/default.nix
++++ b/pkgs/development/python-modules/anki-mac-helper/default.nix
+@@ -17,6 +17,12 @@ buildPythonPackage (finalAttrs: {
+   build-system = [ hatchling ];
+   nativeBuildInputs = [ swift ];
  
-   build-system = with python3Packages; [
++  # Rewrite upstream version to match main Anki version
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.1.1"' 'version = "${finalAttrs.version}"'
++  '';
++
+   # This is intended to emulate github:ankitects/anki/qt/mac/helper_build.py,
+   # but targets the platform directly instead of universal binary + lipo.
+   preBuild = ''
