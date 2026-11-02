@@ -1,54 +1,31 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.simplesqlite: modernize build structure
-Date: Mon, 02 Nov 2026 22:07:00 +0000
-Message-ID: <582430.patch.2870f42663af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.simplesqlite: relax typepy deps
+Date: Mon, 02 Nov 2026 22:07:01 +0000
+Message-ID: <582430.patch.d189b7d44778@nixpkgs.nixlore.dev>
 In-Reply-To: <582430@nixpkgs.nixlore.dev>
 References: <582430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582430/commits/2870f42663af248ae736733fd910c3a5aec79f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582430/commits/d189b7d44778f455e446c053f24f7481b2cca1e0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simplesqlite/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/simplesqlite/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/simplesqlite/default.nix b/pkgs/development/python-modules/simplesqlite/default.nix
-index 49a11e1a7b64..e82bf5233416 100644
+index e82bf5233416..7a745690d800 100644
 --- a/pkgs/development/python-modules/simplesqlite/default.nix
 +++ b/pkgs/development/python-modules/simplesqlite/default.nix
-@@ -12,7 +12,7 @@
-   pytestCheckHook,
- }:
+@@ -26,6 +26,8 @@ buildPythonPackage (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "SimpleSQLite";
-   version = "1.5.4";
-   pyproject = true;
-@@ -20,13 +20,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "thombashi";
-     repo = "SimpleSQLite";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PObyZmmECxp6keRymYFGi4Uf07yNHu6rUIqSrRx2bPE=";
-   };
+   build-system = [ setuptools ];
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
++  pythonRelaxDeps = [ "typepy" ];
++
+   dependencies = [
      dataproperty
      mbstrdecoder
-     pathvalidate
-@@ -44,4 +44,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ henrirosten ];
-   };
--}
-+})
