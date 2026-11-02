@@ -1,50 +1,58 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.66.0 -> 2.67.0
-Date: Mon, 02 Nov 2026 22:15:55 +0000
-Message-ID: <582434.patch.bd6f64bbb44f@nixpkgs.nixlore.dev>
-In-Reply-To: <582434@nixpkgs.nixlore.dev>
-References: <582434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] anki: 25.09.4 -> 26.09.3
+Date: Mon, 02 Nov 2026 22:20:51 +0000
+Message-ID: <582429.c6589935088@nixpkgs.nixlore.dev>
+In-Reply-To: <582429@nixpkgs.nixlore.dev>
+References: <582429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582434/commits/bd6f64bbb44f5776011afdec122e234ddc97e561
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582429#issuecomment-6589935088
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.66.0...v2.67.0
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/chatmail/core/blob/v2.67.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 582429`
+Commit: [`e1761dee4587088290c0986a99d748e337b54473`](https://github.com/NixOS/nixpkgs/commit/e1761dee4587088290c0986a99d748e337b54473) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1761dee4587088290c0986a99d748e337b54473..pull/582429/head))
+Merge: [`900f40916bad77a76f5327452364b111a639e542`](https://github.com/NixOS/nixpkgs/commit/900f40916bad77a76f5327452364b111a639e542)
+
+Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/41532807196/attempts/1
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index e73379f7eb5a..93d471947c71 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.66.0";
-+  version = "2.67.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uBDG2PSEl0ZOgS25dc4sh/rrebc+IG3PtYnPxmdTyrI=";
-+    hash = "sha256-VCdZE47kkq96y69CwMIm2JqmD1bzyWuyrKcpCZaVXZY=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-+K1y65bM2oDyJxsGI2mLihywy9YxJ1eGCJJtZTShY38=";
-+    hash = "sha256-N4m1C9wDvQDXtbAyiVBNUdWVhBwsYBchigVa/yrgYng=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 4 packages built:
+
+- anki-sync-server
+- anki
+- ki
+- mnemosyne
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- anki-sync-server
+- anki
+- ki
+- mnemosyne
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- anki
+- anki-sync-server
+- ki
+- mnemosyne
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.anki-mac-helper
+- python314Packages.anki-mac-helper
