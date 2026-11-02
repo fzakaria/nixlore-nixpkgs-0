@@ -1,17 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "toimine" <toimine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losslesscut: 3.70.1 -> 3.70.2-unstable-2026-10-24 (bump Electron to 45)
-Date: Mon, 02 Nov 2026 08:51:56 +0000
-Message-ID: <578915.c6572971174@nixpkgs.nixlore.dev>
-In-Reply-To: <578915@nixpkgs.nixlore.dev>
-References: <578915@nixpkgs.nixlore.dev>
+Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
+Date: Mon, 02 Nov 2026 09:13:02 +0000
+Message-ID: <578819.c6573353623@nixpkgs.nixlore.dev>
+In-Reply-To: <578819@nixpkgs.nixlore.dev>
+References: <578819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915#issuecomment-6572971174
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6573353623
+X-GitHub-Login: toimine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the llm-assisted label since it doesn't reflect the actual change of this PR.
-
-The LLM-assisted changes were part of its depending PRs.
+that was the command you had initially wrote, since i saw it in my email
+lemme run the most recent one
