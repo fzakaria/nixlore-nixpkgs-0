@@ -1,38 +1,44 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/55] habitat: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:48 +0000
-Message-ID: <582104.patch.9e67db60375f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/55] hickory-dns: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:49 +0000
+Message-ID: <582104.patch.70888fb32826@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/9e67db60375fd095f6b3875fd76da1438d3bb01e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/70888fb3282639bcbf345a0e9ad7a1488640a040
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/habitat/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/hi/hickory-dns/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ha/habitat/package.nix b/pkgs/by-name/ha/habitat/package.nix
-index 7a73bcfd3188..1a0b5eb1d4ec 100644
---- a/pkgs/by-name/ha/habitat/package.nix
-+++ b/pkgs/by-name/ha/habitat/package.nix
-@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     pkg-config
-     protobuf
-+    cacert
+diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
+index 85d8fd363e23..379a31cd5876 100644
+--- a/pkgs/by-name/hi/hickory-dns/package.nix
++++ b/pkgs/by-name/hi/hickory-dns/package.nix
+@@ -71,7 +71,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=tests::readme_example"
    ];
  
-   buildInputs = [
-@@ -45,7 +46,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env = {
-     OPENSSL_NO_VENDOR = true;
-     SODIUM_USE_PKG_CONFIG = true;
--    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-   };
+-  nativeCheckInputs = [ openssl ];
++  nativeCheckInputs = [
++    openssl
++    cacert
++  ];
  
-   meta = {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+@@ -89,9 +92,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rm -f tests/test-data/{ca.key,ca.pem,cert.key,cert.csr,cert.pem,cert.p12}
+     bash scripts/gen_certs.sh
+ 
+-    # integration tests spin up the server which needs a cert bundle
+-    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+     # skip some doctests that need network
+     substituteInPlace crates/resolver/src/lib.rs --replace-fail '//! ```rust' '//! ```rust,no_run'
+   '';
