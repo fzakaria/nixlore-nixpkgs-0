@@ -1,105 +1,140 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentofu: refactor, use `finalAttrs` pattern
-Date: Mon, 02 Nov 2026 13:36:20 +0000
-Message-ID: <582235.patch.ad50476d9823@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform: refactor, use `finalAttrs` pattern
+Date: Mon, 02 Nov 2026 13:36:21 +0000
+Message-ID: <582235.patch.d34e9eb198b4@nixpkgs.nixlore.dev>
 In-Reply-To: <582235@nixpkgs.nixlore.dev>
 References: <582235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582235/commits/ad50476d9823d0963a13fe3e7dde8258ac1cc59d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582235/commits/d34e9eb198b48d4e66dbc0261538f992529a8503
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opentofu/package.nix | 302 ++++++++++++---------------
- 1 file changed, 128 insertions(+), 174 deletions(-)
+ pkgs/by-name/te/terraform/package.nix | 332 ++++++++++++--------------
+ 1 file changed, 150 insertions(+), 182 deletions(-)
 
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index 651ed1ccdd81..f7fd921e7773 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
+index 00d4d93b6e93..edc3f706af1c 100644
+--- a/pkgs/by-name/te/terraform/package.nix
++++ b/pkgs/by-name/te/terraform/package.nix
+@@ -5,203 +5,171 @@
    fetchFromGitHub,
    makeWrapper,
    runCommand,
 -  runtimeShell,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
    writeText,
-@@ -13,189 +12,144 @@
+   terraform-providers,
    installShellFiles,
  }:
  
 -let
 -  package = buildGo127Module rec {
--    pname = "opentofu";
--    version = "1.13.5";
+-    pname = "terraform";
+-    version = "1.17.1";
 +buildGo127Module (finalAttrs: {
-+  pname = "opentofu";
-+  version = "1.13.5";
++  pname = "terraform";
++  version = "1.17.1";
 +  __darwinAllowLocalNetworking = true;
  
 -    src = fetchFromGitHub {
--      owner = "opentofu";
--      repo = "opentofu";
--      tag = "v${version}";
--      hash = "sha256-OKcBYDmioqebxmU8rL8oFC0MyHOivDyc4FU2wI8uRAI=";
+-      owner = "hashicorp";
+-      repo = "terraform";
+-      rev = "v${version}";
+-      hash = "sha256-/eQWz7J+u7Jt49difHhKqgC60jfLKNFZq25SMKJ16sk=";
 -    };
+-
+-    proxyVendor = true; # darwin/linux hash mismatch
+-    vendorHash = "sha256-FkhDbT6wFmWXARMRGkZDR042/m3fkP9T4ZRzQy5oWRE=";
 +  src = fetchFromGitHub {
-+    owner = "opentofu";
-+    repo = "opentofu";
++    owner = "hashicorp";
++    repo = "terraform";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OKcBYDmioqebxmU8rL8oFC0MyHOivDyc4FU2wI8uRAI=";
++    hash = "sha256-/eQWz7J+u7Jt49difHhKqgC60jfLKNFZq25SMKJ16sk=";
 +  };
  
--    vendorHash = "sha256-NwHu+t6GFPCGMLt9PHdz+PMAzcrUBGXwmi5vvl2NsEw=";
--    ldflags = [
--      "-s"
--      "-w"
--      "-X"
--      "github.com/opentofu/opentofu/version.dev=no"
+-    patches = [
+-      ./provider-path-0_15.patch
+-      # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
+-      # can't use substituteInPlace for the path in goModules when using proxyVendor so update dependency instead
+-      ./stty.patch
 -    ];
-+  subPackages = [ "./cmd/..." ];
++  patches = [
++    ./provider-path-0_15.patch
++    # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
++    # can't use substituteInPlace for the path in goModules when using proxyVendor so update dependency instead
++    ./stty.patch
++  ];
  
--    nativeBuildInputs = [ installShellFiles ];
--    patches = [ ./provider-path-1_12.patch ];
-+  vendorHash = "sha256-NwHu+t6GFPCGMLt9PHdz+PMAzcrUBGXwmi5vvl2NsEw=";
+-    # Set CGO_ENABLED based on platform:
+-    # - Linux: CGO_ENABLED=0 for static linking (avoids LTO plugin issues)
+-    # - Darwin: CGO_ENABLED=1 to avoid DNS resolution issues
+-    # See: https://github.com/hashicorp/terraform/blob/main/BUILDING.md
+-    env.CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
++  postPatch = ''
++    # Between go 1.23 and 1.24 the following GODEBUG setting was removed, and a new
++    # similar one was added.
++    # https://github.com/golang/go/issues/72111
++    # The setting is configured upstream due to the following timeouts caused by
++    # the TLS handshake using post-quantum crypto with servers that don't support it
++    # https://tldr.fail/
++    substituteInPlace go.mod \
++      --replace-quiet 'godebug tlskyber=0' 'godebug tlsmlkem=0'
++  '';
++
++  subPackages = [ "." ];
++  proxyVendor = true; # darwin/linux hash mismatch
++  vendorHash = "sha256-FkhDbT6wFmWXARMRGkZDR042/m3fkP9T4ZRzQy5oWRE=";
++  env.CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
 +  ldflags = [
 +    "-s"
 +    "-w"
 +    "-X"
-+    "github.com/opentofu/opentofu/version.dev=no"
++    "github.com/hashicorp/terraform/version.dev=no"
 +  ];
  
--    passthru = {
--      inherit plugins;
--      tests = {
--        inherit opentofu_plugins_test;
--      };
--    };
+-    ldflags = [
+-      "-s"
+-      "-w"
+-      "-X 'github.com/hashicorp/terraform/version.dev=no'"
+-    ];
 +  nativeBuildInputs = [ installShellFiles ];
-+  patches = [ ./provider-path-1_12.patch ];
  
--    # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
--    postInstall = ''
--      installShellCompletion --bash --name tofu <(echo complete -C tofu tofu)
+-    postPatch = ''
+-      # Between go 1.23 and 1.24 the following GODEBUG setting was removed, and a new
+-      # similar one was added.
+-      # https://github.com/golang/go/issues/72111
+-      # The setting is configured upstream due to the following timeouts caused by
+-      # the TLS handshake using post-quantum crypto with servers that don't support it
+-      # https://tldr.fail/
+-      substituteInPlace go.mod \
+-        --replace-quiet 'godebug tlskyber=0' 'godebug tlsmlkem=0'
 -    '';
+-
+-    nativeBuildInputs = [ installShellFiles ];
+-
+-    postInstall = ''
+-      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
 +  # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
 +  postInstall = ''
-+    installShellCompletion --bash --name tofu <(echo complete -C tofu tofu)
+       installShellCompletion --bash --name terraform <(echo complete -C terraform terraform)
+-    '';
 +  '';
  
--    __darwinAllowLocalNetworking = true;
+-    preCheck = ''
+-      export HOME=$TMPDIR
+-      export TF_SKIP_REMOTE_TESTS=1
+-    '';
 +  nativeCheckInputs = [
 +    writableTmpDirAsHomeHook
 +    versionCheckHook
 +  ];
  
--    nativeCheckInputs = [
--      writableTmpDirAsHomeHook
--      versionCheckHook
+-    subPackages = [ "." ];
 +  doInstallCheck = true;
 +  versionCheckProgramArg = "version";
 +
@@ -131,22 +166,19 @@ index 651ed1ccdd81..f7fd921e7773 100644
 +            nativeBuildInputs = [ makeWrapper ];
 +
 +            buildCommand = ''
-+              # Create wrappers for terraform plugins because OpenTofu only
++              # Create wrappers for terraform plugins because Terraform only
 +              # walks inside of a tree of files.
-+              # Also replace registry.terraform.io dir with registry.opentofu.org,
-+              # so OpenTofu can find the plugins.
 +              for providerDir in ${toString actualPlugins}
 +              do
 +                for file in $(find $providerDir/libexec/terraform-providers -type f)
 +                do
 +                  relFile=''${file#$providerDir/}
-+                  relFile=''${relFile/registry.terraform.io/registry.opentofu.org}
 +                  mkdir -p $out/$(dirname $relFile)
 +                  makeWrapper "$file" "$out/$relFile"
 +                done
 +              done
 +
-+              # Create a wrapper for opentofu to point it to the plugins dir.
++              # Create a wrapper for terraform to point it to the plugins dir.
 +              mkdir -p $out/bin/
 +              makeWrapper "${lib.getExe finalAttrs.finalPackage}" "$out/bin/${finalAttrs.finalPackage.meta.mainProgram}" \
 +                --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
@@ -163,39 +195,14 @@ index 651ed1ccdd81..f7fd921e7773 100644
 +      "override"
 +      "overrideDerivation"
 +      "recurseForDerivations"
-     ];
++    ];
  
--    doInstallCheck = true;
--    versionCheckProgramArg = "version";
--
--    preCheck = ''
--      export TF_SKIP_REMOTE_TESTS=1
--    '';
--
--    subPackages = [ "./cmd/..." ];
--
--    meta = {
--      description = "Tool for building, changing, and versioning infrastructure";
--      homepage = "https://opentofu.org/";
--      changelog = "https://github.com/opentofu/opentofu/blob/v${version}/CHANGELOG.md";
--      license = lib.licenses.mpl20;
--      maintainers = with lib.maintainers; [
--        nickcao
--        zowoq
--      ];
--      mainProgram = "tofu";
+-    passthru = {
+-      inherit plugins;
+-      tests = { inherit terraform_plugins_test; };
 -    };
--  };
--
--  opentofu_plugins_test =
--    let
--      mainTf = writeText "main.tf" ''
--        terraform {
--          required_providers {
--            random = {
--              source  = "hashicorp/random"
 +    tests = {
-+      opentofu_plugins_test =
++      terraform_plugins_test =
 +        let
 +          mainTf = writeText "main.tf" ''
 +            terraform {
@@ -204,36 +211,54 @@ index 651ed1ccdd81..f7fd921e7773 100644
 +                  source  = "hashicorp/random"
 +                }
 +              }
-             }
--          }
--        }
--
++            }
+ 
+-    meta = {
+-      description = "Tool for building, changing, and versioning infrastructure";
+-      homepage = "https://www.terraform.io/";
+-      changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+-      license = lib.licenses.bsl11;
+-      maintainers = with lib.maintainers; [
+-        Chili-Man
+-        kalbasit
+-        timstott
+-        zimbatm
+-        zowoq
+-        techknowlogick
+-        qjoly
+-      ];
+-      mainProgram = "terraform";
+-    };
+-  };
++            resource "random_id" "server" {
++              keepers = {
++                ami_id = var.ami_id
++              }
+ 
+-  terraform_plugins_test =
+-    let
+-      mainTf = writeText "main.tf" ''
 -        resource "random_id" "test" {}
 -      '';
--      opentofu = (pluggable package).withPlugins (p: [ p.hashicorp_random ]);
--      test = runCommand "opentofu-plugin-test" { buildInputs = [ opentofu ]; } ''
+-      terraform = (pluggable package).withPlugins (p: [ p.hashicorp_random ]);
+-      test = runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
+-        set -e
 -        # make it fail outside of sandbox
 -        export HTTP_PROXY=http://127.0.0.1:0 HTTPS_PROXY=https://127.0.0.1:0
 -        cp ${mainTf} main.tf
--        tofu init
+-        terraform init
 -        touch $out
 -      '';
 -    in
 -    test;
 -
--  plugins = removeAttrs terraform-providers [
--    "override"
--    "overrideDerivation"
--    "recurseForDerivations"
--  ];
- 
 -  pluggable =
--    opentofu:
+-    terraform:
 -    let
 -      withPlugins =
 -        plugins:
 -        let
--          actualPlugins = plugins opentofu.plugins;
+-          actualPlugins = plugins terraform.plugins;
 -
 -          # Wrap PATH of plugins propagatedBuildInputs, plugins may have runtime dependencies on external binaries
 -          wrapperInputs = lib.unique (
@@ -264,40 +289,41 @@ index 651ed1ccdd81..f7fd921e7773 100644
 -            # 3. Specifying overrides on the wrapper is unsupported.
 -            #
 -            # See nixpkgs#158620 for details.
--            overrideDerivation = f: (pluggable (opentofu.overrideDerivation f)).withPlugins plugins;
--            overrideAttrs = f: (pluggable (opentofu.overrideAttrs f)).withPlugins plugins;
--            override = x: (pluggable (opentofu.override x)).withPlugins plugins;
+-            overrideDerivation = f: (pluggable (terraform.overrideDerivation f)).withPlugins plugins;
+-            overrideAttrs = f: (pluggable (terraform.overrideAttrs f)).withPlugins plugins;
+-            override = x: (pluggable (terraform.override x)).withPlugins plugins;
 -          };
--        in
++              byte_length = 8
++            }
++          '';
++          terraform = finalAttrs.finalPackage.withPlugins (p: [ p.hashicorp_random ]);
+         in
 -        # Don't bother wrapping unless we actually have plugins, since the wrapper will stop automatic downloading
 -        # of plugins, which might be counterintuitive if someone just wants a vanilla Terraform.
 -        if actualPlugins == [ ] then
--          opentofu.overrideAttrs (orig: {
+-          terraform.overrideAttrs (orig: {
 -            passthru = orig.passthru // passthru;
 -          })
 -        else
 -          lib.appendToName "with-plugins" (
 -            stdenv.mkDerivation {
--              inherit (opentofu) meta pname version;
+-              inherit (terraform) meta pname version;
 -              nativeBuildInputs = [ makeWrapper ];
 -
 -              # Expose the passthru set with the override functions
 -              # defined above, as well as any passthru values already
 -              # set on `terraform` at this point (relevant in case a
 -              # user overrides attributes).
--              passthru = opentofu.passthru // passthru;
+-              passthru = terraform.passthru // passthru;
 -
 -              buildCommand = ''
--                # Create wrappers for terraform plugins because OpenTofu only
+-                # Create wrappers for terraform plugins because Terraform only
 -                # walks inside of a tree of files.
--                # Also replace registry.terraform.io dir with registry.opentofu.org,
--                # so OpenTofu can find the plugins.
 -                for providerDir in ${toString actualPlugins}
 -                do
 -                  for file in $(find $providerDir/libexec/terraform-providers -type f)
 -                  do
 -                    relFile=''${file#$providerDir/}
--                    relFile=''${relFile/registry.terraform.io/registry.opentofu.org}
 -                    mkdir -p $out/$(dirname $relFile)
 -                    cat <<WRAPPER > $out/$relFile
 -                #!${runtimeShell}
@@ -306,43 +332,45 @@ index 651ed1ccdd81..f7fd921e7773 100644
 -                    chmod +x $out/$relFile
 -                  done
 -                done
-+            resource "random_id" "server" {
-+              keepers = {
-+                ami_id = var.ami_id
-+              }
- 
--                # Create a wrapper for opentofu to point it to the plugins dir.
--                mkdir -p $out/bin/
--                makeWrapper "${opentofu}/bin/tofu" "$out/bin/tofu" \
--                  --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
--                  --prefix PATH : "${lib.makeBinPath wrapperInputs}"
--              '';
-+              byte_length = 8
-             }
--          );
--    in
--    withPlugins (_: [ ]);
--in
--pluggable package
-+          '';
-+          opentofu = finalAttrs.finalPackage.withPlugins (p: [ p.hashicorp_random ]);
-+        in
-+        runCommand "opentofu-plugin-test" { buildInputs = [ opentofu ]; } ''
++        runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
 +          cp ${mainTf} main.tf
-+          tofu init -backend=false -json-into=$out
++          terraform init -backend=false -json-into=$out
 +        '';
 +    };
 +  };
-+
+ 
+-                # Create a wrapper for terraform to point it to the plugins dir.
+-                mkdir -p $out/bin/
+-                makeWrapper "${terraform}/bin/terraform" "$out/bin/terraform" \
+-                  --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
+-                  --prefix PATH : "${lib.makeBinPath wrapperInputs}"
+-              '';
+-            }
+-          );
+-    in
+-    withPlugins (_: [ ]);
+-
+-  plugins = removeAttrs terraform-providers [
+-    "override"
+-    "overrideDerivation"
+-    "recurseForDerivations"
+-  ];
+-in
+-pluggable package
 +  meta = {
 +    description = "Tool for building, changing, and versioning infrastructure";
-+    homepage = "https://opentofu.org/";
-+    changelog = "https://github.com/opentofu/opentofu/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mpl20;
++    homepage = "https://www.terraform.io/";
++    changelog = "https://github.com/hashicorp/terraform/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.bsl11;
 +    maintainers = with lib.maintainers; [
-+      nickcao
++      Chili-Man
++      kalbasit
++      timstott
++      zimbatm
 +      zowoq
++      techknowlogick
++      qjoly
 +    ];
-+    mainProgram = "tofu";
++    mainProgram = "terraform";
 +  };
 +})
