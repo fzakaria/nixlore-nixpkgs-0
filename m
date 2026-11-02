@@ -1,19 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libopenmpt: enable strictDeps, enable structuredAttrs
-Date: Mon, 02 Nov 2026 13:19:33 +0000
-Message-ID: <582198.r5737143715@nixpkgs.nixlore.dev>
-In-Reply-To: <582198@nixpkgs.nixlore.dev>
-References: <582198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: un-vendor libgit2 and libz, enable __structuredAttrs
+Date: Mon, 02 Nov 2026 13:19:38 +0000
+Message-ID: <582199.r5737144550@nixpkgs.nixlore.dev>
+In-Reply-To: <582199@nixpkgs.nixlore.dev>
+References: <582199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582198#pullrequestreview-5737143715
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582199#pullrequestreview-5737144550
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds fine when cherry-picked onto `master`, LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
