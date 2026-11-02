@@ -1,19 +1,17 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cgt-calc: 2.0.0 -> 3.0.0
-Date: Mon, 02 Nov 2026 23:27:28 +0000
-Message-ID: <582379.c6591112753@nixpkgs.nixlore.dev>
-In-Reply-To: <582379@nixpkgs.nixlore.dev>
-References: <582379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.etils: 1.14.0 -> 1.15.0
+Date: Mon, 02 Nov 2026 23:41:40 +0000
+Message-ID: <582385.r5745006185@nixpkgs.nixlore.dev>
+In-Reply-To: <582385@nixpkgs.nixlore.dev>
+References: <582385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582379#issuecomment-6591112753
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582385#pullrequestreview-5745006185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just saw https://github.com/cgt-calc/capital-gains-calculator/releases/tag/v3.0.0. Maybe we should go straight to that?
+Approved.
 
-There is more work involved:
-- https://github.com/NixOS/nixpkgs/pull/551922
-- https://github.com/NixOS/nixpkgs/compare/master...dwoffinden:cgt-calc?expand=1
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
