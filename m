@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.imagecodecs: 2026.6.26 -> 2026.10.10
-Date: Mon, 02 Nov 2026 21:34:57 +0000
-Message-ID: <582105.c6589032315@nixpkgs.nixlore.dev>
-In-Reply-To: <582105@nixpkgs.nixlore.dev>
-References: <582105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-swagger-ui: 5.32.14 -> 5.34.0
+Date: Mon, 02 Nov 2026 22:07:10 +0000
+Message-ID: <582092.merged.1793657230@nixpkgs.nixlore.dev>
+In-Reply-To: <582092@nixpkgs.nixlore.dev>
+References: <582092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582105#issuecomment-6589032315
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582092
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's up to you as maintainer to decide. If every reverse dependency still builds fine, I think we could merge anyway.
+Merged into master as 618f00fc69dc7ab5edecaed4fa68ba829a2139c6.
