@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-layout-ui: 2.1.0 -> 2.2.0
-Date: Mon, 02 Nov 2026 07:29:29 +0000
-Message-ID: <582075.merged.1793604569@nixpkgs.nixlore.dev>
-In-Reply-To: <582075@nixpkgs.nixlore.dev>
-References: <582075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imagecodecs: 2026.6.26 -> 2026.10.10
+Date: Mon, 02 Nov 2026 07:40:28 +0000
+Message-ID: <582105.c6571754910@nixpkgs.nixlore.dev>
+In-Reply-To: <582105@nixpkgs.nixlore.dev>
+References: <582105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582075
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582105#issuecomment-6571754910
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f910f453661002c12d48742ea120552ee266c3.
+Thank you! However, imagecodecs 2026.10.10 introduces quite a few breaking changes. Since we're currently in the breaking-change freeze period, perhaps we should wait until the next release cycle
