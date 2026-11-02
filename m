@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.13.2 -> 1.13.4
-Date: Mon, 02 Nov 2026 12:03:39 +0000
-Message-ID: <581816.r5736254001@nixpkgs.nixlore.dev>
-In-Reply-To: <581816@nixpkgs.nixlore.dev>
-References: <581816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.openplantbook: 1.6.0 -> 1.7.0
+Date: Mon, 02 Nov 2026 12:04:32 +0000
+Message-ID: <581780.merged.1793621072@nixpkgs.nixlore.dev>
+In-Reply-To: <581780@nixpkgs.nixlore.dev>
+References: <581780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581816#pullrequestreview-5736254001
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Merged into master as 90e3f3e23fac9e0b32cf875fe9e0e6dd085cbf50.
