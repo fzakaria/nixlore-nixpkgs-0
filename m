@@ -1,21 +1,17 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: overlaying `texlive.pkgs.<bin package>` with a replacement that forces the original's outPath causes infinite recursion
-Date: Mon, 02 Nov 2026 16:51:32 +0000
-Message-ID: <582266.c6582908284@nixpkgs.nixlore.dev>
-In-Reply-To: <582266@nixpkgs.nixlore.dev>
-References: <582266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 4.2.3 -> 4.2.4
+Date: Mon, 02 Nov 2026 17:19:15 +0000
+Message-ID: <582277.c6583550176@nixpkgs.nixlore.dev>
+In-Reply-To: <582277@nixpkgs.nixlore.dev>
+References: <582277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582266#issuecomment-6582908284
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582277#issuecomment-6583550176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I investigated this and found that the recursion is caused by `bin.nix` reading package versions from the final `texlive.pkgs` set.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I tested a small change that reads this metadata directly from `tlpdb` instead, avoiding the circular dependency.
-
-The reproducer from this issue now evaluates successfully, and all affected binary derivations build successfully.
-
-I'll open a PR with this change.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7889
