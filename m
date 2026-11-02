@@ -1,55 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs: 0.119.0 -> 0.119.2
-Date: Mon, 02 Nov 2026 18:39:00 +0000
-Message-ID: <582348.patch.07e54cc58f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <582348@nixpkgs.nixlore.dev>
-References: <582348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] stalwart_1_0: 1.0.0 -> 1.1.1; stalwart_1_0.webui: 2.0.0 -> 2.0.5; stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4; stalwart_1_0: rename to `stalwart_1`; stalwart_1_0.webui: rename to `stalwart_1.webui`; stalwart_1_0.spam-filter: rename to `stalwart_1.spam-filter`
+Date: Mon, 02 Nov 2026 18:41:44 +0000
+Message-ID: <582349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582348/commits/07e54cc58f7ca41a1a7c8379ddd71518967a7f6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwjs/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+* diff: https://github.com/stalwartlabs/stalwart/compare/v1.0.0...v1.1.1
+* changelog: https://github.com/stalwartlabs/stalwart/releases/tag/v1.1.1
 
-diff --git a/pkgs/by-name/nw/nwjs/package.nix b/pkgs/by-name/nw/nwjs/package.nix
-index 4006bac6275c..228a9624bfcf 100644
---- a/pkgs/by-name/nw/nwjs/package.nix
-+++ b/pkgs/by-name/nw/nwjs/package.nix
-@@ -114,7 +114,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nwjs";
--  version = "0.119.0";
-+  version = "0.119.2";
- 
-   src =
-     let
-@@ -183,19 +183,19 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         normal-arm64 = fetchurl {
-           url = mkUrl "normal" "arm64";
--          hash = "sha256-h/fvo2OcptCLcC3uQOZqW9N7EtVqQ/90HvVlHsFDBpA=";
-+          hash = "sha256-iS8aOXOdHoPvBCmXq8ZQbgjvjv5ThDGFBY5x0YZTWws=";
-         };
-         normal-x64 = fetchurl {
-           url = mkUrl "normal" "x64";
--          hash = "sha256-WXL8p2jEYDyL406iebK/LckkgcwGkwtBVf0R5oXqafo=";
-+          hash = "sha256-6xy2Xz38SZZtjJqD2hquPC5OkWqq5tYjpjSmhg0pIk4=";
-         };
-         sdk-arm64 = fetchurl {
-           url = mkUrl "sdk" "arm64";
--          hash = "sha256-4dUEGO5scBB1V9WU4fWCZbT4pAStQcFJdKE0kkEKkCM=";
-+          hash = "sha256-YqmkyrEaUrTJp3A+ygtYP0YP+XYY2D5ytMX2nrCLd/Y=";
-         };
-         sdk-x64 = fetchurl {
-           url = mkUrl "sdk" "x64";
--          hash = "sha256-/CnSNfg3XqGIiVoRbxIuNAFXAejPkbaB9kjq1NTGXFI=";
-+          hash = "sha256-D20Y4AnUyWXAYZz8OgpqAXI0WB9wv2XCxUfzMLBwjNI=";
-         };
-       };
- 
+Resolves: #581790
+
+---
+
+stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4
+
+* diff: https://github.com/stalwartlabs/spam-filter/compare/v3.0.3...v3.0.4
+* changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.4
+
+---
+
+stalwart_1_0.webui: 2.0.0 -> 2.0.5
+
+* diff: https://github.com/stalwartlabs/webui/compare/v2.0.0...v2.0.5
+* changelog: https://github.com/stalwartlabs/webui/releases/tag/v2.0.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582349
+base-commit: bc4ec9091d472487434f48c156bd46606d476e6d
