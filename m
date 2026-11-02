@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maxskokov" <maxskokov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixbit: 1.0.1 -> 1.2.1
-Date: Mon, 02 Nov 2026 16:46:54 +0000
-Message-ID: <582288.merged.1793638014@nixpkgs.nixlore.dev>
-In-Reply-To: <582288@nixpkgs.nixlore.dev>
-References: <582288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cilium-cli: add maxskokov as maintainer
+Date: Mon, 02 Nov 2026 16:47:36 +0000
+Message-ID: <582306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582306
+X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f9ca799027e87a315cbaf46b4b6070f8e21b059.
+I am a member of the Cilium organization team and would like to help maintain the Cilium packages in Nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582306
+base-commit: 8cb8f896983571463db567ccfe6c98925afef48d
