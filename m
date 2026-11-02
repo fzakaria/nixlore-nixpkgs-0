@@ -1,15 +1,26 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvematrix: init at 1.4.0
-Date: Mon, 02 Nov 2026 20:12:37 +0000
-Message-ID: <579474.c6587365090@nixpkgs.nixlore.dev>
-In-Reply-To: <579474@nixpkgs.nixlore.dev>
-References: <579474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: split qtWrapperArgs properly
+Date: Mon, 02 Nov 2026 20:27:00 +0000
+Message-ID: <579353.r5742860824@nixpkgs.nixlore.dev>
+In-Reply-To: <579353@nixpkgs.nixlore.dev>
+References: <579353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579474#issuecomment-6587365090
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579353#pullrequestreview-5742860824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, I'll give it a go sometime either later today or tomorrow.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
