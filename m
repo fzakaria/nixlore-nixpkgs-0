@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.162 -> 2.0.164
-Date: Mon, 02 Nov 2026 22:15:14 +0000
-Message-ID: <582433.patch.90020fbad045@nixpkgs.nixlore.dev>
-In-Reply-To: <582433@nixpkgs.nixlore.dev>
-References: <582433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdeltachat: 2.66.0 -> 2.67.0
+Date: Mon, 02 Nov 2026 22:15:54 +0000
+Message-ID: <582434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582433/commits/90020fbad0458e8deb3c381d7808c78603c62111
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582434
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/chatmail/core/compare/v2.66.0...v2.67.0
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 555c93df45dc..a772d86ca6b4 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -7,7 +7,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "automatic-timezoned";
--  version = "2.0.162";
-+  version = "2.0.164";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6wfWcfdM90goU31NXRnVedpc8fRtdR2sxvByYdsWq8w=";
-+    hash = "sha256-/LD5EaeBzN+GDhx3Anw54GZxgMi5zST1Nl61dVKHGhM=";
-   };
- 
--  cargoHash = "sha256-4pa4CeNkKQYRdf92HyocbUxmpQ6e7oHWQvG1j+xZ+9U=";
-+  cargoHash = "sha256-zKWFJCClYZEVAPLeOtLkA5siYCg0ymUp5fEiLRabf/I=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Changelog: https://github.com/chatmail/core/blob/v2.67.0/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582434
+base-commit: 8ba934e01312abe65c13207d700157a7686b527b
