@@ -1,16 +1,26 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod_latest: 7.2.14 -> 7.2.15
-Date: Mon, 02 Nov 2026 09:05:47 +0000
-Message-ID: <582130.c6573217364@nixpkgs.nixlore.dev>
-In-Reply-To: <582130@nixpkgs.nixlore.dev>
-References: <582130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mg-troglobit: init at 4.6
+Date: Mon, 02 Nov 2026 09:05:50 +0000
+Message-ID: <582150.r5734180040@nixpkgs.nixlore.dev>
+In-Reply-To: <582150@nixpkgs.nixlore.dev>
+References: <582150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582130#issuecomment-6573217364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582150#pullrequestreview-5734180040
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582151
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
