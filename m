@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: 15.0 -> 15.1
-Date: Sun, 01 Nov 2026 16:29:15 +0000
-Message-ID: <580115.merged.1793550555@nixpkgs.nixlore.dev>
-In-Reply-To: <580115@nixpkgs.nixlore.dev>
-References: <580115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: update option format of Avahi module
+Date: Mon, 02 Nov 2026 20:28:43 +0000
+Message-ID: <580111.r5742880673@nixpkgs.nixlore.dev>
+In-Reply-To: <580111@nixpkgs.nixlore.dev>
+References: <580111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580115
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580111#pullrequestreview-5742880673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a697a382f40da51abe5153f355002c1b80485dd.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
