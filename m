@@ -1,20 +1,44 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polars: 1.42.1 -> 2.1.0, use mold linker
-Date: Mon, 02 Nov 2026 00:26:19 +0000
-Message-ID: <581981.c6566157041@nixpkgs.nixlore.dev>
-In-Reply-To: <581981@nixpkgs.nixlore.dev>
-References: <581981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 6.1.4 -> 6.1.6
+Date: Mon, 02 Nov 2026 00:32:13 +0000
+Message-ID: <582009.c6566229578@nixpkgs.nixlore.dev>
+In-Reply-To: <582009@nixpkgs.nixlore.dev>
+References: <582009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581981#issuecomment-6566157041
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582009#issuecomment-6566229578
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth thanks a lot, I was looking for a better way to use mold in rustPlatform, that looks perfect!
+## :white_check_mark: `nixpkgs-review` result
 
-> Went from 20m to 12-13.
-Sounds like a nice improvement after all? Or is that some typo? Since you wrote earlier that you didn't really see any improvements
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Anyways, I accidentally closed this PR and Github won't let me reopen, so let's continue in #582022.
+Command: `nixpkgs-review pr 582009`
+Commit: [`d0d757a6cf3786eb7f94aa6d372e83eef92accb1`](https://github.com/NixOS/nixpkgs/commit/d0d757a6cf3786eb7f94aa6d372e83eef92accb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0d757a6cf3786eb7f94aa6d372e83eef92accb1..pull/582009/head))
+Merge: [`d739edd351c45aef84f16ebd7b3694077c1732c5`](https://github.com/NixOS/nixpkgs/commit/d739edd351c45aef84f16ebd7b3694077c1732c5)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41364240320/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
+- caelestia-cli
+- caelestia-shell
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
+- caelestia-cli
+- caelestia-shell
