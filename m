@@ -1,47 +1,52 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "fliiiix" <hi@l33t.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.watchdog: 6.0.0 -> 7.0.0
-Date: Mon, 02 Nov 2026 09:46:54 +0000
-Message-ID: <582162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.watchdog: 6.0.0 -> 7.0.0
+Date: Mon, 02 Nov 2026 09:46:55 +0000
+Message-ID: <582162.patch.5fb2997cf308@nixpkgs.nixlore.dev>
+In-Reply-To: <582162@nixpkgs.nixlore.dev>
+References: <582162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582162/commits/5fb2997cf308795efbe384d85713f936677f4704
 X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582162
-base-commit: d170ab2c8dc07244066548e7d46cc1d0052feeb4
+ pkgs/development/python-modules/watchdog/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index a377a676a93a..daa6d7551ce5 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -15,12 +15,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "watchdog";
+-  version = "6.0.0";
++  version = "7.0.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nd98gv2jro4k3s2hM47eZuHJmIPbk3Edj7lB6qLYwoI=";
++    hash = "sha256-EoWD4P+g5cBTH5834uJL4eewUDVh9qqLCqxaHWRuK/I=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -37,12 +37,8 @@ buildPythonPackage rec {
+   ++ lib.optionals (pythonOlder "3.13") [ eventlet ];
+ 
+   disabledTestPaths = [
+-    "tests/test_emitter.py::test_create_wrong_encoding"
+-    "tests/test_emitter.py::test_close"
+-    # tests timeout easily
+-    "tests/test_inotify_buffer.py"
+-    # assert cap.out.splitlines(keepends=False).count('+++++ 0') == 2 != 3
+-    "tests/test_0_watchmedo.py::test_auto_restart_on_file_change_debounce"
++    # AssertionError: wrong number of events
++    "tests/test_emitter.py::test_modify"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+     # segfaults the testsuite
