@@ -1,47 +1,97 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sasl-xoauth2: init at 0.28
-Date: Mon, 02 Nov 2026 23:35:26 +0000
-Message-ID: <582467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sasl-xoauth2: init at 0.28
+Date: Mon, 02 Nov 2026 23:35:27 +0000
+Message-ID: <582467.patch.c95bcbdce41f@nixpkgs.nixlore.dev>
+In-Reply-To: <582467@nixpkgs.nixlore.dev>
+References: <582467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582467/commits/c95bcbdce41f2457e02413191e805234d2a0b56c
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582467
-base-commit: 2608217dd408c8ab37cfb44103dd76c5a94b7ddf
+ pkgs/by-name/sa/sasl-xoauth2/package.nix | 72 ++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/sa/sasl-xoauth2/package.nix
+
+diff --git a/pkgs/by-name/sa/sasl-xoauth2/package.nix b/pkgs/by-name/sa/sasl-xoauth2/package.nix
+new file mode 100644
+index 000000000000..cfcc67a86f25
+--- /dev/null
++++ b/pkgs/by-name/sa/sasl-xoauth2/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  pandoc,
++  curl,
++  jsoncpp,
++  cyrus_sasl,
++  argparse-manpage,
++  python3,
++  makeWrapper,
++}:
++
++let
++  pythonEnv = python3.withPackages (ps: [
++    ps.msal
++  ]);
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sasl-xoauth2";
++  version = "0.28";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "tarickb";
++    repo = "sasl-xoauth2";
++    tag = "release-${finalAttrs.version}";
++    hash = "sha256-u8bbaLHw/m7wWpzKmpSFMYHRCeigAiJ2EOUMaKsN1BQ=";
++  };
++
++  cmakeFlags = [
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
++    "-DCMAKE_INSTALL_SYSCONFDIR=/etc"
++  ];
++
++  postPatch = ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail 'DESTINATION ''${CMAKE_INSTALL_SYSCONFDIR}' 'DESTINATION share/doc/sasl-xoauth2'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    pandoc
++    argparse-manpage
++    makeWrapper
++    pythonEnv
++  ];
++
++  buildInputs = [
++    curl
++    jsoncpp
++    cyrus_sasl
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/sasl-xoauth2-tool \
++      --prefix PYTHONPATH : "${pythonEnv}/${pythonEnv.python.sitePackages}"
++  '';
++
++  meta = {
++    description = "SASL plugin for XOAUTH2";
++    homepage = "https://github.com/tarickb/sasl-xoauth2";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dshatz ];
++    mainProgram = "sasl-xoauth2-tool";
++  };
++})
