@@ -1,21 +1,31 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Fix relative imports to work with nix and lix
-Date: Mon, 02 Nov 2026 12:41:48 +0000
-Message-ID: <581707.rc4442501252@nixpkgs.nixlore.dev>
-In-Reply-To: <581707.rc4441022516@nixpkgs.nixlore.dev>
-References: <581707@nixpkgs.nixlore.dev> <581707.rc4441022516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcraft: 0.17.0 -> 0.21.0
+Date: Mon, 02 Nov 2026 15:47:53 +0000
+Message-ID: <581703.rc4444457607@nixpkgs.nixlore.dev>
+In-Reply-To: <581703.patch.bb3a6f02160a@nixpkgs.nixlore.dev>
+References: <581703@nixpkgs.nixlore.dev> <581703.patch.bb3a6f02160a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581707#discussion_r4442501252
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581703#discussion_r4444457607
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -E 'with import ../../.. {}; mkShell { packages = [ bash coreutils haskellPackages.cabal2nix-unstable.bin git (import ../../../ci {}).fmt.pkg ]; }'
-> +#! nix-shell -i bash -I nixpkgs=. -p bash coreutils haskellPackages.cabal2nix-unstable.bin git "(import <nixpkgs/ci> {}).fmt.pkg"
+> diff --git a/pkgs/by-name/ve/vectorcraft/package.nix b/pkgs/by-name/ve/vectorcraft/package.nix
+> @@ -38,30 +36,30 @@ let
+> [...]
+>  
+>    cargoBuildFlags = [
+>      "--package=vectorcraft"
+>      "--package=vectorcraft-cli"
+>    ];
+>  
+> +  env = {
+> +    CRAFT_FONTS_DIR = "${craft-fonts}";
 
-Yeah, that's not pretty. Any idea how we can solve Bothe problems at once?
+```suggestion
+    CRAFT_FONTS_DIR = craft-fonts;
+```
+
+(Optional) Small nit: `CRAFT_FONTS_DIR = craft-fonts;` works without the interpolation.
