@@ -1,135 +1,148 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dataprep-ml: drop
-Date: Mon, 02 Nov 2026 23:06:02 +0000
-Message-ID: <582452.patch.92f19ed1b249@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.type-infer: drop
+Date: Mon, 02 Nov 2026 23:06:03 +0000
+Message-ID: <582452.patch.3eaaec96c569@nixpkgs.nixlore.dev>
 In-Reply-To: <582452@nixpkgs.nixlore.dev>
 References: <582452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582452/commits/92f19ed1b249b1a98af6393a26100cfd1f03d803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582452/commits/3eaaec96c569a90cabd73a60abfd96d6da9ddd78
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dataprep-ml/default.nix    | 83 -------------------
+ .../python-modules/type-infer/default.nix     | 96 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 85 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dataprep-ml/default.nix
+ 3 files changed, 1 insertion(+), 98 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/type-infer/default.nix
 
-diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
+diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
 deleted file mode 100644
-index 1fef0c21b590..000000000000
---- a/pkgs/development/python-modules/dataprep-ml/default.nix
+index 51b629f98c70..000000000000
+--- a/pkgs/development/python-modules/type-infer/default.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
+@@ -1,96 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  poetry-core,
 -  colorlog,
 -  dataclasses-json,
--  fetchPypi,
--  nltk-data,
+-  nltk,
 -  numpy,
 -  pandas,
--  poetry-core,
--  pydantic,
--  pydateinfer,
+-  psutil,
+-  py3langid,
+-  pytestCheckHook,
 -  python-dateutil,
+-  standard-imghdr,
+-  standard-sndhdr,
 -  scipy,
--  symlinkJoin,
--  type-infer,
+-  toml,
 -}:
 -let
--  testNltkData = symlinkJoin {
--    name = "nltk-test-data";
--    paths = [
--      nltk-data.punkt
--      nltk-data.stopwords
--    ];
--  };
+-  testNltkData = nltk.dataDir (d: [
+-    d.punkt
+-    d.punkt-tab
+-    d.stopwords
+-  ]);
+-
+-  version = "0.0.26";
+-  tag = "v${version}";
 -in
--buildPythonPackage rec {
--  pname = "dataprep-ml";
--  version = "25.2.3.0";
+-buildPythonPackage {
+-  pname = "type-infer";
+-  inherit version;
 -  pyproject = true;
 -
--  # using PyPI as github repo does not contain tags or release branches
--  src = fetchPypi {
--    pname = "dataprep_ml";
--    inherit version;
--    hash = "sha256-pULqrPTxGtBLRsKCpSsP3a/QA0O5eXOP6BSI5TbCQWY=";
+-  src = fetchFromGitHub {
+-    owner = "mindsdb";
+-    repo = "type_infer";
+-    inherit tag;
+-    hash = "sha256-6zfe9C/werr2CbF//UuzuvP2fpwOVRy4VIlGE8UgY0o=";
 -  };
 -
+-  patches = [
+-    # https://github.com/mindsdb/type_infer/pull/83
+-    (fetchpatch {
+-      url = "https://github.com/mindsdb/type_infer/commit/d09f88d5ddbe55125b1fff4506b03165d019d88b.patch";
+-      hash = "sha256-wNBzb+RxoZC8zn5gdOrtJeXJIIH3DTt1gTZfgN/WnQQ=";
+-    })
+-  ];
+-
 -  pythonRelaxDeps = [
--    "pydantic"
+-    "psutil"
+-    "py3langid"
 -    "numpy"
 -  ];
 -
--  nativeBuildInputs = [
--    poetry-core
--  ];
+-  build-system = [ poetry-core ];
 -
--  propagatedBuildInputs = [
+-  dependencies = [
 -    colorlog
 -    dataclasses-json
+-    nltk
 -    numpy
 -    pandas
--    pydantic
--    pydateinfer
+-    psutil
+-    py3langid
 -    python-dateutil
 -    scipy
--    type-infer
+-    standard-imghdr
+-    standard-sndhdr
+-    toml
 -  ];
 -
--  # PyPI tarball has no tests
--  doCheck = false;
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    # test hangs
+-    "test_1_stack_overflow_survey"
+-  ];
 -
 -  # Package import requires NLTK data to be downloaded
 -  # It is the only way to set NLTK_DATA environment variable,
 -  # so that it is available in pythonImportsCheck
 -  env.NLTK_DATA = testNltkData;
--  pythonImportsCheck = [
--    "dataprep_ml"
--    "dataprep_ml.cleaners"
--    "dataprep_ml.helpers"
--    "dataprep_ml.imputers"
--    "dataprep_ml.insights"
--    "dataprep_ml.recommenders"
--    "dataprep_ml.splitters"
--  ];
+-  pythonImportsCheck = [ "type_infer" ];
 -
 -  meta = {
--    description = "Data utilities for Machine Learning pipelines";
--    homepage = "https://github.com/mindsdb/dataprep_ml";
+-    changelog = "https://github.com/mindsdb/type_infer/releases/tag/${tag}";
+-    description = "Automated type inference for Machine Learning pipelines";
+-    homepage = "https://github.com/mindsdb/type_infer";
 -    license = lib.licenses.gpl3Only;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3e438c845776..70d6b8cc3de4 100644
+index 70d6b8cc3de4..fbd4d9f42cd8 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -184,6 +184,7 @@ mapAliases {
-   dask-yarn = throw "'dask-yarn' has been removed due to lack of upstream maintenance"; # added 2026-07-06
-   databricks-cli = throw "'databricks-cli' has been removed from the Python package set. Use 'pkgs.databricks-cli' instead."; # Added 2026-09-04
-   dataclasses-serialization = throw "'dataclasses-serialization' has been removed due to lack of upstream maintenance."; # added 2026-07-14
-+  dataprep-ml = throw "'dataprep-ml' has been removed due to lack of upstream maintenance."; # added 2026-11-02
-   datashape = throw "'datashape' has been removed as it was unmaintained upstream"; # Added 2026-03-22
-   datatable = throw "'datatable' has been removed due to lack of upstream maintenance"; # added 2026-02-02
-   datauri = warnAlias "'datauri' has been renamed to by 'python-datauri'" python-datauri; # Added 2026-07-28
+@@ -808,6 +808,7 @@ mapAliases {
+   tvdb_api = throw "'tvdb_api' has been renamed to/replaced by 'tvdb-api'"; # Converted to throw 2025-10-29
+   tweedledum = throw "'tweedledum' has been removed due to lack of upstream maintenance."; # Added 2025-11-22
+   twitter = throw "'twitter' has been removed because it was archived upstream"; # Added 2026-09-06
++  type-infer = throw "'type-infer' has been removed because it was unmaintained upstream"; # Added 2026-11-02
+   typed-ast = throw "typed-ast was removed because it went end of life in July 2023"; # added 2025-05-24
+   typedmonarchmoney = throw "'typedmonarchmoney' was removed because Home Assistant switched to 'monarchmoneycommunity'"; # added 2026-08-05
+   typer-slim = warnAlias "typer-slim was an alias package of typer that only depended on it and has been removed." typer; # added 2026-02-16
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 496fc2593b25..1843bb3c5e4e 100644
+index 1843bb3c5e4e..9eec9cad4c90 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4152,8 +4152,6 @@ self: super: with self; {
+@@ -21524,8 +21524,6 @@ self: super: with self; {
  
-   datapoint = callPackage ../development/python-modules/datapoint { };
+   ty = callPackage ../development/python-modules/ty { inherit (pkgs) ty; };
  
--  dataprep-ml = callPackage ../development/python-modules/dataprep-ml { };
+-  type-infer = callPackage ../development/python-modules/type-infer { };
 -
-   dataproperty = callPackage ../development/python-modules/dataproperty { };
+   typechecks = callPackage ../development/python-modules/typechecks { };
  
-   datasalad = callPackage ../development/python-modules/datasalad { };
+   typecode = callPackage ../development/python-modules/typecode { };
