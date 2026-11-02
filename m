@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpclient: 3.0.5 -> 3.2.0
-Date: Mon, 02 Nov 2026 18:52:22 +0000
-Message-ID: <582351.patch.4f2175e961dc@nixpkgs.nixlore.dev>
-In-Reply-To: <582351@nixpkgs.nixlore.dev>
-References: <582351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorrent-rakshasa: stop nixpkgs-update auto updates
+Date: Mon, 02 Nov 2026 18:52:29 +0000
+Message-ID: <582352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582351/commits/4f2175e961dcf928a57f9f203958f9bea0f46b09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582352
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is updated with rtorrent main package.
 
-diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index eaeb22ec759b..658a86c76cc7 100644
---- a/pkgs/by-name/gp/gpclient/package.nix
-+++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -62,17 +62,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gpclient";
--  version = "3.0.5";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QQPi7ex/VwVhyBrgRaJugJog7x3WbatDgD7gdNkmxr0=";
-+    hash = "sha256-nQl+zXsO+8hxZ+RLPA+hxEX7FhM2GN22Qb1sTFxvPKk=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-bMLbvofHnGOcydcLJVZJt54sAXLPayNu8hl2zETx8uI=";
-+  cargoHash = "sha256-CqcGbfsIMSnCYUwvgC+jXDINJr9zaLHgc8VsOmHT1go=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--use-github-releases" ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582352
+base-commit: 87247686f34e8d9e4cb3d55016c51ba8ce8f719e
