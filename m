@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minijinja: 3.0.1 -> 3.0.5
-Date: Mon, 02 Nov 2026 02:13:48 +0000
-Message-ID: <582050.patch.d8f3eb4d8413@nixpkgs.nixlore.dev>
-In-Reply-To: <582050@nixpkgs.nixlore.dev>
-References: <582050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddd: 3.4.0 -> 3.4.1
+Date: Mon, 02 Nov 2026 02:19:13 +0000
+Message-ID: <582049.c6567503798@nixpkgs.nixlore.dev>
+In-Reply-To: <582049@nixpkgs.nixlore.dev>
+References: <582049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582050/commits/d8f3eb4d8413cc09516f588915900bd1dece21b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582049#issuecomment-6567503798
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minijinja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
-index f5f9cfeccfaa..a6f30593cfe4 100644
---- a/pkgs/by-name/mi/minijinja/package.nix
-+++ b/pkgs/by-name/mi/minijinja/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "minijinja";
--  version = "3.0.1";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "minijinja";
-     rev = finalAttrs.version;
--    hash = "sha256-KjaHYq/FyNQjaU/uH0ouvd62oyvHur+5HADcHSaAf3M=";
-+    hash = "sha256-8mvM9bNZfRU280UX/kLaXkzbMgv3P7gYRmfb1MixpOQ=";
-   };
- 
--  cargoHash = "sha256-IWYunLLnbdffWv595/QbsFhkOPVPK4kv9qOM8YjO3BI=";
-+  cargoHash = "sha256-CWWvvOyY1MBEiuWclO9H8HjQi7OVUXb9PuUJY70xG90=";
- 
-   # The tests relies on the presence of network connection
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 582049`
+Commit: [`742a81a3c4a9967ee8e1828663fc538d64a6e014`](https://github.com/NixOS/nixpkgs/commit/742a81a3c4a9967ee8e1828663fc538d64a6e014) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/742a81a3c4a9967ee8e1828663fc538d64a6e014..pull/582049/head))
+Merge: [`6c27f4b07576ff7bdc7afd1c93cdddd0ed4e25b7`](https://github.com/NixOS/nixpkgs/commit/6c27f4b07576ff7bdc7afd1c93cdddd0ed4e25b7)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/41376516902/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- ddd
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- ddd
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- ddd
