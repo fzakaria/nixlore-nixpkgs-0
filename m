@@ -1,42 +1,36 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/55] rustical: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:01 +0000
-Message-ID: <582104.patch.9c8901b78fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/55] secretspec: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:20:02 +0000
+Message-ID: <582104.patch.547312ed375f@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/9c8901b78fb5264178299543f9cf2188ba899a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/547312ed375fb34f189e2e663db9a76458b78902
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rustical/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/secretspec/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 8e1661da030f..24c2a2a3329b 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -23,7 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-pXUOmBDwKofd5YDep8KAKzBSwuqMB4q/WzwR5kn9Z6c=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
+diff --git a/pkgs/by-name/se/secretspec/package.nix b/pkgs/by-name/se/secretspec/package.nix
+index cd46e39add27..bb0c37bdeb57 100644
+--- a/pkgs/by-name/se/secretspec/package.nix
++++ b/pkgs/by-name/se/secretspec/package.nix
+@@ -28,12 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gitMinimal
+     jq
+     sops
 +    cacert
-+  ];
+   ];
  
-   buildInputs = [
-     aws-lc
-@@ -33,7 +36,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env = {
-     AWS_LC_SYS_USE_SYSTEM = true;
-     LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
--    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-   };
+   preCheck = ''
+     export HOME="$TMPDIR"
+     export NO_COLOR=1
+-    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+   '';
  
-   passthru.tests = {
+   # A test binds to localhost, which requires an explicit Darwin sandbox exception.
