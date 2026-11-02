@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frankenphp: 1.13.2 -> 1.13.4
-Date: Mon, 02 Nov 2026 12:21:12 +0000
-Message-ID: <581816.merged.1793622072@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 12:30:17 +0000
+Message-ID: <581816.c6577185212@nixpkgs.nixlore.dev>
 In-Reply-To: <581816@nixpkgs.nixlore.dev>
 References: <581816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581816
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581816#issuecomment-6577185212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 560a0e606ce5c65a221aa5271c5d46cd16ed9bbc.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-581816-to-release-26.05 origin/release-26.05
+cd .worktree/backport-581816-to-release-26.05
+git switch --create backport-581816-to-release-26.05
+git cherry-pick -x 697658ef33712bbf19c338253d7e40604cce854d
+```
