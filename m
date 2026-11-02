@@ -1,30 +1,53 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.27 -> 0.4.28
-Date: Mon, 02 Nov 2026 10:05:59 +0000
-Message-ID: <582169.c6574404361@nixpkgs.nixlore.dev>
-In-Reply-To: <582169@nixpkgs.nixlore.dev>
-References: <582169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vllm: 0.32.0 -> 0.33.0
+Date: Mon, 02 Nov 2026 10:06:58 +0000
+Message-ID: <582172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582169#issuecomment-6574404361
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582172
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Diff: https://github.com/vllm-project/vllm/compare/v0.32.0...v0.33.0
+Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.33.0
 
-Command: `nixpkgs-review pr 582169`
-Commit: [`835b49df56c9c10aebaf8b6e89c7844874c32aca`](https://github.com/NixOS/nixpkgs/commit/835b49df56c9c10aebaf8b6e89c7844874c32aca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/835b49df56c9c10aebaf8b6e89c7844874c32aca..pull/582169/head))
-Merge: [`4973b2f01c643dfcce93dd7ef6f3eee7a891e0bd`](https://github.com/NixOS/nixpkgs/commit/4973b2f01c643dfcce93dd7ef6f3eee7a891e0bd)
+cc @happysalada @CertainLach @daniel-fahey @LunNova
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41425049279/attempts/1
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
+GitHub: https://github.com/NixOS/nixpkgs/pull/582172
+base-commit: b5d2c9b002fb6706d4e15e5c5757e91ce0b6a263
