@@ -1,15 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 35.1.0 -> 35.2.0
-Date: Mon, 02 Nov 2026 09:04:33 +0000
-Message-ID: <579795.c6573195078@nixpkgs.nixlore.dev>
-In-Reply-To: <579795@nixpkgs.nixlore.dev>
-References: <579795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tenstorrent: add hugepages and iommuPassthrough options
+Date: Mon, 02 Nov 2026 11:44:28 +0000
+Message-ID: <579811.c6576295767@nixpkgs.nixlore.dev>
+In-Reply-To: <579811@nixpkgs.nixlore.dev>
+References: <579811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579795#issuecomment-6573195078
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579811#issuecomment-6576295767
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this for the past couple of days with no issues.
+Hi,
+
+I’ll take the time to look into it.
+
+Best Regards
