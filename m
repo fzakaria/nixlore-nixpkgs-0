@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.53.1 -> 1.53.2
-Date: Mon, 02 Nov 2026 14:37:40 +0000
-Message-ID: <582108.merged.1793630260@nixpkgs.nixlore.dev>
-In-Reply-To: <582108@nixpkgs.nixlore.dev>
-References: <582108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ygot: 0.35.0 -> 0.36.0
+Date: Mon, 02 Nov 2026 15:04:06 +0000
+Message-ID: <582126.r5738576190@nixpkgs.nixlore.dev>
+In-Reply-To: <582126@nixpkgs.nixlore.dev>
+References: <582126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582126#pullrequestreview-5738576190
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41260063445f17442e5d9750233fcaeacc96bab7.
+Approved.
+
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
