@@ -1,33 +1,24 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lomiri.lomiri-gallery-app: Add nixosTests.lomiri.desktop-appinteractions to passthru.tests
-Date: Mon, 02 Nov 2026 20:28:17 +0000
-Message-ID: <582396.patch.eb91eea813fd@nixpkgs.nixlore.dev>
-In-Reply-To: <582396@nixpkgs.nixlore.dev>
-References: <582396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.330 -> 8.0.10
+Date: Mon, 02 Nov 2026 20:32:03 +0000
+Message-ID: <582397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582396/commits/eb91eea813fd606b44a3b12ccbb61f14e1c515e7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gallery is used to test content-hub data exchange requests. Version of Gallery 3.2.0 changed smth this test was looking for, so it got borked.
+Bot-based backport to `release-26.05`, triggered by a label in #581765.
 
-Add the test here, so running passthru.tests also checks for changes that affect the big Lomiri DE integration suite.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-index 9f327f6921de..05ace3402588 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-         format-jpg
-         format-png
-         ;
-+      inherit (nixosTests.lomiri) desktop-appinteractions;
-     };
-     updateScript = gitUpdater { rev-prefix = "v"; };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/582397
+base-commit: 7adf2d937f2992ce3cccf465348a7667e8ba47b8
