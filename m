@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: 1.2.0 -> 1.2.1
-Date: Mon, 02 Nov 2026 09:12:04 +0000
-Message-ID: <577208.c6573335016@nixpkgs.nixlore.dev>
-In-Reply-To: <577208@nixpkgs.nixlore.dev>
-References: <577208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazarus: add darwin support
+Date: Mon, 02 Nov 2026 11:14:20 +0000
+Message-ID: <577231.merged.1793618060@nixpkgs.nixlore.dev>
+In-Reply-To: <577231@nixpkgs.nixlore.dev>
+References: <577231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577208#issuecomment-6573335016
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I understand it correctly that nixos-unstable has not yet moved to a patched CVE-2026-111497, almost two weeks after this PR?
+Merged into master as 547d6aa0f2039901b34769155ae842dc76b8adec.
