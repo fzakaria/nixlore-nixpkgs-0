@@ -1,57 +1,37 @@
-From: "ARitz-Cracker" <ARitz-Cracker@users.noreply.github.com>
+From: "Aritz Beobide-Cardinal" <aritz@aritzcracker.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tzdata: Use release timestamp for "now" tests
-Date: Mon, 02 Nov 2026 14:48:08 +0000
-Message-ID: <582265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: Use release timestamp for "now" tests
+Date: Mon, 02 Nov 2026 14:48:09 +0000
+Message-ID: <582265.patch.4a6467b6a2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <582265@nixpkgs.nixlore.dev>
+References: <582265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582265/commits/4a6467b6a2bb74a845c7130c84cad3f34f8b49f9
 X-GitHub-Login: ARitz-Cracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #582038
-
-tzdata fails to build on or after 2026-11-01 due to the consequences of regions changing their timezones.
-
-The time man himself, Paul Eggert, notes the following.
-
-> Release 2026f could not have contained the attached patch, as that would have caused "make now.ck" to fail back when 2026f was released, as there would have been missing entries. It's unfortunate that this sort of "make check" failure can occur due only to time passing. Perhaps there's a way to have the Makefile use the release timestamp if you've made no changes since the release, and today's timestamp otherwise.
-
-If timezone-related tests relative to "now" are expected to fail as regions change their timezones, then we perhaps should use the release timestamp in order to make the tests actually deterministic. This fix, (suggested by Claude Opus 5.5) uses the source timestamp as a means toward that end.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As suggested by the man of time himself, see https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582265
-base-commit: ced744fcdd2e03ef00103b7d29c2be76f46ce02d
+ pkgs/by-name/tz/tzdata/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index ab57261f5d35..c74428b4fef6 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -115,6 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
+     cp tzfile.h "$dev/include/tzfile.h"
+   '';
+ 
++  checkFlags = [
++    # Releases 2026e and 2026f fail if built on or after 2026-11-01
++    # Mitigate this and potential future issues by testing with the release timestamp
++    # See: https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
++    "CHECK_NOW_TIMESTAMP=$$SOURCE_DATE_EPOCH"
++  ];
++
+   setupHook = ./tzdata-setup-hook.sh;
+ 
+   # PostgreSQL is sensitive to tzdata updates, because the test-suite often breaks.
