@@ -1,42 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "parkuman" <parkuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-fullykiosk: 0.0.16 -> 0.0.17
-Date: Mon, 02 Nov 2026 22:57:01 +0000
-Message-ID: <582448.patch.6eef488baa83@nixpkgs.nixlore.dev>
-In-Reply-To: <582448@nixpkgs.nixlore.dev>
-References: <582448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/immich-public-proxy: add publicBaseUrl option
+Date: Mon, 02 Nov 2026 22:58:29 +0000
+Message-ID: <582449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582448/commits/6eef488baa83006db421d09918446c3b2c17e730
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582449
+X-GitHub-Login: parkuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cgarwood/python-fullykiosk/compare/0.0.16...0.0.17
+Adds an optional `services.immich-public-proxy.publicBaseUrl` setting that sets `PUBLIC_BASE_URL`, which IPP uses to build absolute URLs such as `og:image`. Unset (the default), IPP derives it from each request's host header, so serving one instance under multiple domains still works. The upload service takes its environment from the proxy unit, so it gets the variable too.
 
-Changelog: https://github.com/cgarwood/python-fullykiosk/releases/tag/0.0.17
+Also extends the NixOS test for the upload service, as suggested in [this review](https://github.com/NixOS/nixpkgs/pull/579003#discussion_r4373014472) (thanks Jaculabilis!)
+- checks `publicBaseUrl` ends up in `og:image`
+- boots with the upload service disabled and switches to a specialisation with it enabled, then checks it is up, gets `PUBLIC_BASE_URL`, and that an image uploaded through a share is added to the album
+
+Closes #429753
+
+## Testing
+
+Running on my NAS (x86_64-linux) with `publicBaseUrl` set and `upload.enable = true`: both units get `PUBLIC_BASE_URL` and shared links work.
+
+NixOS test: <passes on x86_64-linux / not run on my end, relying on CI>
+
+## AI Use
+
+Used Claude Sonnet 5.5 coding assistant with pi harness to walk me through this change. I tested it myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (thx Jaculabilis)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/python-fullykiosk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-fullykiosk/default.nix b/pkgs/development/python-modules/python-fullykiosk/default.nix
-index 550ac6c999b2..b03efce07e69 100644
---- a/pkgs/development/python-modules/python-fullykiosk/default.nix
-+++ b/pkgs/development/python-modules/python-fullykiosk/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-fullykiosk";
--  version = "0.0.16";
-+  version = "0.0.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cgarwood";
-     repo = "python-fullykiosk";
-     tag = finalAttrs.version;
--    hash = "sha256-7agAI+Kp7ApMQ7qYgVPa32yjkkrbgZNWNkNEpyR0ALw=";
-+    hash = "sha256-shqqBZvJH443RZMbDIyAcIR+XIPdKZN1fhWDw6Zr5m4=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/582449
+base-commit: 90100eaa0ab8f5c8e6b5f015a3a77dde84b8c5ac
