@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libarchive: a null pointer dereference vulnerability exists in the acl parser of libarchive
-Date: Sun, 01 Nov 2026 14:36:27 +0000
-Message-ID: <507927.closed.1793543787@nixpkgs.nixlore.dev>
-In-Reply-To: <507927@nixpkgs.nixlore.dev>
-References: <507927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.5.0 -> 2.5.1
+Date: Mon, 02 Nov 2026 13:44:24 +0000
+Message-ID: <507623.c6578720327@nixpkgs.nixlore.dev>
+In-Reply-To: <507623@nixpkgs.nixlore.dev>
+References: <507623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507927
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507623#issuecomment-6578720327
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NickCao r-ryantm seems to have missed quite a few updates of this package (upstream is at 2.8.0) - do you happen to know who I can contact to have it taken a look at?
