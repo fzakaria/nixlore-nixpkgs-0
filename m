@@ -1,25 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.4.2 -> 4.6.0
-Date: Mon, 02 Nov 2026 10:59:32 +0000
-Message-ID: <582186.r5735527074@nixpkgs.nixlore.dev>
-In-Reply-To: <582186@nixpkgs.nixlore.dev>
-References: <582186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.2 -> 0.6.3
+Date: Mon, 02 Nov 2026 11:01:30 +0000
+Message-ID: <582190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582186#pullrequestreview-5735527074
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #556038.
 
-```
-$ nix run github:NixOS/nixpkgs/refs/pull/582186/head#singularity -- exec $(nix --refresh build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/582186/head#singularity.tests.image-hello-cowsay) hello
-INFO:    Mounting image with FUSE.
-WARNING: passwd file doesn't exist in container, not updating
-WARNING: group file doesn't exist in container, not updating
-Hello, world!
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582190
+base-commit: 7fb4f4e3e9439086384edf2617881fd56b43ed0f
