@@ -1,47 +1,45 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] folly: fix cross compilation
-Date: Mon, 02 Nov 2026 13:12:15 +0000
-Message-ID: <582228.patch.3a4b23805e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] teamtype: 0.9.2 -> 0.9.3
+Date: Mon, 02 Nov 2026 13:12:16 +0000
+Message-ID: <582228.patch.105bccc30a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <582228@nixpkgs.nixlore.dev>
 References: <582228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582228/commits/3a4b23805e48c921dc7c67716b1ebf5c9f0757a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582228/commits/105bccc30a9ded7e23c1500774cdb18f9c049f1e
 X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7f9508a3054236a7abacef97c001b005c8f69a8)
+Changelog: https://github.com/teamtype/teamtype/releases/tag/v0.9.3
+Diff: https://github.com/teamtype/teamtype/compare/v0.9.2...v0.9.3
+(cherry picked from commit 9d8f476f9042d0beecfe0392a01879a8d8afb3d4)
 ---
- pkgs/by-name/fo/folly/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/te/teamtype/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 196179c9e423..c7ae638d3e19 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -8,6 +8,7 @@
-   cmake,
-   ninja,
-   pkg-config,
-+  buildPackages,
+diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
+index 00ed60400419..b9d9c7d0891f 100644
+--- a/pkgs/by-name/te/teamtype/package.nix
++++ b/pkgs/by-name/te/teamtype/package.nix
+@@ -14,16 +14,16 @@
  
-   double-conversion,
-   fast-float,
-@@ -106,7 +107,14 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_DIR" "${placeholder "dev"}/lib/cmake/folly")
-     (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" (placeholder "dev"))
--  ];
-+  ]
-+  ++
-+    lib.optionals
-+      (
-+        !stdenv.buildPlatform.canExecute stdenv.hostPlatform
-+        && stdenv.hostPlatform.emulatorAvailable buildPackages
-+      )
-+      [ (lib.cmakeFeature "CMAKE_CROSSCOMPILING_EMULATOR" (stdenv.hostPlatform.emulator buildPackages)) ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "teamtype";
+-  version = "0.9.2";
++  version = "0.9.3";
  
-   env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
-     [
+   src = fetchFromGitHub {
+     owner = "teamtype";
+     repo = "teamtype";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FsT1ako/3EIPynWuBqCSiwaZtMnsd7ypJnrh+4EDRwM=";
++    hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
+   };
+ 
+-  cargoHash = "sha256-gphTpVKbmfYJSUasOCtNgyMKI9JU/if8KcH7Lu3Svjs=";
++  cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
