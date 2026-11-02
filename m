@@ -1,44 +1,31 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasm-bindgen-cli_0_2_130: init at 0.2.130
-Date: Mon, 02 Nov 2026 04:04:07 +0000
-Message-ID: <582081.patch.33d0d7d2d004@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wasm-bindgen-cli: 0.2.129 -> 0.2.130
+Date: Mon, 02 Nov 2026 04:04:08 +0000
+Message-ID: <582081.patch.09a980dcceef@nixpkgs.nixlore.dev>
 In-Reply-To: <582081@nixpkgs.nixlore.dev>
 References: <582081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582081/commits/33d0d7d2d0049421da59df5f059db9068ba576b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582081/commits/09a980dcceef7db63641008b57fe009e280a3221
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wa/wasm-bindgen-cli_0_2_130/package.nix   | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_130/package.nix
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_130/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_130/package.nix
-new file mode 100644
-index 000000000000..0a9408afae5f
---- /dev/null
-+++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_130/package.nix
-@@ -0,0 +1,19 @@
-+{
-+  buildWasmBindgenCli,
-+  fetchCrate,
-+  rustPlatform,
-+}:
-+
-+buildWasmBindgenCli rec {
-+  src = fetchCrate {
-+    pname = "wasm-bindgen-cli";
-+    version = "0.2.130";
-+    hash = "sha256-9Og1O/6/VC3sc5hBjoIWBErmLW2UHGMsTQO+6+m/dng=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    inherit (src) pname version;
-+    hash = "sha256-j81sUf1m5yXU4FJfGj7GV+hdqVCV8mRmNb0QIsMCjqw=";
-+  };
-+}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cfdd153165d2..0cc4051d644b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2851,7 +2851,7 @@ mapAliases {
+   wasabiwallet = throw "'wasabiwallet' has been removed as it vendored ancient openssl and was unmaintained in nixpkgs. Consider using the upstream flake instead."; # Added 2026-10-16
+   wasistlos = throw "'wasistlos' has been removed because it was unmaintained and archived upstream. Consider using 'karere' instead"; # Added 2026-04-13
+   wasm3 = throw "'wasm3' has been removed as it is unmaintained upstream and has many known vulnerabilities"; # Added 2026-06-03
+-  wasm-bindgen-cli = wasm-bindgen-cli_0_2_129;
++  wasm-bindgen-cli = wasm-bindgen-cli_0_2_130;
+   wasm-strip = throw "'wasm-strip' has been removed due to upstream deprecation. Use 'wabt' instead."; # Added 2025-11-06
+   wasynth = throw "'wasynth' has been removed as it was discontinued upstream."; # Added 2026-09-04
+   wavebox = throw "'wavebox' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-24
