@@ -1,31 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lerc: enable structuredAttrs
-Date: Mon, 02 Nov 2026 11:38:56 +0000
-Message-ID: <582197.patch.17b1396f3495@nixpkgs.nixlore.dev>
-In-Reply-To: <582197@nixpkgs.nixlore.dev>
-References: <582197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libopenmpt: enable strictDeps, enable structuredAttrs
+Date: Mon, 02 Nov 2026 11:39:27 +0000
+Message-ID: <582198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582197/commits/17b1396f3495e85b75f8fa4de9fa292cff516673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582198
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lerc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
-index 4e7631b42f31..55c414eca775 100644
---- a/pkgs/by-name/le/lerc/package.nix
-+++ b/pkgs/by-name/le/lerc/package.nix
-@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-     package = finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     changelog = "https://github.com/Esri/lerc/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "C++ library for Limited Error Raster Compression";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582198
+base-commit: d170ab2c8dc07244066548e7d46cc1d0052feeb4
