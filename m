@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Mon, 02 Nov 2026 15:14:18 +0000
-Message-ID: <581542.rc4444061952@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 16:19:07 +0000
+Message-ID: <581542.rc4444804557@nixpkgs.nixlore.dev>
 In-Reply-To: <581542.rc4433533294@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev> <581542.rc4433533294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4444061952
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4444804557
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +In general, and subject to the exemptions below, prose in pull request descriptions, comments, and reviews, as well as in commit message bodies (after the first line), must not contain LLM output.
 
-> I wouldn't want to ban PR authors from opting in into getting a random sample of statistically frequent reviewer comments on apparently-similar PRs if they wish so
-
-This does, however, make it substantially harder to follow progress in drafts and PRs by increasing the ping noise, and it already was an issue without LLMs 🤔
+Following draft PRs is so much of an issue even without LLMs that it is meaningful when it is a collaboration. Of course, we do not have an actual tracking system that would let us distinguish the cases; but I am not sure that collaboration case is larger or approximately similar to the thinking-aloud case. Of course collaboration needs a better agreement on the process than reasonable to write down in the rules for all PRs.
