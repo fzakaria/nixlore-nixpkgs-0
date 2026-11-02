@@ -1,15 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcelog: migrate package with custom argument to by-name
-Date: Mon, 02 Nov 2026 13:22:00 +0000
-Message-ID: <581949.merged.1793625720@nixpkgs.nixlore.dev>
-In-Reply-To: <581949@nixpkgs.nixlore.dev>
-References: <581949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-26.05] canaille: mark as broken, make module compatible with overriding from nixos-unstable
+Date: Mon, 02 Nov 2026 17:41:34 +0000
+Message-ID: <581947.rc4445684221@nixpkgs.nixlore.dev>
+In-Reply-To: <581947.rc4442133529@nixpkgs.nixlore.dev>
+References: <581947@nixpkgs.nixlore.dev> <581947.rc4442133529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581949
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581947#discussion_r4445684221
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1580af2e3d47c85fb5c52839d314a8a351c640.
+> diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+> @@ -177,6 +177,10 @@ python.pkgs.buildPythonApplication rec {
+>      platforms = lib.platforms.linux;
+>      maintainers = with lib.maintainers; [ erictapen ];
+>      mainProgram = "canaille";
+> +    # Canaille 0.2.7 is incompatible with authlib 1.9.1 (which was backported
+> +    # for security reasons), but we can't update Canaille either since it
+> +    # would require backporting too many changes to python3Packages.
+> +    broken = true;
+
+true!
