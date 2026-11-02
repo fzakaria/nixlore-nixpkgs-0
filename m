@@ -1,44 +1,62 @@
-From: "FelixSchausberger" <131732042+FelixSchausberger@users.noreply.github.com>
+From: "pan0xc" <pan0xc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: replace deprecated usize::max_value in libflux with usize::MAX
-Date: Mon, 02 Nov 2026 09:19:03 +0000
-Message-ID: <582154.patch.e23551a92a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <582154@nixpkgs.nixlore.dev>
-References: <582154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_convey_50.2-1_=E2=86=92_51.0?=
+Date: Mon, 02 Nov 2026 09:20:57 +0000
+Message-ID: <582155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582154/commits/e23551a92a0c94d510fe9250c4c4652aca07d4ec
-X-GitHub-Login: FelixSchausberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582155
+X-GitHub-Login: pan0xc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flux-core defaults to its `strict` feature, which bundles deny(warnings).
-Newer rustc versions emit a deprecation warning for the single
-`usize::max_value()` call left in flux-core/src/semantic/sub.rs, so the
-warn-as-error setup fails the libflux (vendored) and influxdb builds.
+### Nixpkgs version
 
-Replace the call with the `usize::MAX` associated constant via
-substituteInPlace, keeping deny(warnings) active for future warnings.
+- Unstable (26.11)
 
-Signed-off-by: Felix Schausberger <131732042+FelixSchausberger@users.noreply.github.com>
+### Package name
+
+convey
+
+### Upstream version
+
+51.0
+
+### Nixpkgs version
+
+unstable
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/in/influxdb/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/in/influxdb/package.nix b/pkgs/by-name/in/influxdb/package.nix
-index ebc43fc75966..bc12aa221613 100644
---- a/pkgs/by-name/in/influxdb/package.nix
-+++ b/pkgs/by-name/in/influxdb/package.nix
-@@ -31,6 +31,12 @@ let
-     postPatch = ''
-       substituteInPlace flux-core/src/lib.rs \
-         --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
-+
-+      # `usize::max_value()` is deprecated and fails the build here because
-+      # flux-core defaults to its `strict` feature, i.e. deny(warnings).
-+      # Replace the single remaining call with the `MAX` associated constant.
-+      substituteInPlace flux-core/src/semantic/sub.rs \
-+        --replace-fail "usize::max_value()" "usize::MAX"
-     '';
-     sourceRoot = "${finalAttrs.src.name}/libflux";
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE
+
+@onny
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/582155
