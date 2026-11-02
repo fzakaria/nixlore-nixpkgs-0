@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.extract-msg: 0.57.0 -> 0.58.1
-Date: Mon, 02 Nov 2026 16:07:36 +0000
-Message-ID: <581974.r5739510762@nixpkgs.nixlore.dev>
-In-Reply-To: <581974@nixpkgs.nixlore.dev>
-References: <581974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add location of release notes
+Date: Mon, 02 Nov 2026 16:10:02 +0000
+Message-ID: <582013.r5739542050@nixpkgs.nixlore.dev>
+In-Reply-To: <582013@nixpkgs.nixlore.dev>
+References: <582013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581974#pullrequestreview-5739510762
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582013#pullrequestreview-5739542050
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
