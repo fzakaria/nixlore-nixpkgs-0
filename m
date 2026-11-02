@@ -1,57 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: minor cleanups
-Date: Mon, 02 Nov 2026 07:54:22 +0000
-Message-ID: <582127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] frigate: cosmetic cleanup
+Date: Mon, 02 Nov 2026 07:54:23 +0000
+Message-ID: <582127.patch.13ceb51bc3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <582127@nixpkgs.nixlore.dev>
+References: <582127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582127/commits/13ceb51bc3ed9eb75d0e495df22dec309604f293
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Follow-up to #568954.
-Address @dotlambda's comments.
-
-- **frigate: cosmetic cleanup**
-- **python3Packages.datasets: remove redundant __structuredAttrs = true**
-- **python3Packages.diffusers: remove redundant __structuredAttrs = true**
-- **python3Packages.kernels: cleanup**
-
 ---
+ pkgs/by-name/fr/frigate/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/582127
-base-commit: dfadace21ace1690ee5c8dd813a73ff2678f4fb7
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 11ff28ecaf96..18611bf2795c 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -35,7 +35,7 @@ let
+           # Account for divergences with the main `tokenizers` derivation:
+           postPatch = "";
+           # datasets>=5 is incompatible with huggingface-hub_0
+-          nativeCheckInputs = builtins.filter (p: (p.pname or "") != "datasets") oldAttrs.nativeCheckInputs;
++          nativeCheckInputs = builtins.filter (p: p.pname or "" != "datasets") oldAttrs.nativeCheckInputs;
+           disabledTestPaths = [
+             # ModuleNotFoundError: No module named 'datasets'
+             "benches/test_tiktoken.py"
