@@ -1,35 +1,19 @@
 From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zathuraPkgs.zathura_core: 2026.10.4 -> 2026.10.23
-Date: Mon, 02 Nov 2026 03:46:40 +0000
-Message-ID: <581570.c6568558955@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 03:50:18 +0000
+Message-ID: <581570.r5731907787@nixpkgs.nixlore.dev>
 In-Reply-To: <581570@nixpkgs.nixlore.dev>
 References: <581570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581570#issuecomment-6568558955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581570#pullrequestreview-5731907787
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Still works on Linux, would like someone to test with Darwin since #568046 has been merged.
 
-Command: `nixpkgs-review pr 581570`
-Commit: `039e296d78e2e8b6a3ca3a119ea89bb8c89aa2e5`
-
----
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- zathuraPkgs.zathura_cb
-- zathuraPkgs.zathura_core
-- zathuraPkgs.zathura_djvu
-- zathura (zathuraPkgs.zathuraWrapper, zathura_mupdf)
-- zathuraPkgs.zathura_ps
-- zathuraPkgs.zathura_pdf_mupdf
-- zathuraPkgs.zathura_pdf_poppler
-- manga-cli
-- zathura_poppler
+Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>
