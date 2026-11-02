@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-llvm: replace vendored patch with fetchpatch
-Date: Mon, 02 Nov 2026 21:30:00 +0000
-Message-ID: <582000.merged.1793655000@nixpkgs.nixlore.dev>
-In-Reply-To: <582000@nixpkgs.nixlore.dev>
-References: <582000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.168.0 -> 0.169.0
+Date: Mon, 02 Nov 2026 21:32:31 +0000
+Message-ID: <582014.merged.1793655151@nixpkgs.nixlore.dev>
+In-Reply-To: <582014@nixpkgs.nixlore.dev>
+References: <582014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582014
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58b37f49b9db2c73af65bc3b17d0b0e1617906f.
+Merged into master as fe49e7929473ed4a8173b3a687be62125dafab48.
