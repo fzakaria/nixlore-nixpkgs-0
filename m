@@ -1,88 +1,50 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jianpu-ly: 1.889 -> 1.891
-Date: Fri, 30 Oct 2026 22:07:53 +0000
-Message-ID: <543002.c6534527969@nixpkgs.nixlore.dev>
-In-Reply-To: <543002@nixpkgs.nixlore.dev>
-References: <543002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freeciv21: init at 3.2-dev.4
+Date: Mon, 02 Nov 2026 18:49:32 +0000
+Message-ID: <542738.c6585443085@nixpkgs.nixlore.dev>
+In-Reply-To: <542738@nixpkgs.nixlore.dev>
+References: <542738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543002#issuecomment-6534527969
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542738#issuecomment-6585443085
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 543002`
-Commit: [`1f47168b4cae16e0fa840561ba9c764895d0a761`](https://github.com/NixOS/nixpkgs/commit/1f47168b4cae16e0fa840561ba9c764895d0a761) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f47168b4cae16e0fa840561ba9c764895d0a761..pull/543002/head))
-Merge: [`43e831640a075c4bf09c11ca1a73524d0b187bef`](https://github.com/NixOS/nixpkgs/commit/43e831640a075c4bf09c11ca1a73524d0b187bef)
+Command: `nixpkgs-review pr 542738`
+Commit: `65ceab9b7499ee34608e442dea3bc4afae8188e5`
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41135647640/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/n26wnzyqp1cfbgy67w321smx1jzds6kb-python3.13-jianpu-ly-1.891-dist \
-  /nix/store/2dcq55mxjg9paby2mvm1n7icclgnrpm8-python3.13-jianpu-ly-1.891 \
-  /nix/store/41ldvlgas20hxsqmmsy5acmyqizpg3iw-python3.14-jianpu-ly-1.891 \
-  /nix/store/fbjray1s756c03cgg8nnzn8ab8yh2vsh-python3.14-jianpu-ly-1.891-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/y8j1jglj38vi2ryshyyg72nasgchwzxs-python3.13-jianpu-ly-1.891-dist \
-  /nix/store/qrqgngc1j66sp83rzs15w0p24hrai83w-python3.14-jianpu-ly-1.891-dist \
-  /nix/store/i74nv4swsklvl4mgvdchx77iv76f1z1v-python3.13-jianpu-ly-1.891 \
-  /nix/store/jbi4c48c77zlzz8hzy6j347as7bq2yyr-python3.14-jianpu-ly-1.891
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/00nx3pfb32my9az6nrlqb96m3d0fd064-python3.13-jianpu-ly-1.891-dist \
-  /nix/store/607maidd7akq6qdlk20yb42c2xhrnq29-python3.14-jianpu-ly-1.891-dist \
-  /nix/store/50gysydfn06bm13wjbf38zllj0yawpsd-python3.13-jianpu-ly-1.891 \
-  /nix/store/k9xm3zjxdcnd433fivn16b0i6azggj0f-python3.14-jianpu-ly-1.891
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  ❌ 1 package failed to build:
 
-- python313Packages.jianpu-ly
-- python314Packages.jianpu-ly
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.jianpu-ly
-- python314Packages.jianpu-ly
+- freeciv21
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+freeciv21
+<pre>-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /nix/store/wwfxbskbriy9w5cyabx4z2sdak6n6jvs-libglvnd-1.7.0/lib/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /nix/store/wj32fr9qda2anncv77ah46vxkhdz22qv-vulkan-headers-1.4.363.0/include
+-- Found Readline: /nix/store/j9436i4mh2hlhnlqlk59fq5dc2sprs4i-readline-8.3p3/lib/libreadline.so
+-- Looking for rl_completion_suppress_append
+-- Looking for rl_completion_suppress_append - not found
+-- Found Intl: built in to C library
+CMake Error at cmake/GettextTranslate.cmake:84 (message):
+  Could not find xgettext
+Call Stack (most recent call first):
+  cmake/GettextTranslate.cmake:91 (REQUIRE_BINARY)
+  cmake/FreecivDependencies.cmake:46 (include)
+  CMakeLists.txt:83 (include)
 
-- python313Packages.jianpu-ly
-- python314Packages.jianpu-ly
+-- Configuring incomplete, errors occurred!</pre>
