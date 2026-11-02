@@ -1,22 +1,30 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balatro-mod-manager: drop
-Date: Mon, 02 Nov 2026 12:18:36 +0000
-Message-ID: <582176.r5736425250@nixpkgs.nixlore.dev>
-In-Reply-To: <582176@nixpkgs.nixlore.dev>
-References: <582176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: 0.32.0 -> 0.33.0
+Date: Mon, 02 Nov 2026 12:20:16 +0000
+Message-ID: <582172.c6576975701@nixpkgs.nixlore.dev>
+In-Reply-To: <582172@nixpkgs.nixlore.dev>
+References: <582172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582176#pullrequestreview-5736425250
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582172#issuecomment-6576975701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The repo as archived as can be read [here](https://github.com/skyline69/balatro-mod-manager). The servers have also been shut down, so it's time to let the package go.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Relates to: https://github.com/NixOS/nixpkgs/issues/579923
-Relates to: https://github.com/NixOS/nixpkgs/issues/574149
+Command: `nixpkgs-review pr 582172`
+Commit: `e1e5d6b918eb17f0332f22d1c6d4bc55566bdbde`
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.kserve
+- python313Packages.vllm
+- vllm
+- python313Packages.torchrl
