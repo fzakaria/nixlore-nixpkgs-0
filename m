@@ -1,27 +1,21 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] md-viewer: init at 0.3.22
-Date: Sat, 31 Oct 2026 21:02:59 +0000
-Message-ID: <580081.rc4433283025@nixpkgs.nixlore.dev>
-In-Reply-To: <580081@nixpkgs.nixlore.dev>
-References: <580081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: 1.3.4 -> 1.3.5
+Date: Mon, 02 Nov 2026 12:20:38 +0000
+Message-ID: <580062.c6576982718@nixpkgs.nixlore.dev>
+In-Reply-To: <580062@nixpkgs.nixlore.dev>
+References: <580062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580081#discussion_r4433283025
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580062#issuecomment-6576982718
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md-viewer/package.nix b/pkgs/by-name/md/md-viewer/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    libxi
-> +    libxrandr
-> +  ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/md-viewer \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}
-> +  '';
+i checked this over the weekend i think this can be merged as is if dnsvizor dont get merged until findlib includes this fix https://github.com/mirage/ocaml-solo5/issues/185
 
-This works but doesn't feel so good, have you tried alternatives like `autoPatchelfHook`?
+related:
+
+https://github.com/ocaml/ocamlfind/issues/124
+https://github.com/mirage/ocaml-solo5/pull/187
+https://github.com/robur-coop/dnsvizor/commit/83b32596c4a08c080067e1cd36fe5788b90cdd78
