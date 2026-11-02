@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-10-16 -> 0-unstable-2026-10-30
-Date: Sun, 01 Nov 2026 21:10:07 +0000
-Message-ID: <581263.merged.1793567407@nixpkgs.nixlore.dev>
-In-Reply-To: <581263@nixpkgs.nixlore.dev>
-References: <581263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: 0.12.3 -> 0.12.5
+Date: Mon, 02 Nov 2026 01:09:55 +0000
+Message-ID: <581266.c6566678109@nixpkgs.nixlore.dev>
+In-Reply-To: <581266@nixpkgs.nixlore.dev>
+References: <581266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581263
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581266#issuecomment-6566678109
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ccb2dc44d99005483a30e7fe949833cf02e637.
+vectorcode is marked broken, when posthog is added, but since it just fails to build, we can also add it back 🙃
