@@ -1,27 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnidiff: init at 0.3.0
-Date: Mon, 02 Nov 2026 20:18:35 +0000
-Message-ID: <581923.c6587491970@nixpkgs.nixlore.dev>
-In-Reply-To: <581923@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: 2.6.1 -> 2.6.2
+Date: Mon, 02 Nov 2026 20:36:34 +0000
+Message-ID: <581917.r5742971192@nixpkgs.nixlore.dev>
+In-Reply-To: <581917@nixpkgs.nixlore.dev>
+References: <581917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#issuecomment-6587491970
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581917#pullrequestreview-5742971192
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581923`
-Commit: `1a2235a6a90c9601e91fa3c89586d52493b99fb1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- omnidiff
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
