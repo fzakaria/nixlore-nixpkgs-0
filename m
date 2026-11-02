@@ -1,24 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: fix cross build
-Date: Mon, 02 Nov 2026 18:31:34 +0000
-Message-ID: <582300.rc4446218620@nixpkgs.nixlore.dev>
-In-Reply-To: <582300.patch.b78012d61efe@nixpkgs.nixlore.dev>
-References: <582300@nixpkgs.nixlore.dev> <582300.patch.b78012d61efe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.6.3 -> 2.6.4
+Date: Mon, 02 Nov 2026 18:32:37 +0000
+Message-ID: <582332.c6585090764@nixpkgs.nixlore.dev>
+In-Reply-To: <582332@nixpkgs.nixlore.dev>
+References: <582332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582300#discussion_r4446218620
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582332#issuecomment-6585090764
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-> @@ -67,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
->      "dev"
->    ];
->  
-> +  env.${if stdenv.hostPlatform.isStatic then "GOFLAGS" else null} = "ldflags=-linkmode=external";
+## `nixpkgs-review` result
 
-```suggestion
-  env.${if stdenv.hostPlatform.isStatic then "GOFLAGS" else null} = "-ldflags=-linkmode=external";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582332`
+Commit: `dec110ddc6e47a1ba508f019dc504a816added3a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- concord-tui
