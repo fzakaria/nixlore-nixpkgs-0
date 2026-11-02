@@ -1,41 +1,36 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/55] datadog-pup: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:42 +0000
-Message-ID: <582104.patch.d6f31049ea1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/55] dufs: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:43 +0000
+Message-ID: <582104.patch.e96d51d0949d@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/d6f31049ea1cb67fe8b9451856b3ddeeae156c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/e96d51d0949dd885bd5f9af90235747c2acc5d6d
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/datadog-pup/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/du/dufs/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
-index 1292342b106a..6e9ba21d544e 100644
---- a/pkgs/by-name/da/datadog-pup/package.nix
-+++ b/pkgs/by-name/da/datadog-pup/package.nix
-@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/du/dufs/package.nix b/pkgs/by-name/du/dufs/package.nix
+index 6388bdf74ef3..599f5c538a49 100644
+--- a/pkgs/by-name/du/dufs/package.nix
++++ b/pkgs/by-name/du/dufs/package.nix
+@@ -23,11 +23,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   nativeCheckInputs = [
-     writableTmpDirAsHomeHook
-+    cacert
-   ];
+   nativeBuildInputs = [ installShellFiles ];
  
-   checkFlags = [
-@@ -51,10 +52,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   doInstallCheck = true;
+-  __darwinAllowLocalNetworking = true;
++  nativeCheckInputs = [ cacert ];
  
 -  preCheck = ''
 -    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
 -  '';
--
-   passthru.updateScript = nix-update-script { };
++  __darwinAllowLocalNetworking = true;
  
-   meta = {
+   checkFlags = [
+     # tests depend on network interface, may fail with virtual IPs.
