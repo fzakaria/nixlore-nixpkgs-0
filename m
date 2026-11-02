@@ -1,28 +1,31 @@
-From: "AGuyMarc" <AGuyMarc@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsdisplay: init at 0.2.5; lsgpus: init at 0.2.6
-Date: Mon, 02 Nov 2026 02:58:43 +0000
-Message-ID: <555371.c6567970100@nixpkgs.nixlore.dev>
-In-Reply-To: <555371@nixpkgs.nixlore.dev>
-References: <555371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bun: build from source
+Date: Mon, 02 Nov 2026 04:41:07 +0000
+Message-ID: <555390.rc4438963909@nixpkgs.nixlore.dev>
+In-Reply-To: <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
+References: <555390@nixpkgs.nixlore.dev> <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555371#issuecomment-6567970100
-X-GitHub-Login: AGuyMarc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4438963909
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, and sorry for the long silence.
+> diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
+> @@ -0,0 +1,483 @@
+> [...]
+> +    bootstrap
+> +    installShellFiles
+> +    cmake
+> +    ninja
+> +    go
+> +    perl
+> +    gitMinimal
+> +    nasm
 
-All points addressed in the two rewritten `init` commits (force-pushed):
+I believe `nasm` should be optional here and in this package's top-level inputs.
 
-- `rec { … }` → `(finalAttrs: { … })`, with `inherit (finalAttrs) …` / `${finalAttrs.version}` where relevant.
-- Source now comes from GitHub (`fetchFromGitHub`, tags `v0.2.5` / `v0.2.6`) instead of PyPI.
-  This also fixes the build failure reported by nixpkgs-review: the test suite checks the
-  version in the man page (`lsdisplay.1` / `lsgpus.1`), which the PyPI sdist does not ship.
-  Since the man pages are now in `src`, they are installed too (`installManPage`).
-- Custom `checkPhase` replaced by `unittestCheckHook` (`unittestFlagsArray = [ "-s" "tests" "-v" ]`).
-
-I do not have Nix on this machine, so the hashes were computed from the GitHub tarballs
-with a NAR-serialising script; if either is off, the eval error will say so and I will
-fix it right away.
+```
+lib.optional hostPlatform.isx86_64 nasm
+```
