@@ -1,13 +1,13 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Mon, 02 Nov 2026 08:28:30 +0000
-Message-ID: <524420.rc4440234185@nixpkgs.nixlore.dev>
-In-Reply-To: <524420.rc4435913549@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev> <524420.rc4435913549@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 08:31:42 +0000
+Message-ID: <524420.rc4440257662@nixpkgs.nixlore.dev>
+In-Reply-To: <524420.rc4435995570@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev> <524420.rc4435995570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4440234185
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4440257662
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
 > @@ -0,0 +1,356 @@
 > [...]
-> +in
-> +{
-> +  options.services.pelican-panel = {
-> +    enable = mkEnableOption "Pelican Panel";
-> +    enableTraefik = mkEnableOption "Traefik reverse proxy configuration for Pelican";
+> +      description = "Path to a .env file containing secret configuration values. Merged before configuration at runtime so its values take precedence.";
+> +    };
 > +
-> +    package = mkPackageOption pkgs "pelican-panel" { };
-> +
+> +    port = mkOption {
+> +      type = types.port;
+> +      default = 8081;
+> +      description = "The port caddy listens on";
+> +    };
 
-I thought wings and panel need the same base directly as this folder is also mounted inside the game docker. (`/var/lib/pelican/volumes`)
-Maybe they changed that behaviour, did they?
+Right, forgot there were both. I think the option descriptions should be updated more, let me edit my suggestion.
