@@ -1,42 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.5.5 -> 1.6.0
-Date: Mon, 02 Nov 2026 17:48:38 +0000
-Message-ID: <582330.patch.bc40fec4b0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <582330@nixpkgs.nixlore.dev>
-References: <582330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: add more X libs to Avalonia.X11
+Date: Mon, 02 Nov 2026 17:49:25 +0000
+Message-ID: <582301.c6584188119@nixpkgs.nixlore.dev>
+In-Reply-To: <582301@nixpkgs.nixlore.dev>
+References: <582301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582330/commits/bc40fec4b0c4fbd637c64d6980e0d35250539722
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582301#issuecomment-6584188119
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/civo/package.nix b/pkgs/by-name/ci/civo/package.nix
-index b2beac385cf1..f4e231bb7efe 100644
---- a/pkgs/by-name/ci/civo/package.nix
-+++ b/pkgs/by-name/ci/civo/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "civo";
--  version = "1.5.5";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "civo";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SyKDnzJQm3AX47aWWa+TZ8TzMbTsO1p9AIF0xfS7yTQ=";
-+    hash = "sha256-xTduqUmhQwLqWt2qiO9sF/JPAow+J9E+H7rHa4UD1Aw=";
-   };
- 
--  vendorHash = "sha256-4QnvXhdNpA00CsPcOvEKLVHmaw5UxkM0b4xjbGavkWk=";
-+  vendorHash = "sha256-SS8970KlHvrk23UrKV6cm4weEMbrasNjrdW0CmRqXXE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 582301`
+Commit: [`b36268587ef8369d9e19b0d574a9b28014247feb`](https://github.com/NixOS/nixpkgs/commit/b36268587ef8369d9e19b0d574a9b28014247feb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b36268587ef8369d9e19b0d574a9b28014247feb..pull/582301/head))
+Merge: [`85cef6db4d4864fe8629a5a5410575c144ff3f3a`](https://github.com/NixOS/nixpkgs/commit/85cef6db4d4864fe8629a5a5410575c144ff3f3a)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41488472268/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 35 packages built:
+
+- apps2samsung
+- avalonia-ilspy
+- alttpr-opentracker
+- discordchatexporter-desktop
+- crossmacro
+- downkyicore
+- galaxy-buds-client
+- git-credential-manager
+- blendfarm
+- knossosnet
+- hedgemodmanager
+- libation
+- duplicati
+- melonloader-installer
+- lumafly
+- msbuild-structured-log-viewer
+- mesen
+- mqttmultimeter
+- openutau
+- pixieditor
+- ps3-disc-dumper
+- retrospy
+- ryubing
+- scarab
+- skeditor
+- sourcegit
+- nexusmods-app
+- nexusmods-app-unfree
+- ss14-launcher
+- stelliberty
+- tkmm
+- v2rayn
+- vrcvideocacher
+- uvtools
+- wheelwizard
+
+---
+### `aarch64-linux`
+:white_check_mark: 29 packages built:
+
+- apps2samsung
+- avalonia-ilspy
+- discordchatexporter-desktop
+- crossmacro
+- duplicati
+- galaxy-buds-client
+- git-credential-manager
+- hedgemodmanager
+- knossosnet
+- blendfarm
+- mesen
+- libation
+- msbuild-structured-log-viewer
+- mqttmultimeter
+- lumafly
+- openutau
+- pixieditor
+- retrospy
+- nexusmods-app
+- nexusmods-app-unfree
+- skeditor
+- ryubing
+- sourcegit
+- stelliberty
+- scarab
+- uvtools
+- tkmm
+- v2rayn
+- wheelwizard
