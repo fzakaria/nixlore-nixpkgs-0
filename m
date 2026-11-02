@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] terraform: switch back to buildGoModule
-Date: Mon, 02 Nov 2026 06:01:29 +0000
-Message-ID: <582099.patch.00e76ce75ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] terraform-providers.charpand_openprovider: switch back to buildGoModule
+Date: Mon, 02 Nov 2026 06:01:30 +0000
+Message-ID: <582099.patch.00f0993d5080@nixpkgs.nixlore.dev>
 In-Reply-To: <582099@nixpkgs.nixlore.dev>
 References: <582099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582099/commits/00e76ce75ed12da224f5266fbb0bbfa87e4f98cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582099/commits/00f0993d50808253858859ee70444c7d1e6e8931
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 1.27 is now the default
 ---
- pkgs/by-name/te/terraform/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/default.nix      | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
-index 37ff0c49288f..aaff6600d7d6 100644
---- a/pkgs/by-name/te/terraform/package.nix
-+++ b/pkgs/by-name/te/terraform/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index e4b6ab0d1e09..e5255a4ff3a1 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -2,7 +2,6 @@
    lib,
--  buildGo127Module,
-+  buildGoModule,
+   stdenv,
+   buildGoModule,
+-  buildGoLatestModule,
    fetchFromGitHub,
-   makeWrapper,
-   runCommand,
-@@ -14,7 +14,7 @@
- }:
- 
- let
--  package = buildGo127Module rec {
-+  package = buildGoModule rec {
-     pname = "terraform";
-     version = "1.17.1";
- 
+   fetchFromGitLab,
+   callPackage,
+@@ -118,11 +117,6 @@ let
+             CGO_ENABLED = "1";
+           };
+         });
+-    # From version 1.0.2, `go.mod` requires Go 1.27 (version 1.1.2 requires Go 1.27.1).
+-    # Remove this override when `buildGoModule` uses Go 1.27.1 or newer.
+-    charpand_openprovider = automated-providers.charpand_openprovider.override {
+-      mkProviderGoModule = buildGoLatestModule;
+-    };
+     # The `main` package of the provider is not at the root of the repository.
+     # The repository also has a CLI, which is not built here.
+     tasansga_lldap = automated-providers.tasansga_lldap.overrideAttrs (_: {
