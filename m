@@ -1,49 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sone: 0.22.1 -> 0.23.0
-Date: Mon, 02 Nov 2026 20:41:36 +0000
-Message-ID: <582404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sone: 0.22.1 -> 0.23.0
+Date: Mon, 02 Nov 2026 20:41:37 +0000
+Message-ID: <582404.patch.589df9bbd0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <582404@nixpkgs.nixlore.dev>
+References: <582404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582404/commits/589df9bbd0cc43cbed5682674c05d454c556fe97
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/lullabyX/sone/releases/tag/v0.23.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582404
-base-commit: 04cd86ed5e92ad9caa22c9d2984d182accea3611
+ pkgs/by-name/so/sone/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/so/sone/package.nix b/pkgs/by-name/so/sone/package.nix
+index 70bd75edc9bd..4e93de5e3164 100644
+--- a/pkgs/by-name/so/sone/package.nix
++++ b/pkgs/by-name/so/sone/package.nix
+@@ -26,22 +26,22 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sone";
+-  version = "0.22.1";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lullabyX";
+     repo = "sone";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SIymtYbmu+aW5JRQR3HHfJk/I8feWVDOXJSeLDK93Hs=";
++    hash = "sha256-Q3hBiM+ogOlYI/jomCFKQEEY0EHQj2Z0yL/ymJxCKfk=";
+   };
+ 
+-  cargoHash = "sha256-Qeyg22j8JKFzzBxdvOeCFFn970DlANSOt9MAWlen4+I=";
++  cargoHash = "sha256-AyggbNkpBbvH9/EV9GCS7a9NvRXtiZ5Lf4ox22fXP/s=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-Yu1FBJv3jeHFBHX4StEe4UWGqPID7zTuvOpHjAye6hY=";
++    hash = "sha256-zaX+fsEWaNmgL2Ib3LG5+k2AYbJO/QexXnOtQeHaCDk=";
+   };
+ 
+   nativeBuildInputs = [
