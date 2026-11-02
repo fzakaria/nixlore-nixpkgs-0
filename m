@@ -1,25 +1,50 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Release-26.05] singularity: 4.4.1 -> 4.4.2
-Date: Mon, 02 Nov 2026 10:49:06 +0000
-Message-ID: <582184.r5735410185@nixpkgs.nixlore.dev>
-In-Reply-To: <582184@nixpkgs.nixlore.dev>
-References: <582184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.4.2 -> 4.6.0
+Date: Mon, 02 Nov 2026 10:50:22 +0000
+Message-ID: <582186.c6575279489@nixpkgs.nixlore.dev>
+In-Reply-To: <582186@nixpkgs.nixlore.dev>
+References: <582186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582184#pullrequestreview-5735410185
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582186#issuecomment-6575279489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-```
-$ nix run github:NixOS/nixpkgs/refs/pull/582184/head#singularity -- exec $(nix --refresh build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/582184/head#singularity.tests.image-hello-cowsay) hello
-INFO:    Mounting image with FUSE.
-WARNING: passwd file doesn't exist in container, not updating
-WARNING: group file doesn't exist in container, not updating
-Hello, world!
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Command: `nixpkgs-review pr 582186 --tests`
+Commit: `b51386a83d7143e373e0c6a15e9ad3c6b255d61f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- udocker.tests.version
+- singularity.tests.image-hello-cowsay
+- singularity-overriden-nixos.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+
+---
+### `aarch64-linux`
+
+  ✅ 3 tests built:
+
+- singularity.tests.image-hello-cowsay
+- udocker.tests.version
+- singularity-overriden-nixos.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
