@@ -1,51 +1,52 @@
-From: "Eman Resu" <elevenaka11@gmail.com>
+From: "ToBinio" <ToBinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/modules: use a single let binding for mergeOptionDecls
-Date: Mon, 02 Nov 2026 20:02:01 +0000
-Message-ID: <582387.patch.a059874a112a@nixpkgs.nixlore.dev>
-In-Reply-To: <582387@nixpkgs.nixlore.dev>
-References: <582387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] euro-office-desktopeditors: remove gtk2 dependency
+Date: Mon, 02 Nov 2026 20:02:06 +0000
+Message-ID: <582388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582387/commits/a059874a112a0bea45e360193d96c1257a636761
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582388
+X-GitHub-Login: ToBinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Part of #410814
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 3c4cbf750b86..95a5ef065eba 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1072,7 +1072,12 @@ let
-                   "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-             else
-               { };
--
-+          getSubModules = optOptions.type.getSubModules or null;
-+          submodules =
-+            if getSubModules != null then
-+              map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
-+            else
-+              res.options;
-         in
-         if
-           (res ? default && optOptions ? default)
-@@ -1084,14 +1089,6 @@ let
-           throw
-             "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-         else
--          let
--            getSubModules = optOptions.type.getSubModules or null;
--            submodules =
--              if getSubModules != null then
--                map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
--              else
--                res.options;
--          in
-           optOptions
-           // res
-           // {
+Based on what i can tell gtk2 isnt required anymore.
+Also onlyoffice was able to remove it - #582158
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582388
+base-commit: 1519166382c03adb9f2e3675f23fbe611fc73c78
