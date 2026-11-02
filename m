@@ -1,53 +1,36 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lyx,qtikz}: split qtWrapperArgs properly
-Date: Mon, 02 Nov 2026 20:36:52 +0000
-Message-ID: <582402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lyx: split qtWrapperArgs properly
+Date: Mon, 02 Nov 2026 20:36:53 +0000
+Message-ID: <582402.patch.40a4343be9b5@nixpkgs.nixlore.dev>
+In-Reply-To: <582402@nixpkgs.nixlore.dev>
+References: <582402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582402/commits/40a4343be9b50dab91398afbe1cc2344fb4c0b8d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out from treewide https://github.com/NixOS/nixpkgs/pull/579353, because the changes caused rebuilds.
-
-`lyx` had an extra space at the beginning of its original string, which I removed
-
-`qtikz` was using an extra layer of quotes around one of its args, but after this change, it no longer has that. (In my testing I found that quoted paths in PATH do not even work... So this fixes it I guess...)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582402
-base-commit: eb1fa57aa32c66bd61def59c75315131f39f07ab
+ pkgs/by-name/ly/lyx/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ly/lyx/package.nix b/pkgs/by-name/ly/lyx/package.nix
+index cee7ff29b9b2..fc6a4784e8e1 100644
+--- a/pkgs/by-name/ly/lyx/package.nix
++++ b/pkgs/by-name/ly/lyx/package.nix
+@@ -50,7 +50,12 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   # python is run during runtime to do various tasks
+-  qtWrapperArgs = [ " --prefix PATH : ${python3}/bin" ];
++  qtWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    "${python3}/bin"
++  ];
+ 
+   meta = {
+     changelog = "https://www.lyx.org/announce/${lib.replaceString "." "_" version}.txt";
