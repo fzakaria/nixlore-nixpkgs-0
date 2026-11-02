@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: enable strictDeps
-Date: Mon, 02 Nov 2026 06:50:21 +0000
-Message-ID: <581314.r5732965130@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 07:16:04 +0000
+Message-ID: <581314.merged.1793603764@nixpkgs.nixlore.dev>
 In-Reply-To: <581314@nixpkgs.nixlore.dev>
 References: <581314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581314#pullrequestreview-5732965130
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581314
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1841 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into staging-nixos as 48b13a3d847a2033f458cef26f754cc06166c2cd.
