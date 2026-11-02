@@ -1,42 +1,37 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/55] cargo-dist: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:06 +0000
-Message-ID: <582104.patch.1ff40ab5e444@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/55] blackmagic-desktop-video: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:20:07 +0000
+Message-ID: <582104.patch.2e9ed384a7bb@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/1ff40ab5e44454627242673250d96441966ec642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/2e9ed384a7bbe17a1da0c22d85372b483c9d23ed
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-dist/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/bl/blackmagic-desktop-video/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-dist/package.nix b/pkgs/by-name/ca/cargo-dist/package.nix
-index b5b6934b446c..8d0840b35c12 100644
---- a/pkgs/by-name/ca/cargo-dist/package.nix
-+++ b/pkgs/by-name/ca/cargo-dist/package.nix
-@@ -26,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-g5g6sOxHZCB8unb1+AD0r2c8M2zGAl0tf5y5R06OJ+o=";
+diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+index f9681707d819..e4ca153f456e 100644
+--- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
++++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+@@ -35,13 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
+         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
  
-   nativeBuildInputs = [
-+    cacert
-     pkg-config
-   ];
+         nativeBuildInputs = [
++          cacert
+           curl
+           jq
+         ];
  
-@@ -41,10 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cacert
-   ];
+-        # ENV VARS
+-        SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+         DOWNLOADSURL = "https://www.blackmagicdesign.com/api/support/us/downloads.json";
  
--  env = {
--    ZSTD_SYS_USE_PKG_CONFIG = true;
--    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
--  };
-+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
- 
-   # remove tests that require internet access
-   postPatch = ''
+         USERAGENT = builtins.concatStringsSep " " [
