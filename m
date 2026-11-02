@@ -1,20 +1,50 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: 26.13.0 -> 26.22.0
-Date: Thu, 10 Dec 2026 03:49:54 +0000
-Message-ID: <599879.c7574339702@nixpkgs.nixlore.dev>
-In-Reply-To: <599879@nixpkgs.nixlore.dev>
-References: <599879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: 2.3.4 -> 2.3.5
+Date: Mon, 02 Nov 2026 06:32:57 +0000
+Message-ID: <582107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879#issuecomment-7574339702
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582107
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210034954.BTOdNH4dqazUXKRwFGvzGg4DoUupZCJTEJ3J_ZbOKmY@z>
 
-Oh it's as simple as `version="$(curl -s https://broth.itch.zone/itch-setup/linux-amd64/LATEST)"` for `itch-setup`.
+## Things done
 
-Documentation: https://github.com/itchio/itch-setup#broth
+Updated to latest version
+Changelog: https://github.com/miniflux/v2/releases/tag/2.3.5
 
-Can see where it gets complicated with all the other sources involved. Think it's still doable though.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582107
+base-commit: 26cb179eedc112961a5e17ec1401c44c7c8e1888
