@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] docker-compose: {5.4.0 -> 5.6.1,move to by-name,cleanup}
-Date: Mon, 02 Nov 2026 13:42:06 +0000
-Message-ID: <582230.c6578671105@nixpkgs.nixlore.dev>
-In-Reply-To: <582230@nixpkgs.nixlore.dev>
-References: <582230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.12.0 -> 1.12.7
+Date: Mon, 02 Nov 2026 13:46:01 +0000
+Message-ID: <582234.r5737494611@nixpkgs.nixlore.dev>
+In-Reply-To: <582234@nixpkgs.nixlore.dev>
+References: <582234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582230#issuecomment-6578671105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582234#pullrequestreview-5737494611
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, should I just cherry pick all bump commits from master one by one,
+Approved.
 
-yes :)
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
