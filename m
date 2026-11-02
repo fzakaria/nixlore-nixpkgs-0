@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: enable rubberband filter
-Date: Mon, 02 Nov 2026 14:54:44 +0000
-Message-ID: <582261.reopened.1793631284@nixpkgs.nixlore.dev>
-In-Reply-To: <582261@nixpkgs.nixlore.dev>
-References: <582261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.linux-builder: keep private key out of store
+Date: Mon, 02 Nov 2026 14:56:46 +0000
+Message-ID: <582262.merged.1793631406@nixpkgs.nixlore.dev>
+In-Reply-To: <582262@nixpkgs.nixlore.dev>
+References: <582262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582261
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582262
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b0d1e0eb7c16eb3d15a4dd6fa94c6638ec7e2a81.
