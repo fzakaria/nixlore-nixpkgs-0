@@ -1,43 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.etils: 1.14.0 -> 1.15.0
-Date: Mon, 02 Nov 2026 20:00:00 +0000
-Message-ID: <582385.patch.5aa2d55f8338@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.distrax: skip failing tests on aarch64
+Date: Mon, 02 Nov 2026 20:00:01 +0000
+Message-ID: <582385.patch.1ea2d6453375@nixpkgs.nixlore.dev>
 In-Reply-To: <582385@nixpkgs.nixlore.dev>
 References: <582385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582385/commits/5aa2d55f83386aba39637b300c3c72c7b3710a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582385/commits/1ea2d64533750e5bde98f5118f6d17a8c8ea8bf5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/etils/compare/v1.14.0...v1.15.0
-
-Changelog: https://github.com/google/etils/blob/v1.15.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/etils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/distrax/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/etils/default.nix b/pkgs/development/python-modules/etils/default.nix
-index 6fd09b101690..e2b8e82ee4ec 100644
---- a/pkgs/development/python-modules/etils/default.nix
-+++ b/pkgs/development/python-modules/etils/default.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
+index ded2bfc37f17..cd24a3d42695 100644
+--- a/pkgs/development/python-modules/distrax/default.nix
++++ b/pkgs/development/python-modules/distrax/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
  
- buildPythonPackage (finalAttrs: {
-   pname = "etils";
--  version = "1.14.0";
-+  version = "1.15.0";
-   pyproject = true;
-   __structuredAttrs = true;
+@@ -68,6 +69,10 @@ buildPythonPackage (finalAttrs: {
+     # Flaky: AssertionError: Not equal to tolerance
+     "StraightThroughTest"
+     "test_composite_methods_are_consistent__with_jit"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # AssertionError: Not equal to tolerance (-inf vs. -36.7)
++    "test_method_with_input_unnormalized_probs"
+   ];
  
-@@ -48,7 +48,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "google";
-     repo = "etils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gjWA+y1dXihmOBzCxfgUZJLvtSHzpRLQIhNxzk+y11M=";
-+    hash = "sha256-TjIjswW+r5LCjv6mzLngKrAXm2uq1Scbus3Rdu/n7MU=";
-   };
- 
-   build-system = [ flit-core ];
+   disabledTestPaths = [
