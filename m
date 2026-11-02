@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.10.15 -> 26.10.30
-Date: Mon, 02 Nov 2026 18:30:16 +0000
-Message-ID: <582323.c6585043600@nixpkgs.nixlore.dev>
-In-Reply-To: <582323@nixpkgs.nixlore.dev>
-References: <582323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: fix cross build
+Date: Mon, 02 Nov 2026 18:31:34 +0000
+Message-ID: <582300.rc4446218620@nixpkgs.nixlore.dev>
+In-Reply-To: <582300.patch.b78012d61efe@nixpkgs.nixlore.dev>
+References: <582300@nixpkgs.nixlore.dev> <582300.patch.b78012d61efe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582323#issuecomment-6585043600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582300#discussion_r4446218620
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Parth wants to merge this PR.
+> diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+> @@ -67,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "dev"
+>    ];
+>  
+> +  env.${if stdenv.hostPlatform.isStatic then "GOFLAGS" else null} = "ldflags=-linkmode=external";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Parth is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+```suggestion
+  env.${if stdenv.hostPlatform.isStatic then "GOFLAGS" else null} = "-ldflags=-linkmode=external";
+```
