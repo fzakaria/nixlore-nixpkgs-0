@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-recoveryservicesbackup: 11.1.0 -> 11.2.0
-Date: Mon, 02 Nov 2026 20:13:12 +0000
-Message-ID: <581669.merged.1793650392@nixpkgs.nixlore.dev>
-In-Reply-To: <581669@nixpkgs.nixlore.dev>
-References: <581669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 4.10.0 -> 4.11.0
+Date: Mon, 02 Nov 2026 20:15:26 +0000
+Message-ID: <581670.merged.1793650526@nixpkgs.nixlore.dev>
+In-Reply-To: <581670@nixpkgs.nixlore.dev>
+References: <581670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581670
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fda0a6b128e02ed3fd80b9b4e96d93369092c3b.
+Merged into master as 3a9c873f2faa84b4211ac5979ae7595e3f1e1547.
