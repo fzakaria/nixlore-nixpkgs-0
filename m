@@ -1,41 +1,35 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gost: 3.3.1 -> 3.3.2
-Date: Mon, 02 Nov 2026 07:58:10 +0000
-Message-ID: <582124.c6572043652@nixpkgs.nixlore.dev>
-In-Reply-To: <582124@nixpkgs.nixlore.dev>
-References: <582124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flying-carpet: 10.0.5 -> 10.0.6
+Date: Mon, 02 Nov 2026 08:01:32 +0000
+Message-ID: <582128.c6572097748@nixpkgs.nixlore.dev>
+In-Reply-To: <582128@nixpkgs.nixlore.dev>
+References: <582128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582124#issuecomment-6572043652
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582128#issuecomment-6572097748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 582124`
-Commit: [`d6c365d1c4355cee3fdeb3c94aca51140691e5c8`](https://github.com/NixOS/nixpkgs/commit/d6c365d1c4355cee3fdeb3c94aca51140691e5c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6c365d1c4355cee3fdeb3c94aca51140691e5c8..pull/582124/head))
-Merge: [`c4be7a7ff40d8eb35a5055a7e5947fc273399358`](https://github.com/NixOS/nixpkgs/commit/c4be7a7ff40d8eb35a5055a7e5947fc273399358)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/41409005683/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gost
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gost
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gost
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
