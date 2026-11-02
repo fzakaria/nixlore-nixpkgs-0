@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlights: 2026.18 -> 2026.21
-Date: Mon, 02 Nov 2026 23:13:43 +0000
-Message-ID: <582457.patch.b63007ab1f13@nixpkgs.nixlore.dev>
-In-Reply-To: <582457@nixpkgs.nixlore.dev>
-References: <582457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: 0.12.0 -> 0.13.0
+Date: Mon, 02 Nov 2026 23:29:12 +0000
+Message-ID: <582455.c6591142099@nixpkgs.nixlore.dev>
+In-Reply-To: <582455@nixpkgs.nixlore.dev>
+References: <582455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582457/commits/b63007ab1f1365ccc323e42402bbdcf85ffc1b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582455#issuecomment-6591142099
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlights/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
-index 467bc5bec645..ea7a083e2ac2 100644
---- a/pkgs/by-name/xl/xlights/package.nix
-+++ b/pkgs/by-name/xl/xlights/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "xlights";
--  version = "2026.18";
-+  version = "2026.21";
- 
-   src = fetchurl {
-     url = "https://github.com/smeighan/xLights/releases/download/${finalAttrs.version}/xLights-${finalAttrs.version}-x86_64.AppImage";
--    hash = "sha256-Yq/7iLmpsDz1Fkl0rGm87+NcVZcZ0VezNk5NSlq0IUs=";
-+    hash = "sha256-KNfmM2T60cD4LpAG/BZDnNdPp4aQ7skEBENgnfjxJc4=";
-   };
- 
-   extraInstallCommands = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582455`
+Commit: `2f40f273dfda201c40c98d9a213c8f55437bde2d`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- air-formatter
+- vscode-extensions.posit.air-vscode
+- arf
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- air-formatter
+- vscode-extensions.posit.air-vscode
+- arf
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- air-formatter
+- vscode-extensions.posit.air-vscode
+- arf
