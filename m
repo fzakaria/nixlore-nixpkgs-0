@@ -1,41 +1,56 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "RanEigen" <RanEigen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paseo-hub: upgrade nodejs to v26
-Date: Mon, 02 Nov 2026 02:45:44 +0000
-Message-ID: <582064.patch.8c7f9fe9abe3@nixpkgs.nixlore.dev>
-In-Reply-To: <582064@nixpkgs.nixlore.dev>
-References: <582064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-verge-rev: 2.5.2 -> 2.5.8
+Date: Mon, 02 Nov 2026 03:03:25 +0000
+Message-ID: <582066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582064/commits/8c7f9fe9abe330d40c6e90ed45e24be4d3543240
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582066
+X-GitHub-Login: RanEigen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: OpenAI GPT-6.1 Sol high in omp/18.14.0
----
- pkgs/by-name/pa/paseo-hub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update clash-verge-rev from 2.5.2 to 2.5.8.
 
-diff --git a/pkgs/by-name/pa/paseo-hub/package.nix b/pkgs/by-name/pa/paseo-hub/package.nix
-index 81610207ce24..c1554c5abb7d 100644
---- a/pkgs/by-name/pa/paseo-hub/package.nix
-+++ b/pkgs/by-name/pa/paseo-hub/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   lib,
-   nix-update-script,
--  nodejs_22,
-+  nodejs_26,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
-     substituteInPlace package-lock.json --replace-fail hubflare cloudflare
-   '';
- 
--  nodejs = nodejs_22;
-+  nodejs = nodejs_26;
-   npmDepsHash = "sha256-PwY5yyviELORn6N3Benr5vi7F7UtfocFnrMGZBd9/Vw=";
- 
-   passthru.updateScript = nix-update-script { };
+The update also refreshes the service IPC component and its source/vendor
+hashes. Package the ASN database required by the new version at runtime.
+
+Upstream release: https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.8
+
+ Assisted-by: ChatGPT (OpenAI GPT-6)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582066
+base-commit: 6f0277a4d511a434576503077c6846e76389cda1
