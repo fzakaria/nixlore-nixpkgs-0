@@ -1,39 +1,47 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.27 -> 0.4.28
-Date: Mon, 02 Nov 2026 10:13:43 +0000
-Message-ID: <582169.c6574563833@nixpkgs.nixlore.dev>
-In-Reply-To: <582169@nixpkgs.nixlore.dev>
-References: <582169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie-desktop: use finalAttrs
+Date: Mon, 02 Nov 2026 10:15:05 +0000
+Message-ID: <582177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582169#issuecomment-6574563833
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582177
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 582169 -a repath-studio.tests`
-Commit: [`835b49df56c9c10aebaf8b6e89c7844874c32aca`](https://github.com/NixOS/nixpkgs/commit/835b49df56c9c10aebaf8b6e89c7844874c32aca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/835b49df56c9c10aebaf8b6e89c7844874c32aca..pull/582169/head))
-Merge: [`4973b2f01c643dfcce93dd7ef6f3eee7a891e0bd`](https://github.com/NixOS/nixpkgs/commit/4973b2f01c643dfcce93dd7ef6f3eee7a891e0bd)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41424895654/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- repath-studio
-- repath-studio.tests.repath-studio
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- repath-studio
-- repath-studio.tests.repath-studio
+GitHub: https://github.com/NixOS/nixpkgs/pull/582177
+base-commit: dd469d02f584325b05bd898faae8e5065f663174
