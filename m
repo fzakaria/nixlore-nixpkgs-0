@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxglove-studio: 3.4.0 -> 3.5.0
-Date: Mon, 02 Nov 2026 19:46:18 +0000
-Message-ID: <582381.patch.468648900212@nixpkgs.nixlore.dev>
-In-Reply-To: <582381@nixpkgs.nixlore.dev>
-References: <582381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] gtkmm2,4: backport URL update
+Date: Mon, 02 Nov 2026 19:52:44 +0000
+Message-ID: <582372.merged.1793649164@nixpkgs.nixlore.dev>
+In-Reply-To: <582372@nixpkgs.nixlore.dev>
+References: <582372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582381/commits/468648900212f749912833c3437ca3b9935c091d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582372
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxglove-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
-index 50f264aed6c2..c471d85408a2 100644
---- a/pkgs/by-name/fo/foxglove-studio/package.nix
-+++ b/pkgs/by-name/fo/foxglove-studio/package.nix
-@@ -20,11 +20,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "foxglove-studio";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchurl {
-     url = "https://get.foxglove.dev/desktop/v${finalAttrs.version}/foxglove-studio-${finalAttrs.version}-linux-amd64.deb";
--    hash = "sha256-cGCsitbM9oIgtdOjV7n1zEEj486PCkt+jihCaYpZkqo=";
-+    hash = "sha256-ya/S6WvzkXF0Pj3Puf7pc+K7XRaQLI35swTc2wGL/io=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as 7adf2d937f2992ce3cccf465348a7667e8ba47b8.
