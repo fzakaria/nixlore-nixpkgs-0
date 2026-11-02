@@ -1,51 +1,50 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 2.6.0 -> 2.7.0
-Date: Mon, 02 Nov 2026 18:27:45 +0000
-Message-ID: <579172.c6584991637@nixpkgs.nixlore.dev>
-In-Reply-To: <579172@nixpkgs.nixlore.dev>
-References: <579172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] virtualbox: avoid rebuilding for extpack; fix VBoxVolInfo and VBoxDxVk
+Date: Mon, 02 Nov 2026 18:52:54 +0000
+Message-ID: <579213.c6585523067@nixpkgs.nixlore.dev>
+In-Reply-To: <579213@nixpkgs.nixlore.dev>
+References: <579213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579172#issuecomment-6584991637
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213#issuecomment-6585523067
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I suspect this pull request opens a privilege escalation vulnerability, at least if installed in "hardened" mode.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+In short:
 
-Command: `nixpkgs-review pr 579172 -a reaction.passthru.tests`
-Commit: [`782f9b4fae6334952b7350f993650314adfd4f88`](https://github.com/NixOS/nixpkgs/commit/782f9b4fae6334952b7350f993650314adfd4f88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/782f9b4fae6334952b7350f993650314adfd4f88..pull/579172/head))
-Merge: [`9ad9fe8d810caf7d5b044f407e6bfe8d5a86f2f1`](https://github.com/NixOS/nixpkgs/commit/9ad9fe8d810caf7d5b044f407e6bfe8d5a86f2f1)
+*   VirtualBox processes open `/dev/vboxdrv` and keep it open. Access to that device permits them to execute arbitrary code in kernel context (by design).
+*   The patch included in the pull request at hand makes VirtualBox load code from a file it finds in a path provided via an environment variable.
+*   None of the mitigations (in VirtualBox or in the patch at hand) reliably prevent users from preparing a malicious module and making VirtualBox load it.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41497403575/attempts/1
+These are details from the current setup, even without the pull request at hand applied (I'm writing this up also to remind myself about these facts, as it took me some time to discover them):
 
----
-### `x86_64-linux`
+*   The VirtualBox kernel driver is reachable via the device node `/dev/vboxdrv`.
+*   [The kernel driver rejects connections that don't come from the root user](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/linux/SUPDrv-linux.c#L720-L729), at least in hardened mode.
+*   As far as I understand the source code of the kernel driver (and I wish there'd be more comments for the uninitiated): Once you are connected to `/dev/vboxdrv`, you are permitted to [load code objects into the kernel module](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPDrv.cpp#L1922) and then tell the module [to execute them with "ring 0" = kernel privileges](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPDrv.cpp#L2053) ([I bet "VMMR0" refers to ring 0](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPDrvIOC.h#L1050-L1053)). That code contains some checks, but I can't find any kind of cryptographic validation, so I assume those are merely sanity checks, e.g. correct size.
+*   These programs (amongst others) are installed suid root: [`VBoxHeadless`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Frontends/VBoxHeadless/VBoxHeadlessHardened.cpp#L36), [`VirtualBoxVM`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Frontends/VirtualBox/src/hardenedmain.cpp#L140), [`VBoxSDL`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Frontends/VBoxSDL/VBoxSDLHardened.cpp#L33).  Each of these programs directly goes to [the function `SUPR3HardenedMain`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPR3HardenedMain.cpp#L2538) [which does not hesitate to open `/dev/vboxdrv`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPR3HardenedMain.cpp#L2650).  Of course, they require access to `/dev/vboxdrv`; otherwise, they couldn't do their job. So this is OK.
+*   Any user on the system can start these programs: [Albeit being installed with the group `vboxusers`](https://github.com/NixOS/nixpkgs/blob/b95002873b2e7729af12c4f0e5b5ada35a5e3d9d/nixos/modules/virtualisation/virtualbox-host.nix#L116-L121), they have mode `4511`, permitting everyone to execute them, then running with euid root. ([The `vboxusers` group exists merely to restrict access to USB devices.](https://www.virtualbox.org/ticket/7759#comment:1))
+*   After these programs have opened `/dev/vboxdrv`, they [drop privileges to the calling user's id](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPR3HardenedMain.cpp#L2682).  From that moment on, `getuid()==geteuid()` is valid.  Of course, they keep their handle to `/dev/vboxdrv` open, so they still can execute arbitrary code in the kernel at will. This, again, is required for them to do their job.
+*   A bit later, [the extension pack is loaded by calling `initExtPackManager`](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Main/src-client/ConsoleImpl.cpp#L551).
+*   While loading the extension pack, the program takes great care to ensure [the file is owned by root](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPR3HardenedVerify.cpp#L1484) and [isn't writable by anyone else](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/HostDrivers/Support/SUPR3HardenedVerify.cpp#L1516-L1523).  Actually, we [patch an exception into that code to permit loading from the Nix store](https://github.com/NixOS/nixpkgs/blob/b95002873b2e7729af12c4f0e5b5ada35a5e3d9d/pkgs/applications/virtualization/virtualbox/hardened.patch#L70-L74), as we trust it in spite of being writable by the `nixbld` group.  So that test accepts any file that is modifyable by root only.  With the Nix Package Manager, each user in the `nixusers` group can create such a file, e.g. with `nix store add-path`.
 
-  :white_check_mark: 8 packages built:
+So the security of VirtualBox relies on the fact that the program cannot be convinced to execute arbitrary code inside its process. This is important even after it dropped privileges, as the program still has a connection to `/dev/vboxdrv`, permitting arbitrary code execution as root user.
 
-- reaction
-- reaction.passthru.tests.reaction-plugin-httpban
-- reaction.passthru.tests.reaction-plugin-ipset
-- reaction.passthru.tests.reaction-plugin-nftables
-- reaction.passthru.tests.reaction-plugin-virtual
-- reaction.passthru.tests.reaction.basic
-- reaction.passthru.tests.reaction.firewall
-- reaction.passthru.tests.reaction.plugins
+The pull request at hand breaks this line of defence:
 
----
-### `aarch64-linux`
+*   When started, VirtualBox inherits the caller's environment. As far as I know, [the runtime linker/loader removes a small set of critical variables (e.g. `LD_PRELOAD`)](https://gitlab.com/gnutools/glibc/-/blob/master/elf/rtld.c?ref_type=heads#L2566), but that certainly doesn't include `VBOX_NIX_APP_SHARE_DIR`.
+*   As mentioned above, the extension pack is loaded by calling `initExtPackManager`, after `/dev/vboxdev` got opened and privileges got dropped.
+*   The pull request at hand adapts the function `initExtPackManager`: [It now calls the new function `vboxExtPackGetDir`](https://github.com/NixOS/nixpkgs/blob/5fdc3b90615028d05bdbf1aba41c7d07321b9e78/pkgs/applications/virtualization/virtualbox/extpack-relocation.patch#L24-34), which [determines the extension pack directory from the user-controlled environment variable `VBOX_NIX_APP_SHARE_DIR`](https://github.com/NixOS/nixpkgs/blob/5fdc3b90615028d05bdbf1aba41c7d07321b9e78/pkgs/applications/virtualization/virtualbox/extpack-relocation.patch#L89).
+*   The patch includes a check [`if (geteuid() == getuid())`](https://github.com/NixOS/nixpkgs/blob/5fdc3b90615028d05bdbf1aba41c7d07321b9e78/pkgs/applications/virtualization/virtualbox/extpack-relocation.patch#L86).  Due to VirtualBox dropping privileges (see above), this check always passes.
+*   The patch [also touches the "certificate dir"](https://github.com/NixOS/nixpkgs/blob/5fdc3b90615028d05bdbf1aba41c7d07321b9e78/pkgs/applications/virtualization/virtualbox/extpack-relocation.patch#L34).  Unfortunatelly, this directory doesn't involve any validation of the extension pack that might help us here: When *installing* an extension pack with `VBoxExtPackHelperApp`, [there is a `--cert-dir` option](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Main/src-helper-apps/VBoxExtPackHelperApp.cpp#L835) that apparently is supposed to provide a certificate that validates the extension pack. However, that check [is probably not supposed to go very deep](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Main/src-helper-apps/VBoxExtPackHelperApp.cpp#L826-L830) and [the directory is effectively ignored](https://github.com/VirtualBox/virtualbox/blob/1a6d24cb4a45f57aabfbad86811553e004f060f7/src/VBox/Main/src-helper-apps/VBoxExtPackHelperApp.cpp#L691).  Since this code isn't consulted while VirtualBox is operating, it doesn't matter at all.
 
-  :white_check_mark: 8 packages built:
+Consequently, a user that is member of `nixusers` can craft its own extension pack and convince VirtualBox to load it. That extension pack can then use `/dev/vboxdrv` to execute arbitrary code in the kernel's context. For a user outside of `nixusers` to abuse this code, one needs to find another way to convince any program that runs with root privileges to store a root-owned file somewhere. Even that is not so far fetched ... maybe one can "print" the extension pack and hope that CUPS runs as root and stores it somewhere as a temporary file while processing it? There might be other venues.
 
-- reaction
-- reaction.passthru.tests.reaction-plugin-httpban
-- reaction.passthru.tests.reaction-plugin-ipset
-- reaction.passthru.tests.reaction-plugin-nftables
-- reaction.passthru.tests.reaction-plugin-virtual
-- reaction.passthru.tests.reaction.basic
-- reaction.passthru.tests.reaction.firewall
-- reaction.passthru.tests.reaction.plugins
+I fear that it is impossible to design a secure way to make VirtualBox load an extension pack by following an environment variable. If the security check `geteuid() == getuid()` would fail, the mechanism would become secure again, but also useless. To use the extension pack, VirtualBox needs to load it, and it needs to find it first. And finding it must not be controlled by the calling user. A possible fix might be to replace the environment variable with a fixed path that is known to be out of the user's control, e.g. one of `/{etc,run{,/current-system}}/virtualbox-extpack`.
+
+Some final words: C/C++ are not my primary area of expertise. I might be wrong. I might have missed something. I myself am a heavey VirtualBox user, and recompiling everthing just for the extension pack annoyed me for many years (luckily, I currently don't need it). So @ccicnce113424, *I very much commend your pull request!* I am deeply sorry for being the worrywart. Still, I cannot hide my concerns.
+
+P.S. I'm wondering whether our [`QT_PLUGIN_PATH` patch](https://github.com/NixOS/nixpkgs/blob/5fdc3b90615028d05bdbf1aba41c7d07321b9e78/pkgs/applications/virtualization/virtualbox/qt-env-vars.patch) might cause a similar hazard. Yet I don't know whether QT plugins contain executable machine code.
