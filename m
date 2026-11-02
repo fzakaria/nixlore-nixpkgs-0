@@ -1,56 +1,86 @@
-From: "sshine" <sshine@users.noreply.github.com>
+From: "Simon Shine" <simon@simonshine.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tavily-cli: init at 0.2.1
-Date: Mon, 02 Nov 2026 05:42:19 +0000
-Message-ID: <582097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tavily-python: init at 0.8.5
+Date: Mon, 02 Nov 2026 05:42:20 +0000
+Message-ID: <582097.patch.4bb4dddc78aa@nixpkgs.nixlore.dev>
+In-Reply-To: <582097@nixpkgs.nixlore.dev>
+References: <582097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582097/commits/4bb4dddc78aa8efc1fd2d020583844c3c23e490d
 X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tavily is a search engine, and `tavily-cli` (`tvly` binary) is the official CLI.
-
-It depends on `python3Packages.tavily-python` initialized at 0.8.5 in this PR.
-
-I don't know if adding both in one PR is best practice; one without the other is pointless.
-
-- https://github.com/tavily-ai/tavily-cli
-- https://docs.tavily.com/documentation/tavily-cli
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582097
-base-commit: 0f0554d271ef17218196b5e29442a255955cf10a
+ .../python-modules/tavily-python/default.nix  | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tavily-python/default.nix
+
+diff --git a/pkgs/development/python-modules/tavily-python/default.nix b/pkgs/development/python-modules/tavily-python/default.nix
+new file mode 100644
+index 000000000000..94894cebf3ab
+--- /dev/null
++++ b/pkgs/development/python-modules/tavily-python/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  requests,
++  tiktoken,
++  httpx,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "tavily-python";
++  version = "0.8.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tavily-ai";
++    repo = "tavily-python";
++    rev = "46505f119e6ac0f30d63a4dce0ed9f923705ad97";
++    hash = "sha256-JKrKHFWcJtNCF9Q6vwmsIyX6myrlTxd7Ti7/x2/9Mi0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    tiktoken
++    httpx
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # Requires network access to api.tavily.com.
++    "test_invalid_api_key"
++  ];
++
++  pythonImportsCheck = [ "tavily" ];
++
++  meta = {
++    description = "Python wrapper for the Tavily API";
++    homepage = "https://github.com/tavily-ai/tavily-python";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sshine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fcdcc56c2f4c..93535bfbff18 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20613,6 +20613,8 @@ self: super: with self; {
+ 
+   tatsu-lts = callPackage ../development/python-modules/tatsu-lts { };
+ 
++  tavily-python = callPackage ../development/python-modules/tavily-python { };
++
+   taxi = callPackage ../development/python-modules/taxi { };
+ 
+   taxii2-client = callPackage ../development/python-modules/taxii2-client { };
