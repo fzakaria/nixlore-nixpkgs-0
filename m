@@ -1,89 +1,98 @@
 From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.iso4217parse: init at 0.6.2-unstable-2026-09-08
-Date: Mon, 02 Nov 2026 19:44:56 +0000
-Message-ID: <582379.patch.5759cf395ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cgt-calc: 2.0.0 -> 3.0.0
+Date: Mon, 02 Nov 2026 19:44:57 +0000
+Message-ID: <582379.patch.d5a54bf48056@nixpkgs.nixlore.dev>
 In-Reply-To: <582379@nixpkgs.nixlore.dev>
 References: <582379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582379/commits/5759cf395ef5dccea74cc3845166658f96bd0005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582379/commits/d5a54bf4805649c375860d48bb934b717c45e7eb
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs https://github.com/tammoippen/iso4217parse/pull/20
----
- .../python-modules/iso4217parse/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/iso4217parse/default.nix
+https://github.com/cgt-calc/capital-gains-calculator/releases/tag/v3.0.0
 
-diff --git a/pkgs/development/python-modules/iso4217parse/default.nix b/pkgs/development/python-modules/iso4217parse/default.nix
-new file mode 100644
-index 000000000000..25e6d1f28dcd
---- /dev/null
-+++ b/pkgs/development/python-modules/iso4217parse/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  poetry-core,
-+  fetchpatch,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  iso3166,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "iso4217parse";
-+  version = "0.6.2-unstable-2026-09-08";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tammoippen";
-+    repo = "iso4217parse";
-+    # need unreleased https://github.com/tammoippen/iso4217parse/pull/20
-+    rev = "4b1e1ae9c4e800b232f5f2a9a866db80be82cd6d";
-+    hash = "sha256-pFCvJEBnCeUIrYe8ebl+dxSZpYtClSIR7V74vdddmg4=";
-+  };
-+
-+  build-system = [
-+    poetry-core
+Requires/supercedes https://github.com/NixOS/nixpkgs/pull/551922
+
+Refs:
+- https://github.com/NixOS/nixpkgs/pull/581986
+- https://github.com/cgt-calc/capital-gains-calculator/issues/1336
+- https://github.com/cgt-calc/capital-gains-calculator/pull/1337
+---
+ pkgs/by-name/cg/cgt-calc/package.nix | 34 +++++++++++++---------------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/cg/cgt-calc/package.nix b/pkgs/by-name/cg/cgt-calc/package.nix
+index 372ca021bb44..4cb621c8c9f7 100644
+--- a/pkgs/by-name/cg/cgt-calc/package.nix
++++ b/pkgs/by-name/cg/cgt-calc/package.nix
+@@ -1,51 +1,49 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   python3Packages,
+   withTeXLive ? true,
+   texliveSmall,
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cgt-calc";
+-  version = "2.0.0";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cgt-calc";
+     repo = "capital-gains-calculator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KPzADW+n82X08IMfSIl5JyYPm8fxbbowud8sBdUxRgA=";
++    hash = "sha256-ApmMnNL5l5W4IA8lWqtcDJM78Zt2vvdXfKaaDZzC8GM=";
+   };
+ 
+   patches = [
+-    (fetchpatch {
+-      # https://github.com/cgt-calc/capital-gains-calculator/pull/781
+-      name = "uv-build lt 0.12.patch";
+-      url = "https://github.com/cgt-calc/capital-gains-calculator/commit/0222eafdcf1911f3e2fd781697dc53311f529f62.patch";
+-      hash = "sha256-L8jgrdA9t3x8mdaLmAuW6vFhHCLGA+0gQ/8j9EcYKhE=";
+-    })
+-    (fetchpatch {
+-      # https://github.com/cgt-calc/capital-gains-calculator/pull/830
+-      name = "uv-build lt 0.13.patch";
+-      url = "https://github.com/cgt-calc/capital-gains-calculator/commit/414a64592187d9b4e91e2684a812e4f997e8fdc6.patch";
+-      hash = "sha256-BItoAiF+tWok50hw3cCmyTeZ+x/iGp3fXDIlrnhOQis=";
+-    })
+   ];
+ 
+   build-system = with python3Packages; [
+-    uv-build
++    hatchling
+   ];
+ 
+   dependencies = with python3Packages; [
++    colorama
+     defusedxml
++    iso4217parse
+     jinja2
++    openpyxl
+     pandas
+-    requests
++    pdfplumber
+     pyrate-limiter
++    requests
++    shtab
+     types-requests
++    xlrd
+     yfinance
+-    colorama
 +  ];
 +
-+  pythonImportsCheck = [
-+    "iso4217parse"
-+  ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+    iso3166
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Parse currencies (symbols and codes) from and to ISO4217";
-+    homepage = "https://github.com/tammoippen/iso4217parse";
-+    changelog = "https://github.com/tammoippen/iso4217parse/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dwoffinden ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74524abc957e..f309b8a1bd4a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8676,6 +8676,8 @@ self: super: with self; {
++  pythonRelaxDeps = [
++    "pandas"
++    "shtab"
++    "yfinance"
+   ];
  
-   iso4217 = callPackage ../development/python-modules/iso4217 { };
- 
-+  iso4217parse = callPackage ../development/python-modules/iso4217parse { };
-+
-   iso639-lang = callPackage ../development/python-modules/iso639-lang { };
- 
-   iso8601 = callPackage ../development/python-modules/iso8601 { };
+   makeWrapperArgs = lib.optionals withTeXLive [
