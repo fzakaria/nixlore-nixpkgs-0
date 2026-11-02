@@ -1,52 +1,51 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dust: 1.2.6 -> 1.2.7
-Date: Mon, 02 Nov 2026 03:13:46 +0000
-Message-ID: <582070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dust: 1.2.6 -> 1.2.7
+Date: Mon, 02 Nov 2026 03:13:47 +0000
+Message-ID: <582070.patch.ecf4d85b34ad@nixpkgs.nixlore.dev>
+In-Reply-To: <582070@nixpkgs.nixlore.dev>
+References: <582070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582070/commits/ecf4d85b34ad89c0bd277b3f6a2544b6cf6d339e
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Things done
 Diff: https://github.com/bootandy/dust/compare/v1.2.6...v1.2.7
 Changelog: https://github.com/bootandy/dust/releases/tag/v1.2.7
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582070
-base-commit: 26a5d172709921ccdf4c484e3e72ab11b512fb62
+ pkgs/by-name/du/dust/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
+index 63fc5dddf7f8..e6cc9e6670bf 100644
+--- a/pkgs/by-name/du/dust/package.nix
++++ b/pkgs/by-name/du/dust/package.nix
+@@ -12,13 +12,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Since then, `dust` has been freed up, allowing this package to take that attribute.
+   # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
+   pname = "du-dust";
+-  version = "1.2.6";
++  version = "1.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "bootandy";
+     repo = "dust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BHlasERvwS/mr6EUfgItvrL/oozFta4/XwwI3hYyMGo=";
++    hash = "sha256-N4kv1ThLG7ILdiEG4/9035e2GvjNh4aSxoX0MWQsw3c=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-oIR10K/vn9sexW+m9vOuGJDqXRk2gjB0WoPj71cT+eg=";
++  cargoHash = "sha256-NkYOELZvqTzDZaawex7/WHFHdaE1rV16Ws5R41A0B8w=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
