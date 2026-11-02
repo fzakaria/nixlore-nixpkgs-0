@@ -1,13 +1,13 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] lidarr: 3.1.0.4875 -> 3.1.6.5079, clean up, add connor-grady as maintainer
-Date: Mon, 02 Nov 2026 18:34:00 +0000
-Message-ID: <581035.rc4446241183@nixpkgs.nixlore.dev>
-In-Reply-To: <581035.patch.37647911092a@nixpkgs.nixlore.dev>
-References: <581035@nixpkgs.nixlore.dev> <581035.patch.37647911092a@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:47:08 +0000
+Message-ID: <581035.rc4446372189@nixpkgs.nixlore.dev>
+In-Reply-To: <581035.rc4446241183@nixpkgs.nixlore.dev>
+References: <581035@nixpkgs.nixlore.dev> <581035.rc4446241183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581035#discussion_r4446241183
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581035#discussion_r4446372189
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    "--property:AssemblyVersion=${version}"
 > +    "--property:Copyright=Copyright lidarr.audio (${finalAttrs.meta.license.fullName})"
 
-The comment above does not align with the change made here. Do we still need this flag?
+Yeah, still needed. The default without it is
+```
+Copyright 2017-$([System.DateTime]::Now.ToString('yyyy')) lidarr.audio (GNU General Public v3)
+```
+and the previous override still hardcoded (now stale) dates. This override drops the dates completely so it doesn't go stale.
