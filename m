@@ -1,17 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.14.9 -> 0.15.0
-Date: Mon, 02 Nov 2026 19:46:20 +0000
-Message-ID: <582324.r5742385274@nixpkgs.nixlore.dev>
-In-Reply-To: <582324@nixpkgs.nixlore.dev>
-References: <582324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: add more X libs to Avalonia.X11
+Date: Mon, 02 Nov 2026 19:47:30 +0000
+Message-ID: <582301.merged.1793648850@nixpkgs.nixlore.dev>
+In-Reply-To: <582301@nixpkgs.nixlore.dev>
+References: <582301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582324#pullrequestreview-5742385274
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582301
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+Merged into master as 36a45c2fc3a43555aea030185fc62d933268b834.
