@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 3.25.9 -> 3.27.22
-Date: Mon, 02 Nov 2026 12:22:32 +0000
-Message-ID: <582139.c6577019893@nixpkgs.nixlore.dev>
-In-Reply-To: <582139@nixpkgs.nixlore.dev>
-References: <582139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: 2026.10.121159 -> 2026.10.261408
+Date: Mon, 02 Nov 2026 12:22:34 +0000
+Message-ID: <582141.c6577020521@nixpkgs.nixlore.dev>
+In-Reply-To: <582141@nixpkgs.nixlore.dev>
+References: <582141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582139#issuecomment-6577019893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582141#issuecomment-6577020521
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
