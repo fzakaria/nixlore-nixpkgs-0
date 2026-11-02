@@ -1,46 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddd: 3.4.0 -> 3.4.1
-Date: Mon, 02 Nov 2026 16:05:41 +0000
-Message-ID: <582049.c6581880868@nixpkgs.nixlore.dev>
-In-Reply-To: <582049@nixpkgs.nixlore.dev>
-References: <582049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linode-api4: 5.48.0 -> 5.49.0
+Date: Mon, 02 Nov 2026 16:11:01 +0000
+Message-ID: <582045.c6582000120@nixpkgs.nixlore.dev>
+In-Reply-To: <582045@nixpkgs.nixlore.dev>
+References: <582045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582049#issuecomment-6581880868
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582045#issuecomment-6582000120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 582049`
-Commit: [`96e15adc0d0c089c537a2c2cd633ef8912de360e`](https://github.com/NixOS/nixpkgs/commit/96e15adc0d0c089c537a2c2cd633ef8912de360e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96e15adc0d0c089c537a2c2cd633ef8912de360e..pull/582049/head))
-Merge: [`1ce71923cf562f894be1772dc109495073b20283`](https://github.com/NixOS/nixpkgs/commit/1ce71923cf562f894be1772dc109495073b20283)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/41475936663/attempts/1
+Command: `nixpkgs-review pr 582045`
+Commit: `ab79da6cbd4bc17bc37632cd00b44053f707c583`
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
 
-- ddd
+  ✅ 3 packages built:
 
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- ddd
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- ddd
+- python314Packages.linode-api4
+- python313Packages.linode-api4
+- prowler
