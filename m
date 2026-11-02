@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mboxshell: 1.2.0 -> 1.2.2
-Date: Mon, 02 Nov 2026 21:39:47 +0000
-Message-ID: <582366.r5743757769@nixpkgs.nixlore.dev>
-In-Reply-To: <582366@nixpkgs.nixlore.dev>
-References: <582366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-dns-server: 1.4.0 -> 1.4.1
+Date: Mon, 02 Nov 2026 21:40:28 +0000
+Message-ID: <582367.r5743767428@nixpkgs.nixlore.dev>
+In-Reply-To: <582367@nixpkgs.nixlore.dev>
+References: <582367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582366#pullrequestreview-5743757769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582367#pullrequestreview-5743767428
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
