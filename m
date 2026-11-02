@@ -1,17 +1,15 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CONTRIBUTING: unclear wording about AI policy in PULL_REQUEST_TEMPLATE.md
-Date: Mon, 02 Nov 2026 05:09:30 +0000
-Message-ID: <578223.c6569572463@nixpkgs.nixlore.dev>
-In-Reply-To: <578223@nixpkgs.nixlore.dev>
-References: <578223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] libsidplayfp: Apply fix for CVE-2026-111148
+Date: Mon, 02 Nov 2026 09:15:11 +0000
+Message-ID: <578074.merged.1793610911@nixpkgs.nixlore.dev>
+In-Reply-To: <578074@nixpkgs.nixlore.dev>
+References: <578074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578223#issuecomment-6569572463
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578074
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @pbsds, that helped!
-
-As you, me and others read it the same way, I made a PR to clarify that part of the policy.
+Merged into release-26.05 as bf73ab8dbd364aefffd07ea769df9e599e9cc544.
