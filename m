@@ -1,24 +1,53 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 02 Nov 2026 02:54:21 +0000
-Message-ID: <582065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 02 Nov 2026 02:54:22 +0000
+Message-ID: <582065.patch.6e9702212abc@nixpkgs.nixlore.dev>
+In-Reply-To: <582065@nixpkgs.nixlore.dev>
+References: <582065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582065/commits/6e9702212abc23fbab28de3e5a1e04710308659a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #582061.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ead24208fc3bb2b39b9bddda6ed16072c27ae22e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582065
-base-commit: 64aec40e18595d342f25f120069f2cb63c3947b4
+ maintainers/github-teams.json | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index a834dd35c856..0d2353d3da41 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -808,13 +808,15 @@
+     "name": "nixpkgs-merge-bot"
+   },
+   "node": {
+-    "description": "Maintains Node.js runtimes and build tooling.\r\n\r\n\"JS is hecked, thanks for coming to my TED Talk\" - @lilyinstarlight",
++    "description": "Maintains Node.js runtimes and build tooling.",
+     "id": 7309872,
+     "maintainers": {
+-      "lilyinstarlight": 298109,
+       "winterqt": 78392041
+     },
+-    "members": {},
++    "members": {
++      "Scrumplex": 11587657,
++      "aduh95": 14309773
++    },
+     "name": "Node"
+   },
+   "ocaml": {
+@@ -968,7 +970,9 @@
+       "Mic92": 96200,
+       "winterqt": 78392041
+     },
+-    "members": {},
++    "members": {
++      "whispersofthedawn": 78233879
++    },
+     "name": "rust"
+   },
+   "scala": {
