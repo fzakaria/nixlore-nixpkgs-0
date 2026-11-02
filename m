@@ -1,44 +1,41 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: nodejs_22 -> nodejs
-Date: Mon, 02 Nov 2026 20:00:49 +0000
-Message-ID: <582386.patch.2026f3e10507@nixpkgs.nixlore.dev>
-In-Reply-To: <582386@nixpkgs.nixlore.dev>
-References: <582386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib/modules: avoid redundant bothHave closure and opt.options
+Date: Mon, 02 Nov 2026 20:01:59 +0000
+Message-ID: <582387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582386/commits/2026f3e105070be580d586b59d51331bc08cc28c
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582387
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+- bothHave was a fresh closure re-allocated on each declaration
+- opt.options was selected multiple times per fold step; bound once to optOptions and reuse
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 4b9b34ae9c9c..175153a40858 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -10,21 +10,17 @@
-   prefetch-npm-deps,
-   rsync,
-   stdenv,
--  nodejs_22,
-   rustPlatform,
-   cacert,
-   cargo,
- }:
- let
-   electron = electron_44;
--  nodejs = nodejs_22;
- in
- buildNpmPackage (finalAttrs: {
-   pname = "super-productivity";
-   version = "19.3.1";
- 
--  inherit nodejs;
--
-   src = fetchFromGitHub {
-     owner = "super-productivity";
-     repo = "super-productivity";
+Performance benefit is in the 1-4% range over various metrics which seems enough to justify a bit of inlining and non-DRY in such a core location impacting every module eval.
+- nrFunctionCalls -2.35%
+- Envs -1.98% (-1.58% bytes)
+- cpuTime -3.53%
+- GC totalBytes -0.27%
+
+There should be no rebuilds (other than if docs/modules refer to the ./lib directory as a source). Not aware of any behavioral differences.
+
+Assisted-by: Claude Sonnet 5 <noreply@anthropic.com>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (lib/tests/modules.sh)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582387
+base-commit: 1519166382c03adb9f2e3675f23fbe611fc73c78
