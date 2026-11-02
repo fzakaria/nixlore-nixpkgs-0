@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.4 -> 2.3.5
-Date: Mon, 02 Nov 2026 14:03:56 +0000
-Message-ID: <582220.merged.1793628236@nixpkgs.nixlore.dev>
-In-Reply-To: <582220@nixpkgs.nixlore.dev>
-References: <582220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-pages: 0.9.1 -> 0.10.2
+Date: Mon, 02 Nov 2026 14:06:34 +0000
+Message-ID: <582216.c6579175730@nixpkgs.nixlore.dev>
+In-Reply-To: <582216@nixpkgs.nixlore.dev>
+References: <582216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582220
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216#issuecomment-6579175730
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6954827112757ce9b87dbb0aa0d311a36a11b281.
+https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6411089643 means this should wait till branch off? I am not sure.
