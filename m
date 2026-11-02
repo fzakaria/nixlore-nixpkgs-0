@@ -1,21 +1,26 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add location of release notes
-Date: Mon, 02 Nov 2026 00:45:12 +0000
-Message-ID: <582013.c6566383293@nixpkgs.nixlore.dev>
-In-Reply-To: <582013@nixpkgs.nixlore.dev>
-References: <582013@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 00:46:55 +0000
+Message-ID: <582013.rc4438060965@nixpkgs.nixlore.dev>
+In-Reply-To: <582013.rc4437943584@nixpkgs.nixlore.dev>
+References: <582013@nixpkgs.nixlore.dev> <582013.rc4437943584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582013#issuecomment-6566383293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582013#discussion_r4438060965
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now, I've implemented @pbsds's suggestion.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -42,3 +42,5 @@ However, please do not remove the template, even when nothing is checked!
+>  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+>  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+>  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+> +[doc/release-notes/]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/
+> +[nixos/doc/manual/release-notes/]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/
 
-I had originally rejected this idea for consistency reasons (and then didn't do it consitently as pointed out by @mdaniels5757 :see_no_evil:), but it might actually be preferable to do it that way to keep it short.
+huh, yeah, github really has a weird way to handle directories. 
+Would've expected them to end in / but you're correct.
 
-I've updated the template from this PR accordingly so you can see what it would look like.
-
-The author can still see the different paths in the editor when creating a post (not as good, but hopefully good enough), and it might improve the situation without making it too bloated.
+Fixed that.
