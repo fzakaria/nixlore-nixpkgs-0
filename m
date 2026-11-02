@@ -1,44 +1,39 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] nixos/tests/ec2-nixops: drop the xvda udev rules
-Date: Mon, 02 Nov 2026 17:25:20 +0000
-Message-ID: <582325.patch.e763bbf3bdec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] nixos/amazon-image: put xen-blkfront in the initrd
+Date: Mon, 02 Nov 2026 17:25:21 +0000
+Message-ID: <582325.patch.5ed12b21723b@nixpkgs.nixlore.dev>
 In-Reply-To: <582325@nixpkgs.nixlore.dev>
 References: <582325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325/commits/e763bbf3bdeccf03bf57fa1c1be4c601269abb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325/commits/5ed12b21723b87eabbb2b910ec77a6817873995a
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-growpart finds the root partition by label, so the rules did nothing.
-udevadm verify also rejects their unquoted values, so the test no longer
-built.
+The systemd initrd only contains listed modules, so Xen instance types
+could not find their root disk. See NixOS/amis#376.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/tests/ec2.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ nixos/modules/virtualisation/amazon-image.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/ec2.nix b/nixos/tests/ec2.nix
-index 1a84033ffed5..7845ebe3b85e 100644
---- a/nixos/tests/ec2.nix
-+++ b/nixos/tests/ec2.nix
-@@ -18,16 +18,6 @@ let
-         ../modules/testing/test-instrumentation.nix
-         ../modules/profiles/qemu-guest.nix
-         {
--          # Hack to make the partition resizing work in QEMU.
--          boot.initrd.services.udev.rules = ''
--            KERNEL==vda, SYMLINK+=xvda
--            KERNEL==vda1, SYMLINK+=xvda1
--          '';
--          services.udev.extraRules = ''
--            KERNEL==vda, SYMLINK+=xvda
--            KERNEL==vda1, SYMLINK+=xvda1
--          '';
--
-           amazonImage.format = "qcow2";
- 
-           # In a NixOS test the serial console is occupied by the "backdoor"
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index a66687e3b36e..2388b03124a0 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -57,7 +57,11 @@ in
+     boot.extraModulePackages = [
+       config.boot.kernelPackages.ena
+     ];
+-    boot.initrd.availableKernelModules = [ "nvme" ];
++    boot.initrd.availableKernelModules = [
++      "nvme"
++    ]
++    # Xen instance types, such as t2, need it to find the root disk.
++    ++ lib.optional pkgs.stdenv.hostPlatform.isx86 "xen-blkfront";
+     boot.kernelParams =
+       let
+         # Amazon recommends setting this to the highest possible value for a good EBS
