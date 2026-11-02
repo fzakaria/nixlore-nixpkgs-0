@@ -1,140 +1,58 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/garage: thin out docs
-Date: Mon, 02 Nov 2026 00:03:23 +0000
-Message-ID: <582016.patch.b7e023fa4da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/garage: improve and fix option descriptions
+Date: Mon, 02 Nov 2026 00:03:24 +0000
+Message-ID: <582016.patch.c40d14485938@nixpkgs.nixlore.dev>
 In-Reply-To: <582016@nixpkgs.nixlore.dev>
 References: <582016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582016/commits/b7e023fa4da6be737729e983b4eab62a47d3e7a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582016/commits/c40d144859380c4d56bd020cc3bc28db5e88f45f
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quite a lot is no longer true or acurate. Remove those parts.
 ---
- nixos/doc/manual/redirects.json              |  8 +-
- nixos/modules/services/web-servers/garage.md | 82 +++-----------------
- 2 files changed, 11 insertions(+), 79 deletions(-)
+ nixos/modules/services/web-servers/garage.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index e18af1ce9c2f..fcacfcb7639c 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -937,12 +937,8 @@
-     "index.html#module-services-garage"
-   ],
-   "module-services-garage-upgrade-scenarios": [
--    "index.html#module-services-garage-upgrade-scenarios"
--  ],
--  "module-services-garage-advanced-upgrades": [
--    "index.html#module-services-garage-advanced-upgrades"
--  ],
--  "module-services-garage-maintainer-info": [
-+    "index.html#module-services-garage-upgrade-scenarios",
-+    "index.html#module-services-garage-advanced-upgrades",
-     "index.html#module-services-garage-maintainer-info"
-   ],
-   "module-services-youtrack": [
-diff --git a/nixos/modules/services/web-servers/garage.md b/nixos/modules/services/web-servers/garage.md
-index 8af0b87e7a5d..6eb4b62c0ffe 100644
---- a/nixos/modules/services/web-servers/garage.md
-+++ b/nixos/modules/services/web-servers/garage.md
-@@ -1,87 +1,23 @@
- # Garage {#module-services-garage}
+diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+index 31149b1d7ff3..5adfcb5cace4 100644
+--- a/nixos/modules/services/web-servers/garage.nix
++++ b/nixos/modules/services/web-servers/garage.nix
+@@ -49,7 +49,7 @@ in
+       ];
+       default = "info";
+       example = "debug";
+-      description = "Garage log level, see <https://garagehq.deuxfleurs.fr/documentation/quick-start/#launching-the-garage-server> for examples.";
++      description = "Garage log level, see <https://garagehq.deuxfleurs.fr/documentation/quick-start/#troubleshooting> for examples.";
+     };
  
- [Garage](https://garagehq.deuxfleurs.fr/)
--is an open-source, self-hostable S3 store, simpler than MinIO, for geodistributed stores.
-+is an open-source, self-hostable S3 store for geodistributed stores.
- The server setup can be automated using
--[services.garage](#opt-services.garage.enable). A
-- client configured to your local Garage instance is available in
-- the global environment as `garage-manage`.
-+[services.garage](#opt-services.garage.enable).
+     settings = mkOption {
+@@ -73,8 +73,8 @@ in
+             ];
+             type = with types; either path (listOf attrs);
+             description = ''
+-              The directory in which Garage will store the data blocks of objects. This folder can be placed on an HDD.
+-              Since v0.9.0, Garage supports multiple data directories, refer to <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#data_dir> for the exact format.
++              The directory in which Garage will store the data blocks of objects. This folder can be placed on an HDD. It is possible to have multiple data directories.
++              Refer to <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#data_dir> for the exact format.
+             '';
+           };
+         };
+@@ -82,9 +82,12 @@ in
+       description = "Garage configuration, see <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/> for reference.";
+     };
  
- ## General considerations on upgrades {#module-services-garage-upgrade-scenarios}
+-    package = mkOption {
+-      type = types.package;
+-      description = "Garage package to use, needs to be set explicitly. If you are upgrading from a major version, please read NixOS and Garage release notes for upgrade instructions.";
++    package = mkPackageOption pkgs "garage" {
++      default = null;
++      example = "garage_2";
++      extraDescription = ''
++        Needs to be set explicitly. If you are upgrading between major versions, please read NixOS and Garage release notes for upgrade instructions.
++      '';
+     };
+   };
  
--Garage provides a cookbook documentation on how to upgrade:
--<https://garagehq.deuxfleurs.fr/documentation/cookbook/upgrading/>
-+Garage provides documentation on how to upgrade:
-+<https://garagehq.deuxfleurs.fr/documentation/operations/upgrading/>
- 
- ::: {.warning}
--Garage has two types of upgrades: patch-level upgrades and minor/major version upgrades.
-+Garage has two types of upgrades: minor and major version upgrades.
- 
- In all cases, you should read the changelog and ideally test the upgrade on a staging cluster.
--
--Checking the health of your cluster can be achieved using `garage-manage repair`.
- :::
- 
--  - **Straightforward upgrades (patch-level upgrades).**
--    Upgrades must be performed one by one, i.e. for each node, stop it, upgrade it : change [stateVersion](#opt-system.stateVersion) or [services.garage.package](#opt-services.garage.package), restart it if it was not already by switching.
--  - **Multiple version upgrades.**
--    Garage do not provide any guarantee on moving more than one major-version forward.
--    E.g., if you're on `0.9`, you cannot upgrade to `2.0`.
--    You need to upgrade to `1.2` first.
--    As long as [stateVersion](#opt-system.stateVersion) is declared properly,
--    this is enforced automatically. The module will issue a warning to remind the user to upgrade to latest
--    Garage *after* that deploy.
--
--## Advanced upgrades (minor/major version upgrades) {#module-services-garage-advanced-upgrades}
--
--Here are some baseline instructions to handle advanced upgrades in Garage, when in doubt, please refer to upstream instructions.
--
--  - Disable API and web access to Garage.
--  - Perform `garage-manage repair --all-nodes --yes tables` and `garage-manage repair --all-nodes --yes blocks`.
--  - Verify the resulting logs and check that data is synced properly between all nodes.
--    If you have time, do additional checks (`scrub`, `block_refs`, etc.).
--  - Check if queues are empty by `garage-manage stats` or through monitoring tools.
--  - Run `systemctl stop garage` to stop the actual Garage version.
--  - Backup the metadata folder of ALL your nodes, e.g. for a metadata directory (the default one) in `/var/lib/garage/meta`,
--    you can run `pushd /var/lib/garage; tar -acf meta-v0.7.tar.zst meta/; popd`.
--  - Run the offline migration: `nix-shell -p garage_1 --run "garage offline-repair --yes"`, this can take some time depending on how many objects are stored in your cluster.
--  - Bump Garage version in your NixOS configuration, either by changing [stateVersion](#opt-system.stateVersion) or bumping [services.garage.package](#opt-services.garage.package), this should restart Garage automatically.
--  - Perform `garage-manage repair --all-nodes --yes tables` and `garage-manage repair --all-nodes --yes blocks`.
--  - Wait for a full table sync to run.
--
--Your upgraded cluster should be in a working state, re-enable API and web access.
--
--## Maintainer information {#module-services-garage-maintainer-info}
--
--As stated in the previous paragraph, we must provide a clean upgrade-path for Garage
--since it cannot move more than one major version forward on a single upgrade. This chapter
--adds some notes how Garage updates should be rolled out in the future.
--This is inspired from how Nextcloud does it.
--
--While patch-level updates are no problem and can be done directly in the
--package-expression (and should be backported to supported stable branches after that),
--major-releases should be added in a new attribute (e.g. Garage `v3.0.0`
--should be available in `nixpkgs` as `pkgs.garage_3`).
--To provide simple upgrade paths it's generally useful to backport those as well to stable
--branches. As long as the package-default isn't altered, this won't break existing setups.
--After that, the versioning-warning in the `garage`-module should be
--updated to make sure that the
--[package](#opt-services.garage.package)-option selects the latest version
--on fresh setups.
--
--If major-releases will be abandoned by upstream, we should check first if those are needed
--in NixOS for a safe upgrade-path before removing those. In that case we should keep those
--packages, but mark them as insecure in an expression like this (in
--`<nixpkgs/pkgs/tools/filesystem/garage/default.nix>`):
--```nix
--# ...
--{
--  garage_1_2_0 = generic {
--    version = "1.2.0";
--    sha256 = "0000000000000000000000000000000000000000000000000000";
--    eol = true;
--  };
--}
--```
-+Minor versions of the same major version are compatible with each other and NixOS will provide
-+minor version updates under the same package name.
- 
--Ideally we should make sure that it's possible to jump two NixOS versions forward:
--i.e. the warnings and the logic in the module should guard a user to upgrade from a
--Garage on e.g. 22.11 to a Garage on 23.11.
-+For major versions you will have to look into the instuctions Garage provides and adjust
-+[services.garage.package](#opt-services.garage.package).
