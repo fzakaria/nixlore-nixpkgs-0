@@ -1,49 +1,44 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] niks3: 1.15.0 -> 1.16.0
-Date: Mon, 02 Nov 2026 21:13:44 +0000
-Message-ID: <582416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] niks3: 1.15.0 -> 1.16.0
+Date: Mon, 02 Nov 2026 21:13:45 +0000
+Message-ID: <582416.patch.2d86a0e7ebc6@nixpkgs.nixlore.dev>
+In-Reply-To: <582416@nixpkgs.nixlore.dev>
+References: <582416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582416/commits/2d86a0e7ebc65d0a725b7d2f8b491cd649c6b19f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Mic92/niks3/releases/tag/v1.16.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582416
-base-commit: fc6dfc74a854b91b451d785cde18543bbbfc21e6
+ pkgs/by-name/ni/niks3/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/niks3/package.nix b/pkgs/by-name/ni/niks3/package.nix
+index cc5acb4ff1d5..49ff2a844d5e 100644
+--- a/pkgs/by-name/ni/niks3/package.nix
++++ b/pkgs/by-name/ni/niks3/package.nix
+@@ -9,17 +9,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "niks3";
+-  version = "1.15.0";
++  version = "1.16.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "niks3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w2WpjabRT4UeEFKN8r0gm5JHQPZFI4mB3y/fW9t/ve0=";
++    hash = "sha256-tTcoDWiraSB1FlnYlhdBv9ZylcGhGTiU1lbi5OZN5Gw=";
+   };
+ 
+-  vendorHash = "sha256-9vV4LoOGg0OToRRvMjEnEqxYwiMZobofcxOMIgQJXug=";
++  vendorHash = "sha256-MVhJSRZhyRJO1a+bqv4O6LZtR7JxIay7SW+AnUjdUuE=";
+ 
+   subPackages = [
+     "cmd/niks3"
