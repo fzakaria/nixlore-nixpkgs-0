@@ -1,49 +1,54 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sandhole: 0.10.4 -> 0.10.5
-Date: Mon, 02 Nov 2026 22:55:38 +0000
-Message-ID: <582445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sandhole: 0.10.4 -> 0.10.5
+Date: Mon, 02 Nov 2026 22:55:39 +0000
+Message-ID: <582445.patch.37285399d278@nixpkgs.nixlore.dev>
+In-Reply-To: <582445@nixpkgs.nixlore.dev>
+References: <582445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582445/commits/37285399d2780533e4d16a5f4bc7bc246c214fd6
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/sandhole/sandhole/releases/tag/v0.10.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582445
-base-commit: 6cfd47934a16bce20a8fb2d0d784577520f20bb7
+ pkgs/by-name/sa/sandhole/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
+index d34b83275f7f..e3aa5289c422 100644
+--- a/pkgs/by-name/sa/sandhole/package.nix
++++ b/pkgs/by-name/sa/sandhole/package.nix
+@@ -4,28 +4,26 @@
+   installShellFiles,
+   lib,
+   lld,
+-  perl,
+   rustPlatform,
+   stdenv,
+   versionCheckHook,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sandhole";
+-  version = "0.10.4";
++  version = "0.10.5";
+ 
+   src = fetchFromCodeberg {
+     owner = "sandhole";
+     repo = "sandhole";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-B5Viu9xdUrwZKbV9lUO1gtj7jAMibIoPetCrQFlHqNg=";
++    hash = "sha256-jxjmtAPvXrNODaSh++Rr3GiSGfp3rGt8ThsxdLipx/E=";
+   };
+ 
+-  cargoHash = "sha256-z+KxjwggxbYUpvh6L2ZY/dAXL0jiSt8LAvUk7G5fXbM=";
++  cargoHash = "sha256-RIC4cGibK1mDRp9t4KnXC4ySGMkWdA/8c9mldkGnAT0=";
+ 
+   nativeBuildInputs = [
+     cmake
+     installShellFiles
+-    perl
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
+ 
