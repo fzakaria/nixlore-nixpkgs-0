@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.44.2 -> 0.44.11
-Date: Mon, 02 Nov 2026 10:01:08 +0000
-Message-ID: <581482.c6574300027@nixpkgs.nixlore.dev>
-In-Reply-To: <581482@nixpkgs.nixlore.dev>
-References: <581482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkProtonBinDerivation: re-apply wine.inf when the prefix version changes
+Date: Mon, 02 Nov 2026 22:02:16 +0000
+Message-ID: <581490.c6589578804@nixpkgs.nixlore.dev>
+In-Reply-To: <581490@nixpkgs.nixlore.dev>
+References: <581490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581482#issuecomment-6574300027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581490#issuecomment-6589578804
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hauskens wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: hauskens is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: hauskens is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+ I am wondering how the other wine distributions in nixpkgs are handling that, as the issue does not sound very proton-ge specific to me.
+Does it maybe make sense to solve it for all of them the same way with some common function?
+And if there is already a solution for others, we might want to use that here if feasible.
