@@ -1,60 +1,53 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repath-studio: 0.4.27 -> 0.4.28
-Date: Mon, 02 Nov 2026 09:57:28 +0000
-Message-ID: <582169.patch.835b49df56c9@nixpkgs.nixlore.dev>
-In-Reply-To: <582169@nixpkgs.nixlore.dev>
-References: <582169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.warp-lang: 1.18.0 -> 1.19.0
+Date: Mon, 02 Nov 2026 09:57:44 +0000
+Message-ID: <582170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582169/commits/835b49df56c9c10aebaf8b6e89c7844874c32aca
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582170
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/repath-studio/repath-studio/releases/tag/v0.4.28
-Diff: https://github.com/repath-studio/repath-studio/compare/v0.4.27...v0.4.28
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+Diff: https://github.com/NVIDIA/warp/compare/v1.18.0...v1.19.0
+Changelog: https://github.com/NVIDIA/warp/blob/v1.19.0/CHANGELOG.md
+
+cc @yzx9
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/repath-studio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-index 59abdbe8ed99..76ef144e8315 100644
---- a/pkgs/by-name/re/repath-studio/package.nix
-+++ b/pkgs/by-name/re/repath-studio/package.nix
-@@ -60,13 +60,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "repath-studio";
--  version = "0.4.27";
-+  version = "0.4.28";
- 
-   src = fetchFromGitHub {
-     owner = "repath-studio";
-     repo = "repath-studio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Jjx5vz7k6koSftw3oPHHAWVjwz+wZ1Jdc3cLZcmbjHI=";
-+    hash = "sha256-w9GAr+M+9m70ad1zflIQtfIklzu9gpH60Q8BJRSrF/A=";
-   };
- 
-   patches = [
-@@ -82,7 +82,7 @@ buildNpmPackage (finalAttrs: {
- 
-   makeCacheWritable = true;
- 
--  npmDepsHash = "sha256-l43osku0AiJo1s8x4ze/SFO1L2G/rN0Iw4A+tv7+zc4=";
-+  npmDepsHash = "sha256-PJv7JXqjvY+BKvjRR5unANvNaGqib24Xy/eaMVZF5rc=";
- 
-   nativeBuildInputs = [
-     finalAttrs.passthru.clojureWithHome
-@@ -259,7 +259,7 @@ buildNpmPackage (finalAttrs: {
- 
-       dontFixup = true;
- 
--      outputHash = "sha256-Q9O7vZtpxL/JaV2gVNdmZJg3X4uJoUNFdrnDCZF/KUs=";
-+      outputHash = "sha256-j5SIIcAAyMh8nHbeEilHE+WFFy6oB5ifDTBJsBLYt0c=";
-       outputHashMode = "recursive";
-       outputHashAlgo = "sha256";
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/582170
+base-commit: b5d2c9b002fb6706d4e15e5c5757e91ce0b6a263
