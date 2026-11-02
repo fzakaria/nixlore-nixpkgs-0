@@ -1,33 +1,34 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/55] nix-playground: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:55 +0000
-Message-ID: <582104.patch.65e0f149e395@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/55] oxide-rs: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:56 +0000
+Message-ID: <582104.patch.960f272fdbbc@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/65e0f149e395454c21e7830774cee2e733a3b1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/960f272fdbbcfb85eca7d661ecf71415c2f6e18d
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-playground/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/ox/oxide-rs/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-playground/package.nix b/pkgs/by-name/ni/nix-playground/package.nix
-index 8beb4f1a4438..51c7defac24d 100644
---- a/pkgs/by-name/ni/nix-playground/package.nix
-+++ b/pkgs/by-name/ni/nix-playground/package.nix
-@@ -36,9 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     "tests/acceptance/"
-   ];
+diff --git a/pkgs/by-name/ox/oxide-rs/package.nix b/pkgs/by-name/ox/oxide-rs/package.nix
+index d27ce456b66a..211d2395babb 100644
+--- a/pkgs/by-name/ox/oxide-rs/package.nix
++++ b/pkgs/by-name/ox/oxide-rs/package.nix
+@@ -29,11 +29,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  # Tests require certificates
--  # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582674047
--  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+  nativeBuildInputs = [ cacert ];
+   nativeCheckInputs = [ cacert ];
  
-   pythonImportsCheck = [ "nix_playground" ];
- 
+-  # rust library: reqwest panicks without a bundle present
+-  preCheck = ''
+-    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+-  '';
+-
+   checkFlags = [
+     # skip since output check includes git commit hash
+     "--skip=cmd_version::version_success"
