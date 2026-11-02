@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.1 -> 0.6.2
-Date: Mon, 02 Nov 2026 09:39:41 +0000
-Message-ID: <581973.merged.1793612381@nixpkgs.nixlore.dev>
-In-Reply-To: <581973@nixpkgs.nixlore.dev>
-References: <581973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgt-calc: fix build on latest `uv`
+Date: Mon, 02 Nov 2026 10:18:32 +0000
+Message-ID: <581986.c6574656754@nixpkgs.nixlore.dev>
+In-Reply-To: <581986@nixpkgs.nixlore.dev>
+References: <581986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581973
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581986#issuecomment-6574656754
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3aed7b67bfa000d30724569976ae593f70188945.
+`uv-build` is an annoying build backend (see [A plea not to use uv-build](https://blogs.gentoo.org/mgorny/2026/10/12/a-plea-not-to-use-uv-build/)), I really wish packages wouldn't use it.
