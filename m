@@ -1,45 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfaup-rs: 0.4.27 -> 0.4.28
-Date: Mon, 02 Nov 2026 14:06:56 +0000
-Message-ID: <582241.patch.46d851f26984@nixpkgs.nixlore.dev>
-In-Reply-To: <582241@nixpkgs.nixlore.dev>
-References: <582241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expat: 2.9.0 -> 2.10.0
+Date: Mon, 02 Nov 2026 14:08:59 +0000
+Message-ID: <582242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582241/commits/46d851f26984a3983085769d67402304d205ebb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582242
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfaup-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+blog: https://blog.hartwork.org/posts/expat-2-10-0-released/
+changelog: https://github.com/libexpat/libexpat/blob/R_2_10_0/expat/Changes
+diff: https://github.com/libexpat/libexpat/compare/R_2_9_0...R_2_10_0
 
-diff --git a/pkgs/development/python-modules/pyfaup-rs/default.nix b/pkgs/development/python-modules/pyfaup-rs/default.nix
-index 8fbbc9994f95..384d68728d51 100644
---- a/pkgs/development/python-modules/pyfaup-rs/default.nix
-+++ b/pkgs/development/python-modules/pyfaup-rs/default.nix
-@@ -8,19 +8,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfaup-rs";
--  version = "0.4.27";
-+  version = "0.4.28";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "faup-rs";
-     tag = "pyfaup-rs-v${finalAttrs.version}";
--    hash = "sha256-mTEmV8T7Nbuz5SF2TNdM/XfBLhG+M8sZlTE02JXZGVA=";
-+    hash = "sha256-vW29onGzR1VTNwJ1UEWYfMa2C55MInsdOin42F8Eivg=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ym6h7NHEvlyaymM0hOfMWBPtKR0xteZrnIR1c7iCo6w=";
-+    hash = "sha256-1hvfh3yJioqV18USoxq04G+fjl+XQ6WgQcRIndiNH30=";
-   };
- 
-   buildAndTestSubdir = "python";
+Fixes: CVE-2026-113351, CVE-2026-115506, CVE-2026-117610, CVE-2026-117610
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. (built all but `hexpat` on x86_64-linux, as that involves bootstrapping llvm + rustc and i don't have the resources for that right now)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582242
+base-commit: ced744fcdd2e03ef00103b7d29c2be76f46ce02d
