@@ -1,15 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libselinux: add Python build frontend for bindings
-Date: Sun, 01 Nov 2026 11:44:51 +0000
-Message-ID: <581448.merged.1793533491@nixpkgs.nixlore.dev>
-In-Reply-To: <581448@nixpkgs.nixlore.dev>
-References: <581448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: 0.7.2 -> 0.7.6
+Date: Mon, 02 Nov 2026 13:13:59 +0000
+Message-ID: <581441.c6578043837@nixpkgs.nixlore.dev>
+In-Reply-To: <581441@nixpkgs.nixlore.dev>
+References: <581441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581448
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581441#issuecomment-6578043837
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5d77902c4aece9cd21a4fb1f5000930a81a666e.
+I had tried out the 1.x branch multiple times before, but the UI was almost unusable due to several glitches.
+I'll give it another try soon.
