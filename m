@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.330 -> 8.0.10
-Date: Mon, 02 Nov 2026 20:32:03 +0000
-Message-ID: <582397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deezer-desktop: 7.1.330 -> 8.0.10
+Date: Mon, 02 Nov 2026 20:32:04 +0000
+Message-ID: <582397.patch.ef15dc3a6e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <582397@nixpkgs.nixlore.dev>
+References: <582397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582397/commits/ef15dc3a6e4d745ab41d59fcaf0d00a42fd33765
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581765.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b22ed5aac4b1afe947356073766dd4fc87a68502)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582397
-base-commit: 7adf2d937f2992ce3cccf465348a7667e8ba47b8
+ pkgs/by-name/de/deezer-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
+index 64bf5807fa14..8e78f5699a76 100644
+--- a/pkgs/by-name/de/deezer-desktop/package.nix
++++ b/pkgs/by-name/de/deezer-desktop/package.nix
+@@ -8,15 +8,15 @@
+ }:
+ 
+ let
+-  version = "7.1.330";
++  version = "8.0.10";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-x64.tar.xz";
+-      hash = "sha256-DZ5BjNJYS0Ke7Cgc0xCjojbUWpMfOR5lKOMyN4gOhIA=";
++      hash = "sha256-F6ntRk1BzRg3LVTw4cY753Z8udipet0jb5I3rMrK0Zk=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-arm64.tar.xz";
+-      hash = "sha256-oKDwECjatV/dT/cnGN6Sk6RTIVDiKI8R0AAYmRvVlmo=";
++      hash = "sha256-r9AVnFm6/SH/LuGmtn5N18VjthvNg5u1GhM4dL3pHDU=";
+     };
+   };
+ 
