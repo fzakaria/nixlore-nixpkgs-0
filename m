@@ -1,37 +1,50 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] singularity: 4.4.1 -> 4.4.2
-Date: Mon, 02 Nov 2026 08:30:31 +0000
-Message-ID: <528612.rc4440249054@nixpkgs.nixlore.dev>
-In-Reply-To: <528612.rc4437825088@nixpkgs.nixlore.dev>
-References: <528612@nixpkgs.nixlore.dev> <528612.rc4437825088@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 10:00:58 +0000
+Message-ID: <528612.c6574296236@nixpkgs.nixlore.dev>
+In-Reply-To: <528612@nixpkgs.nixlore.dev>
+References: <528612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#discussion_r4440249054
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#issuecomment-6574296236
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-> @@ -82,6 +82,16 @@ let
-> [...]
-> +          # mksquashfs, fusermount, ...) only via the "root search path" and
-> +          # "user search path" directives, no longer via env.DefaultPath.
-> +          # Inject the Nixpkgs binary paths into both defaults.
-> +          "pkg/util/singularityconf/config.go" = [
-> +            # root search path
-> +            "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-> +            # user search path
-> +            "$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+## `nixpkgs-review` result
 
-I'm still a bit worried about the semantics change.
-Do you think that prefixing `/run/wrappers/bin` before the user-environment `$PATH` would somehow break compatibility?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-$ ls /run/wrappers/bin
-chsh                  mount      pkexec    umount
-doas                  newgidmap  sg        unix_chkpwd
-fusermount            newgrp     su
-fusermount3           newuidmap  sudo
-gnome-keyring-daemon  passwd     sudoedit
-```
+Command: `nixpkgs-review pr 528612 --tests`
+Commit: `3939b1c0c0bcbee26e566d34f876a8098bc4b2d4`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- udocker.tests.version
+- singularity.tests.image-hello-cowsay
+- singularity-overriden-nixos.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity-overriden-nixos
+- singularity
+- udocker
+
+---
+### `aarch64-linux`
+
+  ✅ 3 tests built:
+
+- udocker.tests.version
+- singularity.tests.image-hello-cowsay
+- singularity-overriden-nixos.tests.image-hello-cowsay
+
+  ✅ 3 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
