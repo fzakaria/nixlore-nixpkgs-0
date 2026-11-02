@@ -1,49 +1,40 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] budgie-desktop: 10.10.3 -> 10.10.4
-Date: Mon, 02 Nov 2026 00:11:56 +0000
-Message-ID: <582019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] budgie-desktop: 10.10.3 -> 10.10.4
+Date: Mon, 02 Nov 2026 00:11:57 +0000
+Message-ID: <582019.patch.62a809a72d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <582019@nixpkgs.nixlore.dev>
+References: <582019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582019/commits/62a809a72d0d9e0a8a95923dfceeef805c90edda
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/BuddiesOfBudgie/budgie-desktop/compare/v10.10.3...v10.10.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582019
-base-commit: 0f81d265b065760c5f748ac8fdcbbbedf5abbb3f
+ pkgs/by-name/bu/budgie-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/budgie-desktop/package.nix b/pkgs/by-name/bu/budgie-desktop/package.nix
+index c447b9388da0..4296bd46504a 100644
+--- a/pkgs/by-name/bu/budgie-desktop/package.nix
++++ b/pkgs/by-name/bu/budgie-desktop/package.nix
+@@ -50,14 +50,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "budgie-desktop";
+-  version = "10.10.3";
++  version = "10.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "BuddiesOfBudgie";
+     repo = "budgie-desktop";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-WEUFB3Q3RQZfsZd/xUn6qmGXPM/dR3sUe6pBnJG3vIk=";
++    hash = "sha256-YMycbv9tllWSZyxPiRTJpelH1LeiO6YVyApKxw4BUhE=";
+   };
+ 
+   outputs = [
