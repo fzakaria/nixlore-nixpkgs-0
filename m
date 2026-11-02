@@ -1,27 +1,15 @@
-From: "bvcxza" <bvcxza@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.61.0 -> 3.0.0
-Date: Sun, 01 Nov 2026 21:23:26 +0000
-Message-ID: <577836.rc4437410095@nixpkgs.nixlore.dev>
-In-Reply-To: <577836.rc4432747427@nixpkgs.nixlore.dev>
-References: <577836@nixpkgs.nixlore.dev> <577836.rc4432747427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 262 -> 262.1, restore rootprefix lookup path patch
+Date: Mon, 02 Nov 2026 01:10:42 +0000
+Message-ID: <577812.c6566687930@nixpkgs.nixlore.dev>
+In-Reply-To: <577812@nixpkgs.nixlore.dev>
+References: <577812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577836#discussion_r4437410095
-X-GitHub-Login: bvcxza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577812#issuecomment-6566687930
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i2/i2pd/package.nix b/pkgs/by-name/i2/i2pd/package.nix
-> @@ -35,16 +32,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  enableParallelBuilding = true;
-> +  preConfigure = ''
-> +    cd build
-> +  '';
->  
-> -  installPhase = ''
-> -    install -D i2pd $out/bin/i2pd
-> +  preInstallPhase = ''
-
-Done
+Should https://github.com/NixOS/nixpkgs/commit/7dd02a6f8e185e6fa908e3b9e11c141ede972859 also be handled here?
