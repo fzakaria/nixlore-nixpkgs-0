@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cef-binary: 151.3.16 -> 150.0.23
-Date: Mon, 02 Nov 2026 19:15:53 +0000
-Message-ID: <582363.patch.c052fa3c8851@nixpkgs.nixlore.dev>
-In-Reply-To: <582363@nixpkgs.nixlore.dev>
-References: <582363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.compressed-tensors: disable broken tests on Darwin
+Date: Mon, 02 Nov 2026 19:22:38 +0000
+Message-ID: <582364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582363/commits/c052fa3c8851360eed5a2f89267c1692cf6f4ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582364
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cef-binary/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Hydra: https://hydra.nixos.org/build/351851703
 
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 233460413970..f6a62d7f2a63 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -29,13 +29,13 @@
-   libx11,
-   libxshmfence,
-   libxcb,
--  version ? "151.3.16",
--  gitRevision ? "be1e15d",
--  chromiumVersion ? "151.0.7922.109",
-+  version ? "150.0.23",
-+  gitRevision ? "4ccc4ca",
-+  chromiumVersion ? "150.0.7871.287",
-   buildType ? "Release",
-   srcHashes ? {
--    aarch64-linux = "sha256-gRYcEylZAUvKTOmV1zw9TyiEkv6FZ0vhVT1mLwne57k=";
--    x86_64-linux = "sha256-6usxPmA53kZIVYk9KHxNXrTscSaXjqg8YWS/SiPcAXo=";
-+    aarch64-linux = "sha256-rCNa6T0oRqCHLjKdWgHybxV1e3LKnOYNy+qcgzZJhVY=";
-+    x86_64-linux = "sha256-Q4+O/ZhJ9+uG4xYz+Issn8DqHNyTEEnlTdRNKB8wCNY=";
-   },
- }:
- 
+Disabled broken tests:
+1. No CUDA build
+2. No Float8_e4m3fn type
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582364
+base-commit: 5bf1eaa7d9082b8c19bfa31832fbfe4a7bd75b01
