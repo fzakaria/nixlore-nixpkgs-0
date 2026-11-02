@@ -1,58 +1,47 @@
-From: "dcarrero" <dcarrero@users.noreply.github.com>
+From: "David Carrero F-B" <dcarrero@colorvivo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mboxshell: 1.2.0 -> 1.2.2
-Date: Mon, 02 Nov 2026 19:26:31 +0000
-Message-ID: <582366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mboxshell: 1.2.0 -> 1.2.2
+Date: Mon, 02 Nov 2026 19:26:32 +0000
+Message-ID: <582366.patch.8801d70f2b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <582366@nixpkgs.nixlore.dev>
+References: <582366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582366/commits/8801d70f2b6e4cccc27550853e7be4a08e0ce818
 X-GitHub-Login: dcarrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintenance release of mboxshell (I am the upstream author and the package maintainer).
-
 Changelog: https://github.com/dcarrero/mboxshell/blob/v1.2.2/CHANGELOG.md
 
-- 1.2.1: the attachment paperclip only marks real attachments (index format v5, rebuilt automatically).
-- 1.2.2: dependency security review (indicatif 0.18, crossterm 0.29; `cargo audit` clean apart from the unmaintained `bincode`), TUI CSV export no longer overwrites the previous one, private and bounded log file.
-
-No packaging changes: only version, `hash` and `cargoHash`.
-
-This PR was prepared with the help of an AI assistant (the commit carries an `Assisted-by:` trailer, as the policy requires); I reviewed the diff and the build myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582366
-base-commit: 5bf1eaa7d9082b8c19bfa31832fbfe4a7bd75b01
+ pkgs/by-name/mb/mboxshell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mb/mboxshell/package.nix b/pkgs/by-name/mb/mboxshell/package.nix
+index 38e671ddd3b5..ee74cc409689 100644
+--- a/pkgs/by-name/mb/mboxshell/package.nix
++++ b/pkgs/by-name/mb/mboxshell/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mboxshell";
+-  version = "1.2.0";
++  version = "1.2.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "dcarrero";
+     repo = "mboxshell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bwLVL7GoNS789fH1OdglOyZGSHf0W9L/9VRylFM9S34=";
++    hash = "sha256-8I+3y7Kw743O3eJBqJkIXKkYG7Zo1Z1pcTqA1ffuYcc=";
+   };
+ 
+-  cargoHash = "sha256-Rp0LlCg7/o6Qoq5xuMkoJYF2v0qsA8uw9mfm5tzwukc=";
++  cargoHash = "sha256-8zdNnr2Wi7SLIkWyYOQKd1AzamVfA9kYKqXbkALVBBM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
