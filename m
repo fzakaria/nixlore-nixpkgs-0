@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.kquickimageedit: 0.6.1 -> 0.6.2.1
-Date: Fri, 30 Oct 2026 05:23:32 +0000
-Message-ID: <539138.closed.1793337812@nixpkgs.nixlore.dev>
-In-Reply-To: <539138@nixpkgs.nixlore.dev>
-References: <539138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fedpkg: init at 1.47 (also python3Packages.{koji,bodhi-client,rpkg})
+Date: Mon, 02 Nov 2026 07:49:04 +0000
+Message-ID: <539188.merged.1793605744@nixpkgs.nixlore.dev>
+In-Reply-To: <539188@nixpkgs.nixlore.dev>
+References: <539188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539138
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539188
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dfadace21ace1690ee5c8dd813a73ff2678f4fb7.
