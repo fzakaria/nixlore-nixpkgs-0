@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ida-hcli: 0.21.0 -> 0.27.3
-Date: Mon, 02 Nov 2026 11:58:16 +0000
-Message-ID: <581712.merged.1793620696@nixpkgs.nixlore.dev>
-In-Reply-To: <581712@nixpkgs.nixlore.dev>
-References: <581712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Fix relative imports to work with nix and lix
+Date: Mon, 02 Nov 2026 12:41:48 +0000
+Message-ID: <581707.rc4442501252@nixpkgs.nixlore.dev>
+In-Reply-To: <581707.rc4441022516@nixpkgs.nixlore.dev>
+References: <581707@nixpkgs.nixlore.dev> <581707.rc4441022516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581712
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581707#discussion_r4442501252
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef84fc1358069804bc61f3101e87c9874d2cf62.
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -E 'with import ../../.. {}; mkShell { packages = [ bash coreutils haskellPackages.cabal2nix-unstable.bin git (import ../../../ci {}).fmt.pkg ]; }'
+> +#! nix-shell -i bash -I nixpkgs=. -p bash coreutils haskellPackages.cabal2nix-unstable.bin git "(import <nixpkgs/ci> {}).fmt.pkg"
+
+Yeah, that's not pretty. Any idea how we can solve Bothe problems at once?
