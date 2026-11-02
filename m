@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diskwatch: 0.7.0 -> 0.7.1
-Date: Mon, 02 Nov 2026 12:04:36 +0000
-Message-ID: <582206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diskwatch: 0.7.0 -> 0.7.1
+Date: Mon, 02 Nov 2026 12:04:37 +0000
+Message-ID: <582206.patch.ceaf3fb61768@nixpkgs.nixlore.dev>
+In-Reply-To: <582206@nixpkgs.nixlore.dev>
+References: <582206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582206/commits/ceaf3fb6176813e3b7adf74b53d7dc2a2fabdc96
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/matthart1983/diskwatch/compare/v0.7.0...v0.7.1
 
 Changelog: https://github.com/matthart1983/diskwatch/releases/tag/v0.7.1
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582206
-base-commit: 90e3f3e23fac9e0b32cf875fe9e0e6dd085cbf50
+ pkgs/by-name/di/diskwatch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/diskwatch/package.nix b/pkgs/by-name/di/diskwatch/package.nix
+index b8a8daf22504..bb428987d4c0 100644
+--- a/pkgs/by-name/di/diskwatch/package.nix
++++ b/pkgs/by-name/di/diskwatch/package.nix
+@@ -11,18 +11,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "diskwatch";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "matthart1983";
+     repo = "diskwatch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-crwyOaCeL54OCkMFUU+gyaDdNnuJg+ctaurlVSDxFLk=";
++    hash = "sha256-VhbD1NkJhT5LevzNTTFwKSslqwLc2zsT60/cZpYaX/k=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-5GyClcoHnMJB6Vn6gEOsZ90MrVchkm39pUdvDm/9cds=";
++  cargoHash = "sha256-5HCJblaylsjV64E2TVuO3WOvIXzSjmbta/soS4kO0oE=";
+ 
+   nativeCheckInputs = [ versionCheckHook ];
+ 
