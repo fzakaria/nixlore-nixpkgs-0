@@ -1,34 +1,55 @@
-From: "hesprs" <190185753+hesprs@users.noreply.github.com>
+From: "Baptiste Girardeau" <contact@bgirardeau.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] anytype: update `outputHash` of `node_modules` for Bun 1.4
-Date: Mon, 02 Nov 2026 14:41:50 +0000
-Message-ID: <582258.patch.5593794e24e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bun: 1.4.2 -> 1.4.4
+Date: Mon, 02 Nov 2026 14:41:51 +0000
+Message-ID: <582258.patch.71ae85231549@nixpkgs.nixlore.dev>
 In-Reply-To: <582258@nixpkgs.nixlore.dev>
 References: <582258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582258/commits/5593794e24e505c10a52273acb7adc9ccb7002f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582258/commits/71ae8523154980a08e4f6bb5b7f16d732cf0a0e8
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bun 1.4 defaults to isolated linker (pnpm-style) `node_modules` installation, which changes the `node_modules` shape and causes hash mismatch. This change is harmless and doesn't impact building or runtime. Updated `node_modules` FOD hash to match Bun 1.4 installation.
-
-(cherry picked from commit 16078bcc5343dd8d8cf537614e4a15e09b961bae)
+(cherry picked from commit 0d765791b09356dd5b356559c1b67c1600ca3c5b)
 ---
- pkgs/by-name/an/anytype/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bu/bun/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index fa1482561542..fce2a07012e9 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -87,7 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
+index 280c912f602d..a8b5483c979f 100644
+--- a/pkgs/by-name/bu/bun/package.nix
++++ b/pkgs/by-name/bu/bun/package.nix
+@@ -17,7 +17,7 @@
+ }:
  
-     dontFixup = true;
+ stdenvNoCC.mkDerivation (finalAttrs: {
+-  version = "1.4.2";
++  version = "1.4.4";
+   pname = "bun";
  
--    outputHash = "sha256-phvOKUOqXwqNvZ6njyEf6CTBlDTP8CmSglmaUWqDXqI=";
-+    outputHash = "sha256-MaqiNcD2unlMDPtt2vuNDa+kGXY61Hv93SuyW/+s4XM=";
-     outputHashMode = "recursive";
-   };
- 
+   src =
+@@ -81,11 +81,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-aarch64.zip";
+-        hash = "sha256-kJh6OhbX21VtiGrD1VHnttPt8KHPQ6yu1iLoZ2vh0S8=";
++        hash = "sha256-wkDX8My5DCY6hJ/NsJt+5iYw2SE0jtaq/ahrnVd7xRA=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-aarch64.zip";
+-        hash = "sha256-VDKLvC2cjgyfiSxUTWbFeoO4QTnjSQnl7oF1jxrI/ac=";
++        hash = "sha256-uqa7NvUdblhWHgK76oJQOKnfRU9nPW13bou/hvjHhQ4=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-x64-baseline.zip";
+@@ -93,7 +93,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-x64-baseline.zip";
+-        hash = "sha256-xngEDxT+BEDrg503y9DOTAUaMtpygGrJfeamqra/co8=";
++        hash = "sha256-4ERutVmVdy65iUvrrppr42jZhai5Jx7hJEhvmUbu3XY=";
+       };
+     };
+     updateScript = writeShellScript "update-bun" ''
