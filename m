@@ -1,32 +1,26 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_xanmod_latest: 7.2.14 -> 7.2.15
+Subject: [PATCH 0/1] agent-browser: 0.41.0 -> 0.41.1
 Date: Mon, 02 Nov 2026 08:15:36 +0000
-Message-ID: <582130@nixpkgs.nixlore.dev>
+Message-ID: <582131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582130
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582131
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- **linux_xanmod_latest (main):** 7.2.14 -> 7.2.15
-  - Changelog: https://dl.xanmod.org/changelog/7.2/ChangeLog-7.2.15-xanmod1.gz
-  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.2.14-xanmod1..7.2.15-xanmod1?from_project_id=51590166
-
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -49,5 +43,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582130
-base-commit: 1dc64891609164e572426c262850f40de7848b12
+GitHub: https://github.com/NixOS/nixpkgs/pull/582131
+base-commit: df1e6651c16c38563a164037647a5f00704b3e41
