@@ -1,42 +1,24 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veilid: 0.5.7 -> 0.5.8
-Date: Mon, 02 Nov 2026 03:07:20 +0000
-Message-ID: <582067.patch.aa9172c99595@nixpkgs.nixlore.dev>
-In-Reply-To: <582067@nixpkgs.nixlore.dev>
-References: <582067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers/team-list: sync node from github
+Date: Mon, 02 Nov 2026 03:07:26 +0000
+Message-ID: <582068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582067/commits/aa9172c99595ba588ee9fc577681a83f35ad89fc
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veilid/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582055.
 
-diff --git a/pkgs/by-name/ve/veilid/package.nix b/pkgs/by-name/ve/veilid/package.nix
-index 71973bcba1d6..a410439c4ede 100644
---- a/pkgs/by-name/ve/veilid/package.nix
-+++ b/pkgs/by-name/ve/veilid/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "veilid";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitLab {
-     owner = "veilid";
-     repo = "veilid";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tl7K7yn+wdXlc3Gw4MbdCUY6vhI38hAuwdV1RfkORbQ=";
-+    hash = "sha256-Z2H0bXjAZex0OKI0QN+f/8vqoXLeLt0bh8/Ss6MFs08=";
-   };
- 
--  cargoHash = "sha256-a48+kCpsYjql+IGf3l0t4RXkthbc2mxqu9zCaeRPaR4=";
-+  cargoHash = "sha256-AHWqH9Zb7bGJrHgI0HPf7HXNqCtuAYXs6+cNhL5bnWM=";
- 
-   nativeBuildInputs = [
-     capnproto
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582068
+base-commit: 183e95e8f418da243cabd9343c9a0a147b81415c
