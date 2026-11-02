@@ -1,17 +1,15 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.174 -> 0.2.176
-Date: Mon, 02 Nov 2026 19:41:34 +0000
-Message-ID: <582204.r5742326530@nixpkgs.nixlore.dev>
-In-Reply-To: <582204@nixpkgs.nixlore.dev>
-References: <582204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] docker-compose: {5.4.0 -> 5.6.1,move to by-name,cleanup}
+Date: Mon, 02 Nov 2026 19:43:14 +0000
+Message-ID: <582230.closed.1793648594@nixpkgs.nixlore.dev>
+In-Reply-To: <582230@nixpkgs.nixlore.dev>
+References: <582230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582204#pullrequestreview-5742326530
-X-GitHub-Login: rpqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rpqt <rpqt@users.noreply.github.com>
+Closed without merging.
