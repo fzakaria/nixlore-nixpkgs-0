@@ -1,35 +1,50 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: go: built binaries are not PIEs
-Date: Mon, 02 Nov 2026 10:33:36 +0000
-Message-ID: <582185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: 4.4.2 -> 4.6.0
+Date: Mon, 02 Nov 2026 10:39:08 +0000
+Message-ID: <582186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582185
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582186
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Binaries being a Position Independent Executable (PIE) means that they can use Address-Space Layout Randomization (ASLR), a security measure which most of Nixpkgs currently uses. Unfortunately, Go is an outlier here, and Go packages currently aren't PIE. Let's fix that!
+## Things done
 
-Relevant background:
-- #344325 -- an ancient attempt at PIE. Demonstrates the generic /lib interpreter issue that has been described elsewhere, but also for native outputs? Has [this useful link](https://groups.google.com/g/golang-nuts/c/cXhRsmNsMwo) on how PIE isn't super critical in non-CGO packages. Was also based on `buildGoModule`, but with less nuance in selection.
-- #442965 -- enabled building Go packages with PIE by default
-- #456953 -- the above change broke static loading
-- #449995 -- scope of default PIE was narrowed, because Go's autodetection wasn't fully accurate (maybe worth an upstream report if still relevant?)
-- #458867 -- scope of default PIE was further narrowed, to ensure that `CGO_ENABLED` still results in fully static binaries.
-  - In this PR that was done by setting `buildmode=exe` and still using Go's internal linker; this disables PIE.
-- #461615 -- default PIE was reverted for breaking out-of-tree users; both with statically-loaded outputs, and with the -race flag.
+Diff: https://github.com/sylabs/singularity/compare/v4.4.2...v4.6.0
+Changelog: https://github.com/sylabs/singularity/releases/tag/v4.6.0
 
-This blog post I found covers the topic and seems useful. I'm not sure if it has already been considered and rejected for whatever reason though. https://gaultier.github.io/blog/build-pie-executables-with-pie.html. TLDR:
-- Enabling PIE with Go's internal linker causes static linking/dynamic loading (binary is statically linked but has a dependency on an interpreter).
-- The secret is to always link externally and use `-extldflags "--static-pie"`; this gives static linking and static loading
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Related upstream info:
-- https://github.com/golang/go/issues/75868 -- this issue suggests that maybe `-race` can be allowed with PIE again (no response from team)
-- https://github.com/golang/go/issues/26492 -- the proposed `-static` flag would disallow compiling with it and PIE
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-There might be additional context around this in Nixpkgs or upstream that I haven't found while researching the subject; additions are welcome.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/582185
+GitHub: https://github.com/NixOS/nixpkgs/pull/582186
+base-commit: 0f88a264edb12dab04a13ffae6c299297461f622
