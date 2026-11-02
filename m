@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: fix VM startup in large tests, port to `selectors`, improve logging
-Date: Mon, 02 Nov 2026 13:02:58 +0000
-Message-ID: <578536.merged.1793624578@nixpkgs.nixlore.dev>
-In-Reply-To: <578536@nixpkgs.nixlore.dev>
-References: <578536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.23.4b
+Date: Mon, 02 Nov 2026 14:47:55 +0000
+Message-ID: <578360.c6580102509@nixpkgs.nixlore.dev>
+In-Reply-To: <578360@nixpkgs.nixlore.dev>
+References: <578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578536
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360#issuecomment-6580102509
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as f4b42644cbf09f59c91945c4723a267a88a26f92.
+If Zen ever gets into nixpkgs, it's gonna be going in through #363992 , so closing this.
