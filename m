@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] singularity: mark as deprecated; udocker: switch from singularity to apptainer
-Date: Mon, 02 Nov 2026 12:02:58 +0000
-Message-ID: <580880.merged.1793620978@nixpkgs.nixlore.dev>
-In-Reply-To: <580880@nixpkgs.nixlore.dev>
-References: <580880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nix-manipulator: init at 0.2.0
+Date: Mon, 02 Nov 2026 14:03:34 +0000
+Message-ID: <580817.rc4443302038@nixpkgs.nixlore.dev>
+In-Reply-To: <580817@nixpkgs.nixlore.dev>
+References: <580817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580880
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580817#discussion_r4443302038
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe761fe6a0c55559a4dbda7c7ddcf42b748b658.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -999,6 +999,8 @@ with pkgs;
+>  
+>    mkosi-full = mkosi.override { withQemu = true; };
+>  
+> +  nix-manipulator = with python3Packages; toPythonApplication nix-manipulator;
+> +
+
+This should go under `pkgs/by-name`.
