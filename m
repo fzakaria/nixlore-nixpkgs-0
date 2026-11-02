@@ -1,45 +1,66 @@
 From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monocle: 1.6.0 -> 1.6.1
-Date: Mon, 02 Nov 2026 15:18:13 +0000
-Message-ID: <582278.patch.b782938eb82b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monocle: use system aws-lc sqlite zstd
+Date: Mon, 02 Nov 2026 15:18:14 +0000
+Message-ID: <582278.patch.c034b24bbbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <582278@nixpkgs.nixlore.dev>
 References: <582278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582278/commits/b782938eb82bc43174454e8010a0c3692891227a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582278/commits/c034b24bbbcbc840e0c33f9d675f8864a619a9a6
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bgpkit/monocle/compare/v1.6.0...v1.6.1
-
-Changelog: https://github.com/bgpkit/monocle/releases/tag/v1.6.1
+part of #570938 #570940 #570944
 ---
- pkgs/by-name/mo/monocle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mo/monocle/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-index a197959209c5..4287d61f4cce 100644
+index 4287d61f4cce..17f424876bb0 100644
 --- a/pkgs/by-name/mo/monocle/package.nix
 +++ b/pkgs/by-name/mo/monocle/package.nix
-@@ -9,16 +9,16 @@
+@@ -2,6 +2,10 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  aws-lc,
++  sqlite,
++  zstd,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+   nix-update-script,
+@@ -20,6 +24,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "monocle";
--  version = "1.6.0";
-+  version = "1.6.1";
+   cargoHash = "sha256-ph4z6XLFp8cO8FANFeDmoqaPfPQr5N4g3/Lwr3UrWL4=";
  
-   src = fetchFromGitHub {
-     owner = "bgpkit";
-     repo = "monocle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z+0YKohmgSNnGtw6yDTrLsx4Q5LFOOyIUt0ji0x18BQ=";
-+    hash = "sha256-HJb6Lae42XOMm6AEZrDRB7JT3Qr0128MibBfMpUEiAc=";
-   };
- 
--  cargoHash = "sha256-h/FWi+LmGObU6FEOC0yNRhN8wQS6UzYN7Gxe9YO8fos=";
-+  cargoHash = "sha256-ph4z6XLFp8cO8FANFeDmoqaPfPQr5N4g3/Lwr3UrWL4=";
- 
++  env = {
++    AWS_LC_SYS_USE_SYSTEM = true;
++    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++    sqlite
++    zstd
++  ];
++
    nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
+   # require internet access
+@@ -34,6 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "lens::search::tests::test_pagination_logic"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
