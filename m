@@ -1,19 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: ffmpeg_8-headless -> ffmpeg_9-headless
-Date: Mon, 02 Nov 2026 21:13:03 +0000
-Message-ID: <582378.r5743426396@nixpkgs.nixlore.dev>
-In-Reply-To: <582378@nixpkgs.nixlore.dev>
-References: <582378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: 1.2.4 -> 1.2.6
+Date: Mon, 02 Nov 2026 21:15:01 +0000
+Message-ID: <582377.merged.1793654101@nixpkgs.nixlore.dev>
+In-Reply-To: <582377@nixpkgs.nixlore.dev>
+References: <582377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582378#pullrequestreview-5743426396
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582377
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Merged into master as 65105b3e32806aa578127c77c6a83bcf616122cf.
