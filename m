@@ -1,50 +1,44 @@
-From: "FelixSchausberger" <FelixSchausberger@users.noreply.github.com>
+From: "FelixSchausberger" <131732042+FelixSchausberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] influxdb: replace deprecated usize::max_value in libflux with usize::MAX
-Date: Mon, 02 Nov 2026 09:19:02 +0000
-Message-ID: <582154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] influxdb: replace deprecated usize::max_value in libflux with usize::MAX
+Date: Mon, 02 Nov 2026 09:19:03 +0000
+Message-ID: <582154.patch.e23551a92a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <582154@nixpkgs.nixlore.dev>
+References: <582154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582154/commits/e23551a92a0c94d510fe9250c4c4652aca07d4ec
 X-GitHub-Login: FelixSchausberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+flux-core defaults to its `strict` feature, which bundles deny(warnings).
+Newer rustc versions emit a deprecation warning for the single
+`usize::max_value()` call left in flux-core/src/semantic/sub.rs, so the
+warn-as-error setup fails the libflux (vendored) and influxdb builds.
 
-`libflux` (vendored inside `influxdb`) currently fails to build under a
-current rustc release:
-```
-error: use of deprecated associated function `core::num::<impl usize>::max_value`
-       replaced by the `MAX` associated constant on this type
-  571 |                 self.clone_types = usize::max_value();
-      = note: `#[deny(deprecated)]` implied by `#[deny(warnings)]`
-```
-The crate enables `deny(warnings, missing_docs)` by default through its
-`strict` feature (`libflux/flux-core/Cargo.toml`: `default = ["strict"]`),
-so the deprecation warning is a hard error, and both `libflux` and
-`influxdb` (plus `nixosTests.influxdb`) fail to build.
+Replace the call with the `usize::MAX` associated constant via
+substituteInPlace, keeping deny(warnings) active for future warnings.
 
-This extends the existing `postPatch` with a `substituteInPlace` that
-replaces `usize::max_value()` with the `usize::MAX` associated constant.
-A repo-wide grep over the flux v0.196.1 source finds exactly one
-`usize::max_value` occurrence (libflux/flux-core/src/semantic/sub.rs:571),
-so the substitution is complete.
-
-The substitution is preferred over extending the `allow(...)` list with
-`deprecated` because it fixes the actual deprecation and keeps
-`deny(warnings)` active for future warnings, mirroring the mechanism of
-the previous fix in this same line of code:
-https://github.com/NixOS/nixpkgs/pull/485941
-(`allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments)`).
-
-## Things done
-
-- Patch statically verified against the exact flux v0.196.1 source
-  (single call site); no local build was attempted before review — CI/ofborg
-  validation pending.
-- Added a release note: no
-
+Signed-off-by: Felix Schausberger <131732042+FelixSchausberger@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582154
-base-commit: 3fc50cee8f35b1bdb1e8915d69cfeb046232b3b5
+ pkgs/by-name/in/influxdb/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/in/influxdb/package.nix b/pkgs/by-name/in/influxdb/package.nix
+index ebc43fc75966..bc12aa221613 100644
+--- a/pkgs/by-name/in/influxdb/package.nix
++++ b/pkgs/by-name/in/influxdb/package.nix
+@@ -31,6 +31,12 @@ let
+     postPatch = ''
+       substituteInPlace flux-core/src/lib.rs \
+         --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
++
++      # `usize::max_value()` is deprecated and fails the build here because
++      # flux-core defaults to its `strict` feature, i.e. deny(warnings).
++      # Replace the single remaining call with the `MAX` associated constant.
++      substituteInPlace flux-core/src/semantic/sub.rs \
++        --replace-fail "usize::max_value()" "usize::MAX"
+     '';
+     sourceRoot = "${finalAttrs.src.name}/libflux";
+ 
