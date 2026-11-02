@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-diffutils: 0.5.0 -> 0.6.0
-Date: Mon, 02 Nov 2026 11:04:19 +0000
-Message-ID: <582189.merged.1793617459@nixpkgs.nixlore.dev>
-In-Reply-To: <582189@nixpkgs.nixlore.dev>
-References: <582189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] syncthing: 2.1.3 -> 2.1.7
+Date: Mon, 02 Nov 2026 11:04:55 +0000
+Message-ID: <582191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582189
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4494a09043a1be975ec2a51784d8bd813e92680.
+Bot-based backport to `release-26.05`, triggered by a label in #576825.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582191
+base-commit: 7fb4f4e3e9439086384edf2617881fd56b43ed0f
