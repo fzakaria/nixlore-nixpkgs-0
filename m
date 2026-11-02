@@ -1,53 +1,99 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-pages: 0.9.1 -> 0.10.2
-Date: Mon, 02 Nov 2026 12:32:49 +0000
-Message-ID: <582216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-pages: 0.9.1 -> 0.10.2
+Date: Mon, 02 Nov 2026 12:32:50 +0000
+Message-ID: <582216.patch.585393699a71@nixpkgs.nixlore.dev>
+In-Reply-To: <582216@nixpkgs.nixlore.dev>
+References: <582216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216/commits/585393699a71a8695f46c37a6db1c1f624e01b0d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not to be backported to 26.05, has some breaking changes.
+- use fetchgit as fetchFromCodeberg timeout
+- caddy -> proxy changed from 0.10.0 release
+- disallow running passthru.tests on darwin
 
-https://codeberg.org/git-pages/git-pages/releases/tag/v0.10.0
-https://codeberg.org/git-pages/git-pages/releases/tag/v0.10.1
-https://codeberg.org/git-pages/git-pages/releases/tag/v0.10.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582216
-base-commit: b00d47c4b0685c5abb806f6d36a0b5cef52ed0e1
+ nixos/tests/git-pages.nix             |  2 +-
+ pkgs/by-name/gi/git-pages/package.nix | 30 ++++++++++-----------------
+ 2 files changed, 12 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/tests/git-pages.nix b/nixos/tests/git-pages.nix
+index c7e19b7cf846..a7707dfbe215 100644
+--- a/nixos/tests/git-pages.nix
++++ b/nixos/tests/git-pages.nix
+@@ -10,7 +10,7 @@
+       git-pages = {
+         settings.server = {
+           pages = "tcp/:3000";
+-          caddy = "tcp/:3001";
++          proxy = "tcp/:3001";
+           metrics = "tcp/:3002";
+         };
+       };
+diff --git a/pkgs/by-name/gi/git-pages/package.nix b/pkgs/by-name/gi/git-pages/package.nix
+index d51fd4513585..b249b63d0c1c 100644
+--- a/pkgs/by-name/gi/git-pages/package.nix
++++ b/pkgs/by-name/gi/git-pages/package.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+-  fetchFromCodeberg,
+-  fetchpatch,
++  fetchgit,
+   nix-update-script,
+   versionCheckHook,
+   formats,
+@@ -12,29 +12,19 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "git-pages";
+-  version = "0.9.1";
++  version = "0.10.2";
+   __structuredAttrs = true;
+ 
+-  src = fetchFromCodeberg {
+-    owner = "git-pages";
+-    repo = "git-pages";
++  # fetchFromCodeberg tries to download tar.gz from codeberg and times out frequently
++  src = fetchgit {
++    url = "https://codeberg.org/git-pages/git-pages.git";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4yQ3RRJbOfMaqjJJ6CRRN7TuaYY8ScLXxMZPd4tWPwk=";
++    hash = "sha256-01X3Dc77Ge5njLIn8l24mq6MW3vp0P8SMo17R1P1g2E=";
+   };
+ 
+-  patches = [
+-    # bugfix to avoid creating parent directory on start
+-    # remove when https://codeberg.org/git-pages/git-pages/pulls/258 is available in the release
+-    (fetchpatch {
+-      name = "mkdirall-parent-dir-create.patch";
+-      url = "https://codeberg.org/git-pages/git-pages/commit/507e57edbcfc0ec933a877bf26b1756ca0a61870.patch";
+-      hash = "sha256-1CjU4yGmDOmYsxo3U44Cg2xLJkrmUOX5ZXTycdLs6OE=";
+-    })
+-  ];
+-
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-NNIkzgRki2rtCVUnnhT44rEBcMZYiJPmsXySpxiHYR0=";
++  vendorHash = "sha256-VlagZykL6DhOXe55y98iweNk3VShzzhdXonHdQAETb8=";
+ 
+   ldflags = [
+     "-s"
+@@ -46,7 +36,9 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "-version";
+ 
+   passthru = {
+-    tests = { inherit (nixosTests) git-pages-modular; };
++    tests = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
++      inherit (nixosTests) git-pages-modular;
++    };
+     updateScript = nix-update-script { };
+     services.default = {
+       imports = [
