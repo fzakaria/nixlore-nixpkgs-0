@@ -1,59 +1,37 @@
-From: "patka" <patka@patka.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bold: update upstream to Codeberg
-Date: Mon, 02 Nov 2026 16:47:40 +0000
-Message-ID: <582307.patch.4ae09ac20b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <582307@nixpkgs.nixlore.dev>
-References: <582307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [release-26.05] lemmy-server: 0.19.19 -> 0.19.21
+Date: Mon, 02 Nov 2026 16:48:57 +0000
+Message-ID: <582284.c6582851502@nixpkgs.nixlore.dev>
+In-Reply-To: <582284@nixpkgs.nixlore.dev>
+References: <582284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582307/commits/4ae09ac20b1bffbfa5ca4b0f52a0e185bd2a72aa
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582284#issuecomment-6582851502
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bold/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/bold/package.nix b/pkgs/by-name/bo/bold/package.nix
-index 405fd0972745..381fd3ebdf2e 100644
---- a/pkgs/by-name/bo/bold/package.nix
-+++ b/pkgs/by-name/bo/bold/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromCodeberg,
-   callPackage,
-   zig_0_14,
-   versionCheckHook,
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "bold";
-   version = "0.2.0";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromCodeberg {
-     owner = "kubkon";
-     repo = "bold";
-     tag = "v${finalAttrs.version}";
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Correct version
-     (fetchpatch {
--      url = "https://github.com/kubkon/bold/commit/e8a3245b1f03ea8ba7136d76807400610c068bac.patch";
-+      url = "https://codeberg.org/kubkon/bold/commit/e8a3245b1f03ea8ba7136d76807400610c068bac.patch";
-       hash = "sha256-UdicLUoH7ApnKxoI91hDcuO/NSINLkxb2h9sA9NShfw=";
-     })
-   ];
-@@ -49,8 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Drop-in replacement for Apple system linker ld";
--    homepage = "https://github.com/kubkon/bold";
--    changelog = "https://github.com/kubkon/bold/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://codeberg.org/kubkon/bold";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ DimitarNestorov ];
-     platforms = lib.platforms.darwin;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582284 --additional-package lemmy-server.tests`
+Commit: `4bb04438bbb245b6a4d089c0b1725c756bec52be`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- lemmy-server.tests.lemmy-server
+
+  ✅ 2 packages built:
+
+- lemmy-server
+- lemmy-ui
