@@ -1,51 +1,44 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-productivity: nodejs_22 -> nodejs
-Date: Mon, 02 Nov 2026 20:00:48 +0000
-Message-ID: <582386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-productivity: nodejs_22 -> nodejs
+Date: Mon, 02 Nov 2026 20:00:49 +0000
+Message-ID: <582386.patch.2026f3e10507@nixpkgs.nixlore.dev>
+In-Reply-To: <582386@nixpkgs.nixlore.dev>
+References: <582386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582386/commits/2026f3e105070be580d586b59d51331bc08cc28c
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noted in https://github.com/NixOS/nixpkgs/issues/581880, nodejs_22 deprecation is coming. I built and tested the app with the default nodejs implementation and all appears fine.
-
-Closure both before and after is 1.4G (sheesh) measured with `nix path-info --recursive --size --closure-size --human-readable .#super-productivity`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582386
-base-commit: 1519166382c03adb9f2e3675f23fbe611fc73c78
+ pkgs/by-name/su/super-productivity/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index 4b9b34ae9c9c..175153a40858 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -10,21 +10,17 @@
+   prefetch-npm-deps,
+   rsync,
+   stdenv,
+-  nodejs_22,
+   rustPlatform,
+   cacert,
+   cargo,
+ }:
+ let
+   electron = electron_44;
+-  nodejs = nodejs_22;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "super-productivity";
+   version = "19.3.1";
+ 
+-  inherit nodejs;
+-
+   src = fetchFromGitHub {
+     owner = "super-productivity";
+     repo = "super-productivity";
