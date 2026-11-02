@@ -1,47 +1,51 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchao: disable failing tests on darwin due to differing FP types
-Date: Mon, 02 Nov 2026 20:24:36 +0000
-Message-ID: <582395.patch.9360aa7d8ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <582395@nixpkgs.nixlore.dev>
-References: <582395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.lomiri.desktop-appinteractions: Adjust to changed default sharing page in lomiri-gallery-app
+Date: Mon, 02 Nov 2026 20:28:15 +0000
+Message-ID: <582396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582395/commits/9360aa7d8ea4a3ea8259de26e98715e6b7a3959d
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582396
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchao/default.nix         | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+See https://github.com/NixOS/nixpkgs/pull/579357#issuecomment-6587216437.
 
-diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
-index 1a072ccffc67..e02b0ecdb911 100644
---- a/pkgs/development/python-modules/torchao/default.nix
-+++ b/pkgs/development/python-modules/torchao/default.nix
-@@ -321,6 +321,24 @@ buildPythonPackage (finalAttrs: {
-     # Wants network access
-     "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_False"
-     "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_True"
-+
-+    # TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64
-+    "test/float8/test_base.py::TestFloat8Linear"
-+    "test/float8/test_base.py::TestFloat8TrainingTensor"
-+    "test/float8/test_base.py::TestNumerics"
-+    "test/float8/test_base.py::TestScaledMM"
-+    "test/float8/test_compile.py::TestGraphBreaks::test_float8_graph_input"
-+    "test/float8/test_compile.py::TestGraphBreaks::test_float8_with_graph_break_in_the_middle"
-+    "test/float8/test_compile.py::test_aot_eager"
-+    "test/float8/test_compile.py::test_dynamic_scale_numeric_parity"
-+    "test/float8/test_compile.py::test_eager_only"
-+    "test/float8/test_numerics_integration.py::TestFloat8NumericsIntegrationTest::test_encoder_fw_bw_from_config_params"
-+    "test/float8/test_numerics_integration.py::TestFloat8NumericsIntegrationTest::test_encoder_fw_bw_from_recipe"
-+
-+    # torch._inductor.exc.InductorError: KeyError: torch.float8_e4m3fn
-+    "test/float8/test_compile.py::TestGraphBreaks::test_float8_graph_output"
-+    "test/float8/test_compile.py::test_inductor_from_config_params"
-+    "test/float8/test_compile.py::test_inductor_from_recipe"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+Also adding `nixosTests.lomiri.desktop-appinteractions` to `lomiri.lomiri-gallery-app.passthru.tests`, to make sure this kinda thing gets caught earlier next time.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582396
+base-commit: adb382f92284c6d924abf9150f3fa02469f3f251
