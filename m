@@ -1,36 +1,33 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/55] managarr: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:54 +0000
-Message-ID: <582104.patch.e9958044e830@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/55] nix-playground: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:55 +0000
+Message-ID: <582104.patch.65e0f149e395@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/e9958044e830083dcadc4928f33bfed61e88dc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/65e0f149e395454c21e7830774cee2e733a3b1b1
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/managarr/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ni/nix-playground/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-index a80e99f8cff1..83427b9797bc 100644
---- a/pkgs/by-name/ma/managarr/package.nix
-+++ b/pkgs/by-name/ma/managarr/package.nix
-@@ -21,9 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ni/nix-playground/package.nix b/pkgs/by-name/ni/nix-playground/package.nix
+index 8beb4f1a4438..51c7defac24d 100644
+--- a/pkgs/by-name/ni/nix-playground/package.nix
++++ b/pkgs/by-name/ni/nix-playground/package.nix
+@@ -36,9 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "tests/acceptance/"
+   ];
  
-   cargoHash = "sha256-A0gA56I+3vsGH0i6joXCsZiLjGct9m1F/Wx/pT2Mjws=";
- 
--  nativeBuildInputs = [ perl ];
--
+-  # Tests require certificates
+-  # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582674047
 -  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+  nativeBuildInputs = [
-+    perl
-+    cacert
-+  ];
++  nativeBuildInputs = [ cacert ];
  
-   __darwinAllowLocalNetworking = true;
+   pythonImportsCheck = [ "nix_playground" ];
  
