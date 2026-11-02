@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqlgen: 0.17.97 -> 0.17.98
-Date: Mon, 02 Nov 2026 09:27:33 +0000
-Message-ID: <582010.merged.1793611653@nixpkgs.nixlore.dev>
-In-Reply-To: <582010@nixpkgs.nixlore.dev>
-References: <582010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.1 -> 0.6.2
+Date: Mon, 02 Nov 2026 09:32:46 +0000
+Message-ID: <581973.r5734489313@nixpkgs.nixlore.dev>
+In-Reply-To: <581973@nixpkgs.nixlore.dev>
+References: <581973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581973#pullrequestreview-5734489313
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b49591423818c421e6186027cb9f6bac0e33ba82.
+Approved.
+
+```
+$ nix run github:NixOS/nixpkgs/refs/pull/581973/head#apptainer -- exec "$(nix build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/581973/head#apptainer.tests.image-hello-cowsay)" hello
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+Hello, world!
+```
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
