@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.46.1 -> 2.46.4
-Date: Mon, 02 Nov 2026 17:20:08 +0000
-Message-ID: <582303.merged.1793640008@nixpkgs.nixlore.dev>
-In-Reply-To: <582303@nixpkgs.nixlore.dev>
-References: <582303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.10.15 -> 26.10.30
+Date: Mon, 02 Nov 2026 17:21:02 +0000
+Message-ID: <582323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582323
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3470cc419a57152a02f5d149170eb88974eb0e5d.
+Bot-based backport to `release-26.05`, triggered by a label in #582041.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582323
+base-commit: 7dcdd87373d72e7a2173e4db02e20d3d7f495cfd
