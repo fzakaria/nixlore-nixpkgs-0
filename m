@@ -1,49 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dcarrero" <dcarrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cf: 1.0.0-beta.21 -> 1.0.0-beta.27
-Date: Mon, 02 Nov 2026 19:24:52 +0000
-Message-ID: <582365.patch.af6cdac04266@nixpkgs.nixlore.dev>
-In-Reply-To: <582365@nixpkgs.nixlore.dev>
-References: <582365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mboxshell: 1.2.0 -> 1.2.2
+Date: Mon, 02 Nov 2026 19:26:31 +0000
+Message-ID: <582366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582365/commits/af6cdac042664b515722d7a84c15abb8a8502851
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582366
+X-GitHub-Login: dcarrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Maintenance release of mboxshell (I am the upstream author and the package maintainer).
 
-diff --git a/pkgs/by-name/cf/cf/package.nix b/pkgs/by-name/cf/cf/package.nix
-index 0c802e435a10..23d710d40b55 100644
---- a/pkgs/by-name/cf/cf/package.nix
-+++ b/pkgs/by-name/cf/cf/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cf";
--  version = "1.0.0-beta.21";
-+  version = "1.0.0-beta.27";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cloudflare";
-     repo = "cf";
-     tag = "cf@${finalAttrs.version}";
--    hash = "sha256-KlNsEzd4dxNBKUtcD8XiFLbAbOluq6PB5vB+pRcJ+mo=";
-+    hash = "sha256-gFJ7kE7SPH7p4dx2939GBq8dlB9xhaJjLZmsmyy2Tgs=";
-   };
- 
-   pnpmWorkspaces = [ "cf" ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fetcherVersion = 4;
-     # Avoid pnpm's macOS clone probe leaving v11/links in the dependency archive.
-     pnpmInstallFlags = [ "--package-import-method=copy" ];
--    hash = "sha256-+AIVKXMs2J62/VrwdMqqIGBjjvlXq2xAY02POQRSne0=";
-+    hash = "sha256-NoNkfM9K7S4CaizUtEUh6bpgwkWIFfIMaG4gC5RqFYM=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/dcarrero/mboxshell/blob/v1.2.2/CHANGELOG.md
+
+- 1.2.1: the attachment paperclip only marks real attachments (index format v5, rebuilt automatically).
+- 1.2.2: dependency security review (indicatif 0.18, crossterm 0.29; `cargo audit` clean apart from the unmaintained `bincode`), TUI CSV export no longer overwrites the previous one, private and bounded log file.
+
+No packaging changes: only version, `hash` and `cargoHash`.
+
+This PR was prepared with the help of an AI assistant (the commit carries an `Assisted-by:` trailer, as the policy requires); I reviewed the diff and the build myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582366
+base-commit: 5bf1eaa7d9082b8c19bfa31832fbfe4a7bd75b01
