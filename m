@@ -1,13 +1,13 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sameboy: 1.0.2 -> 1.0.5, modernize, add darwin support
-Date: Mon, 02 Nov 2026 21:06:46 +0000
-Message-ID: <577087.rc4447746836@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 21:11:22 +0000
+Message-ID: <577087.rc4447792705@nixpkgs.nixlore.dev>
 In-Reply-To: <577087.rc4447607067@nixpkgs.nixlore.dev>
 References: <577087@nixpkgs.nixlore.dev> <577087.rc4447607067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087#discussion_r4447746836
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087#discussion_r4447792705
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-I don't know it works. I've requested a review from iedame who has verified/fixed Darwin support for me in past MRs.
+I will test it thoroughly ASAP. Thank you for the ping! :) I'm a little busy with family for the holiday, but I will check this next.
