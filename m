@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-searxng: 2.8.1 -> 2.9.0
-Date: Mon, 02 Nov 2026 12:10:52 +0000
-Message-ID: <582193.merged.1793621452@nixpkgs.nixlore.dev>
-In-Reply-To: <582193@nixpkgs.nixlore.dev>
-References: <582193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goupile: 3.12.9 -> 3.12.10
+Date: Mon, 02 Nov 2026 12:12:58 +0000
+Message-ID: <582195.c6576835434@nixpkgs.nixlore.dev>
+In-Reply-To: <582195@nixpkgs.nixlore.dev>
+References: <582195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582195#issuecomment-6576835434
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46efffc2fbd141ad0ea9bd243073f1f584a752ac.
+@NixOS/nixpkgs-merge-bot merge
