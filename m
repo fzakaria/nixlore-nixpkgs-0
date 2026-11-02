@@ -1,15 +1,26 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: change upstream to codeberg
-Date: Sat, 31 Oct 2026 14:01:37 +0000
-Message-ID: <565393.merged.1793455297@nixpkgs.nixlore.dev>
-In-Reply-To: <565393@nixpkgs.nixlore.dev>
-References: <565393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: name the cross compiler by path
+Date: Mon, 02 Nov 2026 11:56:33 +0000
+Message-ID: <565246.rc4442074460@nixpkgs.nixlore.dev>
+In-Reply-To: <565246.patch.144846fbf893@nixpkgs.nixlore.dev>
+References: <565246@nixpkgs.nixlore.dev> <565246.patch.144846fbf893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565393
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565246#discussion_r4442074460
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48100dbef262a367f1594df9242d3d1244e372e6.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -341,8 +341,8 @@ let
+>    '';
+>  
+>    crossCabalFlags = [
+> -    "--with-ghc=${ghcCommand}"
+> -    "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
+> +    "--with-ghc=${ghc}/bin/${ghcCommand}"
+
+```suggestion
+    "--with-ghc=${lib.getExe' ghc}"
+```
