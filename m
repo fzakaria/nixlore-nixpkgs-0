@@ -1,15 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.10.4 -> 0.10.5
-Date: Mon, 02 Nov 2026 22:56:07 +0000
-Message-ID: <582340.c6590583266@nixpkgs.nixlore.dev>
-In-Reply-To: <582340@nixpkgs.nixlore.dev>
-References: <582340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gremlinpython: 3.8.0 -> 3.8.2
+Date: Mon, 02 Nov 2026 23:13:24 +0000
+Message-ID: <582399.c6590880836@nixpkgs.nixlore.dev>
+In-Reply-To: <582399@nixpkgs.nixlore.dev>
+References: <582399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582340#issuecomment-6590583266
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582399#issuecomment-6590880836
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally messed up the PR branch, I've reopened it in #582445
+Sadly I think the changelog is all mixed up with the rest of apache tinkerpop's https://github.com/apache/tinkerpop/blob/3.8.2/CHANGELOG.asciidoc
