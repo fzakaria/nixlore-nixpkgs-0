@@ -1,27 +1,23 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixosTests.chromium: migrate to runTest, simplify, nspawn
-Date: Mon, 02 Nov 2026 18:50:34 +0000
-Message-ID: <580634.rc4446408342@nixpkgs.nixlore.dev>
-In-Reply-To: <580634.rc4445025811@nixpkgs.nixlore.dev>
-References: <580634@nixpkgs.nixlore.dev> <580634.rc4445025811@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:51:10 +0000
+Message-ID: <580634.rc4446414471@nixpkgs.nixlore.dev>
+In-Reply-To: <580634.patch.8753215a1aab@nixpkgs.nixlore.dev>
+References: <580634@nixpkgs.nixlore.dev> <580634.patch.8753215a1aab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580634#discussion_r4446408342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580634#discussion_r4446414471
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-> @@ -1,289 +1,82 @@
-> [...]
-> +        machine.send_key("ctrl-l")
-> +        machine.send_chars("chrome://version\n")
-> +        machine.wait_for_window("About Version")
-> +        machine.screenshot("version")
-> +
-> +        machine.send_key("tab")
-> +        machine.send_key("spc")
-> +        clipboard = machine.succeed("xclip -out")
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -194,5 +195,8 @@ stdenv.mkDerivation {
+>      inherit (chromium) upstream-info browser;
+>      mkDerivation = chromium.mkChromiumDerivation;
+>      inherit sandboxExecutableName;
+> +    tests = {
+> +      nixos = if ungoogled then nixosTests.ungoogled-chromium else nixosTests.chromium;
 
-Ack.
+why is it called nixos? i would call it something else, e.g. standard or idk, but nix-build -A chromium.tests.nixos is weird imo
