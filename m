@@ -1,27 +1,26 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.10.4 -> 0.10.5
-Date: Mon, 02 Nov 2026 23:01:22 +0000
-Message-ID: <582445.c6590672611@nixpkgs.nixlore.dev>
-In-Reply-To: <582445@nixpkgs.nixlore.dev>
-References: <582445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrfs-assistant: 2.3.2 -> 3.0.0
+Date: Mon, 02 Nov 2026 23:04:00 +0000
+Message-ID: <582442.r5744681408@nixpkgs.nixlore.dev>
+In-Reply-To: <582442@nixpkgs.nixlore.dev>
+References: <582442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582445#issuecomment-6590672611
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582442#pullrequestreview-5744681408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 582445`
-Commit: `37285399d2780533e4d16a5f4bc7bc246c214fd6`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sandhole
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
