@@ -1,15 +1,21 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "mnaser" <mnaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] asterisk: drop 21, 20.18.2 -> 20.21.0, 22.8.2 -> 22.11.0, 23.2.2 -> 23.5.0
-Date: Mon, 02 Nov 2026 12:22:42 +0000
-Message-ID: <579988.merged.1793622162@nixpkgs.nixlore.dev>
-In-Reply-To: <579988@nixpkgs.nixlore.dev>
-References: <579988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino7: 2.5.6 -> 7.5.5
+Date: Mon, 02 Nov 2026 13:29:22 +0000
+Message-ID: <579936.r5737273524@nixpkgs.nixlore.dev>
+In-Reply-To: <579936@nixpkgs.nixlore.dev>
+References: <579936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579988
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579936#pullrequestreview-5737273524
+X-GitHub-Login: mnaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c9286c50656d1de2c7ad664b7bcb1e6af1b09fe8.
+Changes requested.
+
+https://github.com/SevenTV/chatterino7/releases#release-v2.5.6
+
+> Since upstream also released a v2.5.6, I decided this was a good opportunity to release a v2.5.6 here as well. Note that we switched from the v7.x.y versioning to v2.x.y in https://github.com/SevenTV/chatterino7/pull/407.
+
+While I don't agree with what they've done with the versioning rollback, we'll have to find a way to get the bot to learn about it :(
