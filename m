@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/team-list: sync node from github
-Date: Mon, 02 Nov 2026 03:07:26 +0000
-Message-ID: <582068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/team-list: sync node from github
+Date: Mon, 02 Nov 2026 03:07:27 +0000
+Message-ID: <582068.patch.e3611da3337d@nixpkgs.nixlore.dev>
+In-Reply-To: <582068@nixpkgs.nixlore.dev>
+References: <582068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582068/commits/e3611da3337d2cb383cfa6a46782b42565ff9830
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #582055.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eccbcc07e36ed1041dd78aac7d6105fe38b719b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582068
-base-commit: 183e95e8f418da243cabd9343c9a0a147b81415c
+ maintainers/team-list.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 781afa57f317..b2c1bc6ab438 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -596,9 +596,7 @@ with lib.maintainers;
+   };
+ 
+   node = {
+-    members = [ winter ];
+-    scope = "Maintain Node.js runtimes and build tooling.";
+-    shortName = "Node.js";
++    github = "node";
+     enableFeatureFreezePing = true;
+   };
+ 
