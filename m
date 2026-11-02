@@ -1,49 +1,37 @@
-From: "kanru" <kanru@users.noreply.github.com>
+From: "Kan-Ru Chen" <kanru@kanru.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add kanru
-Date: Mon, 02 Nov 2026 12:23:26 +0000
-Message-ID: <582211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add kanru
+Date: Mon, 02 Nov 2026 12:23:27 +0000
+Message-ID: <582211.patch.1211d150dd89@nixpkgs.nixlore.dev>
+In-Reply-To: <582211@nixpkgs.nixlore.dev>
+References: <582211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582211/commits/1211d150dd896e23af24eb107312b60befefb944
 X-GitHub-Login: kanru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself to maintainers. I intend to maintain ibus and related packages, and also msitools.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582211
-base-commit: f7d23c8fd286606f8db48df995c587edd4a3cd3f
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ccfecbf21e61..49be8d88e08f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14886,6 +14886,14 @@
+     github = "KangaZero";
+     githubId = 107836643;
+   };
++  kanru = {
++    name = "Kan-Ru Chen";
++    github = "kanru";
++    githubId = 17571;
++    email = "kanru@kanru.info";
++    matrix = "@kanru:wara.tw";
++    keys = [ { fingerprint = "374F F2AD 0A12 935F D0B0  C84F 1B13 2E01 CEC6 AD46"; } ];
++  };
+   kaptcha0 = {
+     name = "J'C Kabunga";
+     github = "kaptcha0";
