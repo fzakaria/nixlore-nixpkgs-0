@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.helium: 7.0.2 -> 7.0.3
-Date: Mon, 02 Nov 2026 13:47:42 +0000
-Message-ID: <582237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.helium: 7.0.2 -> 7.0.3
+Date: Mon, 02 Nov 2026 13:47:43 +0000
+Message-ID: <582237.patch.e459076b9191@nixpkgs.nixlore.dev>
+In-Reply-To: <582237@nixpkgs.nixlore.dev>
+References: <582237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582237/commits/e459076b9191f5d4a8dd7ca93d4e0ed6d9197bbf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541473.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4e0b3e5c4597d255231023e4dca64e17a2cc3055)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582237
-base-commit: 9c1ff8d13762b4d124703a3b548ff51f6020490a
+ pkgs/development/python-modules/helium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
+index b2275f8e3cf4..99c0cf410cc4 100644
+--- a/pkgs/development/python-modules/helium/default.nix
++++ b/pkgs/development/python-modules/helium/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "helium";
+-  version = "7.0.2";
++  version = "7.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mherrmann";
+     repo = "helium";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-phZ7vSwRVM7QutZuy7Krtp7gUCK+5bg0AZA5qXJSVNA=";
++    hash = "sha256-I3qLp3v6aIwGIelzNE5gRnvp/eHVPfzJijUxlT28Wqs=";
+   };
+ 
+   build-system = [ setuptools ];
