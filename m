@@ -1,19 +1,19 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] t3code: use nixpkgs Chromium for browser previews
-Date: Mon, 02 Nov 2026 20:20:48 +0000
-Message-ID: <582335.r5742792894@nixpkgs.nixlore.dev>
-In-Reply-To: <582335@nixpkgs.nixlore.dev>
-References: <582335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: skip flaky ai session tests on darwin
+Date: Mon, 02 Nov 2026 21:12:22 +0000
+Message-ID: <582345.r5743418360@nixpkgs.nixlore.dev>
+In-Reply-To: <582345@nixpkgs.nixlore.dev>
+References: <582345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#pullrequestreview-5742792894
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582345#pullrequestreview-5743418360
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-changes look good to me, i'd have loved if this was tested on ubuntu, but approving.
+I'm happy disabling these - I do wonder if these tests are so flaky how valuable they can really be for upstream...
 
-Reviewed-by: 0x4bs3nt <0x4bs3nt@users.noreply.github.com>
+Reviewed-by: Sciencentistguy <Sciencentistguy@users.noreply.github.com>
