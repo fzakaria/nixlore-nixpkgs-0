@@ -1,39 +1,25 @@
-From: "Wulfsta" <wulfstawulfsta@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mainsail: remove pinned nodejs version
-Date: Mon, 02 Nov 2026 00:10:03 +0000
-Message-ID: <582017.patch.d4d0abab7b59@nixpkgs.nixlore.dev>
-In-Reply-To: <582017@nixpkgs.nixlore.dev>
-References: <582017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add location of release notes
+Date: Mon, 02 Nov 2026 00:10:38 +0000
+Message-ID: <582013.rc4437942501@nixpkgs.nixlore.dev>
+In-Reply-To: <582013.patch.9d6a23c6deca@nixpkgs.nixlore.dev>
+References: <582013@nixpkgs.nixlore.dev> <582013.patch.9d6a23c6deca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582017/commits/d4d0abab7b597dce9b637ec7bed7addc834ab2af
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582013#discussion_r4437942501
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mainsail/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -25,9 +25,9 @@ However, please do not remove the template, even when nothing is checked!
+>    - [ ] [Package tests] at `passthru.tests`.
+>    - [ ] [NixOS tests] in [nixos/tests].
+>    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+> -- Nixpkgs Release Notes
+> +- Nixpkgs Release Notes in [doc/release-notes/]
 
-diff --git a/pkgs/by-name/ma/mainsail/package.nix b/pkgs/by-name/ma/mainsail/package.nix
-index 5d995e4d4ef0..975ead5d8cc0 100644
---- a/pkgs/by-name/ma/mainsail/package.nix
-+++ b/pkgs/by-name/ma/mainsail/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
- }:
- 
- buildNpmPackage rec {
-@@ -18,8 +17,6 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-fQnAVwBME4oJ15sOmZAr4qwxSpA5qqr8zJxEsVVGwSg=";
- 
--  nodejs = nodejs_22;
--
-   # Prevent Cypress binary download.
-   env.CYPRESS_INSTALL_BINARY = 0;
- 
+```suggestion
+- Nixpkgs Release Notes in [doc/release-notes]
+```
