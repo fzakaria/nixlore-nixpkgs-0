@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "stig" <stig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-helpers: enable structuredAttrs
-Date: Sat, 31 Oct 2026 16:20:39 +0000
-Message-ID: <580739.merged.1793463639@nixpkgs.nixlore.dev>
-In-Reply-To: <580739@nixpkgs.nixlore.dev>
-References: <580739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: enable structuredAttrs
+Date: Mon, 02 Nov 2026 10:34:09 +0000
+Message-ID: <580753.r5735225483@nixpkgs.nixlore.dev>
+In-Reply-To: <580753@nixpkgs.nixlore.dev>
+References: <580753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580739
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580753#pullrequestreview-5735225483
+X-GitHub-Login: stig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd0261cbe030a7edc068fd3e2a651bf86ca3a7d0.
+Approved.
+
+tested on aarch64-darwin
+
+Reviewed-by: stig <stig@users.noreply.github.com>
