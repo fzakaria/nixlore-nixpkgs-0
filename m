@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysk: 3.8.1 -> 3.8.2
-Date: Mon, 02 Nov 2026 21:49:21 +0000
-Message-ID: <582326.r5743884512@nixpkgs.nixlore.dev>
-In-Reply-To: <582326@nixpkgs.nixlore.dev>
-References: <582326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cqlsh-rs: 0.5.17 -> 0.5.18
+Date: Mon, 02 Nov 2026 21:50:29 +0000
+Message-ID: <582329.r5743896463@nixpkgs.nixlore.dev>
+In-Reply-To: <582329@nixpkgs.nixlore.dev>
+References: <582329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582326#pullrequestreview-5743884512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582329#pullrequestreview-5743896463
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
