@@ -1,52 +1,42 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/55] yaak: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:05 +0000
-Message-ID: <582104.patch.cedd776a304e@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/55] cargo-dist: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:20:06 +0000
+Message-ID: <582104.patch.1ff40ab5e444@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/cedd776a304ebcad6cb6bf5dba850010ff6472ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/1ff40ab5e44454627242673250d96441966ec642
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yaak/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/ca/cargo-dist/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
-index 3906f5f7c2f2..58f965e3138c 100644
---- a/pkgs/by-name/ya/yaak/package.nix
-+++ b/pkgs/by-name/ya/yaak/package.nix
-@@ -69,6 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     wasm-pack
-     wasm-bindgen-cli_0_2_121
-     wrapGAppsHook3
+diff --git a/pkgs/by-name/ca/cargo-dist/package.nix b/pkgs/by-name/ca/cargo-dist/package.nix
+index b5b6934b446c..8d0840b35c12 100644
+--- a/pkgs/by-name/ca/cargo-dist/package.nix
++++ b/pkgs/by-name/ca/cargo-dist/package.nix
+@@ -26,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-g5g6sOxHZCB8unb1+AD0r2c8M2zGAl0tf5y5R06OJ+o=";
+ 
+   nativeBuildInputs = [
 +    cacert
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     autoPatchelfHook
-@@ -89,13 +90,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
+     pkg-config
    ];
  
--  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
--  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
--  env.YAAK_CLI_NO_UPDATE_CHECK = "1";
--  # sqlite-wasm-rs compiles sqlite3.c to wasm at build time and requires a
--  # Clang with WebAssembly support. Use the unwrapped compiler to avoid Nix's
--  # hardening flags, which are not supported by the wasm32 target
--  env.CC_wasm32_unknown_unknown = "${llvmPackages.clang.cc}/bin/clang";
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    YAAK_CLI_NO_UPDATE_CHECK = "1";
-+    # sqlite-wasm-rs compiles sqlite3.c to wasm at build time and requires a
-+    # Clang with WebAssembly support. Use the unwrapped compiler to avoid Nix's
-+    # hardening flags, which are not supported by the wasm32 target
-+    CC_wasm32_unknown_unknown = "${llvmPackages.clang.cc}/bin/clang";
-+  };
+@@ -41,10 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cacert
+   ];
  
-   # Only auto-patchelf the prebuilt CLI used during the build.
-   dontAutoPatchelf = true;
+-  env = {
+-    ZSTD_SYS_USE_PKG_CONFIG = true;
+-    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-  };
++  env.ZSTD_SYS_USE_PKG_CONFIG = true;
+ 
+   # remove tests that require internet access
+   postPatch = ''
