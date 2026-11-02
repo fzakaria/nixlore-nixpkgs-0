@@ -1,57 +1,53 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
-Date: Mon, 02 Nov 2026 17:25:18 +0000
-Message-ID: <582325@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos/image/repart: let image modules override the file name and image
+Date: Mon, 02 Nov 2026 17:25:19 +0000
+Message-ID: <582325.patch.7aa2f6734be9@nixpkgs.nixlore.dev>
+In-Reply-To: <582325@nixpkgs.nixlore.dev>
+References: <582325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325/commits/7aa2f6734be93dc56344bd2a7dca6c71ba956c0d
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-repart now builds the Amazon EC2 image instead of `make-disk-image.nix`.
+Modules that post-process the repart image, like the Amazon image, need
+to set these.
 
-- New `ec2.bootMode` option, with values named after [AWS's AMI boot modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html): `legacy-bios`, `uefi` and `uefi-preferred`.
-- x86_64 images default to `uefi-preferred` and boot with Limine on every instance type. aarch64 images default to `uefi` and boot with systemd-boot.
-- Existing instances keep their boot loader and boot mode.
-- The ESP is mounted at `/boot`.
-- NixOS/amis needs no changes.
-
-Tested with the EC2 NixOS tests and on real EC2: the x86_64 image booted with both UEFI and BIOS, and the systemd-boot image booted with UEFI. Not tested on Xen or aarch64.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582325
-base-commit: 87c482337797073fb2ae07012a5eb863d0bfac01
+ nixos/modules/image/repart.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 64a031ab0532..e050b6acae5d 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -320,7 +320,7 @@ in
+         version = config.image.repart.version;
+         versionInfix = if version != null then "_${version}" else "";
+       in
+-      cfg.name + versionInfix;
++      lib.mkDefault (cfg.name + versionInfix);
+     image.extension =
+       let
+         compressionSuffix =
+@@ -333,7 +333,7 @@ in
+             ."${cfg.compression.algorithm}";
+ 
+       in
+-      "raw" + compressionSuffix;
++      lib.mkDefault ("raw" + compressionSuffix);
+ 
+     image.repart =
+       let
+@@ -442,7 +442,7 @@ in
+         );
+       };
+ 
+-    system.build.image = cfg.image;
++    system.build.image = lib.mkDefault cfg.image;
+   };
+ 
+   meta.maintainers = with lib.maintainers; [
