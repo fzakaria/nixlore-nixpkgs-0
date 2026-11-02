@@ -1,25 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/incus: disable sandbox during channel init in containers
-Date: Mon, 02 Nov 2026 20:53:18 +0000
-Message-ID: <582361.rc4447602989@nixpkgs.nixlore.dev>
-In-Reply-To: <582361.rc4447152013@nixpkgs.nixlore.dev>
-References: <582361@nixpkgs.nixlore.dev> <582361.rc4447152013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.8 -> 2.5.9
+Date: Mon, 02 Nov 2026 20:54:31 +0000
+Message-ID: <582406.c6588212141@nixpkgs.nixlore.dev>
+In-Reply-To: <582406@nixpkgs.nixlore.dev>
+References: <582406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582361#discussion_r4447602989
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582406#issuecomment-6588212141
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
-> @@ -89,7 +93,7 @@ in
->            echo "unpacking the NixOS/Nixpkgs sources..."
->            mkdir -p /nix/var/nix/profiles/per-user/root
->            ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/per-user/root/channels \
-> -            -i ${channelSources} --quiet --option build-use-substitutes false
-> +            -i ${channelSources} --quiet --option build-use-substitutes false${lib.optionalString config.system.installer.channel.disableSandbox " --option sandbox false"}
+## `nixpkgs-review` result
 
-I don't think we ever figured out *why* systemd stage 1 required this command to disable the sandbox. Whatever it was, it no longer seemed to be an issue when I checked it again for the removal of scripted stage 1. If there are still some contexts where it's necessary for one reason or another, I think having an option for it like this is a good idea.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But yea, avoiding the installer rebuild is a nice but unimportant benefit to the way this is currently written.
+Command: `nixpkgs-review pr 582406 --additional-package uptime-kuma.tests`
+Commit: `d0a9df49f43cc3803713c8d23e5a00ac1cd19d80`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- uptime-kuma.tests.uptime-kuma
+
+  ✅ 1 package built:
+
+- uptime-kuma
