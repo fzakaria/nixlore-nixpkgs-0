@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] make-initrd-ng: handle dlopen SONAME alternatives
-Date: Mon, 02 Nov 2026 17:30:44 +0000
-Message-ID: <578841.merged.1793640644@nixpkgs.nixlore.dev>
-In-Reply-To: <578841@nixpkgs.nixlore.dev>
-References: <578841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiver-launcher{,-unwrapped}: init at 3.5.1
+Date: Mon, 02 Nov 2026 20:44:20 +0000
+Message-ID: <579055.merged.1793652260@nixpkgs.nixlore.dev>
+In-Reply-To: <579055@nixpkgs.nixlore.dev>
+References: <579055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578841
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579055
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as ea33e2134ed19cb4c74bf8caec4d219f3d913810.
+Merged into master as 00c83a6219ddf578ab4ce0dd712472e098e78fe9.
