@@ -1,64 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] vikunja: 2.7.0 -> 2.7.1
+Subject: Re: [PATCH 000/100] [Backport release-26.05] docker-compose: 5.4.0 -> 5.6.1
 Date: Mon, 02 Nov 2026 13:11:38 +0000
-Message-ID: <582228.patch.7d056d6998e5@nixpkgs.nixlore.dev>
+Message-ID: <582228.r5737046384@nixpkgs.nixlore.dev>
 In-Reply-To: <582228@nixpkgs.nixlore.dev>
 References: <582228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582228/commits/7d056d6998e507fd88585496b6f8aa316315d22e
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582228#pullrequestreview-5737046384
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-vikunja/vikunja/blob/v2.7.1/CHANGELOG.md
+Changes requested.
 
-(cherry picked from commit c2890e0f81269c43bffd531cc72149ee83d61d33)
----
- pkgs/by-name/vi/vikunja/frontend.nix | 2 +-
- pkgs/by-name/vi/vikunja/package.nix  | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vikunja/frontend.nix b/pkgs/by-name/vi/vikunja/frontend.nix
-index 60216316884c..524d30e686f2 100644
---- a/pkgs/by-name/vi/vikunja/frontend.nix
-+++ b/pkgs/by-name/vi/vikunja/frontend.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10_latest;
-     fetcherVersion = 3;
--    hash = "sha256-CmJLUNEri41a8pQBC+YLqczkxueT4sp1mHkw2M/TL30=";
-+    hash = "sha256-sYExFie9w5lEzIx21Y6QNrdDAw0Bf3GWyosokIn1xhc=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index d170352a1a06..aafc9a0cfd42 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -27,13 +27,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "vikunja";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "go-vikunja";
-     repo = "vikunja";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Gy6LRbD6LfWjKwuzj+EBAiSkZluChFVC4qhZgQbeZc8=";
-+    hash = "sha256-2al0tCOrqHrbAO+sEXFq3F/Z9OxWhsMhI0/pRjUSE/o=";
-   };
- 
-   nativeBuildInputs =
-@@ -54,7 +54,7 @@ buildGoModule (finalAttrs: {
-       writableTmpDirAsHomeHook
-     ];
- 
--  vendorHash = "sha256-NLtp+2QyfS06W/Puuo5MEqalpLc9NodoPqtDJPBbOH4=";
-+  vendorHash = "sha256-KNULERGXkog/W3kGck+B/kwN4+CZxqavvI0RKYIj/V4=";
- 
-   frontend = callPackage ./frontend.nix {
-     inherit (finalAttrs) src version;
+The PR's base branch is set to `master`, but at least 10000 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.05 HEAD)
+  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 f8f463011762f44b241c63b419af9fa099d0a970
+  git push --force-with-lease
+  ```
