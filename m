@@ -1,15 +1,17 @@
-From: "yazeed" <yazeed@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proc-cli: init at 2.4.0
-Date: Sun, 01 Nov 2026 22:20:54 +0000
-Message-ID: <581248.c6564741890@nixpkgs.nixlore.dev>
-In-Reply-To: <581248@nixpkgs.nixlore.dev>
-References: <581248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] keepassxc: 2.7.12 -> 2.8.0, add chromium native messaging, add donation link
+Date: Mon, 02 Nov 2026 09:57:58 +0000
+Message-ID: <581250.r5734791708@nixpkgs.nixlore.dev>
+In-Reply-To: <581250@nixpkgs.nixlore.dev>
+References: <581250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581248#issuecomment-6564741890
-X-GitHub-Login: yazeed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581250#pullrequestreview-5734791708
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanwporter update: 2.2.0 is out with FreeBSD and NetBSD support, and this PR now builds it (`proc-cli: init at 2.2.0`), with `platforms = linux ++ darwin ++ freebsd ++ netbsd`. The macOS `/etc/passwd` skip is gone too, since 2.2.0 asks the directory service instead. Would you mind rerunning the review when you get a chance?
+Changes requested.
+
+Looks like the chromium native messaging hosts file was dropped?
