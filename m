@@ -1,61 +1,30 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: remove references from --version outputs to reduce closure size
-Date: Mon, 02 Nov 2026 07:29:36 +0000
-Message-ID: <582120.patch.ed5c312de493@nixpkgs.nixlore.dev>
-In-Reply-To: <582120@nixpkgs.nixlore.dev>
-References: <582120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.209 -> 4.3.264
+Date: Mon, 02 Nov 2026 07:31:01 +0000
+Message-ID: <582115.c6571610550@nixpkgs.nixlore.dev>
+In-Reply-To: <582115@nixpkgs.nixlore.dev>
+References: <582115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582120/commits/ed5c312de4931e64fb5bc5723210666616ab3932
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582115#issuecomment-6571610550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdns-recursor/package.nix   |  6 ++++++
- pkgs/by-name/pd/pdns-recursor/version.patch | 11 +++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/by-name/pd/pdns-recursor/version.patch
+@zh4ngx wants to merge this PR.
 
-diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
-index b7225a31d243..cb321687ff4d 100644
---- a/pkgs/by-name/pd/pdns-recursor/package.nix
-+++ b/pkgs/by-name/pd/pdns-recursor/package.nix
-@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoRoot = "rec-rust-lib/rust";
- 
-+  # redact configure flags from version output to reduce closure size
-+  patches = [ ./version.patch ];
-+
-   nativeBuildInputs = [
-     cargo
-     rustc
-@@ -69,6 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (nixosTests) pdns-recursor ncdns;
-   };
- 
-+  # Use python3 as canary for whether --version references are removed
-+  disallowedReferences = [ python3 ];
-+
-   meta = {
-     changelog = "https://doc.powerdns.com/recursor/changelog/${lib.versions.majorMinor finalAttrs.version}.html#change-${finalAttrs.version}";
-     description = "Recursive DNS server";
-diff --git a/pkgs/by-name/pd/pdns-recursor/version.patch b/pkgs/by-name/pd/pdns-recursor/version.patch
-new file mode 100644
-index 000000000000..57212c4db281
---- /dev/null
-+++ b/pkgs/by-name/pd/pdns-recursor/version.patch
-@@ -0,0 +1,11 @@
-+--- a/version.cc
-++++ b/version.cc
-+@@ -189,7 +189,7 @@ string getBuildConfiguration()
-+ #define double_escape(s) #s
-+ #define escape_quotes(s) double_escape(s)
-+   // NOLINTEND(cppcoreguidelines-macro-usage)
-+-  ret << "Configured with: " << escape_quotes(PDNS_CONFIG_ARGS) << endl;
-++  ret << "Configured with: " << "redacted to reduce closure size" << endl;
-+ #undef escape_quotes
-+ #undef double_escape
-+ #endif
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
