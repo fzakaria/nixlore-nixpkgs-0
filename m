@@ -1,62 +1,43 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: fix cross build
+Subject: [PATCH 1/3] dotnetCorePackages.fetchNupkg: add libxrandr, libxext to Avalonia.X11 runtime deps
 Date: Mon, 02 Nov 2026 16:25:03 +0000
-Message-ID: <582300.patch.b78012d61efe@nixpkgs.nixlore.dev>
-In-Reply-To: <582300@nixpkgs.nixlore.dev>
-References: <582300@nixpkgs.nixlore.dev>
+Message-ID: <582301.patch.879e0df6d2ac@nixpkgs.nixlore.dev>
+In-Reply-To: <582301@nixpkgs.nixlore.dev>
+References: <582301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582300/commits/b78012d61efe4f216d75cf7625a15072cd721fc7
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582301/commits/879e0df6d2acc49b7eb484568cc06d853aaf946f
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes window sizing issues
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/build-support/dotnet/fetch-nupkg/overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 342423030a31..83709641f383 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -20,6 +20,9 @@
-   symbolPrefix ? "AWS_LC",
-   # This option might lead to OpenSSL being silently swapped to AWS-LC. Only use it if you know what you are doing.
-   withOpenSSLShim ? false,
-+  # Testing
-+  pkgsStatic,
-+  pkgsCross,
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+index 72d2f7d8fd44..2a1c791875aa 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+@@ -7,6 +7,8 @@
+   libsm,
+   libx11,
+   libxcursor,
++  libxext,
++  libxrandr,
+   stdenv,
+   writeText,
  }:
- 
- let
-@@ -69,11 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
-+
-+  depsBuildBuild = [ go ];
-   nativeBuildInputs = [
-     writableTmpDirAsHomeHook
-     cmake
-     ninja
--    go
-     perl
-   ]
-   ++ lib.optionals withRustBindings [
-@@ -132,7 +137,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    tests = {
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+      # Test packages
-+      firecracker-static = pkgsStatic.firecracker;
-+      static = pkgsStatic.aws-lc;
-+      cross = pkgsCross.aarch64-multiplatform.aws-lc;
-+    };
-     updateScript = nix-update-script { };
-   };
- 
+@@ -60,7 +62,9 @@
+             "${lib.getLib libice}" \
+             "${lib.getLib libsm}" \
+             "${lib.getLib libx11}" \
+-            "${lib.getLib libxcursor}"
++            "${lib.getLib libxcursor}" \
++            "${lib.getLib libxext}" \
++            "${lib.getLib libxrandr}"
+         '';
+       }
+     );
