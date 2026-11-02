@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] terraform-providers.cullenmcdermott_porkbun: remove
-Date: Mon, 02 Nov 2026 04:09:37 +0000
-Message-ID: <582083.patch.a502f218faf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] terraform-providers.determinatesystems_hydra: remove
+Date: Mon, 02 Nov 2026 04:09:38 +0000
+Message-ID: <582083.patch.41d745d537ba@nixpkgs.nixlore.dev>
 In-Reply-To: <582083@nixpkgs.nixlore.dev>
 References: <582083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582083/commits/a502f218faf357b7d213140c462e8f56d3595cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582083/commits/41d745d537ba0d132dde5581ccfc752c6a5b360f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 10d4bae48d38..5a86cc044881 100644
+index 5a86cc044881..9b1252ca9d13 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -144,6 +144,7 @@ let
-       oboukili_argocd = removed "oboukili_argocd" "2025/12. Try argoproj-labs_argocd instead.";
+@@ -145,6 +145,7 @@ let
        denoland_deno = removed "denoland_deno" "2026/11";
        cloudfoundry-community_cloudfoundry = archived "cloudfoundry-community_cloudfoundry" "2026/07";
-+      cullenmcdermott_porkbun = archived "cullenmcdermott_porkbun" "2025/11";
+       cullenmcdermott_porkbun = archived "cullenmcdermott_porkbun" "2025/11";
++      determinatesystems_hydra = archived "determinatesystems_hydra" "2026/05";
      };
  
    # excluding aliases, used by terraform-full
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f7b51fe21f0a..f5c334a450f5 100644
+index f5c334a450f5..40aed1fb351c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -272,15 +272,6 @@
+@@ -308,15 +308,6 @@
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-UJHDX/vx3n/RTuQ50Y6TAhpEEFk9yBoaz8yK02E8Fhw="
+     "vendorHash": "sha256-kPx/SicGbmkAu7L11WgWK3PO8M2AkUP4sdUCHOwdKbY="
    },
--  "cullenmcdermott_porkbun": {
--    "hash": "sha256-Vi73nRH32fJEUXGGV+RKaGNpsIv6PuPY0HqIkYDdcBY=",
--    "homepage": "https://registry.terraform.io/providers/cullenmcdermott/porkbun",
--    "owner": "cullenmcdermott",
--    "repo": "terraform-provider-porkbun",
--    "rev": "v0.3.0",
+-  "determinatesystems_hydra": {
+-    "hash": "sha256-A9BemEPLhvYzhksvYRfmhQXY3EEdTxQcmjE9+2+BKqg=",
+-    "homepage": "https://registry.terraform.io/providers/DeterminateSystems/hydra",
+-    "owner": "DeterminateSystems",
+-    "repo": "terraform-provider-hydra",
+-    "rev": "v0.1.2",
 -    "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vT1n4FN0s9rQFj4HuXPm6lvNdzWZMyrzeWAanHOQqCg="
+-    "vendorHash": null
 -  },
-   "cyrilgdn_postgresql": {
-     "hash": "sha256-Z0hgD+tRi5tf+1k/KsktKNWGAgqeJNGzmUFGKNMUVJs=",
-     "homepage": "https://registry.terraform.io/providers/cyrilgdn/postgresql",
+   "digitalocean_digitalocean": {
+     "hash": "sha256-UEAvdiQFd/nZHNY4dCqdzcqpgHLHegJ+Q9tX51jDo9U=",
+     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
