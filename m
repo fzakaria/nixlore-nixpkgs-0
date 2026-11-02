@@ -1,46 +1,52 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.8 -> 2.5.9
-Date: Mon, 02 Nov 2026 21:21:46 +0000
-Message-ID: <582418.patch.ba2f86ec98ae@nixpkgs.nixlore.dev>
-In-Reply-To: <582418@nixpkgs.nixlore.dev>
-References: <582418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] way-displays: 1.15.0 -> 2.0.1
+Date: Mon, 02 Nov 2026 21:22:47 +0000
+Message-ID: <582419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582418/commits/ba2f86ec98ae0739534b4502704228b5946caf62
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582419
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/louislam/uptime-kuma/compare/2.5.8...2.5.9
+- Changes for version 2.0.0 are described in a [dedicated wiki page](https://github.com/alex-courtis/way-displays/wiki/Version-2.0.0-Changes#breaking-changes), with more details in the [release notes](https://github.com/alex-courtis/way-displays/releases/tag/2.0.0). The IPC protocol contains [breaking changes](https://github.com/alex-courtis/way-displays/wiki/Version-2.0.0-Changes#ipc).
+- 2.0.1 is a [bugfix release](https://github.com/alex-courtis/way-displays/releases/tag/2.0.1).
 
-Changelog: https://github.com/louislam/uptime-kuma/releases/tag/2.5.9
-(cherry picked from commit d0a9df49f43cc3803713c8d23e5a00ac1cd19d80)
+As the 2.0.0 release notes say, I had to change the yaml library and I verified that the new man page is included in `$out`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 10fae7bf9290..45a2f79d9c96 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-9Sq35o1ecsNR28ooZb2m2phFT5CXe930FK6JLb4eMkc=";
-+    hash = "sha256-DvvewtonV+0fuv1OgmnPt4Pihw26GVaRBWBMQmkieNI=";
-   };
- 
--  npmDepsHash = "sha256-aF5HXuPyIn1HZ7gWiJV1ABfJNkTnNqfE5rdG5Dccq/o=";
-+  npmDepsHash = "sha256-BlfgcvScmHV4weoviotGKB3tCa8mFBeoHYU+OPE/A/Q=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+GitHub: https://github.com/NixOS/nixpkgs/pull/582419
+base-commit: 06a09888c3b8a9c6740089c03d55053b3ef124e8
