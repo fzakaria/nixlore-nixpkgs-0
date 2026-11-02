@@ -1,25 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/incus: disable sandbox during channel init in containers
-Date: Mon, 02 Nov 2026 21:00:22 +0000
-Message-ID: <582361.rc4447685160@nixpkgs.nixlore.dev>
-In-Reply-To: <582361.rc4447152013@nixpkgs.nixlore.dev>
-References: <582361@nixpkgs.nixlore.dev> <582361.rc4447152013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressed-tensors: disable broken tests on Darwin
+Date: Mon, 02 Nov 2026 21:01:31 +0000
+Message-ID: <582364.c6588353923@nixpkgs.nixlore.dev>
+In-Reply-To: <582364@nixpkgs.nixlore.dev>
+References: <582364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582361#discussion_r4447685160
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582364#issuecomment-6588353923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
-> @@ -89,7 +93,7 @@ in
->            echo "unpacking the NixOS/Nixpkgs sources..."
->            mkdir -p /nix/var/nix/profiles/per-user/root
->            ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/per-user/root/channels \
-> -            -i ${channelSources} --quiet --option build-use-substitutes false
-> +            -i ${channelSources} --quiet --option build-use-substitutes false${lib.optionalString config.system.installer.channel.disableSandbox " --option sandbox false"}
+## `nixpkgs-review` result
 
-We do need to be able to disable the sandbox for incus, at least for lxc-ci. They do some validations of the images without [security.nesting](https://linuxcontainers.org/incus/docs/main/reference/instance_options/#instance-security:security.nesting) enabled, meaning nix's sandbox doesn't work. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Should I update this to always set sandbox as @qweered suggested above, or just ship this as-is?
+Command: `nixpkgs-review pr 582364`
+Commit: `b946aae1e822a76e1bf818b3846923d787528c5f`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.compressed-tensors
+- python314Packages.compressed-tensors
