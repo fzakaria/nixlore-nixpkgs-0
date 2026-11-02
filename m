@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [Backport release-26.05] docker-compose: {5.4.0 -> 5.6.1,move to by-name,cleanup}
-Date: Mon, 02 Nov 2026 19:43:14 +0000
-Message-ID: <582230.closed.1793648594@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 19:43:17 +0000
+Message-ID: <582230.reopened.1793648597@nixpkgs.nixlore.dev>
 In-Reply-To: <582230@nixpkgs.nixlore.dev>
 References: <582230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
