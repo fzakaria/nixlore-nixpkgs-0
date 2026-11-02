@@ -1,47 +1,46 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] werf: 3.11.0 -> 3.12.1
-Date: Mon, 02 Nov 2026 13:28:43 +0000
-Message-ID: <582233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] werf: 3.11.0 -> 3.12.1
+Date: Mon, 02 Nov 2026 13:28:44 +0000
+Message-ID: <582233.patch.bdfbf9e01ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <582233@nixpkgs.nixlore.dev>
+References: <582233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582233/commits/bdfbf9e01ac41d49535c36e05b2c516ff553788d
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582233
-base-commit: ea3704ff39f69b28f1b2c3a107db55044d0d5e4f
+ pkgs/by-name/we/werf/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
+index 8b651d1030a9..744b8b8f29e8 100644
+--- a/pkgs/by-name/we/werf/package.nix
++++ b/pkgs/by-name/we/werf/package.nix
+@@ -10,19 +10,20 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "werf";
+-  version = "3.11.0";
++  version = "3.12.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ai7EFuJDJBDeHS4CqY3kobG3RZi8Lii82i25kCHaydI=";
++    hash = "sha256-QAsb2mLCJR2GWXp3/J8DrIaKHlFx6D+fiW5Nf8ksmJc=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-sA0Vz5UjIL3NfEV5AM8RG9KcQ1QVqQRV79dv+0d/qxI=";
++  vendorHash = "sha256-XNBoFr7dF41tL0JqRv/MB6cO8z6HZ53NMoXcKs5eqjg=";
+ 
++  strictDeps = true;
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isLinux [ btrfs-progs ]
