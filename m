@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: use zstd and fix openssl discovery
-Date: Mon, 02 Nov 2026 16:18:57 +0000
-Message-ID: <581612.merged.1793636337@nixpkgs.nixlore.dev>
-In-Reply-To: <581612@nixpkgs.nixlore.dev>
-References: <581612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-rom-manager: 2.5.44 -> 2.6.0
+Date: Mon, 02 Nov 2026 17:06:22 +0000
+Message-ID: <581629.r5740294237@nixpkgs.nixlore.dev>
+In-Reply-To: <581629@nixpkgs.nixlore.dev>
+References: <581629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581612
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581629#pullrequestreview-5740294237
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f3c4573a47ecc9be4746fb60421676293b563d5d.
+Approved.
+
+Reviewed-by: squarepear <squarepear@users.noreply.github.com>
