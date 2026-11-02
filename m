@@ -1,37 +1,85 @@
 From: "Samuel Grayson" <sam@samgrayson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add charmoniumQ
-Date: Mon, 02 Nov 2026 18:17:38 +0000
-Message-ID: <582341.patch.c6add402d21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.panel-material-ui: init at 0.16.6
+Date: Mon, 02 Nov 2026 18:17:39 +0000
+Message-ID: <582341.patch.88e6aff356e2@nixpkgs.nixlore.dev>
 In-Reply-To: <582341@nixpkgs.nixlore.dev>
 References: <582341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582341/commits/c6add402d21c23138702b0a09180749b1e88c2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582341/commits/88e6aff356e262f1029fbfe6a4602deba475f38d
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Opencode DeepSeek V4.1
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../panel-material-ui/default.nix             | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/panel-material-ui/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f1a3708a8be5..54c745cb2219 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5143,6 +5143,14 @@
-     githubId = 47758554;
-     name = "Charlotte Harludo";
-   };
-+  charmoniumQ = {
-+    name = "Samuel Grayson";
-+    github = "charmoniumQ";
-+    githubId = 928570;
-+    email = "sam+nixpkgs@samgrayson.me";
-+    matrix = "@sam:samgrayson.me";
-+    keys = [ { fingerprint = "FEF8 61C6 8EC9 08FF 3993  C9F7 41E8 F106 AF3C 2FC6"; } ];
+diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
+new file mode 100644
+index 000000000000..9bd9526db096
+--- /dev/null
++++ b/pkgs/development/python-modules/panel-material-ui/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  bokeh,
++  packaging,
++  panel,
++  param,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "panel-material-ui";
++  version = "0.16.6";
++  format = "wheel";
++
++  src = fetchPypi {
++    pname = "panel_material_ui";
++    inherit (finalAttrs) version;
++    format = "wheel";
++    dist = "py3";
++    python = "py3";
++    hash = "sha256-doTIK7iayFNrZy2h+eNQNpMcR+9TXFDwc2T6RBJpU3E=";
 +  };
-   chayleaf = {
-     email = "chayleaf-nix@pavluk.org";
-     github = "chayleaf";
++
++  dependencies = [
++    bokeh
++    packaging
++    panel
++    param
++  ];
++
++  # See note on cycle in ../panel/default.nix
++  pythonImportsCheck = [ "panel_material_ui" ];
++
++  meta = {
++    description = "An extension to bring MaterialUI components to Panel";
++    homepage = "https://github.com/panel-extensions/panel-material-ui";
++    changelog = "https://github.com/panel-extensions/panel-material-ui/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      locnide
++      charmoniumQ
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 571fbc2892af..32ebf2fb1ccd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13233,6 +13233,8 @@ self: super: with self; {
+ 
+   panel = callPackage ../development/python-modules/panel { };
+ 
++  panel-material-ui = callPackage ../development/python-modules/panel-material-ui { };
++
+   panflute = callPackage ../development/python-modules/panflute { };
+ 
+   panphon = callPackage ../development/python-modules/panphon { };
