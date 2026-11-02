@@ -1,49 +1,68 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacious-bare: add passthru.updateScript
-Date: Mon, 02 Nov 2026 19:09:49 +0000
-Message-ID: <582359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacious-bare: add passthru.updateScript
+Date: Mon, 02 Nov 2026 19:09:50 +0000
+Message-ID: <582359.patch.8e6d8354cac4@nixpkgs.nixlore.dev>
+In-Reply-To: <582359@nixpkgs.nixlore.dev>
+References: <582359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582359/commits/8e6d8354cac458a060461d53474b516c87b4b681
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates both audacious-bare and audacious-plugins together, since they depend on each other.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This updates both audacious-bare and audacious-plugins together, since
+they depend on each other.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582359
-base-commit: c0ec71aa324e94f9f62493cf7d9d1a83ea6256dc
+ pkgs/by-name/au/audacious-bare/package.nix    | 12 ++++++++++++
+ pkgs/by-name/au/audacious-plugins/package.nix |  2 ++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/au/audacious-bare/package.nix b/pkgs/by-name/au/audacious-bare/package.nix
+index d719e2b7cb79..b37430eed1bd 100644
+--- a/pkgs/by-name/au/audacious-bare/package.nix
++++ b/pkgs/by-name/au/audacious-bare/package.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
+   stdenv,
++  _experimental-update-script-combinators,
+   audacious-plugins,
+   fetchFromGitHub,
+   meson,
+   ninja,
++  nix-update-script,
+   pkg-config,
+   qt6,
+   withPlugins ? false,
+@@ -44,6 +46,16 @@ stdenv.mkDerivation rec {
+     lndir -silent ${audacious-plugins}/share $out/share
+   '';
+ 
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script {
++      attrPath = "audacious-plugins";
++      extraArgs = [ "--version-regex=audacious-plugins-(.*)" ];
++    })
++    (nix-update-script {
++      extraArgs = [ "--version-regex=audacious-(.*)" ];
++    })
++  ];
++
+   meta = {
+     description = "Lightweight and versatile audio player";
+     homepage = "https://audacious-media-player.org";
+diff --git a/pkgs/by-name/au/audacious-plugins/package.nix b/pkgs/by-name/au/audacious-plugins/package.nix
+index 9921fecc28ce..3c1001f9388e 100644
+--- a/pkgs/by-name/au/audacious-plugins/package.nix
++++ b/pkgs/by-name/au/audacious-plugins/package.nix
+@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
+   pname = "audacious-plugins";
+   version = "4.6.1";
+ 
++  # Updated together with audacious-bare through audacious-bare's updateScript.
++  # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "audacious-media-player";
+     repo = "audacious-plugins";
