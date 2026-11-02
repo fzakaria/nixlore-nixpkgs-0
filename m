@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 6.5.4 -> 6.5.5
-Date: Sun, 01 Nov 2026 11:41:04 +0000
-Message-ID: <580409.merged.1793533264@nixpkgs.nixlore.dev>
-In-Reply-To: <580409@nixpkgs.nixlore.dev>
-References: <580409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkProtonBinDerivation: init
+Date: Mon, 02 Nov 2026 23:25:35 +0000
+Message-ID: <580401.c6591082195@nixpkgs.nixlore.dev>
+In-Reply-To: <580401@nixpkgs.nixlore.dev>
+References: <580401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580409
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580401#issuecomment-6591082195
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b4f3c6e0ccb2a33be0d15e9e704072d29f6a409.
+> cachyos has an x86_64_v3 version but I have no idea to go about adding that
+
+The author of proton-cachyos doesn't really recommend actually using that version, so it's probably not a super big deal to get it packaged immediately.
