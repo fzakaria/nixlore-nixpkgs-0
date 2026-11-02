@@ -1,53 +1,41 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] imgui: 1.91.4 -> 1.93.0, imtui: patch, dartsim: 6.15.0 -> 6.20.3
-Date: Mon, 02 Nov 2026 08:44:01 +0000
-Message-ID: <582140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] imgui: 1.91.4 -> 1.93.0
+Date: Mon, 02 Nov 2026 08:44:02 +0000
+Message-ID: <582140.patch.2aa1a9fae870@nixpkgs.nixlore.dev>
+In-Reply-To: <582140@nixpkgs.nixlore.dev>
+References: <582140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582140/commits/2aa1a9fae87066b5b81e72e9886c3022426324f7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This follow and replace #505089 + #581945
-
-fix https://hydra.nixos.org/build/349026251
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/ocornut/imgui/compare/v1.91.4...v1.93.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582140
-base-commit: 7d56171889222e7848a0c5ad4d467a8de8a1be73
+ pkgs/by-name/im/imgui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/imgui/package.nix b/pkgs/by-name/im/imgui/package.nix
+index 7af8ec3963a7..c8aa5d670535 100644
+--- a/pkgs/by-name/im/imgui/package.nix
++++ b/pkgs/by-name/im/imgui/package.nix
+@@ -72,7 +72,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imgui";
+-  version = "1.91.4";
++  version = "1.93.0";
+   outputs = [
+     # Note: no "dev" because vcpkg installs include/ and imgui-config.cmake
+     # into different prefixes but expects the merged layout at import time
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ocornut";
+     repo = "imgui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6j4keBOAzbBDsV0+R4zTNlsltxz2dJDGI43UIrHXDNM=";
++    hash = "sha256-SSrZe05l78C2nea80JmK6Xc8VPYdnRkrOVXG1sYo2VE=";
+   };
+ 
+   cmakeRules = "${vcpkgSource}/ports/imgui";
