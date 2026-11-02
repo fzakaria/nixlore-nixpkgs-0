@@ -1,21 +1,53 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixosTests.chromium: migrate to runTest, simplify, nspawn
-Date: Mon, 02 Nov 2026 17:25:28 +0000
-Message-ID: <580634.c6583682444@nixpkgs.nixlore.dev>
-In-Reply-To: <580634@nixpkgs.nixlore.dev>
-References: <580634@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:32:04 +0000
+Message-ID: <580634.rc4446223216@nixpkgs.nixlore.dev>
+In-Reply-To: <580634.rc4445042896@nixpkgs.nixlore.dev>
+References: <580634@nixpkgs.nixlore.dev> <580634.rc4445042896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580634#issuecomment-6583682444
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580634#discussion_r4446223216
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The README.md for the test is outdated now in its instructions.
-> 
-> Yeah, I am aware. Most of the information in it is heavily outdated. I've been toying with the idea to just delete it entirely for a while now.
-> 
-> Will push a commit to finally get rid of it. If you disagree with that, let me know.
+> diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+> @@ -1,289 +1,82 @@
+> [...]
+> -            ]
+> -            if not all(
+> -                re.search(filter, clipboard) for filter in filters
+> -            ):
+> -                assert False, "Version info not correct."
+> +      # chromium refuses to run as root user
+> +      test-support.displayManager.auto.user = "alice";
+> +      environment.variables."XAUTHORITY" = "${config.users.users.alice.home}/.Xauthority";
 
-No disagree.
+Both nspawn and qemu need this to work.
+I did try to use the following alternative, which appears more common in `nixos/tests/`, but that only works with qemu not nspawn:
+
+```diff
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index b1df6c36f008..be21e0de45a6 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -36,7 +36,6 @@
+ 
+       # chromium refuses to run as root user
+       test-support.displayManager.auto.user = "alice";
+-      environment.variables."XAUTHORITY" = "${config.users.users.alice.home}/.Xauthority";
+ 
+       environment.systemPackages = [
+         chromiumPackage
+@@ -46,6 +45,8 @@
+ 
+   testScript = ''
+     machine.wait_for_x()
++    machine.wait_for_file("/home/alice/.Xauthority")
++    machine.succeed("xauth merge ~alice/.Xauthority")
+ 
+     with subtest("file:///"):
+         machine.execute("runuser alice chromium file:/// >&2 &")
+
+```
