@@ -1,107 +1,135 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mindsdb-evaluator: drop
-Date: Mon, 02 Nov 2026 23:06:01 +0000
-Message-ID: <582452.patch.50c7cc8e09aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dataprep-ml: drop
+Date: Mon, 02 Nov 2026 23:06:02 +0000
+Message-ID: <582452.patch.92f19ed1b249@nixpkgs.nixlore.dev>
 In-Reply-To: <582452@nixpkgs.nixlore.dev>
 References: <582452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582452/commits/50c7cc8e09aa02632785e1cfd38eb6c29948a09a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582452/commits/92f19ed1b249b1a98af6393a26100cfd1f03d803
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mindsdb-evaluator/default.nix             | 55 -------------------
+ .../python-modules/dataprep-ml/default.nix    | 83 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 57 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mindsdb-evaluator/default.nix
+ 3 files changed, 1 insertion(+), 85 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/dataprep-ml/default.nix
 
-diff --git a/pkgs/development/python-modules/mindsdb-evaluator/default.nix b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
 deleted file mode 100644
-index b31f3bd509be..000000000000
---- a/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+index 1fef0c21b590..000000000000
+--- a/pkgs/development/python-modules/dataprep-ml/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,83 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  poetry-core,
--  dataprep-ml,
+-  colorlog,
+-  dataclasses-json,
+-  fetchPypi,
+-  nltk-data,
 -  numpy,
 -  pandas,
--  scikit-learn,
+-  poetry-core,
+-  pydantic,
+-  pydateinfer,
+-  python-dateutil,
+-  scipy,
+-  symlinkJoin,
 -  type-infer,
--  pytestCheckHook,
 -}:
--
+-let
+-  testNltkData = symlinkJoin {
+-    name = "nltk-test-data";
+-    paths = [
+-      nltk-data.punkt
+-      nltk-data.stopwords
+-    ];
+-  };
+-in
 -buildPythonPackage rec {
--  pname = "mindsdb-evaluator";
--  version = "0.0.21";
+-  pname = "dataprep-ml";
+-  version = "25.2.3.0";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "mindsdb";
--    repo = "mindsdb_evaluator";
--    tag = "v${version}";
--    hash = "sha256-eUdGtHLbI6T7HsUqkVkTp040pbq7qVzgaldQxPAzjTc=";
+-  # using PyPI as github repo does not contain tags or release branches
+-  src = fetchPypi {
+-    pname = "dataprep_ml";
+-    inherit version;
+-    hash = "sha256-pULqrPTxGtBLRsKCpSsP3a/QA0O5eXOP6BSI5TbCQWY=";
 -  };
 -
--  build-system = [ poetry-core ];
--
 -  pythonRelaxDeps = [
--    "dataprep-ml"
+-    "pydantic"
 -    "numpy"
--    "scikit-learn"
 -  ];
 -
--  dependencies = [
--    dataprep-ml
+-  nativeBuildInputs = [
+-    poetry-core
+-  ];
+-
+-  propagatedBuildInputs = [
+-    colorlog
+-    dataclasses-json
 -    numpy
 -    pandas
--    scikit-learn
+-    pydantic
+-    pydateinfer
+-    python-dateutil
+-    scipy
 -    type-infer
 -  ];
 -
--  pythonImportsCheck = [ "mindsdb_evaluator" ];
+-  # PyPI tarball has no tests
+-  doCheck = false;
 -
--  nativeCheckInputs = [
--    pytestCheckHook
+-  # Package import requires NLTK data to be downloaded
+-  # It is the only way to set NLTK_DATA environment variable,
+-  # so that it is available in pythonImportsCheck
+-  env.NLTK_DATA = testNltkData;
+-  pythonImportsCheck = [
+-    "dataprep_ml"
+-    "dataprep_ml.cleaners"
+-    "dataprep_ml.helpers"
+-    "dataprep_ml.imputers"
+-    "dataprep_ml.insights"
+-    "dataprep_ml.recommenders"
+-    "dataprep_ml.splitters"
 -  ];
 -
 -  meta = {
--    changelog = "https://github.com/mindsdb/mindsdb_evaluator/releases/tag/${src.tag}";
--    description = "Model evaluation for Machine Learning pipelines";
--    homepage = "https://github.com/mindsdb/mindsdb_evaluator";
+-    description = "Data utilities for Machine Learning pipelines";
+-    homepage = "https://github.com/mindsdb/dataprep_ml";
 -    license = lib.licenses.gpl3Only;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c5d876c2178e..3e438c845776 100644
+index 3e438c845776..70d6b8cc3de4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -428,6 +428,7 @@ mapAliases {
-   memory_profiler = throw "'memory_profiler' has been renamed to/replaced by 'memory-profiler'"; # Converted to throw 2025-10-29
-   mesa = throw "python3Packages.mesa has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
-   mesonpep517 = throw "'mesonpep517' has been removed as it was broken and unmaintained."; # added 2025-11-08
-+  mindsdb-evaluator = throw "'mindsdb-evaluator' has been removed as it was unmaintained upstream"; # added 2026-11-02
-   minikerberos-bad = throw "'minikerberos-bad' has been renamed to/replaced by 'kerbad'"; # added 2025-11-06
-   mir_eval = throw "'mir_eval' has been renamed to/replaced by 'mir-eval'"; # Converted to throw 2025-10-29
-   mistune_2_0 = throw "'mistune_2_0' has been renamed to/replaced by 'mistune'"; # Converted to throw 2025-10-29
+@@ -184,6 +184,7 @@ mapAliases {
+   dask-yarn = throw "'dask-yarn' has been removed due to lack of upstream maintenance"; # added 2026-07-06
+   databricks-cli = throw "'databricks-cli' has been removed from the Python package set. Use 'pkgs.databricks-cli' instead."; # Added 2026-09-04
+   dataclasses-serialization = throw "'dataclasses-serialization' has been removed due to lack of upstream maintenance."; # added 2026-07-14
++  dataprep-ml = throw "'dataprep-ml' has been removed due to lack of upstream maintenance."; # added 2026-11-02
+   datashape = throw "'datashape' has been removed as it was unmaintained upstream"; # Added 2026-03-22
+   datatable = throw "'datatable' has been removed due to lack of upstream maintenance"; # added 2026-02-02
+   datauri = warnAlias "'datauri' has been renamed to by 'python-datauri'" python-datauri; # Added 2026-07-28
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f83ed1005eb..496fc2593b25 100644
+index 496fc2593b25..1843bb3c5e4e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10952,8 +10952,6 @@ self: super: with self; {
+@@ -4152,8 +4152,6 @@ self: super: with self; {
  
-   minari = callPackage ../development/python-modules/minari { };
+   datapoint = callPackage ../development/python-modules/datapoint { };
  
--  mindsdb-evaluator = callPackage ../development/python-modules/mindsdb-evaluator { };
+-  dataprep-ml = callPackage ../development/python-modules/dataprep-ml { };
 -
-   minexr = callPackage ../development/python-modules/minexr { };
+   dataproperty = callPackage ../development/python-modules/dataproperty { };
  
-   miniaudio = callPackage ../development/python-modules/miniaudio { };
+   datasalad = callPackage ../development/python-modules/datasalad { };
