@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: add missing phase hooks
-Date: Mon, 02 Nov 2026 10:30:05 +0000
-Message-ID: <581941.rc4441293440@nixpkgs.nixlore.dev>
-In-Reply-To: <581941.rc4441180720@nixpkgs.nixlore.dev>
-References: <581941@nixpkgs.nixlore.dev> <581941.rc4441180720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden-cli: manually prune deps
+Date: Mon, 02 Nov 2026 10:34:47 +0000
+Message-ID: <581914.r5735234916@nixpkgs.nixlore.dev>
+In-Reply-To: <581914@nixpkgs.nixlore.dev>
+References: <581914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581941#discussion_r4441293440
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581914#pullrequestreview-5735234916
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-pecl.nix b/pkgs/build-support/php/build-pecl.nix
-> @@ -59,10 +59,17 @@ stdenv.mkDerivation (
-> [...]
->        ) internalDeps}
->      '';
-> -    checkPhase = "NO_INTERACTON=yes make test";
-> +
-> +    checkPhase = ''
-> +      runHook preCheck
-> +
-> +      NO_INTERACTON=yes make test --show-diff
+Approved.
 
-Thank you, fixed.
+Tested on x86_64-linux. The diff is looking good to me.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
