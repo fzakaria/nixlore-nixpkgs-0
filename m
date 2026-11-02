@@ -1,40 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.distrax: skip failing tests on aarch64
-Date: Mon, 02 Nov 2026 20:00:01 +0000
-Message-ID: <582385.patch.1ea2d6453375@nixpkgs.nixlore.dev>
-In-Reply-To: <582385@nixpkgs.nixlore.dev>
-References: <582385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity: nodejs_22 -> nodejs
+Date: Mon, 02 Nov 2026 20:00:48 +0000
+Message-ID: <582386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582385/commits/1ea2d64533750e5bde98f5118f6d17a8c8ea8bf5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582386
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/distrax/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+As noted in https://github.com/NixOS/nixpkgs/issues/581880, nodejs_22 deprecation is coming. I built and tested the app with the default nodejs implementation and all appears fine.
 
-diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
-index ded2bfc37f17..cd24a3d42695 100644
---- a/pkgs/development/python-modules/distrax/default.nix
-+++ b/pkgs/development/python-modules/distrax/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -68,6 +69,10 @@ buildPythonPackage (finalAttrs: {
-     # Flaky: AssertionError: Not equal to tolerance
-     "StraightThroughTest"
-     "test_composite_methods_are_consistent__with_jit"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+    # AssertionError: Not equal to tolerance (-inf vs. -36.7)
-+    "test_method_with_input_unnormalized_probs"
-   ];
- 
-   disabledTestPaths = [
+Closure both before and after is 1.4G (sheesh) measured with `nix path-info --recursive --size --closure-size --human-readable .#super-productivity`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582386
+base-commit: 1519166382c03adb9f2e3675f23fbe611fc73c78
