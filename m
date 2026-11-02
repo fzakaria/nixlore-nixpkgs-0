@@ -1,15 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: switch back to buildGoModule
-Date: Mon, 02 Nov 2026 20:20:29 +0000
-Message-ID: <582099.c6587531193@nixpkgs.nixlore.dev>
-In-Reply-To: <582099@nixpkgs.nixlore.dev>
-References: <582099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-swagger-ui: 5.32.14 -> 5.34.0
+Date: Mon, 02 Nov 2026 21:21:29 +0000
+Message-ID: <582092.r5743528117@nixpkgs.nixlore.dev>
+In-Reply-To: <582092@nixpkgs.nixlore.dev>
+References: <582092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582099#issuecomment-6587531193
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582092#pullrequestreview-5743528117
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq `golangci-lint` would also be a great candidate for this 😄
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
