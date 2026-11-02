@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jreleaser-cli: 1.26.0 -> 1.27.0
-Date: Mon, 02 Nov 2026 09:56:56 +0000
-Message-ID: <581331.merged.1793613416@nixpkgs.nixlore.dev>
-In-Reply-To: <581331@nixpkgs.nixlore.dev>
-References: <581331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 19.2.1 -> 19.5.2
+Date: Mon, 02 Nov 2026 10:08:02 +0000
+Message-ID: <581307.c6574446569@nixpkgs.nixlore.dev>
+In-Reply-To: <581307@nixpkgs.nixlore.dev>
+References: <581307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581307#issuecomment-6574446569
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5d2c9b002fb6706d4e15e5c5757e91ce0b6a263.
+Test seems flaky.. https://github.com/NixOS/nixpkgs/pull/582160#issuecomment-6574249524
