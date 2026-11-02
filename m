@@ -1,15 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] herdr-core, herdr-desktop: init
-Date: Mon, 02 Nov 2026 11:39:07 +0000
-Message-ID: <581031.c6576199134@nixpkgs.nixlore.dev>
-In-Reply-To: <581031@nixpkgs.nixlore.dev>
-References: <581031@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 11:41:33 +0000
+Message-ID: <581031.rc4441934812@nixpkgs.nixlore.dev>
+In-Reply-To: <581031.rc4438379068@nixpkgs.nixlore.dev>
+References: <581031@nixpkgs.nixlore.dev> <581031.rc4438379068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581031#issuecomment-6576199134
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581031#discussion_r4441934812
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamppborah Agree with recutita, I'd keep `zigDeps`. Maybe add a comment above it saying sandboxed Darwin needs `--option sandbox false` for this one, so the `CertificateBundleLoadFailure` doesn't confuse anyone.
+> diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    git
+> +    python3
+> +  ];
+> +
+> +  # Upstream CI also skips the timing-bound tests on macOS.
+> +  doCheck = !stdenv.hostPlatform.isDarwin;
+
+checking…
