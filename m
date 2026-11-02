@@ -1,51 +1,52 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] terraform-providers.denoland_deno: remove
-Date: Mon, 02 Nov 2026 04:09:35 +0000
-Message-ID: <582083.patch.457e4506b06f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] terraform-providers.cloudfoundry-community_cloudfoundry: remove
+Date: Mon, 02 Nov 2026 04:09:36 +0000
+Message-ID: <582083.patch.eb02a02f93d7@nixpkgs.nixlore.dev>
 In-Reply-To: <582083@nixpkgs.nixlore.dev>
 References: <582083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582083/commits/457e4506b06f99c7551273f8dba7997f647ea526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582083/commits/eb02a02f93d715677758d8ebb313e9ce3b133767
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/default.nix   | 1 +
- .../cluster/terraform-providers/providers.json           | 9 ---------
- 2 files changed, 1 insertion(+), 9 deletions(-)
+ .../networking/cluster/terraform-providers/default.nix |  1 +
+ .../cluster/terraform-providers/providers.json         | 10 ----------
+ 2 files changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 501c4039178a..c537015ffae7 100644
+index c537015ffae7..10d4bae48d38 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -142,6 +142,7 @@ let
-       sapcc_ccloud = removed "sapcc_ccloud" "2025/11. Try sap-cloud-infrastructure_sci instead.";
+@@ -143,6 +143,7 @@ let
        argocd = removed "argocd" "2025/12. Try argoproj-labs_argocd instead.";
        oboukili_argocd = removed "oboukili_argocd" "2025/12. Try argoproj-labs_argocd instead.";
-+      denoland_deno = removed "denoland_deno" "2026/11";
+       denoland_deno = removed "denoland_deno" "2026/11";
++      cloudfoundry-community_cloudfoundry = archived "cloudfoundry-community_cloudfoundry" "2026/07";
      };
  
    # excluding aliases, used by terraform-full
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 92f21d917b9a..27bbf75cd391 100644
+index 27bbf75cd391..f7b51fe21f0a 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -327,15 +327,6 @@
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-kPx/SicGbmkAu7L11WgWK3PO8M2AkUP4sdUCHOwdKbY="
+@@ -244,16 +244,6 @@
+     "spdx": "Apache-2.0",
+     "vendorHash": "sha256-rq1I1uJRuS3WqzwODwRCs75VsXJ+r/20EugcMKF5MD0="
    },
--  "denoland_deno": {
--    "hash": "sha256-7IvJrhXMeAmf8e21QBdYNSJyVMEzLpat4Tm4zHWglW8=",
--    "homepage": "https://registry.terraform.io/providers/denoland/deno",
--    "owner": "denoland",
--    "repo": "terraform-provider-deno",
--    "rev": "v0.1.0",
+-  "cloudfoundry-community_cloudfoundry": {
+-    "hash": "sha256-1nYncJLVU/f9WD6Quh9IieIXgixPzbPk4zbtI1zmf9g=",
+-    "homepage": "https://registry.terraform.io/providers/cloudfoundry-community/cloudfoundry",
+-    "owner": "cloudfoundry-community",
+-    "proxyVendor": true,
+-    "repo": "terraform-provider-cloudfoundry",
+-    "rev": "v0.52.0",
 -    "spdx": "MPL-2.0",
--    "vendorHash": "sha256-mJXQVfCmW7ssFCrrRSiNb5Vg2QnS9NoBCgZlDDPMoEU="
+-    "vendorHash": "sha256-6MKWpiDq4yI3mfIJyzEsWLa7gi0+DScI5jKcOcM6Qs0="
 -  },
-   "determinatesystems_hydra": {
-     "hash": "sha256-A9BemEPLhvYzhksvYRfmhQXY3EEdTxQcmjE9+2+BKqg=",
-     "homepage": "https://registry.terraform.io/providers/DeterminateSystems/hydra",
+   "cloudposse_utils": {
+     "hash": "sha256-xn06DgYwd8diLJ6rydU+ULkJiLoDeaOfzk4QxvpxvWc=",
+     "homepage": "https://registry.terraform.io/providers/cloudposse/utils",
