@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/apache-httpd: escape hostName in logging directives
-Date: Mon, 02 Nov 2026 14:29:54 +0000
-Message-ID: <582252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/apache-httpd: escape hostName in logging directives
+Date: Mon, 02 Nov 2026 14:29:55 +0000
+Message-ID: <582252.patch.4620dcac1ced@nixpkgs.nixlore.dev>
+In-Reply-To: <582252@nixpkgs.nixlore.dev>
+References: <582252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582252/commits/4620dcac1cedb85f34ec2cfdd7a288a16198dd4f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574473.
+hostName can optionally start with https://, which would result in
+invalid logging file paths.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Sanitize slashes from the file path.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a634012cc2d0dd54d8432b8d0d9b352cdec6ccfa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582252
-base-commit: 6954827112757ce9b87dbb0aa0d311a36a11b281
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index a2474fcfa6f2..10f8eb9aebfa 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -247,6 +247,8 @@ let
+       </VirtualHost>
+     '';
+ 
++  escapeFileName = replaceString "/" "-";
++
+   mkVHostCommonConf =
+     hostOpts:
+     let
+@@ -280,8 +282,8 @@ let
+     in
+     ''
+       ${optionalString cfg.logPerVirtualHost ''
+-        ErrorLog ${cfg.logDir}/error-${hostOpts.hostName}.log
+-        CustomLog ${cfg.logDir}/access-${hostOpts.hostName}.log ${hostOpts.logFormat}
++        ErrorLog ${cfg.logDir}/error-${escapeFileName hostOpts.hostName}.log
++        CustomLog ${cfg.logDir}/access-${escapeFileName hostOpts.hostName}.log ${hostOpts.logFormat}
+       ''}
+ 
+       ${optionalString (hostOpts.robotsEntries != "") ''
