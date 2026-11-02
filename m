@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-26.05] cargo-binstall: 1.19.1 -> 1.26.2
-Date: Mon, 02 Nov 2026 13:05:04 +0000
-Message-ID: <581907.c6577859218@nixpkgs.nixlore.dev>
-In-Reply-To: <581907@nixpkgs.nixlore.dev>
-References: <581907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.9 -> 12.0.11
+Date: Mon, 02 Nov 2026 14:03:59 +0000
+Message-ID: <581887.c6579121619@nixpkgs.nixlore.dev>
+In-Reply-To: <581887@nixpkgs.nixlore.dev>
+References: <581887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581907#issuecomment-6577859218
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581887#issuecomment-6579121619
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will need a backport of #578990
+@NixOS/nixpkgs-merge-bot merge
