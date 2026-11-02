@@ -1,88 +1,31 @@
 From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] btrfs-assistant: 2.3.2 -> 3.0.0
-Date: Mon, 02 Nov 2026 22:58:43 +0000
-Message-ID: <582450.patch.2f665899386d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc/release-notes: mention btrfs-assistant 3.0.0 breaking changes
+Date: Mon, 02 Nov 2026 22:58:44 +0000
+Message-ID: <582450.patch.8d3ab8d9c766@nixpkgs.nixlore.dev>
 In-Reply-To: <582450@nixpkgs.nixlore.dev>
 References: <582450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582450/commits/2f665899386d5aeebbcac684e8651a85eb2a4ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582450/commits/8d3ab8d9c766c59ae299b3b5113eee0bb35d60c8
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bt/btrfs-assistant/package.nix | 28 ++++++++++++---------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ doc/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/bt/btrfs-assistant/package.nix b/pkgs/by-name/bt/btrfs-assistant/package.nix
-index 82306e4dff3a..137f2d6adcfc 100644
---- a/pkgs/by-name/bt/btrfs-assistant/package.nix
-+++ b/pkgs/by-name/bt/btrfs-assistant/package.nix
-@@ -5,6 +5,7 @@
-   btrfs-progs,
-   cmake,
-   coreutils,
-+  diffutils,
-   git,
-   pkg-config,
-   qt6,
-@@ -16,13 +17,13 @@
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 0a393f639f3b..775cf5678883 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -29,6 +29,8 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "btrfs-assistant";
--  version = "2.3.2";
-+  version = "3.0.0";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   src = fetchFromGitLab {
-     owner = "btrfs-assistant";
-     repo = "btrfs-assistant";
-     rev = finalAttrs.version;
--    hash = "sha256-dug56EbUp2Bn84MFSDN3+EWPm+e9CZm//BFNqLA65xE=";
-+    hash = "sha256-FYSpsDLXmf2NBR97+M59ECmE3ClTlQCWm+mmxY8r/mw=";
-   };
++- `btrfs-assistant` is updated to 3.0.0. The GUI runs without root and talks to a root helper that the system bus starts on demand. Without the helper registered with D-Bus, systemd and polkit, the GUI fails with "The name is not activatable". On NixOS, set `programs.btrfs-assistant.enable = true;` to register the helper. `btrfs-assistant-bin` and `btrfs-assistant-launcher` are removed, and `btrfs-assistant` is now the program itself.
++
+ - `pmd` has been updated from 6 to 7. Its command-line interface now uses subcommands: use `pmd check`, `pmd cpd`, `pmd cpd-gui`, `pmd designer`, and `pmd ast-dump` in place of the former standalone commands. The `bgastviewer` and `designerold` tools have been removed. See the [PMD 7 migration guide](https://docs.pmd-code.org/latest/pmd_userdocs_migrating_to_pmd7.html) for other breaking changes.
  
-   nativeBuildInputs = [
-@@ -44,20 +45,23 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals enableSnapper [ snapper ];
- 
-   postPatch = ''
--    substituteInPlace src/org.btrfs-assistant.pkexec.policy \
--      --replace-fail '/usr/bin' "$out/bin"
--
-     substituteInPlace src/main.cpp \
-       --replace-fail '/usr/share/btrfs-assistant/translations' "$out/share/btrfs-assistant/translations"
- 
--    substituteInPlace src/btrfs-assistant \
--      --replace-fail 'btrfs-assistant-bin' "$out/bin/btrfs-assistant-bin"
--
--    substituteInPlace src/btrfs-assistant-launcher \
--      --replace-fail 'btrfs-assistant' "$out/bin/btrfs-assistant"
-+    substituteInPlace src/helper/main.cpp \
-+      --replace-fail '/usr/bin:/usr/sbin:/bin:/sbin' "${
-+        lib.makeBinPath (
-+          [
-+            btrfs-progs
-+            util-linux
-+            diffutils
-+          ]
-+          ++ lib.optionals enableSnapper [ snapper ]
-+        )
-+      }"
-   ''
-   + lib.optionalString enableSnapper ''
--    substituteInPlace src/main.cpp \
-+    substituteInPlace src/core/CoreService.cpp \
-       --replace-fail '/usr/bin/snapper' "${lib.getExe snapper}"
- 
-     substituteInPlace src/btrfs-assistant.conf \
-@@ -71,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://gitlab.com/btrfs-assistant/btrfs-assistant";
-     changelog = "https://gitlab.com/btrfs-assistant/btrfs-assistant/-/blob/${finalAttrs.version}/changelog";
-     license = lib.licenses.gpl3Only;
--    mainProgram = "btrfs-assistant-bin";
-+    mainProgram = "btrfs-assistant";
-     maintainers = with lib.maintainers; [ khaneliman ];
-     platforms = lib.platforms.linux;
-   };
+ - `roadrunner` has been updated from 2025.1.15 to 3.0.0, which contains several breaking changes:
