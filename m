@@ -1,37 +1,32 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/55] davinci-resolve: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:25 +0000
-Message-ID: <582104.patch.e8d5836ff86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/55] dart-source: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:20:26 +0000
+Message-ID: <582104.patch.c72ceace9406@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/e8d5836ff86debac8bd1d0dade1da15f40d575c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/c72ceace9406f1673efb9e23c8f0df1ca9b2a468
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/davinci-resolve/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/dart/source/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index c331aad41da5..2349f021d79d 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -85,13 +85,11 @@ let
-             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
+index 60befe01d2e6..1641fafbfcf7 100644
+--- a/pkgs/development/compilers/dart/source/default.nix
++++ b/pkgs/development/compilers/dart/source/default.nix
+@@ -64,9 +64,7 @@ let
+     ];
  
-             nativeBuildInputs = [
-+              cacert
-               curl
-               jq
-             ];
- 
--            # ENV VARS
--            SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
--
-             # Get linux.downloadId from HTTP response on https://www.blackmagicdesign.com/products/davinciresolve
-             REFERID = "263d62f31cbb49e0868005059abcb0c9";
-             DOWNLOADSURL = "https://www.blackmagicdesign.com/api/support/us/downloads.json";
+     env = {
+-      NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+       GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+       DEPOT_TOOLS_UPDATE = "0";
+       DEPOT_TOOLS_COLLECT_METRICS = "0";
+       PYTHONDONTWRITEBYTECODE = "1";
