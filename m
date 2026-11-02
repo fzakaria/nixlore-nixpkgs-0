@@ -1,15 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.fpdf2 2.8.9
-Date: Sun, 01 Nov 2026 13:50:40 +0000
-Message-ID: <580380.closed.1793541040@nixpkgs.nixlore.dev>
-In-Reply-To: <580380@nixpkgs.nixlore.dev>
-References: <580380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-displays: 0.4.4 -> 0.5.0
+Date: Mon, 02 Nov 2026 19:12:35 +0000
+Message-ID: <580386.c6586072918@nixpkgs.nixlore.dev>
+In-Reply-To: <580386@nixpkgs.nixlore.dev>
+References: <580386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580380
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580386#issuecomment-6586072918
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Good and tested for Hyprland, I personally cannot check Niri nor the newly added MangoWC implementation. Will merge this, if any issues arrive a revert is a possibility.
