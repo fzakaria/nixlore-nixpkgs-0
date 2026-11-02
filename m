@@ -1,40 +1,47 @@
-From: "rntpts" <git@rntpts.de>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripasso-cursive: enable structuredAttrs
-Date: Mon, 02 Nov 2026 23:35:06 +0000
-Message-ID: <582466.patch.1644a9b8fc93@nixpkgs.nixlore.dev>
-In-Reply-To: <582466@nixpkgs.nixlore.dev>
-References: <582466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sasl-xoauth2: init at 0.28
+Date: Mon, 02 Nov 2026 23:35:26 +0000
+Message-ID: <582467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582466/commits/1644a9b8fc93c48685bb90db50852e53aafbc47a
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582467
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ripasso-cursive/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ri/ripasso-cursive/package.nix b/pkgs/by-name/ri/ripasso-cursive/package.nix
-index fb5e4b50300b..6a6f84a6935d 100644
---- a/pkgs/by-name/ri/ripasso-cursive/package.nix
-+++ b/pkgs/by-name/ri/ripasso-cursive/package.nix
-@@ -24,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   version = "0.7.0";
-   pname = "ripasso-cursive";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "cortex";
-     repo = "ripasso";
-@@ -37,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./fix-tests.patch
-   ];
- 
--  cargoBuildFlags = [ "-p ripasso-cursive" ];
-+  cargoBuildFlags = [ "--package=ripasso-cursive" ];
- 
-   nativeBuildInputs = [
-     gpgme
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582467
+base-commit: 2608217dd408c8ab37cfb44103dd76c5a94b7ddf
