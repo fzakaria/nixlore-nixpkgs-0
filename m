@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.13.2 -> 1.13.4
-Date: Mon, 02 Nov 2026 12:32:41 +0000
-Message-ID: <581816.c6577243741@nixpkgs.nixlore.dev>
-In-Reply-To: <581816@nixpkgs.nixlore.dev>
-References: <581816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcoin-research: 5.5.1.0 -> 5.5.2.0
+Date: Mon, 02 Nov 2026 15:48:38 +0000
+Message-ID: <581784.c6581490119@nixpkgs.nixlore.dev>
+In-Reply-To: <581784@nixpkgs.nixlore.dev>
+References: <581784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581816#issuecomment-6577243741
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581784#issuecomment-6581490119
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mykiwi: This is a security release, do you mind providing the update for the release branch as well (26.05) ?
+@NixOS/nixpkgs-merge-bot merge
