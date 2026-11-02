@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: remove gtk2 dependency
-Date: Mon, 02 Nov 2026 19:58:12 +0000
-Message-ID: <582158.merged.1793649492@nixpkgs.nixlore.dev>
-In-Reply-To: <582158@nixpkgs.nixlore.dev>
-References: <582158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: 1.0.62 -> 1.0.70
+Date: Mon, 02 Nov 2026 20:35:22 +0000
+Message-ID: <582146.r5742957006@nixpkgs.nixlore.dev>
+In-Reply-To: <582146@nixpkgs.nixlore.dev>
+References: <582146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582158
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582146#pullrequestreview-5742957006
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acff9c0c0a49af8bfe389e761072e380532039c6.
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>
