@@ -1,43 +1,53 @@
-From: "rntpts" <git@rntpts.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minidsp: enable structuredAttrs
-Date: Mon, 02 Nov 2026 23:06:26 +0000
-Message-ID: <582454.patch.4d1f1868a5c1@nixpkgs.nixlore.dev>
-In-Reply-To: <582454@nixpkgs.nixlore.dev>
-References: <582454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] air-formatter: 0.12.0 -> 0.13.0
+Date: Mon, 02 Nov 2026 23:07:22 +0000
+Message-ID: <582455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582454/commits/4d1f1868a5c17eec269253392e5da58a296a7fa4
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minidsp/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mi/minidsp/package.nix b/pkgs/by-name/mi/minidsp/package.nix
-index ec4dd78ef847..e32ca7b17026 100644
---- a/pkgs/by-name/mi/minidsp/package.nix
-+++ b/pkgs/by-name/mi/minidsp/package.nix
-@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "minidsp";
-   version = "0.1.12";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "mrene";
-     repo = "minidsp-rs";
-@@ -19,7 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-JIm0XcgqXGPXlkQ1rhG5D38bQkQT9K44F71ZaCT2g8o=";
- 
--  cargoBuildFlags = [ "-p minidsp -p minidsp-daemon" ];
-+  cargoBuildFlags = [
-+    "--package=minidsp"
-+    "--package=minidsp-daemon"
-+  ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libusb1 ];
- 
+Diff: https://github.com/posit-dev/air/compare/0.12.0...0.13.0
+Changelog: https://github.com/posit-dev/air/blob/0.13.0/CHANGELOG.md
+
+cc @Kupac
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582455
+base-commit: bc8e9ffe4761ebbf49687016413b92dce94b732f
