@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/btrfs-assistant: init module
-Date: Mon, 02 Nov 2026 22:59:29 +0000
-Message-ID: <582450.r5744639526@nixpkgs.nixlore.dev>
-In-Reply-To: <582450@nixpkgs.nixlore.dev>
-References: <582450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.10.4 -> 0.10.5
+Date: Mon, 02 Nov 2026 23:01:22 +0000
+Message-ID: <582445.c6590672611@nixpkgs.nixlore.dev>
+In-Reply-To: <582445@nixpkgs.nixlore.dev>
+References: <582445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582450#pullrequestreview-5744639526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582445#issuecomment-6590672611
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 582445`
+Commit: `37285399d2780533e4d16a5f4bc7bc246c214fd6`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sandhole
