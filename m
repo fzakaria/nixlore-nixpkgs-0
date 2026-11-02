@@ -1,26 +1,99 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Sun, 01 Nov 2026 22:20:15 +0000
-Message-ID: <547171.c6564734274@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mihomo-tui: init at 0.6.0
+Date: Mon, 02 Nov 2026 07:01:12 +0000
+Message-ID: <547113.c6571151064@nixpkgs.nixlore.dev>
+In-Reply-To: <547113@nixpkgs.nixlore.dev>
+References: <547113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-6564734274
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547113#issuecomment-6571151064
+X-GitHub-Login: yueyinqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is true that changing something in a "shared" secret's declaration can lead to the configurations of other machines potentially changing as well.
+Hello! It seems that some tests can't getting passed in the sandbox (were they introduced in the new version?):
 
-This is exactly the problem. You have to evaluate all machines, which can take several minutes. Depending how many machines you have, cost scaling linearly if you have more nixos configurations in lets say a flake.
+```
+test widgets::shortcut::tests::shortcut_macro_testcases ... ok
+test widgets::shortcut::tests::shortcuts_full_width_adds_pad_width_per_shortcut ... ok
+test config::runtime::tests::save_writes_runtime_file ... ok
 
-I'd like to see examples how setups with more than one machine work.
-Use cases that involve at least two machines are very common; Cross machine dependency edges are everywhere in the real world. In clan we also postponed it, then somebody proposed a `shared: true` workaround. Up to these days we where not able to resolve this. It costs users time, compute and causes weird bugs. Once this PR lands in nixpkgs refactoring will be much harder than in clan. That's why I advocate to run at least some small experiments to get some architecture right that scales beyond one machine, and can express dependency edges more freely without the mentioned linear performance penalty.
+failures:
 
->  Is the issue that there's no way to do it incrementally?
+---- api::stream::reconnecting_stream_tests::create_stream_reconnects_after_abrupt_disconnect stdout ----
+2026-11-02T06:49:54.740169Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
 
-The issue is performance, but also incremental deployments. If you have many machines you cannot expect all of them to evaluate or update at the same time.
+thread 'api::stream::reconnecting_stream_tests::create_stream_reconnects_after_abrupt_disconnect' (7539) panicked at src/api/test_support.rs:10:23:
+called `Result::unwrap()` on an `Err` value: Fail to build client
 
-I'd also like to use `vars` without NixOS. For devShells, containers, and so on. I think tight coupling to this beeing a NixOS module is a mistake.
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+
+---- api::stream::reconnecting_stream_tests::create_stream_retries_after_stalled_handshake stdout ----
+2026-11-02T06:49:54.740174Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
+
+thread 'api::stream::reconnecting_stream_tests::create_stream_retries_after_stalled_handshake' (7541) panicked at src/api/test_support.rs:10:23:
+called `Result::unwrap()` on an `Err` value: Fail to build client
+
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+
+---- app::tests::disabled_runtime_config_does_not_create_or_modify_sidecar stdout ----
+2026-11-02T06:49:54.740173Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
+
+thread 'app::tests::disabled_runtime_config_does_not_create_or_modify_sidecar' (7545) panicked at src/app.rs:317:37:
+called `Result::unwrap()` on an `Err` value: Fail to build client
+
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+
+---- api::tests::unix_socket::rest_request_uses_unix_socket_without_secret stdout ----
+2026-11-02T06:49:54.740123Z DEBUG mihomo_tui::api: mihomo-secret is ignored for IPC API transport
+2026-11-02T06:49:54.740169Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
+
+thread 'api::tests::unix_socket::rest_request_uses_unix_socket_without_secret' (7544) panicked at src/api/test_support.rs:10:23:
+called `Result::unwrap()` on an `Err` value: Fail to build client
+
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- api::stream::reconnecting_stream_tests::create_stream_uses_unix_socket stdout ----
+2026-11-02T06:49:54.740123Z DEBUG mihomo_tui::api: mihomo-secret is ignored for IPC API transport
+2026-11-02T06:49:54.740172Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
+
+thread 'api::stream::reconnecting_stream_tests::create_stream_uses_unix_socket' (7542) panicked at src/api/test_support.rs:10:23:
+called `Result::unwrap()` on an `Err` value: Fail to build client
+
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+
+---- api::stream::reconnecting_stream_tests::create_stream_reconnects_after_close stdout ----
+2026-11-02T06:49:54.740655Z  WARN rustls_platform_verifier::verification::others: Error loading CA root certificate: failed to read PEM from file: No such file or directory (os error 2) at '/no-cert-file.crt'
+
+thread 'api::stream::reconnecting_stream_tests::create_stream_reconnects_after_close' (7540) panicked at src/api/test_support.rs:10:23:
+called `Result::unwrap()` on an `Err` value: Fail to build client
+
+Caused by:
+    0: builder error
+    1: unexpected error: No CA certificates were loaded from the system
+
+
+failures:
+    api::stream::reconnecting_stream_tests::create_stream_reconnects_after_abrupt_disconnect
+    api::stream::reconnecting_stream_tests::create_stream_reconnects_after_close
+    api::stream::reconnecting_stream_tests::create_stream_retries_after_stalled_handshake
+    api::stream::reconnecting_stream_tests::create_stream_uses_unix_socket
+    api::tests::unix_socket::rest_request_uses_unix_socket_without_secret
+    app::tests::disabled_runtime_config_does_not_create_or_modify_sidecar
+
+test result: FAILED. 177 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin mihomo-tui`
+```
