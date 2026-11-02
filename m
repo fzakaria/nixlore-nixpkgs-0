@@ -1,13 +1,13 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: clarify to check AI policy's compliance checkmarks
-Date: Mon, 02 Nov 2026 05:35:10 +0000
-Message-ID: <582093.rc4439224070@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 05:37:08 +0000
+Message-ID: <582093.rc4439232967@nixpkgs.nixlore.dev>
 In-Reply-To: <582093.rc4439201981@nixpkgs.nixlore.dev>
 References: <582093@nixpkgs.nixlore.dev> <582093.rc4439201981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582093#discussion_r4439224070
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582093#discussion_r4439232967
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +Checkboxes, such as those in pull requests or new issue templates that ask whether this policy has been followed, must be checked.
 > +Non-use of LLM-based AI tools is in compliance.
 
-Ouh welp, didn't want to add more confusion.
-
-It's in compliance *with this policy*, I added that part.
+So if we don’t use llm tools we don’t need to check the box
