@@ -1,15 +1,20 @@
-From: "programmerHaaks" <programmerHaaks@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2026-08-16 -> 2026-11-02
-Date: Mon, 02 Nov 2026 20:10:36 +0000
-Message-ID: <580084.c6587324087@nixpkgs.nixlore.dev>
-In-Reply-To: <580084@nixpkgs.nixlore.dev>
-References: <580084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-cli: 0.18.5.1 -> 0.18.5.4 & monero-gui: 0.18.5.2 -> 0.18.5.4
+Date: Mon, 02 Nov 2026 21:21:47 +0000
+Message-ID: <580089.r5743531470@nixpkgs.nixlore.dev>
+In-Reply-To: <580089@nixpkgs.nixlore.dev>
+References: <580089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580084#issuecomment-6587324087
-X-GitHub-Login: programmerHaaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580089#pullrequestreview-5743531470
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to today's version
+Approved.
+
+Built, tested connecting to a remote node and syncing.
+Looks good, thank you.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
