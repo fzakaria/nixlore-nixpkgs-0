@@ -1,27 +1,26 @@
 From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn: fails to use systemd-ask-password
-Date: Mon, 02 Nov 2026 15:53:51 +0000
-Message-ID: <582202.c6581609664@nixpkgs.nixlore.dev>
-In-Reply-To: <582202@nixpkgs.nixlore.dev>
-References: <582202@nixpkgs.nixlore.dev>
+Subject: Re: go: built binaries are not PIEs
+Date: Mon, 02 Nov 2026 16:33:05 +0000
+Message-ID: <582185.c6582496051@nixpkgs.nixlore.dev>
+In-Reply-To: <582185@nixpkgs.nixlore.dev>
+References: <582185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582202#issuecomment-6581609664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582185#issuecomment-6582496051
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix eval --raw .#systemd.outPath
-/nix/store/avshcbcrykiffn4vlhmz848ab69wbp9n-systemd-262                                                                                                                                                      
+Tested the approach from the blog post on `xray` (buildGoModule, 26.3.27, Go 1.26.10, x86_64-linux).
 
-ls -l "$(nix eval --raw .#systemd.outPath)/bin/systemd-ask-password"
-.r-xr-xr-x 34k root  1 Jan  1970  /nix/store/avshcbcrykiffn4vlhmz848ab69wbp9n-systemd-262/bin/systemd-ask-password
+Result: `static-pie linked`, no INTERP header, ELF type DYN, GNU_RELRO present, binary starts fine.
 
-nix eval --raw .#systemdLibs.outPath
-/nix/store/cgzr5afjdbx30j7g44z2h92i8h3828k2-systemd-minimal-libs-262
+Config used:
+- glibc.static in buildInputs
+- `export GOFLAGS="$GOFLAGS -buildmode=pie"` in preBuild
+- ldflags += [ "-linkmode=external" "-extldflags=-static-pie" ]
 
-ls -l "$(nix eval --raw .#systemdLibs.outPath)/bin/systemd-ask-password"
-"/nix/store/cgzr5afjdbx30j7g44z2h92i8h3828k2-systemd-minimal-libs-262/bin/systemd-ask-password": No such file or directory (os error 2)
-```
+-race: `-buildmode=pie` together with `-race` fails on linux/amd64 with "-buildmode=pie not supported when -race is enabled on linux/amd64" (error from `go build` itself, Go 1.26.10). So any PIE-by-default solution must skip PIE when -race is set, which likely explains the breakage that led to the revert in #461615.
+
+Not tested: CGO_ENABLED=0 packages, other architectures.
