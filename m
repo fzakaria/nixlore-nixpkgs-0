@@ -1,43 +1,41 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/55] aube: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:19:41 +0000
-Message-ID: <582104.patch.df3cc249f836@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/55] datadog-pup: use cacert setup hook
+Date: Mon, 02 Nov 2026 06:19:42 +0000
+Message-ID: <582104.patch.d6f31049ea1c@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/df3cc249f8365a844b5967c680e5ee19f6d06ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/d6f31049ea1cb67fe8b9451856b3ddeeae156c2d
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/aube/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/da/datadog-pup/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
-index 26379169406e..44fb242de115 100644
---- a/pkgs/by-name/au/aube/package.nix
-+++ b/pkgs/by-name/au/aube/package.nix
-@@ -23,7 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-vYbbnEpVWG6kjnycl1kk3D+lXuzTzOKuilA0ImBHYAI=";
- 
--  nativeBuildInputs = [ cmake ]; # libz-ng-sys
-+  nativeBuildInputs = [
-+    cmake # libz-ng-sys
-+    cacert
-+  ];
+diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
+index 1292342b106a..6e9ba21d544e 100644
+--- a/pkgs/by-name/da/datadog-pup/package.nix
++++ b/pkgs/by-name/da/datadog-pup/package.nix
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    nativeCheckInputs = [
-     gitMinimal
-@@ -45,8 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
++    cacert
+   ];
  
-   __darwinAllowLocalNetworking = true;
+   checkFlags = [
+@@ -51,10 +52,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
--
-   nativeInstallCheckInputs = [ versionCheckHook ];
    doInstallCheck = true;
  
+-  preCheck = ''
+-    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
