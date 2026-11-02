@@ -1,53 +1,33 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING: clarify to check AI policy's compliance checkmarks
-Date: Mon, 02 Nov 2026 05:08:42 +0000
-Message-ID: <582093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING: clarify to check AI policy's compliance checkmarks
+Date: Mon, 02 Nov 2026 05:08:43 +0000
+Message-ID: <582093.patch.e69c2fe49981@nixpkgs.nixlore.dev>
+In-Reply-To: <582093@nixpkgs.nixlore.dev>
+References: <582093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582093/commits/e69c2fe499814f1e58cb40a34a45ad04fcd7ccc3
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clears up misunderstanding about AI policy: whether to check the compliance checkmarks must be done or only when LLM-based AI tools are used, it's the first.
-
-Tried to find the best spot in the AI policy to put this: Fits the accountability section in terms of meaning, but also it's neither transparency (one is not transparent about following a community's policy, but about tooling usage), nor scope, exemptions or enforcement of the policy.
-
-Resolves https://github.com/NixOS/nixpkgs/issues/578223.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Resolves https://github.com/NixOS/nixpkgs/issues/578223
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582093
-base-commit: 548dcefb91f9bc3632c9befc4304f4b080f2ec08
+ CONTRIBUTING.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index bee2e5675ea8..8dcbc59ee1b7 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -917,6 +917,9 @@ This can be achieved by establishing confidence in the correctness of the toolin
+ As the inner workings of LLM‐based AI tools cannot be sufficiently understood at present, only the latter two options are available when those are used; vibe coding without review is not permitted.
+ When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
+ 
++Checkboxes, such as those in pull requests or new issue templates that ask whether this policy has been followed, must be checked.
++Non-use of LLM-based AI tools is in compliance with this policy.
++
+ This policy applies equally to any further discussion of a contribution.
+ Comments and reviews must separately satisfy the same requirements of understanding, review, and disclosure.
+ Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately, without simply forwarding messages back and forth to automated tools.
