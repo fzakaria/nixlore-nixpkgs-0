@@ -1,40 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddx: 1.0.2 -> 1.1.0
-Date: Thu, 10 Dec 2026 04:27:31 +0000
-Message-ID: <600149.patch.c3fd60453a01@nixpkgs.nixlore.dev>
-In-Reply-To: <600149@nixpkgs.nixlore.dev>
-References: <600149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [release-26.05] lemmy-server: 0.19.19 -> 0.19.21
+Date: Mon, 02 Nov 2026 15:41:24 +0000
+Message-ID: <582284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600149/commits/c3fd60453a010bae131563ced14d71be8c0220d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582284
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See
+- https://join-lemmy.org/news/2026-07-27_-_Lemmy_Release_v0.19.20_-_Reduced_Memory_Usage
+- https://join-lemmy.org/news/2026-10-26_-_Lemmy_Release_v0.19.21_-_Security_Fixes
 
-diff --git a/pkgs/by-name/dd/ddx/package.nix b/pkgs/by-name/dd/ddx/package.nix
-index 9d1b4bc76bc4..028a3eb3475f 100644
---- a/pkgs/by-name/dd/ddx/package.nix
-+++ b/pkgs/by-name/dd/ddx/package.nix
-@@ -16,7 +16,7 @@ assert !(lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddx";
--  version = "1.0.2";
-+  version = "1.1.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ddsolvation";
-     repo = "ddX";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JPqeDtHhN7bBHbSZ9UFnoBNm+RvmaWptzXBeDvifFl4=";
-+    hash = "sha256-8l6qpTJa0FHgPk0QNmRhXJbW0AiSCuqOCik5yyshJvg=";
-   };
- 
-   postPatch = ''
+No breaking changes in both.
+
+0.19.20
+> There are no breaking changes with this release.
+
+0.19.21
+> This release again includes numerous security fixes. Some of them are severe so admins should update as soon as possible. There are no database migrations, which means you can easily revert the upgrade if needed.
+
+Backports:
+
+- 87e2e48e4e3d3fc4057446c16a59af901e4c08bd
+- #531541
+- #544064
+- #551137
+- #581124
+
+https://github.com/NixOS/nixpkgs/pull/540388 is not available on stable so the last commit which removes `meta.teams` is needed.
+
+**NOTE:** This pr is not llm-assisted but cherry-picks some commits which are llm-assisted.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582284
+base-commit: dcf9a8c5443d16fd9badceee9a0986745f8b0455
