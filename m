@@ -1,76 +1,51 @@
-From: "Tom Bereknyei" <tomberek@gmail.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/modules: avoid per-step closure and redundant selects in mergeOptionDecls
-Date: Mon, 02 Nov 2026 20:02:00 +0000
-Message-ID: <582387.patch.8463ce558fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/modules: use a single let binding for mergeOptionDecls
+Date: Mon, 02 Nov 2026 20:02:01 +0000
+Message-ID: <582387.patch.a059874a112a@nixpkgs.nixlore.dev>
 In-Reply-To: <582387@nixpkgs.nixlore.dev>
 References: <582387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582387/commits/8463ce558fbdb43602a109695c6b83c7374e8904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582387/commits/a059874a112a0bea45e360193d96c1257a636761
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inline the bothHave closure into 4 direct checks, and bind opt.options
-once instead of reselecting it 8 times per fold step.
-
-Measured on a real NixOS+Plasma eval, output byte-identical:
-nrFunctionCalls -2.35%, Envs -1.98% (-1.58% bytes), cpuTime -3.53%,
-GC totalBytes -0.27%.
-
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-Assisted-by: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- lib/modules.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ lib/modules.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 64a86c55407f..3c4cbf750b86 100644
+index 3c4cbf750b86..95a5ef065eba 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1056,10 +1056,11 @@ let
-       (
-         res: opt:
-         let
-+          optOptions = opt.options;
-           typeSet =
--            if res ? type && opt.options ? type then
-+            if res ? type && optOptions ? type then
-               let
--                mergedType = res.type.typeMerge opt.options.type.functor;
-+                mergedType = res.type.typeMerge optOptions.type.functor;
-               in
-               if mergedType != null then
-                 {
-@@ -1072,22 +1073,26 @@ let
+@@ -1072,7 +1072,12 @@ let
+                   "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
              else
                { };
- 
--          bothHave = k: res ? ${k} && opt.options ? ${k};
+-
++          getSubModules = optOptions.type.getSubModules or null;
++          submodules =
++            if getSubModules != null then
++              map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
++            else
++              res.options;
          in
--        if bothHave "default" || bothHave "example" || bothHave "description" || bothHave "apply" then
-+        if
-+          (res ? default && optOptions ? default)
-+          || (res ? example && optOptions ? example)
-+          || (res ? description && optOptions ? description)
-+          || (res ? apply && optOptions ? apply)
-+        then
-           # Keep in sync with the same error above!
+         if
+           (res ? default && optOptions ? default)
+@@ -1084,14 +1089,6 @@ let
            throw
              "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
          else
-           let
--            getSubModules = opt.options.type.getSubModules or null;
-+            getSubModules = optOptions.type.getSubModules or null;
-             submodules =
-               if getSubModules != null then
-                 map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
-               else
-                 res.options;
-           in
--          opt.options
-+          optOptions
+-          let
+-            getSubModules = optOptions.type.getSubModules or null;
+-            submodules =
+-              if getSubModules != null then
+-                map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
+-              else
+-                res.options;
+-          in
+           optOptions
            // res
            // {
-             declarations = res.declarations ++ [ opt._file ];
