@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awswrangler: 3.17.1 -> 3.18.0
-Date: Mon, 02 Nov 2026 07:23:58 +0000
-Message-ID: <581297.merged.1793604238@nixpkgs.nixlore.dev>
-In-Reply-To: <581297@nixpkgs.nixlore.dev>
-References: <581297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 19.2.1 -> 19.5.2
+Date: Mon, 02 Nov 2026 09:26:24 +0000
+Message-ID: <581307.c6573615004@nixpkgs.nixlore.dev>
+In-Reply-To: <581307@nixpkgs.nixlore.dev>
+References: <581307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581297
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581307#issuecomment-6573615004
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d725d062ea9c5bf8adcce4c83410916a5d189ab.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581307`
+Commit: `bdf1d26c9fae397f018ebbd068f348dc4cae644d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gitlab-runner
