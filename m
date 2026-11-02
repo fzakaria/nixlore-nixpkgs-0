@@ -1,27 +1,23 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ast-metrics: init at 0.43.1
-Date: Mon, 02 Nov 2026 18:55:29 +0000
-Message-ID: <562000.rc4446457696@nixpkgs.nixlore.dev>
-In-Reply-To: <562000.patch.667f9e80059b@nixpkgs.nixlore.dev>
-References: <562000@nixpkgs.nixlore.dev> <562000.patch.667f9e80059b@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 18:55:57 +0000
+Message-ID: <562000.rc4446462122@nixpkgs.nixlore.dev>
+In-Reply-To: <562000.r5741727396@nixpkgs.nixlore.dev>
+References: <562000@nixpkgs.nixlore.dev> <562000.r5741727396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#discussion_r4446457696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#discussion_r4446462122
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5075,6 +5075,12 @@
-> [...]
->      name = "Charlotte Harludo";
->    };
-> +  charly = {
-> +    matrix = "@charlycoste:matrix.org";
-> +    github = "charlycoste";
-> +    githubId = 352634;
-> +    name = "Charles-Édouard Coste";
-> +  };
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -74,6 +74,8 @@
+>  
+>  - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
+>  
+> +- [AST Metrics](https://ast-metrics.dev/), a multi-language code quality and architecture analyzer
+> +
 
-This should be a separate commit preceding the package addition
+Release notes are reserved for NixOS module additions, but this is only a package. This should be removed.
