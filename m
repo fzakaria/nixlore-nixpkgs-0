@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perfect_dark: 0-unstable-2026-08-13 -> 0-unstable-2026-10-27
-Date: Mon, 02 Nov 2026 20:50:08 +0000
-Message-ID: <582410.patch.a9f959ee0e01@nixpkgs.nixlore.dev>
-In-Reply-To: <582410@nixpkgs.nixlore.dev>
-References: <582410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcss: fix CVE-2026-116740
+Date: Mon, 02 Nov 2026 20:51:19 +0000
+Message-ID: <582411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582410/commits/a9f959ee0e01d5118611842d57393b57b9f3de2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582411
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perfect_dark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #579710
 
-diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
-index f8e06b8a6aa7..b8838979df19 100644
---- a/pkgs/by-name/pe/perfect_dark/package.nix
-+++ b/pkgs/by-name/pe/perfect_dark/package.nix
-@@ -22,13 +22,13 @@ assert lib.assertOneOf "romID" romID roms;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "perfect_dark";
--  version = "0-unstable-2026-08-13";
-+  version = "0-unstable-2026-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "perfect-dark-pc-port";
-     repo = "perfect_dark";
--    rev = "32a1cb9f268dd3ac73016801025c6bbbfa20130f";
--    hash = "sha256-tKCIm5GbSQC4b2N61zwluUq3IPZUiIi4q5qktgQji1E=";
-+    rev = "a4b58e6dd14d5842d588e9841efa8bceb8b86fc3";
-+    hash = "sha256-aa27mRZ3tzLuo5uDJmB9t/jfujZByEGBGRK+yk202Lo=";
- 
-     postFetch = ''
-       pushd $out
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582411
+base-commit: bece1aabedb3f675df2034ff51b459685e251072
