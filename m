@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvista: 0.49.1 -> 0.49.2
-Date: Mon, 02 Nov 2026 22:11:14 +0000
-Message-ID: <582101.merged.1793657474@nixpkgs.nixlore.dev>
-In-Reply-To: <582101@nixpkgs.nixlore.dev>
-References: <582101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 2.0.1 -> 2.0.2
+Date: Mon, 02 Nov 2026 22:23:34 +0000
+Message-ID: <582074.merged.1793658214@nixpkgs.nixlore.dev>
+In-Reply-To: <582074@nixpkgs.nixlore.dev>
+References: <582074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582074
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ff51aac113246d310b40916d546a9af09a521d3.
+Merged into master as 82e12d7049f8599b324c68183867eda540d76a1b.
