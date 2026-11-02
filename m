@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "karaolidis" <karaolidis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-machines: 358 -> 359
-Date: Mon, 02 Nov 2026 18:17:36 +0000
-Message-ID: <580799.c6584779747@nixpkgs.nixlore.dev>
-In-Reply-To: <580799@nixpkgs.nixlore.dev>
-References: <580799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whisparr_2: 2.0.0.2151 -> 2.2.0-develop.404, build from source
+Date: Mon, 02 Nov 2026 18:26:08 +0000
+Message-ID: <580770.rc4446165445@nixpkgs.nixlore.dev>
+In-Reply-To: <580770.rc4443374906@nixpkgs.nixlore.dev>
+References: <580770@nixpkgs.nixlore.dev> <580770.rc4443374906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580799#issuecomment-6584779747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580770#discussion_r4446165445
+X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andre4ik3 wants to merge this PR.
+> diff --git a/pkgs/by-name/wh/whisparr_2/package.nix b/pkgs/by-name/wh/whisparr_2/package.nix
+> @@ -1,97 +1,189 @@
+>  {
+> +  buildDotnetModule,
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  fetchYarnDeps,
+> +  ffmpeg-headless,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: andre4ik3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: andre4ik3 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Fair enough. I'll admit I was cargo-culting too :D
+I saw withFFmpeg on sonarr/radarr and assumed it was there for a reason.
+LGTM :)
