@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.9.2 -> 0.9.3
-Date: Tue, 03 Nov 2026 04:23:20 +0000
-Message-ID: <580549.c6595398503@nixpkgs.nixlore.dev>
-In-Reply-To: <580549@nixpkgs.nixlore.dev>
-References: <580549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.142.0 -> 1.144.0
+Date: Tue, 03 Nov 2026 12:11:02 +0000
+Message-ID: <580502.rc4454457608@nixpkgs.nixlore.dev>
+In-Reply-To: <580502.rc4422386406@nixpkgs.nixlore.dev>
+References: <580502@nixpkgs.nixlore.dev> <580502.rc4422386406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580549#issuecomment-6595398503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580502#discussion_r4454457608
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+> @@ -24,7 +24,6 @@ let
+>    plat =
+>      {
+>        x86_64-linux = "linux-x64";
+> -      x86_64-darwin = "darwin";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-580549-to-release-26.05 origin/release-26.05
-cd .worktree/backport-580549-to-release-26.05
-git switch --create backport-580549-to-release-26.05
-git cherry-pick -x 751a52d5894018a4daa4370c5e3bbe615c80b7be
-```
+Thank you!
