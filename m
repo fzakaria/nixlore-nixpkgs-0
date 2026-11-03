@@ -1,52 +1,101 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ninja: add ninjaMinimal variant
-Date: Tue, 03 Nov 2026 16:22:21 +0000
-Message-ID: <582739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ninja: add ninjaMinimal variant
+Date: Tue, 03 Nov 2026 16:22:22 +0000
+Message-ID: <582739.patch.e27fc9c983c1@nixpkgs.nixlore.dev>
+In-Reply-To: <582739@nixpkgs.nixlore.dev>
+References: <582739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582739/commits/e27fc9c983c1f99c39c5d7f603b4a9b35211cd31
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #582736.
-
-~~Try to reduce darwin.mkAppleDerivation closure a bit by making ninja use python3Minimal, and by not using re2c for ninjaMinimal.~~
-Introduce ninjaMinimal which doesn't use re2c and doesn't buildDocs, allowing it to be built with just python3Minimal.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582739
-base-commit: acfb7306cb233e2da4fa691ffe91a1cf18582502
+ pkgs/by-name/ni/ninja/package.nix | 33 ++++++++++++++++++++++++-------
+ pkgs/top-level/all-packages.nix   |  4 ++++
+ 2 files changed, 30 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
+index 39a2ada4da2a..9a4938886824 100644
+--- a/pkgs/by-name/ni/ninja/package.nix
++++ b/pkgs/by-name/ni/ninja/package.nix
+@@ -3,17 +3,24 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
++  installShellFiles,
++  python3Minimal,
++  buildPackages,
++
++  minimal ? false,
++  re2c,
++
++  buildDocs ? !minimal,
+   asciidoc,
+   docbook_xml_dtd_45,
+   docbook_xsl,
+-  installShellFiles,
+   libxslt,
+-  python3,
+-  re2c,
+-  buildPackages,
+-  buildDocs ? true,
++
+   nix-update-script,
+   ninjaRelease ? "latest",
++
++  # for passthru.tests
++  ninjaMinimal,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,11 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
++  disallowedReferences = [
++    python3Minimal
++  ];
++
+   nativeBuildInputs = [
+-    python3
+-    re2c
++    python3Minimal
+     installShellFiles
+   ]
++  ++ lib.optionals (!minimal) [
++    # used to regenerate src/depfile_parser.cc src/lexer.cc
++    # optional since upstream ships generated files
++    re2c
++  ]
+   ++ lib.optionals buildDocs [
+     asciidoc
+     docbook_xml_dtd_45
+@@ -116,6 +131,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  passthru.tests = {
++    inherit ninjaMinimal;
++  };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c191a4bd1d7..dcfbdb6c238d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4971,6 +4971,10 @@ with pkgs;
+     _7zz = _7zz-rar;
+   };
+ 
++  ninjaMinimal = ninja.override {
++    minimal = true;
++  };
++
+   nwjs-sdk = nwjs.override {
+     sdk = true;
+   };
