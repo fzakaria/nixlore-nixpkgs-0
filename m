@@ -1,43 +1,42 @@
-From: "Christoph Jabs" <contact@christophjabs.info>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] portmod: 2.9.2 -> 2.9.2
-Date: Tue, 03 Nov 2026 12:06:44 +0000
-Message-ID: <582660.patch.e7c9a51c3e46@nixpkgs.nixlore.dev>
-In-Reply-To: <582660@nixpkgs.nixlore.dev>
-References: <582660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdf: unvendor brotli; clean up
+Date: Tue, 03 Nov 2026 12:11:04 +0000
+Message-ID: <582656.c6603442512@nixpkgs.nixlore.dev>
+In-Reply-To: <582656@nixpkgs.nixlore.dev>
+References: <582656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582660/commits/e7c9a51c3e460f715d4e38fb2e2bf99ec09bb948
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582656#issuecomment-6603442512
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apparently the revision pinned previously should have actually been
-2.9.2-unstable, since 2.9.2 was only officially tagged recently
----
- pkgs/by-name/po/portmod/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
-index 3ebec998ab4d..35e455eb0137 100644
---- a/pkgs/by-name/po/portmod/package.nix
-+++ b/pkgs/by-name/po/portmod/package.nix
-@@ -18,15 +18,15 @@ let
-   src = fetchFromGitLab {
-     owner = "portmod";
-     repo = "Portmod";
--    rev = "aa454a8ed943758a2f73efa82766d5f627bb3ccd"; # Release 2.9.2 has no upstream tag
--    hash = "sha256-bnCyjHy3I5ETnfvkTGPEwVD5LtrvavU9AisFvQ942l8=";
-+    tag = "v${version}";
-+    hash = "sha256-/cO+NrGJwHj0S6Ubo8uXaIx/Qw+6V71mhLPLYIcscZI=";
-   };
- 
-   portmod-rust = rustPlatform.buildRustPackage {
-     inherit src version;
-     pname = "portmod-rust";
- 
--    cargoHash = "sha256-KVs1LqwsfWaQb91mhlyKMAh0uDEDDAJHsUSLMIfJq18=";
-+    cargoHash = "sha256-WT1jn0j47SgCorrR5Rak16nkqF56YuYpLYW2/xZkNfk=";
- 
-     nativeBuildInputs = [
-       python3Packages.python
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 582656`
+Commit: [`cb0d525c546805e262e3e8aa55d26190fd946adf`](https://github.com/NixOS/nixpkgs/commit/cb0d525c546805e262e3e8aa55d26190fd946adf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb0d525c546805e262e3e8aa55d26190fd946adf..pull/582656/head))
+Merge: [`5261f14293183c9a66c0ca5bb23787d8dbfd7fc6`](https://github.com/NixOS/nixpkgs/commit/5261f14293183c9a66c0ca5bb23787d8dbfd7fc6)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/41631765135/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tdf
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tdf
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tdf
