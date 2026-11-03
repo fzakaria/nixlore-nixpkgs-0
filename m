@@ -1,15 +1,48 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: enable structuredAttrs
-Date: Tue, 03 Nov 2026 10:25:40 +0000
-Message-ID: <582463.merged.1793701540@nixpkgs.nixlore.dev>
-In-Reply-To: <582463@nixpkgs.nixlore.dev>
-References: <582463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.21.0 -> 1.21.1
+Date: Tue, 03 Nov 2026 11:50:57 +0000
+Message-ID: <582464.c6603050799@nixpkgs.nixlore.dev>
+In-Reply-To: <582464@nixpkgs.nixlore.dev>
+References: <582464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582463
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582464#issuecomment-6603050799
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e1888280f71c68063bae8bdc6e1900965e6dca4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582464`
+Commit: `37b1ed91833c76bf247865aa70e08e396a0e58be`
+
+---
+### `aarch64-darwin`
+
+  ✅ 22 packages built:
+
+- airdrop-cli
+- dark-mode-notify
+- desktoppr
+- dockutil
+- autokbisw
+- pam-watchid
+- protoc-gen-swift
+- needle
+- sentry-cli
+- container
+- age-plugin-se
+- sourcekit-lsp (swiftPackages.sourcekit-lsp)
+- swiftPackages.swift-certificates
+- swift-format (swiftPackages.swift-format)
+- swiftPackages.swiftly
+- swiftpm (swiftPackages.swiftpm)
+- swiftformat
+- unxip
+- xcodegen
+- xcodes
+- cgtcalc
+- swiftPackages.swift-docc
