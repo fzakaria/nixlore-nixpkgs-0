@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-pyright: 0-unstable-2026-10-01 -> 0-unstable-2026-11-01
-Date: Tue, 03 Nov 2026 22:48:51 +0000
-Message-ID: <582837.r5760589943@nixpkgs.nixlore.dev>
-In-Reply-To: <582837@nixpkgs.nixlore.dev>
-References: <582837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: drop
+Date: Tue, 03 Nov 2026 22:49:06 +0000
+Message-ID: <582838.c6617466666@nixpkgs.nixlore.dev>
+In-Reply-To: <582838@nixpkgs.nixlore.dev>
+References: <582838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582837#pullrequestreview-5760589943
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6617466666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-582838-to-release-26.05 origin/release-26.05
+cd .worktree/backport-582838-to-release-26.05
+git switch --create backport-582838-to-release-26.05
+git cherry-pick -x 73120ec5921e9afb22471e885d68651acbf6c619
+```
