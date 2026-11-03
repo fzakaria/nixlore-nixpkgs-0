@@ -1,47 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-alertmanager: 0.33.1 -> 0.34.2
-Date: Tue, 03 Nov 2026 01:58:10 +0000
-Message-ID: <582514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-alertmanager: 0.33.1 -> 0.34.2
+Date: Tue, 03 Nov 2026 01:58:11 +0000
+Message-ID: <582514.patch.9193f93af4f4@nixpkgs.nixlore.dev>
+In-Reply-To: <582514@nixpkgs.nixlore.dev>
+References: <582514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582514/commits/9193f93af4f45b6d2ff5677b0cd4d585af897c0d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582514
-base-commit: 660a2683f8c3d9f4c045ce0578bd714348d4e5b6
+ pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix  | 2 +-
+ pkgs/by-name/pr/prometheus-alertmanager/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix b/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix
+index 7c0422035e05..99fee0f743c1 100644
+--- a/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix
++++ b/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix
+@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
+     }
+   );
+ 
+-  npmDepsHash = "sha256-2flvNJXsOhE0k10Eu8kWo3p3aAABFB/f3yeYNrIztpw=";
++  npmDepsHash = "sha256-lQaBuiw0IHTLHwqOAwiC4LeNGrzAQFWScMzedKoGQbE=";
+ 
+   nativeBuildInputs = [
+     elmPackages.elm
+diff --git a/pkgs/by-name/pr/prometheus-alertmanager/package.nix b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
+index 4116c98b671c..d6d74bb4738d 100644
+--- a/pkgs/by-name/pr/prometheus-alertmanager/package.nix
++++ b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
+@@ -20,19 +20,19 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "alertmanager";
+-  version = "0.33.1";
++  version = "0.34.2";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "alertmanager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LGjBuZ7kbtABunEk2YyCKILsPS/0FlS/6Mf/2qVpseI=";
++    hash = "sha256-iOtR8wA9N63fop6ZqGN7AeJgGmSaUwUn552T8WHxtYc=";
+   };
+ 
+   postPatch = ''
+     cp -r ${elmUi}/. ui/app/dist
+   '';
+-  vendorHash = "sha256-t5jQtccln3dfcHlnEOnLQHfjzfU9kY9Y7q+r4AigvBE=";
++  vendorHash = "sha256-YtFwsrlRVoMX4w7PoKpBbYq21lEOtzQt3jnLOdXk7VI=";
+ 
+   subPackages = [
+     "cmd/alertmanager"
