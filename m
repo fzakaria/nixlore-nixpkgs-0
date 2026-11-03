@@ -1,60 +1,111 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpa-usage-keeper: init at 2.0.3
-Date: Tue, 03 Nov 2026 00:01:33 +0000
-Message-ID: <582476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpa-usage-keeper: init at 2.0.3
+Date: Tue, 03 Nov 2026 00:01:34 +0000
+Message-ID: <582476.patch.139e699c8f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <582476@nixpkgs.nixlore.dev>
+References: <582476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582476/commits/139e699c8f1bccef5667c4cffbb9225cff68ba50
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[CPA Usage Keeper](https://github.com/Willxup/cpa-usage-keeper) keeps usage history and a quota dashboard for [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) (`cliproxyapi` in nixpkgs).
-
-The recipe follows upstream's Dockerfile. The Vite frontend under `web/` is built with `buildNpmPackage` on Node 24 as `passthru.frontend` and copied into `web/dist`, which `web/static.go` embeds with `//go:embed all:dist`. `./cmd/server` is built with CGO for `mattn/go-sqlite3`, renamed to `cpa-usage-keeper` as in upstream's image, and stamped through `internal/version.Version`. Keeping the frontend in `passthru` lets `nix-update --subpackage frontend` refresh its `npmDepsHash`.
-
-## Testing
-
-- Built on x86_64-linux; `versionCheckHook` passes (`cpa-usage-keeper --version` prints `2.0.3`).
-- Started it against an unreachable CLIProxyAPI: it serves the embedded web UI, creates its SQLite database and logs the expected connection errors.
-- This recipe, at 2.0.1, runs my CLIProxyAPI usage ledger on an x86_64-linux server.
-- `ci/nixpkgs-vet.sh master` passes.
-
-I packaged this with oh-my-pi (Claude Opus 5.5 orchestrating GPT-6.1), which also ran the builds and smoke tests above. It stays a draft until I've reviewed the recipe and tested it myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: oh-my-pi (Claude Opus 5.5, GPT-6.1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582476
-base-commit: e9e416f63934dc386bcf2e5848a84668213c68c8
+ pkgs/by-name/cp/cpa-usage-keeper/package.nix | 85 ++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cpa-usage-keeper/package.nix
+
+diff --git a/pkgs/by-name/cp/cpa-usage-keeper/package.nix b/pkgs/by-name/cp/cpa-usage-keeper/package.nix
+new file mode 100644
+index 000000000000..0f6a736b5bf7
+--- /dev/null
++++ b/pkgs/by-name/cp/cpa-usage-keeper/package.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  nodejs_24,
++  versionCheckHook,
++}:
++buildGoModule (finalAttrs: {
++  pname = "cpa-usage-keeper";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "Willxup";
++    repo = "cpa-usage-keeper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-usCeT+84CIhhAK4jIsSjiBazckKR2lc3mE2xI0KVNZQ=";
++  };
++
++  vendorHash = "sha256-kUPQ41UsZX86WNdeYGy914G3Pk/v/WcOfVw8Unb9SE4=";
++
++  __structuredAttrs = true;
++
++  # The SQLite driver uses mattn/go-sqlite3.
++  env.CGO_ENABLED = 1;
++
++  subPackages = [ "cmd/server" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X cpa-usage-keeper/internal/version.Version=${finalAttrs.version}"
++  ];
++
++  # web/static.go embeds the built frontend with //go:embed all:dist.
++  preBuild = ''
++    rm -rf web/dist
++    cp -r ${finalAttrs.passthru.frontend} web/dist
++    chmod -R u+w web/dist
++  '';
++
++  postInstall = ''
++    mv "$out/bin/server" "$out/bin/cpa-usage-keeper"
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru = {
++    frontend = buildNpmPackage {
++      pname = "${finalAttrs.pname}-frontend";
++      inherit (finalAttrs) version src;
++      sourceRoot = "${finalAttrs.src.name}/web";
++
++      nodejs = nodejs_24;
++      npmDepsHash = "sha256-Fy8eVMC+6YhSDjzsphdqu3Wg8fqQGzMWw55dayN4XMI=";
++
++      installPhase = ''
++        runHook preInstall
++        cp -r dist "$out"
++        runHook postInstall
++      '';
++    };
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^v(.+)$"
++        "--subpackage"
++        "frontend"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Usage statistics and quota dashboard for CLIProxyAPI";
++    homepage = "https://github.com/Willxup/cpa-usage-keeper";
++    changelog = "https://github.com/Willxup/cpa-usage-keeper/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ shgew ];
++    mainProgram = "cpa-usage-keeper";
++    platforms = lib.platforms.linux;
++  };
++})
