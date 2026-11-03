@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tzdata: fix tests by running against the release timestamp
-Date: Tue, 03 Nov 2026 08:02:59 +0000
-Message-ID: <582577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: fix tests by running against the release timestamp
+Date: Tue, 03 Nov 2026 08:03:00 +0000
+Message-ID: <582577.patch.e3e93a80b81f@nixpkgs.nixlore.dev>
+In-Reply-To: <582577@nixpkgs.nixlore.dev>
+References: <582577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582577/commits/e3e93a80b81f03e0ef4092a9b1b5051fdf970286
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,30 @@ fixes `nix-build -A tzdata`
 sourced from
 <https://github.com/nixos/nixpkgs/pull/582265#issuecomment-6589507902>
 
-Closes #582038
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (also built `pkgsMusl.tzdata`, `pkgsCross.aarch64-multiplatform.tzdata`)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sergei Trofimovich <slyich@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582577
-base-commit: 5e33f46da8a2fcf55a652dc704683e8f07937b46
+ pkgs/by-name/tz/tzdata/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index 4b4675a81fd0..a3cd0a6fae1b 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -115,6 +115,17 @@ stdenv.mkDerivation (finalAttrs: {
+     cp tzfile.h "$dev/include/tzfile.h"
+   '';
+ 
++  preCheck = ''
++    # Releases 2026e and 2026f fail if built on or after 2026-11-01
++    # Mitigate this and potential future issues by testing with the release timestamp
++    # See: https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
++    release_timestamp=$(awk '/^Release /{print $4, $5, $6; exit}' NEWS)
++    release_time_t=$(date -d"$release_timestamp" +%s)
++    checkFlagsArray+=(
++      "CHECK_NOW_TIMESTAMP=$release_time_t"
++    )
++  '';
++
+   setupHook = ./tzdata-setup-hook.sh;
+ 
+   # PostgreSQL is sensitive to tzdata updates, because the test-suite often breaks.
