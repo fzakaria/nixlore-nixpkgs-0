@@ -1,37 +1,32 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgfmt: init at 2.3.1
-Date: Tue, 03 Nov 2026 19:54:15 +0000
-Message-ID: <572165.c6613985051@nixpkgs.nixlore.dev>
-In-Reply-To: <572165@nixpkgs.nixlore.dev>
-References: <572165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk_6_0: fix build with enableExperimental
+Date: Tue, 03 Nov 2026 20:06:10 +0000
+Message-ID: <572178.rc4459851394@nixpkgs.nixlore.dev>
+In-Reply-To: <572178.rc4299073152@nixpkgs.nixlore.dev>
+References: <572178@nixpkgs.nixlore.dev> <572178.rc4299073152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572165#issuecomment-6613985051
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572178#discussion_r4459851394
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
+> @@ -249,6 +256,10 @@ clangStdenv.mkDerivation (finalAttrs: {
+>    postFixup = ''
+>      # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+>      moveToOutput "share/doc" "$devdoc"
+> +  ''
+> +  # volk (USE_VULKAN) dlopen()s libvulkan.so.
+> +  + lib.optionalString (enableExperimental && clangStdenv.hostPlatform.isLinux) ''
+> +    patchelf --add-rpath ${lib.getLib vulkan-loader}/lib $out/lib/libwebkit*gtk-${abiVersion}.so
+>    '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+> Also, were you able to observe any specific issue when not patching?
 
-Command: `nixpkgs-review pr 572165`
-Commit: [`39a544ee56a1eb42b7ec492e2bf17b423a80b621`](https://github.com/NixOS/nixpkgs/commit/39a544ee56a1eb42b7ec492e2bf17b423a80b621) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39a544ee56a1eb42b7ec492e2bf17b423a80b621..pull/572165/head))
-Merge: [`8ae3ccce0330f35fe7631f66894155ef579748ae`](https://github.com/NixOS/nixpkgs/commit/8ae3ccce0330f35fe7631f66894155ef579748ae)
+The reason I added that was because I saw volk `dlopen` `libvulkan.so.1` and nothing in `RUNPATH` was providing it. That code path only runs with `WEBKIT_VULKAN_ENABLED=1` and even then I don't think anything in 2.54 uses Vulkan yet. In any case ...
+ 
+> Can we fix this in vulkan-volk instead? Preferably at the source (volk.c).
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41706799079/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgfmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgfmt
+I will open a separate PR that fix this on `vulkan-volk` side like you suggest.
