@@ -1,51 +1,63 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.23.10 -> 4.25.1
-Date: Tue, 03 Nov 2026 12:02:11 +0000
-Message-ID: <582658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.23.10 -> 4.25.1
+Date: Tue, 03 Nov 2026 12:02:12 +0000
+Message-ID: <582658.patch.3ee24e707f11@nixpkgs.nixlore.dev>
+In-Reply-To: <582658@nixpkgs.nixlore.dev>
+References: <582658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582658/commits/3ee24e707f1133d46752491fd361f2b09eacde4e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://www.samba.org/samba/history/samba-4.25.1.html
-
-Fixes: #580528
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582658
-base-commit: 9cc4bcbe4cff6df9d454f400338221d6e0e93b1d
+ pkgs/servers/samba/4.x-no-persistent-install.patch | 6 ++++--
+ pkgs/servers/samba/4.x.nix                         | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x-no-persistent-install.patch b/pkgs/servers/samba/4.x-no-persistent-install.patch
+index abd13c3a2f9b..f9f8f32075f3 100644
+--- a/pkgs/servers/samba/4.x-no-persistent-install.patch
++++ b/pkgs/servers/samba/4.x-no-persistent-install.patch
+@@ -11,7 +11,7 @@ index e9cd89436a3..893b9a4c59e 100644
+                                destname=fmode[0], chmod=fmode[1])
+  
+      # If this is a direct install and there are no event scripts
+-@@ -901,17 +901,13 @@ def build(bld):
++@@ -901,19 +901,13 @@ def build(bld):
+      ]
+  
+      for t in etc_scripts:
+@@ -24,8 +24,10 @@ index e9cd89436a3..893b9a4c59e 100644
+                        'config/notification.README',
+                        destname='README')
+  
++-    bld.INSTALL_DIR(bld.env.CTDB_LOCKDIR)
+ -    bld.INSTALL_DIR(bld.env.CTDB_LOGDIR)
+--    bld.INSTALL_DIR(bld.env.CTDB_RUNDIR)
++-    bld.INSTALL_DIR(bld.env.CTDB_PIDDIR)
++-    bld.INSTALL_DIR(bld.env.CTDB_SOCKETDIR)
+ -    bld.INSTALL_DIR(bld.env.CTDB_VARDIR)
+ -
+      for d in ['volatile', 'persistent', 'state']:
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 6611970fb204..87ac125f6c5e 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -81,11 +81,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "samba";
+-  version = "4.23.10";
++  version = "4.25.1";
+ 
+   src = fetchurl {
+     url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-50s/SV1+SOZxC1Aas4HIDd88uZxmBHMtNgQCZdnK9FI=";
++    hash = "sha256-fzZ1Rbymmqlol2KPgvDwTUtms7yzbLl4ubuVLEtMQo0=";
+   };
+ 
+   outputs = [
