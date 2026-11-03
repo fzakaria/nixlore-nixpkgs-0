@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pamqp: 4.0.1 -> 5.0.0
-Date: Tue, 03 Nov 2026 14:37:24 +0000
-Message-ID: <582002.merged.1793716644@nixpkgs.nixlore.dev>
-In-Reply-To: <582002@nixpkgs.nixlore.dev>
-References: <582002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budgie-desktop: 10.10.3 -> 10.10.4
+Date: Tue, 03 Nov 2026 14:51:46 +0000
+Message-ID: <582019.merged.1793717506@nixpkgs.nixlore.dev>
+In-Reply-To: <582019@nixpkgs.nixlore.dev>
+References: <582019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582002
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582019
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42a80b7d9b2cfb5df95b8f187bbc8baf1ac281e.
+Merged into master as af4aa3c10e8efdfe01906ec62ab899cfb7a2f0c3.
