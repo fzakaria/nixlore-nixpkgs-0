@@ -1,27 +1,24 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: 2.20261022.0 -> 2.20261103.0
-Date: Tue, 03 Nov 2026 07:36:53 +0000
-Message-ID: <582570.c6598065513@nixpkgs.nixlore.dev>
-In-Reply-To: <582570@nixpkgs.nixlore.dev>
-References: <582570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.3 -> 0.6.5
+Date: Tue, 03 Nov 2026 07:41:12 +0000
+Message-ID: <582571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582570#issuecomment-6598065513
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #581679.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 582570`
-Commit: `b3a66ec394bed73cafb3ca831dc2d1c92d588626`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- invidious
+GitHub: https://github.com/NixOS/nixpkgs/pull/582571
+base-commit: 60432a3bbb1442b5859440da5d7b6c74facaeadc
