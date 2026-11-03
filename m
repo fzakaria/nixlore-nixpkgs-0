@@ -1,61 +1,71 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen: patch with XSA-523
-Date: Tue, 03 Nov 2026 12:18:23 +0000
-Message-ID: <582662.patch.9f88934d29d0@nixpkgs.nixlore.dev>
-In-Reply-To: <582662@nixpkgs.nixlore.dev>
-References: <582662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: fix registry mirror URL joining
+Date: Tue, 03 Nov 2026 12:21:58 +0000
+Message-ID: <582663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582662/commits/9f88934d29d06253bb29af82b0529c5b0b94fa32
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582663
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-   Xen Security Advisory CVE-2026-102703,CVE-2026-102704 / XSA-523
+The registry mirror rewrite added in #447451 replaced only the host and
+concatenated paths. A bare-host mirror has path `/`, so requests became
+`//<pkg>`; https://registry.npmjs.org tolerates that, while
+https://registry.npmmirror.com returns 404. The mirror's scheme and port were
+also ignored.
 
-                    arbitrary read/write via grant copy
+Build the rewritten URL from the mirror URL instead, join paths with exactly one
+slash, and copy the request path, query and fragment.
 
-A common access pattern is a batch of Grant Copy operations acting on
-adjacent address ranges in the same source or destination page.  For
-performance reasons, Xen caches details internally to reuse already
-validated data.  The conditions on when to re-validate the internal data
-were not correct in some cases:
+Targeting `staging` because `prefetch-npm-deps` is used by all npm packages.
 
- - Frame numbers and grant references could wrongly be mixed up.  This
-   is CVE-2026-102703.
+Verification on x86_64-linux:
+- `prefetch-npm-deps`: 11 unit tests pass (5 new).
+- `prefetch-npm-deps.passthru.tests.npmRegistryOverrides` builds.
+- Real `fetchNpmDeps` runs against both
+  https://registry.npmmirror.com (bare host) and
+  https://mirrors.huaweicloud.com/repository/npm (path prefix) fetched 32
+  concurrent tarballs each without `//`, with the expected hash
+  `sha256-7MuddUiFN5x1jGWFkHrdu9EKlnLmNN5wp62lULxtyNw=`. Before the fix, the
+  npmmirror run returned 404.
 
- - Copying by frame number (rather than grant reference) is permitted
-   only when operating on the caller's own memory.  The check to enforce
-   this restriction was misplaced.  This is CVE-2026-102704.
+## AI assistance disclosure
 
-A malicious guest can read and write arbitrary memory, belonging to
-other domains, including Dom0.
+AI-assisted: Claude Code (deepseek-flash). The commit has an `Assisted-by:`
+trailer. Reviewed by @ryan4yin.
 
-https://xenbits.xenproject.org/xsa/advisory-523.html
+## Things done
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/xe/xen/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 922824b9b8f1..63a1ff5b463e 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -264,6 +264,15 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa520.patch";
-       hash = "sha256-E2m+OOm7slNFV8t6Yhvbfn7FtBRE63GkCXMImQkDpnc=";
-     })
-+
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa523-1.patch";
-+      hash = "sha256-/qCwbfdTPceZHReFDgLTuj5maaMk+N3gv/gADnv34ag=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa523-2.patch";
-+      hash = "sha256-3b93RK4inVHFTVZjc5f1KSIbxpiPJah3MQ93wXSeVsM=";
-+    })
-   ]
-   ++ optionals (versionOlder finalAttrs.version "4.21") [
-     # Patch `libxl` to search for `qemu-system-i386` properly.
+GitHub: https://github.com/NixOS/nixpkgs/pull/582663
+base-commit: f772905275cb62a823e895762bba69458d842555
