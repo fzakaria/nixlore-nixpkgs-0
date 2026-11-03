@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glean-parser: 20.2.0 -> 22.1.1
-Date: Tue, 03 Nov 2026 08:01:00 +0000
-Message-ID: <581872.c6598443896@nixpkgs.nixlore.dev>
-In-Reply-To: <581872@nixpkgs.nixlore.dev>
-References: <581872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-rest-api: 4.19.0 -> 4.20.2
+Date: Tue, 03 Nov 2026 08:02:38 +0000
+Message-ID: <581871.c6598470554@nixpkgs.nixlore.dev>
+In-Reply-To: <581871@nixpkgs.nixlore.dev>
+References: <581871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581872#issuecomment-6598443896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581871#issuecomment-6598470554
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 581872`
-Commit: [`35bd3ec3b2dfa9dbd7bbd81e2e53ddab5a9e8f59`](https://github.com/NixOS/nixpkgs/commit/35bd3ec3b2dfa9dbd7bbd81e2e53ddab5a9e8f59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35bd3ec3b2dfa9dbd7bbd81e2e53ddab5a9e8f59..pull/581872/head))
-Merge: [`cfde8c1a2393f7c0e4c4980513471e90582cc6fe`](https://github.com/NixOS/nixpkgs/commit/cfde8c1a2393f7c0e4c4980513471e90582cc6fe)
+Command: `nixpkgs-review pr 581871`
+Commit: [`3af98f2d84fcf005923c58bf4509679ba9ad4ce9`](https://github.com/NixOS/nixpkgs/commit/3af98f2d84fcf005923c58bf4509679ba9ad4ce9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3af98f2d84fcf005923c58bf4509679ba9ad4ce9..pull/581871/head))
+Merge: [`728dd1ad560540f8ba1058a02dbb371fa51be56d`](https://github.com/NixOS/nixpkgs/commit/728dd1ad560540f8ba1058a02dbb371fa51be56d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41597668833/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41598105495/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/824z4kl5ic2vq9c3nz4v606sxnficg4y-python3.14-glean-parser-22.0.1 \
-  /nix/store/vm6lgq1bl8ds6avdb7x06s0sk2002kcs-python3.14-glean-parser-22.0.1-dist \
-  /nix/store/c80r5grd63wz7q4a8rgyrykblmrgy182-mozillavpn-2.40.0 \
-  /nix/store/mhh99yhknv4ncr5v0b5p9av079z0crx1-python3.13-glean-parser-22.0.1 \
-  /nix/store/kk2r7y1cdapk7rdmgzzl3mfi9f6qi7nr-python3.13-glean-parser-22.0.1-dist
+  /nix/store/5c9ygccibcdhg9jdil12hx90l80g6922-chirpstack-rest-api-4.20.0
 ```
 - `aarch64-linux`
 ```shell
@@ -46,11 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rjrwaklxg8njl53r37z74p1195cp4phn-python3.14-glean-parser-22.0.1-dist \
-  /nix/store/l52j97jhzkl1vpblildvrkz1mgl9lwvz-python3.13-glean-parser-22.0.1 \
-  /nix/store/2j1zkb01jcbf22557yprmq40pn4lsjzj-python3.13-glean-parser-22.0.1-dist \
-  /nix/store/28gk7plbl3xc5rbh9mx7hja7mvglhv73-mozillavpn-2.40.0 \
-  /nix/store/gzc92b4zqblpd5jdckg6z04lrqx22cqf-python3.14-glean-parser-22.0.1
+  /nix/store/kzpw2jcdwaqgwzy6hw943z82qpllkq99-chirpstack-rest-api-4.20.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -60,33 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y0j3mxbjm4f02khbxfjmwgxm667mmzz3-python3.13-glean-parser-22.0.1 \
-  /nix/store/bmpdpijnir8xra3jm0s85bjq210mc16p-python3.14-glean-parser-22.0.1-dist \
-  /nix/store/xxcsdplj8qrqa9x08ilq5x761xcy6g6s-python3.14-glean-parser-22.0.1 \
-  /nix/store/i4c9g18x51v1ihxwp5wkq7jgmywlpc0g-python3.13-glean-parser-22.0.1-dist
+  /nix/store/lrjjhqifmyvky65jqwhdc7whpr8ajsad-chirpstack-rest-api-4.20.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.glean-parser
-- python314Packages.glean-parser
-- mozillavpn
+- chirpstack-rest-api
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.glean-parser
-- python313Packages.glean-parser
-- mozillavpn
+- chirpstack-rest-api
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.glean-parser
-- python314Packages.glean-parser
+- chirpstack-rest-api
