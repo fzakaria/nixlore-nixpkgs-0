@@ -1,19 +1,29 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-firewall-tool: run shellcheck as a passthru test
-Date: Tue, 03 Nov 2026 19:20:34 +0000
-Message-ID: <582676.r5758192812@nixpkgs.nixlore.dev>
-In-Reply-To: <582676@nixpkgs.nixlore.dev>
-References: <582676@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 19:21:33 +0000
+Message-ID: <582676.rc4459402118@nixpkgs.nixlore.dev>
+In-Reply-To: <582676.patch.fadbd12b8867@nixpkgs.nixlore.dev>
+References: <582676@nixpkgs.nixlore.dev> <582676.patch.fadbd12b8867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676#pullrequestreview-5758192812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676#discussion_r4459402118
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+> @@ -26,10 +27,13 @@ stdenvNoCC.mkDerivation {
+> [...]
+>    '';
+>  
+> -  doCheck = buildPackages.shellcheck-minimal.compiler.bootstrapAvailable;
+> -  checkPhase = ''
+> -    shellcheck nixos-firewall-tool
+> -  '';
+> +  passthru.tests = {
+> +    shellcheck = runCommand "nixos-firewall-tool-shellcheck" { } ''
 
-passthru tests are always better!
+If we want to get fancy, that should be `targetPackages.runCommand` in general or similar, so we can test cross-compiled stuff :)
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+But doesn't matter for bash script so much
