@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.19.2 -> 1.19.6
-Date: Fri, 30 Oct 2026 22:49:19 +0000
-Message-ID: <548135.c6535146497@nixpkgs.nixlore.dev>
-In-Reply-To: <548135@nixpkgs.nixlore.dev>
-References: <548135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse-bk64: init at 1.2.2
+Date: Tue, 03 Nov 2026 03:27:37 +0000
+Message-ID: <548205.c6594679739@nixpkgs.nixlore.dev>
+In-Reply-To: <548205@nixpkgs.nixlore.dev>
+References: <548205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548135#issuecomment-6535146497
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548205#issuecomment-6594679739
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## :white_check_mark: `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-548135-to-release-26.05 origin/release-26.05
-cd .worktree/backport-548135-to-release-26.05
-git switch --create backport-548135-to-release-26.05
-git cherry-pick -x 5cf09cbb22f339d93e8d2d2262f3e87feeb33bed
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 548205`
+Commit: [`39537f722e2429428936a0dab666c9a5e563d6ad`](https://github.com/NixOS/nixpkgs/commit/39537f722e2429428936a0dab666c9a5e563d6ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39537f722e2429428936a0dab666c9a5e563d6ad..pull/548205/head))
+Merge: [`88f9c2c5ca44c4bad6947beb4519fb518fc2f92e`](https://github.com/NixOS/nixpkgs/commit/88f9c2c5ca44c4bad6947beb4519fb518fc2f92e)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41570093880/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lighthouse-bk64
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lighthouse-bk64
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
