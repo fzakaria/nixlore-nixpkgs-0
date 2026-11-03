@@ -1,15 +1,53 @@
-From: "caspervk" <caspervk@users.noreply.github.com>
+From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: don't set `COOKIE_SECURE=false` by default
-Date: Tue, 03 Nov 2026 02:28:55 +0000
-Message-ID: <582518.c6593884447@nixpkgs.nixlore.dev>
-In-Reply-To: <582518@nixpkgs.nixlore.dev>
-References: <582518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update ipp-usb service configuration options
+Date: Tue, 03 Nov 2026 02:29:44 +0000
+Message-ID: <582520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582518#issuecomment-6593884447
-X-GitHub-Login: caspervk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582520
+X-GitHub-Login: gregorywaynepower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paging the [forgejo team](https://github.com/NixOS/nixpkgs/blob/660a2683f8c3d9f4c045ce0578bd714348d4e5b6/maintainers/team-list.nix#L274-L280): @adamcstephens @bendlas @christoph-heiss @emilylange @marie @pyrox0 @tebriel 🙏
+Updated options to resolve evaluation warnings from the default options of `services.ipp-usb.enable = true;`
+
+The option `services.avahi.publish.enable` was labeled as obsolete and the recommended replacement was `services.avahi.settings.publish."disable-publishing" = false;`.
+
+The option `services.avahi.publish.userServices` was labeled as obsolete and the replacement options for it were `services.avahi.settings.publish.disable-user-service-publishing = false;` and `services.avahi.settings.publish.publish-addresses = true;`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582520
+base-commit: 7dcdd87373d72e7a2173e4db02e20d3d7f495cfd
