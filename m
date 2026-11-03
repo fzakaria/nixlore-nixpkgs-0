@@ -1,45 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/x11: add `-noreset` flag to nspawn X11 tests
-Date: Tue, 03 Nov 2026 14:54:24 +0000
-Message-ID: <582707.patch.0fa2336746ea@nixpkgs.nixlore.dev>
-In-Reply-To: <582707@nixpkgs.nixlore.dev>
-References: <582707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moonshine: Use upstream service definition
+Date: Tue, 03 Nov 2026 14:55:41 +0000
+Message-ID: <582705.rc4456352010@nixpkgs.nixlore.dev>
+In-Reply-To: <582705.rc4456204391@nixpkgs.nixlore.dev>
+References: <582705@nixpkgs.nixlore.dev> <582705.rc4456204391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582707/commits/0fa2336746eafc8a394ce50c727cf1c0d456113c
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705#discussion_r4456352010
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works around X resetting itself when the only connection (from
-wait_for_x()) disconnects[1].
+> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+> @@ -152,27 +146,17 @@ in
+> [...]
+> -          "char-drm rw"
+> -          "char-nvidia rw"
+> -          "char-nvidia-uvm rw"
+> +    systemd = {
+> +      packages = [ cfg.package ];
+> +
+> +      services."moonshine@${cfg.user}" = {
+> +        overrideStrategy = "asDropin";
 
-With this change, `nixosTests.nixos-test-driver.nspawn-interactive`
-seems way less flaky, I couldn't trigger the hanging test scenario
-within 50 runs.
-
-[1] More context: https://github.com/NixOS/nixpkgs/pull/578540#issuecomment-6593586095
-
-Co-authored-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
----
- nixos/tests/common/x11.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
-index b5a8dee683a1..2082ff00e1c8 100644
---- a/nixos/tests/common/x11.nix
-+++ b/nixos/tests/common/x11.nix
-@@ -31,6 +31,12 @@ in
-       displayManager.lightdm.extraConfig = ''
-         logind-check-graphical = false
-       '';
-+
-+      # `wait_for_x()` establishing a connection that is being teared down
-+      # before having any other connection to X11 causes the X server to reset
-+      # itself. This flag prevents that behavior.
-+      # Context: https://github.com/NixOS/nixpkgs/pull/578540#issuecomment-6593586095
-+      displayManager.xserverArgs = lib.mkAfter [ "-noreset" ];
-     })
-   ];
- 
+Yeah, just tested it again. If I do not specify `asDropin`, the unit is created as a stand-alone service in `/etc/systemd/system/moonshine@tlater.service`, and hence isn't treated as a dropin by systemd. This line is necessary.
