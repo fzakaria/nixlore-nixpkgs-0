@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.23.5 -> 5.24.0
-Date: Tue, 03 Nov 2026 21:22:08 +0000
-Message-ID: <582759.merged.1793740928@nixpkgs.nixlore.dev>
-In-Reply-To: <582759@nixpkgs.nixlore.dev>
-References: <582759@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: webkitgtk (with enableExperimental = true) / dorion
+Date: Tue, 03 Nov 2026 21:24:58 +0000
+Message-ID: <582767.closed.1793741098@nixpkgs.nixlore.dev>
+In-Reply-To: <582767@nixpkgs.nixlore.dev>
+References: <582767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582759
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582767
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131c7ebf91660a0500b4c0461ad298b6c3be9093.
+Closed.
