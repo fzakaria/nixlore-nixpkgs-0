@@ -1,19 +1,15 @@
-From: "yawkat" <yawkat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking vendored Brotli decoders
-Date: Tue, 03 Nov 2026 07:48:25 +0000
-Message-ID: <578375.c6598244446@nixpkgs.nixlore.dev>
-In-Reply-To: <578375@nixpkgs.nixlore.dev>
-References: <578375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.meson-python: convert to finalAttrs, fetchFromGitHub
+Date: Tue, 03 Nov 2026 08:37:46 +0000
+Message-ID: <578080.c6599075511@nixpkgs.nixlore.dev>
+In-Reply-To: <578080@nixpkgs.nixlore.dev>
+References: <578080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578375#issuecomment-6598244446
-X-GitHub-Login: yawkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578080#issuecomment-6599075511
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliandoran @FliegendeWurst can you take a look?
-
-i'm not sure what the best approach is for trilium. unvendor it, on unstable and/or 26.05? just update it? but i think some action is necessary.
-
-i can throw an agent at it if necessary, but would like some guidance on the best approach first.
+Thanks, my OCD forced me to split the commits.
