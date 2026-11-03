@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynndescent: 0.6.0 -> 0.7.0
-Date: Tue, 03 Nov 2026 20:37:49 +0000
-Message-ID: <582492.merged.1793738269@nixpkgs.nixlore.dev>
-In-Reply-To: <582492@nixpkgs.nixlore.dev>
-References: <582492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_compat: add redist to support CUDA>=13.4
+Date: Tue, 03 Nov 2026 20:47:12 +0000
+Message-ID: <582479.r5759241888@nixpkgs.nixlore.dev>
+In-Reply-To: <582479@nixpkgs.nixlore.dev>
+References: <582479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582492
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582479#pullrequestreview-5759241888
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd00eddb7f4e973e2c78f59e77a78fbe0e46101.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
