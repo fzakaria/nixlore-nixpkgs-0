@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] tzdata: fix tests by running against the release timestamp
-Date: Tue, 03 Nov 2026 15:57:21 +0000
-Message-ID: <582730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: fix tests by running against the release timestamp
+Date: Tue, 03 Nov 2026 15:57:22 +0000
+Message-ID: <582730.patch.e2837c75aa05@nixpkgs.nixlore.dev>
+In-Reply-To: <582730@nixpkgs.nixlore.dev>
+References: <582730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582730/commits/e2837c75aa05407bf026547e3419892fb0666313
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #582577.
+fixes `nix-build -A tzdata`
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+sourced from
+<https://github.com/nixos/nixpkgs/pull/582265#issuecomment-6589507902>
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Sergei Trofimovich <slyich@gmail.com>
+(cherry picked from commit e3e93a80b81f03e0ef4092a9b1b5051fdf970286)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582730
-base-commit: 81349c19163af7e84b05ee004ceb2461eed105ee
+ pkgs/by-name/tz/tzdata/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index bd2f940b4bce..1da56ba558ad 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -106,6 +106,17 @@ stdenv.mkDerivation (finalAttrs: {
+     cp tzfile.h "$dev/include/tzfile.h"
+   '';
+ 
++  preCheck = ''
++    # Releases 2026e and 2026f fail if built on or after 2026-11-01
++    # Mitigate this and potential future issues by testing with the release timestamp
++    # See: https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
++    release_timestamp=$(awk '/^Release /{print $4, $5, $6; exit}' NEWS)
++    release_time_t=$(date -d"$release_timestamp" +%s)
++    checkFlagsArray+=(
++      "CHECK_NOW_TIMESTAMP=$release_time_t"
++    )
++  '';
++
+   setupHook = ./tzdata-setup-hook.sh;
+ 
+   # PostgreSQL is sensitive to tzdata updates, because the test-suite often breaks.
