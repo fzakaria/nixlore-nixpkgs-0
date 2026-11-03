@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.162 -> 2.0.164
-Date: Tue, 03 Nov 2026 04:08:28 +0000
-Message-ID: <582433.c6595205750@nixpkgs.nixlore.dev>
-In-Reply-To: <582433@nixpkgs.nixlore.dev>
-References: <582433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bluetooth-sensor-state-data: 1.9.0 -> 1.9.2
+Date: Tue, 03 Nov 2026 04:11:23 +0000
+Message-ID: <582421.c6595244194@nixpkgs.nixlore.dev>
+In-Reply-To: <582421@nixpkgs.nixlore.dev>
+References: <582421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582433#issuecomment-6595205750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582421#issuecomment-6595244194
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 582433`
-Commit: [`90020fbad0458e8deb3c381d7808c78603c62111`](https://github.com/NixOS/nixpkgs/commit/90020fbad0458e8deb3c381d7808c78603c62111) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90020fbad0458e8deb3c381d7808c78603c62111..pull/582433/head))
-Merge: [`9ef79edd315f53c07b64c04de5db042dc15bab54`](https://github.com/NixOS/nixpkgs/commit/9ef79edd315f53c07b64c04de5db042dc15bab54)
+Command: `nixpkgs-review pr 582421`
+Commit: [`b05f149c429e709daaff6a1356967877a68d61ad`](https://github.com/NixOS/nixpkgs/commit/b05f149c429e709daaff6a1356967877a68d61ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b05f149c429e709daaff6a1356967877a68d61ad..pull/582421/head))
+Merge: [`1f068787bdf28438e2d44ed1eef4f40e875c55a1`](https://github.com/NixOS/nixpkgs/commit/1f068787bdf28438e2d44ed1eef4f40e875c55a1)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41575849353/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41575972474/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,129 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1d1arhxm9hg1hh2c49hc4wgan0kpwr6x-automatic-timezoned-2.0.164
+  /nix/store/wg1v9cvqni99x3zbjnigjmvrcs3sxxr1-python3.13-bluetooth-sensor-state-data-1.9.2-dist \
+  /nix/store/d6ybhc5xp1ppqjxwakl3f5izd6y2409z-homeassistant-test-kegtron-2026.10.4 \
+  /nix/store/g229gbcz1158rsw4zslig1bkv260sqj3-python3.13-bluemaestro-ble-1.2.0 \
+  /nix/store/39xjfax862jlc8xkdp2iwlwcjypaddw3-python3.14-oralb-ble-1.1.3 \
+  /nix/store/p90hffldy7cimvbg6qsf7nf4mpy41qxh-python3.13-sensorpro-ble-1.0.0-dist \
+  /nix/store/hvwk55xyrvmkmifgr0q03j8q39vrmqxj-python3.14-sensirion-ble-0.1.1 \
+  /nix/store/f6kg9c0w1k6xbdgh66ayv841wzjnfbza-homeassistant-test-snooz-2026.10.4 \
+  /nix/store/6r57628jcii1xgaw2f0pbz7rnr9hli8v-python3.14-sensorpush-ble-1.9.0 \
+  /nix/store/krarlgzj495hc4i8wihrj2k04r5s9bjw-python3.14-leaone-ble-1.0.0-dist \
+  /nix/store/bw1hqr4r60hh90w6630xq15q45wm9pc0-python3.13-bluetooth-sensor-state-data-1.9.2 \
+  /nix/store/8vcwnk5ndpzv65spwsxga61p9pwz84nh-python3.14-bluetooth-sensor-state-data-1.9.2-dist \
+  /nix/store/r9v471igqrmcymjxcfq6qqwzwkpdg45y-python3.14-ninebot-ble-0.0.6 \
+  /nix/store/xqmsp5aw9ldfpyhg47kp9389g6184qx3-python3.14-thermopro-ble-1.1.4-dist \
+  /nix/store/i62gj6a0yg8j8s8s48d78vcbf1kbb5j5-python3.13-sensorpush-ble-1.9.0 \
+  /nix/store/rm8bb0dfcypgsn2gaaskvjrr96ls4vpq-python3.13-xiaomi-ble-1.21.1-dist \
+  /nix/store/m79hvq5y85sbfzh181xplpf742is2cb1-python3.14-moat-ble-0.1.1-dist \
+  /nix/store/vp5vnj3ai9vqygf1dghzm5wsm33kabam-python3.14-govee-ble-1.4.0-dist \
+  /nix/store/w26d3h872hzqk5hjcv1hygzv5jqbrvw1-python3.14-kegtron-ble-1.0.2-dist \
+  /nix/store/0iz95drij6a29adgmrwj4i9ks3yx2hj2-python3.13-victron-ble-ha-parser-0.8.0 \
+  /nix/store/sdavhzsnpvrnq75744rs4gmv6j40z9z3-homeassistant-test-thermobeacon-2026.10.4 \
+  /nix/store/yz7b103rryk7nfw7gw436ci3bsshqi0f-python3.14-mopeka-iot-ble-1.0.0 \
+  /nix/store/qy1pkxy7r5kpzcm4p953aagplxqddw2q-python3.14-bluetooth-sensor-state-data-1.9.2 \
+  /nix/store/mcx9pglc603h0fn1xa3chmdc95a75khw-python3.13-qingping-ble-1.3.0-dist \
+  /nix/store/ly7z8laggj12agk5p29rsb3s00pgn724-python3.13-xiaomi-ble-1.21.1 \
+  /nix/store/zmnh0jg48m7157hjs2ncqv1w02yb9qnh-python3.14-kegtron-ble-1.0.2 \
+  /nix/store/yblsg2a5x668yw3jqckcc9z6ng2j2582-python3.13-bthome-ble-3.25.0 \
+  /nix/store/m56asdq90sp6zkyffq4hr67kbdk2bbxh-python3.13-tilt-ble-1.0.1-dist \
+  /nix/store/64dpbd4z2hlzifdvcp96zb6760w7xcp7-python3.14-rapt-ble-2.0.0-dist \
+  /nix/store/r66mzc5442dqy0j69sqb72gwllp068gw-homeassistant-test-bthome-2026.10.4 \
+  /nix/store/mb1icg6gi8gz3d6a2h7hni8x751nlgnv-python3.14-oralb-ble-1.1.3-dist \
+  /nix/store/3m0y45ksgfq4m0wf7kij16f6ziarjxvd-python3.13-bluemaestro-ble-1.2.0-dist \
+  /nix/store/54shj3dn5qmvkyr22spw8y03v2if2wfv-python3.14-inkbird-ble-1.7.1 \
+  /nix/store/y68s5ymy9hnjhhn8ysqc90jfy0jjxifz-python3.14-atc-ble-0.1.0-dist \
+  /nix/store/azcnyf77lv9cyz5l6qjjr3dpd66znkqq-python3.13-chefiq-ble-1.0.1 \
+  /nix/store/4f53hap0spzfiy9b9gi54man49dx4yaa-python3.13-rapt-ble-2.0.0 \
+  /nix/store/m49wjy6n6k812z07d2njw0xqf9bv9whd-python3.13-bthome-ble-3.25.0-dist \
+  /nix/store/9hg4z2pb1xppsfj4wff7fi93mfj0qqn7-python3.14-tilt-ble-1.0.1 \
+  /nix/store/l47rg1w4vgfhbh97pi1rvv526h5cbbwm-python3.14-pysnooz-0.10.0-dist \
+  /nix/store/33xgdaf5kcr026a2a1v5my42w2apcaij-python3.14-ruuvitag-ble-0.4.0 \
+  /nix/store/qw8kccn9h9vi2iilkyyr7ph5ng2j5lnd-python3.13-inkbird-ble-1.7.1 \
+  /nix/store/c9rx92iahfnf026jr90cbhg56ya84vgx-python3.13-kegtron-ble-1.0.2 \
+  /nix/store/z1lmhmmfsabrdvalm10zp0naqyd9b5py-python3.14-sensorpush-ble-1.9.0-dist \
+  /nix/store/5668d0j0r0zsw27bdnj7jfv24m67m4x1-python3.14-bluemaestro-ble-1.2.0 \
+  /nix/store/p25mw20gzpgw9q2nzfhsiib5knbicxfm-python3.14-sensorpro-ble-1.0.0-dist \
+  /nix/store/dlhhk474y8klg84qcw0943dcjpkn5b0y-homeassistant-test-sensirion_ble-2026.10.4 \
+  /nix/store/rpjs4v38napnwds2kv3qqrx9alzh37my-python3.14-leaone-ble-1.0.0 \
+  /nix/store/skx63jw4il9jvn4scm8k718vbf74yasz-python3.14-bthome-ble-3.25.0-dist \
+  /nix/store/lba849ax30yac8hq1aiw99yxq0f8zap0-python3.13-ruuvitag-ble-0.4.0 \
+  /nix/store/pn9nrk6kgbg7jiz7dpcng8x461hrbyc1-python3.13-ninebot-ble-0.0.6 \
+  /nix/store/c4l3ksww14f61wbg8fif0qv3zq58f4jj-python3.13-sensorpro-ble-1.0.0 \
+  /nix/store/p15g96phvnk5wbsvkgffpmlhx91rypm3-python3.13-rapt-ble-2.0.0-dist \
+  /nix/store/1s9f3r3isfc34i83glp6h9dm9mn2hs6j-python3.14-8none1-lednetwf_ble-2.0.0 \
+  /nix/store/lddgabw6zqdvls9sirn0sa37d1jp67nx-python3.13-oralb-ble-1.1.3-dist \
+  /nix/store/9gms7i3cvgm8lvbm0i7vjhfvj56wz56s-python3.14-thermopro-ble-1.1.4 \
+  /nix/store/bizyd7grsg6g3303c910nkz40vzwyhkl-python3.13-inkbird-ble-1.7.1-dist \
+  /nix/store/9a4s40m1qnwy2d1pqrr4yagrm6kx7q3x-python3.13-pysnooz-0.10.0 \
+  /nix/store/pk92dj927c4cak8kqjhyrv9wj9xh5zzi-python3.13-thermopro-ble-1.1.4 \
+  /nix/store/naf6nyvgq07pghnqysw52l14a56303cc-python3.14-xiaomi-ble-1.21.1-dist \
+  /nix/store/fcvzizwsh8xqlv8qb9j5vvnchi0xxmay-python3.14-tilt-ble-1.0.1-dist \
+  /nix/store/7vzknwfqdl6rnknd78p70iq8ami0ab4i-homeassistant-test-victron_ble-2026.10.4 \
+  /nix/store/rrh2qdj7i2gagx8n5p0kj8ls9q2vphyb-python3.14-ninebot-ble-0.0.6-dist \
+  /nix/store/w98ch4yajibzd5p9c5153y46gqsirwhy-python3.14-bluemaestro-ble-1.2.0-dist \
+  /nix/store/706khazhqmvz0l43ar3dja6jx8gpd5rj-python3.13-govee-ble-1.4.0 \
+  /nix/store/fdwdlnikwhasabcsy6igwngcsq7dfagl-homeassistant-test-sensorpro-2026.10.4 \
+  /nix/store/hrhwrsjykg6zfs52ymqw9l4ajz246x2p-homeassistant-test-moat-2026.10.4 \
+  /nix/store/g2fk2414m1d8p9fw7px4kbnvx339yc77-python3.14-sensorpro-ble-1.0.0 \
+  /nix/store/7myk1mphvmxhv7xx9vq6v6zcdncckm1f-python3.14-sensirion-ble-0.1.1-dist \
+  /nix/store/1rc4yn798q4ymv1g66xfdmh1x1s1w3gn-homeassistant-test-leaone-2026.10.4 \
+  /nix/store/gl852z7irxvfi1jw5gy7pwn732fbl9ib-homeassistant-test-thermopro-2026.10.4 \
+  /nix/store/8w49wrrqr7kwvmkvj6s9lwxj7yzqjjpn-python3.13-sensirion-ble-0.1.1-dist \
+  /nix/store/xcp56kxp38s4hmwbyn6ycmjfwdfrr1qd-python3.13-leaone-ble-1.0.0-dist \
+  /nix/store/5fyi86aia6x6v4yx019dyl4vk4jb7na5-python3.14-moat-ble-0.1.1 \
+  /nix/store/jd609p2gydx71g9mdv7f6q7xsk60dsdn-python3.13-atc-ble-0.1.0 \
+  /nix/store/dklc98hqhxpxyri4qd2ic1rlwrqrj24m-python3.13-mopeka-iot-ble-1.0.0 \
+  /nix/store/4f1k3dvy6j2gbfrqwnfvc5whcy7n6q1q-python3.13-govee-ble-1.4.0-dist \
+  /nix/store/xg85g0ni30zm4rvb6kjnj2x4kq9mv4bx-homeassistant-test-bluemaestro-2026.10.4 \
+  /nix/store/4z0m1ibf45dfkl4ximivl8gqlbixwr1v-python3.13-thermobeacon-ble-1.0.0 \
+  /nix/store/mg8pp8cq0f21gxicv18h6wn68d5ppdxg-python3.13-chefiq-ble-1.0.1-dist \
+  /nix/store/wqa0qy5l9z8kakaa4xp02cs2fs5vya1i-python3.14-govee-ble-1.4.0 \
+  /nix/store/kgn0af2ri9v7jwz2lvc2iyixdp3pxijr-homeassistant-test-govee_ble-2026.10.4 \
+  /nix/store/06njgjscbvn0kqa90bpiwbc4c6dxvk3d-python3.14-victron-ble-ha-parser-0.8.0-dist \
+  /nix/store/xsv6c25ib4hddcn7lxmwdnf13pb7r3yq-homeassistant-test-rapt_ble-2026.10.4 \
+  /nix/store/5z03cxkb8sk0vhdm3xsayy5xkmx9kqqg-python3.13-thermobeacon-ble-1.0.0-dist \
+  /nix/store/vl6rvkf7gvkj22q2ncf3b4697lmlnb87-python3.13-leaone-ble-1.0.0 \
+  /nix/store/h1b0bd9nv2wk620v5q7fl51vmcv5q4yi-python3.13-ninebot-ble-0.0.6-dist \
+  /nix/store/5lfi5580laywl38rfld2mh7sxyd10xpk-python3.14-atc-ble-0.1.0 \
+  /nix/store/g8q0wpdr55x4rlc9ff4f7np3s3a3r06z-python3.14-thermobeacon-ble-1.0.0-dist \
+  /nix/store/jj501wi1ab5a1x0ix882q1ra0smf1skm-python3.14-qingping-ble-1.3.0-dist \
+  /nix/store/hc48pqk001almh1x3pg6hfrl3pv4r77w-python3.14-xiaomi-ble-1.21.1 \
+  /nix/store/5r1j7ffzq8xisyl3gpssnpcwy56c4ng0-homeassistant-test-xiaomi_ble-2026.10.4 \
+  /nix/store/vnhk3l01in6likicasnqcqbv27iy0m0m-python3.14-thermobeacon-ble-1.0.0 \
+  /nix/store/vpp99wjd269639s133s6ps7bf5a97g6v-python3.13-victron-ble-ha-parser-0.8.0-dist \
+  /nix/store/zs7zkbbci1b7h8mmgsn6xry5pw67ma9y-homeassistant-test-qingping-2026.10.4 \
+  /nix/store/vgsg9bc0h25845pf8lly238lgl7mfiy7-homeassistant-test-inkbird-2026.10.4 \
+  /nix/store/p37v6ccw3sxprl9icl7b54rmhg24pqpw-python3.14-ruuvitag-ble-0.4.0-dist \
+  /nix/store/awza5mbv8bjq0ipmjg34i3fysc95zjv9-python3.14-inkbird-ble-1.7.1-dist \
+  /nix/store/7dx1iqjahhmllrh7bsxq993bv1fkybzz-python3.13-mopeka-iot-ble-1.0.0-dist \
+  /nix/store/zjbr61cdx7asy3lgi4yk7kp1wvnmhkxd-python3.14-chefiq-ble-1.0.1 \
+  /nix/store/zscfdyam1sblv6cwwmc2sijxwqvay5yh-homeassistant-test-ruuvitag_ble-2026.10.4 \
+  /nix/store/az4818i4wfbp2m488bg2v3igadhy543l-python3.13-moat-ble-0.1.1-dist \
+  /nix/store/vzs41hs3dlxgkqfwbyxvimigf3s1vvh1-python3.14-qingping-ble-1.3.0 \
+  /nix/store/m7hs1abd2ki2hivax72cizyb191sjl09-homeassistant-test-chef_iq-2026.10.4 \
+  /nix/store/rv7x8i2iyap0raam5d8cv52ajn89sng7-python3.13-oralb-ble-1.1.3 \
+  /nix/store/6ajs6zkwpwayykgp9nm29f41j5pci08y-homeassistant-test-tilt_ble-2026.10.4 \
+  /nix/store/zwv1avq19rvr68lkr4kz757xqqzd5rwk-python3.14-victron-ble-ha-parser-0.8.0 \
+  /nix/store/jbz7d1fp96xhshc9wjrfwpv60j4gl922-python3.13-atc-ble-0.1.0-dist \
+  /nix/store/j8dn6f8xvvjyx0i87mrd2jrlrird66f5-python3.13-moat-ble-0.1.1 \
+  /nix/store/avilrmp8flr9j2bzsv5id89lfnzfryal-python3.14-bthome-ble-3.25.0 \
+  /nix/store/vx28k4y3r4qidsl1070z33lqch00x0pg-python3.13-qingping-ble-1.3.0 \
+  /nix/store/4ykr5fa5r8njcwzh109a7s7m1vjn261h-homeassistant-test-oralb-2026.10.4 \
+  /nix/store/w8mkfsnfvmh908a707zhgkg58ihvmhz8-python3.13-sensorpush-ble-1.9.0-dist \
+  /nix/store/ppm3f6hzj4zp01w1mw94fccwzdmxypnj-homeassistant-test-mopeka-2026.10.4 \
+  /nix/store/gr3kvbnrx1ylhcsaj785pgmwnnxqpxfv-python3.13-sensirion-ble-0.1.1 \
+  /nix/store/nc98m9k8y8075vgiyn2b8c8pw62a3nlz-python3.13-tilt-ble-1.0.1 \
+  /nix/store/92qm4s2vfjm6dyjhj06d97xd1mifxlb0-python3.13-kegtron-ble-1.0.2-dist \
+  /nix/store/lnwpl5cnjdwkldvjhb2wn1pajiydwhic-python3.13-ruuvitag-ble-0.4.0-dist \
+  /nix/store/ykxb0xia7v1dsm4m56l804f1zg9qpn62-python3.13-thermopro-ble-1.1.4-dist \
+  /nix/store/5dknpjblz50xkfk727hc652cld60bwrl-python3.14-chefiq-ble-1.0.1-dist \
+  /nix/store/qmgrcfd8127snpn9bkmrx1jkn7gh3ba2-python3.14-rapt-ble-2.0.0 \
+  /nix/store/c1i612219zaphwf63hbchisys2f2pmjx-homeassistant-test-sensorpush-2026.10.4 \
+  /nix/store/z980m3v49a5l4h6kvmy6n0sg4q0ci3ib-python3.14-pysnooz-0.10.0 \
+  /nix/store/za3pa3ahvfy20bzmxpn4lbbn49lqzz64-python3.13-pysnooz-0.10.0-dist \
+  /nix/store/5vbcq0f7ivjd3yxdssc2dygp0nm2f3h6-python3.14-mopeka-iot-ble-1.0.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +164,284 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/g4dqsbpk5z2m82gx2vxm4cx136yi7w1h-automatic-timezoned-2.0.164
+  /nix/store/vz9x9xqwbhrgihw4jn523wvv70c7pc6h-python3.14-thermobeacon-ble-1.0.0-dist \
+  /nix/store/cng4ijk5n9f0ah75d3vfd0q2g7c0j3hh-python3.14-moat-ble-0.1.1 \
+  /nix/store/2lk68y6wh488sic1a4w5idfb6q9y1z2s-homeassistant-test-moat-2026.10.4 \
+  /nix/store/ycvijr2w3r3xcmg6bn9rmr2kccyr659h-python3.14-qingping-ble-1.3.0 \
+  /nix/store/kykck94nwgpk7vwqzzkym4zf5aaks42v-python3.14-oralb-ble-1.1.3 \
+  /nix/store/apcvr9ns4mxi74njbpsjf0ssns39f6b8-python3.13-sensorpush-ble-1.9.0 \
+  /nix/store/sl85576b53sl5r2shqb3lwj7s82144pl-python3.13-inkbird-ble-1.7.1 \
+  /nix/store/ibk6yhxqfa20lgh5bkkradanhdxzkygd-python3.14-bluemaestro-ble-1.2.0 \
+  /nix/store/i8yg8xsjd6dw95fj7b4g2f15xqrdhhvp-python3.14-sensorpush-ble-1.9.0 \
+  /nix/store/q289qa2r4adh7nxfnm7yipvn1vxbrdak-python3.14-pysnooz-0.10.0-dist \
+  /nix/store/qlzc0vr7nfwkjrpgq0ll8k4cn83w44sh-python3.13-xiaomi-ble-1.21.1-dist \
+  /nix/store/d2gvcl7944gg2ym8vwdv74qwnmjk08mq-python3.14-sensorpro-ble-1.0.0-dist \
+  /nix/store/w1msbrchph46xjdyf5s1868087n9qn9n-python3.13-chefiq-ble-1.0.1-dist \
+  /nix/store/ai3rzh844nbwsaasnc2dwkwiz4bdddlp-homeassistant-test-victron_ble-2026.10.4 \
+  /nix/store/qravji0h26bx9hnxvfs5gf99i8p59qk4-homeassistant-test-sensorpush-2026.10.4 \
+  /nix/store/q81lf8anpayb70s6g71iap329757ihgk-python3.13-oralb-ble-1.1.3 \
+  /nix/store/5pihksp921r401dl2nbyblykhmrkjlk4-python3.13-moat-ble-0.1.1 \
+  /nix/store/687cksvv6d4x17kk2p29c20pyrl4p1iz-python3.14-mopeka-iot-ble-1.0.0 \
+  /nix/store/96dx0df6nspj51pci2qkin8q0df4qjz1-python3.13-rapt-ble-2.0.0 \
+  /nix/store/pcpqa5nna2vav4z9a5sqjmhwc0dlhbv1-python3.14-pysnooz-0.10.0 \
+  /nix/store/03n8z30728mcj21cz5yxbwkswx3ji4l8-python3.14-thermobeacon-ble-1.0.0 \
+  /nix/store/3p9lxpizff1ni2l0q60l3mb2gvs7qmmq-python3.13-tilt-ble-1.0.1 \
+  /nix/store/r4zhkf7bimhbai91bf5kld1rp0wqcxk1-python3.13-victron-ble-ha-parser-0.8.0-dist \
+  /nix/store/aaypyan5pfhjp3563pdhrbsf4xqwxhlx-homeassistant-test-rapt_ble-2026.10.4 \
+  /nix/store/q90a9882gjhly92cry22spvg59gng4l0-python3.13-mopeka-iot-ble-1.0.0 \
+  /nix/store/3xhx8k12y9hgb5811bxksx2fggpkhkp1-homeassistant-test-mopeka-2026.10.4 \
+  /nix/store/vmwmvph4ykc1wa1wcmx8m1qzlx11w049-python3.14-sensorpro-ble-1.0.0 \
+  /nix/store/fhmbk5kfbmnq2vkp17qhpxilsxlfnrs4-python3.13-bthome-ble-3.25.0 \
+  /nix/store/hz6p7vz6miw38mlvz5dif0gg2wff5wqr-homeassistant-test-govee_ble-2026.10.4 \
+  /nix/store/pica0yp0w2fba952z73wx81d17gxyl1z-python3.13-xiaomi-ble-1.21.1 \
+  /nix/store/6jx00497m53f80wrs3f2fzmvi4fzg37h-python3.14-leaone-ble-1.0.0 \
+  /nix/store/497wayqv1ky9awn1dvgd52a581ak7xkh-python3.14-ruuvitag-ble-0.4.0 \
+  /nix/store/aj280z47kfj19cbn2p1dc1i2wwpy6r5m-python3.14-ruuvitag-ble-0.4.0-dist \
+  /nix/store/cda06c0qanqys1h2jl2q22qrc3cclbk2-python3.13-ninebot-ble-0.0.6 \
+  /nix/store/55vb9kbvkbw00f06hsvsp9f7llwjxdjm-python3.14-bthome-ble-3.25.0 \
+  /nix/store/3x2sdjcx5wbf4m27l77pvajrvbb52d5f-python3.13-qingping-ble-1.3.0 \
+  /nix/store/lmswyxhm0x8zdnqsdysq9p7y8n02jyzp-homeassistant-test-bthome-2026.10.4 \
+  /nix/store/wmzqvi0awxnn6i3i9g5k176xy8x1z2z6-python3.14-tilt-ble-1.0.1-dist \
+  /nix/store/lasl1im8sac430jb29ydkfp8zb9f7s98-python3.14-moat-ble-0.1.1-dist \
+  /nix/store/x97zznrjc2qjvrh7myzhhd29l90092l9-python3.14-atc-ble-0.1.0 \
+  /nix/store/djk84yp92lzw0s09k4d4viqwyzhgzb8y-python3.13-bluetooth-sensor-state-data-1.9.2 \
+  /nix/store/n75k0h8yj0zwbz2ncjmbyaalgnd4xr6d-python3.14-rapt-ble-2.0.0-dist \
+  /nix/store/f1m6drj9kcvg6mpzyzc73g6kzij8fn5w-python3.14-8none1-lednetwf_ble-2.0.0 \
+  /nix/store/yk289acm7gg52hdi7amncxc2m907d7ls-homeassistant-test-sensorpro-2026.10.4 \
+  /nix/store/5ijcjrmn0laknrdnc07y7mdl2fbfjfc5-python3.13-govee-ble-1.4.0-dist \
+  /nix/store/7i6y0qzmbdl42r81qf7p6v3z8qs9294l-homeassistant-test-leaone-2026.10.4 \
+  /nix/store/4i80lydiy8s746i1nn5qgcbg9nj8650i-python3.13-ruuvitag-ble-0.4.0-dist \
+  /nix/store/fdvnkxxjcni59g89dxbk1xv77plhvza1-python3.14-qingping-ble-1.3.0-dist \
+  /nix/store/c2ynbm8dn06c20flrzxrk5y8na0w0cjz-python3.14-inkbird-ble-1.7.1-dist \
+  /nix/store/yjx5v71q6bc4qwakvf2ck3mwarhb5drk-python3.14-bluemaestro-ble-1.2.0-dist \
+  /nix/store/aimfnkn4bn8gk158id5q972kwn6h8kdr-python3.13-mopeka-iot-ble-1.0.0-dist \
+  /nix/store/8m1gcsa486hv5yg1d7q7ggynp2m23ivs-python3.14-oralb-ble-1.1.3-dist \
+  /nix/store/x39xi3j8bvbd2qsnz7cggda2w1agjbmd-python3.13-sensorpro-ble-1.0.0 \
+  /nix/store/p52pz1041js5wnhmv9xmkd1pciwnn01c-python3.13-tilt-ble-1.0.1-dist \
+  /nix/store/50f4vkay3pynmfxc2xy5pfqf5q5wc687-homeassistant-test-chef_iq-2026.10.4 \
+  /nix/store/gdjh445w5smnyrk2a3pjmq5vaw5jxy7b-homeassistant-test-thermopro-2026.10.4 \
+  /nix/store/a7bhsji0spb3y373040x3shsh104zkqj-python3.13-kegtron-ble-1.0.2 \
+  /nix/store/7sv4sidnl1nmp33kb6b1gavl1j06q8v2-python3.14-leaone-ble-1.0.0-dist \
+  /nix/store/2c1fiwkng6lipy26vr847yzhbx6mndyg-python3.13-qingping-ble-1.3.0-dist \
+  /nix/store/kwkg9j60x1176hyx0hjccjmlsf6lrhcy-python3.14-rapt-ble-2.0.0 \
+  /nix/store/gqh6x4y1cjgqygpgw6ph0fam2imz8a13-python3.13-atc-ble-0.1.0-dist \
+  /nix/store/sxnp6ijj999fqi55nadywk5raxg8wna2-homeassistant-test-snooz-2026.10.4 \
+  /nix/store/4f46rmi5pr6q385l4m829igasi41vx7f-python3.13-pysnooz-0.10.0-dist \
+  /nix/store/rlvv01nyb3wfl9vxgql56w95wrasw130-python3.13-thermobeacon-ble-1.0.0 \
+  /nix/store/4al8g6vm7f3dnbvpl7jz1p80y1qvlb1p-python3.14-sensirion-ble-0.1.1-dist \
+  /nix/store/7456997n3s5js6zcwqyg95r535bhx3kk-python3.13-atc-ble-0.1.0 \
+  /nix/store/slgkl81p51cip8fl41q73fdbcrn6ig2h-python3.13-kegtron-ble-1.0.2-dist \
+  /nix/store/n8xpfma2i5n6igbp75v0062zh85zbjzf-python3.14-kegtron-ble-1.0.2-dist \
+  /nix/store/prc9zncbx27fmx8kh77pj0ggy8hxbcxz-homeassistant-test-sensirion_ble-2026.10.4 \
+  /nix/store/zk5b99nlcm0nm7wam4qgyqdra5wkp14k-homeassistant-test-bluemaestro-2026.10.4 \
+  /nix/store/a0z6lw8k6n7qyf3a2raxsrcq342ai2z2-python3.14-kegtron-ble-1.0.2 \
+  /nix/store/h6vkbbmnc56hnszvd2kb690is5y4s0x3-python3.13-sensorpush-ble-1.9.0-dist \
+  /nix/store/9l2539x0q7p4ykir9ny6yy5ighsl70q0-python3.13-thermopro-ble-1.1.4-dist \
+  /nix/store/kkc3ba3nlvnhm55w719wj1h4k0wsiqik-python3.13-sensirion-ble-0.1.1-dist \
+  /nix/store/79hp8ifl717isg159flnjwmfsm5qzkww-python3.14-xiaomi-ble-1.21.1 \
+  /nix/store/4q2r94w9r0abbin981bjhn5xa0skjw8x-homeassistant-test-qingping-2026.10.4 \
+  /nix/store/ssjxpcpavzh2jxxji9mywsm9baqrfzg6-python3.14-bluetooth-sensor-state-data-1.9.2 \
+  /nix/store/rlwgys7w43jqb29mikikx42sw1dblig9-python3.13-sensirion-ble-0.1.1 \
+  /nix/store/zyy4nfw4p062msvgl1hysjpsk32ll3f0-python3.14-sensorpush-ble-1.9.0-dist \
+  /nix/store/w7dn8l53c0rpsfbiy7f4gli3449azvdv-python3.13-bthome-ble-3.25.0-dist \
+  /nix/store/6m24hvgdj39cz8l1c3sn5hrhn0gl0rgr-python3.14-thermopro-ble-1.1.4 \
+  /nix/store/znphhsa5lajq9114nchc2ac5hcq2ck5b-python3.14-bthome-ble-3.25.0-dist \
+  /nix/store/l7cpb354qpkz4v1lzqkpjycqvjrnfsx5-python3.14-ninebot-ble-0.0.6-dist \
+  /nix/store/bkffngmbb2n04s90c42rasvsz64acyis-python3.14-thermopro-ble-1.1.4-dist \
+  /nix/store/rlc0lrk1470nmivqvzm9w3386zbpia8m-python3.14-victron-ble-ha-parser-0.8.0 \
+  /nix/store/48yzjwykphr7ld5vzanhpv8r7b2xnw4f-python3.14-govee-ble-1.4.0-dist \
+  /nix/store/aj0f9h91jpk0vv4i316qnwcqc8d3l2xj-homeassistant-test-tilt_ble-2026.10.4 \
+  /nix/store/85ibkldsya1bma6h24rzmmqlmmb3qcd6-python3.13-rapt-ble-2.0.0-dist \
+  /nix/store/5480isjjylrdzk0zjz0c80qvvmag0p7d-python3.13-victron-ble-ha-parser-0.8.0 \
+  /nix/store/0bwmvcsv660iy9sv1gxdc10hzgipzpaf-python3.13-bluemaestro-ble-1.2.0 \
+  /nix/store/dsflx5ilpzdacqxsn9vib7vi1s2yzw1q-python3.14-sensirion-ble-0.1.1 \
+  /nix/store/7fynzlcn7ppgmb6329izlrap6zacd98p-python3.14-tilt-ble-1.0.1 \
+  /nix/store/spsg23nafdkm9plsyydmrqajyhd7v4sg-python3.13-thermopro-ble-1.1.4 \
+  /nix/store/qjhqiyikgzjgmnlw9kjd3ahpyy2pa528-python3.14-bluetooth-sensor-state-data-1.9.2-dist \
+  /nix/store/91y4621z4m40i1m9msmcibv7avj1zan7-python3.14-chefiq-ble-1.0.1-dist \
+  /nix/store/x6iv1pm5nds047f4lil6pyywcsyr1py2-homeassistant-test-kegtron-2026.10.4 \
+  /nix/store/hbwl752y6xpvbi05917rr0ycgqn3090r-python3.13-ruuvitag-ble-0.4.0 \
+  /nix/store/xfyxj55wja43i82pknw8qf5ad50l22i5-python3.13-oralb-ble-1.1.3-dist \
+  /nix/store/6yqi30psyzawhipnycpa0vnm67cgb34q-python3.13-leaone-ble-1.0.0 \
+  /nix/store/i3nn3p24753gdkdakwmigcl1fiaf4zqw-homeassistant-test-inkbird-2026.10.4 \
+  /nix/store/ry9kd9qbv3s8qapcvz0ylvryhv2k2vd8-python3.14-ninebot-ble-0.0.6 \
+  /nix/store/p69jbx4x4cpmm7srxlyay8l7vdpq8zl0-python3.13-bluemaestro-ble-1.2.0-dist \
+  /nix/store/36k8rgwfrl0k8489ll9j508j8yf2qz21-python3.13-moat-ble-0.1.1-dist \
+  /nix/store/dj4c3bgs3i0nk2bn0hl1rxcmx134hy98-python3.14-inkbird-ble-1.7.1 \
+  /nix/store/7p7nysq6idk8nk64h2ad2v9pnif15yzs-python3.13-sensorpro-ble-1.0.0-dist \
+  /nix/store/23njkrrjkn730211irvll5d4gn2nl270-python3.14-atc-ble-0.1.0-dist \
+  /nix/store/0lqxwi0ldpm5grg3vg2bldzjkr6w9dbn-python3.13-leaone-ble-1.0.0-dist \
+  /nix/store/frfdd3rzjgsrpqzdb2zj83a59dg5g9b0-python3.13-bluetooth-sensor-state-data-1.9.2-dist \
+  /nix/store/i38h15zajkg4g7268hgpk62bcdn1bm3s-python3.14-mopeka-iot-ble-1.0.0-dist \
+  /nix/store/09xm5qb67mm76z0r2mcj06k03ccchi8k-python3.13-pysnooz-0.10.0 \
+  /nix/store/x4ibqg58p56bdqvny3hprpd09xvpkdq7-homeassistant-test-ruuvitag_ble-2026.10.4 \
+  /nix/store/3m2jaidkkymh8lixls34vri6lx2d9q44-python3.14-xiaomi-ble-1.21.1-dist \
+  /nix/store/s4rkw3bhvz5bja177khdbknrh2gbm7fy-python3.13-chefiq-ble-1.0.1 \
+  /nix/store/frkrlnas5d49cx773h53nvvw2ch9sgln-python3.13-ninebot-ble-0.0.6-dist \
+  /nix/store/5k9majd4hqxh2nrjikk411a5xnwkqbpj-python3.14-chefiq-ble-1.0.1 \
+  /nix/store/dbbza2a45w52nxzbrh0x0ns3jg7ylyhz-homeassistant-test-thermobeacon-2026.10.4 \
+  /nix/store/b6fz9b90sid0q56ahd3sd1gcswjx3ynm-homeassistant-test-oralb-2026.10.4 \
+  /nix/store/asaqn1ynqnvh3xfsv40yffcfcz6g1ikn-python3.14-victron-ble-ha-parser-0.8.0-dist \
+  /nix/store/31j3v8931503p2scciapkjvzajn0r4mw-python3.13-inkbird-ble-1.7.1-dist \
+  /nix/store/59i4pd0cqs44sdyyqglnf8znjnwpc6fa-python3.13-govee-ble-1.4.0 \
+  /nix/store/x9x7vcsxgwfqyjfnwa0wqrvmm844xcc3-python3.13-thermobeacon-ble-1.0.0-dist \
+  /nix/store/mmjcls4504r0ikxav99rrrs34gdpm44l-python3.14-govee-ble-1.4.0 \
+  /nix/store/xyzx8ymfh13623gqh31sng27bpr30k7y-homeassistant-test-xiaomi_ble-2026.10.4
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 73 packages built:
 
-- automatic-timezoned
+- home-assistant-custom-components.lednetwf_ble
+- python313Packages.bluemaestro-ble
+- python313Packages.bthome-ble
+- python313Packages.chefiq-ble
+- python313Packages.govee-ble
+- python313Packages.inkbird-ble
+- python313Packages.atc-ble
+- python313Packages.leaone-ble
+- python313Packages.moat-ble
+- python313Packages.mopeka-iot-ble
+- python313Packages.ninebot-ble
+- python313Packages.oralb-ble
+- python313Packages.kegtron-ble
+- python313Packages.qingping-ble
+- python313Packages.rapt-ble
+- python313Packages.ruuvitag-ble
+- python313Packages.sensirion-ble
+- python313Packages.sensorpro-ble
+- python313Packages.sensorpush-ble
+- python313Packages.thermobeacon-ble
+- python313Packages.thermopro-ble
+- python313Packages.tilt-ble
+- python313Packages.victron-ble-ha-parser
+- python313Packages.xiaomi-ble
+- python313Packages.bluetooth-sensor-state-data
+- python314Packages.atc-ble
+- python314Packages.bluetooth-sensor-state-data
+- python314Packages.bthome-ble
+- python314Packages.chefiq-ble
+- python313Packages.pysnooz
+- python314Packages.govee-ble
+- python314Packages.kegtron-ble
+- python314Packages.leaone-ble
+- python314Packages.moat-ble
+- python314Packages.mopeka-iot-ble
+- python314Packages.bluemaestro-ble
+- python314Packages.oralb-ble
+- python314Packages.ninebot-ble
+- python314Packages.qingping-ble
+- python314Packages.rapt-ble
+- python314Packages.ruuvitag-ble
+- python314Packages.pysnooz
+- python314Packages.sensorpro-ble
+- python314Packages.sensorpush-ble
+- python314Packages.thermobeacon-ble
+- python314Packages.thermopro-ble
+- python314Packages.tilt-ble
+- python314Packages.victron-ble-ha-parser
+- python314Packages.xiaomi-ble
+- python314Packages.sensirion-ble
+- python314Packages.inkbird-ble
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.chef_iq
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.sensorpro
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.tilt_ble
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 73 packages built:
 
-- automatic-timezoned
+- home-assistant-custom-components.lednetwf_ble
+- python313Packages.bluemaestro-ble
+- python313Packages.atc-ble
+- python313Packages.chefiq-ble
+- python313Packages.govee-ble
+- python313Packages.inkbird-ble
+- python313Packages.kegtron-ble
+- python313Packages.leaone-ble
+- python313Packages.moat-ble
+- python313Packages.mopeka-iot-ble
+- python313Packages.ninebot-ble
+- python313Packages.oralb-ble
+- python313Packages.bthome-ble
+- python313Packages.qingping-ble
+- python313Packages.rapt-ble
+- python313Packages.ruuvitag-ble
+- python313Packages.sensirion-ble
+- python313Packages.sensorpro-ble
+- python313Packages.sensorpush-ble
+- python313Packages.thermobeacon-ble
+- python313Packages.thermopro-ble
+- python313Packages.tilt-ble
+- python313Packages.victron-ble-ha-parser
+- python313Packages.xiaomi-ble
+- python313Packages.bluetooth-sensor-state-data
+- python314Packages.atc-ble
+- python314Packages.bluetooth-sensor-state-data
+- python314Packages.bthome-ble
+- python314Packages.chefiq-ble
+- python314Packages.govee-ble
+- python314Packages.inkbird-ble
+- python314Packages.kegtron-ble
+- python314Packages.leaone-ble
+- python314Packages.moat-ble
+- python314Packages.mopeka-iot-ble
+- python314Packages.ninebot-ble
+- python314Packages.oralb-ble
+- python314Packages.bluemaestro-ble
+- python314Packages.qingping-ble
+- python314Packages.rapt-ble
+- python314Packages.ruuvitag-ble
+- python314Packages.sensirion-ble
+- python314Packages.sensorpro-ble
+- python314Packages.sensorpush-ble
+- python314Packages.thermobeacon-ble
+- python314Packages.thermopro-ble
+- python314Packages.tilt-ble
+- python314Packages.victron-ble-ha-parser
+- python314Packages.xiaomi-ble
+- python314Packages.pysnooz
+- python313Packages.pysnooz
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.chef_iq
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.tilt_ble
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.sensorpro
