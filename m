@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {doc/qt,kdePackages}: split qtWrapperArgs properly
-Date: Mon, 02 Nov 2026 20:28:55 +0000
-Message-ID: <579330.closed.1793651335@nixpkgs.nixlore.dev>
-In-Reply-To: <579330@nixpkgs.nixlore.dev>
-References: <579330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.doclang: 0.7.3 -> 0.8.0
+Date: Tue, 03 Nov 2026 02:24:58 +0000
+Message-ID: <579475.merged.1793672698@nixpkgs.nixlore.dev>
+In-Reply-To: <579475@nixpkgs.nixlore.dev>
+References: <579475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579330
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579475
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5085f55dbc7bfa8c434f7b5efe4be66e6392871e.
