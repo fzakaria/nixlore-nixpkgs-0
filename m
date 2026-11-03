@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpflow: fix IP payload length out-of-bounds read
-Date: Tue, 03 Nov 2026 15:23:48 +0000
-Message-ID: <582494.c6607756630@nixpkgs.nixlore.dev>
-In-Reply-To: <582494@nixpkgs.nixlore.dev>
-References: <582494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic-client: enable structuredAttrs
+Date: Tue, 03 Nov 2026 16:03:57 +0000
+Message-ID: <582472.rc4457202479@nixpkgs.nixlore.dev>
+In-Reply-To: <582472.patch.e1e8cb6c7679@nixpkgs.nixlore.dev>
+References: <582472@nixpkgs.nixlore.dev> <582472.patch.e1e8cb6c7679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582494#issuecomment-6607756630
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582472#discussion_r4457202479
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582722
+> diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
+> @@ -37,7 +39,7 @@ rustPlatform.buildRustPackage {
+>  
+>    buildInputs = lib.optional needNixInclude nix ++ [ boost ];
+>  
+> -  cargoBuildFlags = lib.concatMapStrings (c: "-p ${c} ") crates;
+> +  cargoBuildFlags = lib.map (c: "--package=${c}") crates;
+
+```suggestion
+  cargoBuildFlags = map (c: "--package=${c}") crates;
+```
