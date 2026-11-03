@@ -1,30 +1,30 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.archinfo: 10.0.4 -> 10.0.5
-Date: Tue, 03 Nov 2026 19:01:57 +0000
-Message-ID: <582795.patch.ee6ada88ea06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.pyvex: 10.0.4 -> 10.0.5
+Date: Tue, 03 Nov 2026 19:01:58 +0000
+Message-ID: <582795.patch.aa9211216823@nixpkgs.nixlore.dev>
 In-Reply-To: <582795@nixpkgs.nixlore.dev>
 References: <582795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582795/commits/ee6ada88ea06d91181dfc26245cd25e7a4baef80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582795/commits/aa9211216823a8edbd7b2f11a67d54975c809609
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/angr/archinfo/compare/v10.0.4...v10.0.5
+https://github.com/angr/pyvex/compare/v10.0.4...v10.0.5
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index fa90d564821c..75b1baacee84 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -11,7 +11,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "archinfo";
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index 72659fd0ae0c..1d890e9ecafb 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
+   pname = "pyvex";
    # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
    # nixpkgs-update: no auto update
 -  version = "10.0.4";
@@ -32,12 +32,12 @@ index fa90d564821c..75b1baacee84 100644
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
      owner = "angr";
-     repo = "archinfo";
+     repo = "pyvex";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-9RcBo7OEU6KUtYJNz3oaDCbdafdh2HqkLBKUS4+PKF0=";
-+    hash = "sha256-iM1w+H+MNoWOjSn0ugGztl0Bn2VoxIkasmna9L43KPc=";
+-    hash = "sha256-3w7A9xYSYHh/o1JXpUllR4aUrW2MdUVdDR1ua7/gpCU=";
++    hash = "sha256-3tYpSYdPZQ1aKAVonG9sMHZSjAguGIXQwNFSgL9J6bY=";
+     fetchSubmodules = true;
    };
  
-   build-system = [ setuptools ];
