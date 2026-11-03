@@ -1,15 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk,-notification,-ui}: modernize
-Date: Tue, 03 Nov 2026 13:31:14 +0000
-Message-ID: <580322.c6605144084@nixpkgs.nixlore.dev>
-In-Reply-To: <580322@nixpkgs.nixlore.dev>
-References: <580322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cracklib: 2.10.3 -> 2.10.4
+Date: Tue, 03 Nov 2026 21:32:15 +0000
+Message-ID: <580336.r5759767188@nixpkgs.nixlore.dev>
+In-Reply-To: <580336@nixpkgs.nixlore.dev>
+References: <580336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580322#issuecomment-6605144084
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580336#pullrequestreview-5759767188
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have access to my PC on the weekdays, so it will be a while until I can check.
+Approved.
+
+Builds, binary runs, the tests works.
+
+The tag 2.10.4-gpg is the signed source release, 2.10.4 is bindist release.
+
+Reviewed-by: leana8959 <leana8959@users.noreply.github.com>
