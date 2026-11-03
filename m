@@ -1,38 +1,22 @@
-From: "loner" <2788892716@qq.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/55] python3Packages.scippneutron: use cacert setup hook
-Date: Mon, 02 Nov 2026 06:20:35 +0000
-Message-ID: <582104.patch.df0935352fc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] treewide: use cacert setup hook
+Date: Tue, 03 Nov 2026 13:57:19 +0000
+Message-ID: <582104.rc4455644947@nixpkgs.nixlore.dev>
 In-Reply-To: <582104@nixpkgs.nixlore.dev>
 References: <582104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104/commits/df0935352fc1bcb49a5c7c34fb0c06daa607eac7
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104#discussion_r4455644947
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scippneutron/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/up/upki/package.nix b/pkgs/by-name/up/upki/package.nix
+> @@ -41,11 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeBuildInputs = [
+>      cargo-c
+>      pkg-config
+> +    cacert
 
-diff --git a/pkgs/development/python-modules/scippneutron/default.nix b/pkgs/development/python-modules/scippneutron/default.nix
-index a225cf80ef11..f0a242a50a3d 100644
---- a/pkgs/development/python-modules/scippneutron/default.nix
-+++ b/pkgs/development/python-modules/scippneutron/default.nix
-@@ -94,6 +94,7 @@ buildPythonPackage (finalAttrs: {
-         strictDeps = true;
-         __structuredAttrs = true;
-         nativeBuildInputs = [
-+          cacert
-           curl
-         ];
-         configurePhase = ''
-@@ -109,7 +110,6 @@ buildPythonPackage (finalAttrs: {
-               --cookie-jar cookies
-               --user-agent "curl/$curlVersion Nixpkgs"
-           )
--          export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-           mkdir -p $out/${_version}
-         '';
-         buildPhase =
+`upki` only needs `cacert` during the `checkPhase`, so this should be put into `nativeCheckInputs` instead.
