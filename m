@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civicrm: 6.19.1 -> 6.19.4
-Date: Tue, 03 Nov 2026 08:26:01 +0000
-Message-ID: <581799.c6598869913@nixpkgs.nixlore.dev>
-In-Reply-To: <581799@nixpkgs.nixlore.dev>
-References: <581799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.22.2 -> 0.22.3
+Date: Tue, 03 Nov 2026 08:30:17 +0000
+Message-ID: <581803.c6598946487@nixpkgs.nixlore.dev>
+In-Reply-To: <581803@nixpkgs.nixlore.dev>
+References: <581803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581799#issuecomment-6598869913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581803#issuecomment-6598946487
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 581799`
-Commit: [`3bbb048768dedb5fe4eee1bdd8ad93a3b9afe73d`](https://github.com/NixOS/nixpkgs/commit/3bbb048768dedb5fe4eee1bdd8ad93a3b9afe73d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bbb048768dedb5fe4eee1bdd8ad93a3b9afe73d..pull/581799/head))
-Merge: [`953673ad608530cc585c9282be85b9f2a0562461`](https://github.com/NixOS/nixpkgs/commit/953673ad608530cc585c9282be85b9f2a0562461)
+Command: `nixpkgs-review pr 581803`
+Commit: [`106c96592617c45f8657c439c896be179d2b5159`](https://github.com/NixOS/nixpkgs/commit/106c96592617c45f8657c439c896be179d2b5159) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/106c96592617c45f8657c439c896be179d2b5159..pull/581803/head))
+Merge: [`688add6f83d45489cfb39a58a18be78963339ac6`](https://github.com/NixOS/nixpkgs/commit/688add6f83d45489cfb39a58a18be78963339ac6)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41600501413/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41600296532/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/b20myvysvwb445zv6z59ls47diqg5lby-civicrm-core-6.19.4
+  /nix/store/sb4wg3x04ql3czr1jqnfdab1f479ga38-gotosocial-0.22.3
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wcbvwlill81zb6zww9sbdhbg159h19wc-civicrm-core-6.19.4
+  /nix/store/q5fy3bp6vd33qkchaykhq823v99vyvgf-gotosocial-0.22.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d9r4l55lc3gqqdysbk7dywz1jqpxkpq1-civicrm-core-6.19.4
+  /nix/store/i7l9cq38n7p74d1v4g44fif2xw6pvks8-gotosocial-0.22.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- civicrm
+- gotosocial
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- civicrm
+- gotosocial
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- civicrm
+- gotosocial
