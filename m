@@ -1,48 +1,23 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.21.0 -> 1.21.1
-Date: Tue, 03 Nov 2026 11:50:57 +0000
-Message-ID: <582464.c6603050799@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 11:51:29 +0000
+Message-ID: <582464.c6603060831@nixpkgs.nixlore.dev>
 In-Reply-To: <582464@nixpkgs.nixlore.dev>
 References: <582464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582464#issuecomment-6603050799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582464#issuecomment-6603060831
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ❌ 4 packages failed to build:
+> * age-plugin-se
+> * needle
+> * protoc-gen-swift
+> * sentry-cli
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hmm. Not sure why they failed to build in the action. They all built in my local review. Odd.
 
-Command: `nixpkgs-review pr 582464`
-Commit: `37b1ed91833c76bf247865aa70e08e396a0e58be`
-
----
-### `aarch64-darwin`
-
-  ✅ 22 packages built:
-
-- airdrop-cli
-- dark-mode-notify
-- desktoppr
-- dockutil
-- autokbisw
-- pam-watchid
-- protoc-gen-swift
-- needle
-- sentry-cli
-- container
-- age-plugin-se
-- sourcekit-lsp (swiftPackages.sourcekit-lsp)
-- swiftPackages.swift-certificates
-- swift-format (swiftPackages.swift-format)
-- swiftPackages.swiftly
-- swiftpm (swiftPackages.swiftpm)
-- swiftformat
-- unxip
-- xcodegen
-- xcodes
-- cgtcalc
-- swiftPackages.swift-docc
+Edit: I just noticed `sandbox = true`. These are probably sandboxing issues.
