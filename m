@@ -1,15 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd/tpm2: ensure systemd-pcrextend.socket is pulled in
-Date: Tue, 03 Nov 2026 20:41:17 +0000
-Message-ID: <582268.r5759168848@nixpkgs.nixlore.dev>
-In-Reply-To: <582268@nixpkgs.nixlore.dev>
-References: <582268@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 20:42:09 +0000
+Message-ID: <582268.rc4460201058@nixpkgs.nixlore.dev>
+In-Reply-To: <582268.rc4460191030@nixpkgs.nixlore.dev>
+References: <582268@nixpkgs.nixlore.dev> <582268.rc4460191030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582268#pullrequestreview-5759168848
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582268#discussion_r4460201058
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/boot/systemd/tpm2.nix b/nixos/modules/system/boot/systemd/tpm2.nix
+> @@ -60,6 +60,13 @@
+>          # NixOS.
+>          systemd.services."systemd-pcrlogin@".unitConfig.ConditionPathExists =
+>            "/run/systemd/nvpcr/login.auth";
+> +
+> +        # systemd v262 measures volume keys through the io.systemd.PCRExtend
+> +        # Varlink service instead of extending the TPM itself, and
+> +        # systemd-cryptsetup ignores a failed measurement.
+
+Done :)
