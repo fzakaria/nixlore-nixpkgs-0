@@ -1,47 +1,43 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snphost: 0.8.0 -> 0.9.0
-Date: Tue, 03 Nov 2026 09:46:34 +0000
-Message-ID: <582611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snphost: 0.8.0 -> 0.9.0
+Date: Tue, 03 Nov 2026 09:46:35 +0000
+Message-ID: <582611.patch.50f1f0460bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <582611@nixpkgs.nixlore.dev>
+References: <582611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582611/commits/50f1f0460bd874afdb10470a857b0fa05eaf2606
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582611
-base-commit: 06d086744751cff020607e68fa760b64a5b99f0d
+ pkgs/by-name/sn/snphost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snphost/package.nix b/pkgs/by-name/sn/snphost/package.nix
+index 8eb72fe77815..e960a2c36c2f 100644
+--- a/pkgs/by-name/sn/snphost/package.nix
++++ b/pkgs/by-name/sn/snphost/package.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "snphost";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "virtee";
+     repo = "snphost";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DDAAfQOKPsbCfNoen3VZDGCDz23plnRZZLKGSNSynNg=";
++    hash = "sha256-OL6zmGO/sW/SAHs0ClAngd+EYN5OpdlrlZhEllAp4Og=";
+   };
+ 
+-  cargoHash = "sha256-zK1gLueNIo9KcABdn/nxMf5vjFHfaqRAG2MfTkYSVI4=";
++  cargoHash = "sha256-nM1szrM4aDrWedOtmpWNOorZ6AJIJeL/vXW6sKe3gNw=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
