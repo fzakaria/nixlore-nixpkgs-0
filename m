@@ -1,52 +1,35 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "David Leung" <265220+dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yaak: fix build with wasm-pack 0.15.1
-Date: Tue, 03 Nov 2026 22:57:58 +0000
-Message-ID: <582872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaak: fix build with wasm-pack 0.15.1
+Date: Tue, 03 Nov 2026 22:57:59 +0000
+Message-ID: <582872.patch.8418e2db6544@nixpkgs.nixlore.dev>
+In-Reply-To: <582872@nixpkgs.nixlore.dev>
+References: <582872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582872/commits/8418e2db65444a362705e3df9e8c9a573c82a453
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wasm-pack takes target from CARGO_BUILD_TARGET env var since 0.15.1. This pins the wasm target to wasm32-unknown-unknown to make build work.
-
-Backport of:
-- https://github.com/NixOS/nixpkgs/pull/581089
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+wasm-pack takes target from CARGO_BUILD_TARGET env var since 0.15.1.
+This pins the wasm target to wasm32-unknown-unknown to make build work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582872
-base-commit: 4709b0521ce4ac414d7ae0fd256e3b1968f322f0
+ pkgs/by-name/ya/yaak/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+index 61e5b734b3ab..e1aabaeed71a 100644
+--- a/pkgs/by-name/ya/yaak/package.nix
++++ b/pkgs/by-name/ya/yaak/package.nix
+@@ -97,6 +97,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace package.json \
+       --replace-fail '"bootstrap:vendor-node": "node scripts/vendor-node.cjs",' "" \
+       --replace-fail '"bootstrap:vendor-protoc": "node scripts/vendor-protoc.cjs",' ""
++
++    substituteInPlace src-tauri/yaak-templates/package.json \
++      --replace-fail '"build": "wasm-pack build --target bundler"' \
++      '"build": "CARGO_BUILD_TARGET=wasm32-unknown-unknown wasm-pack build --target bundler"'
+   '';
+ 
+   preBuild =
