@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Tue, 03 Nov 2026 20:34:05 +0000
-Message-ID: <432111.closed.1793738045@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 20:34:07 +0000
+Message-ID: <432111.reopened.1793738047@nixpkgs.nixlore.dev>
 In-Reply-To: <432111@nixpkgs.nixlore.dev>
 References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
