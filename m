@@ -1,27 +1,15 @@
-From: "zeha" <zeha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 5.4.6 -> 5.4.9
-Date: Tue, 03 Nov 2026 14:59:50 +0000
-Message-ID: <582706.c6607181073@nixpkgs.nixlore.dev>
-In-Reply-To: <582706@nixpkgs.nixlore.dev>
-References: <582706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.signond: Add missing build dep
+Date: Tue, 03 Nov 2026 15:02:04 +0000
+Message-ID: <582710.closed.1793718124@nixpkgs.nixlore.dev>
+In-Reply-To: <582710@nixpkgs.nixlore.dev>
+References: <582710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582706#issuecomment-6607181073
-X-GitHub-Login: zeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582706`
-Commit: `7a8f207adefbebd4034b85f860f701b46a17dd18`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pdns-recursor
+Closed without merging.
