@@ -1,71 +1,52 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-firewall-tool: run shellcheck as a passthru test
-Date: Tue, 03 Nov 2026 13:04:28 +0000
-Message-ID: <582676.patch.fadbd12b8867@nixpkgs.nixlore.dev>
-In-Reply-To: <582676@nixpkgs.nixlore.dev>
-References: <582676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.2.14 -> 7.2.15
+Date: Tue, 03 Nov 2026 13:07:55 +0000
+Message-ID: <582677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676/commits/fadbd12b8867df00a4b52b6b6f5ae90005ae1488
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582677
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking whether shellcheck can be built forces the whole Haskell
-package set while evaluating any NixOS system with a firewall. The
-check now runs in passthru.tests instead.
----
- .../by-name/ni/nixos-firewall-tool/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+##  Changes
 
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-index 08cf7b138c8a..1f7ae757f0a2 100644
---- a/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-@@ -3,10 +3,12 @@
-   lib,
-   bash,
-   installShellFiles,
-+  runCommand,
-   buildPackages,
-+  nixosTests,
- }:
- 
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nixos-firewall-tool";
-   version = lib.trivial.release;
-   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
-@@ -14,7 +16,6 @@ stdenvNoCC.mkDerivation {
-   strictDeps = true;
-   buildInputs = [ bash ];
-   nativeBuildInputs = [ installShellFiles ];
--  nativeCheckInputs = [ buildPackages.shellcheck-minimal ];
- 
-   postPatch = ''
-     patchShebangs --host nixos-firewall-tool
-@@ -26,10 +27,13 @@ stdenvNoCC.mkDerivation {
-     installShellCompletion nixos-firewall-tool.{bash,fish}
-   '';
- 
--  doCheck = buildPackages.shellcheck-minimal.compiler.bootstrapAvailable;
--  checkPhase = ''
--    shellcheck nixos-firewall-tool
--  '';
-+  passthru.tests = {
-+    shellcheck = runCommand "nixos-firewall-tool-shellcheck" { } ''
-+      ${lib.getExe buildPackages.shellcheck-minimal} ${finalAttrs.src}/nixos-firewall-tool
-+      touch $out
-+    '';
-+    inherit (nixosTests) firewall firewall-nftables;
-+  };
- 
-   meta = {
-     description = "Tool to temporarily manipulate the NixOS firewall";
-@@ -42,4 +46,4 @@ stdenvNoCC.mkDerivation {
-     platforms = lib.platforms.linux;
-     mainProgram = "nixos-firewall-tool";
-   };
--}
-+})
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.2.15-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.2.14-zen1...v7.2.15-zen1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582677
+base-commit: f5b4057e6274464f0a770348e824896302d2ad47
