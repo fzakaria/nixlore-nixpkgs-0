@@ -1,47 +1,51 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] 7zip-zstd: 25.01-v1.5.7-R4 -> 26.05-v1.5.7-R1
-Date: Tue, 03 Nov 2026 01:07:51 +0000
-Message-ID: <582491.c6592669407@nixpkgs.nixlore.dev>
-In-Reply-To: <582491@nixpkgs.nixlore.dev>
-References: <582491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] cosmic-*: use system aws-lc and zstd
+Date: Tue, 03 Nov 2026 01:08:14 +0000
+Message-ID: <582500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582491#issuecomment-6592669407
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582500
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+we now force rust packages/anything using the cargo setup hook to use our system versions of some common libraries, including aws-lc and zstd. this fixes the build on current staging-next.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+see individual commit messages for the failing hydra jobs for each of these. not all of these appear to actually link the system deps (assessed via `ldd`), but im not fully able to ascertain why; perhaps they're just useful for tests? i don't see a workspace hack or anything else that would force feature unification. either way, this gets `nixosTests.cosmic` building.
 
-Command: `nixpkgs-review pr 582491`
-Commit: [`b77edd13bbe074144f31e9b24afa7c326ce783b5`](https://github.com/NixOS/nixpkgs/commit/b77edd13bbe074144f31e9b24afa7c326ce783b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b77edd13bbe074144f31e9b24afa7c326ce783b5..pull/582491/head))
-Merge: [`d57189fe4c6a8255779f8597b887b35d3e26cfac`](https://github.com/NixOS/nixpkgs/commit/d57189fe4c6a8255779f8597b887b35d3e26cfac)
+## Things done
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/41556122230/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.cosmic`)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
+GitHub: https://github.com/NixOS/nixpkgs/pull/582500
+base-commit: b44d79839025151de63f630ca8635a7e1de74c39
