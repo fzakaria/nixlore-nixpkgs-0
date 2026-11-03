@@ -1,29 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davfs2: switch to new repo url
-Date: Tue, 03 Nov 2026 16:03:22 +0000
-Message-ID: <581694.rc4457194888@nixpkgs.nixlore.dev>
-In-Reply-To: <581694.patch.41002da438ca@nixpkgs.nixlore.dev>
-References: <581694@nixpkgs.nixlore.dev> <581694.patch.41002da438ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.14.2 -> 0.17.1
+Date: Tue, 03 Nov 2026 16:44:07 +0000
+Message-ID: <581691.rc4457711848@nixpkgs.nixlore.dev>
+In-Reply-To: <581691.rc4452842789@nixpkgs.nixlore.dev>
+References: <581691@nixpkgs.nixlore.dev> <581691.rc4452842789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581694#discussion_r4457194888
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581691#discussion_r4457711848
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davfs2/package.nix b/pkgs/by-name/da/davfs2/package.nix
-> @@ -14,13 +15,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
+> diff --git a/pkgs/by-name/sp/spotifast/package.nix b/pkgs/by-name/sp/spotifast/package.nix
+> @@ -77,6 +77,11 @@ rustPlatform.buildRustPackage rec {
 >  
-> -  src = fetchurl {
-> -    url = "mirror://savannah/davfs2/davfs2-${finalAttrs.version}.tar.gz";
-> -    sha256 = "sha256-pTaBYetQVWUdfl6BgMFgbaleeMlBtruKkobfeSPPy6k=";
-> +  src = fetchFromGitHub {
-> +    owner = "alisarctl";
-> +    repo = "davfs2";
-> +    tag = "rel-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+>    nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ dbus ];
+>  
+> +  # Orphan soloist process never appears in the Nix sandbox; upstream CI runs it outside Nix. (https://github.com/crmne/spotifast/commit/fdbb61230b78648b76ff53611b80d882caea8d73)
+> +  cargoTestFlags = [
+> +    "--skip=soloist::tests::reclaims_a_leftover_soloist_from_this_installation"
 
-```suggestion
-    tag = "rel-${lib.replaceString "." "-" finalAttrs.version}";
-```
+Thanks for the catch !
