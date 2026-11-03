@@ -1,41 +1,30 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] lazygit: 0.66.1 -> 0.66.2
-Date: Tue, 03 Nov 2026 19:01:19 +0000
-Message-ID: <582794.patch.7fe160bed888@nixpkgs.nixlore.dev>
-In-Reply-To: <582794@nixpkgs.nixlore.dev>
-References: <582794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex-acp: 2.1.1 -> 2.8.0
+Date: Tue, 03 Nov 2026 19:01:47 +0000
+Message-ID: <582790.c6612878849@nixpkgs.nixlore.dev>
+In-Reply-To: <582790@nixpkgs.nixlore.dev>
+References: <582790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582794/commits/7fe160bed8888d1bb5e7adf8d78c5db4a4fb7454
-X-GitHub-Login: eduhoribe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582790#issuecomment-6612878849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.66.2
-Diff: https://github.com/jesseduffield/lazygit/compare/v0.66.1...v0.66.2
-(cherry picked from commit 7666f135f71feb5137e7ef5b372f7404a8664bfd)
----
- pkgs/by-name/la/lazygit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@tpansino wants to merge this PR.
 
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index 7c6b68b0a82c..7c4b397b18a9 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazygit";
--  version = "0.66.1";
-+  version = "0.66.2";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = "lazygit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-87OrUGi7xhQhAzV6S3r5evlLWt/1anheCd58v6GW42g=";
-+    hash = "sha256-ZjbaMLHUInTe9heLfQxnU4+rBqZry1ciENJXqpvq9rU=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tpansino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tpansino is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
