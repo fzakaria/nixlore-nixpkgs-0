@@ -1,17 +1,59 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
-Date: Tue, 03 Nov 2026 01:27:27 +0000
-Message-ID: <582302.c6592974093@nixpkgs.nixlore.dev>
-In-Reply-To: <582302@nixpkgs.nixlore.dev>
-References: <582302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: 0.9.80 -> 0.9.82
+Date: Tue, 03 Nov 2026 04:33:27 +0000
+Message-ID: <582313.c6595528671@nixpkgs.nixlore.dev>
+In-Reply-To: <582313@nixpkgs.nixlore.dev>
+References: <582313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#issuecomment-6592974093
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582313#issuecomment-6595528671
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## :white_check_mark: `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7893
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+
+Command: `nixpkgs-review pr 582313`
+Commit: [`1879a1d9d78c3cd369c3efb146d3f15aaa2152b5`](https://github.com/NixOS/nixpkgs/commit/1879a1d9d78c3cd369c3efb146d3f15aaa2152b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1879a1d9d78c3cd369c3efb146d3f15aaa2152b5..pull/582313/head))
+Merge: [`28a67c09cf43455dccf83063669fb523481d4db1`](https://github.com/NixOS/nixpkgs/commit/28a67c09cf43455dccf83063669fb523481d4db1)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41578551726/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/4rld12k90nrscga40czbcqhlxwbrl37l-firejail-0.9.82
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/w4zzh1qsgh24g1hkhj87xw0jrglmvklb-firejail-0.9.82
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firejail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firejail
