@@ -1,15 +1,15 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayshadow: init at 1.0.1
-Date: Mon, 02 Nov 2026 06:11:45 +0000
-Message-ID: <566733.closed.1793599905@nixpkgs.nixlore.dev>
-In-Reply-To: <566733@nixpkgs.nixlore.dev>
-References: <566733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boto3-stubs: 1.43.118 -> 1.43.120
+Date: Tue, 03 Nov 2026 03:49:33 +0000
+Message-ID: <566717.c6594964010@nixpkgs.nixlore.dev>
+In-Reply-To: <566717@nixpkgs.nixlore.dev>
+References: <566717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566733
-X-GitHub-Login: justanoobcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566717#issuecomment-6594964010
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#580653
