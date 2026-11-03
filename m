@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.162 -> 2.0.164
-Date: Tue, 03 Nov 2026 13:05:33 +0000
-Message-ID: <582433.merged.1793711133@nixpkgs.nixlore.dev>
-In-Reply-To: <582433@nixpkgs.nixlore.dev>
-References: <582433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "karakeep: fix worker crash by switching to nodejs_22"
+Date: Tue, 03 Nov 2026 14:30:57 +0000
+Message-ID: <582444.merged.1793716257@nixpkgs.nixlore.dev>
+In-Reply-To: <582444@nixpkgs.nixlore.dev>
+References: <582444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582433
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582444
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd7a115c091a735ee18e95f3cfc872e442832bb.
+Merged into master as 349f7afb26ee33b488ccc61bd2db2f7c8b0bb82c.
