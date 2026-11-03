@@ -1,20 +1,15 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
-Date: Tue, 03 Nov 2026 11:25:52 +0000
-Message-ID: <578265.c6602568606@nixpkgs.nixlore.dev>
-In-Reply-To: <578265@nixpkgs.nixlore.dev>
-References: <578265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.meson-python: convert to finalAttrs, fetchFromGitHub
+Date: Tue, 03 Nov 2026 11:27:37 +0000
+Message-ID: <578080.c6602601398@nixpkgs.nixlore.dev>
+In-Reply-To: <578080@nixpkgs.nixlore.dev>
+References: <578080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265#issuecomment-6602568606
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578080#issuecomment-6602601398
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kleinbem please fix your workflow that closes `nixpkgs` PRs.
-
-Sorry about that, was unintentional
-I have added fix NixOS/nixpkgs#<number>
-and GitHub's parsermatched fix NixOS/nixpkgs#<number> as an automated closing directiv
-.. didn't know about that, kind of surprised
+Ah, I could have split them myself and spare you the trouble. The problem is I'm never really sure what the guidelines are for nixpkgs.
