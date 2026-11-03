@@ -1,17 +1,15 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "eduardz1" <eduardz1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
-Date: Tue, 03 Nov 2026 07:52:16 +0000
-Message-ID: <582302.r5748740373@nixpkgs.nixlore.dev>
-In-Reply-To: <582302@nixpkgs.nixlore.dev>
-References: <582302@nixpkgs.nixlore.dev>
+Subject: Re: t3code: built-in browser reports missing Chrome libraries
+Date: Tue, 03 Nov 2026 09:27:55 +0000
+Message-ID: <582297.c6599992602@nixpkgs.nixlore.dev>
+In-Reply-To: <582297@nixpkgs.nixlore.dev>
+References: <582297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#pullrequestreview-5748740373
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582297#issuecomment-6599992602
+X-GitHub-Login: eduardz1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-accidentally approved, hashing the aarch64-darwin file gives me a different output so i'd rather not have this merged until that's resolved
+@0x4bs3nt yes I can confirm that https://github.com/NixOS/nixpkgs/pull/582335 fixes it
