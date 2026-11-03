@@ -1,54 +1,59 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.cle: 10.0.4 -> 10.0.5
-Date: Tue, 03 Nov 2026 19:01:59 +0000
-Message-ID: <582795.patch.c87b9c277c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.angr: 10.0.4 -> 10.0.5
+Date: Tue, 03 Nov 2026 19:02:00 +0000
+Message-ID: <582795.patch.6c59f6f0612f@nixpkgs.nixlore.dev>
 In-Reply-To: <582795@nixpkgs.nixlore.dev>
 References: <582795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582795/commits/c87b9c277c5e08f32e73f92654e19203f11d7d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582795/commits/6c59f6f0612f3c43f3ef6bfadc383e079dcd2091
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the matching binaries fixtures.
+Refresh the Cargo vendor hash and relax the pycparser and pypcode
+constraints for nixpkgs. The pypcode relaxation also allows 4.1.0.
 
-https://github.com/angr/cle/compare/v10.0.4...v10.0.5
+https://github.com/angr/angr/compare/v10.0.4...v10.0.5
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/angr/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index d82c0b8811c3..5a3a9cde598f 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "cle";
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 8f328ee8f773..3caa939efabd 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -48,7 +48,7 @@
+ buildPythonPackage (finalAttrs: {
+   pname = "angr";
    # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-   # nixpkgs-update: no auto update
 -  version = "10.0.4";
 +  version = "10.0.5";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
+@@ -57,17 +57,19 @@ buildPythonPackage (finalAttrs: {
      owner = "angr";
-     repo = "cle";
+     repo = "angr";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-SjPIjxB7JdWn734FaeRw3ytv8Qc86DD0t7wuWiUxnQ8=";
-+    hash = "sha256-sOwZfl77pPqP4Gp07r9Ydw9KO1Mk5T+7jmjMQBiZs34=";
+-    hash = "sha256-7XPOH5kGpSychDk17jBz7jK7nv9zRsy+dPWaCYCNx50=";
++    hash = "sha256-memxffALYmcDNm1MgzgBom+5FNFKI4ympOJvY/NsHAg=";
    };
  
-   pythonRelaxDeps = [ "arpy" ];
-@@ -70,7 +70,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "angr";
-     repo = "binaries";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EfmNEokXDCbiBpxQLhM1XG2hI/+n+QIFS3eNlEMdbe4=";
-+    hash = "sha256-yB9R2MvnUCgLY61ejvf+qRj65YDDkVSifxvtqRJbYOk=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-kVDd3sXTyGZPPXg5rFZZqfC3UNqq6AxxHoZdhzMBKyo=";
++    hash = "sha256-rlztS1GC5GCBHdr9VaeGNOp5ni0qcA8ot1RSJlXFuMI=";
    };
  
-   disabledTests = [
+   pythonRelaxDeps = [
+     "cxxheaderparser"
+     "lmdb"
++    "pycparser"
++    "pypcode"
+     "z3-solver"
+   ];
+ 
