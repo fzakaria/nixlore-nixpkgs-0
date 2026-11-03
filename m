@@ -1,49 +1,99 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luanti: 5.17.0 -> 5.18.0
-Date: Tue, 03 Nov 2026 08:05:12 +0000
-Message-ID: <582579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luanti: 5.17.0 -> 5.18.0
+Date: Tue, 03 Nov 2026 08:05:13 +0000
+Message-ID: <582579.patch.f41f7ecf186e@nixpkgs.nixlore.dev>
+In-Reply-To: <582579@nixpkgs.nixlore.dev>
+References: <582579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582579/commits/f41f7ecf186ee87487f2e51b5556c390359434a1
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/luanti-org/luanti/compare/5.17.0...5.18.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582579
-base-commit: 9fcb6979d858b2272dd78ef8834c3e1d4bc9f8f5
+ .../0000-mark-rm-for-substitution.patch       | 13 -------------
+ pkgs/by-name/lu/luanti/package.nix            | 19 ++++---------------
+ 2 files changed, 4 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/lu/luanti/0000-mark-rm-for-substitution.patch
+
+diff --git a/pkgs/by-name/lu/luanti/0000-mark-rm-for-substitution.patch b/pkgs/by-name/lu/luanti/0000-mark-rm-for-substitution.patch
+deleted file mode 100644
+index 8890dc2544a0..000000000000
+--- a/pkgs/by-name/lu/luanti/0000-mark-rm-for-substitution.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/filesys.cpp b/src/filesys.cpp
+-index 8881eb2ca..e02d87a9f 100644
+---- a/src/filesys.cpp
+-+++ b/src/filesys.cpp
+-@@ -384,7 +384,7 @@ bool RecursiveDelete(const std::string &path)
+- 	if (child_pid == 0) {
+- 		// Child
+- 		std::array<const char*, 4> argv = {
+--			"rm",
+-+			"@RM_COMMAND@",
+- 			"-rf",
+- 			path.c_str(),
+- 			nullptr
+diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
+index 5a15e4bfeedc..f31cf2d9a9f2 100644
+--- a/pkgs/by-name/lu/luanti/package.nix
++++ b/pkgs/by-name/lu/luanti/package.nix
+@@ -2,9 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  substitute,
+   cmake,
+-  coreutils,
+   libpng,
+   bzip2,
+   curl,
+@@ -23,6 +21,7 @@
+   graphviz,
+   libxi,
+   libx11,
++  libzip,
+   gmp,
+   libspatialindex,
+   leveldb,
+@@ -43,26 +42,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luanti";
+-  version = "5.17.0";
++  version = "5.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "luanti-org";
+     repo = "luanti";
+     tag = finalAttrs.version;
+-    hash = "sha256-PieiiJTpgUK7q0WiUY2EAp72ywHkDR2Mba1DCDkvCaY=";
++    hash = "sha256-39N8CiAh8d6nmQdEaf+P8kDaasxUJFvpJfDKItQL9uw=";
+   };
+ 
+-  patches = [
+-    (substitute {
+-      src = ./0000-mark-rm-for-substitution.patch;
+-      substitutions = [
+-        "--subst-var-by"
+-        "RM_COMMAND"
+-        "${coreutils}/bin/rm"
+-      ];
+-    })
+-  ];
+-
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
+   '';
+@@ -99,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ncurses
+     gmp
+     libspatialindex
++    libzip
+   ]
+   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform luajit) luajit
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
