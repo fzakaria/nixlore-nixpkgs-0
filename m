@@ -1,29 +1,59 @@
-From: "viberaven" <viberaven@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama{,-cpu,-cuda,-rocm,-vulkan}: use strictDeps and structuredAttrs, migrate variants to by-name
-Date: Sun, 01 Nov 2026 15:19:45 +0000
-Message-ID: <580724.c6559883074@nixpkgs.nixlore.dev>
-In-Reply-To: <580724@nixpkgs.nixlore.dev>
-References: <580724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixing-station: 3.1.3 -> 3.2.1
+Date: Tue, 03 Nov 2026 06:36:16 +0000
+Message-ID: <580680.c6597151871@nixpkgs.nixlore.dev>
+In-Reply-To: <580680@nixpkgs.nixlore.dev>
+References: <580680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580724#issuecomment-6559883074
-X-GitHub-Login: viberaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580680#issuecomment-6597151871
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reviewed head `34deaa0413b787e8f855aa98909dcca5842fd962`. I found two regressions affecting package customization:
+## :white_check_mark: `nixpkgs-review` result
 
-1. **[P2] Preserve the variants’ existing `.override` arguments.** [The new CUDA wrapper](https://github.com/NixOS/nixpkgs/blob/34deaa0413b787e8f855aa98909dcca5842fd962/pkgs/by-name/ol/ollama-cuda/package.nix#L1-L7), like the other three wrappers, accepts only `ollama`. The outer `callPackage` replaces the returned derivation’s `.override` with one targeting this wrapper, so previously valid overrides now fail during evaluation. For example, from the PR checkout:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-   ```sh
-   nix eval --impure --raw --expr 'let pkgs = import ./. { system = "x86_64-linux"; config.allowUnfree = true; }; in (pkgs.ollama-cuda.override { cudaArches = [ "sm_86" ]; }).drvPath'
-   ```
+Command: `nixpkgs-review pr 580680`
+Commit: [`0ec7dd2d3d94cbd8319138872924323ae43e4113`](https://github.com/NixOS/nixpkgs/commit/0ec7dd2d3d94cbd8319138872924323ae43e4113) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ec7dd2d3d94cbd8319138872924323ae43e4113..pull/580680/head))
+Merge: [`e80253aec127278c27cfe1c82daf0e5ebbfad2ad`](https://github.com/NixOS/nixpkgs/commit/e80253aec127278c27cfe1c82daf0e5ebbfad2ad)
 
-   This now reports `function 'anonymous lambda' called with unexpected argument 'cudaArches'`; the old direct `callPackage` definition succeeds. `ollama-rocm.override { rocmGpuTargets = [ "gfx1030" ]; }` fails similarly, preventing users from selecting GPU targets. Please preserve argument forwarding to the underlying Ollama function in all four wrappers, or retain the direct definitions.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41590664492/attempts/1
 
-2. **[P2] Update the CMake flag expansion when enabling structured attributes.** [Adding `__structuredAttrs = true`](https://github.com/NixOS/nixpkgs/blob/34deaa0413b787e8f855aa98909dcca5842fd962/pkgs/by-name/ol/ollama/package.nix#L158) turns `cmakeFlags` into a Bash array, but [the `preBuild` command still expands `$cmakeFlags`](https://github.com/NixOS/nixpkgs/blob/34deaa0413b787e8f855aa98909dcca5842fd962/pkgs/by-name/ol/ollama/package.nix#L306-L315). An `overrideAttrs` supplying multiple CMake flags therefore silently loses every entry after the first. I reproduced this using the actual evaluated `preBuild` hook in isolated Nix derivations with a stub `cmake`: `[ "-DFIRST=1" "-DSECOND=2" ]` passes both arguments without structured attributes, but only `-DFIRST=1` with them. Expanding the array as `"''${cmakeFlags[@]}"` in the Nix string restores both; `concatTo` can support both attribute representations. The default empty flag list does not expose this regression.
+Download packages from cache:
 
-Validation: all five default `x86_64-linux` derivations evaluate successfully; the four moved variants match the corresponding direct-call derivations before customization. Tested argument overrides for all four variants and the CMake flag handling described above. No full Ollama build or GPU runtime test was performed.
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qbphazn25qa8v0lq3dswfj6ln33iz0bn-mixing-station-3.2.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9da79ap2a771q2rzywcdss9n6px544sw-mixing-station-3.2.1
+```
+---
+### `x86_64-linux`
 
-Disclosure: this review was generated with Codex (gpt-6-astra), using source inspection, Nix evaluation, and isolated Nix/Bash probes to verify the findings.
+  :white_check_mark: 1 package built:
+
+- mixing-station
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mixing-station
