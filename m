@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misskey: 2026.10.0 -> 2026.10.1
-Date: Tue, 03 Nov 2026 19:14:46 +0000
-Message-ID: <582697.c6613161233@nixpkgs.nixlore.dev>
-In-Reply-To: <582697@nixpkgs.nixlore.dev>
-References: <582697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: 5.1.6 -> 5.2.2
+Date: Tue, 03 Nov 2026 19:18:22 +0000
+Message-ID: <582726.c6613244922@nixpkgs.nixlore.dev>
+In-Reply-To: <582726@nixpkgs.nixlore.dev>
+References: <582726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582697#issuecomment-6613161233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582726#issuecomment-6613244922
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 582697`
-Commit: [`7e994b37f3a3830841d9859d7854d984c74ac95c`](https://github.com/NixOS/nixpkgs/commit/7e994b37f3a3830841d9859d7854d984c74ac95c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e994b37f3a3830841d9859d7854d984c74ac95c..pull/582697/head))
-Merge: [`92fc8c3797a6338d7e474d622de328aba203fc8c`](https://github.com/NixOS/nixpkgs/commit/92fc8c3797a6338d7e474d622de328aba203fc8c)
+Command: `nixpkgs-review pr 582726`
+Commit: [`92798f9b872decc52bfa5478d740988b4d120ade`](https://github.com/NixOS/nixpkgs/commit/92798f9b872decc52bfa5478d740988b4d120ade) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92798f9b872decc52bfa5478d740988b4d120ade..pull/582726/head))
+Merge: [`d80680547966f69e2b81a366fd55c266e3d6190d`](https://github.com/NixOS/nixpkgs/commit/d80680547966f69e2b81a366fd55c266e3d6190d)
 
-Triggered by @BatteredBunny (52951851)
-Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/41698621741/attempts/1
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/41700683046/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- misskey
+- blockbench
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- misskey
+- blockbench
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- misskey
+- blockbench
