@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-15 -> dwproton-11.0-16
-Date: Tue, 03 Nov 2026 12:40:26 +0000
-Message-ID: <582659.merged.1793709626@nixpkgs.nixlore.dev>
-In-Reply-To: <582659@nixpkgs.nixlore.dev>
-References: <582659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aonsoku: reduce closure size; clean up
+Date: Tue, 03 Nov 2026 12:43:12 +0000
+Message-ID: <582637.r5752334807@nixpkgs.nixlore.dev>
+In-Reply-To: <582637@nixpkgs.nixlore.dev>
+References: <582637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582659
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582637#pullrequestreview-5752334807
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2eb5dbd702cc5239d062227e2334918d587f219.
+Approved.
+
+Lovely, thank you!
+
+Builds and runs fine on aarch64-linux against gonic too.
+
+Reviewed-by: autrimpo <autrimpo@users.noreply.github.com>
