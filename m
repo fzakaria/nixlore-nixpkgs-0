@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] tzdata: disable tests for now
-Date: Tue, 03 Nov 2026 18:25:37 +0000
-Message-ID: <582778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: disable tests for now
+Date: Tue, 03 Nov 2026 18:25:38 +0000
+Message-ID: <582778.patch.66698a99c79e@nixpkgs.nixlore.dev>
+In-Reply-To: <582778@nixpkgs.nixlore.dev>
+References: <582778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582778/commits/66698a99c79e010d29cfe863c29d73b40518087d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #582069.
+See [0]. Closes https://github.com/NixOS/nixpkgs/issues/582038.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+[0]: https://lists.iana.org/hyperkitty/list/tz@iana.org/thread/CBEK3HXYBOXGD34ZFDSF64QIDT7ZWGBB/
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit df0228273ddafe1ce69543596984f61cf002cf00)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582778
-base-commit: ee7ea18e2273b76a1cb4af4b820c588bdc3eec85
+ pkgs/by-name/tz/tzdata/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index 1da56ba558ad..3e7afd83e6c5 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = true;
++  doCheck = false; # https://lists.iana.org/hyperkitty/list/tz@iana.org/thread/CBEK3HXYBOXGD34ZFDSF64QIDT7ZWGBB/
+   checkTarget = "check";
+ 
+   installFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
