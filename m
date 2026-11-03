@@ -1,30 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-downloader: 0.12.2 -> 0.12.4
-Date: Tue, 03 Nov 2026 14:03:23 +0000
-Message-ID: <582533.c6605855352@nixpkgs.nixlore.dev>
-In-Reply-To: <582533@nixpkgs.nixlore.dev>
-References: <582533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: fix zsh tab completion of file arguments
+Date: Tue, 03 Nov 2026 14:08:08 +0000
+Message-ID: <582540.c6605962558@nixpkgs.nixlore.dev>
+In-Reply-To: <582540@nixpkgs.nixlore.dev>
+References: <582540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582533#issuecomment-6605855352
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582540#issuecomment-6605962558
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ErmitaVulpe wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ErmitaVulpe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ErmitaVulpe is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 582540 --build-args='--option auto-allocate-uids false'`
+Commit: [`6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb`](https://github.com/NixOS/nixpkgs/commit/6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb..pull/582540/head))
+Merge: [`542843391a88ab6bdae403a7f7ea26ab71fc05d8`](https://github.com/NixOS/nixpkgs/commit/542843391a88ab6bdae403a7f7ea26ab71fc05d8)
+
+Logs: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/41645479621/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- sops
+- kubernetes-helmPlugins.helm-secrets
+- secretspec
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- sops
+- secretspec
+- kubernetes-helmPlugins.helm-secrets
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- kubernetes-helmPlugins.helm-secrets
+- secretspec
+- sops
