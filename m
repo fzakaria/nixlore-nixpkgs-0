@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycbor: 7.0 -> 7.1
-Date: Mon, 02 Nov 2026 20:49:16 +0000
-Message-ID: <577999.merged.1793652556@nixpkgs.nixlore.dev>
-In-Reply-To: <577999@nixpkgs.nixlore.dev>
-References: <577999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.equations: no longer depends on coq
+Date: Tue, 03 Nov 2026 07:55:59 +0000
+Message-ID: <577884.c6598364291@nixpkgs.nixlore.dev>
+In-Reply-To: <577884@nixpkgs.nixlore.dev>
+References: <577884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577884#issuecomment-6598364291
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83e3982b3f12b9a0f0f1ba41233ddefdf5577f64.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/530
