@@ -1,17 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: fix cross compilation
-Date: Tue, 03 Nov 2026 20:24:16 +0000
-Message-ID: <577514.r5758972525@nixpkgs.nixlore.dev>
-In-Reply-To: <577514@nixpkgs.nixlore.dev>
-References: <577514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{onnx-graphsurgeon,polygraphy,cppimport,nvidia-modelopt}: init
+Date: Tue, 03 Nov 2026 20:41:19 +0000
+Message-ID: <577198.r5759170196@nixpkgs.nixlore.dev>
+In-Reply-To: <577198@nixpkgs.nixlore.dev>
+References: <577198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577514#pullrequestreview-5758972525
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577198#pullrequestreview-5759170196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
