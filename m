@@ -1,15 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etherpad-lite: 2.7.2 -> 3.3.13
-Date: Tue, 03 Nov 2026 15:01:17 +0000
-Message-ID: <581890.c6607216307@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 15:28:38 +0000
+Message-ID: <581890.c6607872694@nixpkgs.nixlore.dev>
 In-Reply-To: <581890@nixpkgs.nixlore.dev>
 References: <581890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581890#issuecomment-6607216307
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581890#issuecomment-6607872694
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-might be reasonable to update this pr and to give it the security label?
+bumped to 3.3.13.
