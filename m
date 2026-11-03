@@ -1,76 +1,105 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 6.0.2 -> 6.0.3
-Date: Tue, 03 Nov 2026 00:11:12 +0000
-Message-ID: <582194.c6591813781@nixpkgs.nixlore.dev>
-In-Reply-To: <582194@nixpkgs.nixlore.dev>
-References: <582194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] rustc_1_97: use llvmPackages_22
+Date: Tue, 03 Nov 2026 00:25:00 +0000
+Message-ID: <582231.c6592030239@nixpkgs.nixlore.dev>
+In-Reply-To: <582231@nixpkgs.nixlore.dev>
+References: <582231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582194#issuecomment-6591813781
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582231#issuecomment-6592030239
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
-
-Command: `nixpkgs-review pr 582194`
-Commit: [`62cece41edc9b40f32c3fe7e875af6b033929074`](https://github.com/NixOS/nixpkgs/commit/62cece41edc9b40f32c3fe7e875af6b033929074) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62cece41edc9b40f32c3fe7e875af6b033929074..pull/582194/head))
-Merge: [`9c33abb824d1842d8b0c50165c1738e63318763c`](https://github.com/NixOS/nixpkgs/commit/9c33abb824d1842d8b0c50165c1738e63318763c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41550300944/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/8sn0whi80afsnvncvsxs8awhfwy5s5km-typescript-language-server-6.0.3
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · f8f463011762f44b241c63b419af9fa099d0a970 → a4e2b45c102545cddc5fc25338ff1d62cf09706c
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f8f463011762f44b241c63b419af9fa099d0a970 --head 64aec40e18595d342f25f120069f2cb63c3947b4 --patch 64aec40e18595d342f25f120069f2cb63c3947b4...a4e2b45c102545cddc5fc25338ff1d62cf09706c
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/7hx0xm0s6cihm572rn4fa53w9jsc2c0w-typescript-language-server-6.0.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/knfy782qp8csaagl3pd6cncrjd7spz44-typescript-language-server-6.0.3
-```
----
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+🚫 → 🚫 · 6 packages (3 unique)
+- `tests.pnpm.pnpm_12_v4` = `pnpm_12.tests.pnpm.pnpm_12_v4`
+- `tests.pnpm.pnpm_12_v5_gvs` = `pnpm_12.tests.pnpm.pnpm_12_v5_gvs`
+- `tests.pnpm.pnpm_12_v5` = `pnpm_12.tests.pnpm.pnpm_12_v5`
 
-- typescript-language-server
+✅ → ✅ · 31 packages (18 unique)
+- `hath-rust`
+- `mago`
+- `matrix-authentication-service`
+- `pnpm_12.tests.version`
+- `pnpm_12`
+- `signal-desktop.tests.application-launch`
+- `signal-desktop`
+- `umami.tests.umami`
+- `umami`
+- `vaultwarden-mysql`
+- `vaultwarden-postgresql`
+- `vaultwarden.tests.mysql` = `vaultwarden-mysql.tests.mysql` = `vaultwarden-sqlite.tests.mysql` = `vaultwarden-postgresql.tests.mysql`
+- `vaultwarden.tests.postgresql` = `vaultwarden-mysql.tests.postgresql` = `vaultwarden-sqlite.tests.postgresql` = `vaultwarden-postgresql.tests.postgresql`
+- `vaultwarden.tests.sqlite-backup` = `vaultwarden-mysql.tests.sqlite-backup` = `vaultwarden-sqlite.tests.sqlite-backup` = `vaultwarden-postgresql.tests.sqlite-backup`
+- `vaultwarden.tests.sqlite` = `vaultwarden-mysql.tests.sqlite` = `vaultwarden-sqlite.tests.sqlite` = `vaultwarden-postgresql.tests.sqlite`
+- `vaultwarden` = `vaultwarden-sqlite`
+- `zizmor`
+- `zulip`
 
----
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+🚫 → 🚫 · 6 packages (3 unique)
+- `tests.pnpm.pnpm_12_v4` = `pnpm_12.tests.pnpm.pnpm_12_v4`
+- `tests.pnpm.pnpm_12_v5_gvs` = `pnpm_12.tests.pnpm.pnpm_12_v5_gvs`
+- `tests.pnpm.pnpm_12_v5` = `pnpm_12.tests.pnpm.pnpm_12_v5`
 
-- typescript-language-server
+✅ → ✅ · 31 packages (18 unique)
+- `hath-rust`
+- `mago`
+- `matrix-authentication-service`
+- `pnpm_12.tests.version`
+- `pnpm_12`
+- `signal-desktop.tests.application-launch`
+- `signal-desktop`
+- `umami.tests.umami`
+- `umami`
+- `vaultwarden-mysql`
+- `vaultwarden-postgresql`
+- `vaultwarden.tests.mysql` = `vaultwarden-mysql.tests.mysql` = `vaultwarden-sqlite.tests.mysql` = `vaultwarden-postgresql.tests.mysql`
+- `vaultwarden.tests.postgresql` = `vaultwarden-mysql.tests.postgresql` = `vaultwarden-sqlite.tests.postgresql` = `vaultwarden-postgresql.tests.postgresql`
+- `vaultwarden.tests.sqlite-backup` = `vaultwarden-mysql.tests.sqlite-backup` = `vaultwarden-sqlite.tests.sqlite-backup` = `vaultwarden-postgresql.tests.sqlite-backup`
+- `vaultwarden.tests.sqlite` = `vaultwarden-mysql.tests.sqlite` = `vaultwarden-sqlite.tests.sqlite` = `vaultwarden-postgresql.tests.sqlite`
+- `vaultwarden` = `vaultwarden-sqlite`
+- `zizmor`
+- `zulip`
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+🚫 → 🚫 · 8 packages (5 unique)
+- `matrix-authentication-service`
+- `signal-desktop.tests.application-launch`
+- `tests.pnpm.pnpm_12_v4` = `pnpm_12.tests.pnpm.pnpm_12_v4`
+- `tests.pnpm.pnpm_12_v5_gvs` = `pnpm_12.tests.pnpm.pnpm_12_v5_gvs`
+- `tests.pnpm.pnpm_12_v5` = `pnpm_12.tests.pnpm.pnpm_12_v5`
 
-- typescript-language-server
+✅ → ✅ · 10 packages (9 unique)
+- `hath-rust`
+- `mago`
+- `pnpm_12.tests.version`
+- `pnpm_12`
+- `signal-desktop`
+- `vaultwarden-mysql`
+- `vaultwarden-postgresql`
+- `vaultwarden` = `vaultwarden-sqlite`
+- `zizmor`
+
+❔ → ❔ · 16 packages (4 unique)
+- `vaultwarden.tests.mysql` = `vaultwarden-mysql.tests.mysql` = `vaultwarden-sqlite.tests.mysql` = `vaultwarden-postgresql.tests.mysql`
+- `vaultwarden.tests.postgresql` = `vaultwarden-mysql.tests.postgresql` = `vaultwarden-sqlite.tests.postgresql` = `vaultwarden-postgresql.tests.postgresql`
+- `vaultwarden.tests.sqlite-backup` = `vaultwarden-mysql.tests.sqlite-backup` = `vaultwarden-sqlite.tests.sqlite-backup` = `vaultwarden-postgresql.tests.sqlite-backup`
+- `vaultwarden.tests.sqlite` = `vaultwarden-mysql.tests.sqlite` = `vaultwarden-sqlite.tests.sqlite` = `vaultwarden-postgresql.tests.sqlite`
