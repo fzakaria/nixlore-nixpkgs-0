@@ -1,55 +1,43 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: =?utf-8?q?Tristan_Dani=C3=ABl_Maat?= <tm@tlater.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moonshine: Use upstream service definition
-Date: Tue, 03 Nov 2026 14:36:44 +0000
-Message-ID: <582705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moonshine: Add all dist contents to the package
+Date: Tue, 03 Nov 2026 14:36:45 +0000
+Message-ID: <582705.patch.6a79c58b5391@nixpkgs.nixlore.dev>
+In-Reply-To: <582705@nixpkgs.nixlore.dev>
+References: <582705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705/commits/6a79c58b5391f7cf26e75206fcc9c6b049760694
 X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a bit contentious, since it's bordering on change for change's sake, but I don't like that we're rewriting stuff upstream does when they're already providing a perfectly functional service + setup script. This makes things work closer to how upstream intends, which makes it easier to just rely on upstream's documentation.
-
-This change also permits multi-user setups by configuration via `$HOME/.config/moonshine`, as intended by upstream. If we don't want to make changes to how the module works, I'd at least like to keep the package changes, since this makes downstream use without the module more ergonomic.
-
-Longer-term I think we should - instead of having a single configuration file and user - create a mapping from users to configuration files, and use the same mechanism the upstream module uses to index into a directory of configuration files, but that's a very breaking change so I'm not doing that in this PR.
-
-That, *or* provide a per-user service and stop forcing a system service to behave as a user service. I imagine upstream switched to a system service because of the support burden of telling people how to install all these disparate configuration files, which does not apply to us.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582705
-base-commit: 97a752694118457a3a29ab1100feb6a8a8aeb90c
+ pkgs/by-name/mo/moonshine/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+index 2723656465c0..3583151504db 100644
+--- a/pkgs/by-name/mo/moonshine/package.nix
++++ b/pkgs/by-name/mo/moonshine/package.nix
+@@ -156,6 +156,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # polkit rule for sleep inhibitor
+     install -Dm644 dist/50-moonshine-inhibit-sleep.rules \
+       "$out/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
++
++    # systemd service
++    install -d "$out/lib/systemd/system"
++    substitute \
++      dist/moonshine@.service "$out/lib/systemd/system/moonshine@.service" \
++      --replace-fail /usr/bin/start-moonshine.sh "$out/bin/start-moonshine.sh" \
++      --replace-fail 'Group=%i' 'Group=users'
++
++    # startup script used by the systemd service
++    patchShebangs --host dist
++    substitute \
++      dist/start-moonshine.sh "$out/bin/start-moonshine.sh" \
++      --replace-fail /usr/bin/moonshine "$out/bin/moonshine"
++    chmod 755 "$out/bin/start-moonshine.sh"
+   '';
+ 
+   postFixup = ''
