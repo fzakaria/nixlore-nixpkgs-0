@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.11.1 -> 2.11.3
-Date: Tue, 03 Nov 2026 05:39:17 +0000
-Message-ID: <581224.c6596365090@nixpkgs.nixlore.dev>
-In-Reply-To: <581224@nixpkgs.nixlore.dev>
-References: <581224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat-web: 2.11.1 -> 2.11.3
+Date: Tue, 03 Nov 2026 05:40:30 +0000
+Message-ID: <581222.c6596380833@nixpkgs.nixlore.dev>
+In-Reply-To: <581222@nixpkgs.nixlore.dev>
+References: <581222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581224#issuecomment-6596365090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581222#issuecomment-6596380833
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 581224`
-Commit: [`32b84e60418df3f748b1edcae23c1908186b3105`](https://github.com/NixOS/nixpkgs/commit/32b84e60418df3f748b1edcae23c1908186b3105) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32b84e60418df3f748b1edcae23c1908186b3105..pull/581224/head))
-Merge: [`f8aa7ed93c3e7e71a3d803714aa185146d953423`](https://github.com/NixOS/nixpkgs/commit/f8aa7ed93c3e7e71a3d803714aa185146d953423)
+Command: `nixpkgs-review pr 581222`
+Commit: [`7e16ac946b176ac2fb9b894e7cf092f6eeb5d3cd`](https://github.com/NixOS/nixpkgs/commit/7e16ac946b176ac2fb9b894e7cf092f6eeb5d3cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e16ac946b176ac2fb9b894e7cf092f6eeb5d3cd..pull/581222/head))
+Merge: [`1f441d43f4b588a16ed3a538b7172b0da4350b95`](https://github.com/NixOS/nixpkgs/commit/1f441d43f4b588a16ed3a538b7172b0da4350b95)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41584234941/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41584487354/attempts/1
 
 Download packages from cache:
 
