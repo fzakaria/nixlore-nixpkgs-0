@@ -1,27 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Tue, 03 Nov 2026 19:01:12 +0000
-Message-ID: <581542.r5757918136@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 20:49:17 +0000
+Message-ID: <581542.c6615087149@nixpkgs.nixlore.dev>
 In-Reply-To: <581542@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#pullrequestreview-5757918136
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6615087149
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @philiptaron.
+> Instead, this bans the prose, says it's OK if you're Chinese or Italian or whatever, and gives no further helpful guidance for English LLM users.
 
-First of all, everyone likes to focus on first drafts and forget about editing. I often use LLMs as an overpowered grammar corrector, and this would apparently not allow that.
+To be fair about auto-translation exception, it's not «OK to use if English is not your first language», it's «OK to use if you have already elaborated every idea in full detail, just not in the venue's language»
 
-Second of all, and more importantly, this unnecessarily litigates the journey, not the destination. The actual cardinal rule is that people need to be responsible for what they put forth in their name --- no "oh oops, I didn't read that" allowed. *How* people choose to be responsible, however, is, I firmly believe, their own personal business and no one else's.
+> I often use LLMs as an overpowered grammar corrector, and this would apparently not allow that.
 
-If someone wants to have an LLM spit something out, read it thoroughly, and vouch for it as if they had written it themselves, that's their prerogative. Yes, it can be difficult to force oneself to actually read and not skim, but that is the burden that LLM users can and must bear. We can hold them/ourselves to it. And if one cannot do that, yes, one should stop using LLMs to write first drafts and instead write them oneself. We don't need new rules to effect this outcome.
+There is a distinction: if you are using it in squiggly-lines-and-margin-notes mode, the text you write after evaluating suggestions is not LLM-generated (although LLM-assisted); if one uses LLM for grammar in «Damn You Autocorrupt» mode, could they please not. Also, could they please not use spellchecker in «Damn You Autocorrupt» mode either?
 
-The goal of policies like our AI policy is to protect readers, not constrain writers. If the text is good, if the author knows what is in it, if reviewers are not left doing more work because PR-submitters did less --- then there is no problem, plain and simple.
+> We have a very good compromise already, and we should stop arguing about it.
 
-In my view, the existing policy already protects readers and reviewers in that way. If there are problems we have with LLM text, they are already covered by it. Policies like the one this PR adds are not needed to protect people further, and they instead cause damage by causing needless controversy --- everyone knows opinions differ wildly here, and debates like this are rarely ever productive.
+The policy was intended to revise based on new evidence (e.g. from the disclosures).
 
-We have a very good compromise already, and we should stop arguing about it.
+> The goal of policies like our AI policy is to protect readers, not constrain writers.
+
+Well, «we need to make preparing a PR more effort-consuming because our bottleneck is on the review side and it creates good incentives around testing» is not an incoherent approach either! I am not saying anyone specific endorses this view in this precise form, though.
