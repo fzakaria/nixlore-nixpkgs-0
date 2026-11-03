@@ -1,21 +1,21 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "m-uvex" <m-uvex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.10 -> 4.6.11
-Date: Tue, 03 Nov 2026 20:11:46 +0000
-Message-ID: <582787.r5758823099@nixpkgs.nixlore.dev>
-In-Reply-To: <582787@nixpkgs.nixlore.dev>
-References: <582787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] loaf: init at 0.2.1
+Date: Tue, 03 Nov 2026 20:13:24 +0000
+Message-ID: <582808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582787#pullrequestreview-5758823099
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582808
+X-GitHub-Login: m-uvex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Summary
+Add Loaf, a Material 3 Expressive file manager written in Rust and Qt 6 / QML.
 
-diff: https://github.com/mastodon/mastodon/compare/v4.6.10...v4.6.11
+- Homepage: https://github.com/m-uvex/loaf-fm
+- License: MIT
 
-Tested in a VM for basic functionality. SGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582808
+base-commit: bf0518e9d8c2189d6b1157bd118067fbc5bb716b
