@@ -1,49 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/sane: drop unused option
-Date: Tue, 03 Nov 2026 15:15:49 +0000
-Message-ID: <582714.patch.051c3b921aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <582714@nixpkgs.nixlore.dev>
-References: <582714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] yoinks: init at 0.3.1
+Date: Tue, 03 Nov 2026 15:16:33 +0000
+Message-ID: <582715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582714/commits/051c3b921aafa1f2732372819c6ff1f6b1ca93a5
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/sane.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #560213.
 
-diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index ca905a83b1fa..1cf6805041b2 100644
---- a/nixos/modules/services/hardware/sane.nix
-+++ b/nixos/modules/services/hardware/sane.nix
-@@ -57,12 +57,6 @@ in
- 
-     hardware.sane.backends-package = lib.mkPackageOption pkgs "sane-backends" { };
- 
--    hardware.sane.snapshot = lib.mkOption {
--      type = lib.types.bool;
--      default = false;
--      description = "Use a development snapshot of SANE scanner drivers.";
--    };
--
-     hardware.sane.extraBackends = lib.mkOption {
-       type = lib.types.listOf lib.types.path;
-       default = [ ];
-@@ -153,6 +147,13 @@ in
-   };
- 
-   ###### implementation
-+  imports = [
-+    (lib.mkRemovedOptionModule [
-+      "hardware"
-+      "sane"
-+      "snapshot"
-+    ] "`hardware.sane.snapshot` did nothing and was removed.")
-+  ];
- 
-   config = lib.mkMerge [
-     (lib.mkIf enabled {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582715
+base-commit: 2dd75f154510b4375d66ae8562646186ba7bfd68
