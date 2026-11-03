@@ -1,60 +1,49 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoprefixer: 10.6.1 -> 10.6.2
-Date: Tue, 03 Nov 2026 14:01:08 +0000
-Message-ID: <582691.c6605805563@nixpkgs.nixlore.dev>
-In-Reply-To: <582691@nixpkgs.nixlore.dev>
-References: <582691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paseo: 0.14.0 -> 0.15.0
+Date: Tue, 03 Nov 2026 14:04:05 +0000
+Message-ID: <582695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582691#issuecomment-6605805563
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582695
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#582691](https://github.com/NixOS/nixpkgs/pull/582691)
+Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.15.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 582691 --tests`
-Commit: [`4e21db49d5cb1600c2a82e6a897347e5804e3ddd`](https://github.com/NixOS/nixpkgs/commit/4e21db49d5cb1600c2a82e6a897347e5804e3ddd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e21db49d5cb1600c2a82e6a897347e5804e3ddd..pull/582691/head))
-Merge: [`1277271802864792988aeb7bfecdd4a153fce06c`](https://github.com/NixOS/nixpkgs/commit/1277271802864792988aeb7bfecdd4a153fce06c)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/41648651621/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- autoprefixer.tests.simple-execution
-
-  :white_check_mark: 1 package built:
-
-- autoprefixer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- autoprefixer.tests.simple-execution
-
-  :white_check_mark: 1 package built:
-
-- autoprefixer
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 test built:
-
-- autoprefixer.tests.simple-execution
-
-  :white_check_mark: 1 package built:
-
-- autoprefixer
+GitHub: https://github.com/NixOS/nixpkgs/pull/582695
+base-commit: d6e82fb9b3be1165dd02351990226eca28eade40
