@@ -1,51 +1,36 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "Fijxu" <fijxu@nadeko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] invidious: 2.20261022.0 -> 2.20261103.0
-Date: Tue, 03 Nov 2026 07:30:27 +0000
-Message-ID: <582570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] invidious: 2.20261022.0 -> 2.20261103.0
+Date: Tue, 03 Nov 2026 07:30:28 +0000
+Message-ID: <582570.patch.b3a66ec394be@nixpkgs.nixlore.dev>
+In-Reply-To: <582570@nixpkgs.nixlore.dev>
+References: <582570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582570/commits/b3a66ec394bed73cafb3ca831dc2d1c92d588626
 X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Invidious to v2.20261103.0
-
-Changelog: https://github.com/iv-org/invidious/releases/tag/v2.20261103.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582570
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+ pkgs/by-name/in/invidious/versions.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/in/invidious/versions.json b/pkgs/by-name/in/invidious/versions.json
+index 81d633a140e2..f1670e5aea68 100644
+--- a/pkgs/by-name/in/invidious/versions.json
++++ b/pkgs/by-name/in/invidious/versions.json
+@@ -1,9 +1,9 @@
+ {
+   "invidious": {
+-    "hash": "sha256-YO+aJXphVfplAOjLtpTcWcqMcWgv4SHgoWNWhPOnz2M=",
+-    "version": "2.20261022.0",
+-    "date": "2026.10.22",
+-    "commit": "af3214a1"
++    "hash": "sha256-tgMNJ54GQ+ENUFHojfYACJ+aRxIoQ+YTiVHkxmpVTnw=",
++    "version": "2.20261103.0",
++    "date": "2026.11.03",
++    "commit": "619529ae"
+   },
+   "videojs": {
+     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
