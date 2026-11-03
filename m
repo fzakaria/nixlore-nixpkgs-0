@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tools: use the shipped man pages instead of pandoc
-Date: Tue, 03 Nov 2026 19:32:38 +0000
-Message-ID: <582668.merged.1793734358@nixpkgs.nixlore.dev>
-In-Reply-To: <582668@nixpkgs.nixlore.dev>
-References: <582668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-firewall-tool: run shellcheck as a passthru test
+Date: Tue, 03 Nov 2026 19:33:38 +0000
+Message-ID: <582676.rc4459524498@nixpkgs.nixlore.dev>
+In-Reply-To: <582676.rc4459414212@nixpkgs.nixlore.dev>
+References: <582676@nixpkgs.nixlore.dev> <582676.rc4459414212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676#discussion_r4459524498
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47a7d6af6e3740affc8dcfed9fe9bbe1cd2c0d03.
+> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+> @@ -26,10 +27,13 @@ stdenvNoCC.mkDerivation {
+> [...]
+>  
+> -  doCheck = buildPackages.shellcheck-minimal.compiler.bootstrapAvailable;
+> -  checkPhase = ''
+> -    shellcheck nixos-firewall-tool
+> -  '';
+> +  passthru.tests = {
+> +    shellcheck = runCommand "nixos-firewall-tool-shellcheck" { } ''
+> +      ${lib.getExe shellcheck-minimal} ${finalAttrs.src}/nixos-firewall-tool
+
+Applied.
