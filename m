@@ -1,41 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: relax smart-open dependency (exceeded upper bound)
-Date: Tue, 03 Nov 2026 00:14:09 +0000
-Message-ID: <582408.c6591860841@nixpkgs.nixlore.dev>
-In-Reply-To: <582408@nixpkgs.nixlore.dev>
-References: <582408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gremlinpython: 3.8.0 -> 3.8.2
+Date: Tue, 03 Nov 2026 00:45:32 +0000
+Message-ID: <582399.r5745493249@nixpkgs.nixlore.dev>
+In-Reply-To: <582399@nixpkgs.nixlore.dev>
+References: <582399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582408#issuecomment-6591860841
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582399#pullrequestreview-5745493249
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+causes no new failures afaict but nixpkgs-review times out
 
-Command: `nixpkgs-review pr 582408`
-Commit: `57aafa3cac825e6ed42fad0e77897584919e7352`
-
----
-### `x86_64-linux`
-
-  ✅ 15 packages built:
-
-- python314Packages.snakemake
-- python314Packages.snakemake-storage-plugin-http
-- python313Packages.snakemake
-- python313Packages.snakemake-storage-plugin-s3
-- python314Packages.snakemake-storage-plugin-xrootd
-- python314Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-executor-plugin-cluster-generic
-- python314Packages.snakemake-storage-plugin-fs
-- python314Packages.snakemake-logger-plugin-rich
-- python314Packages.snakemake-executor-plugin-cluster-generic
-- snakemake
-- python313Packages.snakemake-logger-plugin-rich
-- python313Packages.snakemake-storage-plugin-fs
-- python313Packages.snakemake-storage-plugin-http
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
