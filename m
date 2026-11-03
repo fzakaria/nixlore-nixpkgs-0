@@ -1,17 +1,23 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] misskey: 2026.10.0 -> 2026.10.1
-Date: Tue, 03 Nov 2026 16:59:18 +0000
-Message-ID: <582697.r5756306872@nixpkgs.nixlore.dev>
-In-Reply-To: <582697@nixpkgs.nixlore.dev>
-References: <582697@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 17:00:27 +0000
+Message-ID: <582697.rc4457901617@nixpkgs.nixlore.dev>
+In-Reply-To: <582697.rc4457461922@nixpkgs.nixlore.dev>
+References: <582697@nixpkgs.nixlore.dev> <582697.rc4457461922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582697#pullrequestreview-5756306872
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582697#discussion_r4457901617
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
+> @@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+>          "resolve('/run/misskey/default.json')"
+>      substituteInPlace {.,packages/backend}/package.json \
+>        --replace-fail "pnpm compile-config && " ""
+> +    substituteInPlace pnpm-workspace.yaml \
+> +      --replace-fail 'engineStrict: true' 'engineStrict: false'
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Yeah sure, i actually meant to place a comment but it got lost it seems :sweat_smile:
