@@ -1,32 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.23.10 -> 4.25.1
-Date: Tue, 03 Nov 2026 18:03:30 +0000
-Message-ID: <582658.r5757182696@nixpkgs.nixlore.dev>
-In-Reply-To: <582658@nixpkgs.nixlore.dev>
-References: <582658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] tests.pnpm: fix hashes
+Date: Tue, 03 Nov 2026 18:17:59 +0000
+Message-ID: <582645.c6611955457@nixpkgs.nixlore.dev>
+In-Reply-To: <582645@nixpkgs.nixlore.dev>
+References: <582645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582658#pullrequestreview-5757182696
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582645#issuecomment-6611955457
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582658 --package-regex samba`
-Commit: `3ee24e707f1133d46752491fd361f2b09eacde4e`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- samba (samba4)
-- sambaFull (samba4Full)
-
-Reviewed-by: Nivalux <Nivalux@users.noreply.github.com>
+Hashes of all FODs using the pnpm v11+ sqlite index were broken by the sqlite backport. See https://github.com/NixOS/nixpkgs/pull/580769 for a general fix
