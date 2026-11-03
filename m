@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] linux_6_1: 6.1.190 -> 6.1.191
-Date: Tue, 03 Nov 2026 22:50:55 +0000
-Message-ID: <582862.patch.1f03ca388d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] linux_5_15: 5.15.223 -> 5.15.224
+Date: Tue, 03 Nov 2026 22:50:56 +0000
+Message-ID: <582862.patch.fd0d8b44832c@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/1f03ca388d260e613d30c664deb4b3de1cb063d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/fd0d8b44832cda7d08fad0f9edc1511ef93aac38
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2244388725421fc3ea7c3623559e2ec5689626b6)
+Not-cherry-picked-because: removed on unstable
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 071619022121..0f77f6549f0f 100644
+index 0f77f6549f0f..d1462fc06cda 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.190",
--        "hash": "sha256:033vvcn6bgn9ggxka9hknd03sxrr9xsg6ym8c453saj1l2n0v9ca",
-+        "version": "6.1.191",
-+        "hash": "sha256:0pf38nb163libbqhgh7n1nllwhg2ha9yyciqj83mdq8ks9vmpw82",
+@@ -10,8 +10,8 @@
          "lts": true
      },
      "5.15": {
+-        "version": "5.15.223",
+-        "hash": "sha256:08vc2mzzprf1v7vcns5kqa8yi68dnzyk2qdrbxcazi1fcn4vmyn1",
++        "version": "5.15.224",
++        "hash": "sha256:0487ncrrs1fsc8mw665vsms7nihssfsrc25bxfcp9xww16nzhmr7",
+         "lts": true
+     },
+     "5.10": {
