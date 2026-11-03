@@ -1,28 +1,27 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.46.0 -> 0.47.12
-Date: Mon, 02 Nov 2026 22:30:05 +0000
-Message-ID: <567447.c6590125808@nixpkgs.nixlore.dev>
-In-Reply-To: <567447@nixpkgs.nixlore.dev>
-References: <567447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.5.2 -> 2.5.10
+Date: Tue, 03 Nov 2026 14:56:10 +0000
+Message-ID: <567454.rc4456357796@nixpkgs.nixlore.dev>
+In-Reply-To: <567454.rc4444183834@nixpkgs.nixlore.dev>
+References: <567454@nixpkgs.nixlore.dev> <567454.rc4444183834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567447#issuecomment-6590125808
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567454#discussion_r4456357796
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -114,10 +115,11 @@
+> [...]
+>            CapabilityBoundingSet = [
+> -            "CAP_NET_ADMIN CAP_NET_RAW CAP_SYS_ADMIN CAP_DAC_OVERRIDE CAP_SETUID CAP_SETGID CAP_CHOWN CAP_MKNOD"
+> +            "CAP_NET_ADMIN CAP_NET_RAW CAP_SYS_ADMIN CAP_DAC_OVERRIDE CAP_FOWNER CAP_SETUID CAP_SETGID CAP_CHOWN CAP_MKNOD"
+>            ];
+>            SystemCallFilter = [
+> -            "~@aio @chown @clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @pkey @privileged @raw-io @reboot @sandbox @setuid @swap @timer"
+> +            "~@aio @clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @pkey @privileged @raw-io @reboot @sandbox @setuid @swap @timer"
+> +            "@chown"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567447`
-Commit: `d4fe435a1418b831506f881b04670c7b8b9f99ca`
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.opendal
-- python313Packages.opendal
+I added comments on it. The first line is a deny list, and the second line grants the service to use chown.
