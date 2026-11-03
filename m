@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayle: 0.7.0 -> 0.7.1
-Date: Tue, 03 Nov 2026 15:27:35 +0000
-Message-ID: <582724.patch.d16b006892eb@nixpkgs.nixlore.dev>
-In-Reply-To: <582724@nixpkgs.nixlore.dev>
-References: <582724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-10-27 -> 0-unstable-2026-11-03
+Date: Tue, 03 Nov 2026 15:36:22 +0000
+Message-ID: <582719.r5755019885@nixpkgs.nixlore.dev>
+In-Reply-To: <582719@nixpkgs.nixlore.dev>
+References: <582719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582724/commits/d16b006892ebbe571353f303c25d12bdf2e830d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582719#pullrequestreview-5755019885
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
-index ff1286bd5102..c2b06bf57696 100644
---- a/pkgs/by-name/wa/wayle/package.nix
-+++ b/pkgs/by-name/wa/wayle/package.nix
-@@ -22,7 +22,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayle";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   __structuredAttrs = true;
- 
-@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "wayle-rs";
-     repo = "wayle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3JtLRuXXhOTf8mAcNZipYgBi9h+mncyKoz7MqdfnT2U=";
-+    hash = "sha256-XToa3/hr8T1bZ/tnhZzOJhyjg1QIUSlSdZjHptIlM24=";
-   };
- 
--  cargoHash = "sha256-RuRoLOGdbbsExsQSnpFS82f7UP0fryORkBmRZfrJ6vk=";
-+  cargoHash = "sha256-LypA6UCeG1afofYxqomMiY9uYOPFmA4A/EaJY1m/Bf4=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Thank you @GaetanLepage for helping out with the security releases today!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
