@@ -1,22 +1,34 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/tpm2: ensure systemd-pcrextend.socket is pulled in
-Date: Tue, 03 Nov 2026 07:25:19 +0000
-Message-ID: <582268.c6597888192@nixpkgs.nixlore.dev>
-In-Reply-To: <582268@nixpkgs.nixlore.dev>
-References: <582268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: Use release timestamp for "now" tests
+Date: Tue, 03 Nov 2026 08:06:29 +0000
+Message-ID: <582265.c6598537001@nixpkgs.nixlore.dev>
+In-Reply-To: <582265@nixpkgs.nixlore.dev>
+References: <582265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582268#issuecomment-6597888192
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582265#issuecomment-6598537001
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but indeed just having `wantedBy = [ "cryptsetup.target" ];` seems to be enough. At least it causes the test to pass
+> In contrast the following seems to work for me:
+> 
+> ```diff
+> --- a/pkgs/by-name/tz/tzdata/package.nix
+> +++ b/pkgs/by-name/tz/tzdata/package.nix
+> @@ -117,0 +118,11 @@ stdenv.mkDerivation (finalAttrs: {
+> +  preCheck = ''
+> +    # Releases 2026e and 2026f fail if built on or after 2026-11-01
+> +    # Mitigate this and potential future issues by testing with the release timestamp
+> +    # See: https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
+> +    release_timestamp=$(awk '/^Release /{print $4, $5, $6; exit}' NEWS)
+> +    release_time_t=$(date -d"$release_timestamp" +%s)
+> +    checkFlagsArray+=(
+> +      "CHECK_NOW_TIMESTAMP=$release_time_t"
+> +    )
+> +  '';
+> +
+> ```
 
-Oh. The issue is just that nothing was pulling the socket in. Then yea this is still the wrong fix. The `WantedBy` in the upstream unit is correct and we should reflect that in the nixos module like we usually do. Normally when an upstream unit has a `WantedBy`, we just create the same `wantedBy` in the nixos module because our unit generation logic doesn't try to use the `[Install]` section of upstream units.
-
-That said, it does seem like a bit of an upstream bug for two other reasons.
-
-1. The lack of ordering. There's nothing ensuring the cryptsetup service happens *after* the socket starts. In practice that probably won't ever be an issue, because systemd should be able to make a socket much quicker than systemd-cryptsetup can get through the whole disk decryption process. But it's still technically wrong.
-2. For systems that actually depend on the PCR extension for security reasons, it seems really bad for the service to succeed when it fails to do the measurement. I feel like upstream needs to be changed so that can't happen. For automatic TPM2 unlocked disks, the rule of thumb should *really* be to drop the key if there's any hint of a problem.
+@trofi i applied this and created a PR for it [here](https://github.com/NixOS/nixpkgs/pull/582577). included you in the `Co-authored-by` line, but let me know if you prefer otherwise.
