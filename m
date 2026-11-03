@@ -1,81 +1,48 @@
-From: "mirdukkkkk" <karmulav@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpflow: fix IP payload length out-of-bounds read
-Date: Tue, 03 Nov 2026 15:23:45 +0000
-Message-ID: <582722.patch.793d75e974a4@nixpkgs.nixlore.dev>
-In-Reply-To: <582722@nixpkgs.nixlore.dev>
-References: <582722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] yoinks: init at 0.3.1
+Date: Tue, 03 Nov 2026 15:26:19 +0000
+Message-ID: <582715.c6607816531@nixpkgs.nixlore.dev>
+In-Reply-To: <582715@nixpkgs.nixlore.dev>
+References: <582715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582722/commits/793d75e974a4c2490625d99ea6410058fd526896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582715#issuecomment-6607816531
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d861d9d14d87cd2440924959ce05ab8842238fc)
----
- .../fix-ip-payload-length-oob-read.patch      | 39 +++++++++++++++++++
- pkgs/by-name/tc/tcpflow/package.nix           |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch b/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
-new file mode 100644
-index 000000000000..d2d7518a059f
---- /dev/null
-+++ b/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
-@@ -0,0 +1,39 @@
-+--- a/src/tcpdemux.cpp
-++++ b/src/tcpdemux.cpp
-+@@ -739,13 +739,19 @@
-+     size_t ip_header_len = ip_header->ip_hl * 4;
-+ 
-+     /* make sure there's some data */
-+-    if (ip_header_len > ip_len) {
-++    if (ip_header_len < sizeof(struct be13::ip4) ||
-++        ip_header_len > ip_len ||
-++        ip_header_len > pi.ip_datalen) {
-+ 	DEBUG(6) ("received truncated IP datagram!");
-+ 	return -1;
-+     }
-+ 
-+     /* do TCP processing, faking an ipv6 address  */
-+-    uint16_t ip_payload_len = ip_len - ip_header_len;
-++    size_t ip_payload_len = ip_len - ip_header_len;
-++    size_t captured_payload_len = pi.ip_datalen - ip_header_len;
-++    if (ip_payload_len > captured_payload_len) {
-++        ip_payload_len = captured_payload_len;
-++    }
-+     ipaddr src(ip_header->ip_src.addr);
-+     ipaddr dst(ip_header->ip_dst.addr);
-+     return (this->*tcp_processor)(src, dst ,AF_INET,
-+@@ -779,7 +785,13 @@
-+     }
-+ 
-+     /* do TCP processing */
-+-    uint16_t ip_payload_len = ntohs(ip_header->ip6_ctlun.ip6_un1.ip6_un1_plen);
-++    size_t ip_payload_len = ntohs(ip_header->ip6_ctlun.ip6_un1.ip6_un1_plen);
-++    size_t captured_payload_len = pi.ip_datalen - sizeof(struct be13::ip6_hdr);
-++    if (ip_payload_len > captured_payload_len) {
-++	DEBUG(6) ("warning: captured only %ld bytes of %ld-byte IPv6 payload",
-++		 (long) captured_payload_len, (long) ip_payload_len);
-++        ip_payload_len = captured_payload_len;
-++    }
-+     ipaddr src(ip_header->ip6_src.addr.addr8);
-+     ipaddr dst(ip_header->ip6_dst.addr.addr8);
-+ 
-diff --git a/pkgs/by-name/tc/tcpflow/package.nix b/pkgs/by-name/tc/tcpflow/package.nix
-index 21adce604cc2..5c12934266d3 100644
---- a/pkgs/by-name/tc/tcpflow/package.nix
-+++ b/pkgs/by-name/tc/tcpflow/package.nix
-@@ -26,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    ./fix-ip-payload-length-oob-read.patch
-+  ];
-+
-   nativeBuildInputs = [
-     automake
-     autoconf
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 582715`
+Commit: [`b3c69baf0e45589f33b64e76acc4579944966e4f`](https://github.com/NixOS/nixpkgs/commit/b3c69baf0e45589f33b64e76acc4579944966e4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3c69baf0e45589f33b64e76acc4579944966e4f..pull/582715/head))
+Merge: [`24a8d0b6ae5ebf89449e96a6916e1d865f1d035f`](https://github.com/NixOS/nixpkgs/commit/24a8d0b6ae5ebf89449e96a6916e1d865f1d035f)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/41662608119/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- yoinks
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- yoinks
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- yoinks
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- yoinks
