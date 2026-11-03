@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.27 -> 0.4.28
-Date: Tue, 03 Nov 2026 06:28:01 +0000
-Message-ID: <582241.c6597035074@nixpkgs.nixlore.dev>
-In-Reply-To: <582241@nixpkgs.nixlore.dev>
-References: <582241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redisvl: 0.28.0 -> 0.30.0
+Date: Tue, 03 Nov 2026 06:29:45 +0000
+Message-ID: <582247.c6597059360@nixpkgs.nixlore.dev>
+In-Reply-To: <582247@nixpkgs.nixlore.dev>
+References: <582247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582241#issuecomment-6597035074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582247#issuecomment-6597059360
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 582241`
-Commit: [`46d851f26984a3983085769d67402304d205ebb3`](https://github.com/NixOS/nixpkgs/commit/46d851f26984a3983085769d67402304d205ebb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46d851f26984a3983085769d67402304d205ebb3..pull/582241/head))
-Merge: [`27ae1647842e7a57bdb1092b8437827ec809422f`](https://github.com/NixOS/nixpkgs/commit/27ae1647842e7a57bdb1092b8437827ec809422f)
+Command: `nixpkgs-review pr 582247`
+Commit: [`89c6cf4a40c3844c4beb1771c512bc09dc970ad7`](https://github.com/NixOS/nixpkgs/commit/89c6cf4a40c3844c4beb1771c512bc09dc970ad7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89c6cf4a40c3844c4beb1771c512bc09dc970ad7..pull/582247/head))
+Merge: [`4b47c5a2e1fa7bf892d56b795bcdecae4130fcb1`](https://github.com/NixOS/nixpkgs/commit/4b47c5a2e1fa7bf892d56b795bcdecae4130fcb1)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41588136283/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41588020477/attempts/1
 
 Download packages from cache:
 
@@ -32,24 +32,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/k9jcwllr6if0lpslbkcffg21k8qsphqn-python3.13-pyfaup-rs-0.4.28-dist \
-  /nix/store/grg4j28akjv7a3mnmlr77r20j6dcq441-python3.14-pymisp-2.5.34.4-dist \
-  /nix/store/bsn1safnylqa58jg6c5hwmxf7fq6077l-python3.14-playwrightcapture-1.41.2-dist \
-  /nix/store/aw4k88gynrpikk8kifdx4w1axcq2i53d-python3.13-pymisp-2.5.34.4 \
-  /nix/store/z07ci4r4zjvxs59af1zw4alf1am8ybka-python3.13-lacuscore-1.26.1-dist \
-  /nix/store/bkv7ac8m5hpw3zzhir6qbkf2dar14j3m-lacus-1.14.0 \
-  /nix/store/14bazxppc1si3shkmhw3kxj4a5iblr9h-python3.14-lacuscore-1.26.1-dist \
-  /nix/store/drfs3gy33rvc71fzgxkd04flij1dpl6p-python3.13-lacuscore-1.26.1 \
-  /nix/store/hmlqvdpf6asxgx26wf8i1qav659sn1sw-python3.13-playwrightcapture-1.41.2-dist \
-  /nix/store/j59jlspgq2r0szfbzlqx88gxvkc70jz5-python3.14-lacuscore-1.26.1 \
-  /nix/store/r8d8a8sy2x9dci882fhh6q1arwygnrc4-python3.14-playwrightcapture-1.41.2 \
-  /nix/store/vg49x9gwv74k6rkrap226zyiym37hxc6-python3.13-playwrightcapture-1.41.2 \
-  /nix/store/dnrvyrv0cgksvwy711wrfvr9zsk41l17-python3.13-pymisp-2.5.34.4-dist \
-  /nix/store/vww6s299cylalhfiz7z2y485kb34njpn-python3.14-pyfaup-rs-0.4.28-dist \
-  /nix/store/fwqpyj454zaklmrkpj27vmy4bvdplq2n-python3.14-pyfaup-rs-0.4.28 \
-  /nix/store/z90x89lkplf0n2cfhf7sdl2bixcr7qyy-lacus-1.14.0-dist \
-  /nix/store/w1hgm1568rjmc32r9g90i5zkgf2l2gbs-python3.13-pyfaup-rs-0.4.28 \
-  /nix/store/ga8svg46hsidqaqmvf3fihgi234x78cy-python3.14-pymisp-2.5.34.4
+  /nix/store/rjvdmhay6yql36w9nggi3mlaml51sl83-python3.14-redis-om-1.2.0-dist \
+  /nix/store/wmz1xwhbc21wvh0wbg8ckmrzhh4yg1aj-python3.14-redisvl-0.30.0-dist \
+  /nix/store/358kdpsdp9sqshc387p4djgvsjlq1ayw-python3.13-redisvl-0.30.0 \
+  /nix/store/lcbqm6pjcbh7kqbwxywf7y7f25jpz0bn-python3.13-redisvl-0.30.0-dist \
+  /nix/store/ll7dhkw9p1h8023dwhxx8snp2v641kfs-python3.13-redis-om-1.2.0-dist \
+  /nix/store/jayj5p00rwpc952pr30s8dzfa88d7507-python3.14-redis-om-1.2.0 \
+  /nix/store/zqdsfkbxcrxv208gyzws610c3qcb27ai-python3.14-gptcache-0.1.44-dist \
+  /nix/store/rl6f8f7acvr2khyw7nwjvbb856mkvn4r-python3.13-redis-om-1.2.0 \
+  /nix/store/7s0f1smwkd7mc6l96sshc1m9kw1qr8vs-python3.14-litellm-1.106.6 \
+  /nix/store/hlnywbvlzm3zq59ikfpc662razn1hwa6-python3.14-gptcache-0.1.44 \
+  /nix/store/qpj2p7pv407m1x7lmv2k40yrjahz1jiv-python3.14-litellm-1.106.6-dist \
+  /nix/store/6xv409hhwxx24ka1rvq81xgm4y7igmja-python3.13-gptcache-0.1.44 \
+  /nix/store/0caf6r4mv88s580qzdaw726hp36jagqp-python3.13-gptcache-0.1.44-dist \
+  /nix/store/cyccj8hzja3yibvkpdxwi09disbr1c76-python3.14-redisvl-0.30.0
 ```
 - `aarch64-linux`
 ```shell
@@ -59,24 +55,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/advkl2pdsdlzp3ql7p332svlnkrfpcnn-python3.14-pymisp-2.5.34.4-dist \
-  /nix/store/4gw5c81x2r59pxdd6anm2n8j5w8fyg89-lacus-1.14.0-dist \
-  /nix/store/5cp8ysjxcg6mxz4jhcdlkx37zmq3akai-python3.14-pyfaup-rs-0.4.28-dist \
-  /nix/store/ba1jkgjl89p3f8v9cq1ifj2545wvsrav-python3.13-pyfaup-rs-0.4.28-dist \
-  /nix/store/zasvjdx3y31k1g1mhpr5v0qx9vlszadi-python3.13-lacuscore-1.26.1 \
-  /nix/store/ai0aicn9045ydym0qidvia09zsn5072r-python3.13-pyfaup-rs-0.4.28 \
-  /nix/store/4sarr29m6j2cyqwik2x0sbsgkkda6qiz-python3.13-pymisp-2.5.34.4-dist \
-  /nix/store/xy79ciir0f6avvg6myq09yc2iqiajwd3-python3.13-lacuscore-1.26.1-dist \
-  /nix/store/f24hc18lpmn4sdb9k5a3qrhgm9wdv4wn-python3.14-lacuscore-1.26.1-dist \
-  /nix/store/6cm2c6p8hazjvcsxj041471q4iiyn57a-lacus-1.14.0 \
-  /nix/store/zmw6xzvmx70bcw7cnz3g5wy4m6nf90ah-python3.13-playwrightcapture-1.41.2 \
-  /nix/store/gwx2dbkppdgi1a2p6m2vyxcgbfg9gp5w-python3.14-pyfaup-rs-0.4.28 \
-  /nix/store/x9r331fxj0zqhriyn702a4yi24dlv05c-python3.13-pymisp-2.5.34.4 \
-  /nix/store/0l1wqpbadfysdhs4c62ff9p940pnxnli-python3.14-playwrightcapture-1.41.2-dist \
-  /nix/store/w9mrjkyvqz866c99qlllyrnblrnsv2w2-python3.14-lacuscore-1.26.1 \
-  /nix/store/iiwxrnbbhjrjgk8lywsm14jz5bxlq6rb-python3.14-playwrightcapture-1.41.2 \
-  /nix/store/vqd5wvq68sy6c85lqihx3i52rx8q9n3h-python3.14-pymisp-2.5.34.4 \
-  /nix/store/67zbyandis1hqhjs440d6gdxc6v6p1c6-python3.13-playwrightcapture-1.41.2-dist
+  /nix/store/wxnx1xygjj8p04dqz1mdvwqf5rrbxsfh-python3.14-gptcache-0.1.44 \
+  /nix/store/mmi9lslbwrcj217sxbg2pbbd44p2z1hy-python3.13-redis-om-1.2.0-dist \
+  /nix/store/afi1dgbly9dr2rxa40m0prz2gvjmlilw-python3.14-litellm-1.106.6 \
+  /nix/store/531my9ywi33mq6632vqnlgrvd84z88x6-python3.14-litellm-1.106.6-dist \
+  /nix/store/khhp8d5fi6w0kl425rkw8a83fiw73jfv-python3.14-gptcache-0.1.44-dist \
+  /nix/store/7izqpn7q0za23wgvbyzcyfcprs3j4wn1-python3.14-redisvl-0.30.0-dist \
+  /nix/store/p7xsj6wqa731mwzsd87gjzwyx8cxfih6-python3.13-redisvl-0.30.0 \
+  /nix/store/baw5amfrbppvmmgnhxl8208qapd8nh1p-python3.13-gptcache-0.1.44 \
+  /nix/store/zi5l06c1jc1ns7mcjds22wbq7x9s2kwy-python3.14-redis-om-1.2.0-dist \
+  /nix/store/hdly9nvi90xk83i073h8msdxmizhlxvb-python3.13-gptcache-0.1.44-dist \
+  /nix/store/dhnxqr2rllrh2pa4h1nhc5pzw2797nil-python3.13-redisvl-0.30.0-dist \
+  /nix/store/4c0x6wgwjxd6c6pv322v7gkxawjw9vxz-python3.14-redis-om-1.2.0 \
+  /nix/store/2n3ch0mf50c38a4dm43xdvkmvxgwh4gz-python3.13-redis-om-1.2.0 \
+  /nix/store/fpl0kipnsa6ph66z8ck5bxgwbhs1y3bl-python3.14-redisvl-0.30.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -86,66 +78,56 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fi280d1gph8yc5bcymkajl3hkl3b51v1-python3.13-pyfaup-rs-0.4.28-dist \
-  /nix/store/z1qdcarwpb63yx8i8rrcjf2l5apw70mq-python3.14-playwrightcapture-1.41.2-dist \
-  /nix/store/m725dy6nc96p6ibs11zc5112h0fvcd4x-python3.14-pyfaup-rs-0.4.28-dist \
-  /nix/store/8ry727rjb6wcici2wngaixrdwdyfx8l4-python3.14-playwrightcapture-1.41.2 \
-  /nix/store/8zqkdnqfjsb1v9d54gn8ick7jnjdv9dl-lacus-1.14.0-dist \
-  /nix/store/6hfhivqdx16w2i7mnvy91xmjx7gcpsam-python3.14-pymisp-2.5.34.4-dist \
-  /nix/store/dbrwins5n4aa2gbxz51m3zj9wrga1y45-python3.13-pymisp-2.5.34.4-dist \
-  /nix/store/jdhsjcw76bmzsp8d6bi8npzmqcasn1ai-python3.13-pymisp-2.5.34.4 \
-  /nix/store/m84ks3qaj28yx1mwspf7nzf02l6bbqii-python3.13-playwrightcapture-1.41.2 \
-  /nix/store/gk1hhig1i2gq5s4rz543ni9jnf865fhk-python3.14-pymisp-2.5.34.4 \
-  /nix/store/0fg97ag07k163fj5gy2ymif5fz7mfm0k-python3.13-lacuscore-1.26.1-dist \
-  /nix/store/badsc7cyg0mrwyqhikwzjhbr52n158xx-python3.13-lacuscore-1.26.1 \
-  /nix/store/gj586b11688j1mn5hh7psn7h18q171s1-lacus-1.14.0 \
-  /nix/store/i1c1f87lwkz87vhxr1f9qxg3d7lny0v6-python3.14-lacuscore-1.26.1-dist \
-  /nix/store/hdl265g2vkrcv9k48pcif8b7pik9xrz5-python3.14-pyfaup-rs-0.4.28 \
-  /nix/store/8fahk3dypd3vz2d41s49y4yy54s3hand-python3.13-pyfaup-rs-0.4.28 \
-  /nix/store/klhaq615qvb79h7xsqd3vww4mnyxb4gn-python3.14-lacuscore-1.26.1 \
-  /nix/store/jprkn07yadyqimdhqrhap2v6a1zqh3qw-python3.13-playwrightcapture-1.41.2-dist
+  /nix/store/yz9321w3r0r0814kwnd0m4z46ayd0ywn-python3.13-redis-om-1.2.0 \
+  /nix/store/xzc98m1myxx73ka21wvx1qw98b11iaxf-python3.13-redisvl-0.30.0 \
+  /nix/store/iy570dcdddnc9l08i4nrz2v0hyhsi44j-python3.14-gptcache-0.1.44 \
+  /nix/store/k3sak6scazcm76lr9ff8ayln1f0k7dmq-python3.14-litellm-1.106.6-dist \
+  /nix/store/5hifz642jswkn1gvj1qxmp0xsj6n9q92-python3.14-redis-om-1.2.0-dist \
+  /nix/store/fwwhzjijwk40hl6jiyi2yb31214ymk4v-python3.13-redis-om-1.2.0-dist \
+  /nix/store/kic7hr6mir283a48jhzyyfdr75nc2nz1-python3.14-redisvl-0.30.0 \
+  /nix/store/lbl45hpgzllc477iyn1lb3imzplz2338-python3.14-redisvl-0.30.0-dist \
+  /nix/store/kdmssb9a9da8h364h840vaja47cji0yb-python3.14-litellm-1.106.6 \
+  /nix/store/7kb42f6ag5mq983sx45gb6lbfq3sza3s-python3.13-gptcache-0.1.44 \
+  /nix/store/0zk26p0359k73jvwwi9d42vyhi06yq4i-python3.13-redisvl-0.30.0-dist \
+  /nix/store/da52a3f17alz4m75v3n7any2z29380g7-python3.14-redis-om-1.2.0 \
+  /nix/store/9jacvp4dqy45yc0n3s6gc4n5nxvfjg1k-python3.14-gptcache-0.1.44-dist \
+  /nix/store/zzhfmqapnq2rh7axdwrmfnhsay2qy1sb-python3.13-gptcache-0.1.44-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 7 packages built:
 
-- python313Packages.playwrightcapture
-- python313Packages.pyfaup-rs
-- python313Packages.pymisp
-- python314Packages.lacuscore
-- python314Packages.playwrightcapture
-- python314Packages.pyfaup-rs
-- lacus
-- python314Packages.pymisp
-- python313Packages.lacuscore
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python313Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
+- python314Packages.gptcache
+- litellm
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 7 packages built:
 
-- python313Packages.playwrightcapture
-- python313Packages.pyfaup-rs
-- python313Packages.pymisp
-- python313Packages.lacuscore
-- python314Packages.lacuscore
-- python314Packages.pyfaup-rs
-- lacus
-- python314Packages.playwrightcapture
-- python314Packages.pymisp
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python313Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
+- python314Packages.gptcache
+- litellm
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 7 packages built:
 
-- lacus
-- python313Packages.lacuscore
-- python313Packages.playwrightcapture
-- python313Packages.pyfaup-rs
-- python313Packages.pymisp
-- python314Packages.lacuscore
-- python314Packages.playwrightcapture
-- python314Packages.pyfaup-rs
-- python314Packages.pymisp
+- litellm
+- python313Packages.gptcache
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python314Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
