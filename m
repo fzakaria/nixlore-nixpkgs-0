@@ -1,108 +1,51 @@
-From: "guillaumeautran" <guillaumeautran@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: streamlit
-Date: Tue, 03 Nov 2026 15:22:12 +0000
-Message-ID: <582718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 0-unstable-2026-10-27 -> 0-unstable-2026-11-03
+Date: Tue, 03 Nov 2026 15:22:54 +0000
+Message-ID: <582719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582718
-X-GitHub-Login: guillaumeautran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582719
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Stable (26.05)
+Diff: https://github.com/NixOS/hydra/compare/132d6cf9005217e046010ec194665d41a16df81b...12053f31df077f9d1bbcb2c5907aaf2b69b52ff29977b
 
-### Steps to reproduce
+Fixes https://github.com/NixOS/hydra/security/advisories/GHSA-rqvm-hhh5-vrx7 and https://github.com/NixOS/hydra/security/advisories/GHSA-29gh-79jf-g8rh
 
-Build dependency incompatibility for the python package `streamlit`
-```
-Checking runtime dependencies for streamlit-1.58.0-py3-none-any.whl
-  - pillow<13,>=7.1.0 not satisfied by version 13.0.0
-```
-Step to reproduce:
-```
-$ nix build nixpkgs/nixos-26.05#legacyPackages.x86_64-linux.streamlit
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```
-### Can Hydra reproduce this build failure?
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/351228502
-
-### Relevant log output
-```console
-error: Cannot build '/nix/store/mdgh8ahvi3cvb8dfg8yw1xl3rvb6faxc-python3.13-streamlit-1.58.0.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/8pz622xx20jlzwivvclcgrwqb6cnxaav-python3.13-streamlit-1.58.0
-         /nix/store/p84snciv7gqngvwaswvl68lpvpfb557l-python3.13-streamlit-1.58.0-dist
-       Last 25 log lines:
-       > adding 'streamlit/web/server/starlette/starlette_auth_routes.py'
-       > adding 'streamlit/web/server/starlette/starlette_gzip_middleware.py'
-       > adding 'streamlit/web/server/starlette/starlette_path_security_middleware.py'
-       > adding 'streamlit/web/server/starlette/starlette_routes.py'
-       > adding 'streamlit/web/server/starlette/starlette_server.py'
-       > adding 'streamlit/web/server/starlette/starlette_server_config.py'
-       > adding 'streamlit/web/server/starlette/starlette_static_routes.py'
-       > adding 'streamlit/web/server/starlette/starlette_websocket.py'
-       > adding 'streamlit-1.58.0.dist-info/METADATA'
-       > adding 'streamlit-1.58.0.dist-info/WHEEL'
-       > adding 'streamlit-1.58.0.dist-info/entry_points.txt'
-       > adding 'streamlit-1.58.0.dist-info/top_level.txt'
-       > adding 'streamlit-1.58.0.dist-info/RECORD'
-       > removing build/bdist.linux-x86_64/wheel
-       > Successfully built streamlit-1.58.0-py3-none-any.whl
-       > Finished creating a wheel...
-       > /build/streamlit-1.58.0/dist /build/streamlit-1.58.0
-       > Unpacking to: unpacked/streamlit-1.58.0...OK
-       > Repacking wheel as ./streamlit-1.58.0-py3-none-any.whl...OK
-       > /build/streamlit-1.58.0
-       > Finished executing pypaBuildPhase
-       > Running phase: pythonRuntimeDepsCheckHook
-       > Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for streamlit-1.58.0-py3-none-any.whl
-       >   - pillow<13,>=7.1.0 not satisfied by version 13.0.0
-       For full logs, run:
-         nix log /nix/store/mdgh8ahvi3cvb8dfg8yw1xl3rvb6faxc-python3.13-streamlit-1.58.0.drv
-```
-### Additional context
-
-_No response_
-
-### System metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0-142-generic, Ubuntu, 24.04.5 LTS (Noble Numbat), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/x85g4cmcjva68vjxn3wr5j3mabvx0jk4-source`
-```
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/582718
+GitHub: https://github.com/NixOS/nixpkgs/pull/582719
+base-commit: 27eb89b729375903ba8e21c79a19e408e432531e
