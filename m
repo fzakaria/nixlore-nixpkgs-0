@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tools: 1.9 -> 1.10
-Date: Tue, 03 Nov 2026 13:55:21 +0000
-Message-ID: <579868.merged.1793714121@nixpkgs.nixlore.dev>
-In-Reply-To: <579868@nixpkgs.nixlore.dev>
-References: <579868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.switchTest: fix typo in unit name
+Date: Tue, 03 Nov 2026 21:37:34 +0000
+Message-ID: <579844.r5759827017@nixpkgs.nixlore.dev>
+In-Reply-To: <579844@nixpkgs.nixlore.dev>
+References: <579844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579844#pullrequestreview-5759827017
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58b5afbaf9eaebcf72a8d7e552830a451876e225.
+Approved.
+
+The test used to pass because the typo fails as expected. Test still passes now, lgtm.
+
+Reviewed-by: leana8959 <leana8959@users.noreply.github.com>
