@@ -1,13 +1,13 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
-Date: Tue, 03 Nov 2026 19:53:41 +0000
-Message-ID: <582302.rc4459727229@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 22:23:15 +0000
+Message-ID: <582302.rc4461163577@nixpkgs.nixlore.dev>
 In-Reply-To: <582302.rc4452096395@nixpkgs.nixlore.dev>
 References: <582302@nixpkgs.nixlore.dev> <582302.rc4452096395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4459727229
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4461163577
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      hash = "sha256-vnnmQQ2A+nBSGKpOjLJM6EGM8W4TvkA2InpWWbH2qrI=";
 > +      hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
 
-`git reset HEAD~ --hard` to remove the commit, then run the script
+done and pushed
