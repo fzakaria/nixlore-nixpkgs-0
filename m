@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serious-sam-classic{.-vulkan}: Enable structured attributes and strict dependencies
-Date: Mon, 02 Nov 2026 23:27:54 +0000
-Message-ID: <578446.merged.1793662074@nixpkgs.nixlore.dev>
-In-Reply-To: <578446@nixpkgs.nixlore.dev>
-References: <578446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.nspawn-interactive: use standard wait timeouts
+Date: Tue, 03 Nov 2026 00:16:27 +0000
+Message-ID: <578540.c6591897909@nixpkgs.nixlore.dev>
+In-Reply-To: <578540@nixpkgs.nixlore.dev>
+References: <578540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578446
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578540#issuecomment-6591897909
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a16e9cb28ad2e204570d3d9fa148d2fc396d811.
+Thank you for logs. I think we just found a 5 years old Xorg bug. I will report details later.
