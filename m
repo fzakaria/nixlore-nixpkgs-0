@@ -1,19 +1,33 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactrix: 0.3.0 -> 0.5.0
-Date: Tue, 03 Nov 2026 11:51:49 +0000
-Message-ID: <580438.r5751704104@nixpkgs.nixlore.dev>
-In-Reply-To: <580438@nixpkgs.nixlore.dev>
-References: <580438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 2.6.13 -> 2.7.2
+Date: Tue, 03 Nov 2026 15:13:06 +0000
+Message-ID: <580469.c6607498882@nixpkgs.nixlore.dev>
+In-Reply-To: <580469@nixpkgs.nixlore.dev>
+References: <580469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580438#pullrequestreview-5751704104
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580469#issuecomment-6607498882
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 580469 --tests`
+Commit: `000573b8973f739a26e1b924d6fbe1b89cbd8aba`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- tandoor-recipes.tests.tandoor-recipes
+- tandoor-recipes.tests.tandoor-recipes-script-name
+- tandoor-recipes.tests.tandoor-recipes-media
+
+  ✅ 1 package built:
+
+- tandoor-recipes
