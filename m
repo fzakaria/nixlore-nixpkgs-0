@@ -1,21 +1,16 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
-Date: Tue, 03 Nov 2026 14:42:04 +0000
-Message-ID: <560248.c6606763059@nixpkgs.nixlore.dev>
-In-Reply-To: <560248@nixpkgs.nixlore.dev>
-References: <560248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoinks: init at 0.3.1
+Date: Tue, 03 Nov 2026 15:16:37 +0000
+Message-ID: <560213.c6607582618@nixpkgs.nixlore.dev>
+In-Reply-To: <560213@nixpkgs.nixlore.dev>
+References: <560213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248#issuecomment-6606763059
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560213#issuecomment-6607582618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well...
-
-I don't know how to make it build, if what GPT gave doesn't work.
-
-Maybe the maintainers have some ideas.
-
-Personally I think that an issue should be created upstream to tell the developer(s) that their software doesn't work with the latest libtorrent-rasterbar that is being developed.
+Successfully created backport PR for `release-26.05`:
+- #582715
