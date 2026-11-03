@@ -1,42 +1,24 @@
-From: "remix7531" <131352678+remix7531@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.bignums: propagate findlib
-Date: Tue, 03 Nov 2026 21:21:30 +0000
-Message-ID: <582830.patch.2daa4ea4eb55@nixpkgs.nixlore.dev>
-In-Reply-To: <582830@nixpkgs.nixlore.dev>
-References: <582830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pdns-recursor: 5.4.6 -> 5.4.9
+Date: Tue, 03 Nov 2026 21:22:17 +0000
+Message-ID: <582831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582830/commits/2daa4ea4eb55266cc72323e39cbafcd922c7f49f
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bignums ships an OCaml plugin, coq-bignums.plugin, which Rocq finds
-through OCAMLPATH. Only the findlib setup hook fills OCAMLPATH, and
-nothing propagated findlib, so any environment that pulled in bignums
-through a dependency, such as a mkShell with coqprime, failed with
-"Findlib error: coq-bignums.plugin not found".
+Bot-based backport to `release-26.05`, triggered by a label in #582706.
 
-Propagate findlib, as coq-elpi, QuickChick and coq-hammer already do for
-their plugins.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/rocq-modules/bignums/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/rocq-modules/bignums/default.nix b/pkgs/development/rocq-modules/bignums/default.nix
-index a2b5d9783649..c816924a15e7 100644
---- a/pkgs/development/rocq-modules/bignums/default.nix
-+++ b/pkgs/development/rocq-modules/bignums/default.nix
-@@ -50,7 +50,10 @@ mkRocqDerivation {
- 
-   mlPlugin = true;
- 
--  propagatedBuildInputs = [ stdlib ];
-+  propagatedBuildInputs = [
-+    stdlib
-+    rocq-core.ocamlPackages.findlib
-+  ];
- 
-   useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLt "9.0.0+rocq" v;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/582831
+base-commit: 78e8f893badc9fd3a14ec86f8021707638e35771
