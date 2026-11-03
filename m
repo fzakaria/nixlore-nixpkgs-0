@@ -1,50 +1,35 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig_0_17: 0.17.0 -> 0.17.1
-Date: Tue, 03 Nov 2026 05:38:36 +0000
-Message-ID: <582554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig_0_17: 0.17.0 -> 0.17.1
+Date: Tue, 03 Nov 2026 05:38:37 +0000
+Message-ID: <582554.patch.3307dce273eb@nixpkgs.nixlore.dev>
+In-Reply-To: <582554@nixpkgs.nixlore.dev>
+References: <582554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582554/commits/3307dce273ebe6c97eb7e783770583eb3603141b
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ziglang.org/news/0.17.1-released/
-
 Diff: https://codeberg.org/ziglang/zig/compare/0.17.0...0.17.1
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582554
-base-commit: 2c2a25b34f09bfc107bd9456c6bf380d38b68e26
+ pkgs/development/compilers/zig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+index dbde4cc37479..a2e3764cc857 100644
+--- a/pkgs/development/compilers/zig/default.nix
++++ b/pkgs/development/compilers/zig/default.nix
+@@ -26,9 +26,9 @@ let
+       llvmPackages = llvmPackages_21;
+       hash = "sha256-2sTMhaasyrKoBnyH/hQrNCbi0Vh6HekIrpE4XkyQulQ=";
+     };
+-    "0.17.0" = {
++    "0.17.1" = {
+       llvmPackages = llvmPackages_22;
+-      hash = "sha256-dXy3DrGQHDpXCnr+Wi/1tPEktPm9bBDJQiQ/0VyiMaM=";
++      hash = "sha256-oC6L2B6kpxqLMZTOA7iScA3UrYF+T7t09ryfPeSwY5M=";
+     };
+   }
+   // zigVersions;
