@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syswatch: 0.14.4 -> 0.14.5
-Date: Tue, 03 Nov 2026 12:46:58 +0000
-Message-ID: <582671.patch.d5d69b9ffc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <582671@nixpkgs.nixlore.dev>
-References: <582671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libcss: fix CVE-2026-116740
+Date: Tue, 03 Nov 2026 12:48:24 +0000
+Message-ID: <582672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582671/commits/d5d69b9ffc2c69d3ae163a2a735a3c10bfee7902
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syswatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582411.
 
-diff --git a/pkgs/by-name/sy/syswatch/package.nix b/pkgs/by-name/sy/syswatch/package.nix
-index 9883c91e48b4..55706a29169d 100644
---- a/pkgs/by-name/sy/syswatch/package.nix
-+++ b/pkgs/by-name/sy/syswatch/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "syswatch";
--  version = "0.14.4";
-+  version = "0.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "syswatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nds/J4BN61hxuZYKafW/vvyyzOyFWltL57Mm7nECZfs=";
-+    hash = "sha256-YIXcKVnJ8uv74t0oPC73vdzcFY3YlFNy7XywJLl5FeU=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-TV1MNGARJlkCuuRBAeo9P1+USK247d6bj8UyZFUcsms=";
-+  cargoHash = "sha256-yhTPEVb3ezGAKrVbwTSyukGUayqgF0xu2dfD+mAXlo4=";
- 
-   nativeCheckInputs = [ versionCheckHook ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582672
+base-commit: 5b5ad64a8b58be4588723d4ec04cb77fa2c85ea6
