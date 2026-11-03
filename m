@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rpkg: 1.69 -> 1.70
-Date: Tue, 03 Nov 2026 07:57:22 +0000
-Message-ID: <582490.merged.1793692642@nixpkgs.nixlore.dev>
-In-Reply-To: <582490@nixpkgs.nixlore.dev>
-References: <582490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voicevox-core: enable structuredAttrs
+Date: Tue, 03 Nov 2026 08:38:49 +0000
+Message-ID: <582465.merged.1793695129@nixpkgs.nixlore.dev>
+In-Reply-To: <582465@nixpkgs.nixlore.dev>
+References: <582465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582490
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582465
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81a7a24c8faca22b2a526628974cebc563b0c9c.
+Merged into master as 98b3ce0d7465bb58f6eb39bf4e4c6c42224d905a.
