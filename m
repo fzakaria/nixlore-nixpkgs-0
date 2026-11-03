@@ -1,15 +1,27 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amethyst-mod-manager{,-unfree}: init at 2.6.1; python3Packages.libloot: init at 0.29.6
-Date: Tue, 03 Nov 2026 01:21:57 +0000
-Message-ID: <547296.c6592888288@nixpkgs.nixlore.dev>
-In-Reply-To: <547296@nixpkgs.nixlore.dev>
-References: <547296@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 11:44:12 +0000
+Message-ID: <547296.rc4454208451@nixpkgs.nixlore.dev>
+In-Reply-To: <547296.patch.3c4b79821c54@nixpkgs.nixlore.dev>
+References: <547296@nixpkgs.nixlore.dev> <547296.patch.3c4b79821c54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547296#issuecomment-6592888288
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547296#discussion_r4454208451
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will be disabled by default with a patch assuming that `update_notifications` in `amethyst.ini` is not already set.
+> diff --git a/pkgs/by-name/am/amethyst-mod-manager/disable-update-notifications.diff b/pkgs/by-name/am/amethyst-mod-manager/disable-update-notifications.diff
+> @@ -0,0 +1,25 @@
+> [...]
+> + 
+> + def load_update_notifications() -> bool:
+> +-    """Whether to show the app-update banner on startup (default True)."""
+> ++    """Whether to show the app-update banner on startup (default False)."""
+> +     path = get_ui_config_path()
+> +     if not path.is_file():
+> +-        return True
+> ++        return False
+
+I was imagining a more fundamental removal/disabling of the feature, but changing the `update_notification` setting's default should be good enough for now.
