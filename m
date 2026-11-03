@@ -1,48 +1,40 @@
-From: "AverageComet250" <AverageComet250@users.noreply.github.com>
+From: "Shravan Mandava" <shravan@mandava8.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [cgit] update settings w/ served paths when virtual-root is set
-Date: Tue, 03 Nov 2026 22:20:45 +0000
-Message-ID: <582851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgit: update settings w/ served paths when virtual-root is set
+Date: Tue, 03 Nov 2026 22:20:46 +0000
+Message-ID: <582851.patch.1944853bcac0@nixpkgs.nixlore.dev>
+In-Reply-To: <582851@nixpkgs.nixlore.dev>
+References: <582851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582851/commits/1944853bcac00807a7a27bc6f86454e148d749ec
 X-GitHub-Login: AverageComet250
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-make sure cgit settings that involve served paths get updated when a virtual-root is specified
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582851
-base-commit: 5287815922dd632a777326ec602cf8cbcde77512
+ nixos/modules/services/networking/cgit.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+index af5c28d3872c..0149ebac8416 100644
+--- a/nixos/modules/services/networking/cgit.nix
++++ b/nixos/modules/services/networking/cgit.nix
+@@ -92,7 +92,16 @@ let
+       # global settings
+       ${lib.concatStringsSep "\n" (
+         lib.flatten (
+-          lib.mapAttrsToList cgitrcEntry ({ virtual-root = cfg.nginx.location; } // cfg.settings)
++          lib.mapAttrsToList cgitrcEntry (
++            {
++              virtual-root = cfg.nginx.location;
++              css = "${stripLocation cfg}/cgit.css";
++              js = "${stripLocation cfg}/cgit.js";
++              logo = "${stripLocation cfg}/cgit.png";
++              favicon = "${stripLocation cfg}/favicon.ico";
++            }
++            // cfg.settings
++          )
+         )
+       )}
+       ${lib.optionalString (cfg.scanPath != null) (cgitrcLine "scan-path" cfg.scanPath)}
