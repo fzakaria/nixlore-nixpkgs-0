@@ -1,51 +1,75 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resvg: generate pkg-config file
-Date: Tue, 03 Nov 2026 13:37:55 +0000
-Message-ID: <582684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resvg: generate pkg-config file
+Date: Tue, 03 Nov 2026 13:37:56 +0000
+Message-ID: <582684.patch.e9d034ebfa2c@nixpkgs.nixlore.dev>
+In-Reply-To: <582684@nixpkgs.nixlore.dev>
+References: <582684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582684/commits/e9d034ebfa2c4e581ca67bea6f260b2e223cd993
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As title.
-
-I adapt this from [Arch's PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/resvg/-/blob/main/PKGBUILD?ref_type=heads).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582684
-base-commit: 00c3f450dd15e0537421a57ebea74b4b6f3e67cb
+ pkgs/by-name/re/resvg/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/pkgs/by-name/re/resvg/package.nix b/pkgs/by-name/re/resvg/package.nix
+index b9c6dae16700..27fd469f1efd 100644
+--- a/pkgs/by-name/re/resvg/package.nix
++++ b/pkgs/by-name/re/resvg/package.nix
+@@ -2,6 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  buildPackages,
++  cargo-c,
++  stdenv,
++  testers,
++  validatePkgConfig,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -23,10 +28,33 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--package=usvg"
+   ];
+ 
++  nativeBuildInputs = [
++    cargo-c
++    validatePkgConfig
++  ];
++
++  postBuild = ''
++    ${buildPackages.rust.envVars.setEnv} cargo cbuild -p resvg-capi \
++      -j $NIX_BUILD_CORES \
++      --frozen \
++      --release \
++      --prefix=$out \
++      --target=${stdenv.hostPlatform.rust.rustcTarget}
++  '';
++
+   postInstall = ''
++    ${buildPackages.rust.envVars.setEnv} cargo cinstall -p resvg-capi \
++      -j $NIX_BUILD_CORES \
++      --frozen \
++      --release \
++      --prefix=$out \
++      --target=${stdenv.hostPlatform.rust.rustcTarget}
++
+     install -Dm644 -t $out/include crates/c-api/*.h
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     description = "SVG rendering library";
+     homepage = "https://github.com/linebender/resvg";
+@@ -39,5 +67,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ];
+     maintainers = [ lib.maintainers.jopejoe1 ];
+     mainProgram = "resvg";
++    pkgConfigModules = [ "resvg" ];
+   };
+ })
