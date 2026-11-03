@@ -1,35 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy-bin: 1.40.1 -> 1.40.2
-Date: Tue, 03 Nov 2026 13:25:00 +0000
-Message-ID: <582680.c6605014188@nixpkgs.nixlore.dev>
-In-Reply-To: <582680@nixpkgs.nixlore.dev>
-References: <582680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentofu, terraform: refactor, use finalAttrs pattern
+Date: Tue, 03 Nov 2026 13:25:48 +0000
+Message-ID: <582657.rc4455274784@nixpkgs.nixlore.dev>
+In-Reply-To: <582657.patch.dbabdfd988ef@nixpkgs.nixlore.dev>
+References: <582657@nixpkgs.nixlore.dev> <582657.patch.dbabdfd988ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582680#issuecomment-6605014188
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582657#discussion_r4455274784
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@charludo wants to merge this PR.
+> diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+> @@ -5,197 +5,153 @@
+> [...]
+> +
+> +              # Create a wrapper for opentofu to point it to the plugins dir.
+> +              mkdir -p $out/bin/
+> +              makeWrapper "${lib.getExe finalAttrs.finalPackage}" "$out/bin/${finalAttrs.finalPackage.meta.mainProgram}" \
+> +                --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
+> +                --prefix PATH : "${lib.makeBinPath wrapperInputs}"
+> +            '';
+> +          }
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: charludo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: charludo is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
-> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
-> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
+You could add a combining `passthru.withPlugins` here to keep support for chaining.
+Something like ` withPlugins = newPlugins: withPlugins (x: newPlugins x ++ actualPlugins);`
