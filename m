@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki-ng: 1.10.0 -> 1.10.1
-Date: Tue, 03 Nov 2026 18:40:01 +0000
-Message-ID: <582619.merged.1793731201@nixpkgs.nixlore.dev>
-In-Reply-To: <582619@nixpkgs.nixlore.dev>
-References: <582619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud{34,35}Packages.apps.memories: init at 11.0.2
+Date: Tue, 03 Nov 2026 19:31:38 +0000
+Message-ID: <582597.rc4459504043@nixpkgs.nixlore.dev>
+In-Reply-To: <582597.rc4456997128@nixpkgs.nixlore.dev>
+References: <582597@nixpkgs.nixlore.dev> <582597.rc4456997128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582619
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582597#discussion_r4459504043
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377e736a432e4ec7591b7e411c45d42e78edd172.
+> diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
+> @@ -16,13 +16,21 @@ let
+> [...]
+> +    "34" = latestVersionForNc."35";
+> +    "35" = {
+> +      version = "11.0.1";
+> +      appHash = "sha256-MZRG4C9DCTD7IOk4e5YDlmAAzYTvLp+yck8EVBXwuD8=";
+> +      srcHash = "sha256-Bjg+AKf+Q+qyr/LnXLJmTS2Wk609SzOwgxUDLUUFHIY=";
+> +      vendorHash = "sha256-rEJXO55TKg3GMV5/5JQsRf0tktzNQovY9ONtDFuznqk=";
+>      };
+> -    "34" = latestVersionForNc."33";
+
+Did I understand this comment correctly? By defining nc34 and using it for nc35.
