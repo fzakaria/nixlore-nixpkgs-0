@@ -1,41 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] vim: 9.2.1164 -> 9.2.1252
-Date: Tue, 03 Nov 2026 22:51:35 +0000
-Message-ID: <582862.patch.a78387686825@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] linux_zen: 7.2.11 -> 7.2.14
+Date: Tue, 03 Nov 2026 22:51:36 +0000
+Message-ID: <582862.patch.be9a0f6d8e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/a783876868254fdba8f93ac1686537cb3e96cda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/be9a0f6d8e1b19c89a16b9342e84ee20ad1730c3
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb0b65d566f5d764a941273106fceb2dbf4616f1)
+(cherry picked from commit a0b6146dad0665f5eca3fd15763b79efe2b1e3c8)
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 35625dd042ab..2121bd063070 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -4,7 +4,7 @@
-   stdenv,
- }:
- rec {
--  version = "9.2.1164";
-+  version = "9.2.1252";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index b7147838a68d..8a3ccf3fe497 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -18,7 +18,7 @@ in
+ buildLinux (
+   args
+   // rec {
+-    version = "7.2.11";
++    version = "7.2.14";
+     pname = "linux-zen";
+     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+     isZen = true;
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "10l5sx18l4kim1fs3jfqxywxp3xz7x4wvd7n632vldjscwwsf430";
++      sha256 = "0mm126gnhd6a874mv34fzfcp48w1zk555r41hnf4sdsasald403x";
+     };
  
-   outputs = [
-     "out"
-@@ -15,7 +15,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-Ymtq7+egq8OydTdzHP/q14MK6p+crKlQwduJ27oDbNU=";
-+    hash = "sha256-k5Na69KYXb7kxajpJFv9+vBymApaio7TwHrETudAGrk=";
-   };
- 
-   enableParallelBuilding = true;
+     # This is based on the following source:
