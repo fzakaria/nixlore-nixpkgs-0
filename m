@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tandoor Recipes before 2.7.0 SSRF via Pestle Importer Image URL
-Date: Tue, 03 Nov 2026 15:23:06 +0000
-Message-ID: <578664.closed.1793719386@nixpkgs.nixlore.dev>
-In-Reply-To: <578664@nixpkgs.nixlore.dev>
-References: <578664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.10.4 -> 2026.10.7
+Date: Tue, 03 Nov 2026 16:06:08 +0000
+Message-ID: <578769.merged.1793721968@nixpkgs.nixlore.dev>
+In-Reply-To: <578769@nixpkgs.nixlore.dev>
+References: <578769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578664
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 298441d618ef327ef451a6c55d8354f2a9293308.
