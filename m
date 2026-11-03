@@ -1,16 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 2.1.8 -> 2.2.4
-Date: Mon, 02 Nov 2026 05:37:16 +0000
-Message-ID: <573879.c6569950309@nixpkgs.nixlore.dev>
-In-Reply-To: <573879@nixpkgs.nixlore.dev>
-References: <573879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgConfigCheckHook: init
+Date: Tue, 03 Nov 2026 05:31:38 +0000
+Message-ID: <573917.rc4451232130@nixpkgs.nixlore.dev>
+In-Reply-To: <573917.rc4270579490@nixpkgs.nixlore.dev>
+References: <573917@nixpkgs.nixlore.dev> <573917.rc4270579490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573879#issuecomment-6569950309
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573917#discussion_r4451232130
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582095
+> diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh b/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh
+> @@ -0,0 +1,29 @@
+> [...]
+> +    done
+> +
+> +    # Module names do not contain spaces
+> +    # shellcheck disable=SC2206,2048
+> +    for moduleName in ${pkgConfigModules[*]-}; do
+> +      echo -n "checking pkg-config module $moduleName "
+> +      moduleVersion="$(@pkgconfig@ --modversion "$moduleName")"
+> +      echo "version $moduleVersion"
+
+Yes! It will fail and print an error. For example:
+```
+pkg-config module xyz not found
+```
