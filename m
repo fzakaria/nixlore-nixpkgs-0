@@ -1,51 +1,115 @@
-From: "linusemr618" <linusemr618@users.noreply.github.com>
+From: "Linus Emmerich" <emmerichlinus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-drive-cli: fix build errors with new bun 1.4.4
-Date: Tue, 03 Nov 2026 19:32:32 +0000
-Message-ID: <582801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-drive-cli: fix build errors with new bun 1.4.4
+Date: Tue, 03 Nov 2026 19:32:33 +0000
+Message-ID: <582801.patch.30d0b522cf56@nixpkgs.nixlore.dev>
+In-Reply-To: <582801@nixpkgs.nixlore.dev>
+References: <582801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582801/commits/30d0b522cf56dc23a0e20b39bed0e69367f0f6e0
 X-GitHub-Login: linusemr618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixed an issue where this package does not build with Bun `1.4.4` because upstream strictly checks against `1.4.2`. I think this is an issue with upstream and I ~will open~ **have opened** a PR there ([#83](https://github.com/ProtonDriveApps/sdk/pull/83)). Until that gets resolved and lands in some future release, this package will build successfully with the provided fix in `postPatch`.
-- Disabled Bun's hoisted fallback directory `node_modules/.bun/node_modules` via `install.hoist = false`. Nothing here uses it, and its layout changes between Bun versions, which changed `outputHash` on the recent Bun bump.
-- Small code cleanups
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582801
-base-commit: 930fe442bf41e3a2868450a7e2d7c791f1dbe516
+ pkgs/by-name/pr/proton-drive-cli/package.nix | 44 +++++++++++---------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
+index 11f1da221f22..f122d621f205 100644
+--- a/pkgs/by-name/pr/proton-drive-cli/package.nix
++++ b/pkgs/by-name/pr/proton-drive-cli/package.nix
+@@ -36,10 +36,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     CLI_VERSION = finalAttrs.version;
+   };
+ 
+-  # cli/tsconfig.json compiles the SDK packages from client/js and
+-  # incubating/account/js, which cannot see their dependencies in the isolated
+-  # node_modules. Use the copies in node_modules instead, like for crypto.
+   postPatch = ''
++    # Upstream does not allow newer bun versions, remove when they fix it.
++    substituteInPlace package.json --replace-fail '"bun": "1.' '"bun": "^1.'
++    # cli/tsconfig.json compiles the SDK packages from client/js and
++    # incubating/account/js, which cannot see their dependencies in the isolated
++    # node_modules. Use the copies in node_modules instead.
+     substituteInPlace tsconfig.json \
+       --replace-fail '"../client/js/src' '"./node_modules/@protontech/drive-sdk/src' \
+       --replace-fail '"../incubating/account/js/src' '"./node_modules/proton-drive-sdk-account/src'
+@@ -47,16 +49,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   configurePhase = ''
+     runHook preConfigure
+-    cp -R ${finalAttrs.passthru.nodeModules}/node_modules node_modules
+-    runHook postConfigure
+-  '';
+-
+-  # Upstream takes the bundled js SDK version from the latest js/v* git tag,
+-  # which is not available here. Read it from the SDK changelog instead.
+-  preBuild = ''
++    # Upstream takes the bundled js SDK version from the latest js/v* git tag,
++    # which is not available here. Read it from the SDK changelog instead.
+     JS_VERSION=$(sed -n 's|^## js/v\([0-9.]*\) .*|\1|p' ../client/js/CHANGELOG.md | head -n1)
+     [[ -n $JS_VERSION ]] || { echo "Could not determine JS_VERSION" >&2; exit 1; }
+     export JS_VERSION
++    cp -R ${finalAttrs.passthru.nodeModules}/node_modules node_modules
++    runHook postConfigure
+   '';
+ 
+   buildPhase = ''
+@@ -83,20 +82,25 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   passthru = {
+     nodeModules = stdenvNoCC.mkDerivation {
+       pname = "${finalAttrs.pname}-node-modules";
+-      inherit (finalAttrs) version src;
+-      sourceRoot = "${finalAttrs.src.name}/cli";
+-      strictDeps = true;
+-      __structuredAttrs = true;
++      inherit (finalAttrs)
++        version
++        src
++        sourceRoot
++        strictDeps
++        __structuredAttrs
++        ;
+       nativeBuildInputs = [
+         bun
+         writableTmpDirAsHomeHook
+       ];
+-      dontConfigure = true;
+       dontFixup = true; # keeps the outputHash stable
++      postPatch = ''
++        # Prevent hoisted fallback for undeclared deps; unused here and its layout changed between bun versions.
++        printf '[install]\nhoist = false\n' >> bunfig.toml
++      '';
+       buildPhase = ''
+         runHook preBuild
+-        # The isolated linker copies the file: dependencies (client/js,
+-        # incubating/account/js) instead of symlinking them by absolute path,
++        # The isolated linker copies the "file:" dependencies instead of symlinking them by absolute path,
+         # so the output does not depend on the build directory.
+         bun install --force --no-progress --production \
+                     --frozen-lockfile --ignore-scripts \
+@@ -106,11 +110,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       installPhase = ''
+         runHook preInstall
+         mkdir -p $out
+-        cp -R node_modules $out/
++        mv node_modules $out/
+         runHook postInstall
+       '';
+       outputHashMode = "recursive";
+-      outputHash = "sha256-0Rxuf8+gG1KzrWrmhH669p/OnG15WjGV//QWLcCE7V8=";
++      outputHash = "sha256-eRNZUYqqqy/LCQ3u4GNL6jvUjAxdnz4nwz8c1eTX6g4=";
+     };
+     updateScript = nix-update-script {
+       extraArgs = [
+@@ -129,7 +133,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       lib.maintainers.linusemr618
+       lib.maintainers.utopiatopia
+     ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    inherit (bun.meta) platforms;
+     mainProgram = "proton-drive";
+   };
+ })
