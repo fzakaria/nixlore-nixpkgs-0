@@ -1,15 +1,35 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_038/100]_[Backport_release-26.05]_incus-lts:_backport_7.?= =?utf-8?q?6_security_fixes_(#580=E2=80=A6?=
-Date: Tue, 03 Nov 2026 22:50:34 +0000
-Message-ID: <582862.patch.c683c5fad7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] incus: 7.5.1 -> 7.6.0
+Date: Tue, 03 Nov 2026 22:50:35 +0000
+Message-ID: <582862.patch.00cbe702289e@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/c683c5fad7b4c85f9c0b27fb90cd4e50429fac9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/00cbe702289efc1b7cd7e68152ab79c433a8450e
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c683c5fad7b4c85f9c0b27fb90cd4e50429fac9b is a merge and has no patch of its own.]
+Changelog: https://github.com/lxc/incus/releases/tag/v7.6.0
+(cherry picked from commit e1871f095cae2951a694573e97d1d97a6ec90fa4)
+---
+ pkgs/by-name/in/incus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index a27d61a7b0e4..9a4fba5ce577 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  hash = "sha256-Kqz1fF/0jvqOtYqYSPI37M5vmqNrpfdZx2isbLcJTJg=";
+-  version = "7.5.1";
+-  vendorHash = "sha256-erg2ull2Dvw4lXIcjDyS/HVObqYUIh7k4GUsTJ61giY=";
++  hash = "sha256-JO6qZvsy3EcMYVXF3SjQljOSAEG1RlQTK+eiQIT9c1s=";
++  version = "7.6.0";
++  vendorHash = "sha256-3T3NXH3GVfn1K6dfObOji4GCkcYzio8yRfdV5nyOAtE=";
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
+   ];
