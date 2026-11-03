@@ -1,39 +1,49 @@
-From: "xqtc" <tila@heroin.trade>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] ziglint: 0.7.0 -> 0.7.1
-Date: Tue, 03 Nov 2026 22:50:20 +0000
-Message-ID: <582862.patch.e309c2bcef0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] element-call: 0.20.3 -> 0.22.0
+Date: Tue, 03 Nov 2026 22:50:21 +0000
+Message-ID: <582862.patch.5af56f49d8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/e309c2bcef0ed00707eefa4fe9787dbc029265f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/5af56f49d8d554ccb618751f7f38248f9e3383cf
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d5149c4f4beec78d312f4403e121374a3fe109d)
+Diff: https://github.com/element-hq/element-call/compare/v0.20.3...v0.22.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.21.0
+(cherry picked from commit 889c98a5a59aa473bc01d73c327bad3cd7e2f1fe)
 ---
- pkgs/by-name/zi/ziglint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/element-call/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-index f02d94d348d8..78dbda118c94 100644
---- a/pkgs/by-name/zi/ziglint/package.nix
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -11,13 +11,13 @@ let
+diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
+index 192f7083d5ad..a5085fb6c267 100644
+--- a/pkgs/by-name/el/element-call/package.nix
++++ b/pkgs/by-name/el/element-call/package.nix
+@@ -58,20 +58,20 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ziglint";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "element-call";
+-  version = "0.20.3";
++  version = "0.22.0";
  
    src = fetchFromGitHub {
-     owner = "rockorager";
-     repo = "ziglint";
+     owner = "element-hq";
+     repo = "element-call";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-kPzTcEU0ip8zHDg6oa90O0jnLl315Qcm3jq5wvx7Zvk=";
-+    hash = "sha256-LuLiJSvqDfWp3UQxTO5qvoHSb8cjWVCQC6A2uRZ9vuI=";
+-    hash = "sha256-H+In5fsX82eMDGk5kaS5ulqU1U5S67auEPc24rtCkuA=";
++    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
    };
  
-   postPatch = ''
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-JOpKxtElmNKepx3W+1LIolcrYrevsCEq7+Aoh0kwZEw=";
++    hash = "sha256-J4h+eawTXz40/X4kTVRB5f3ikvM8qId6idz1f8wKtLQ=";
+   };
+ 
+   inherit matrix-js-sdk;
