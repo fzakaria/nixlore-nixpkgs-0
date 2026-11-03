@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.10.4 -> 2026.10.7
-Date: Tue, 03 Nov 2026 16:06:08 +0000
-Message-ID: <578769.merged.1793721968@nixpkgs.nixlore.dev>
-In-Reply-To: <578769@nixpkgs.nixlore.dev>
-References: <578769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: 1.6.6 -> 1.6.7, use system `aws-lc` and `oniguruma`
+Date: Tue, 03 Nov 2026 16:16:12 +0000
+Message-ID: <578754.r5755679770@nixpkgs.nixlore.dev>
+In-Reply-To: <578754@nixpkgs.nixlore.dev>
+References: <578754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578754#pullrequestreview-5755679770
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 298441d618ef327ef451a6c55d8354f2a9293308.
+Approved.
+
+Reviewed-by: taciturnaxolotl <taciturnaxolotl@users.noreply.github.com>
