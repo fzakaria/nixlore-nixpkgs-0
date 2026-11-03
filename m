@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.111.0 -> 2.122.0
-Date: Mon, 02 Nov 2026 09:49:32 +0000
-Message-ID: <554696.c6574072742@nixpkgs.nixlore.dev>
-In-Reply-To: <554696@nixpkgs.nixlore.dev>
-References: <554696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sklearn2pmml: 0.132.0 -> 0.133.1
+Date: Tue, 03 Nov 2026 15:31:47 +0000
+Message-ID: <554560.c6607947624@nixpkgs.nixlore.dev>
+In-Reply-To: <554560@nixpkgs.nixlore.dev>
+References: <554560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554696#issuecomment-6574072742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554560#issuecomment-6607947624
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 554696`
-Commit: [`1787b1faeb0289689e24ce7e4921b06a5e288b3f`](https://github.com/NixOS/nixpkgs/commit/1787b1faeb0289689e24ce7e4921b06a5e288b3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1787b1faeb0289689e24ce7e4921b06a5e288b3f..pull/554696/head))
-Merge: [`ba44b3444e4ba2fa56a76181c26d6e2fec3c7c11`](https://github.com/NixOS/nixpkgs/commit/ba44b3444e4ba2fa56a76181c26d6e2fec3c7c11)
+Command: `nixpkgs-review pr 554560`
+Commit: [`3bbbd26f4afd1cf2bdd2cfcd5f89140ced486b8c`](https://github.com/NixOS/nixpkgs/commit/3bbbd26f4afd1cf2bdd2cfcd5f89140ced486b8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bbbd26f4afd1cf2bdd2cfcd5f89140ced486b8c..pull/554560/head))
+Merge: [`ae046a7688569c5e90e916895282aba0051fe017`](https://github.com/NixOS/nixpkgs/commit/ae046a7688569c5e90e916895282aba0051fe017)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41422754428/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41651589381/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/b4h6nv4i207rgg2l4ya45sd9xrzwhpcs-supabase-cli-2.122.0
+  /nix/store/61fxzhzhhi9riqq992zibv7jzb91cbx8-python3.14-sklearn2pmml-0.133.1-dist \
+  /nix/store/8m1s6009qcl27bdf0pms4vpfcdyfd095-python3.14-sklearn2pmml-0.133.1 \
+  /nix/store/370b8biq3n9v10g95s3sq2q6qdy4992s-python3.13-sklearn2pmml-0.133.1 \
+  /nix/store/3m57cjywjb53l4csjmvj7p0fg4zhjwys-python3.13-sklearn2pmml-0.133.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/m0z5r8vd414g18xqmx7kb8zzv83fyqr5-supabase-cli-2.122.0
+  /nix/store/4qrg3sqd9pznf2q4v6jyjhfgj9zjvzf5-python3.14-sklearn2pmml-0.133.1 \
+  /nix/store/rx9xy0armg80gjcj2i3f04a4qlcdg9j1-python3.14-sklearn2pmml-0.133.1-dist \
+  /nix/store/4zxrm67qy8v3jkhg716xv2sfk25p50rd-python3.13-sklearn2pmml-0.133.1-dist \
+  /nix/store/alqsbinz7ijkfhkjcn4xg4s2dxbmv7jf-python3.13-sklearn2pmml-0.133.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9f8an00kp57j5g20hnf4rzavg4p23viz-supabase-cli-2.122.0
+  /nix/store/6rv8dffbr1m5nfpgvwm5vy617imi0x75-python3.13-sklearn2pmml-0.133.1-dist \
+  /nix/store/ny4pg9ma00f1klm9j8njwwn3ybfg13fj-python3.14-sklearn2pmml-0.133.1 \
+  /nix/store/lc30xjrkjfakvyk516wqv02wna76avix-python3.14-sklearn2pmml-0.133.1-dist \
+  /nix/store/d9fsdrkibfwswaa8zxkr62iv0cm00xl1-python3.13-sklearn2pmml-0.133.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- supabase-cli
+- python314Packages.sklearn2pmml
+- python313Packages.sklearn2pmml
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- supabase-cli
+- python313Packages.sklearn2pmml
+- python314Packages.sklearn2pmml
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- supabase-cli
+- python313Packages.sklearn2pmml
+- python314Packages.sklearn2pmml
