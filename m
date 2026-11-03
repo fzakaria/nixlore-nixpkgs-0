@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stookwijzer: 1.6.1 -> 1.6.2
-Date: Tue, 03 Nov 2026 03:58:42 +0000
-Message-ID: <582510.c6595078919@nixpkgs.nixlore.dev>
-In-Reply-To: <582510@nixpkgs.nixlore.dev>
-References: <582510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedpkg: 1.47 -> 1.48
+Date: Tue, 03 Nov 2026 04:01:02 +0000
+Message-ID: <582496.c6595108738@nixpkgs.nixlore.dev>
+In-Reply-To: <582496@nixpkgs.nixlore.dev>
+References: <582496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582510#issuecomment-6595078919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582496#issuecomment-6595108738
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 582510`
-Commit: [`420bbaa4080bcb1e72af73c3175ca84db0993cd1`](https://github.com/NixOS/nixpkgs/commit/420bbaa4080bcb1e72af73c3175ca84db0993cd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/420bbaa4080bcb1e72af73c3175ca84db0993cd1..pull/582510/head))
-Merge: [`b0e5079ccdec7add63c845dddd66e99ec55e24a0`](https://github.com/NixOS/nixpkgs/commit/b0e5079ccdec7add63c845dddd66e99ec55e24a0)
+Command: `nixpkgs-review pr 582496`
+Commit: [`d28da5f1bed96e07b93f99f276480e9f49b95808`](https://github.com/NixOS/nixpkgs/commit/d28da5f1bed96e07b93f99f276480e9f49b95808) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d28da5f1bed96e07b93f99f276480e9f49b95808..pull/582496/head))
+Merge: [`7fe3f743831851792bf34cca62be2291abfaa943`](https://github.com/NixOS/nixpkgs/commit/7fe3f743831851792bf34cca62be2291abfaa943)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41574981770/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41575155928/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w49fspbp0w2isd429m7hz49dwia8cjas-python3.13-stookwijzer-1.6.2-dist \
-  /nix/store/4rn323n94zm5kakmqlqn4m9iw693ywsy-python3.14-stookwijzer-1.6.2 \
-  /nix/store/d882jqrdlz3whg1rzvgs55q1adan774l-python3.13-stookwijzer-1.6.2 \
-  /nix/store/0hi5am4sm1pzgq3ra3q9f4klcml4mkav-homeassistant-test-stookwijzer-2026.10.4 \
-  /nix/store/rzjcfmzjdbjv6j7lg1xrbqi8mxp950a4-python3.14-stookwijzer-1.6.2-dist
+  /nix/store/hcx2qla71s7w1rj4xhy2srrwvx8yj2ph-fedpkg-1.48-dist \
+  /nix/store/s1y50m2nrbmx1hl40m5l0kvhyda7i6hg-fedpkg-1.48
 ```
 - `aarch64-linux`
 ```shell
@@ -46,11 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/sls6r489j95hdvylvgdkibr18nysw5g6-python3.14-stookwijzer-1.6.2-dist \
-  /nix/store/iqx0hqraqajgmcr1n7bby19w124c4sj6-python3.14-stookwijzer-1.6.2 \
-  /nix/store/106plqcqvjz0522igmnjlimws7b16s42-python3.13-stookwijzer-1.6.2-dist \
-  /nix/store/hw0ai16pnj8905milxrb2qpfkvhb4jgn-homeassistant-test-stookwijzer-2026.10.4 \
-  /nix/store/yq75dw4dkhgnmb6gdr8h35k94m40kxah-python3.13-stookwijzer-1.6.2
+  /nix/store/avzbc771v20b9wvkkcn0hwx5cnqgwnzj-fedpkg-1.48-dist \
+  /nix/store/rrjmjqbl9xckzz2hvnd72qqyfnz2jx8k-fedpkg-1.48
 ```
 - `aarch64-darwin`
 ```shell
@@ -60,33 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n8zpdbmfzdd6a9kmcw30jicwjw786ama-python3.13-stookwijzer-1.6.2-dist \
-  /nix/store/n8l65aw9y720z8jrycg13zcv8xnw4qil-python3.14-stookwijzer-1.6.2-dist \
-  /nix/store/jpl5ly2cfv6w00fb1rsgzzllvvy9n7jq-python3.13-stookwijzer-1.6.2 \
-  /nix/store/dwvlk2pb21xzrmm2zfda9l3yph8cdqqg-python3.14-stookwijzer-1.6.2
+  /nix/store/748bi87gdzsvkxsh550lrn6n7qd5ps3l-fedpkg-1.48 \
+  /nix/store/2myczdx556aqfavv8qlbm601n9zbrpr5-fedpkg-1.48-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.stookwijzer
-- python313Packages.stookwijzer
-- tests.home-assistant-components.stookwijzer
+- fedpkg
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.stookwijzer
-- python314Packages.stookwijzer
-- tests.home-assistant-components.stookwijzer
+- fedpkg
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.stookwijzer
-- python314Packages.stookwijzer
+- fedpkg
