@@ -1,66 +1,43 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.python-sat: 1.9.dev15 -> 1.9.dev25
-Date: Tue, 03 Nov 2026 12:06:43 +0000
-Message-ID: <582660.patch.a36d76c216d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] portmod: 2.9.2 -> 2.9.2
+Date: Tue, 03 Nov 2026 12:06:44 +0000
+Message-ID: <582660.patch.e7c9a51c3e46@nixpkgs.nixlore.dev>
 In-Reply-To: <582660@nixpkgs.nixlore.dev>
 References: <582660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582660/commits/a36d76c216d3ab6f42e608f1c04446fcd4864c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582660/commits/e7c9a51c3e460f715d4e38fb2e2bf99ec09bb948
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we include the optional `pindakaas` dependency by default to maintain
-feature parity with the old version that depended on `pypblib` for PB
-encodings
+apparently the revision pinned previously should have actually been
+2.9.2-unstable, since 2.9.2 was only officially tagged recently
 ---
- .../development/python-modules/python-sat/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/po/portmod/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-sat/default.nix b/pkgs/development/python-modules/python-sat/default.nix
-index f1aeef43c62c..a9d612ee7594 100644
---- a/pkgs/development/python-modules/python-sat/default.nix
-+++ b/pkgs/development/python-modules/python-sat/default.nix
-@@ -4,9 +4,10 @@
-   lib,
-   setuptools,
-   six,
--  pypblib,
-   pytestCheckHook,
-   fetchurl,
-+  withPbEncodings ? true,
-+  pindakaas,
- }:
- let
-   kissat404src = fetchurl {
-@@ -20,7 +21,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "python-sat";
--  version = "1.9.dev15";
-+  version = "1.9.dev25";
-   pyproject = true;
- 
-   build-system = [ setuptools ];
-@@ -28,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "python_sat";
--    hash = "sha256-WipYAiJIziz5OVtWBoUYXkdzxFKinrCuhmLWdhEzbNM=";
-+    hash = "sha256-J0NQB3IkB4wGP4c6EHNvEZ5kc/jDC7JoebgXGbKdPak=";
+diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
+index 3ebec998ab4d..35e455eb0137 100644
+--- a/pkgs/by-name/po/portmod/package.nix
++++ b/pkgs/by-name/po/portmod/package.nix
+@@ -18,15 +18,15 @@ let
+   src = fetchFromGitLab {
+     owner = "portmod";
+     repo = "Portmod";
+-    rev = "aa454a8ed943758a2f73efa82766d5f627bb3ccd"; # Release 2.9.2 has no upstream tag
+-    hash = "sha256-bnCyjHy3I5ETnfvkTGPEwVD5LtrvavU9AisFvQ942l8=";
++    tag = "v${version}";
++    hash = "sha256-/cO+NrGJwHj0S6Ubo8uXaIx/Qw+6V71mhLPLYIcscZI=";
    };
  
-   # The kissat source archive is not included in the repo and pysat attempts to
-@@ -44,8 +45,8 @@ buildPythonPackage (finalAttrs: {
+   portmod-rust = rustPlatform.buildRustPackage {
+     inherit src version;
+     pname = "portmod-rust";
  
-   propagatedBuildInputs = [
-     six
--    pypblib
--  ];
-+  ]
-+  ++ lib.optional withPbEncodings pindakaas;
+-    cargoHash = "sha256-KVs1LqwsfWaQb91mhlyKMAh0uDEDDAJHsUSLMIfJq18=";
++    cargoHash = "sha256-WT1jn0j47SgCorrR5Rak16nkqF56YuYpLYW2/xZkNfk=";
  
-   pythonImportsCheck = [
-     "pysat"
+     nativeBuildInputs = [
+       python3Packages.python
