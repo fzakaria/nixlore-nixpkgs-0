@@ -1,52 +1,38 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] hydra-*: Fix forced system libraries
-Date: Tue, 03 Nov 2026 18:22:58 +0000
-Message-ID: <582777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] hydra-evaluator: fix forced system libraries
+Date: Tue, 03 Nov 2026 18:22:59 +0000
+Message-ID: <582777.patch.ebd96ae5f7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <582777@nixpkgs.nixlore.dev>
+References: <582777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582777/commits/ebd96ae5f7e4a45aed9609b953975121f94e32bd
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-On staging-next many common libraries are now being forced to link to shared libs rather than vendored static libs. This fixes the hydra suite.
-https://hydra.nixos.org/eval/1830984?filter=hydra-&compare=1830978&full=#tabs-still-fail
-https://github.com/NixOS/nixpkgs/issues/570943
-
-Ran nixosTests.hydra & passed. Also checked ldd on each individual package.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582777
-base-commit: b556c98e02812aa5a67fa37a2be8e25904c37a56
+ pkgs/by-name/hy/hydra-evaluator/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/hy/hydra-evaluator/package.nix b/pkgs/by-name/hy/hydra-evaluator/package.nix
+index 41a551876d1d..f8063be75bc4 100644
+--- a/pkgs/by-name/hy/hydra-evaluator/package.nix
++++ b/pkgs/by-name/hy/hydra-evaluator/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   protobuf,
+   rust-jemalloc-sys,
++  aws-lc,
+   nixosTests,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     protobuf
+     rust-jemalloc-sys
++    aws-lc
+   ];
+ 
+   # The unit tests spin up a PostgreSQL instance, which is not available in the
