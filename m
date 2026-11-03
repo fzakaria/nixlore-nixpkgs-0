@@ -1,45 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typesetter: 0.16.5 -> 0.16.8
-Date: Tue, 03 Nov 2026 19:19:46 +0000
-Message-ID: <582798.patch.a0f93e167ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <582798@nixpkgs.nixlore.dev>
-References: <582798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.exllamav3: 1.6.2 -> 1.6.6; tabbyapi: 0-unstable-2026-10-11 -> 0-unstable-2026-11-01
+Date: Tue, 03 Nov 2026 19:23:04 +0000
+Message-ID: <582799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582798/commits/a0f93e167ce281a398a844275530873d844f3b13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582799
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typesetter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Exllamav3 diff: https://github.com/turboderp-org/exllamav3/compare/v1.6.1...v1.6.6
+Tabbyapi diff: https://github.com/theroyallab/tabbyAPI/compare/2636ef602b55b5343cf3740dd55a77f21e0a8003...01f939c0ee10f10b5f5350047462effad01a4274
 
-diff --git a/pkgs/by-name/ty/typesetter/package.nix b/pkgs/by-name/ty/typesetter/package.nix
-index b14c6a5f6501..eaabba3b48cc 100644
---- a/pkgs/by-name/ty/typesetter/package.nix
-+++ b/pkgs/by-name/ty/typesetter/package.nix
-@@ -31,19 +31,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "typesetter";
--  version = "0.16.5";
-+  version = "0.16.8";
-   __structuredAttrs = true;
- 
-   src = fetchFromCodeberg {
-     owner = "haydn";
-     repo = "typesetter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fEjA8BlVsjqj9Nng9nCfmPtN3B1E+SOS6wMxbyaTEIY=";
-+    hash = "sha256-biovB5HQ7LdGco+5J5LK9jQPU5wE6U0qgOUB7HCEI3I=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-arLIL1ftluVpGNI4owAHMXmcNDHMb9IxZTmlrGESn3A=";
-+    hash = "sha256-palaxwqWEaN+t2itGjK66CPihKQuGsmt3xoyA+tE1MI=";
-   };
- 
-   # Upstream does not install desktop/MIME files on darwin, so the corresponding post-install hooks
+Tested basic functionality with tabbyapi and CUDA
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582799
+base-commit: 4a002bbb33286e165f7af5b4595879d184deed28
