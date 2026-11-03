@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zip-zstd-rar: 26.02-v1.5.7-R2 -> 26.05-v1.5.7-R1
-Date: Tue, 03 Nov 2026 00:00:25 +0000
-Message-ID: <582432.c6591638815@nixpkgs.nixlore.dev>
-In-Reply-To: <582432@nixpkgs.nixlore.dev>
-References: <582432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.57.0 -> 0.59.0
+Date: Tue, 03 Nov 2026 00:00:26 +0000
+Message-ID: <582436.c6591639066@nixpkgs.nixlore.dev>
+In-Reply-To: <582436@nixpkgs.nixlore.dev>
+References: <582436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582432#issuecomment-6591638815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582436#issuecomment-6591639066
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ccicnce113424 wants to merge this PR.
+@kivikakk wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kivikakk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kivikakk is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
