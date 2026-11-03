@@ -1,70 +1,47 @@
-From: "lillian0x" <183957662+lillian0x@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asebi: init at 1.011
-Date: Tue, 03 Nov 2026 09:45:03 +0000
-Message-ID: <582610.patch.f118c278c10b@nixpkgs.nixlore.dev>
-In-Reply-To: <582610@nixpkgs.nixlore.dev>
-References: <582610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snphost: 0.8.0 -> 0.9.0
+Date: Tue, 03 Nov 2026 09:46:34 +0000
+Message-ID: <582611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582610/commits/f118c278c10bf2ad3d84a186b8214c583134f5ba
-X-GitHub-Login: lillian0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582611
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asebi Mincho is a Japanese Mincho typeface derived from IPAmj Mincho,
-Sammin and Otagi, licensed under the IPA Font License v1.0.
+## Things done
 
-https://metasta.github.io/asebi/
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude Sonnet 5.5
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/as/asebi/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/as/asebi/package.nix
-
-diff --git a/pkgs/by-name/as/asebi/package.nix b/pkgs/by-name/as/asebi/package.nix
-new file mode 100644
-index 000000000000..8f123becf310
---- /dev/null
-+++ b/pkgs/by-name/as/asebi/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "asebi";
-+  version = "1.011";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchzip {
-+    url = "https://ss1.xrea.com/metasta.s602.xrea.com/asebimin.zip";
-+    hash = "sha256-FGbG9X18X4FUj++uVNTOO/KppbvWfM+BuPIJHAMzXSI=";
-+    stripRoot = false;
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    find . -type f -name "*.otf" -exec install -Dm444 -t $out/share/fonts/opentype {} +
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Japanese Mincho typeface derived from IPAmj Mincho, Sammin and Otagi";
-+    homepage = "https://github.com/metasta/asebi";
-+    downloadPage = "https://metasta.github.io/asebi/";
-+    changelog = "https://github.com/metasta/asebi/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.ipa;
-+    maintainers = with lib.maintainers; [ lillian0x ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/582611
+base-commit: 06d086744751cff020607e68fa760b64a5b99f0d
