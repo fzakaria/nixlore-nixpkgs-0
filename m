@@ -1,51 +1,41 @@
-From: "jonasgloning" <jonasgloning@users.noreply.github.com>
+From: "Jonas Gloning" <34194370+jonasgloning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n2: use Nixpkgs jemalloc to fix reproducibility
-Date: Tue, 03 Nov 2026 10:33:22 +0000
-Message-ID: <582630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n2: use Nixpkgs jemalloc to fix reproducibility
+Date: Tue, 03 Nov 2026 10:33:23 +0000
+Message-ID: <582630.patch.48a3a20a8073@nixpkgs.nixlore.dev>
+In-Reply-To: <582630@nixpkgs.nixlore.dev>
+References: <582630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582630/commits/48a3a20a80732fe1a66f4b46c2d28cbda95c01e1
 X-GitHub-Login: jonasgloning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `rust-jemalloc-sys` to link Nixpkgs' shared jemalloc instead of building n2's vendored copy which has a CPU dependent build script.
-
-Resolves https://github.com/NixOS/nixpkgs/issues/532138
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use `rust-jemalloc-sys` to link Nixpkgs' shared jemalloc instead of building
+n2's vendored copy which has a CPU dependent build script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582630
-base-commit: 196b9268d4c3c357659a9450cfbf5a10a705e174
+ pkgs/by-name/n2/n2/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/n2/n2/package.nix b/pkgs/by-name/n2/n2/package.nix
+index cd15532ae21a..9323186c3dff 100644
+--- a/pkgs/by-name/n2/n2/package.nix
++++ b/pkgs/by-name/n2/n2/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  rust-jemalloc-sys,
+ }:
+ 
+ rustPlatform.buildRustPackage {
+@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-LTgAaTQXW0XEbe+WS47pqSb+eU7FqjdTSO2++C3J5aM=";
+ 
++  buildInputs = [ rust-jemalloc-sys ];
++
+   meta = {
+     homepage = "https://github.com/evmar/n2";
+     description = "Ninja compatible build system";
