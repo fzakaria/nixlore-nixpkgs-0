@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: fix tests by running against the release timestamp
-Date: Tue, 03 Nov 2026 15:57:28 +0000
-Message-ID: <582577.c6608689646@nixpkgs.nixlore.dev>
-In-Reply-To: <582577@nixpkgs.nixlore.dev>
-References: <582577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.flightradar24: 2.4.0 -> 2.4.1
+Date: Tue, 03 Nov 2026 15:59:04 +0000
+Message-ID: <582580.merged.1793721544@nixpkgs.nixlore.dev>
+In-Reply-To: <582580@nixpkgs.nixlore.dev>
+References: <582580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582577#issuecomment-6608689646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #582730
+Merged into master as 37d8d795591653886f4ba248ec4ebac74091bdce.
