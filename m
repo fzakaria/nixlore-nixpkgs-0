@@ -1,64 +1,51 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-alertmanager: various
-Date: Tue, 03 Nov 2026 01:58:12 +0000
-Message-ID: <582514.patch.9b01695e1de8@nixpkgs.nixlore.dev>
-In-Reply-To: <582514@nixpkgs.nixlore.dev>
-References: <582514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldap: use system sqlite and zstd
+Date: Tue, 03 Nov 2026 01:59:17 +0000
+Message-ID: <582515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582514/commits/9b01695e1de8fbe10ba736400b48e9d481316432
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582515
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use go from passthru for ldflags
+we now force rust packages/anything using the cargo setup hook to use our system versions of some common libraries, including sqlite and zstd. this fixes the build on current staging-next.
 
-- don't copy elmUi into go vendor, should fix the update bot failure
+https://hydra.nixos.org/build/351649579
 
-- use subpackage in updateScript
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pr/prometheus-alertmanager/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prometheus-alertmanager/package.nix b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-index d6d74bb4738d..d1aebd70dead 100644
---- a/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-+++ b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  go,
-   buildGoModule,
-   callPackage,
-   fetchFromGitHub,
-@@ -32,6 +31,10 @@ buildGoModule (finalAttrs: {
-   postPatch = ''
-     cp -r ${elmUi}/. ui/app/dist
-   '';
-+
-+  # don't copy elmUi into go vendor
-+  overrideModAttrs.postPatch = "";
-+
-   vendorHash = "sha256-YtFwsrlRVoMX4w7PoKpBbYq21lEOtzQt3jnLOdXk7VI=";
- 
-   subPackages = [
-@@ -49,7 +52,7 @@ buildGoModule (finalAttrs: {
-       "-X ${t}.Branch=unknown"
-       "-X ${t}.BuildUser=nix@nixpkgs"
-       "-X ${t}.BuildDate=unknown"
--      "-X ${t}.GoVersion=${lib.getVersion go}"
-+      "-X ${t}.GoVersion=${lib.getVersion finalAttrs.passthru.go}"
-     ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -84,8 +87,7 @@ buildGoModule (finalAttrs: {
-         nixfmt elm-srcs.nix
-         popd
- 
--        nix-update prometheus-alertmanager --version "''${TAG#v}"
--        nix-update prometheus-alertmanager.elmUi
-+        nix-update prometheus-alertmanager --version "''${TAG#v}" --subpackage elmUi
-       '';
-     });
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/582515
+base-commit: b44d79839025151de63f630ca8635a7e1de74c39
