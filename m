@@ -1,17 +1,71 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-firewall-tool: run shellcheck as a passthru test
-Date: Tue, 03 Nov 2026 13:04:27 +0000
-Message-ID: <582676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-firewall-tool: run shellcheck as a passthru test
+Date: Tue, 03 Nov 2026 13:04:28 +0000
+Message-ID: <582676.patch.fadbd12b8867@nixpkgs.nixlore.dev>
+In-Reply-To: <582676@nixpkgs.nixlore.dev>
+References: <582676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676/commits/fadbd12b8867df00a4b52b6b6f5ae90005ae1488
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking whether shellcheck can be built forces the whole Haskell package set while evaluating any NixOS system with a firewall. The check now runs in `passthru.tests`, next to the firewall NixOS tests. See #582653.
-
+Checking whether shellcheck can be built forces the whole Haskell
+package set while evaluating any NixOS system with a firewall. The
+check now runs in passthru.tests instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582676
-base-commit: 3328cd18b2e79994485023fe926377b585cc91e6
+ .../by-name/ni/nixos-firewall-tool/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+index 08cf7b138c8a..1f7ae757f0a2 100644
+--- a/pkgs/by-name/ni/nixos-firewall-tool/package.nix
++++ b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
+@@ -3,10 +3,12 @@
+   lib,
+   bash,
+   installShellFiles,
++  runCommand,
+   buildPackages,
++  nixosTests,
+ }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "nixos-firewall-tool";
+   version = lib.trivial.release;
+   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
+@@ -14,7 +16,6 @@ stdenvNoCC.mkDerivation {
+   strictDeps = true;
+   buildInputs = [ bash ];
+   nativeBuildInputs = [ installShellFiles ];
+-  nativeCheckInputs = [ buildPackages.shellcheck-minimal ];
+ 
+   postPatch = ''
+     patchShebangs --host nixos-firewall-tool
+@@ -26,10 +27,13 @@ stdenvNoCC.mkDerivation {
+     installShellCompletion nixos-firewall-tool.{bash,fish}
+   '';
+ 
+-  doCheck = buildPackages.shellcheck-minimal.compiler.bootstrapAvailable;
+-  checkPhase = ''
+-    shellcheck nixos-firewall-tool
+-  '';
++  passthru.tests = {
++    shellcheck = runCommand "nixos-firewall-tool-shellcheck" { } ''
++      ${lib.getExe buildPackages.shellcheck-minimal} ${finalAttrs.src}/nixos-firewall-tool
++      touch $out
++    '';
++    inherit (nixosTests) firewall firewall-nftables;
++  };
+ 
+   meta = {
+     description = "Tool to temporarily manipulate the NixOS firewall";
+@@ -42,4 +46,4 @@ stdenvNoCC.mkDerivation {
+     platforms = lib.platforms.linux;
+     mainProgram = "nixos-firewall-tool";
+   };
+-}
++})
