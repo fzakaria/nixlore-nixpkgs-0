@@ -1,65 +1,49 @@
-From: "mirdukkkkk" <karmulav@gmail.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pypdf: drop rec in optional-dependencies
-Date: Tue, 03 Nov 2026 00:12:13 +0000
-Message-ID: <582482.patch.737f666e0de2@nixpkgs.nixlore.dev>
-In-Reply-To: <582482@nixpkgs.nixlore.dev>
-References: <582482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pince: enable structuredAttrs for libptrscan
+Date: Tue, 03 Nov 2026 00:13:06 +0000
+Message-ID: <582483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582482/commits/737f666e0de22f52c6fe6faff41cddf4bfca9df5
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582483
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pypdf/default.nix          | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+no change in CA hashes
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 9a713fa3920e..8f9037f1849e 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -24,9 +24,6 @@
-   pytestCheckHook,
-   pytest-timeout,
- }:
--let
--  brotliPackage = brotli;
--in
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
-   version = "6.21.4";
-@@ -59,17 +56,21 @@ buildPythonPackage (finalAttrs: {
-     myst-parser
-   ];
- 
--  optional-dependencies = rec {
--    full = crypto ++ fonts ++ image ++ rtl_text ++ brotli;
--    brotli = [ brotliPackage ];
--    crypto = [ cryptography ];
--    fonts = [ fonttools ];
--    image = [ pillow ];
--    rtl_text = [
--      arabic-reshaper
--      python-bidi
--    ];
--  };
-+  optional-dependencies =
-+    let
-+      deps = finalAttrs.passthru.optional-dependencies;
-+    in
-+    {
-+      full = deps.crypto ++ deps.fonts ++ deps.image ++ deps.rtl_text ++ deps.brotli;
-+      brotli = [ brotli ];
-+      crypto = [ cryptography ];
-+      fonts = [ fonttools ];
-+      image = [ pillow ];
-+      rtl_text = [
-+        arabic-reshaper
-+        python-bidi
-+      ];
-+    };
- 
-   pythonImportsCheck = [ "pypdf" ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582483
+base-commit: 2608217dd408c8ab37cfb44103dd76c5a94b7ddf
