@@ -1,132 +1,42 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tailscale: run the tailssh tests in the sandbox instead of skipping them
-Date: Tue, 03 Nov 2026 04:47:06 +0000
-Message-ID: <582547.patch.8b2a2ef01578@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tailscale: backport fix for compositedav goroutine leak
+Date: Tue, 03 Nov 2026 04:47:07 +0000
+Message-ID: <582547.patch.64dfa3d0b806@nixpkgs.nixlore.dev>
 In-Reply-To: <582547@nixpkgs.nixlore.dev>
 References: <582547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582547/commits/8b2a2ef015781b95d238584be511dadf2513e9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582547/commits/64dfa3d0b806903a1370050ba98d62c785520f99
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.104.5 adds more session monitor tests, which fail in the sandbox for
-the same reasons as the ones skipped for 1.104.4. Fix those reasons
-instead of skipping more tests:
-
-- The incubator does not parse the empty --groups= of a build user
-  without supplementary groups. Apply the upstream fix,
-  https://github.com/tailscale/tailscale/pull/22160.
-- The monitor runs children with an empty environment, so the sandbox
-  /bin/sh finds no commands. Point the tests at a wrapper of it that
-  sets PATH, and at the sleep and id on PATH.
-- Now that `ls` is found, the shell execs it in place, and the fd
-  listing tests see the fd that `ls` opens. Keep `ls` from being the
-  last command.
-- TestShutdownWithLingeringDescendant runs setsid.
-
-Only TestAgentForwardDirCleanup remains skipped.
+StatCache started each ttlcache cleanup goroutine with "go cache.Start()",
+and Stop is a no-op on a cache whose Start has not run yet. Stopping too
+early leaked the goroutine and made the go-drive tests flaky under load.
+Apply https://github.com/tailscale/tailscale/pull/21906, which drops the
+cleanup goroutines.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 46 +++++++++++++++------------
- 1 file changed, 25 insertions(+), 21 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index b039ef53d065..91693e239a6d 100644
+index 91693e239a6d..3bb71bca9c37 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -4,6 +4,7 @@
- 
-   buildGo127Module,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   makeWrapper,
-   installShellFiles,
-@@ -18,6 +19,7 @@
-   # check phase tooling
-   gitMinimal,
-   openssh,
-+  util-linux,
-   # check phase tooling - darwin
-   unixtools,
- 
-@@ -41,6 +43,15 @@ buildGo127Module (finalAttrs: {
-     hash = "sha256-aq4pBe75wNRFDEa3kSDa/pBLsZws5mOUOjHDUycpmXM=";
-   };
- 
-+  patches = [
-+    # ssh/tailssh: accept an empty --groups= in the incubator
-+    # https://github.com/tailscale/tailscale/pull/22160
+@@ -50,6 +50,12 @@ buildGo127Module (finalAttrs: {
+       url = "https://github.com/tailscale/tailscale/commit/ebbf2d1980466043b3a9a41cbd6d7e50ab2da02b.patch?full_index=1";
+       hash = "sha256-W5gdLkK+Es5boZ83psjGo4ELUWc/Y+uidVLDnNFvYIs=";
+     })
++    # drive/driveimpl/compositedav: don't run ttlcache cleanup goroutines
++    # https://github.com/tailscale/tailscale/pull/21906
 +    (fetchpatch2 {
-+      url = "https://github.com/tailscale/tailscale/commit/ebbf2d1980466043b3a9a41cbd6d7e50ab2da02b.patch?full_index=1";
-+      hash = "sha256-W5gdLkK+Es5boZ83psjGo4ELUWc/Y+uidVLDnNFvYIs=";
++      url = "https://github.com/tailscale/tailscale/commit/a6cffd0a6d11ef8aa3a0ca0ddc15879d0845605d.patch?full_index=1";
++      hash = "sha256-wzWVZQvH28cbmUxoXq4Qq4xD6eR/YgNbCTrySKQ2UDg=";
 +    })
-+  ];
-+
+   ];
+ 
    vendorHash = "sha256-RvaouD88naVNOPJBVcqMaAn+ovjXI4g83ShCdRiR5/Q=";
- 
-   nativeBuildInputs = [
-@@ -114,24 +125,8 @@ buildGo127Module (finalAttrs: {
-         # Requires `go` to be installed with the `go tool` system which we don't use
-         "TestGoVersion"
- 
--        # Run children with an environment that lacks PATH, so the commands
--        # they spawn (`cat`, `printenv`, `nohup`) are not found in the sandbox.
--        "TestMonitorExecEnvFD" # ssh/tailssh
--        "TestSpawnRPCChildEnvIsExplicit" # ssh/tailssh
--        "TestSessionMonitorTeardownKillsSamePgidStraggler" # ssh/tailssh
--
-         # Agent forwarding dirs are only removed from a root-owned /tmp.
-         "TestAgentForwardDirCleanup" # ssh/tailssh
--
--        # The incubator needs the session user's supplementary groups, but the
--        # build user has none: an empty --groups= does not parse, and as
--        # non-root setgroups(2) with any other list fails with EPERM.
--        "TestFwdChildHoldsOnlyDeclaredFds" # ssh/tailssh
--        "TestSessionChildDeclaredFdsIncludeOnlyEnvFD" # ssh/tailssh
--        "TestSessionMonitorExitStatusOrder" # ssh/tailssh
--        "TestSessionMonitorPTY" # ssh/tailssh
--        "TestSessionPTYMasterNotInheritedByLaterSessions" # ssh/tailssh
--        "TestSessionPtyTermWiring" # ssh/tailssh
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         # syscall default route interface en0 differs from netstat
-@@ -223,8 +218,10 @@ buildGo127Module (finalAttrs: {
-         kube = { };
-         net = { };
-         ssh = old: {
--          # TestSSH and TestExitCodePassthrough drive the server with an ssh client.
--          nativeCheckInputs = old.nativeCheckInputs ++ [ openssh ];
-+          # TestSSH and TestExitCodePassthrough drive the server with an ssh client;
-+          # TestShutdownWithLingeringDescendant runs `setsid`.
-+          nativeCheckInputs =
-+            old.nativeCheckInputs ++ [ openssh ] ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ];
-           env = old.env // {
-             # Skip the TestSSH subtests that upstream skips in its own CI;
-             # TestSSH/env expects sessions to start in $HOME, which tailssh
-@@ -236,11 +233,18 @@ buildGo127Module (finalAttrs: {
-           preCheck = ''
-             export TAILSCALE_SSH_DEFAULT_PATH="$PATH"
- 
--            # The session monitor tests run children by absolute FHS paths.
--            substituteInPlace ssh/tailssh/monitor_test.go ssh/tailssh/monitor_lifecycle_test.go \
-+            # The session monitor tests run children by absolute FHS paths, and
-+            # with an empty environment, so give their shell the build's PATH.
-+            # Once `ls` is found, the shell execs it in place unless it is not
-+            # the last command, and lists the fd `ls` opens on /proc/$$/fd.
-+            makeWrapper /bin/sh "$TMPDIR/sh" --set PATH "$PATH"
-+            substituteInPlace ssh/tailssh/{fdleak,monitor,monitor_rpc,monitor_teardown_linux,monitor_termination,sessmonitor,tailssh_exitcodes,tailssh_frameorder}_test.go \
-+              --replace-fail '"/bin/sh"' "\"$TMPDIR/sh\""
-+            substituteInPlace ssh/tailssh/{monitor,monitor_lifecycle,monitor_teardown_linux,session_termination,sessmonitor}_test.go \
-               --replace-fail '"/bin/sleep"' "\"$(type -P sleep)\""
-             substituteInPlace ssh/tailssh/monitor_test.go \
--              --replace-fail '"/usr/bin/id"' "\"$(type -P id)\""
-+              --replace-fail '"/usr/bin/id"' "\"$(type -P id)\"" \
-+              --replace-fail 'ls -1 /proc/$$/fd"' 'ls -1 /proc/$$/fd; :"'
-           '';
-         };
-         tsnet = { };
