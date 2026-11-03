@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] archisteamfarm: 6.3.10.3 -> 6.3.10.6
-Date: Tue, 03 Nov 2026 10:03:11 +0000
-Message-ID: <582623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archisteamfarm: 6.3.10.3 -> 6.3.10.6
+Date: Tue, 03 Nov 2026 10:03:12 +0000
+Message-ID: <582623.patch.66c00088cf66@nixpkgs.nixlore.dev>
+In-Reply-To: <582623@nixpkgs.nixlore.dev>
+References: <582623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582623/commits/66c00088cf66a2cdb164c1b6e602f1ae4447d134
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581241.
+Diff: https://github.com/JustArchiNET/ArchiSteamFarm/compare/6.3.10.3...6.3.10.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/6.3.10.6
+(cherry picked from commit 7a175c16088789c9ed8af533e6bb98a81839e7e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582623
-base-commit: 97c103ca408f2ffa8f29d9f414735a130d675232
+ pkgs/by-name/ar/archisteamfarm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/archisteamfarm/package.nix b/pkgs/by-name/ar/archisteamfarm/package.nix
+index 3a0b8c0e64be..3bd453b6da21 100644
+--- a/pkgs/by-name/ar/archisteamfarm/package.nix
++++ b/pkgs/by-name/ar/archisteamfarm/package.nix
+@@ -21,13 +21,13 @@ in
+ buildDotnetModule rec {
+   pname = "archisteamfarm";
+   # nixpkgs-update: no auto update
+-  version = "6.3.10.3";
++  version = "6.3.10.6";
+ 
+   src = fetchFromGitHub {
+     owner = "JustArchiNET";
+     repo = "ArchiSteamFarm";
+     tag = version;
+-    hash = "sha256-NxbTEdcgxU/vFlbwOjqyzyImlij17tXS9at8JYkaznM=";
++    hash = "sha256-SUhrXSdL+STax1kTL/J1ZjYWs+imwNZ5MQiFoJJuXO8=";
+   };
+ 
+   dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
