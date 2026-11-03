@@ -1,18 +1,20 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking vendored Brotli decoders
-Date: Tue, 03 Nov 2026 11:13:44 +0000
-Message-ID: <578375.c6602330027@nixpkgs.nixlore.dev>
-In-Reply-To: <578375@nixpkgs.nixlore.dev>
-References: <578375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
+Date: Tue, 03 Nov 2026 11:25:52 +0000
+Message-ID: <578265.c6602568606@nixpkgs.nixlore.dev>
+In-Reply-To: <578265@nixpkgs.nixlore.dev>
+References: <578265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578375#issuecomment-6602330027
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265#issuecomment-6602568606
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked at `waypaper-engine` and `aonsoku`, both of the 7za seemed to have been unused build time deps.
+> @kleinbem please fix your workflow that closes `nixpkgs` PRs.
 
-For `waypaper-engine`, it seemed to leave the closure in https://github.com/NixOS/nixpkgs/commit/8931182214d7e92ce8605b9590d6b92de6e713b8 (I assume upstream project bumped dep locks)
-For `aonsoku`, its still there, but unused. Made a PR to prune it from the final closure https://github.com/NixOS/nixpkgs/pull/582637
+Sorry about that, was unintentional
+I have added fix NixOS/nixpkgs#<number>
+and GitHub's parsermatched fix NixOS/nixpkgs#<number> as an automated closing directiv
+.. didn't know about that, kind of surprised
