@@ -1,49 +1,40 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squawk: enable structuredAttrs
-Date: Tue, 03 Nov 2026 07:07:21 +0000
-Message-ID: <582563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squawk: enable structuredAttrs
+Date: Tue, 03 Nov 2026 07:07:22 +0000
+Message-ID: <582563.patch.eb2a2adb4ab8@nixpkgs.nixlore.dev>
+In-Reply-To: <582563@nixpkgs.nixlore.dev>
+References: <582563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582563/commits/eb2a2adb4ab8d7fd7679d928725782c4107a89ac
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no change in CA hashes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582563
-base-commit: 66685dc1f140ff3ebd8fb39d1a30dfe472c5e665
+ pkgs/by-name/sq/squawk/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
+index 9b5f8468af6f..7417b3c39b2d 100644
+--- a/pkgs/by-name/sq/squawk/package.nix
++++ b/pkgs/by-name/sq/squawk/package.nix
+@@ -12,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "squawk";
+   version = "2.70.0";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "sbdchd";
+     repo = "squawk";
+@@ -43,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   cargoBuildFlags = [
+-    "-p squawk"
++    "--package=squawk"
+   ];
+ 
+   meta = {
