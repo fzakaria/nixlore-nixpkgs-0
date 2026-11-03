@@ -1,42 +1,24 @@
-From: "Sylvester Roos" <sylvester@sylvesterroos.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kamal-proxy: 0.9.2 -> 0.10.2
-Date: Tue, 03 Nov 2026 09:50:00 +0000
-Message-ID: <582614.patch.bbeb15475b3d@nixpkgs.nixlore.dev>
-In-Reply-To: <582614@nixpkgs.nixlore.dev>
-References: <582614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] invidious: 2.20261022.0 -> 2.20261103.0
+Date: Tue, 03 Nov 2026 09:50:41 +0000
+Message-ID: <582615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582614/commits/bbeb15475b3d1969db60c4ad611dc9217a9c7624
-X-GitHub-Login: sylvesterroos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kamal-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582570.
 
-diff --git a/pkgs/by-name/ka/kamal-proxy/package.nix b/pkgs/by-name/ka/kamal-proxy/package.nix
-index 33321fdaeff0..512cd96ffabe 100644
---- a/pkgs/by-name/ka/kamal-proxy/package.nix
-+++ b/pkgs/by-name/ka/kamal-proxy/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "kamal-proxy";
--  version = "0.9.2";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "basecamp";
-     repo = "kamal-proxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kB2mOw3/kkckiud00HeOQ4ItyKfAfeeK6xR1vuJZgjo=";
-+    hash = "sha256-2hVmQnFZ5HftoPU8ELoi76QqnZwP+deIWWImcmcOGh8=";
-   };
- 
--  vendorHash = "sha256-Zw2a3mBmYNvIYXg7TdO6zi9PHPyGDdbKj6eOVvBWVQY=";
-+  vendorHash = "sha256-82a2r5zKZu3Yh+9Vl9NroVxIP2T0KR7Vdn2GjuS3Uy0=";
- 
-   subPackages = [ "cmd/kamal-proxy" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582615
+base-commit: 60432a3bbb1442b5859440da5d7b6c74facaeadc
