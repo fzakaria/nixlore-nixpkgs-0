@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.10.2
-Date: Tue, 03 Nov 2026 00:58:16 +0000
-Message-ID: <535812.c6592524385@nixpkgs.nixlore.dev>
-In-Reply-To: <535812@nixpkgs.nixlore.dev>
-References: <535812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: 2.1.7 -> 2.1.8
+Date: Tue, 03 Nov 2026 23:28:11 +0000
+Message-ID: <535816.c6618129759@nixpkgs.nixlore.dev>
+In-Reply-To: <535816@nixpkgs.nixlore.dev>
+References: <535816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535812#issuecomment-6592524385
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535816#issuecomment-6618129759
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan Please confirm you are good with these changes.
+the failure on aarch64-darwin is because `python3.14-pyqtgraph` failed to build, so that's outside the scope of this PR
