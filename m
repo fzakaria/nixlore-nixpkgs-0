@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiAddons: add service-discord-richpresence
-Date: Tue, 03 Nov 2026 19:57:09 +0000
-Message-ID: <572929.c6614044541@nixpkgs.nixlore.dev>
-In-Reply-To: <572929@nixpkgs.nixlore.dev>
-References: <572929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bytecode: 0.19.0 -> 0.19.1
+Date: Tue, 03 Nov 2026 23:33:03 +0000
+Message-ID: <572783.c6618208322@nixpkgs.nixlore.dev>
+In-Reply-To: <572783@nixpkgs.nixlore.dev>
+References: <572783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572929#issuecomment-6614044541
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572783#issuecomment-6618208322
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once again, why aren't you building it from source? Are you sure it work? Why didn't you fill out the PR template?
+aarch64-darwin fails because python3.13-pyqtgraph / python3.13-pyqt6 doesn't build, so that's outside the scope for this PR
