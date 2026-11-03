@@ -1,17 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skodaconnect: drop
-Date: Tue, 03 Nov 2026 09:59:30 +0000
-Message-ID: <581885.r5750204324@nixpkgs.nixlore.dev>
-In-Reply-To: <581885@nixpkgs.nixlore.dev>
-References: <581885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-cli: 3000.11.92 -> 3000.11.234
+Date: Tue, 03 Nov 2026 13:26:55 +0000
+Message-ID: <581878.r5752967579@nixpkgs.nixlore.dev>
+In-Reply-To: <581878@nixpkgs.nixlore.dev>
+References: <581878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581885#pullrequestreview-5750204324
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581878#pullrequestreview-5752967579
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
