@@ -1,19 +1,19 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauthy: use system libs
-Date: Tue, 03 Nov 2026 11:04:49 +0000
-Message-ID: <582541.r5751049386@nixpkgs.nixlore.dev>
-In-Reply-To: <582541@nixpkgs.nixlore.dev>
-References: <582541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upki: use system aws-lc
+Date: Tue, 03 Nov 2026 11:30:26 +0000
+Message-ID: <582519.r5751387951@nixpkgs.nixlore.dev>
+In-Reply-To: <582519@nixpkgs.nixlore.dev>
+References: <582519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582541#pullrequestreview-5751049386
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582519#pullrequestreview-5751387951
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Hello @asleepyskye, thanks for the PR, seems legit to me.
+Reproduces on my machine.
 
-Reviewed-by: angelodlfrtr <angelodlfrtr@users.noreply.github.com>
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
