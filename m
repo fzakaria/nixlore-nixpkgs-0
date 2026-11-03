@@ -1,17 +1,15 @@
-From: "onatustun" <onatustun@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambuddy: 1.2.5.1 -> 1.3.1
-Date: Tue, 03 Nov 2026 08:44:47 +0000
-Message-ID: <552387.c6599198936@nixpkgs.nixlore.dev>
-In-Reply-To: <552387@nixpkgs.nixlore.dev>
-References: <552387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: 9.6.0 -> 9.20.0
+Date: Tue, 03 Nov 2026 21:10:23 +0000
+Message-ID: <552240.c6615514366@nixpkgs.nixlore.dev>
+In-Reply-To: <552240@nixpkgs.nixlore.dev>
+References: <552240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552387#issuecomment-6599198936
-X-GitHub-Login: onatustun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552240#issuecomment-6615514366
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maziggy/bambuddy/blob/v1.2.5.7/backend/app/core/config.py
-
-Without passing environment variables of DATA_DIR and LOG_DIR bambuddy will try write to the install directory. Which in this case is the read-only /nix/store. Make sure you pass environment variables of writable locations with appropriate permissions to the program.
+closing this in hopes a new one is generated, as it seems the [logs](https://nixpkgs-update-logs.nixos.org/gitlab-duo/2026-10-25.log) aren't doing version comparisons correctly.
