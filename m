@@ -1,37 +1,24 @@
-From: "kilianar" <mail@kilianar.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.89.0 -> 0.90.0
-Date: Tue, 03 Nov 2026 15:22:56 +0000
-Message-ID: <582720.patch.949ab0a5618d@nixpkgs.nixlore.dev>
-In-Reply-To: <582720@nixpkgs.nixlore.dev>
-References: <582720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tandoor-recipes: 2.6.13 -> 2.7.2
+Date: Tue, 03 Nov 2026 15:23:34 +0000
+Message-ID: <582721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582720/commits/949ab0a5618d62cb18cdcc3e6f2f3a2252ff2a1e
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582721
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/portfolio-performance/portfolio/releases/tag/0.90.0
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #580469.
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index bcdc852ed7ad..fbd819a2e7d3 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -48,11 +48,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.89.0";
-+  version = "0.90.0";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-Ae5m3r8vUvxubD6zU+zf+cs2Kc7b6dMbH3wQO3ULMiw=";
-+    hash = "sha256-Ep4ioWEk4lwfkjGGkuyMvJ0xDQD1kyc3iAHMsBi69to=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582721
+base-commit: 2dd75f154510b4375d66ae8562646186ba7bfd68
