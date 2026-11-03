@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.metio_migadu: 2026.10.22 -> 2026.10.29
-Date: Tue, 03 Nov 2026 20:51:34 +0000
-Message-ID: <582823.patch.d52c61a5d899@nixpkgs.nixlore.dev>
-In-Reply-To: <582823@nixpkgs.nixlore.dev>
-References: <582823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: use PIE by default when using CGo and dynamic loading
+Date: Tue, 03 Nov 2026 20:52:44 +0000
+Message-ID: <582821.r5759306154@nixpkgs.nixlore.dev>
+In-Reply-To: <582821@nixpkgs.nixlore.dev>
+References: <582821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582823/commits/d52c61a5d899c734394381b3ea1e3e718aa4de81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582821#pullrequestreview-5759306154
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 69b5562ca53d..ebc8ef19c047 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -904,11 +904,11 @@
-     "vendorHash": "sha256-8Zj4nrEJ38Tz0LOYtghlMnJZJnD2zJjsqawVMTEX0Wk="
-   },
-   "metio_migadu": {
--    "hash": "sha256-AIRdDcFCDjE4uPZS3aZk4HfZzBN5SsGnJnSBZ2vgIno=",
-+    "hash": "sha256-oJlegaTk7XWjCMIzDUPmh3cRz65EtSNHY0zZST184wM=",
-     "homepage": "https://registry.terraform.io/providers/metio/migadu",
-     "owner": "metio",
-     "repo": "terraform-provider-migadu",
--    "rev": "2026.10.22",
-+    "rev": "2026.10.29",
-     "spdx": "0BSD",
-     "vendorHash": "sha256-Z/Z5TvhAigUDxi7zvrgmmuoPwMoztAidFChmHWQ/Vc4="
-   },
+The PR's base branch is set to `master`, but this PR causes 3586 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
