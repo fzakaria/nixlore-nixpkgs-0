@@ -1,52 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luanti: 5.17.0 -> 5.18.0
-Date: Tue, 03 Nov 2026 08:38:15 +0000
-Message-ID: <582579.c6599083917@nixpkgs.nixlore.dev>
-In-Reply-To: <582579@nixpkgs.nixlore.dev>
-References: <582579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.24.0 -> 4.24.1
+Date: Tue, 03 Nov 2026 08:41:19 +0000
+Message-ID: <582588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582579#issuecomment-6599083917
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #582347.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 582579`
-Commit: [`f41f7ecf186ee87487f2e51b5556c390359434a1`](https://github.com/NixOS/nixpkgs/commit/f41f7ecf186ee87487f2e51b5556c390359434a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f41f7ecf186ee87487f2e51b5556c390359434a1..pull/582579/head))
-Merge: [`15f275b813c8b5bcb7f2e703f4b27b0dc4b2345f`](https://github.com/NixOS/nixpkgs/commit/15f275b813c8b5bcb7f2e703f4b27b0dc4b2345f)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @fgaz (8182846)
-Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/41601970574/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- luanti-server
-- luanti-client
-- luanti
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- luanti-server
-- luanti-client
-- luanti
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- luanti
-- luanti-client
-- luanti-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/582588
+base-commit: 60432a3bbb1442b5859440da5d7b6c74facaeadc
