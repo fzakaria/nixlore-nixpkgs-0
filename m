@@ -1,121 +1,85 @@
-From: "cleboost" <clement.balarot@gmail.com>
+From: "Amphiboly" <Amphiboly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] materialcraft: init at 0.4.1
-Date: Tue, 03 Nov 2026 22:42:06 +0000
-Message-ID: <582860.patch.6986ff5d8010@nixpkgs.nixlore.dev>
-In-Reply-To: <582860@nixpkgs.nixlore.dev>
-References: <582860@nixpkgs.nixlore.dev>
+Subject: nixos/noctalia-greeter: greeter finds no sessions (session dirs not passed via XDG_DATA_DIRS)
+Date: Tue, 03 Nov 2026 22:44:16 +0000
+Message-ID: <582861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582860/commits/6986ff5d801071eea2fc6b5716042e3d39865f16
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582861
+X-GitHub-Login: Amphiboly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/materialcraft/package.nix | 96 +++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/ma/materialcraft/package.nix
+### Describe the bug
 
-diff --git a/pkgs/by-name/ma/materialcraft/package.nix b/pkgs/by-name/ma/materialcraft/package.nix
-new file mode 100644
-index 000000000000..888da99232cb
---- /dev/null
-+++ b/pkgs/by-name/ma/materialcraft/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  versionCheckHook,
-+  fetchFromGitHub,
-+  pkg-config,
-+  vulkan-loader,
-+  libxkbcommon,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+  wayland,
-+  dbus,
-+
-+  nix-update-script,
-+}:
-+
-+let
-+  # Loaded with dlopen by winit, wgpu and rfd (libdbus, for the file dialogs).
-+  runtimeDeps = [
-+    libxkbcommon
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxrandr
-+    wayland
-+    vulkan-loader
-+    dbus
-+  ];
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "materialcraft";
-+  version = "0.4.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "storytold";
-+    repo = "materialcraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iEc6f1vlhhqpC1qvyiiRvMBPgUYsamUfz74MEegwxUA=";
-+  };
-+
-+  cargoHash = "sha256-bTeJ9q545kcNZDAn8ZCwC0RrERImNNl+uISBsLjK208=";
-+
-+  cargoBuildFlags = [
-+    "--package=materialcraft"
-+    "--package=materialcraft-cli"
-+  ];
-+
-+  # MCP and automation tests bind loopback sockets.
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 packaging/linux/ai.storyteller.materialcraft.desktop \
-+      $out/share/applications/ai.storyteller.materialcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.materialcraft.mime.xml \
-+      $out/share/mime/packages/ai.storyteller.materialcraft.xml
-+    mkdir -p $out/share/icons
-+    cp -R assets/app-icon/hicolor $out/share/icons/
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/materialcraft
-+  '';
-+
-+  # The `materialcraft` crate runs live GPU tests; software rendering in CI is too slow.
-+  cargoTestFlags = [
-+    "--package=materialcraft-cli"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Node-based procedural PBR material designer";
-+    homepage = "https://github.com/storytold/materialcraft";
-+    changelog = "https://github.com/storytold/materialcraft/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.OR [
-+      lib.licenses.mit
-+      lib.licenses.asl20
-+    ];
-+    maintainers = with lib.maintainers; [ cleboost ];
-+    mainProgram = "materialcraft";
-+  };
-+})
+With `services.displayManager.noctalia-greeter.enable = true`, the greeter
+offers no desktop sessions, only its built-in "Shell" entry.
+
+noctalia-greeter looks for session files in
+`/run/current-system/sw/share/{wayland-sessions,xsessions}` and in
+`$XDG_DATA_DIRS` (`src/greeter/greeter_sessions.cpp`). On NixOS the session
+`.desktop` files live only in `services.displayManager.sessionData.desktops`,
+and neither location contains them. The module sets greetd's command to plain
+`noctalia-greeter-session`:
+```nix
+settings.default_session.command = mkDefault "${getExe' cfg.package "noctalia-greeter-session"} ${escapeShellArgs cfg.extraArgs}";
+```
+so nothing points the greeter at `sessionData.desktops`.
+
+Upstream's own flake module (`nix/nixos-module.nix` in
+noctalia-dev/noctalia-greeter) already does this:
+```nix
+settings.default_session.command = lib.mkDefault (
+  "${lib.getExe' pkgs.coreutils "env"} "
+  + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "
+  + "${cfg.package}/bin/noctalia-greeter-session -- ${cfg.greeter-args}"
+);
+```
+### Steps to reproduce
+
+1. Enable `services.displayManager.noctalia-greeter` and any session package
+   (here `programs.umbriel`, via `services.displayManager.sessionPackages`).
+2. Note that `/run/current-system/sw/share/wayland-sessions` does not exist,
+   while `${config.services.displayManager.sessionData.desktops}/share/wayland-sessions/`
+   contains the session's `.desktop` file.
+3. Run the greeter's session discovery with and without that directory:
+
+   ```console
+   $ env -i HOME=/tmp noctalia-greeter sessions
+   Shell
+   $ env -i HOME=/tmp XDG_DATA_DIRS=<sessionData.desktops>/share noctalia-greeter sessions
+   Umbriel
+   ```
+### Expected behaviour
+
+The greeter lists the sessions from `services.displayManager.sessionPackages`,
+as other greetd greeters on NixOS do.
+
+### Suggested fix
+
+Prefix the module's command with
+`env XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share`,
+as upstream's flake module does. I'm using exactly that override locally (a
+plain `services.greetd.settings.default_session.command` assignment) on
+nixos-unstable, and the greeter lists the session and logs in.
+
+Open PR #560780 (autologin) also rewrites `default_session.command` and would
+need the same prefix.
+
+### Notify maintainers
+
+@dtomvan @samiser
+
+### Metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 7.3.1, NixOS, 26.11 (Zokor), 26.11.20261101.0bb2eed`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.34.9`
+- noctalia-greeter: 1.7.0 (nixpkgs)
+- module source checked against nixpkgs master on 2026-11-03 (last change
+  79b249f686, 2026-09-16)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/582861
