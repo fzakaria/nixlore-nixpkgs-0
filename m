@@ -1,112 +1,135 @@
 From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] localstack: 4.13.0 -> 2026.8.2
-Date: Tue, 03 Nov 2026 16:28:23 +0000
-Message-ID: <582741.patch.c904a114cd94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.localstack-ext: drop
+Date: Tue, 03 Nov 2026 16:28:24 +0000
+Message-ID: <582741.patch.19778ac43cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <582741@nixpkgs.nixlore.dev>
 References: <582741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582741/commits/c904a114cd945fd00596ad39b7b7ea6962bf8a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582741/commits/19778ac43cfcfbb501f5720a23912520283e5f07
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest version is nonfree, since its source is no longer open, but it
-remains installable as a wheel and provides the same functionality.
 ---
- pkgs/by-name/lo/localstack/package.nix | 49 +++++++++++++-------------
- 1 file changed, 24 insertions(+), 25 deletions(-)
+ .../python-modules/localstack-ext/default.nix | 83 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 85 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/localstack-ext/default.nix
 
-diff --git a/pkgs/by-name/lo/localstack/package.nix b/pkgs/by-name/lo/localstack/package.nix
-index 86e68afc6ccb..a3ae045e4dcd 100644
---- a/pkgs/by-name/lo/localstack/package.nix
-+++ b/pkgs/by-name/lo/localstack/package.nix
-@@ -1,52 +1,51 @@
- {
-   lib,
-   python3,
--  fetchFromGitHub,
-+  fetchPypi,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "localstack";
--  version = "4.13.0";
+diff --git a/pkgs/development/python-modules/localstack-ext/default.nix b/pkgs/development/python-modules/localstack-ext/default.nix
+deleted file mode 100644
+index 993a08d947be..000000000000
+--- a/pkgs/development/python-modules/localstack-ext/default.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-  setuptools-scm,
+-  click,
+-  dill,
+-  dnslib,
+-  dnspython,
+-  plux,
+-  pyaes,
+-  pyjwt,
+-  pyotp,
+-  python-dateutil,
+-  python-jose,
+-  pyyaml,
+-  requests,
+-  rich,
+-  tabulate,
+-  semver,
+-
+-  # use for testing promoted localstack
+-  pkgs,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "localstack-ext";
+-  version = "4.14.0";
 -  pyproject = true;
-+  version = "2026.8.2";
-+  format = "wheel";
- 
--  src = fetchFromGitHub {
--    owner = "localstack";
--    repo = "localstack";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-vagQ2+eG93ns+E9HT/aDWlDn9jhhIyE7PxBXedsgyH0=";
-+  src = fetchPypi {
-+    pname = finalAttrs.pname;
-+    version = finalAttrs.version;
-+    format = "wheel";
-+    dist = "py3";
-+    python = "py3";
-+    hash = "sha256-vqcC9dhVjK/J+7/72BoeUyCHJyDgjNa+Gk8dppSr3uc=";
-   };
- 
--  build-system = with python3.pkgs; [
+-
+-  src = fetchPypi {
+-    pname = "localstack_ext";
+-    inherit version;
+-    hash = "sha256-JTHK4YavQyp78tYloZvZ5er6w6U4wGGHDfgL345nNiY=";
+-  };
+-
+-  build-system = [
 -    setuptools
 -    setuptools-scm
 -  ];
 -
-   propagatedBuildInputs = with python3.pkgs; [
--    apispec
-     asn1crypto
-     boto3
--    build
-     cachetools
-     click
-     cryptography
--    localstack-client
--    localstack-ext
-+    dnslib
-+    dnspython
-+    docker
-     plux
-     psutil
-+    pyjwt
-+    pyotp
-+    python-dateutil
-     python-dotenv
-     pyyaml
-     packaging
-     requests
-     rich
-     semver
--    tailer
-+    tabulate
-   ];
- 
--  pythonRelaxDeps = [
--    "dill"
-+  nativeBuildInputs = [
-+    python3.pkgs.wheelUnpackHook
-   ];
- 
+-  pythonRemoveDeps = [
+-    # Avoid circular dependency
+-    "localstack"
+-    "build"
+-  ];
+-
+-  dependencies = [
+-    click
+-    dill
+-    dnslib
+-    dnspython
+-    plux
+-    pyaes
+-    pyjwt
+-    pyotp
+-    python-dateutil
+-    python-jose
+-    pyyaml
+-    requests
+-    rich
+-    tabulate
+-    semver
+-  ]
+-  ++ python-jose.optional-dependencies.cryptography;
+-
 -  pythonImportsCheck = [ "localstack" ];
-+  pythonImportsCheck = [ "localstack_cli" ];
- 
-   # Test suite requires boto, which has been removed from nixpkgs
-   # Just do minimal test, buildPythonPackage maps checkPhase
-@@ -67,10 +66,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   '';
- 
-   meta = {
--    description = "Fully functional local Cloud stack";
+-
+-  # No tests in repo
+-  doCheck = false;
+-
+-  passthru.tests = {
+-    inherit (pkgs) localstack;
+-  };
+-
+-  meta = {
+-    description = "Extensions for LocalStack";
 -    homepage = "https://github.com/localstack/localstack";
 -    license = lib.licenses.asl20;
 -    maintainers = [ ];
-+    description = "Fully functional local Cloud stack (legacy CLI)";
-+    homepage = "https://localstack.cloud/";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.purcell ];
-     mainProgram = "localstack";
-   };
- })
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 465c6da761ca..02043bdd6286 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -406,6 +406,7 @@ mapAliases {
+   llamaindex-py-client = throw "'llamaindex-pyclient' has been removed as it was removed from upstream"; # Added 2026-04-03
+   llfuse = throw "'llfuse' hase been removed, as it depends on fuse2, and is no longer developed. Please use 'mfusepy' instead"; # Added 2026-05-20
+   lmcloud = throw "'lmcloud' has been renamed to/replaced by 'pylamarzocco'"; # Converted to throw 2025-10-29
++  localstack-ext = throw "'localstack-ext' has been removed as it was discontinued upstream"; # Added 2026-11-09
+   logilab_common = throw "'logilab_common' has been renamed to/replaced by 'logilab-common'"; # Converted to throw 2025-10-29
+   loo-py = throw "'loo-py' has been renamed to/replaced by 'loopy'"; # Converted to throw 2025-10-29
+   lsprotocol_2025 = lsprotocol; # added 2026-01-05
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c43c11c3ece..7adea4fe45d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10312,8 +10312,6 @@ self: super: with self; {
+ 
+   localstack-client = callPackage ../development/python-modules/localstack-client { };
+ 
+-  localstack-ext = callPackage ../development/python-modules/localstack-ext { };
+-
+   localzone = callPackage ../development/python-modules/localzone { };
+ 
+   locate = callPackage ../development/python-modules/locate { };
