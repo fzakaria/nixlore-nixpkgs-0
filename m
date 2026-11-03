@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdf: unvendor brotli; clean up
-Date: Tue, 03 Nov 2026 15:04:52 +0000
-Message-ID: <582656.rc4456462626@nixpkgs.nixlore.dev>
-In-Reply-To: <582656.patch.ae1151dbace7@nixpkgs.nixlore.dev>
-References: <582656@nixpkgs.nixlore.dev> <582656.patch.ae1151dbace7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: 159.0 -> 159.0.1
+Date: Tue, 03 Nov 2026 15:38:41 +0000
+Message-ID: <582674.merged.1793720321@nixpkgs.nixlore.dev>
+In-Reply-To: <582674@nixpkgs.nixlore.dev>
+References: <582674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582656#discussion_r4456462626
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582674
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
-> @@ -20,20 +22,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> -    rustPlatform.bindgenHook
->      cairo
-> +    brotli
->    ];
->  
-> -  # Tests depend on cpuprofiler, which is not packaged in nixpkgs
-> -  doCheck = false;
-> +  env.CARGO_FEATURE_SYS_LIB_BROTLI = "1";
-
-Why stop at brotli? Should just add all the others as well.
+Merged into master as 291597744cc9ded1b882a66dbee2d4a84b9b0bb4.
