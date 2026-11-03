@@ -1,25 +1,27 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: fix hash
-Date: Tue, 03 Nov 2026 15:04:08 +0000
-Message-ID: <582675.c6607284467@nixpkgs.nixlore.dev>
-In-Reply-To: <582675@nixpkgs.nixlore.dev>
-References: <582675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdf: unvendor brotli; clean up
+Date: Tue, 03 Nov 2026 15:04:52 +0000
+Message-ID: <582656.rc4456462626@nixpkgs.nixlore.dev>
+In-Reply-To: <582656.patch.ae1151dbace7@nixpkgs.nixlore.dev>
+References: <582656@nixpkgs.nixlore.dev> <582656.patch.ae1151dbace7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582675#issuecomment-6607284467
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582656#discussion_r4456462626
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative to `--libc="*"` is a platform-dependent hash:
+> diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+> @@ -20,20 +22,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> -    rustPlatform.bindgenHook
+>      cairo
+> +    brotli
+>    ];
+>  
+> -  # Tests depend on cpuprofiler, which is not packaged in nixpkgs
+> -  doCheck = false;
+> +  env.CARGO_FEATURE_SYS_LIB_BROTLI = "1";
 
-```diff
--      outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-+      outputHash =
-+        if stdenv.hostPlatform.isDarwin
-+        then "sha256-dIveiaiPFGSItwLyeMuPDxTE9gpvvnlTCB/+nG24qCc="
-+        else "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-```
-
-`prx9` is the x86_64-linux output, `dIve` is the aarch64-darwin output from #582673. This keeps the Linux tree smaller and matches upstream's `nix/node_modules.nix`, but Linux and Darwin get separate store paths. A musl Linux build needs a third hash. `aarch64-linux` is untested; it should be `prx9` because `--cpu="*"` is set.
+Why stop at brotli? Should just add all the others as well.
