@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoinks: init at 0.3.1
-Date: Tue, 03 Nov 2026 15:16:37 +0000
-Message-ID: <560213.c6607582618@nixpkgs.nixlore.dev>
-In-Reply-To: <560213@nixpkgs.nixlore.dev>
-References: <560213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
+Date: Tue, 03 Nov 2026 15:23:26 +0000
+Message-ID: <560248.rc4456698882@nixpkgs.nixlore.dev>
+In-Reply-To: <560248.patch.9ccbe401e0bc@nixpkgs.nixlore.dev>
+References: <560248@nixpkgs.nixlore.dev> <560248.patch.9ccbe401e0bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560213#issuecomment-6607582618
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248#discussion_r4456698882
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582715
+> diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
+> @@ -19,6 +20,12 @@ let
+>      hash = "sha256-5ykIQBvYKzGn9toXb2248ulvh22fJlE0mNQkilkWRYo=";
+>    };
+>  
+> +  older-rasterbar = python3.pkgs.libtorrent-rasterbar.overrideAttrs (old: {
+> +    buildInputs = (builtins.filter (p: p.pname != "libtorrent-rasterbar") old.buildInputs) ++ [
+> +      libtorrent-rasterbar-2_0_x
+> +    ];
+> +  });
+
+If this doesn't work my suggestion is to remove those changes and mark this package as `meta.broken = true` for now.
