@@ -1,54 +1,100 @@
-From: "tpansino" <tpansino@users.noreply.github.com>
+From: "Tom Pansino" <2768420+tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codex-acp: 2.1.1 -> 2.8.0
-Date: Tue, 03 Nov 2026 18:50:49 +0000
-Message-ID: <582790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] codex-acp: 2.1.1 -> 2.8.0
+Date: Tue, 03 Nov 2026 18:50:50 +0000
+Message-ID: <582790.patch.8ec0f900e04e@nixpkgs.nixlore.dev>
+In-Reply-To: <582790@nixpkgs.nixlore.dev>
+References: <582790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582790/commits/8ec0f900e04ecaea9d1bd6624eadb118ade41648
 X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update codex-acp to 2.8.0.
+Use the GitHub releases API so preview releases do not hide stable
+versions from the updater.
 
-- Switch the updater to the GitHub releases API so preview releases do not hide stable versions from the release feed.
-- Add E2E test
-
-[Changelog](https://github.com/agentclientprotocol/codex-acp/compare/v2.1.1...v2.8.0)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582790
-base-commit: b59059b9159fd7cee947ccbce38060420c891972
+ pkgs/by-name/co/codex-acp/package.nix         | 18 ++++++++---------
+ .../co/codex-acp/test-codex-path.patch        | 20 -------------------
+ 2 files changed, 8 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/co/codex-acp/test-codex-path.patch
+
+diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
+index d49d6850a357..63f9f4aca470 100644
+--- a/pkgs/by-name/co/codex-acp/package.nix
++++ b/pkgs/by-name/co/codex-acp/package.nix
+@@ -11,21 +11,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "codex-acp";
+-  version = "2.1.1";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "agentclientprotocol";
+     repo = "codex-acp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bSxt9vtFnIrdZDmFJdYAfqkgm4BrGYKe420RamPkZvg=";
++    hash = "sha256-e5EcyiQrayZ+FRUrVq0GC0XrSNn4BAM9lGVeroZyjIQ=";
+   };
+ 
+-  npmDepsHash = "sha256-7v7QE0cmYsd3JGu0VoT53yZ1rb9wYB+tXt05G1EEvz8=";
+-
+-  patches = [
+-    # https://github.com/agentclientprotocol/codex-acp/pull/609
+-    ./test-codex-path.patch
+-  ];
++  npmDepsHash = "sha256-osqAy2cjtBbWNEZcMeVZxi2pVbCTReZY8Nd+KPJJRAo=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+@@ -39,7 +34,8 @@ buildNpmPackage (finalAttrs: {
+       --set-default CODEX_PATH ${lib.getExe codex}
+   '';
+ 
+-  # Codex's managed preferences sync fails in the Darwin sandbox.
++  # Codex's managed preferences sync fails for Darwin build users with /var/empty homes.
++  # https://github.com/openai/codex/issues/50072
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
+   checkPhase = ''
+@@ -55,7 +51,9 @@ buildNpmPackage (finalAttrs: {
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--use-github-releases" ];
++  };
+ 
+   meta = {
+     description = "ACP adapter for Codex CLI";
+diff --git a/pkgs/by-name/co/codex-acp/test-codex-path.patch b/pkgs/by-name/co/codex-acp/test-codex-path.patch
+deleted file mode 100644
+index 3bfc3c65ee88..000000000000
+--- a/pkgs/by-name/co/codex-acp/test-codex-path.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/src/__tests__/acp-test-utils.ts b/src/__tests__/acp-test-utils.ts
+-index df6bcb74..b905d792 100644
+---- a/src/__tests__/acp-test-utils.ts
+-+++ b/src/__tests__/acp-test-utils.ts
+-@@ -190,7 +190,14 @@ export function createBaseTestFixture(config: ConnectionConfig): TestFixture {
+-  * Use for integration tests that need to interact with the actual Codex binary.
+-  */
+- export function createTestFixture(): TestFixture {
+--    const pathToCodex = path.resolve(process.cwd(), "node_modules", ".bin", process.platform === 'win32' ? "codex.cmd" : "codex");
+-+    const bundledCodexPath = path.resolve(
+-+        process.cwd(),
+-+        "node_modules",
+-+        ".bin",
+-+        process.platform === 'win32' ? "codex.cmd" : "codex",
+-+    );
+-+    const pathToCodex = process.env["CODEX_PATH"] ?? bundledCodexPath;
+-+
+-     if (!fs.existsSync(pathToCodex)) {
+-         throw new Error(`Codex binary not found at ${pathToCodex}. Did you run 'npm install'?`);
+-     }
