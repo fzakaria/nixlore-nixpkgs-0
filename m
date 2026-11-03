@@ -1,20 +1,30 @@
-From: "toimine" <toimine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
-Date: Tue, 03 Nov 2026 05:52:17 +0000
-Message-ID: <578819.c6596533936@nixpkgs.nixlore.dev>
-In-Reply-To: <578819@nixpkgs.nixlore.dev>
-References: <578819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] losslesscut: 3.70.1 -> 3.70.2-unstable-2026-10-24 (bump Electron to 45)
+Date: Tue, 03 Nov 2026 05:52:23 +0000
+Message-ID: <578915.c6596535235@nixpkgs.nixlore.dev>
+In-Reply-To: <578915@nixpkgs.nixlore.dev>
+References: <578915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6596533936
-X-GitHub-Login: toimine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578915#issuecomment-6596535235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--c is an unknown option for eglinfo, but I ran the other ones:
+@shelvacu wants to merge this PR.
 
-[26.2.3 eglinfo.log](https://github.com/user-attachments/files/34304771/26.2.3.eglinfo.log)
-[26.2.3 glxinfo.log](https://github.com/user-attachments/files/34304769/26.2.3.glxinfo.log)
-[26.2.4 eglinfo.log](https://github.com/user-attachments/files/34304772/26.2.4.eglinfo.log)
-[26.2.4 glxinfo.log](https://github.com/user-attachments/files/34304770/26.2.4.glxinfo.log)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shelvacu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: shelvacu is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
