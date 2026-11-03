@@ -1,41 +1,76 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] folia-major: refactor; 0.7.15 -> 0.8.2; package windowtolayer and darwin-click-guard
-Date: Mon, 02 Nov 2026 19:03:12 +0000
-Message-ID: <581532.c6585823040@nixpkgs.nixlore.dev>
-In-Reply-To: <581532@nixpkgs.nixlore.dev>
-References: <581532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swagger: 0.36.6 -> 0.36.8
+Date: Tue, 03 Nov 2026 09:12:04 +0000
+Message-ID: <581555.c6599691752@nixpkgs.nixlore.dev>
+In-Reply-To: <581555@nixpkgs.nixlore.dev>
+References: <581555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581532#issuecomment-6585823040
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581555#issuecomment-6599691752
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 581532`
-Commit: [`ded542c309874e1b38bfd5e6b4e99e0f8b382d60`](https://github.com/NixOS/nixpkgs/commit/ded542c309874e1b38bfd5e6b4e99e0f8b382d60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ded542c309874e1b38bfd5e6b4e99e0f8b382d60..pull/581532/head))
-Merge: [`1fee14c3b64c93227f912401d7f3afab5e6c8d2f`](https://github.com/NixOS/nixpkgs/commit/1fee14c3b64c93227f912401d7f3afab5e6c8d2f)
+Command: `nixpkgs-review pr 581555`
+Commit: [`8348000566329c0902d6a6be0cb275790e771b2f`](https://github.com/NixOS/nixpkgs/commit/8348000566329c0902d6a6be0cb275790e771b2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8348000566329c0902d6a6be0cb275790e771b2f..pull/581555/head))
+Merge: [`e2ebcb89d56353f6bfd95c6093739e0087aa3b5f`](https://github.com/NixOS/nixpkgs/commit/e2ebcb89d56353f6bfd95c6093739e0087aa3b5f)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/41495089040/attempts/2
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41607226856/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/l03dz35xbkhfx26dnqckh15clcd5av0a-go-swagger-0.36.7
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/15jww8x32v6l84mbq4jkp0r37i63svrk-go-swagger-0.36.7
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9rjpn0fmga2vq8924fvs13djkb8zhs44-go-swagger-0.36.7
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- folia-major
+  :white_check_mark: 1 package built:
+
+- go-swagger
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- folia-major
+  :white_check_mark: 1 package built:
+
+- go-swagger
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- folia-major
+  :white_check_mark: 1 package built:
+
+- go-swagger
