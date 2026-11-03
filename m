@@ -1,51 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cosmic-store: use system aws-lc and zstd
-Date: Tue, 03 Nov 2026 01:08:21 +0000
-Message-ID: <582500.patch.1f8940cb5d73@nixpkgs.nixlore.dev>
-In-Reply-To: <582500@nixpkgs.nixlore.dev>
-References: <582500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] OVMF{,Full}: migrate to by-name
+Date: Tue, 03 Nov 2026 01:10:04 +0000
+Message-ID: <582501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582500/commits/1f8940cb5d73f3d984045a154a5ea56723a5a8da
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582501
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we now force rust packages/anything using the cargo setup hook to use
-our system versions of some common libraries, including aws-lc and zstd.
-this fixes the build on current staging-next.
+migrate OVMF to by-name and use a rigid override for OVMFFull to reduce merge conflicts in all-packages.nix
 
-https://hydra.nixos.org/build/351789654
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/co/cosmic-store/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
-index 59d50c4393d0..9e692f06e384 100644
---- a/pkgs/by-name/co/cosmic-store/package.nix
-+++ b/pkgs/by-name/co/cosmic-store/package.nix
-@@ -6,9 +6,11 @@
-   libcosmicAppHook,
-   pkg-config,
-   just,
-+  aws-lc,
-   glib,
-   flatpak,
-   openssl,
-+  zstd,
-   nix-update-script,
-   nixosTests,
- }:
-@@ -39,9 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     glib
-     flatpak
-     openssl
-+    zstd
-   ];
- 
-   dontUseJustBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/582501
+base-commit: 8de220397fb70dee6b17afada57bfd3b448dad65
