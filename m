@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vermouth: move extra-cmake-modules from buildInputs into nativeBuildInputs
-Date: Tue, 03 Nov 2026 07:44:53 +0000
-Message-ID: <582296.merged.1793691893@nixpkgs.nixlore.dev>
-In-Reply-To: <582296@nixpkgs.nixlore.dev>
-References: <582296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
+Date: Tue, 03 Nov 2026 07:51:06 +0000
+Message-ID: <582302.rc4452096395@nixpkgs.nixlore.dev>
+In-Reply-To: <582302.patch.c341e3cd2171@nixpkgs.nixlore.dev>
+References: <582302@nixpkgs.nixlore.dev> <582302.patch.c341e3cd2171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582296
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4452096395
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddf0cec4f747232aede18b32601463624838a01a.
+> diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+> @@ -40,17 +40,17 @@ let
+> [...]
+> -      hash = "sha256-uh0ucHCs/7OaeV6BxIw6IRnES+UmM33Y/1iWPzqyBSo=";
+> +      hash = "sha256-fhvdgvxl3MPAPeW4qFqNeSWPlGQronmHwtEYi5dj6QM=";
+>      };
+>  
+>      aarch64-darwin = fetchurl {
+>        url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
+> -      hash = "sha256-vnnmQQ2A+nBSGKpOjLJM6EGM8W4TvkA2InpWWbH2qrI=";
+> +      hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
+
+this hash seems to be wrong. how did you obtain it?
