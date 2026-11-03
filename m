@@ -1,56 +1,15 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: fix zsh tab completion of file arguments
-Date: Tue, 03 Nov 2026 04:40:37 +0000
-Message-ID: <582540.c6595618018@nixpkgs.nixlore.dev>
-In-Reply-To: <582540@nixpkgs.nixlore.dev>
-References: <582540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: use system aws-lc, jemalloc, sqlite, and zstd
+Date: Tue, 03 Nov 2026 04:47:19 +0000
+Message-ID: <582530.c6595702093@nixpkgs.nixlore.dev>
+In-Reply-To: <582530@nixpkgs.nixlore.dev>
+References: <582530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582540#issuecomment-6595618018
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582530#issuecomment-6595702093
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 582540`
-Commit: [`6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb`](https://github.com/NixOS/nixpkgs/commit/6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6218cdc1f478571a7e8ca1eb2a86a6b3651cc7bb..pull/582540/head))
-Merge: [`542843391a88ab6bdae403a7f7ea26ab71fc05d8`](https://github.com/NixOS/nixpkgs/commit/542843391a88ab6bdae403a7f7ea26ab71fc05d8)
-
-Logs: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/41576903391/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- github-to-sops
-- sops
-- kubernetes-helmPlugins.helm-secrets
-- secretspec
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- github-to-sops
-- sops
-- kubernetes-helmPlugins.helm-secrets
-- secretspec
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- secretspec
-
-  :white_check_mark: 3 packages built:
-
-- github-to-sops
-- kubernetes-helmPlugins.helm-secrets
-- sops
+@NixOS/nixpkgs-merge-bot merge
