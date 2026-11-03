@@ -1,48 +1,34 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nushellPlugins.port_extension: init at 0.116.0
-Date: Sun, 01 Nov 2026 18:52:47 +0000
-Message-ID: <556575.c6562359594@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 19:24:32 +0000
+Message-ID: <556575.c6613372787@nixpkgs.nixlore.dev>
 In-Reply-To: <556575@nixpkgs.nixlore.dev>
 References: <556575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556575#issuecomment-6562359594
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556575#issuecomment-6613372787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+  nu_plugin_port_extension>    Compiling num-format v0.4.4
+  nu_plugin_port_extension>    Compiling iana-time-zone v0.1.65
+  nu_plugin_port_extension>    Compiling strip-ansi-escapes v0.2.1
+  nu_plugin_port_extension>    Compiling objc2-open-directory v0.3.2
+  nu_plugin_port_extension>    Compiling icu_segmenter v2.3.0
+  nu_plugin_port_extension> error: failed to run custom build command for `libproc v0.14.11`
+  nu_plugin_port_extension> 
+  nu_plugin_port_extension> Caused by:
+  nu_plugin_port_extension>   process didn't exit successfully: `/nix/build/nix-3546-1495889181/source/target/release/build/libproc-cd86f8763ad018e6/build-script-build` (exit status: 101)
+  nu_plugin_port_extension>   --- stderr
+  nu_plugin_port_extension> 
+  nu_plugin_port_extension>   thread 'main' (27270) panicked at /nix/build/nix-3546-1495889181/nu_plugin_port_extension-0.116.0-vendor/source-registry-0/bindgen-0.72.1/lib.rs:616:27:
+  nu_plugin_port_extension>   Unable to find libclang: "couldn't find any valid shared libraries matching: ['libclang.dylib'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: [])"
+  nu_plugin_port_extension>   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  nu_plugin_port_extension> warning: build failed, waiting for other jobs to finish...
+  error: Cannot build '/nix/store/jp7m2zddc216zcgmb71cywidb9sk2d7g-nu_plugin_port_extension-0.116.0.drv'.
 
-Command: `nixpkgs-review pr 556575`
-Commit: [`1eed4db5b9c2bc8dccea82de443e4a7f2ab6a105`](https://github.com/NixOS/nixpkgs/commit/1eed4db5b9c2bc8dccea82de443e4a7f2ab6a105) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1eed4db5b9c2bc8dccea82de443e4a7f2ab6a105..pull/556575/head))
-Merge: [`1e053c0727c79ce343bfe7b6ed871f1870b43374`](https://github.com/NixOS/nixpkgs/commit/1e053c0727c79ce343bfe7b6ed871f1870b43374)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/41337520983/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.port_extension
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.port_extension
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- nushellPlugins.port_extension
+```
