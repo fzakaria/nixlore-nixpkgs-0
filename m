@@ -1,37 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
-Date: Tue, 03 Nov 2026 19:52:36 +0000
-Message-ID: <582302.c6613950601@nixpkgs.nixlore.dev>
-In-Reply-To: <582302@nixpkgs.nixlore.dev>
-References: <582302@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 19:53:41 +0000
+Message-ID: <582302.rc4459727229@nixpkgs.nixlore.dev>
+In-Reply-To: <582302.rc4452096395@nixpkgs.nixlore.dev>
+References: <582302@nixpkgs.nixlore.dev> <582302.rc4452096395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#issuecomment-6613950601
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4459727229
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+> @@ -40,17 +40,17 @@ let
+> [...]
+> -      hash = "sha256-uh0ucHCs/7OaeV6BxIw6IRnES+UmM33Y/1iWPzqyBSo=";
+> +      hash = "sha256-fhvdgvxl3MPAPeW4qFqNeSWPlGQronmHwtEYi5dj6QM=";
+>      };
+>  
+>      aarch64-darwin = fetchurl {
+>        url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
+> -      hash = "sha256-vnnmQQ2A+nBSGKpOjLJM6EGM8W4TvkA2InpWWbH2qrI=";
+> +      hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
-
-Command: `nixpkgs-review pr 582302`
-Commit: [`7933fc3ca44e942bdabbdf4258d73c8b4360a3f8`](https://github.com/NixOS/nixpkgs/commit/7933fc3ca44e942bdabbdf4258d73c8b4360a3f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7933fc3ca44e942bdabbdf4258d73c8b4360a3f8..pull/582302/head))
-Merge: [`ef46a045fa27f6aa4a990bc7a4e67330c281c3c7`](https://github.com/NixOS/nixpkgs/commit/ef46a045fa27f6aa4a990bc7a4e67330c281c3c7)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41706893551/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obsidian
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obsidian
+`git reset HEAD~ --hard` to remove the commit, then run the script
