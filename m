@@ -1,32 +1,33 @@
-From: "Omer Faruk Oruc" <omerfarukoruc35@gmail.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] deskflow: run the unit tests one at a time
-Date: Tue, 03 Nov 2026 22:51:19 +0000
-Message-ID: <582862.patch.dc4b271732b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] beamPackages.elixir_1_18: 1.18.5 -> 1.18.6
+Date: Tue, 03 Nov 2026 22:51:20 +0000
+Message-ID: <582862.patch.d4396493f4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/dc4b271732b70798497d47749956dce1de3db2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/d4396493f4aa7734494629c422ce588ca8314d05
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ef6637e0d700ccfbfad2bf3cee648a882320833)
+Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.18.6
+(cherry picked from commit aa373ca7308da3d7043a6b8774b3cf1ef677d5ed)
 ---
- pkgs/by-name/de/deskflow/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/interpreters/elixir/1.18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-index a68bcfe8c895..0ec0cce76c0e 100644
---- a/pkgs/by-name/de/deskflow/package.nix
-+++ b/pkgs/by-name/de/deskflow/package.nix
-@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   doCheck = true;
-+  # LoggerTests and ComputerTests share tmp/test/Deskflow.conf: https://github.com/deskflow/deskflow/issues/10352
-+  enableParallelChecking = false;
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+diff --git a/pkgs/development/interpreters/elixir/1.18.nix b/pkgs/development/interpreters/elixir/1.18.nix
+index 12180f1ab732..f90f7d59f039 100644
+--- a/pkgs/development/interpreters/elixir/1.18.nix
++++ b/pkgs/development/interpreters/elixir/1.18.nix
+@@ -1,6 +1,6 @@
+ import ./generic-builder.nix {
+-  version = "1.18.5";
+-  hash = "sha256-C7RXBjZZbdSgz4jdoOCKv8xfM95ChrYjXIIS/ahX+3Y=";
++  version = "1.18.6";
++  hash = "sha256-hpNv59DeRP6Uc7hRv5XQFWa0bTVBPzxaAD12253deh4=";
+   # https://hexdocs.pm/elixir/1.18.0/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
+   minimumOTPVersion = "25";
+ }
