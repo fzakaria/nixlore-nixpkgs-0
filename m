@@ -1,41 +1,32 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] podman-desktop: 1.29.1 -> 1.29.3
-Date: Tue, 03 Nov 2026 01:00:21 +0000
-Message-ID: <582495.patch.1a54e86c3068@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] podman-desktop: ignore pre-releases
+Date: Tue, 03 Nov 2026 01:00:22 +0000
+Message-ID: <582495.patch.602ee813c893@nixpkgs.nixlore.dev>
 In-Reply-To: <582495@nixpkgs.nixlore.dev>
 References: <582495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582495/commits/1a54e86c30683eacea9c77159288b15282c9e10f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582495/commits/602ee813c89395d3f81d526822d0f19fea1741d7
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd73fcc22b72e06424e98104548caacd23891fe7)
+(cherry picked from commit aaa8dc2b4b9324fbf1578461cc544febd47ab07f)
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index d08a5c386507..a2095c72f451 100644
+index a2095c72f451..09df921bd0da 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.29.1";
-+  version = "1.29.3";
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.29.3";
  
    passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "podman-desktop";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yAGwXY1MxjIS4ChK/YUHSjysFFKlsPmdxysTW7y7DlA=";
-+    hash = "sha256-7fyRrO4qd4sxsVtVuACZUgOzDVC5vGYQi39a+gTCPsM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+-    (nix-update-script { })
++    (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
+     (lib.getExe (writeShellApplication {
+       name = "podman-desktop-dependencies-updater";
+       runtimeInputs = [
