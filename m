@@ -1,29 +1,17 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Tue, 03 Nov 2026 22:01:17 +0000
-Message-ID: <565635.c6616496646@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 22:07:13 +0000
+Message-ID: <565635.c6616610423@nixpkgs.nixlore.dev>
 In-Reply-To: <565635@nixpkgs.nixlore.dev>
 References: <565635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#issuecomment-6616496646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#issuecomment-6616610423
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I've pushed another commit that effectively puts that back to how it was before this PR. I considered just moving the effect of that variable directly into `buildGoModule`, and indeed it seems like that should be doable given it's very hard for out-of-tree users to hit this case (as mentioned above), but I had a mildly hard time convincing myself it would work correctly. I don't love this solution, but I'd prefer to keep this PR slightly simpler as an intermediate step rather than add another thing to account for in merging.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565635 --package pkgsStatic.treefmt --package pkgsStatic.hello-go --package pkgsStatic.neo-cowsay`
-Commit: `fee211b582c36f8634e20f68d82565c56e71885b`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- pkgsStatic.hello-go
-- pkgsStatic.neo-cowsay
-- pkgsStatic.treefmt
+I will come back to this later, maybe as part of the PIE efforts (which is where I originally found this failure).
