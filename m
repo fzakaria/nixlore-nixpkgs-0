@@ -1,49 +1,50 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <jgraul@relaix.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netbox: remove obsolete housekeeping systemd-timer
-Date: Tue, 03 Nov 2026 13:46:50 +0000
-Message-ID: <582689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbox: remove obsolete housekeeping systemd-timer
+Date: Tue, 03 Nov 2026 13:46:51 +0000
+Message-ID: <582689.patch.2d3af58380be@nixpkgs.nixlore.dev>
+In-Reply-To: <582689@nixpkgs.nixlore.dev>
+References: <582689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582689/commits/2d3af58380be6d79c414487690d905440d709bd0
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The housekeeping systemd unit got removed in #563496. This PR also removes the systemd timer for it.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The housekeeping systemd unit got removed in #563496. This commit also
+removes the systemd timer for it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582689
-base-commit: 084f878659a86f432881f0267c50863df444e925
+ nixos/modules/services/web-apps/netbox.nix | 19 -------------------
+ 1 file changed, 19 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+index 22ff64c36f5a..90c47fecbc2a 100644
+--- a/nixos/modules/services/web-apps/netbox.nix
++++ b/nixos/modules/services/web-apps/netbox.nix
+@@ -744,25 +744,6 @@ in
+             };
+           };
+ 
+-        systemd.timers.netbox-housekeeping = {
+-          description = "Run NetBox housekeeping job";
+-          documentation = [ "https://netboxlabs.com/docs/netbox/" ];
+-
+-          wantedBy = [ "multi-user.target" ];
+-
+-          after = [
+-            "network-online.target"
+-            "netbox.service"
+-          ];
+-          wants = [ "network-online.target" ];
+-
+-          timerConfig = {
+-            OnCalendar = "daily";
+-            AccuracySec = "1h";
+-            Persistent = true;
+-          };
+-        };
+-
+         users.users.netbox = {
+           home = "${cfg.dataDir}";
+           isSystemUser = true;
