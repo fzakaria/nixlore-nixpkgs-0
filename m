@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: 0.9.1 -> 0.9.3
-Date: Tue, 03 Nov 2026 20:30:34 +0000
-Message-ID: <582489.r5759045456@nixpkgs.nixlore.dev>
-In-Reply-To: <582489@nixpkgs.nixlore.dev>
-References: <582489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynndescent: 0.6.0 -> 0.7.0
+Date: Tue, 03 Nov 2026 20:37:49 +0000
+Message-ID: <582492.merged.1793738269@nixpkgs.nixlore.dev>
+In-Reply-To: <582492@nixpkgs.nixlore.dev>
+References: <582492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582489#pullrequestreview-5759045456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait all the builds are failing?
+Merged into master as cdd00eddb7f4e973e2c78f59e77a78fbe0e46101.
