@@ -1,142 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.2 -> 0.6.3
-Date: Tue, 03 Nov 2026 04:27:54 +0000
-Message-ID: <582190.c6595458171@nixpkgs.nixlore.dev>
-In-Reply-To: <582190@nixpkgs.nixlore.dev>
-References: <582190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kestra: 2.0.0 -> 1.3.0
+Date: Tue, 03 Nov 2026 04:39:04 +0000
+Message-ID: <582222.c6595599237@nixpkgs.nixlore.dev>
+In-Reply-To: <582222@nixpkgs.nixlore.dev>
+References: <582222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582190#issuecomment-6595458171
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582222#issuecomment-6595599237
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 582190`
-Commit: [`d849e90fd98f31c3572fc6b61adc9cf8c16b033e`](https://github.com/NixOS/nixpkgs/commit/d849e90fd98f31c3572fc6b61adc9cf8c16b033e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d849e90fd98f31c3572fc6b61adc9cf8c16b033e..pull/582190/head))
-Merge: [`ccff2ac9e0cf47f7e93e6150ab93fd52a78a2f32`](https://github.com/NixOS/nixpkgs/commit/ccff2ac9e0cf47f7e93e6150ab93fd52a78a2f32)
+Command: `nixpkgs-review pr 582222`
+Commit: [`3bdcabe7d892a5f0e57ad16451f8387d3907c962`](https://github.com/NixOS/nixpkgs/commit/3bdcabe7d892a5f0e57ad16451f8387d3907c962) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bdcabe7d892a5f0e57ad16451f8387d3907c962..pull/582222/head))
+Merge: [`caa787da875a0294c7c017395bdfe8d9df116256`](https://github.com/NixOS/nixpkgs/commit/caa787da875a0294c7c017395bdfe8d9df116256)
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/41547627028/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41579142615/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jh9lrs8yx9akbid4wz0xs12q4vbnn453-python3.13-kestra-1.3.0-dist \
+  /nix/store/4nrk0p1vrykwsg38g35x1sfay4glp3a0-python3.14-kestra-1.3.0 \
+  /nix/store/60688bdpx3p94mljvdch5r0sjgp2l4rv-python3.13-kestra-1.3.0 \
+  /nix/store/ycc5zcr452aq3ipcw2qn40dmwhlw3ira-python3.14-kestra-1.3.0-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jcl6hmvqsb1kvabr9w18fn0mhfcrd27k-python3.14-kestra-1.3.0 \
+  /nix/store/r37xpnp8ppffdn5v5mxfhsff49sslhnx-python3.14-kestra-1.3.0-dist \
+  /nix/store/hxb366h00dhffn4hyyfc96fhwd8548b0-python3.13-kestra-1.3.0 \
+  /nix/store/vwvwq36xd6nmdx77gdg96v9b84fkbjsp-python3.13-kestra-1.3.0-dist
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 48 packages built:
 
-- appimageupdate
-- apptainer-overriden-nixos
-- apptainer
-- appimageupdate-qt
-- kara
-- kdePackages.arianna
-- kdePackages.ark
-- kdePackages.baloo
-- kdePackages.baloo-widgets
-- kdePackages.dolphin
-- kdePackages.dolphin-plugins
-- kdePackages.elisa
-- kdePackages.gwenview
-- kdePackages.itinerary
-- kdePackages.k3b
-- kdePackages.kdenlive
-- kdePackages.kdeplasma-addons
-- kdePackages.kfilemetadata
-- kdePackages.kfind
-- kdePackages.khelpcenter
-- kdePackages.kinfocenter
-- kdePackages.kio-extras
-- kdePackages.kio-extras-kf5
-- kdePackages.kio-fuse
-- kdePackages.koi
-- haruna
-- kdePackages.koko
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-desktop
-- kdePackages.kwin-x11
-- kdePackages.plasma-login-manager
-- kdePackages.plasma-pa
-- kdePackages.plasma-setup
-- kdePackages.plasma-workspace
-- kdePackages.powerdevil
-- kdePackages.xdg-desktop-portal-kde
-- libappimage
-- kdePackages.plasma-mobile
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- singularity
-- singularity-overriden-nixos
-- squashfuse
-- tellico
-- udocker
-- utterly-nord-plasma
-- nordic
-- digikam
+  :white_check_mark: 2 packages built:
+
+- python313Packages.kestra
+- python314Packages.kestra
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 48 packages built:
 
-- appimageupdate
-- apptainer-overriden-nixos
-- apptainer
-- appimageupdate-qt
-- kara
-- kdePackages.arianna
-- kdePackages.ark
-- kdePackages.baloo
-- kdePackages.baloo-widgets
-- kdePackages.dolphin
-- kdePackages.dolphin-plugins
-- kdePackages.elisa
-- kdePackages.gwenview
-- kdePackages.itinerary
-- kdePackages.k3b
-- kdePackages.kdenlive
-- kdePackages.kdeplasma-addons
-- kdePackages.kfilemetadata
-- kdePackages.kfind
-- kdePackages.khelpcenter
-- kdePackages.kinfocenter
-- kdePackages.kio-extras
-- kdePackages.kio-extras-kf5
-- kdePackages.kio-fuse
-- kdePackages.koi
-- kdePackages.koko
-- kdePackages.kwin-x11
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-desktop
-- kdePackages.plasma-login-manager
-- kdePackages.plasma-mobile
-- kdePackages.plasma-pa
-- kdePackages.plasma-setup
-- kdePackages.plasma-workspace
-- kdePackages.powerdevil
-- kdePackages.xdg-desktop-portal-kde
-- libappimage
-- nordic
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- singularity
-- singularity-overriden-nixos
-- squashfuse
-- tellico
-- udocker
-- utterly-nord-plasma
-- haruna
-- digikam
+  :white_check_mark: 2 packages built:
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- squashfuse
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- squashfuse
+- python313Packages.kestra
+- python314Packages.kestra
