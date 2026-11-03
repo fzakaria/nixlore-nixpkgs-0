@@ -1,27 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] various: fix builds and unbreak on darwin
-Date: Tue, 03 Nov 2026 10:32:38 +0000
-Message-ID: <581583.c6601257944@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 10:49:10 +0000
+Message-ID: <581583.c6601671624@nixpkgs.nixlore.dev>
 In-Reply-To: <581583@nixpkgs.nixlore.dev>
 References: <581583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#issuecomment-6601257944
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#issuecomment-6601671624
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am one of the committers who mainly test on `x86_64-linux` before merging, so I am part of that uphill battle you're both fighting. I think you both do stellar work!
+> The fact that we don't keep an easily accessible index that list all `meta.broken` packages is in my view a tooling failure: `meta.broken` should be a warning light, not a grave yard.[1]
 
-> Checking Hydra summaries for broken builds (especially impactful ones) is something I and others do year-round. Marking a package as broken removes it from that tracking so we don't get the signal to investigate it. (And "broken" has been, to date, used sparingly.)
+I definitely agree, and indexing marked broken is very doable. I've done it in my very early poc project. Some interesting links:
 
-Part of each nixos release/zhf cycle technically (but not always in pratice) involves marking the remaining broken packages as broken to save on hydra compute.
-It's lovely that you use hydra failures to find and track broken packages. 
-The fact that we don't keep an easily accessible index that list all `meta.broken` packages is in my view a tooling failure: `meta.broken` should be a warning light, not a grave yard.[^foo][^bar]
+Marked broken across nixpkgs: https://nixkeeper.com/?view=broken
+Darwin packages marked broken across nixpkgs: https://nixkeeper.com/?view=broken&platform=darwin
+Packages that never built in at least one platform they are listed: https://nixkeeper.com/?view=unbuilt
+Darwin packages that never built: https://nixkeeper.com/?view=unbuilt&platform=darwin
 
-[^foo]: simply listing all attributes in `packages.json` that are marked broken on darwin should be easy to do using gh pages :thinking:
+Other interesting lists:
+Upstream gone: https://nixkeeper.com/?view=upstream&refine=upstreamgone
+Upstream archived: https://nixkeeper.com/?view=upstream&refine=upstreamarchived
+Upstream renamed: https://nixkeeper.com/?view=upstream&refine=upstreamrenamed
+Upstream moved (owner changed): https://nixkeeper.com/?view=upstream&refine=upstreammoved
 
-[^bar]: perhaps the upcoming https://maintainermode.org by Jonas could include such an index? :thinking: 
+https://maintainermode.org/ by Jonas has many of the same ideas I've come with, plus the review panels and a proper server. I loved it, though I miss some features like the estimated date the update bot will retry a package.
 
-@iedame's work in finding and marking long-broken darwin packages has IMO been very sound. In his earlier PRs i densely confirmed his findings against hydra (where the sandbox is disabled), later on I tended towards spot checking. Some packages never built on darwin on hydra, others seem to have broken after some bump or dependency change, but then left in a broken state for a long while.
+My poc was initially just a personal tracker running via gh pages (it still does, but the community pages are static pages hosted in cloudflare pages) mainly used by myself and the gaming team.
