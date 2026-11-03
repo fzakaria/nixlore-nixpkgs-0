@@ -1,32 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss: 3.125 -> 3.125.1
-Date: Tue, 03 Nov 2026 11:48:02 +0000
-Message-ID: <582652.patch.22d49f159141@nixpkgs.nixlore.dev>
-In-Reply-To: <582652@nixpkgs.nixlore.dev>
-References: <582652@nixpkgs.nixlore.dev>
+Subject: We need to talk about haskellPackages...
+Date: Tue, 03 Nov 2026 11:48:06 +0000
+Message-ID: <582653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582652/commits/22d49f159141c4deeab635a100a867f8775e0892
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582653
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/nss/blob/master/doc/src/releases/nss_3_125_1.md
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I recently finished my new nix profiler: https://github.com/numtide/iets/pull/322 that now reports thunks rather functions and made again the following the discovery in our nixpkgs code base (stock Plasma minus Plasma with `pandoc`/`ShellCheck` stubbed out, idle machine, `perf stat -e instructions:u`):
 
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index 4b5b795664fe..6b43277e127d 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "3.125";
--  hash = "sha256-pIRoFJYsQZzI+hJcNzTX+WT91tfXDygWE0RrirfyBPc=";
-+  version = "3.125.1";
-+  hash = "sha256-wDS74N0i3+easINZb2uq7FbcgrxXhUee5BLJlTTgEk8=";
-   filename = "esr.nix";
-   versionRegex = "NSS_(3)_(125)(?:_(\\d+))?_RTM";
- }
+https://github.com/user-attachments/assets/948d42cc-fb6d-4362-a336-5ecee9d97d6f
+
+A stock Plasma 6 desktop pulls `haskellPackages` into its evaluation through five derivations.  With Nix 2.36 that costs **9.5% of the evaluation's instructions**.
+
+About 70% of that is `import hackage-packages.nix`, which is a 17 MB file with 19k packages, of which the system uses 325 (1.7%).
+
+From the haskell ecosystem we mainly need these derivations:
+
+| derivation | Haskell input |
+|---|---|
+| ~`rdma-core`~ | `pandoc` (man pages) |
+| ~`tpm2-tools`~ | `pandoc` (man pages) |
+| ~`nixos-firewall-tool`~ | `ShellCheck` |
+| `pre-switch-checks` | `ShellCheck` |
+| `unit-script-wpa_supplicant-start` | `ShellCheck` |
+
+while 98% of all the other packages are unused in a normal NixOS system.
+
+If we don't want to waste so much CPU on evaluating packages we never need there are two options (or both):
+
+1. Split the set and import expressions
+2. Keep core tools (it's just 2-3 really) of from the whole set
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/582653
