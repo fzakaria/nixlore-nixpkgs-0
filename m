@@ -1,36 +1,46 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtModule: enable strictDeps
-Date: Tue, 03 Nov 2026 19:27:15 +0000
-Message-ID: <582716.c6613427092@nixpkgs.nixlore.dev>
-In-Reply-To: <582716@nixpkgs.nixlore.dev>
-References: <582716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: 5.1.6 -> 5.2.2
+Date: Tue, 03 Nov 2026 19:28:38 +0000
+Message-ID: <582726.c6613456064@nixpkgs.nixlore.dev>
+In-Reply-To: <582726@nixpkgs.nixlore.dev>
+References: <582726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582716#issuecomment-6613427092
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582726#issuecomment-6613456064
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Few random log diffs but no non-noise output differences
+## :white_check_mark: `nixpkgs-review` result
 
-# qtwebengine
-This is weird because there are no differences in the output (after normalizing paths and IDs)
-https://github.com/qt/qtwebengine/blob/8ddbb87f24d0650dc3920e15329d4aa0e22df780/src/webenginequick/ui/CMakeLists.txt#L38
-```
-libQt6WebEngineQuickDelegatesQml.so@ ⇒ libQt6WebEngineQuickDelegatesQml.so.6
-libQt6WebEngineQuickDelegatesQml.so.6@ ⇒ libQt6WebEngineQuickDelegatesQml.so.6.140.0
-libQt6WebEngineQuickDelegatesQml.so.6.140.0*
-```
-https://github.com/user-attachments/assets/560066e1-4159-454b-9cfe-8949c5e7417a
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-# qttranslations
-https://github.com/user-attachments/assets/2ef01580-a3e8-4af8-8d00-3e332e6df7d1
+Command: `nixpkgs-review pr 582726`
+Commit: [`92798f9b872decc52bfa5478d740988b4d120ade`](https://github.com/NixOS/nixpkgs/commit/92798f9b872decc52bfa5478d740988b4d120ade) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92798f9b872decc52bfa5478d740988b4d120ade..pull/582726/head))
+Merge: [`d80680547966f69e2b81a366fd55c266e3d6190d`](https://github.com/NixOS/nixpkgs/commit/d80680547966f69e2b81a366fd55c266e3d6190d)
 
-https://github.com/user-attachments/assets/0b013a16-99d4-4c8d-bb38-ba23ce7260cd
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/41702545118/attempts/1
 
-It's because `qtToolsHook` runs with `hostOffset` but `qttools` is in `nativeBuildInputs` of `qttranslations` https://github.com/NixOS/nixpkgs/blob/4a002bbb33286e165f7af5b4595879d184deed28/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh#L39-L52
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-# qtdoc
-https://github.com/user-attachments/assets/00635c79-7504-4c94-90c3-b6ac255c95b1
-duplicate OPTIONAL_TOOLS_PATH removed
+- blockbench
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- blockbench
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- blockbench
