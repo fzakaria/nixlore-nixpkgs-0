@@ -1,15 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyroscope: 2.4.1 -> 2.4.2
-Date: Tue, 03 Nov 2026 20:42:16 +0000
-Message-ID: <582784.merged.1793738536@nixpkgs.nixlore.dev>
-In-Reply-To: <582784@nixpkgs.nixlore.dev>
-References: <582784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scx: remove module
+Date: Tue, 03 Nov 2026 20:45:30 +0000
+Message-ID: <582812.r5759221884@nixpkgs.nixlore.dev>
+In-Reply-To: <582812@nixpkgs.nixlore.dev>
+References: <582812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582784
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582812#pullrequestreview-5759221884
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d385ae6ef66394e33bf486f4777917cebf252079.
+Approved.
+
+Diff LGTM, I also built the test locally.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
