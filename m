@@ -1,76 +1,101 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piv-agent: 0.24.0 -> 2.0.0
-Date: Sat, 31 Oct 2026 00:32:18 +0000
-Message-ID: <534856.c6536547682@nixpkgs.nixlore.dev>
-In-Reply-To: <534856@nixpkgs.nixlore.dev>
-References: <534856@nixpkgs.nixlore.dev>
+Subject: Re: ponyc: pony-lsp crashes with SIGILL
+Date: Tue, 03 Nov 2026 20:55:32 +0000
+Message-ID: <534591.c6615211109@nixpkgs.nixlore.dev>
+In-Reply-To: <534591@nixpkgs.nixlore.dev>
+References: <534591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534856#issuecomment-6536547682
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534591#issuecomment-6615211109
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Just checked again, this still happens on nixpkgs ea9e3ef341e11c193537f674f821a99f9f436729
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
-
-Command: `nixpkgs-review pr 534856 --eval local`
-Commit: [`45c9747b1475e1b5a8c8ba618e3286081d238486`](https://github.com/NixOS/nixpkgs/commit/45c9747b1475e1b5a8c8ba618e3286081d238486) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45c9747b1475e1b5a8c8ba618e3286081d238486..pull/534856/head))
-Merge: [`674d4c83f8173a87734d2fd1909cb4f829683e04`](https://github.com/NixOS/nixpkgs/commit/674d4c83f8173a87734d2fd1909cb4f829683e04)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41146776954/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/b0kg2r7avx4x3yl2krkr2s9r2kgp6s21-piv-agent-2.0.0
+`coredumpctl info` output:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/dkjjblcqclbq3dhnz1f494zw5v2jamf9-piv-agent-2.0.0
+           PID: 102697 (pony-lsp)
+           TID: 103021 (pony-lsp)
+           UID: 1000 (vavakado)
+           GID: 100 (users)
+        Signal: 4 (ILL) si_code: ILL_ILLOPN
+     Timestamp: Tue 2026-11-03 22:51:23 IST (45s ago)
+  Command Line: pony-lsp
+    Executable: /nix/store/fww1cj0lf70kkwcjxjpqg2269z34w4sc-ponyc-0.68.0/lib/pony/0.68.0/bin/pony-lsp
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/kitty-70322-0.scope
+          Unit: user@1000.service
+     User Unit: kitty-70322-0.scope
+         Slice: user-1000.slice
+     Owner UID: 1000 (vavakado)
+       Boot ID: dac5f4bea01b44d8968276f472bd532e
+    Machine ID: 9ff4bfb235544846a597613636b53700
+      Hostname: niobe
+       Storage: /var/lib/systemd/coredump/core.pony-lsp.1000.dac5f4bea01b44d8968276f472bd532e.102697.1793739083000000.zst (present)
+  Size on Disk: 633.4K
+       Message: Process 102697 (pony-lsp) of user 1000 dumped core.
+                
+                Module libgcc_s.so.1 without build-id.
+                Module libatomic.so.1 without build-id.
+                Module libz.so.1 without build-id.
+                Stack trace of thread 103021:
+                #0  0x00005ee80f1abc08 n/a (pony-lsp + 0x2713c08)
+                #1  0x00005ee80f118431 Main_Dispatch (pony-lsp + 0x2680431)
+                #2  0x00005ee815d7db2b ponyint_actor_run (pony-lsp + 0x92e5b2b)
+                #3  0x00005ee815d8a9ab run_thread (pony-lsp + 0x92f29ab)
+                #4  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #5  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 103018:
+                #0  0x00005ee815d8b6e9 ponyint_mpmcq_pop (pony-lsp + 0x92f36e9)
+                #1  0x00005ee815d8a965 run_thread (pony-lsp + 0x92f2965)
+                #2  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #3  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 103019:
+                #0  0x00005ee815d88d72 ponyint_cpu_tick (pony-lsp + 0x92f0d72)
+                #1  0x00005ee815d8aacd run_thread (pony-lsp + 0x92f2acd)
+                #2  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #3  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 103022:
+                #0  0x00005ee815d7d2e0 ponyint_actor_getnoblock (pony-lsp + 0x92e52e0)
+                #1  0x00005ee815d8aba7 run_thread (pony-lsp + 0x92f2ba7)
+                #2  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #3  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 103020:
+                #0  0x00005ee815d88dff ponyint_cpu_core_pause (pony-lsp + 0x92f0dff)
+                #1  0x00005ee815d8ab3e run_thread (pony-lsp + 0x92f2b3e)
+                #2  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #3  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 102697:
+                #0  0x00007332efdb4472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                #1  0x00007332efd4f88d __sigtimedwait (libc.so.6 + 0x4388d)
+                #2  0x00007332efd4ee30 sigwait (libc.so.6 + 0x42e30)
+                #3  0x00005ee815d886e8 ponyint_thread_suspend (pony-lsp + 0x92f06e8)
+                #4  0x00005ee815d8a3ca ponyint_sched_start (pony-lsp + 0x92f23ca)
+                #5  0x00005ee815d8beae pony_start (pony-lsp + 0x92f3eae)
+                #6  0x00005ee80f22c8e2 main (pony-lsp + 0x27948e2)
+                #7  0x00007332efd37391 __libc_start_call_main (libc.so.6 + 0x2b391)
+                #8  0x00007332efd374a8 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b4a8)
+                #9  0x00005ee80f115b65 _start (pony-lsp + 0x267db65)
+                
+                Stack trace of thread 103017:
+                #0  0x00007332efdb4472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                #1  0x00007332efe37fbb epoll_wait (libc.so.6 + 0x12bfbb)
+                #2  0x00005ee815d7e4c9 ponyint_asio_backend_dispatch (pony-lsp + 0x92e64c9)
+                #3  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #4  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 103023:
+                #0  0x00005ee815d88d72 ponyint_cpu_tick (pony-lsp + 0x92f0d72)
+                #1  0x00005ee815d8aacd run_thread (pony-lsp + 0x92f2acd)
+                #2  0x00007332efdab751 start_thread (libc.so.6 + 0x9f751)
+                #3  0x00007332efe37a4c __clone3 (libc.so.6 + 0x12ba4c)
+                ELF object binary architecture: AMD x86-64
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2ssnfpr0wspdzqrzqq3lp3kyysqcxaah-piv-agent-2.0.0
-```
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- piv-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- piv-agent
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- piv-agent
+CCing: @redvers @numinit @kamilchm
