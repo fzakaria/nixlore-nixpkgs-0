@@ -1,45 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] teamtype: 0.9.2 -> 0.9.3
-Date: Tue, 03 Nov 2026 22:50:43 +0000
-Message-ID: <582862.patch.105bccc30a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] [Backport release-26.05] ziglint: 0.7.0 -> 0.7.1 (#580710)
+Date: Tue, 03 Nov 2026 22:50:44 +0000
+Message-ID: <582862.patch.3bbccd7b759e@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/105bccc30a9ded7e23c1500774cdb18f9c049f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/3bbccd7b759e76b820e19e274221613259ffccab
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/teamtype/teamtype/releases/tag/v0.9.3
-Diff: https://github.com/teamtype/teamtype/compare/v0.9.2...v0.9.3
-(cherry picked from commit 9d8f476f9042d0beecfe0392a01879a8d8afb3d4)
----
- pkgs/by-name/te/teamtype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-index 00ed60400419..b9d9c7d0891f 100644
---- a/pkgs/by-name/te/teamtype/package.nix
-+++ b/pkgs/by-name/te/teamtype/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "teamtype";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "teamtype";
-     repo = "teamtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FsT1ako/3EIPynWuBqCSiwaZtMnsd7ypJnrh+4EDRwM=";
-+    hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
-   };
- 
--  cargoHash = "sha256-gphTpVKbmfYJSUasOCtNgyMKI9JU/if8KcH7Lu3Svjs=";
-+  cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+[nixlore: commit 3bbccd7b759e76b820e19e274221613259ffccab is a merge and has no patch of its own.]
