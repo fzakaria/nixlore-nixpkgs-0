@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krema: init at 0.13.0
-Date: Mon, 02 Nov 2026 19:05:45 +0000
-Message-ID: <570731.r5741836674@nixpkgs.nixlore.dev>
-In-Reply-To: <570731@nixpkgs.nixlore.dev>
-References: <570731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.08.31 -> 2026.10.01
+Date: Tue, 03 Nov 2026 00:50:54 +0000
+Message-ID: <570798.r5745534885@nixpkgs.nixlore.dev>
+In-Reply-To: <570798@nixpkgs.nixlore.dev>
+References: <570798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570731#pullrequestreview-5741836674
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570798#pullrequestreview-5745534885
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please squash the package-related commits into a single init one.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
