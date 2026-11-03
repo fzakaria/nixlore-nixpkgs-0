@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.16.1 -> 1.16.2
-Date: Tue, 03 Nov 2026 20:57:50 +0000
-Message-ID: <582826.patch.1d99bb7a8e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <582826@nixpkgs.nixlore.dev>
-References: <582826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.42 -> 8.12.44
+Date: Tue, 03 Nov 2026 21:05:09 +0000
+Message-ID: <582824.c6615404307@nixpkgs.nixlore.dev>
+In-Reply-To: <582824@nixpkgs.nixlore.dev>
+References: <582824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582826/commits/1d99bb7a8e4ecc1156e448ddc4205c7310f9ad21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582824#issuecomment-6615404307
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/packer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+~~@khaneliman don't merge yet (or at least you try on Wayland). I need to test with a known clean setup in a few hours. At first glance, clipboard copy is broken and I'm not sure if the portable I have with me is problematic or the new release.~~
 
-diff --git a/pkgs/by-name/pa/packer/package.nix b/pkgs/by-name/pa/packer/package.nix
-index 5425a184d402..966fe666d893 100644
---- a/pkgs/by-name/pa/packer/package.nix
-+++ b/pkgs/by-name/pa/packer/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "packer";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "packer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2XtuVP4CDJjpylLsSClukDdSaosn45hw46SceqoNESg=";
-+    hash = "sha256-QHpOkhPnR9K3Nd5J2tcrwDRpl1udiaHgvHSFard+uK0=";
-   };
- 
--  vendorHash = "sha256-S42vmdO5rHz+DNxp6cXE/vJ4FMNx5lnCV2tnn4agkrk=";
-+  vendorHash = "sha256-s0KvpPgkActwu7UFhfzZ5a8Qv8b+sNVScLLCwCxzrE8=";
- 
-   subPackages = [ "." ];
- 
+Nevermind. Problem was between the keyboard and chair.
