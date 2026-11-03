@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cacert: Split blocklist option into `caCertificateBlocklistFailOnNonMatching` and `caCertificateBlocklistIgnoreNonMatching`
-Date: Tue, 03 Nov 2026 13:34:40 +0000
-Message-ID: <581985.r5753071671@nixpkgs.nixlore.dev>
-In-Reply-To: <581985@nixpkgs.nixlore.dev>
-References: <581985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pamqp: 4.0.1 -> 5.0.0
+Date: Tue, 03 Nov 2026 14:37:24 +0000
+Message-ID: <582002.merged.1793716644@nixpkgs.nixlore.dev>
+In-Reply-To: <582002@nixpkgs.nixlore.dev>
+References: <582002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581985#pullrequestreview-5753071671
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582002
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, in general I think that's a fair approach moving forward.
-
-That being said, one question for my own understanding: the eMudhra mitigation was applied via the module system before the cacert update landed such that people didn't have to await the staging cycle (16ac0cd8f4ebfa760f843348bb8c6d5037ea0333, revert in f903b88037954e42a165c27b686201c2f242ae28).
-
-Now, reflecting on the discussion I do see your point of stuck security updates being bad and especially on stable moving forward should(tm) instead always be possible.
-
-I'm asking this question because that might be a reason to give a stronger recommendation for end-users to prefer the failing option and make the non-failing one a "you have to know what you're doing" thing (honestly, I'm not sure if beginner-me would have been able to reasonably verify such a change).
+Merged into master as b42a80b7d9b2cfb5df95b8f187bbc8baf1ac281e.
