@@ -1,12 +1,12 @@
 From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
-Date: Tue, 03 Nov 2026 16:34:04 +0000
-Message-ID: <582302.rc4457590160@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 16:40:55 +0000
+Message-ID: <582302.rc4457671889@nixpkgs.nixlore.dev>
 In-Reply-To: <582302.rc4452096395@nixpkgs.nixlore.dev>
 References: <582302@nixpkgs.nixlore.dev> <582302.rc4452096395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4457590160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#discussion_r4457671889
 X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -      hash = "sha256-vnnmQQ2A+nBSGKpOjLJM6EGM8W4TvkA2InpWWbH2qrI=";
 > +      hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
 
-your aarch64-darwin hash is the same as x86_64-linux. i don't think that we found a collision in sha-256, so please correctly rewrite the commit
+from updating myself, i'd assume that they changed the released file :/
+wouldn't be the first time this happened, see #318699
