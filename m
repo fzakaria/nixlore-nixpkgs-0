@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gernomaly" <Gernomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flipr-api: drop
-Date: Tue, 03 Nov 2026 15:57:13 +0000
-Message-ID: <581897.r5755358428@nixpkgs.nixlore.dev>
-In-Reply-To: <581897@nixpkgs.nixlore.dev>
-References: <581897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 2.7.2 -> 3.3.13
+Date: Tue, 03 Nov 2026 16:01:22 +0000
+Message-ID: <581890.c6608799545@nixpkgs.nixlore.dev>
+In-Reply-To: <581890@nixpkgs.nixlore.dev>
+References: <581890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581897#pullrequestreview-5755358428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581890#issuecomment-6608799545
+X-GitHub-Login: Gernomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+not enough committers sadly :woman_shrugging: 
 
-LGTM as it does not work anyhow and will be gone in 2026.11
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+and the ones we have are working hard
