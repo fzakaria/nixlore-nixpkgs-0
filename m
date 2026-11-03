@@ -1,44 +1,24 @@
-From: "Chris Hofstaedtler" <chris.hofstaedtler@deduktiva.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 5.4.6 -> 5.4.9
-Date: Tue, 03 Nov 2026 14:45:09 +0000
-Message-ID: <582706.patch.7a8f207adefb@nixpkgs.nixlore.dev>
-In-Reply-To: <582706@nixpkgs.nixlore.dev>
-References: <582706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moonshine: Use upstream service definition
+Date: Tue, 03 Nov 2026 14:45:19 +0000
+Message-ID: <582705.rc4456223982@nixpkgs.nixlore.dev>
+In-Reply-To: <582705.patch.707f1788c5d9@nixpkgs.nixlore.dev>
+References: <582705@nixpkgs.nixlore.dev> <582705.patch.707f1788c5d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582706/commits/7a8f207adefbebd4034b85f860f701b46a17dd18
-X-GitHub-Login: zeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705#discussion_r4456223982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://doc.powerdns.com/recursor/changelog/5.4.html#change-5.4.9
----
- pkgs/by-name/pd/pdns-recursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+> @@ -9,12 +9,6 @@ let
+>    cfg = config.services.moonshine;
+>    tomlFormat = pkgs.formats.toml { };
+>    configFile = tomlFormat.generate "moonshine-config.toml" cfg.settings;
+> -
+> -  runScript = pkgs.writeShellScriptBin "moonshine-server" ''
+> -    export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${lib.getExe' pkgs.coreutils "id"} -u)}"
 
-diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
-index b7225a31d243..2f715593fec2 100644
---- a/pkgs/by-name/pd/pdns-recursor/package.nix
-+++ b/pkgs/by-name/pd/pdns-recursor/package.nix
-@@ -20,17 +20,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns-recursor";
--  version = "5.4.6";
-+  version = "5.4.9";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-DUyf6+b5TaCu1+Bex7ZUkE+9YindU79ge2P6cHuSNoo=";
-+    hash = "sha256-Zv6r2G4y1fs45QZk55lC9kut63Iy197FvD2iaLTjgf8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     sourceRoot = "pdns-recursor-${finalAttrs.version}/rec-rust-lib/rust";
--    hash = "sha256-uHcUCVtlVFAgi/rPD1lYlN81p7gcIXvHutKXYMVddv4=";
-+    hash = "sha256-Q7R+2mehLNwbfL4cNnakH7rkb5iYOc12CU0OAZpK1jc=";
-   };
- 
-   cargoRoot = "rec-rust-lib/rust";
+Do we also need to add coreutils to the wrapper? probably not
