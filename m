@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "42LoCo42" <42LoCo42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-the-package-names: 2.0.2601 -> 2.0.2613
-Date: Tue, 03 Nov 2026 18:30:55 +0000
-Message-ID: <582781.patch.2449a20ff623@nixpkgs.nixlore.dev>
-In-Reply-To: <582781@nixpkgs.nixlore.dev>
-References: <582781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloodhound-ce: 8.3.1 -> 9.9.0
+Date: Tue, 03 Nov 2026 18:32:20 +0000
+Message-ID: <582772.c6612270824@nixpkgs.nixlore.dev>
+In-Reply-To: <582772@nixpkgs.nixlore.dev>
+References: <582772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582781/commits/2449a20ff623b16ae42894005cef2b1868b3cb02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582772#issuecomment-6612270824
+X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
-index e8246d3e89fa..16b31ac6cd65 100644
---- a/pkgs/by-name/al/all-the-package-names/package.nix
-+++ b/pkgs/by-name/al/all-the-package-names/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "all-the-package-names";
--  version = "2.0.2601";
-+  version = "2.0.2613";
- 
-   src = fetchFromGitHub {
-     owner = "nice-registry";
-     repo = "all-the-package-names";
-     tag = "v${version}";
--    hash = "sha256-brw+U512bYLxAxLB5z2HjL+6MML3rMwtAZWvR0r8jVI=";
-+    hash = "sha256-5+TGmDIlI+YjbCUlq4MDWyKceEZRPaftg6kmd7lkG40=";
-   };
- 
--  npmDepsHash = "sha256-1ofrjx9QbZMbZDu+zVQuyyGtBFjKWdXVzCNwJtIDNaM=";
-+  npmDepsHash = "sha256-RqmovxaQ3hB5K8YdXpUnAMAvJzCXNdnRYYvvuXVnJEU=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 582772`
+Commit: [`46782d849dbbf0a2a5292975e34cec39477f9bd5`](https://github.com/NixOS/nixpkgs/commit/46782d849dbbf0a2a5292975e34cec39477f9bd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46782d849dbbf0a2a5292975e34cec39477f9bd5..pull/582772/head))
+Merge: [`e90bc50c98a6f65536ee3e03d724f529cb1c402e`](https://github.com/NixOS/nixpkgs/commit/e90bc50c98a6f65536ee3e03d724f529cb1c402e)
+
+Logs: https://github.com/42LoCo42/nixpkgs-review-gha/actions/runs/41693286443/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloodhound-ce
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloodhound-ce
