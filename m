@@ -1,48 +1,15 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] headscale: 0.29.6 -> 0.29.7
-Date: Tue, 03 Nov 2026 22:50:59 +0000
-Message-ID: <582862.patch.6c7381cdb549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_064/100]_[backport_release-26.05]_python3Packages.fpdf2:?= =?utf-8?q?_disable_test_failing_=E2=80=A6?=
+Date: Tue, 03 Nov 2026 22:51:00 +0000
+Message-ID: <582862.patch.bd0fe1748f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/6c7381cdb5495d9f9b26eb0d33d2e86abfac0203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/bd0fe1748f2c68b487af4dd0af098ca606d19d40
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad982c15616f0c3f515a75b852a3b9b46198dc29)
----
- pkgs/by-name/he/headscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
-index 8497df24c3ae..7e901eb535a9 100644
---- a/pkgs/by-name/he/headscale/package.nix
-+++ b/pkgs/by-name/he/headscale/package.nix
-@@ -11,13 +11,13 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "headscale";
--  version = "0.29.6";
-+  version = "0.29.7";
- 
-   src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KWsoNZTbsv1MqmBKrClmk/QcU8Xll5a+AZvTApipX20=";
-+    hash = "sha256-PmbCdLDqBfz8iqnGRU3XWQU7gvrQ/jeAdYc3mvvjWGk=";
-   };
- 
-   postPatch = ''
-@@ -26,7 +26,7 @@ buildGo127Module (finalAttrs: {
-       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
-   '';
- 
--  vendorHash = "sha256-aDP2N3EUPeXZWAvlFHWxsGUZTtVGFtcT+Lul1PnGwT4=";
-+  vendorHash = "sha256-ADl65VpgS3uKYX0dYkRPPKcOelD9sJdwlq+CA0eA7Nk=";
- 
-   subPackages = [ "cmd/headscale" ];
- 
+[nixlore: commit bd0fe1748f2c68b487af4dd0af098ca606d19d40 is a merge and has no patch of its own.]
