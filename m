@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tools: use the shipped man pages instead of pandoc
-Date: Tue, 03 Nov 2026 12:39:42 +0000
-Message-ID: <582668.c6604010519@nixpkgs.nixlore.dev>
-In-Reply-To: <582668@nixpkgs.nixlore.dev>
-References: <582668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-15 -> dwproton-11.0-16
+Date: Tue, 03 Nov 2026 12:40:26 +0000
+Message-ID: <582659.merged.1793709626@nixpkgs.nixlore.dev>
+In-Reply-To: <582659@nixpkgs.nixlore.dev>
+References: <582659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582668#issuecomment-6604010519
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing pandoc also reduces the critical chain quiet a bit when it comes to security updates... GHC + libs take quiet a bit to compile.
+Merged into master as d2eb5dbd702cc5239d062227e2334918d587f219.
