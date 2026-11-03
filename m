@@ -1,31 +1,51 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waypaper-engine: clean up
-Date: Tue, 03 Nov 2026 10:36:58 +0000
-Message-ID: <582632.patch.fd75ff1a3dda@nixpkgs.nixlore.dev>
-In-Reply-To: <582632@nixpkgs.nixlore.dev>
-References: <582632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] electron{,-bin,-chromedriver}: 43 -> 45
+Date: Tue, 03 Nov 2026 10:38:09 +0000
+Message-ID: <582633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582632/commits/fd75ff1a3dda7bfdcdf96701d31ae6fd6789884e
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582633
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waypaper-engine/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bumps the default electron version to electron_45. electron_43 will be EOL on 2027-01-05.
 
-diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
-index db69a389ea7b..846808833c0a 100644
---- a/pkgs/by-name/wa/waypaper-engine/package.nix
-+++ b/pkgs/by-name/wa/waypaper-engine/package.nix
-@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   postInstall = ''
--    makeWrapper ${electron}/bin/electron $out/bin/waypaper-engine \
-+    makeWrapper ${lib.getExe electron} $out/bin/waypaper-engine \
-       --add-flags $out/libexec/waypaper-engine/apps/desktop/dist-electron/main.js
- 
-     makeWrapper ${finalAttrs.passthru.backend}/bin/daemon $out/bin/waypaper-daemon \
+Previously: #545971
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582633
+base-commit: 196b9268d4c3c357659a9450cfbf5a10a705e174
