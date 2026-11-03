@@ -1,33 +1,24 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/36] haskellPackages.vector: mark broken on the immediate dependency
-Date: Tue, 03 Nov 2026 23:21:30 +0000
-Message-ID: <582880.patch.08869ff787f3@nixpkgs.nixlore.dev>
-In-Reply-To: <582880@nixpkgs.nixlore.dev>
-References: <582880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 156.0.8078.79 -> 157.0.8103.38
+Date: Tue, 03 Nov 2026 23:24:55 +0000
+Message-ID: <582881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582880/commits/08869ff787f34e2be184f57c1ce60c0b60425b16
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582865.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9913a07dc77a..f32cfbdb77ce 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -292,8 +292,8 @@ with haskellLib;
-       "vector-tests-O0"
-       "vector-tests-O2"
-     ];
--    # inspection-testing doesn't work on all archs & ABIs
--    doCheck = super.vector.doCheck && !self.inspection-testing.meta.broken;
-+    # tasty-inspection-testing doesn't work on all archs & ABIs
-+    doCheck = super.vector.doCheck && !self.tasty-inspection-testing.meta.broken;
-   }) super.vector;
- 
-   # https://github.com/lspitzner/data-tree-print/issues/4
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582881
+base-commit: 4709b0521ce4ac414d7ae0fd256e3b1968f322f0
