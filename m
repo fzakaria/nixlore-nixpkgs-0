@@ -1,19 +1,17 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nakama: 3.41.0 -> 3.42.0
-Date: Tue, 03 Nov 2026 17:17:16 +0000
-Message-ID: <582713.r5756573576@nixpkgs.nixlore.dev>
-In-Reply-To: <582713@nixpkgs.nixlore.dev>
-References: <582713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-10-27 -> 0-unstable-2026-11-03
+Date: Tue, 03 Nov 2026 17:19:52 +0000
+Message-ID: <582719.c6610730015@nixpkgs.nixlore.dev>
+In-Reply-To: <582719@nixpkgs.nixlore.dev>
+References: <582719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582713#pullrequestreview-5756573576
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582719#issuecomment-6610730015
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: qxrein <qxrein@users.noreply.github.com>
+https://discourse.nixos.org/t/recent-security-vulnrabilities-in-hydra/80913/1
