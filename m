@@ -1,15 +1,29 @@
-From: "kulczwoj" <kulczwoj@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixinsight: 1.9.5-20260927 -> 1.9.6-20261029
-Date: Tue, 03 Nov 2026 08:01:41 +0000
-Message-ID: <580936.c6598455017@nixpkgs.nixlore.dev>
-In-Reply-To: <580936@nixpkgs.nixlore.dev>
-References: <580936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Document possible choices for `nix.package`
+Date: Tue, 03 Nov 2026 11:35:04 +0000
+Message-ID: <580911.rc4454118046@nixpkgs.nixlore.dev>
+In-Reply-To: <580911.patch.ff16d9db8e7a@nixpkgs.nixlore.dev>
+References: <580911@nixpkgs.nixlore.dev> <580911.patch.ff16d9db8e7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580936#issuecomment-6598455017
-X-GitHub-Login: kulczwoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580911#discussion_r4454118046
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa would you be so kind to merge this, please?
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -168,8 +168,15 @@ in
+>          default = pkgs.nix;
+>          defaultText = lib.literalExpression "pkgs.nix";
+>          description = ''
+> -          This option specifies the Nix package instance to use throughout the system.
+> +          This option specifies the Nix package to use throughout the system.
+> +          It can be used to set a specific version or alternative implementation.
+>          '';
+> +        example = [
+
+I guess our documentation interface only allows for a single value example.
+We should think about adding "examples" to show multiple options
+
+created an issue for this (https://github.com/NixOS/nixpkgs/issues/582647). I think its okay, lets see if people understand it.
