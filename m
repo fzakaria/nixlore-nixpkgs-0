@@ -1,73 +1,59 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.81.1
-Date: Mon, 02 Nov 2026 19:59:11 +0000
-Message-ID: <581270.c6587084340@nixpkgs.nixlore.dev>
-In-Reply-To: <581270@nixpkgs.nixlore.dev>
-References: <581270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blobfuse: 2.5.5 -> 2.5.6
+Date: Tue, 03 Nov 2026 05:31:00 +0000
+Message-ID: <581267.c6596257657@nixpkgs.nixlore.dev>
+In-Reply-To: <581267@nixpkgs.nixlore.dev>
+References: <581267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581270#issuecomment-6587084340
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581267#issuecomment-6596257657
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 581270`
-Commit: [`8684f1e808c469fb6545c7c308feeb4c8df80f9f`](https://github.com/NixOS/nixpkgs/commit/8684f1e808c469fb6545c7c308feeb4c8df80f9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8684f1e808c469fb6545c7c308feeb4c8df80f9f..pull/581270/head))
-Merge: [`8d62fdd1b8c3e7024af754eac8d4a0a58d4ff9a8`](https://github.com/NixOS/nixpkgs/commit/8d62fdd1b8c3e7024af754eac8d4a0a58d4ff9a8)
+Command: `nixpkgs-review pr 581267`
+Commit: [`5917524a3364b34027a08eec956efda311de7a1c`](https://github.com/NixOS/nixpkgs/commit/5917524a3364b34027a08eec956efda311de7a1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5917524a3364b34027a08eec956efda311de7a1c..pull/581267/head))
+Merge: [`7e9f794922da7afe13e3a98ad7df4bbc21858b73`](https://github.com/NixOS/nixpkgs/commit/7e9f794922da7afe13e3a98ad7df4bbc21858b73)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41513154110/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41584056712/attempts/1
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ilhdbk60hpgyshwm58n1mrri2krgmdnq-lasuite-meet-1.36.3-dist \
-  /nix/store/fjcx2rz7j7lhpzq9az5rhsxi9isj9rcd-lasuite-docs-5.7.0 \
-  /nix/store/hjs59q3as5bmij26srkmhirsr36w72r6-lasuite-meet-1.36.3 \
-  /nix/store/1sj97lk0v0byd009ha3jh0qbzdfxrd1c-lasuite-drive-0.19.0-dist \
-  /nix/store/ib7g8l4jps0jq358xpjph9y991wzzk2n-lasuite-docs-5.7.0-dist \
-  /nix/store/kxkcdlf62fjqk1kizfhliaa6sw0grjdb-lasuite-drive-0.19.0
+  /nix/store/cx29wji6c82b58q9c138v3fs9jrfi544-blobfuse-2.5.6
 ```
 - `aarch64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ngnyl31bq4lp5j9l1m7m1yidcnxg56xz-lasuite-meet-1.36.3-dist \
-  /nix/store/ngn38g75majq6d74mx6dq5xq85ih213n-lasuite-docs-5.7.0 \
-  /nix/store/pxz84vxprci5kk8109bkv9fzsg40s7dk-lasuite-docs-5.7.0-dist \
-  /nix/store/3y9jl3bzbwpar1hm5vs8p1n6vjpabb2a-lasuite-meet-1.36.3 \
-  /nix/store/p5pjd346bypfhsm3yfx7c22rqqdw7h2y-lasuite-drive-0.19.0-dist \
-  /nix/store/zxhz5zizwx0arj0nafl9s8kd4b1hz43p-lasuite-drive-0.19.0
+  /nix/store/6kw8vfh2nq6f2p09s95r2hg20fc9v39j-blobfuse-2.5.6
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- lasuite-meet
-- lasuite-drive
-- lasuite-docs
+- blobfuse
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- lasuite-meet
-- lasuite-drive
-- lasuite-docs
+- blobfuse
