@@ -1,55 +1,79 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] localstack: 4.13.0 -> 2026.8.2
-Date: Tue, 03 Nov 2026 16:28:21 +0000
-Message-ID: <582741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.plux: 1.13.0 -> 1.16.0
+Date: Tue, 03 Nov 2026 16:28:22 +0000
+Message-ID: <582741.patch.62e1b6c1b75e@nixpkgs.nixlore.dev>
+In-Reply-To: <582741@nixpkgs.nixlore.dev>
+References: <582741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582741/commits/62e1b6c1b75ea5b85b329cd40424f9ab7737ff99
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing (very outdated) version of `localstack` is broken in nixpkgs due to changes in python version and ecosystem compatibility.
-
-This PR updates the `localstack` CLI tool to the latest version. There is no longer a dependency on the `localstack-ext` Python package, which has been discontinued, so this PR also removes the definition for that package — it was not usable standalone in any case, and only existed here as a dependency. The latest `localstack` tool version is still published via PyPi, but is now closed-source, and this PR marks it as non-free accordingly.
-
-As part of updating this package here, it was also necessary to update one of its dependencies, the `plux` Python package (also maintained by LocalStack).
-
-I currently work for LocalStack, and have set myself as the maintainer for the packages modified here: there was no maintainer previously.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582741
-base-commit: 72074bddbebe07124bfc62958072a6bcc257a075
+ .../python-modules/plux/default.nix           | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plux/default.nix b/pkgs/development/python-modules/plux/default.nix
+index 329e81f4d2bb..c11a55c2cce7 100644
+--- a/pkgs/development/python-modules/plux/default.nix
++++ b/pkgs/development/python-modules/plux/default.nix
+@@ -1,7 +1,10 @@
+ {
+   lib,
++  build,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
++  hatch-vcs,
+   pytestCheckHook,
+   setuptools,
+   stevedore,
+@@ -10,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "plux";
+-  version = "1.13.0";
++  version = "1.16.0";
+   pyproject = true;
+ 
+   # Tests are not available from PyPi
+@@ -18,15 +21,17 @@ buildPythonPackage rec {
+     owner = "localstack";
+     repo = "plux";
+     tag = "v${version}";
+-    hash = "sha256-daAFv5tIekWDq0iI/yolmuak0MMXXVCfAcbHcYY7Qd4=";
++    hash = "sha256-+UszKVgXqfp5IpjpwBvbscD2W9MqER4LTNinSCZ/Q3w=";
+   };
+ 
+   build-system = [
+-    setuptools
+-    wheel
++    hatchling
++    hatch-vcs
+   ];
+ 
+-  dependencies = [ stevedore ];
++  dependencies = [
++    build
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -41,12 +46,12 @@ buildPythonPackage rec {
+     "test_resolve_distribution_information"
+   ];
+ 
+-  pythonImportsCheck = [ "plugin.core" ];
++  pythonImportsCheck = [ "plux.core" ];
+ 
+   meta = {
+     description = "Dynamic code loading framework for building pluggable Python distributions";
+     homepage = "https://github.com/localstack/plux";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.purcell ];
+   };
+ }
