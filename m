@@ -1,16 +1,15 @@
-From: "maxskokov" <maxskokov@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: add maxskokov as maintainer
-Date: Tue, 03 Nov 2026 14:46:29 +0000
-Message-ID: <582306.c6606866468@nixpkgs.nixlore.dev>
-In-Reply-To: <582306@nixpkgs.nixlore.dev>
-References: <582306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [release-26.05] lemmy-server: 0.19.19 -> 0.19.21
+Date: Tue, 03 Nov 2026 16:22:41 +0000
+Message-ID: <582284.c6609413566@nixpkgs.nixlore.dev>
+In-Reply-To: <582284@nixpkgs.nixlore.dev>
+References: <582284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582306#issuecomment-6606866468
-X-GitHub-Login: maxskokov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582284#issuecomment-6609413566
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t see any active maintainers for cilium-cli. The last updates were merged by other committers, not by the people listed in meta.maintainers, and the 0.20.1 update (
-#557384) has been sitting open since August. So I’m ready to take this on
+@happysalada the bot's review needs to be dismissed before merging the pr.
