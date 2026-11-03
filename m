@@ -1,70 +1,55 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: use the release tarball instead of pandoc
-Date: Tue, 03 Nov 2026 12:35:06 +0000
-Message-ID: <582669.patch.ae6c84b3c73d@nixpkgs.nixlore.dev>
-In-Reply-To: <582669@nixpkgs.nixlore.dev>
-References: <582669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos: use a merged /usr layout
+Date: Tue, 03 Nov 2026 12:35:49 +0000
+Message-ID: <582670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582669/commits/ae6c84b3c73da4cf23e1d3027b4646e136ee6ee8
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582670
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike the git tree, the release tarball ships the rendered man pages.
-Pandoc pulled the Haskell package set into every NixOS evaluation.
----
- pkgs/by-name/rd/rdma-core/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Make /bin a symlink to usr/bin, with sh in /usr/bin, both in the activation script and in nixos-init. An existing /bin directory is atomically exchanged with the symlink, so /bin/sh never disappears.
 
-diff --git a/pkgs/by-name/rd/rdma-core/package.nix b/pkgs/by-name/rd/rdma-core/package.nix
-index c84bde644666..515dbc0992e2 100644
---- a/pkgs/by-name/rd/rdma-core/package.nix
-+++ b/pkgs/by-name/rd/rdma-core/package.nix
-@@ -1,12 +1,11 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchurl,
-   gitUpdater,
-   cmake,
-   pkg-config,
-   docutils,
--  pandoc,
-   libnl,
-   udev,
-   udevCheckHook,
-@@ -19,11 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "rdma-core";
-   version = "65.0";
- 
--  src = fetchFromGitHub {
--    owner = "linux-rdma";
--    repo = "rdma-core";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-cAaWVE6/JU8ezjx+XrxNI6Su6VKxb2Jxl29sxU/yepI=";
-+  # Use release tarball instead of git sources (contains pre-built man pages and avoids Pandoc dependency)
-+  src = fetchurl {
-+    url = "https://github.com/linux-rdma/rdma-core/releases/download/v${finalAttrs.version}/rdma-core-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-jrk8FHQBRuBMKKwlh04Qa2HH06tmo20HCZ6TiYXvBoA=";
-   };
- 
-   __structuredAttrs = true;
-@@ -46,7 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals withManPages [
-     docutils
--    pandoc
-   ];
- 
-   buildInputs = [
-@@ -88,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
- 
-   passthru.updateScript = gitUpdater {
-+    url = "https://github.com/linux-rdma/rdma-core.git";
-     rev-prefix = "v";
-   };
- 
+envfs no longer bind-mounts /usr/bin onto /bin. /bin becomes a symlink to the envfs mount instead.
+
+The initrd gets the same merged /usr layout. The relative symlinks for that are created by the make-initrd-ng tool itself.
+
+This prepares for dropping the unmerged-usr taint patch from systemd, which is split out into a separate PR against staging so that either change can be reverted on its own.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582670
+base-commit: add4074ba119ccff6d0b494c9ce35a66955b17f6
