@@ -1,21 +1,142 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: built binaries are not PIEs
-Date: Tue, 03 Nov 2026 01:48:10 +0000
-Message-ID: <582185.c6593292166@nixpkgs.nixlore.dev>
-In-Reply-To: <582185@nixpkgs.nixlore.dev>
-References: <582185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] squashfuse: 0.6.2 -> 0.6.3
+Date: Tue, 03 Nov 2026 04:27:54 +0000
+Message-ID: <582190.c6595458171@nixpkgs.nixlore.dev>
+In-Reply-To: <582190@nixpkgs.nixlore.dev>
+References: <582190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582185#issuecomment-6593292166
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582190#issuecomment-6595458171
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After thinking about it a little, I think the original attempt's approach of trying to patch Go to do it isn't the best route. I think that we generally should be trusting of Go's upstream defaults, and that they will make the most sense for imperative users of the toolchain. Patching the source like that will surely also be a nightmare in terms of edge-cases from users who expect the defaults to be normal, as was discovered, and the only solution would be yet more patches.
+## :white_check_mark: `nixpkgs-review` result
 
-Instead, I think that `buildGoModule` would be the better layer: we can add the PIE flags (potentially as discussed above, potentially in another form), determine at eval-time if incompatible flags are specified by the user and disable it, and be incremental and cautious about extending it. That would also ensure that all Go packages in Nixpkgs get PIE by default, as well as out-of-tree `buildGoModule` users (who already generally expect us to apply certain sensible behaviors behind-the-scenes), while leaving those who use Nixpkgs Go in e.g. scripts or during development while debugging with incompatible flags to use whatever they need without running into problems.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
 
-I think the best place to start would be with `CGO_ENABLED=1` packages that don't have `-race` in the `ldflags`. We perhaps don't even need the external linking flags in these cases; the main thing that that's required for is when we still need the output to be statically linked/loaded, which isn't an expected behavior in this case. In any case, I'll look into putting a patch together and testing after the current round of Go/`buildGoModule` PRs are done.
+Command: `nixpkgs-review pr 582190`
+Commit: [`d849e90fd98f31c3572fc6b61adc9cf8c16b033e`](https://github.com/NixOS/nixpkgs/commit/d849e90fd98f31c3572fc6b61adc9cf8c16b033e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d849e90fd98f31c3572fc6b61adc9cf8c16b033e..pull/582190/head))
+Merge: [`ccff2ac9e0cf47f7e93e6150ab93fd52a78a2f32`](https://github.com/NixOS/nixpkgs/commit/ccff2ac9e0cf47f7e93e6150ab93fd52a78a2f32)
 
-(Separately but relatedly, perhaps we shouldn't document `CGO_ENABLED=0` as always meaning a statically linked/loaded output, and instead point users at `pkgsStatic` if they need that. But that needs it's whole own discussion.)
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/41547627028/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 48 packages built:
+
+- appimageupdate
+- apptainer-overriden-nixos
+- apptainer
+- appimageupdate-qt
+- kara
+- kdePackages.arianna
+- kdePackages.ark
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.elisa
+- kdePackages.gwenview
+- kdePackages.itinerary
+- kdePackages.k3b
+- kdePackages.kdenlive
+- kdePackages.kdeplasma-addons
+- kdePackages.kfilemetadata
+- kdePackages.kfind
+- kdePackages.khelpcenter
+- kdePackages.kinfocenter
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-fuse
+- kdePackages.koi
+- haruna
+- kdePackages.koko
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-desktop
+- kdePackages.kwin-x11
+- kdePackages.plasma-login-manager
+- kdePackages.plasma-pa
+- kdePackages.plasma-setup
+- kdePackages.plasma-workspace
+- kdePackages.powerdevil
+- kdePackages.xdg-desktop-portal-kde
+- libappimage
+- kdePackages.plasma-mobile
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- singularity
+- singularity-overriden-nixos
+- squashfuse
+- tellico
+- udocker
+- utterly-nord-plasma
+- nordic
+- digikam
+
+---
+### `aarch64-linux`
+:white_check_mark: 48 packages built:
+
+- appimageupdate
+- apptainer-overriden-nixos
+- apptainer
+- appimageupdate-qt
+- kara
+- kdePackages.arianna
+- kdePackages.ark
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.elisa
+- kdePackages.gwenview
+- kdePackages.itinerary
+- kdePackages.k3b
+- kdePackages.kdenlive
+- kdePackages.kdeplasma-addons
+- kdePackages.kfilemetadata
+- kdePackages.kfind
+- kdePackages.khelpcenter
+- kdePackages.kinfocenter
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-fuse
+- kdePackages.koi
+- kdePackages.koko
+- kdePackages.kwin-x11
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-desktop
+- kdePackages.plasma-login-manager
+- kdePackages.plasma-mobile
+- kdePackages.plasma-pa
+- kdePackages.plasma-setup
+- kdePackages.plasma-workspace
+- kdePackages.powerdevil
+- kdePackages.xdg-desktop-portal-kde
+- libappimage
+- nordic
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- singularity
+- singularity-overriden-nixos
+- squashfuse
+- tellico
+- udocker
+- utterly-nord-plasma
+- haruna
+- digikam
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- squashfuse
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- squashfuse
