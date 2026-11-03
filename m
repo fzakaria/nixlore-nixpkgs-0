@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "kubatronic" <kubatronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.nixos-container
-Date: Sun, 18 Oct 2026 00:37:22 +0000
-Message-ID: <451931.closed.1792283842@nixpkgs.nixlore.dev>
-In-Reply-To: <451931@nixpkgs.nixlore.dev>
-References: <451931@nixpkgs.nixlore.dev>
+Subject: Re: snyk: Cannot use sbom subcommand: unknown command error
+Date: Tue, 03 Nov 2026 12:00:57 +0000
+Message-ID: <451904.c6603243359@nixpkgs.nixlore.dev>
+In-Reply-To: <451904@nixpkgs.nixlore.dev>
+References: <451904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451931
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451904#issuecomment-6603243359
+X-GitHub-Login: kubatronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+FWIW, this is still the case, and as of November 2026 affects `snyk auth` if you're logging in via oauth.
