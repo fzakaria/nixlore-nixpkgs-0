@@ -1,52 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython: 3.3.0 -> 3.3.1
-Date: Tue, 03 Nov 2026 13:04:30 +0000
-Message-ID: <581967.c6604560993@nixpkgs.nixlore.dev>
-In-Reply-To: <581967@nixpkgs.nixlore.dev>
-References: <581967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cacert: Split blocklist option into `caCertificateBlocklistFailOnNonMatching` and `caCertificateBlocklistIgnoreNonMatching`
+Date: Tue, 03 Nov 2026 13:34:40 +0000
+Message-ID: <581985.r5753071671@nixpkgs.nixlore.dev>
+In-Reply-To: <581985@nixpkgs.nixlore.dev>
+References: <581985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581967#issuecomment-6604560993
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581985#pullrequestreview-5753071671
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says `python3Packages.cython` now fails to build in `staging` as:
+So, in general I think that's a fair approach moving forward.
 
-```
-$ nix build github:NixOS/nixpkgs/staging#python3Packages.cython
-error: Cannot build '/nix/store/hp20i6ij0nc3ncq6xlq692hrb61s5b2a-python3.14-cython-3.3.1.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/s6h7zw225lg5n0kjmsiyr2aq45q34alb-python3.14-cython-3.3.1-dist
-         /nix/store/sliy92g25kak99pnn5fyizm1ybn0swdj-python3.14-cython-3.3.1
-       Last 25 log lines:
-       > Sourcing pypa-build-hook
-       > Using pypaBuildPhase
-       > Sourcing python-runtime-deps-check-hook
-       > Using pythonRuntimeDepsCheckHook
-       > Sourcing pypa-install-hook
-       > Using pypaInstallPhase
-       > Sourcing python-imports-check-hook.sh
-       > Using pythonImportsCheckPhase
-       > Sourcing python-metadata-check-hook.sh
-       > Using pythonMetadataCheckPhase
-       > Sourcing python-namespaces-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/sf049v2zpmk99j9mac2vsbaxlg6395nw-source
-       > source root is source
-       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tox.ini"
-       > Running phase: patchPhase
-       > applying patch /nix/store/sh6hazmd50nqccjqjv5h551f0zn744hv-7970.patch
-       > patching file Cython/Compiler/ExprNodes.py
-       > Hunk #1 succeeded at 2378 with fuzz 2 (offset 1 line).
-       > patching file tests/run/pure_pxd.srctree
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 3 out of 3 hunks ignored -- saving rejects to file tests/run/pure_pxd.srctree.rej
-       For full logs, run:
-         nix log /nix/store/hp20i6ij0nc3ncq6xlq692hrb61s5b2a-python3.14-cython-3.3.1.drv
-```
+That being said, one question for my own understanding: the eMudhra mitigation was applied via the module system before the cacert update landed such that people didn't have to await the staging cycle (16ac0cd8f4ebfa760f843348bb8c6d5037ea0333, revert in f903b88037954e42a165c27b686201c2f242ae28).
+
+Now, reflecting on the discussion I do see your point of stuck security updates being bad and especially on stable moving forward should(tm) instead always be possible.
+
+I'm asking this question because that might be a reason to give a stronger recommendation for end-users to prefer the failing option and make the non-failing one a "you have to know what you're doing" thing (honestly, I'm not sure if beginner-me would have been able to reasonably verify such a change).
