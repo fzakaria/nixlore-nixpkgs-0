@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnghttp2: 1.70.0 -> 1.71.0
-Date: Mon, 02 Nov 2026 23:35:29 +0000
-Message-ID: <582304.closed.1793662529@nixpkgs.nixlore.dev>
-In-Reply-To: <582304@nixpkgs.nixlore.dev>
-References: <582304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
+Date: Tue, 03 Nov 2026 01:27:27 +0000
+Message-ID: <582302.c6592974093@nixpkgs.nixlore.dev>
+In-Reply-To: <582302@nixpkgs.nixlore.dev>
+References: <582302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582304
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#issuecomment-6592974093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7893
