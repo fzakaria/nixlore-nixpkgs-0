@@ -1,61 +1,30 @@
-From: "asleepyskye" <skye@vixen.lgbt>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rauthy: use system libs
-Date: Tue, 03 Nov 2026 04:13:49 +0000
-Message-ID: <582541.patch.ea8a8dbffc0e@nixpkgs.nixlore.dev>
-In-Reply-To: <582541@nixpkgs.nixlore.dev>
-References: <582541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] function-runner: 9.2.2 -> 9.2.3
+Date: Tue, 03 Nov 2026 04:16:49 +0000
+Message-ID: <582523.c6595314585@nixpkgs.nixlore.dev>
+In-Reply-To: <582523@nixpkgs.nixlore.dev>
+References: <582523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582541/commits/ea8a8dbffc0e66a1b174c5d883fae90160929097
-X-GitHub-Login: asleepyskye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582523#issuecomment-6595314585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rauthy/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+@kybe236 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-index 8eb334c4b9bd..3e2de81ab15f 100644
---- a/pkgs/by-name/ra/rauthy/package.nix
-+++ b/pkgs/by-name/ra/rauthy/package.nix
-@@ -7,12 +7,16 @@
-   npmHooks,
-   nodejs,
-   nix-update-script,
--  perl,
-+  pkg-config,
-   wasm-pack,
-   wasm-bindgen-cli_0_2_129,
-+  aws-lc,
-   binaryen,
-   lld,
-+  openssl,
-   rust-jemalloc-sys-unprefixed,
-+  sqlite,
-+  zstd,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rauthy";
-@@ -30,12 +34,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     lld
-     nodejs
-     npmHooks.npmConfigHook
--    perl
-+    pkg-config
-     wasm-bindgen-cli_0_2_129
-     wasm-pack
-   ];
- 
--  buildInputs = [ rust-jemalloc-sys-unprefixed ];
-+  buildInputs = [
-+    aws-lc
-+    openssl
-+    rust-jemalloc-sys-unprefixed
-+    sqlite
-+    zstd
-+  ];
- 
-   npmRoot = "frontend";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kybe236 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kybe236 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
