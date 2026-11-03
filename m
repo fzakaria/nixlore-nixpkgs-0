@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.confight: 2.0 -> 2.0.0-2
-Date: Tue, 03 Nov 2026 17:23:32 +0000
-Message-ID: <582755.patch.50a5e14a2fdf@nixpkgs.nixlore.dev>
-In-Reply-To: <582755@nixpkgs.nixlore.dev>
-References: <582755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nakama: 3.41.0 -> 3.42.0
+Date: Tue, 03 Nov 2026 17:25:13 +0000
+Message-ID: <582713.c6610846565@nixpkgs.nixlore.dev>
+In-Reply-To: <582713@nixpkgs.nixlore.dev>
+References: <582713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582755/commits/50a5e14a2fdfb8070fc5eaf349df97ad0c684f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582713#issuecomment-6610846565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/confight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qxrein wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/confight/default.nix b/pkgs/development/python-modules/confight/default.nix
-index 875424f73b2f..4d728700b111 100644
---- a/pkgs/development/python-modules/confight/default.nix
-+++ b/pkgs/development/python-modules/confight/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "confight";
--  version = "2.0";
-+  version = "2.0.0-2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Avature";
-     repo = "confight";
-     tag = finalAttrs.version;
--    hash = "sha256-3tsTVCtnFk9qNv3oGg96OKoRIke0Q//pW3iZAdh1g4s=";
-+    hash = "sha256-FudWRHk3rZGRSAE/yZr792CgD5i47ZwLlpgKUdy+5lQ=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qxrein is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qxrein is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
