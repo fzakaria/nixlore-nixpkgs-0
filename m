@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apiflask: 3.1.2 -> 3.1.3
-Date: Tue, 03 Nov 2026 08:57:48 +0000
-Message-ID: <582593.patch.5e79eec40120@nixpkgs.nixlore.dev>
-In-Reply-To: <582593@nixpkgs.nixlore.dev>
-References: <582593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fabric: fix compatibility with invoke 3
+Date: Tue, 03 Nov 2026 08:58:00 +0000
+Message-ID: <582594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582593/commits/5e79eec40120b90fdd86527213778940050b5f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582594
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apiflask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+invoke was updated to 3.0.3 in c1aaa60ea5f4, which broke fabric's fab task execution (ConnectionCall.make_context() got an unexpected keyword argument 'core_parse_result'). Upstream has fixed this only on main (the unreleased 4.x line) and pinned 3.x to invoke<3.
 
-diff --git a/pkgs/development/python-modules/apiflask/default.nix b/pkgs/development/python-modules/apiflask/default.nix
-index 1bb76e071b02..89d648f5d06f 100644
---- a/pkgs/development/python-modules/apiflask/default.nix
-+++ b/pkgs/development/python-modules/apiflask/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "apiflask";
--  version = "3.1.2";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apiflask";
-     repo = "apiflask";
-     tag = finalAttrs.version;
--    hash = "sha256-Q79Cwk3ZziR0cpu8rA8goPYaE0ZeDFK4h96WkOfLMCg=";
-+    hash = "sha256-Rt8GOKJHTEB7dIu3SAvXczCdY4lxpxjsZJmWE91sC/4=";
-   };
- 
-   build-system = [ setuptools ];
+Apply the upstream fix (fabric/fabric@7fa309db) to 3.2.3 instead of tracking main, and relax the invoke constraint.
+
+Fixes #575989.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582594
+base-commit: 8a800ddb3729088f11277ef0d20fbc59085bce3d
