@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sonos-card: 10.8.5 -> 10.8.6
-Date: Tue, 03 Nov 2026 03:02:16 +0000
-Message-ID: <582524.patch.b6f175c19b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <582524@nixpkgs.nixlore.dev>
-References: <582524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umbriel: 0-unstable-2026-10-16 -> 0-unstable-2026-11-03
+Date: Tue, 03 Nov 2026 03:09:06 +0000
+Message-ID: <582525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582524/commits/b6f175c19b9e14ccbfa06de7a033b1841597bd66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582525
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/sonos-card/package.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update to the current upstream commit.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-index 87209444e842..cc770b78550c 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "sonos-card";
--  version = "10.8.5";
-+  version = "10.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "punxaphil";
-     repo = "custom-sonos-card";
-     tag = "v${version}";
--    hash = "sha256-sqyaUMU4gju8O3D6hflIlr0At0LmVASi9lsRmRorH2k=";
-+    hash = "sha256-fsWVBBzgtCynU/fQAtAZwjzLlDV2OcNbTNE7BLhuEx8=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildNpmPackage rec {
-       --replace-fail "&& bash create-dist-maxi-media-player.sh" ""
-   '';
- 
--  npmDepsHash = "sha256-M/lox4XSZuwnoZABEyZ3AOE62oNp5f8CD5vygfSoemQ=";
-+  npmDepsHash = "sha256-5P1mKxpdp/lx6RnurL+KitGGmpO0gh5z5Y5jrZa3S/U=";
- 
-   installPhase = ''
-     runHook preInstall
+Adds libei and systemd build inputs; Xwayland now comes from wlroots, so xwayland replaces xwayland-satellite.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582525
+base-commit: aacd306fcf270e93df7bbb5cc2e4ef29137e4f84
