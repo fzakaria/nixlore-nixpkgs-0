@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulldown-cmark: 0.13.5 -> 0.13.6
-Date: Tue, 03 Nov 2026 09:33:33 +0000
-Message-ID: <582605.patch.1e88fb4368ff@nixpkgs.nixlore.dev>
-In-Reply-To: <582605@nixpkgs.nixlore.dev>
-References: <582605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] python3Packages.cross-web: fix test failure
+Date: Tue, 03 Nov 2026 09:33:55 +0000
+Message-ID: <582606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582605/commits/1e88fb4368ffe76d99689e5d9a3f40cbf24f005b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582606
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulldown-cmark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tested by building NetBox on `x86_64-linux`.
 
-diff --git a/pkgs/by-name/pu/pulldown-cmark/package.nix b/pkgs/by-name/pu/pulldown-cmark/package.nix
-index 8b03f1ef75d8..69efdbe8b3ee 100644
---- a/pkgs/by-name/pu/pulldown-cmark/package.nix
-+++ b/pkgs/by-name/pu/pulldown-cmark/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pulldown-cmark";
--  version = "0.13.5";
-+  version = "0.13.6";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-5f+pTBy3cEhBdjiGtGNs81ihlA4hsVFS7NAZ2IWcWJI=";
-+    hash = "sha256-PMvBSB/pciexKWbZAZt/Nu7mBOhuPdNeyDTp1OEc3+E=";
-   };
- 
--  cargoHash = "sha256-8FwKg2iJ9Mix4+WiFPdRIbDIbTG/VVIq9bz8XOdMIq4=";
-+  cargoHash = "sha256-WqwSTZWKwIqu1HSlplG1rMe5oup+ZkENmYhluibwujs=";
- 
-   meta = {
-     description = "Pull parser for CommonMark written in Rust";
+Fixes #581049.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582606
+base-commit: c56a87d8e41ce69bd2af57eb35dcc117a9dfca33
