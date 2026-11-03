@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] perlPackages: security updates 03 nov 2026
-Date: Tue, 03 Nov 2026 01:25:19 +0000
-Message-ID: <582503.r5745870391@nixpkgs.nixlore.dev>
-In-Reply-To: <582503@nixpkgs.nixlore.dev>
-References: <582503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] podman-desktop: 1.28.2 -> 1.30.5
+Date: Tue, 03 Nov 2026 01:27:38 +0000
+Message-ID: <582495.c6592977115@nixpkgs.nixlore.dev>
+In-Reply-To: <582495@nixpkgs.nixlore.dev>
+References: <582495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582503#pullrequestreview-5745870391
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582495#issuecomment-6592977115
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 5675 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Tested on Darwin and Wayland Linux.
