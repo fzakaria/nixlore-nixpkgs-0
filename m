@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Tom94" <Tom94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-firewall-tool: run shellcheck as a passthru test
-Date: Tue, 03 Nov 2026 13:10:11 +0000
-Message-ID: <582676.r5752739489@nixpkgs.nixlore.dev>
-In-Reply-To: <582676@nixpkgs.nixlore.dev>
-References: <582676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: unvendor brotli
+Date: Tue, 03 Nov 2026 13:11:10 +0000
+Message-ID: <582642.c6604720229@nixpkgs.nixlore.dev>
+In-Reply-To: <582642@nixpkgs.nixlore.dev>
+References: <582642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582676#pullrequestreview-5752739489
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582642#issuecomment-6604720229
+X-GitHub-Login: Tom94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Hi there, tev explicitly tries to vendor as many dependencies as possible / build as statically as possible which this change goes against. Would prefer it stays as-is and brotli gets updated in tev's git submodules instead.
