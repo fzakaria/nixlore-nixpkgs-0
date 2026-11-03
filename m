@@ -1,19 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 2.6.0 -> 2.7.0
-Date: Mon, 02 Nov 2026 21:33:27 +0000
-Message-ID: <579172.r5743666306@nixpkgs.nixlore.dev>
-In-Reply-To: <579172@nixpkgs.nixlore.dev>
-References: <579172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.findcrypt: 3.1.10 -> 3.1.11
+Date: Tue, 03 Nov 2026 00:21:35 +0000
+Message-ID: <579070.c6591977902@nixpkgs.nixlore.dev>
+In-Reply-To: <579070@nixpkgs.nixlore.dev>
+References: <579070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579172#pullrequestreview-5743666306
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579070#issuecomment-6591977902
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Perfect, thanks for your continued maintenance of that package.
-
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+superseded by: #578183
