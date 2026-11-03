@@ -1,52 +1,42 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tdf: unvendor brotli; clean up
-Date: Tue, 03 Nov 2026 11:57:40 +0000
-Message-ID: <582656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tdf: unvendor brotli
+Date: Tue, 03 Nov 2026 11:57:41 +0000
+Message-ID: <582656.patch.84af7271def8@nixpkgs.nixlore.dev>
+In-Reply-To: <582656@nixpkgs.nixlore.dev>
+References: <582656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582656/commits/84af7271def8a1df942b0e6470f93bf6a35870be
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Unvendored brotli, related to https://github.com/NixOS/nixpkgs/issues/578375
-- Cleaned up the package and enabled test again, also added versionCheckHook
-
-Tested rendering a pdf in ghostty on x86_64-linux. Didn't see any issues.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582656
-base-commit: 9cc4bcbe4cff6df9d454f400338221d6e0e93b1d
+ pkgs/by-name/td/tdf/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+index e5c10f0bcf8d..1c804924a41f 100644
+--- a/pkgs/by-name/td/tdf/package.nix
++++ b/pkgs/by-name/td/tdf/package.nix
+@@ -4,6 +4,7 @@
+   rustPlatform,
+   pkg-config,
+   cairo,
++  brotli,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -30,8 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     rustPlatform.bindgenHook
+     cairo
++    brotli
+   ];
+ 
++  env.CARGO_FEATURE_SYS_LIB_BROTLI = "1";
++
+   # Tests depend on cpuprofiler, which is not packaged in nixpkgs
+   doCheck = false;
+ 
