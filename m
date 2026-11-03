@@ -1,44 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] archisteamfarm: 6.3.10.3 -> 6.3.10.6
-Date: Tue, 03 Nov 2026 12:57:22 +0000
-Message-ID: <582623.c6604392271@nixpkgs.nixlore.dev>
-In-Reply-To: <582623@nixpkgs.nixlore.dev>
-References: <582623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-unwrapped: 159.0 -> 159.0.1
+Date: Tue, 03 Nov 2026 13:00:40 +0000
+Message-ID: <582674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582623#issuecomment-6604392271
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582674
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://www.firefox.com/en-US/firefox/159.0.1/releasenotes/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
+## Things done
 
-Command: `nixpkgs-review pr 582623`
-Commit: [`66c00088cf66a2cdb164c1b6e602f1ae4447d134`](https://github.com/NixOS/nixpkgs/commit/66c00088cf66a2cdb164c1b6e602f1ae4447d134) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66c00088cf66a2cdb164c1b6e602f1ae4447d134..pull/582623/head))
-Merge: [`1dda0c2231140a5bc0ed7080ef06948a4fb6aae9`](https://github.com/NixOS/nixpkgs/commit/1dda0c2231140a5bc0ed7080ef06948a4fb6aae9)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41638982234/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
+GitHub: https://github.com/NixOS/nixpkgs/pull/582674
+base-commit: e97c743ed7dc4ee51cd56651c64b8e6973f8847b
