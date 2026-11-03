@@ -1,58 +1,80 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcpflow: fix IP payload length out-of-bounds read
-Date: Tue, 03 Nov 2026 00:59:54 +0000
-Message-ID: <582494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcpflow: fix IP payload length out-of-bounds read
+Date: Tue, 03 Nov 2026 00:59:55 +0000
+Message-ID: <582494.patch.2d861d9d14d8@nixpkgs.nixlore.dev>
+In-Reply-To: <582494@nixpkgs.nixlore.dev>
+References: <582494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582494/commits/2d861d9d14d87cd2440924959ce05ab8842238fc
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #581365
-
-Fixes CVE-2026-119600 by preventing `tcpflow` from reading beyond captured packet data when processing IPv4 and IPv6 packets.
-
-Validate the IPv4 header length and clamp declared IP payload lengths to the actually captured data.
-
-* Reproduced heap-buffer-overflow in both IPv4 and IPv6 using AddressSanitizer on the unpatched build.
-* Verified both cases pass with the patch applied.
-
-PoC: [CVE-2026-119600 IPv4/IPv6 reproducer](https://gist.github.com/mirdukkkkk/75e240a2df3333c24e4a2db9ef204d03)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582494
-base-commit: 8de220397fb70dee6b17afada57bfd3b448dad65
+ .../fix-ip-payload-length-oob-read.patch      | 39 +++++++++++++++++++
+ pkgs/by-name/tc/tcpflow/package.nix           |  4 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
+
+diff --git a/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch b/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
+new file mode 100644
+index 000000000000..d2d7518a059f
+--- /dev/null
++++ b/pkgs/by-name/tc/tcpflow/fix-ip-payload-length-oob-read.patch
+@@ -0,0 +1,39 @@
++--- a/src/tcpdemux.cpp
+++++ b/src/tcpdemux.cpp
++@@ -739,13 +739,19 @@
++     size_t ip_header_len = ip_header->ip_hl * 4;
++ 
++     /* make sure there's some data */
++-    if (ip_header_len > ip_len) {
+++    if (ip_header_len < sizeof(struct be13::ip4) ||
+++        ip_header_len > ip_len ||
+++        ip_header_len > pi.ip_datalen) {
++ 	DEBUG(6) ("received truncated IP datagram!");
++ 	return -1;
++     }
++ 
++     /* do TCP processing, faking an ipv6 address  */
++-    uint16_t ip_payload_len = ip_len - ip_header_len;
+++    size_t ip_payload_len = ip_len - ip_header_len;
+++    size_t captured_payload_len = pi.ip_datalen - ip_header_len;
+++    if (ip_payload_len > captured_payload_len) {
+++        ip_payload_len = captured_payload_len;
+++    }
++     ipaddr src(ip_header->ip_src.addr);
++     ipaddr dst(ip_header->ip_dst.addr);
++     return (this->*tcp_processor)(src, dst ,AF_INET,
++@@ -779,7 +785,13 @@
++     }
++ 
++     /* do TCP processing */
++-    uint16_t ip_payload_len = ntohs(ip_header->ip6_ctlun.ip6_un1.ip6_un1_plen);
+++    size_t ip_payload_len = ntohs(ip_header->ip6_ctlun.ip6_un1.ip6_un1_plen);
+++    size_t captured_payload_len = pi.ip_datalen - sizeof(struct be13::ip6_hdr);
+++    if (ip_payload_len > captured_payload_len) {
+++	DEBUG(6) ("warning: captured only %ld bytes of %ld-byte IPv6 payload",
+++		 (long) captured_payload_len, (long) ip_payload_len);
+++        ip_payload_len = captured_payload_len;
+++    }
++     ipaddr src(ip_header->ip6_src.addr.addr8);
++     ipaddr dst(ip_header->ip6_dst.addr.addr8);
++ 
+diff --git a/pkgs/by-name/tc/tcpflow/package.nix b/pkgs/by-name/tc/tcpflow/package.nix
+index 21adce604cc2..5c12934266d3 100644
+--- a/pkgs/by-name/tc/tcpflow/package.nix
++++ b/pkgs/by-name/tc/tcpflow/package.nix
+@@ -26,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    ./fix-ip-payload-length-oob-read.patch
++  ];
++
+   nativeBuildInputs = [
+     automake
+     autoconf
