@@ -1,51 +1,36 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] python3Packages.cross-web: fix test failure
-Date: Tue, 03 Nov 2026 09:33:55 +0000
-Message-ID: <582606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cross-web: fix test failure
+Date: Tue, 03 Nov 2026 09:33:56 +0000
+Message-ID: <582606.patch.cd9d6f204eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <582606@nixpkgs.nixlore.dev>
+References: <582606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582606/commits/cd9d6f204eb404b9d400cbfdb76c8802289cd7ef
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by building NetBox on `x86_64-linux`.
-
-Fixes #581049.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: cross-web is several versions ahead on unstable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582606
-base-commit: c56a87d8e41ce69bd2af57eb35dcc117a9dfca33
+ pkgs/development/python-modules/cross-web/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cross-web/default.nix b/pkgs/development/python-modules/cross-web/default.nix
+index 738faa760522..4aff84da351b 100644
+--- a/pkgs/development/python-modules/cross-web/default.nix
++++ b/pkgs/development/python-modules/cross-web/default.nix
+@@ -75,6 +75,12 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
++  pytestFlags = [
++    # Fixes:
++    #   DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
++    "-Wignore::DeprecationWarning"
++  ];
++
+   pythonImportsCheck = [
+     "cross_web"
+   ];
