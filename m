@@ -1,66 +1,119 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] sane-backends: fix search paths for backends + config
-Date: Tue, 03 Nov 2026 15:15:44 +0000
-Message-ID: <582714.patch.17fd4dc01c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/{sane,scanservjs}: get rid of SANE environment variable nonsense
+Date: Tue, 03 Nov 2026 15:15:45 +0000
+Message-ID: <582714.patch.290c529d6514@nixpkgs.nixlore.dev>
 In-Reply-To: <582714@nixpkgs.nixlore.dev>
 References: <582714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582714/commits/17fd4dc01c9a1202ea6d0f58618288ad71757d67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582714/commits/290c529d6514178e3e23cea880922fbbae70fa71
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/sane/backends/default.nix        |  3 +++
- .../graphics/sane/backends/paths.patch        | 26 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/graphics/sane/backends/paths.patch
+ nixos/modules/services/hardware/sane.nix      | 20 ++-----------------
+ .../modules/services/hardware/scanservjs.nix  |  6 +-----
+ pkgs/applications/graphics/sane/config.nix    |  8 +-------
+ 3 files changed, 4 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 05f67e51cd2a..61cfc8563ef9 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -76,6 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.com/sane-project/backends/-/commit/ebd4d82bd7a6b8c57870dbfb492e4c186cf584d8.patch";
-       hash = "sha256-vHtv+OMA0f9JR1ReshTg8IOgcZf7cnV7chitRBBCAg4=";
-     })
-+
-+    # search /run/current-system for backends and /etc/sane.d for config
-+    ./paths.patch
-   ];
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+index 0b89cf2bc98a..a22f9e801929 100644
+--- a/nixos/modules/services/hardware/sane.nix
++++ b/nixos/modules/services/hardware/sane.nix
+@@ -29,11 +29,6 @@ let
+     '';
+   };
  
-   postPatch = ''
-diff --git a/pkgs/applications/graphics/sane/backends/paths.patch b/pkgs/applications/graphics/sane/backends/paths.patch
-new file mode 100644
-index 000000000000..46d94d8ea69f
---- /dev/null
-+++ b/pkgs/applications/graphics/sane/backends/paths.patch
-@@ -0,0 +1,26 @@
-+diff --git a/backend/Makefile.am b/backend/Makefile.am
-+index 4bf4e6f54..506483bb4 100644
-+--- a/backend/Makefile.am
-++++ b/backend/Makefile.am
-+@@ -5,7 +5,7 @@
-+ ##  This file is part of the "Sane" build infra-structure.  See
-+ ##  included LICENSE file for license information.
-+ 
-+-AM_CPPFLAGS += -I. -I$(srcdir) -I$(top_builddir)/include -I$(top_srcdir)/include $(USB_CFLAGS) -DLIBDIR="\"$(libdir)/sane\""
-++AM_CPPFLAGS += -I. -I$(srcdir) -I$(top_builddir)/include -I$(top_srcdir)/include $(USB_CFLAGS) -DLIBDIR="\"$(libdir)/sane:/run/current-system/sw/lib/sane\""
-+ 
-+ AM_LDFLAGS += $(STRICT_LDFLAGS)
-+ # The -rpath option is added because we are creating _LTLIBRARIES based
-+diff --git a/sanei/sanei_config.c b/sanei/sanei_config.c
-+index fc883eee5..4ebac328d 100644
-+--- a/sanei/sanei_config.c
-++++ b/sanei/sanei_config.c
-+@@ -65,7 +65,7 @@
-+ # define PATH_SEP	'/'
-+ #endif
-+ 
-+-#define DEFAULT_DIRS	"." DIR_SEP STRINGIFY(PATH_SANE_CONFIG_DIR)
-++#define DEFAULT_DIRS	"." DIR_SEP "/etc/sane.d" DIR_SEP STRINGIFY(PATH_SANE_CONFIG_DIR)
-+ 
-+ #ifdef __BEOS__
-+ #include <FindDirectory.h>
+-  env = {
+-    SANE_CONFIG_DIR = "/etc/sane-config";
+-    LD_LIBRARY_PATH = [ "/etc/sane-libs" ];
+-  };
+-
+   backends = [
+     pkg
+     netConf
+@@ -96,16 +91,10 @@ in
+       example = [ "v4l" ];
+       description = ''
+         Names of backends which are enabled by default but should be disabled.
+-        See `$SANE_CONFIG_DIR/dll.conf` for the list of possible names.
++        See `/etc/sane.d/dll.conf` for the list of possible names.
+       '';
+     };
+ 
+-    hardware.sane.configDir = lib.mkOption {
+-      type = lib.types.str;
+-      internal = true;
+-      description = "The value of SANE_CONFIG_DIR.";
+-    };
+-
+     hardware.sane.netConf = lib.mkOption {
+       type = lib.types.lines;
+       default = "";
+@@ -171,12 +160,8 @@ in
+ 
+   config = lib.mkMerge [
+     (lib.mkIf enabled {
+-      hardware.sane.configDir = lib.mkDefault "${saneConfig}/etc/sane.d";
+-
+       environment.systemPackages = backends;
+-      environment.sessionVariables = env;
+-      environment.etc."sane-config".source = config.hardware.sane.configDir;
+-      environment.etc."sane-libs".source = "${saneConfig}/lib/sane";
++      environment.etc."sane.d".source = "${saneConfig}/etc/sane.d";
+       services.udev.packages = backends;
+       # sane sets up udev rules that tag scanners with `uaccess`. This way, physically logged in users
+       # can access them without belonging to the `scanner` group. However, the `scanner` user used by saned
+@@ -198,7 +183,6 @@ in
+ 
+       systemd.services."saned@" = {
+         description = "Scanner Service";
+-        environment = lib.mapAttrs (name: val: toString val) env;
+         serviceConfig = {
+           User = "scanner";
+           Group = "scanner";
+diff --git a/nixos/modules/services/hardware/scanservjs.nix b/nixos/modules/services/hardware/scanservjs.nix
+index c923ddb5a7b5..6d5679e7bd73 100644
+--- a/nixos/modules/services/hardware/scanservjs.nix
++++ b/nixos/modules/services/hardware/scanservjs.nix
+@@ -143,11 +143,7 @@ in
+         imagemagick
+         tesseract
+       ];
+-      environment = {
+-        NIX_SCANSERVJS_CONFIG_PATH = configFile;
+-        SANE_CONFIG_DIR = "/etc/sane-config";
+-        LD_LIBRARY_PATH = "/etc/sane-libs";
+-      };
++      environment.NIX_SCANSERVJS_CONFIG_PATH = configFile;
+       serviceConfig = {
+         ExecStart = lib.getExe package;
+         Restart = "always";
+diff --git a/pkgs/applications/graphics/sane/config.nix b/pkgs/applications/graphics/sane/config.nix
+index 1d85bd850efb..fce7b57f8330 100644
+--- a/pkgs/applications/graphics/sane/config.nix
++++ b/pkgs/applications/graphics/sane/config.nix
+@@ -7,12 +7,6 @@
+ 
+ let
+   installSanePath = path: ''
+-    if [ -e "${path}/lib/sane" ]; then
+-      find "${path}/lib/sane" -maxdepth 1 -not -type d | while read backend; do
+-        symlink "$backend" "$out/lib/sane/$(basename "$backend")"
+-      done
+-    fi
+-
+     if [ -e "${path}/etc/sane.d" ]; then
+       find "${path}/etc/sane.d" -maxdepth 1 -not -type d | while read conf; do
+         name="$(basename $conf)"
+@@ -48,7 +42,7 @@ stdenv.mkDerivation {
+       ln -sfn "$target" "$linkname"
+     }
+ 
+-    mkdir -p $out/etc/sane.d $out/etc/sane.d/dll.d $out/lib/sane
++    mkdir -p $out/etc/sane.d $out/etc/sane.d/dll.d
+   ''
+   + (lib.concatMapStrings installSanePath paths)
+   + (lib.concatMapStrings disableBackend disabledDefaultBackends);
