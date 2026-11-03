@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma_7, prisma-engines_7: 7.10.0 -> 7.10.1
-Date: Tue, 03 Nov 2026 00:03:44 +0000
-Message-ID: <579739.merged.1793664224@nixpkgs.nixlore.dev>
-In-Reply-To: <579739@nixpkgs.nixlore.dev>
-References: <579739@nixpkgs.nixlore.dev>
+Subject: Re: libcss through 0.9.2 NULL Pointer Dereference via Media-Query Parser
+Date: Tue, 03 Nov 2026 12:48:04 +0000
+Message-ID: <579710.closed.1793710084@nixpkgs.nixlore.dev>
+In-Reply-To: <579710@nixpkgs.nixlore.dev>
+References: <579710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579739
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579710
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e210d62d89ece047403dd879b85cd85dd6fb29b.
+Closed.
