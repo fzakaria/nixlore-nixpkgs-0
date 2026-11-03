@@ -1,58 +1,52 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] OVMFFull: migrate overrides to by-name to reduce merge conflicts in all-packages.nix
-Date: Tue, 03 Nov 2026 01:10:06 +0000
-Message-ID: <582501.patch.12ded60574fc@nixpkgs.nixlore.dev>
-In-Reply-To: <582501@nixpkgs.nixlore.dev>
-References: <582501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtapi: backport GCC 14 compilation fix
+Date: Tue, 03 Nov 2026 01:11:06 +0000
+Message-ID: <582502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582501/commits/12ded60574fccfc8a285c24b87dd94386fd7b3ae
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582502
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/OVMFFull/package.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix      |  9 ---------
- 2 files changed, 12 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/by-name/ov/OVMFFull/package.nix
+I caught this on the current staging-next cycle (https://github.com/NixOS/nixpkgs/pull/580394) because it’s blocking Swift 6.4 on aarch64-linux, but it’s actually been broken since January 2025.
 
-diff --git a/pkgs/by-name/ov/OVMFFull/package.nix b/pkgs/by-name/ov/OVMFFull/package.nix
-new file mode 100644
-index 000000000000..cb13fad53998
---- /dev/null
-+++ b/pkgs/by-name/ov/OVMFFull/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  OVMF,
-+  stdenv,
-+}:
-+
-+OVMF.override {
-+  secureBoot = true;
-+  httpSupport = true;
-+  tpmSupport = true;
-+  tlsSupport = true;
-+  msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b4f210e00c7..c35fb20d46d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7157,15 +7157,6 @@ with pkgs;
- 
-   qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
- 
--  OVMFFull = callPackage ../applications/virtualization/OVMF {
--    inherit (python3Packages) pexpect;
--    secureBoot = true;
--    httpSupport = true;
--    tpmSupport = true;
--    tlsSupport = true;
--    msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
--  };
--
-   inherit (import ../servers/sql/postgresql pkgs)
-     postgresqlVersions
-     postgresqlJitVersions
+- Latest failure: https://hydra.nixos.org/build/351645657
+- First failure: https://hydra.nixos.org/build/287146411
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582502
+base-commit: 51d13cb3d054ca2b6fa1b6f5e6d0e51424babb13
