@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.21.3 -> 6.21.4
-Date: Sat, 31 Oct 2026 20:45:26 +0000
-Message-ID: <580153.merged.1793479526@nixpkgs.nixlore.dev>
-In-Reply-To: <580153@nixpkgs.nixlore.dev>
-References: <580153@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security/acme: use environmentFile for ACME external account binding (EAB)
+Date: Tue, 03 Nov 2026 00:01:27 +0000
+Message-ID: <580130.c6591655821@nixpkgs.nixlore.dev>
+In-Reply-To: <580130@nixpkgs.nixlore.dev>
+References: <580130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580153
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580130#issuecomment-6591655821
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb84b54b7e8c69ed99cdcb68f38228eb171db098.
+Hello. Fixing the type of the environmentFile option wouldn't be too bad, but I'm trying to understand what your workflow is? Specifically, when you remove the credential from your agenix configuration, what prevents you removing it from `security.acme.defaults.environmentFile` at the same time?
