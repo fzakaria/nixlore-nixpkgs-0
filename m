@@ -1,48 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] matrix-authentication-service: 1.27.1 -> 1.28.0
-Date: Tue, 03 Nov 2026 22:50:13 +0000
-Message-ID: <582862.patch.5e26b68a16d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] mattermost: 11.7.13 -> 11.7.14
+Date: Tue, 03 Nov 2026 22:50:14 +0000
+Message-ID: <582862.patch.3c7f550687df@nixpkgs.nixlore.dev>
 In-Reply-To: <582862@nixpkgs.nixlore.dev>
 References: <582862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/5e26b68a16d89ea9cf99377dda4545c87a9d87a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582862/commits/3c7f550687df115b86345b7a4dbc8737fe3e1aa7
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/matrix-authentication-service/compare/v1.27.1...v1.28.0
-
-Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.28.0
-(cherry picked from commit 66e76cf24522fd7f101feb3f05fca63a7c685088)
+(cherry picked from commit 9b33220d49978838846968fede7b9d09a8efd55f)
 ---
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mattermost/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index e4648122fe5d..fc027fd24c71 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -22,18 +22,18 @@ let
- in
- rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "1.27.1";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mWlrhG0jbkN2HhGOHyKjCYT3Rvcr0aqCek+87tnKSP8=";
-+    hash = "sha256-5Q4gWJwouMh0DUGEq5bTh0hAHoBw6vBoiEloeRVIeq4=";
-   };
- 
-   patches = [ ./remove-runtime.patch ];
- 
--  cargoHash = "sha256-kQs7u8zX3Kf188SA0iYDQK5Zn6z6oXaASXwiqjI+9hY=";
-+  cargoHash = "sha256-ivDvkTlrxdKRvnqAQGjLODFcMqIHPmm5L+zNIEoJ/0U=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 25331f6f481f..f89da057bbe1 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -27,10 +27,10 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(11\\.7\\.[0-9]+)$";
+-    version = "11.7.13";
+-    srcHash = "sha256-Eq/JLbu51Z22dWlI6WVtRSnhQjOsCfsxiXXagy/lv18=";
+-    vendorHash = "sha256-SUKDVVnHAuS1SDdVXn5onU/0fx6IEc48yrWr+zOeZng=";
+-    npmDepsHash = "sha256-/S0TGcbP8wVLR2zOkl0KIs0edg/xSpNnBKbwHh3+FmE=";
++    version = "11.7.14";
++    srcHash = "sha256-HBOspB+3c7ON9y5zzJFOdbSbj/Nx3VCTYu2WyoE+L9U=";
++    vendorHash = "sha256-G9wK9J7SUIV2XVZ77a3qNftbyKqLPDLFBuVSRC/9Yxo=";
++    npmDepsHash = "sha256-MQwf4kW8KtpTVzz1ZbFllqR/h8Jl6MdUBuzAoHFQkWk=";
+     lockfileOverlay = ''
+       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
+     '';
