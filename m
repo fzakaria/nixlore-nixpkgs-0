@@ -1,63 +1,52 @@
-From: "whoomee" <git@miglix.eu>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] darwin.mkAppleDerivation: use mesonMinimal
-Date: Tue, 03 Nov 2026 16:16:47 +0000
-Message-ID: <582736.patch.46d70c1d8f85@nixpkgs.nixlore.dev>
-In-Reply-To: <582736@nixpkgs.nixlore.dev>
-References: <582736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ninja: add ninjaMinimal variant
+Date: Tue, 03 Nov 2026 16:22:21 +0000
+Message-ID: <582739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582736/commits/46d70c1d8f85874f746a9adbf5e3ce8e7967ccd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582739
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix | 4 ++--
- pkgs/os-specific/darwin/mk-apple-derivation/default.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+See #582736.
 
-diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-index ea9c4ec12273..95df85cd726e 100644
---- a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-@@ -3,7 +3,7 @@
-   bison,
-   buildPackages,
-   flex,
--  meson,
-+  mesonMinimal,
-   mkAppleDerivation,
-   sourceRelease,
-   replaceVars,
-@@ -28,7 +28,7 @@ let
-   # bootstrap_cmds is used to build libkrb5, which is a transitive dependency of Meson due to OpenLDAP.
-   # This causes an infinite recursion unless Meson’s tests are disabled.
-   mkAppleDerivation' = mkAppleDerivation.override {
--    meson = meson.overrideAttrs { doInstallCheck = false; };
-+    mesonMinimal = mesonMinimal.overrideAttrs { doInstallCheck = false; };
-   };
- in
- mkAppleDerivation' {
-diff --git a/pkgs/os-specific/darwin/mk-apple-derivation/default.nix b/pkgs/os-specific/darwin/mk-apple-derivation/default.nix
-index c52ceea8e983..3a56c14449c9 100644
---- a/pkgs/os-specific/darwin/mk-apple-derivation/default.nix
-+++ b/pkgs/os-specific/darwin/mk-apple-derivation/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   bootstrapStdenv,
--  meson,
-+  mesonMinimal,
-   ninjaMinimal,
-   runCommand,
-   sourceRelease,
-@@ -70,7 +70,7 @@ lib.extendMkDerivation {
-         inherit xcodeProject;
- 
-         nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
--          meson
-+          mesonMinimal
-           ninjaMinimal
-           xcodeProjectCheckHook
-         ];
+~~Try to reduce darwin.mkAppleDerivation closure a bit by making ninja use python3Minimal, and by not using re2c for ninjaMinimal.~~
+Introduce ninjaMinimal which doesn't use re2c and doesn't buildDocs, allowing it to be built with just python3Minimal.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582739
+base-commit: acfb7306cb233e2da4fa691ffe91a1cf18582502
