@@ -1,27 +1,17 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauon: install AppStream metainfo file
-Date: Tue, 03 Nov 2026 21:49:52 +0000
-Message-ID: <577138.c6616274287@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2026 22:22:59 +0000
+Message-ID: <577138.r5760330290@nixpkgs.nixlore.dev>
 In-Reply-To: <577138@nixpkgs.nixlore.dev>
 References: <577138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577138#issuecomment-6616274287
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577138#pullrequestreview-5760330290
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577138`
-Commit: `c0d2461395971f5058ce8d36c9e03c6676fdeeb4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tauon
+Reviewed-by: jansol <jansol@users.noreply.github.com>
