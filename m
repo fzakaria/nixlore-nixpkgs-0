@@ -1,17 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls: enable structuredAttrs
-Date: Tue, 03 Nov 2026 13:36:34 +0000
-Message-ID: <582460.r5753097256@nixpkgs.nixlore.dev>
-In-Reply-To: <582460@nixpkgs.nixlore.dev>
-References: <582460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycrdt-websocket: 0.16.5 -> 0.16.6
+Date: Tue, 03 Nov 2026 13:49:17 +0000
+Message-ID: <582459.merged.1793713757@nixpkgs.nixlore.dev>
+In-Reply-To: <582459@nixpkgs.nixlore.dev>
+References: <582459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582460#pullrequestreview-5753097256
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582459
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
+Merged into master as 7d56171889222e7848a0c5ad4d467a8de8a1be73.
