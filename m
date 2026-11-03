@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.theben-conexa-smgw: 0.4.2 -> 0.4.3
-Date: Tue, 03 Nov 2026 09:53:17 +0000
-Message-ID: <582617.patch.b701ef2bb018@nixpkgs.nixlore.dev>
-In-Reply-To: <582617@nixpkgs.nixlore.dev>
-References: <582617@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_biome_2.5.15_=E2=86=92_2.6.4?=
+Date: Tue, 03 Nov 2026 09:56:21 +0000
+Message-ID: <582618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582617/commits/b701ef2bb01867672f650a12399e56818b2b5594
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582618
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/theben-conexa-smgw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/theben-conexa-smgw/default.nix b/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-index 92f60a51f8a0..75afc5887fb4 100644
---- a/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-+++ b/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "theben-conexa-smgw";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "michael.dluhosch";
-     repo = "theben-conexa-smgw";
-     tag = finalAttrs.version;
--    hash = "sha256-FglrhIpBtcFqlh5/rIXxOuDrvWJZsmYtIXYKFmRc6xw=";
-+    hash = "sha256-J3jM54kqXV0FywkxyjaGBVYY8duDYAVoY/MJg3C03qU=";
-   };
- 
-   build-system = [
+- Unstable (26.11)
+
+### Package name
+
+biome
+
+### Upstream version
+
+2.6.4
+
+### Nixpkgs version
+
+2.4.15
+
+### Changelog
+
+https://github.com/biomejs/biome/blob/main/packages/%40biomejs/biome/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@isabelroses @wrbbz 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/582618
