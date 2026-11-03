@@ -1,30 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: allow local networking on darwin
-Date: Tue, 03 Nov 2026 05:10:26 +0000
-Message-ID: <582318.c6595991427@nixpkgs.nixlore.dev>
-In-Reply-To: <582318@nixpkgs.nixlore.dev>
-References: <582318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: 1.16.0 -> 1.16.1
+Date: Tue, 03 Nov 2026 05:50:02 +0000
+Message-ID: <582334.c6596504700@nixpkgs.nixlore.dev>
+In-Reply-To: <582334@nixpkgs.nixlore.dev>
+References: <582334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582318#issuecomment-6595991427
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582334#issuecomment-6596504700
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 582318`
-Commit: [`82894776489d1875a169f6f7ffa99ad40c2d548a`](https://github.com/NixOS/nixpkgs/commit/82894776489d1875a169f6f7ffa99ad40c2d548a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82894776489d1875a169f6f7ffa99ad40c2d548a..pull/582318/head))
-Merge: [`6e7f1a2206888e1b0e3f091b66de80c87006571d`](https://github.com/NixOS/nixpkgs/commit/6e7f1a2206888e1b0e3f091b66de80c87006571d)
+Command: `nixpkgs-review pr 582334`
+Commit: [`a650ad4f13c0198e0f136a4a730c81013f1c44f3`](https://github.com/NixOS/nixpkgs/commit/a650ad4f13c0198e0f136a4a730c81013f1c44f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a650ad4f13c0198e0f136a4a730c81013f1c44f3..pull/582334/head))
+Merge: [`b9b4cbfd33348c61040d4658fcdaf7435ae370e2`](https://github.com/NixOS/nixpkgs/commit/b9b4cbfd33348c61040d4658fcdaf7435ae370e2)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41487870004/attempts/3
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41585679643/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/w0q1a4f0ln7v6jzh227cdxhjr7k1056h-protonmail-desktop-1.16.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rmzkli2ikqm5c0zlbvkczac8xmpqs12y-protonmail-desktop-1.16.1
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- protonmail-desktop
 
 ---
 ### `aarch64-linux`
@@ -35,4 +60,4 @@ Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/4148787000
 
   :white_check_mark: 1 package built:
 
-- ghgrab
+- protonmail-desktop
