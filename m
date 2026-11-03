@@ -1,55 +1,57 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] m1n1: elaborate the bare-metal Rust target platform
-Date: Tue, 03 Nov 2026 20:43:06 +0000
-Message-ID: <582820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] m1n1: elaborate the bare-metal Rust target platform
+Date: Tue, 03 Nov 2026 20:43:07 +0000
+Message-ID: <582820.patch.99fb7614611d@nixpkgs.nixlore.dev>
+In-Reply-To: <582820@nixpkgs.nixlore.dev>
+References: <582820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582820/commits/99fb7614611dc37483a7a18bb91e906664fe6495
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed this while reviewing #380005 by @MattSturgeon.
+Patching `stdenv.targetPlatform` with `lib.recursiveUpdate` left it an
+aarch64-linux platform with a few attrs overwritten: `isLinux`,
+`rust.isNoStdTarget`, `parsed` and `_withoutFunctions` still described
+aarch64-linux, so `lib.systems.equals` considered host and target equal.
 
-The way that `m1n1` was patching `stdenv.targetPlatform` with `lib.recursiveUpdate` left it an aarch64-linux platform with a few attrs overwritten: `isLinux`, `rust.isNoStdTarget`, `parsed` and `_withoutFunctions` still described aarch64-linux, so `lib.systems.equals` considered host and target equal.
+Use `lib.systems.elaborate` and `stdenv.override` instead. rustc now
+gets the same flags as any other no_std target: `--disable-docs`, and no
+`--enable-profiler`.
 
-I think the right thing to do here is to use `lib.systems.elaborate` and `stdenv.override` instead. That means rustc now gets the same flags as any other no_std target: `--disable-docs`, and no `--enable-profiler`.
-
-I haven't actually tested this m1n1, but I *did* build it on aarch64-linux.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582820
-base-commit: d385ae6ef66394e33bf486f4777917cebf252079
+ pkgs/by-name/m1/m1n1/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+index 385bca6e2f37..5ae6f2d9abf6 100644
+--- a/pkgs/by-name/m1/m1n1/package.nix
++++ b/pkgs/by-name/m1/m1n1/package.nix
+@@ -11,18 +11,18 @@
+ }:
+ 
+ let
+-  stdenvOpts = {
+-    targetPlatform.system = "aarch64-none-elf";
+-    targetPlatform.rust.rustcTarget = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-none-softfloat";
+-    targetPlatform.rust.rustcTargetSpec = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-none-softfloat";
++  # m1n1's Rust code targets bare-metal AArch64 without an FPU.
++  targetPlatform = lib.systems.elaborate {
++    config = "${stdenv.hostPlatform.parsed.cpu.name}-none-elf";
++    rust.rustcTarget = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-none-softfloat";
+   };
+   rust = buildPackages.rust.override {
+-    stdenv = lib.recursiveUpdate buildPackages.stdenv stdenvOpts;
++    stdenv = buildPackages.stdenv.override { inherit targetPlatform; };
+   };
+   rustPackages = rust.packages.stable.overrideScope (
+     f: p: {
+       rustc-unwrapped = p.rustc-unwrapped.override {
+-        stdenv = lib.recursiveUpdate p.rustc-unwrapped.stdenv stdenvOpts;
++        stdenv = p.rustc-unwrapped.stdenv.override { inherit targetPlatform; };
+       };
+     }
+   );
