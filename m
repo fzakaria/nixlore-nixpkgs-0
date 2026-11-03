@@ -1,41 +1,41 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmvs: cite the merged upstream fix for the CUDA error patch
-Date: Tue, 03 Nov 2026 23:07:54 +0000
-Message-ID: <582875.patch.7d8ac5c6e18c@nixpkgs.nixlore.dev>
-In-Reply-To: <582875@nixpkgs.nixlore.dev>
-References: <582875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: forward URLs from desktop entries
+Date: Tue, 03 Nov 2026 23:08:45 +0000
+Message-ID: <582842.c6617805685@nixpkgs.nixlore.dev>
+In-Reply-To: <582842@nixpkgs.nixlore.dev>
+References: <582842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582875/commits/7d8ac5c6e18c8deb2e1302b9165829209709bd4f
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582842#issuecomment-6617805685
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vendored patch cited cdcseacave/openMVS#1316, which was closed in
-favour of #1324. #1324 fixes the uninitialized error strings as part of a
-larger rework (e0ef7ee96f) that does not apply to 2.4.0, so the patch
-stays until the next release.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 582842`
+Commit: [`70c14277f3c83d6f37a65c94936b7485516df01a`](https://github.com/NixOS/nixpkgs/commit/70c14277f3c83d6f37a65c94936b7485516df01a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70c14277f3c83d6f37a65c94936b7485516df01a..pull/582842/head))
+Merge: [`b1f10fa2f80c1daacbcd5eaab250fadb564aa085`](https://github.com/NixOS/nixpkgs/commit/b1f10fa2f80c1daacbcd5eaab250fadb564aa085)
+
+Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/41736329397/attempts/1
+
 ---
- pkgs/by-name/op/openmvs/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/openmvs/package.nix b/pkgs/by-name/op/openmvs/package.nix
-index 505b1ba1bda1..c8e524c02154 100644
---- a/pkgs/by-name/op/openmvs/package.nix
-+++ b/pkgs/by-name/op/openmvs/package.nix
-@@ -48,8 +48,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     # Without a GPU, logging a CUDA error dereferences uninitialized strings and crashes instead of
--    # falling back to the CPU.
--    # https://github.com/cdcseacave/openMVS/pull/1316
-+    # falling back to the CPU. Fixed upstream after 2.4.0 by
-+    # https://github.com/cdcseacave/openMVS/commit/e0ef7ee96f3b4e69a265adf48a2a94db8ce47c2b
-+    # (https://github.com/cdcseacave/openMVS/pull/1324), which does not apply to 2.4.0.
-+    # Remove on the next release.
-     ./report-cuda-error-uninit.patch
-   ];
- 
+  :white_check_mark: 4 packages built:
+
+- discord-development
+- discord-canary
+- discord
+- discord-ptb
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
