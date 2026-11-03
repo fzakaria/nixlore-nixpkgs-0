@@ -1,40 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-11 -> GE-Proton11-12
-Date: Tue, 03 Nov 2026 09:01:41 +0000
-Message-ID: <582591.c6599499365@nixpkgs.nixlore.dev>
-In-Reply-To: <582591@nixpkgs.nixlore.dev>
-References: <582591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fabric: fix invoke 3 compat
+Date: Tue, 03 Nov 2026 09:01:58 +0000
+Message-ID: <582595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582591#issuecomment-6599499365
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582595
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Backport https://github.com/fabric/fabric/commit/7fa309db9dd5dac69079c1fb83b6f579555f7d53 which fixes compatibility with `invoke` 3.
 
-Command: `nixpkgs-review pr 582591`
-Commit: [`90a8c189543e5f1c5901a24a10688592b750926b`](https://github.com/NixOS/nixpkgs/commit/90a8c189543e5f1c5901a24a10688592b750926b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90a8c189543e5f1c5901a24a10688592b750926b..pull/582591/head))
-Merge: [`83b7c81ab955df0d272e86a94915f754b3405cfc`](https://github.com/NixOS/nixpkgs/commit/83b7c81ab955df0d272e86a94915f754b3405cfc)
+https://github.com/fabric/fabric/issues/2376
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/41606929051/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- proton-ge-bin
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- proton-ge-bin
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/582595
+base-commit: 8a800ddb3729088f11277ef0d20fbc59085bce3d
