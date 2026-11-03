@@ -1,46 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tantivy: 0.26.2 -> 0.27.0
-Date: Tue, 03 Nov 2026 07:08:13 +0000
-Message-ID: <582565.patch.b0877871275f@nixpkgs.nixlore.dev>
-In-Reply-To: <582565@nixpkgs.nixlore.dev>
-References: <582565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minuspod: 2.98.2 -> 2.101.11
+Date: Tue, 03 Nov 2026 07:10:35 +0000
+Message-ID: <582562.c6597651995@nixpkgs.nixlore.dev>
+In-Reply-To: <582562@nixpkgs.nixlore.dev>
+References: <582562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582565/commits/b0877871275fb6eebf54f2e3345ad9cf476cab05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582562#issuecomment-6597651995
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tantivy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tantivy/default.nix b/pkgs/development/python-modules/tantivy/default.nix
-index d086ad2b5098..acb58262466c 100644
---- a/pkgs/development/python-modules/tantivy/default.nix
-+++ b/pkgs/development/python-modules/tantivy/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tantivy";
--  version = "0.26.2";
-+  version = "0.27.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -23,12 +23,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "quickwit-oss";
-     repo = "tantivy-py";
-     tag = finalAttrs.version;
--    hash = "sha256-yxRwN4rR9RQKvXxPcg1bTOfmtt9bV4y8dMn54qKuUi8=";
-+    hash = "sha256-S3wB5etg9ZPSCXLqEeMCjWHvXr8IhVFZMiBXebG4cV0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-uzhP5DoAiZ9cUuxmE9l805q26XHZh70eREFqpxHEIWg=";
-+    hash = "sha256-ICz3hRuE5gNv73ea8iWK+5TDavgI4r6Pv2NGugPFork=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 582562`
+Commit: [`eb0ed2ca30621a97ea3dce4e4a81f2c8bdf5bc70`](https://github.com/NixOS/nixpkgs/commit/eb0ed2ca30621a97ea3dce4e4a81f2c8bdf5bc70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb0ed2ca30621a97ea3dce4e4a81f2c8bdf5bc70..pull/582562/head))
+Merge: [`131eeb21f306dc7da500a09832d61b1147317f10`](https://github.com/NixOS/nixpkgs/commit/131eeb21f306dc7da500a09832d61b1147317f10)
+
+Triggered by @tlvince (323761)
+Logs: https://github.com/tlvince/nixpkgs-review-gha/actions/runs/41593803321/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- minuspod
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- minuspod
