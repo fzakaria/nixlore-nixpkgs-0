@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: 2.2.4-21120 -> 2.2.5-21124
-Date: Tue, 03 Nov 2026 12:04:16 +0000
-Message-ID: <579823.r5751851917@nixpkgs.nixlore.dev>
-In-Reply-To: <579823@nixpkgs.nixlore.dev>
-References: <579823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-tools: 1.9 -> 1.10
+Date: Tue, 03 Nov 2026 13:55:21 +0000
+Message-ID: <579868.merged.1793714121@nixpkgs.nixlore.dev>
+In-Reply-To: <579868@nixpkgs.nixlore.dev>
+References: <579868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579823#pullrequestreview-5751851917
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Merged into master as 58b5afbaf9eaebcf72a8d7e552830a451876e225.
