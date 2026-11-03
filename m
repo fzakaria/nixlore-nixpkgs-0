@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/jellyfin-rpc: init at 1.12.0
-Date: Tue, 03 Nov 2026 19:56:09 +0000
-Message-ID: <573095.c6614024347@nixpkgs.nixlore.dev>
-In-Reply-To: <573095@nixpkgs.nixlore.dev>
-References: <573095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] scummvm: 2026.3.0 -> 2026.4.0, modernize, init games
+Date: Tue, 03 Nov 2026 20:50:08 +0000
+Message-ID: <573278.merged.1793739008@nixpkgs.nixlore.dev>
+In-Reply-To: <573278@nixpkgs.nixlore.dev>
+References: <573278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573095#issuecomment-6614024347
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's up with all this indirection in the derivation? Why aren't you building it from source?
+Merged into master as f5fd1515300ae27640b943550787edf225678dd8.
