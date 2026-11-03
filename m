@@ -1,15 +1,19 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: remove references from --version outputs to reduce closure size
-Date: Tue, 03 Nov 2026 02:22:53 +0000
-Message-ID: <582120.c6593792867@nixpkgs.nixlore.dev>
-In-Reply-To: <582120@nixpkgs.nixlore.dev>
-References: <582120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.citeproc-py: 0.11.1 -> 0.12.1
+Date: Tue, 03 Nov 2026 03:32:21 +0000
+Message-ID: <582135.r5746937093@nixpkgs.nixlore.dev>
+In-Reply-To: <582135@nixpkgs.nixlore.dev>
+References: <582135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582120#issuecomment-6593792867
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582135#pullrequestreview-5746937093
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to the same patching method as `pdns` package, and added `python3` package to disallowedReferences to avoid future regression.
+Approved.
+
+`python3Packages.duecredit` is already broken on trunk.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
