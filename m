@@ -1,110 +1,24 @@
-From: "Gliczy" <gliczy.h@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slade: refactor
-Date: Tue, 03 Nov 2026 13:52:20 +0000
-Message-ID: <582692.patch.8d9302518bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <582692@nixpkgs.nixlore.dev>
-References: <582692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.2.14 -> 7.2.15
+Date: Tue, 03 Nov 2026 13:52:27 +0000
+Message-ID: <582693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582692/commits/8d9302518bd31ca73ab0da2f8bb9bd863f58d818
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slade/package.nix | 51 ++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 25 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582677.
 
-diff --git a/pkgs/by-name/sl/slade/package.nix b/pkgs/by-name/sl/slade/package.nix
-index 5b656dc8daa4..6e79c5b6711f 100644
---- a/pkgs/by-name/sl/slade/package.nix
-+++ b/pkgs/by-name/sl/slade/package.nix
-@@ -3,26 +3,26 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  pkg-config,
--  which,
--  zip,
--  wxwidgets_3_3,
--  gtk3,
--  sfml_2,
--  fluidsynth,
-+  cpptrace,
-   curl,
-+  fluidsynth,
-   ftgl,
-   glew,
--  lua5_5,
--  mpg123,
--  wrapGAppsHook3,
--  libwebp,
-   glm,
--  libxmp,
-+  gtk3,
-   libarchive,
--  cpptrace,
--  nlohmann_json,
-+  libwebp,
-+  libxmp,
-+  lua5_5,
-   md4c,
-+  mpg123,
-+  nlohmann_json,
-+  pkg-config,
-+  sfml_2,
-+  which,
-+  wrapGAppsHook3,
-+  wxwidgets_3_3,
-+  zip,
- }:
- 
- let
-@@ -46,27 +46,27 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     which
--    zip
-     wrapGAppsHook3
-+    zip
-   ];
- 
-   buildInputs = [
--    wxwidgets_3_3
--    gtk3
--    sfml_2
--    fluidsynth
-+    cpptrace
-     curl
-+    fluidsynth
-     ftgl
-     glew
--    lua
--    mpg123
--    libwebp
-     glm
--    libxmp
-+    gtk3
-     libarchive
--    cpptrace
--    nlohmann_json
-+    libwebp
-+    libxmp
-+    lua
-     md4c
-+    mpg123
-+    nlohmann_json
-+    sfml_2
-+    wxwidgets_3_3
-   ];
- 
-   cmakeFlags = [
-@@ -76,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
- 
-+  # Force x11/xwayland to workaround the 3D view "spinning out" when running under wayland.
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix GDK_BACKEND : x11
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582693
+base-commit: 1d58bce2a6490e81448e75a9149e50af9cc64919
