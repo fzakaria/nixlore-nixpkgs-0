@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziglint: 0.7.1 -> 0.8.0
-Date: Tue, 03 Nov 2026 09:23:21 +0000
-Message-ID: <582526.c6599904594@nixpkgs.nixlore.dev>
-In-Reply-To: <582526@nixpkgs.nixlore.dev>
-References: <582526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OVMF{,Full}: migrate to by-name
+Date: Tue, 03 Nov 2026 10:20:34 +0000
+Message-ID: <582501.r5750463189@nixpkgs.nixlore.dev>
+In-Reply-To: <582501@nixpkgs.nixlore.dev>
+References: <582501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582526#issuecomment-6599904594
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582501#pullrequestreview-5750463189
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582603
+Approved.
+
+I understand @adamcstephens has a draft PR to improve the situation with the various copies of `OVMF`, but I think this is a good stop-gap measure while that effort is worked on.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
