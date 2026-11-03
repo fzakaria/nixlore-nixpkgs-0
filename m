@@ -1,53 +1,38 @@
-From: "nothub" <nothub@users.noreply.github.com>
+From: =?utf-8?q?Florian_H=C3=BCbner?= <fhuebner@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciiquarium-transparent: 1.6 -> 1.8
-Date: Tue, 03 Nov 2026 19:58:33 +0000
-Message-ID: <582806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciiquarium-transparent: 1.6 -> 1.8
+Date: Tue, 03 Nov 2026 19:58:34 +0000
+Message-ID: <582806.patch.ca3cb5057bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <582806@nixpkgs.nixlore.dev>
+References: <582806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582806/commits/ca3cb5057bc10a2a8c11e77e81dd498defb43077
 X-GitHub-Login: nothub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I bumped asciiquarium-transparent to v1.8 of which I am the [upstream](https://github.com/nothub/asciiquarium) maintainer.
-
-More infos can be found here:
-https://github.com/nothub/asciiquarium/blob/main/CHANGES.txt
-https://github.com/nothub/asciiquarium/compare/v1.6...v1.8
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582806
-base-commit: 6b3306381d04a9ecee90f87c6acc8dbb56278bd9
+ pkgs/by-name/as/asciiquarium-transparent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/as/asciiquarium-transparent/package.nix b/pkgs/by-name/as/asciiquarium-transparent/package.nix
+index bc18abe19e21..4bc1226c1604 100644
+--- a/pkgs/by-name/as/asciiquarium-transparent/package.nix
++++ b/pkgs/by-name/as/asciiquarium-transparent/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "asciiquarium-transparent";
+-  version = "1.6";
++  version = "1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "nothub";
+     repo = "asciiquarium";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-p9P9sJZhcNdlIxyz5ulFXFrwJaE7b48D4aWeoTWmIgk=";
++    hash = "sha256-RAZP0UEvu4VdAGvJvsrKcRpgfau8yYCE7rHfQlSJgFU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
