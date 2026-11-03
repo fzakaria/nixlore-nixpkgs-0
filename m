@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 1.5.0 -> 1.5.2
-Date: Tue, 03 Nov 2026 05:53:10 +0000
-Message-ID: <580979.c6596545394@nixpkgs.nixlore.dev>
-In-Reply-To: <580979@nixpkgs.nixlore.dev>
-References: <580979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtractor: 1.6.4 -> 1.7.0
+Date: Tue, 03 Nov 2026 05:58:18 +0000
+Message-ID: <580974.c6596613145@nixpkgs.nixlore.dev>
+In-Reply-To: <580974@nixpkgs.nixlore.dev>
+References: <580974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580979#issuecomment-6596545394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580974#issuecomment-6596613145
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 580979`
-Commit: [`c1dc2352dcb4e005b6e2f2ba970086fb6d7e9326`](https://github.com/NixOS/nixpkgs/commit/c1dc2352dcb4e005b6e2f2ba970086fb6d7e9326) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1dc2352dcb4e005b6e2f2ba970086fb6d7e9326..pull/580979/head))
-Merge: [`5a7d5d7765642a3573bdb47b204051431643cb92`](https://github.com/NixOS/nixpkgs/commit/5a7d5d7765642a3573bdb47b204051431643cb92)
+Command: `nixpkgs-review pr 580974`
+Commit: [`9b30dd69daffe72baff21de945fd712295d19886`](https://github.com/NixOS/nixpkgs/commit/9b30dd69daffe72baff21de945fd712295d19886) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b30dd69daffe72baff21de945fd712295d19886..pull/580974/head))
+Merge: [`579cb9c916413ff614e924318ed85d9258867f44`](https://github.com/NixOS/nixpkgs/commit/579cb9c916413ff614e924318ed85d9258867f44)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41586244458/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41586317379/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xxrcq1nvki7llvlgl3a0igysmbw3rvyp-samplv1-1.5.1
+  /nix/store/3mijzxzy04nv1syar54bmsxygm00panq-qtractor-1.6.5
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/s9rmg00psl5wpkvgz0ndx6c2qxpcffm2-samplv1-1.5.1
+  /nix/store/v5hlkrkbiw3k53ip13y1wahzcgkkkkb4-qtractor-1.6.5
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- samplv1
+- qtractor
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- samplv1
+- qtractor
