@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.13.2 -> 1.13.5
-Date: Tue, 03 Nov 2026 08:14:55 +0000
-Message-ID: <582576.merged.1793693695@nixpkgs.nixlore.dev>
-In-Reply-To: <582576@nixpkgs.nixlore.dev>
-References: <582576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] edhm-ui: 3.0.74 -> 3.0.75
+Date: Tue, 03 Nov 2026 08:16:05 +0000
+Message-ID: <582584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582576
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b91ab201980070e5d21cb29bf08715162577606b.
+Bot-based backport to `release-26.05`, triggered by a label in #582376.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582584
+base-commit: 60432a3bbb1442b5859440da5d7b6c74facaeadc
