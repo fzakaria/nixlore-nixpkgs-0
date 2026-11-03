@@ -1,27 +1,49 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sane-backends: avoid LD_LIBRARY_PATH fuckery
-Date: Tue, 03 Nov 2026 15:21:22 +0000
-Message-ID: <582714.rc4456673294@nixpkgs.nixlore.dev>
-In-Reply-To: <582714.patch.76e1f3350cc9@nixpkgs.nixlore.dev>
-References: <582714@nixpkgs.nixlore.dev> <582714.patch.76e1f3350cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pipewire: deprecate jack.enable
+Date: Tue, 03 Nov 2026 15:21:35 +0000
+Message-ID: <582717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582714#discussion_r4456673294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582717
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/config.nix b/pkgs/applications/graphics/sane/config.nix
-> @@ -7,12 +7,6 @@
-> [...]
->    installSanePath = path: ''
-> -    if [ -e "${path}/lib/sane" ]; then
-> -      find "${path}/lib/sane" -maxdepth 1 -not -type d | while read backend; do
-> -        symlink "$backend" "$out/lib/sane/$(basename "$backend")"
-> -      done
-> -    fi
-> -
->      if [ -e "${path}/etc/sane.d" ]; then
+This removes the other remaining use of global LD_LIBRARY_PATH in nixos.
 
-This whole thing can be simplified even more, but right now my big concern is LD_LIBRARY_PATH.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582717
+base-commit: 01f8e26d7cd6b2ed3fc6785bef0cd98384e74dfe
