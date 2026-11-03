@@ -1,81 +1,54 @@
-From: "Skye Soss" <skye@soss.website>
+From: "mmclinton" <mmclinton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 7.3-rc7 -> 7.4-rc1
-Date: Tue, 03 Nov 2026 23:47:30 +0000
-Message-ID: <582894.patch.2524586a6a02@nixpkgs.nixlore.dev>
-In-Reply-To: <582894@nixpkgs.nixlore.dev>
-References: <582894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spectral-mic: fetch source from GitHub
+Date: Tue, 03 Nov 2026 23:53:30 +0000
+Message-ID: <582895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582894/commits/2524586a6a020ea39333779a078fc51aec8a8347
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582895
+X-GitHub-Login: mmclinton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 13 ++++++++-----
- pkgs/os-specific/linux/kernel/kernels-org.json  |  4 ++--
- 2 files changed, 10 insertions(+), 7 deletions(-)
+I have migrated `spectral-mic`'s source from Codeberg to GitHub due to the Codeberg repository having been removed (by me). I have also updated my maintainer email.  
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 97308e82e99d..06daa5200f42 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -605,6 +605,8 @@ let
-       # Do not enable Nova drivers, which are still WIP. This is the Kconfig default.
-       NOVA_CORE = whenAtLeast "6.15" no;
-       DRM_NOVA = whenAtLeast "6.16" no;
-+
-+      ANDROID_BINDER_IPC_RUST = whenAtLeast "7.4" yes;
-     };
- 
-     sound = {
-@@ -1001,7 +1003,7 @@ let
-       KVM_ASYNC_PF = lib.mkIf (with stdenv.hostPlatform; isS390 || isx86) yes;
-       KVM_GENERIC_DIRTYLOG_READ_PROTECT = yes;
-       KVM_GUEST = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
--      KVM_MMIO = yes;
-+      KVM_MMIO = whenOlder "7.4" yes;
-       KVM_VFIO = yes;
-       KSM = yes;
-       VIRT_DRIVERS = yes;
-@@ -1441,11 +1443,11 @@ let
- 
-         FSL_MC_UAPI_SUPPORT = lib.mkIf (stdenv.hostPlatform.system == "aarch64-linux") yes;
- 
--        ANDROID_BINDER_IPC = {
-+        ANDROID_BINDER_IPC = whenOlder "7.4" {
-           optional = true;
-           tristate = "y";
-         };
--        ANDROID_BINDERFS = {
-+        ANDROID_BINDERFS = whenOlder "7.4" {
-           optional = true;
-           tristate = "y";
-         };
-@@ -1482,8 +1484,9 @@ let
-         WATCH_QUEUE = yes;
- 
-         # Enable coreboot firmware drivers.
--        # While these are called CONFIG_GOOGLE_*, they apply to coreboot systems in general.
--        GOOGLE_FIRMWARE = yes;
-+        # Before 7.4 these were called CONFIG_GOOGLE_*, but they apply to coreboot systems in general.
-+        GOOGLE_FIRMWARE = whenOlder "7.4" yes;
-+        COREBOOT_FIRMWARE = whenAtLeast "7.4" yes;
- 
-         # Disabled by default on POWER
-         ATA_BMDMA = yes;
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 80019be8bb8f..7c6c6db2849f 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.3-rc7",
--        "hash": "sha256:119ld4v32ydw63yj5jd15i9gmh3h3lbz3mvdrfnz9m6szyzsbm3g",
-+        "version": "7.4-rc1",
-+        "hash": "sha256:05jlqb9b7risa80zr78y7vxa7avii0pdmmlh1d994vr3vf0a0hrs",
-         "lts": false
-     },
-     "6.1": {
+Quick facts: 
+- GitHub's v0.10.0 tarball matches the existing hash, so `hash` is unchanged.
+- The output path has not changed and `nixpkgs-review` found no impacted packages. 
+- The package is not on a release branch, so no backport is needed. 
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582895
+base-commit: 98204b8c01a2c815ffa85771dc670b7debd88a06
