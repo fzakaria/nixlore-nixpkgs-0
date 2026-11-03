@@ -1,49 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: 2.14.2 -> 2.14.3
-Date: Tue, 03 Nov 2026 23:15:06 +0000
-Message-ID: <582876.patch.1c82ea4d44d8@nixpkgs.nixlore.dev>
-In-Reply-To: <582876@nixpkgs.nixlore.dev>
-References: <582876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 156.0.8078.79 -> 157.0.8103.38
+Date: Tue, 03 Nov 2026 23:24:32 +0000
+Message-ID: <582865.merged.1793748272@nixpkgs.nixlore.dev>
+In-Reply-To: <582865@nixpkgs.nixlore.dev>
+References: <582865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582876/commits/1c82ea4d44d8057e583eed930fab9b185b3b8283
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582865
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.3
-
-(cherry picked from commit 8850b5c82796b4b88caff1fe0f21787c57424548)
----
- pkgs/by-name/zi/zigbee2mqtt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-index 8ff835c3eebb..4799c576abaa 100644
---- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
-+++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-@@ -14,20 +14,20 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zigbee2mqtt";
--  version = "2.14.2";
-+  version = "2.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     tag = finalAttrs.version;
--    hash = "sha256-az/mbrflILDWSu3kIA280dJWqTlImh1s7FvHeu/DKe4=";
-+    hash = "sha256-Vz2zeVkO+L4/T1oagF6htU0oMFwJ6QrJ/WXEbYdymNQ=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10_latest;
-     fetcherVersion = 4;
--    hash = "sha256-D4qF40ZyyqHjveLvu56Vy6lRJF6LxxhU+79KlfLYhN4=";
-+    hash = "sha256-fdGPwyFR1hRJxaJRgayFLe/9xu3SkRm8fKDgSLX/wRY=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 45e4a1a6e7d72f52be4c659ead535904a12b2b58.
