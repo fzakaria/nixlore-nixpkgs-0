@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.opera: 0-unstable-2026-10-12 -> 0-unstable-2026-10-28
-Date: Tue, 03 Nov 2026 08:24:29 +0000
-Message-ID: <582585.patch.e30d9596a6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <582585@nixpkgs.nixlore.dev>
-References: <582585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: respect NIX_BUILD_CORES in checkPhase
+Date: Tue, 03 Nov 2026 08:30:29 +0000
+Message-ID: <582586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582585/commits/e30d9596a6d949af47d12bc8bc88157eafd230d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582586
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/opera.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ISC_TASK_WORKERS is read by bind
+[here](https://gitlab.isc.org/isc-projects/bind9/-/blob/769c3fb93a0a06b2f1f44b5156c4f7e52f57ef78/tests/isc/doh_test.c#L289) and defaults to all available CPUs if unset.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/opera.nix b/pkgs/by-name/li/libretroPackages/cores/opera.nix
-index b438f4e54cbf..29e699ac7cfb 100644
---- a/pkgs/by-name/li/libretroPackages/cores/opera.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/opera.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "opera";
--  version = "0-unstable-2026-10-12";
-+  version = "0-unstable-2026-10-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "opera-libretro";
--    rev = "684926fe2079ba12b59d99082291c0a8fe780c67";
--    hash = "sha256-c1z5bXKn+bcakhoN6u3pXbvLLjd7xHf4kIJl6ZoWJhE=";
-+    rev = "54fe4f3754e9b69c83ff50b5def5d6c60fef06ce";
-+    hash = "sha256-FpzDTvKN10FRHW32ds3/qRUhexk2nsGjyw0f8sbc+kE=";
-   };
- 
-   makefile = "Makefile";
+some of these tests are quite heavy, so it's nice to have `nix-build -A bind --cores 8` actually use only 8 cores instead of loading all available cores.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582586
+base-commit: 573530121c6e441df2321da0a75878f23f800191
