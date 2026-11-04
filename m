@@ -1,56 +1,109 @@
 From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] superlu_dist: 9.2.0 -> 9.3.1
-Date: Wed, 04 Nov 2026 06:12:00 +0000
-Message-ID: <583012.patch.be465062e0ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] hypre: fix the cmake include directory
+Date: Wed, 04 Nov 2026 06:12:01 +0000
+Message-ID: <583012.patch.e5892a905853@nixpkgs.nixlore.dev>
 In-Reply-To: <583012@nixpkgs.nixlore.dev>
 References: <583012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/be465062e0ad88a8ae968f3ac8a1833dbb96943a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/e5892a9058531f1bf7a10b5411a612f7edfd8202
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/xiaoyeli/superlu_dist/releases/tag/v9.3.1
+The CMake build for HYPRE currently installs headers to `$dev` but the
+CMake files lists the include directory as `$out`, which breaks downstream
+CMake consumers that try to link against HYPRE. This is an issue in the
+upstream source which likely only surfaces in Nixpkgs due to our CMake
+patching.
 
-Upstream no longer passes `-oversubscribe` to mpiexec in the tests
-(https://github.com/xiaoyeli/superlu_dist/issues/208), so the postPatch
-workaround is dropped.
+Concretely:
+
+- HYPRE installs the headers to `${CMAKE_INSTALL_INCLUDEDIR}`
+- HYPRE lists the include directory as `$<INSTALL_INTERFACE:include>`
+- The agree as long as `${CMAKE_INSTALL_INCLUDEDIR}` is left at the default
+- The Nixpkgs CMake hook sets `CMAKE_INSTALL_INCLUDEDIR=$dev/include` and
+  `CMAKE_INSTALL_LIBDIR=$out/lib`
+- This issue was not caught by the existing `passthru.tests` because CMake
+  only reports a missing dependency at generation time.
+
+While waiting for upstream to correct their CMake files, this commit patches
+them with the fix (replacing `$<INSTALL_INTERFACE:include>` with
+`$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>`). It also adds a test
+(`passthru.tests.cmake-link`) which links against HYPRE that fails on the
+current code but passes after this patch.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/su/superlu_dist/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/hy/hypre/package.nix | 42 ++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/su/superlu_dist/package.nix b/pkgs/by-name/su/superlu_dist/package.nix
-index c300133a5157..4c713530660a 100644
---- a/pkgs/by-name/su/superlu_dist/package.nix
-+++ b/pkgs/by-name/su/superlu_dist/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "superlu_dist";
--  version = "9.2.0";
-+  version = "9.3.1";
- 
-   __structuredAttrs = true;
- 
-@@ -34,16 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-     # Remove non‐free files.
-     postFetch = "rm $out/SRC/prec-independent/mc64ad_dist.c";
--    hash = "sha256-i/Gg+9oMNNRlviwXUSRkWNaLRZLPWZRtA1fGYqh2X0k=";
-+    hash = "sha256-YkPVgREiHjbdZrys1Fh0P4Gq7mE1Ca71XfP7o6R89wE=";
-   };
- 
--  # --oversubscribe unrecognized by mpich
--  # see https://github.com/xiaoyeli/superlu_dist/issues/208
--  postPatch = ''
--    substituteInPlace TEST/CMakeLists.txt \
--      --replace-fail "-oversubscribe" ""
--  '';
--
-   patches = [
-     ./mc64ad_dist-stub.patch
+diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
+index 34cc564db103..3e7908cc1f67 100644
+--- a/pkgs/by-name/hy/hypre/package.nix
++++ b/pkgs/by-name/hy/hypre/package.nix
+@@ -11,6 +11,7 @@
+   mpi,
+   llvmPackages,
+   mpiCheckPhaseHook,
++  runCommandCC,
+   isILP64 ? false,
+   mpiSupport ? true,
+   precision ? "double",
+@@ -47,8 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
+     })
    ];
+ 
++  postPatch = ''
++    # The relative `include` resolves to $out/include in the exported targets,
++    # but headers are installed to $dev/include.
++    substituteInPlace src/CMakeLists.txt src/config/cmake/HYPRE_CMakeUtilities.cmake \
++      --replace-fail '$<INSTALL_INTERFACE:include>' '$<INSTALL_INTERFACE:''${CMAKE_INSTALL_INCLUDEDIR}>'
++  ''
+   # fix sequence check
+-  postPatch = lib.optionalString (!mpiSupport) ''
++  + lib.optionalString (!mpiSupport) ''
+     substituteInPlace src/test/CMakeLists.txt \
+       --replace-fail ''\'''${MPIEXEC_EXECUTABLE} ''${MPIEXEC_NUMPROC_FLAG} 1' ""
+   '';
+@@ -98,6 +105,39 @@ stdenv.mkDerivation (finalAttrs: {
+         moduleNames = [ "HYPRE" ];
+         package = finalAttrs.finalPackage;
+       };
++      # find_package alone doesn't validate the imported target's include
++      # directories, so link against HYPRE::HYPRE as well.
++      cmake-link =
++        runCommandCC "hypre-cmake-link-test"
++          {
++            nativeBuildInputs = [ cmake ];
++            buildInputs = [ finalAttrs.finalPackage ];
++          }
++          ''
++            cat > CMakeLists.txt <<EOF
++            cmake_minimum_required(VERSION 3.21)
++            project(HypreLinkTest C)
++            find_package(HYPRE REQUIRED CONFIG)
++            add_executable(test main.c)
++            target_link_libraries(test PRIVATE HYPRE::HYPRE)
++            EOF
++
++            cat > main.c <<EOF
++            #include <stdio.h>
++            #include "HYPRE_utilities.h"
++            int main(void) {
++              char *version;
++              HYPRE_Version(&version);
++              printf("%s\n", version);
++              return 0;
++            }
++            EOF
++
++            cmake -B build
++            cmake --build build
++            build/test | tee $out
++            grep -F ${finalAttrs.version} $out
++          '';
+       ilp64 = hypre.override { isILP64 = true; };
+       single = hypre.override { precision = "single"; };
+       serial = hypre.override { mpiSupport = false; };
