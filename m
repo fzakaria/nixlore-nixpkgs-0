@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "backspace-phill" <backspace-phill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: 0.1.15-post0 -> 0.1.15-post2
-Date: Wed, 04 Nov 2026 18:00:57 +0000
-Message-ID: <583238.merged.1793815257@nixpkgs.nixlore.dev>
-In-Reply-To: <583238@nixpkgs.nixlore.dev>
-References: <583238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.41.2 -> 1.42.1
+Date: Wed, 04 Nov 2026 18:03:16 +0000
+Message-ID: <583252.closed.1793815396@nixpkgs.nixlore.dev>
+In-Reply-To: <583252@nixpkgs.nixlore.dev>
+References: <583252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583238
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583252
+X-GitHub-Login: backspace-phill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dfb547ca300ffa393fb878e9a13999d78191c9b.
+Closed without merging.
