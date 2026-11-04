@@ -1,47 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pixar Animation Studio OpenUSD Crate File Parsing Double Free Remote Code Execution Vulnerability
-Date: Wed, 04 Nov 2026 08:17:07 +0000
-Message-ID: <583070@nixpkgs.nixlore.dev>
+Subject: dysk before 3.8.2 Terminal Escape Sequence Injection via Mount Metadata
+Date: Wed, 04 Nov 2026 08:17:10 +0000
+Message-ID: <583071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583071
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3322)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3323)
 
-## [CVE-2026-92211](https://tracker.security.nixos.org/suggestions/by-id/65428) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-92211))
+## [CVE-2026-121547](https://tracker.security.nixos.org/suggestions/by-id/65485) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121547))
 
-**7.8 HIGH** | CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.0
+**1.0 LOW** | CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Pixar Animation Studio OpenUSD Crate File Parsing Double Free Remote Code Execution Vulnerability**
-Pixar Animation Studio OpenUSD Crate File Parsing Double Free Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Pixar Animation Studio OpenUSD. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.
-
-The specific flaw exists within the parsing of USDC and USDZ files. The issue results from the lack of validating the existence of an object prior to performing further free operations on the object. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-30428.
+**dysk before 3.8.2 Terminal Escape Sequence Injection via Mount Metadata**
+Canop dysk before 3.8.2 contains a terminal escape sequence injection vulnerability that allows local users to inject control sequences by crafting mount metadata rendered unsanitized in table and CSV output. Attackers can create FUSE mounts with ESC/OSC sequences in mount-point names or fsname, causing spoofed or hidden output and window-title changes when another user runs dysk.
 
 ### References
 
-- [ZDI-26-791](https://www.zerodayinitiative.com/advisories/ZDI-26-791/) (`x_research-advisory`)
-- [vendor-provided URL](https://github.com/PixarAnimationStudios/OpenUSD/commit/7c62a43d8823dd4e1ef8c49fc1d72729e1ce6e36) (`vendor-advisory`)
+- [GitHub Issue #125](https://github.com/Canop/dysk/issues/125) (`issue-tracking`)
+- https://github.com/Canop/dysk (`product`)
+- [Fix commit](https://github.com/Canop/dysk/commit/726f4f554d7c1ede21363c29b593ab130ca28d86) (`patch`)
+- https://github.com/Canop/dysk/blob/v3.8.1/cli/src/table.rs#L60-L75 (`technical-description`)
+- https://github.com/Canop/dysk/pull/126 (`patch`, `issue-tracking`, `technical-description`)
+- [VulnCheck Advisory: dysk before 3.8.2 Terminal Escape Sequence Injection via Mount Metadata](https://www.vulncheck.com/advisories/dysk-before-3.8.2-terminal-escape-sequence-injection-via-mount-metadata) (`third-party-advisory`)
 
 ### Additional comment
 ```
@@ -49,19 +67,13 @@ Needs a backport
 ```
 ## Affected packages
 
-- `openusd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openusd+in%3Atitle+-%3E+in%3Atitle))
-  - 26.05@master
-  - 25.05.01@release-26.05
-- `python313Packages.openusd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.openusd+in%3Atitle+-%3E+in%3Atitle))
-  - 26.05@master
-  - 25.05.01@release-26.05
-- `python314Packages.openusd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.openusd+in%3Atitle+-%3E+in%3Atitle))
-  - 26.05@master
-  - 25.05.01@release-26.05
+- `dysk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dysk+in%3Atitle+-%3E+in%3Atitle))
+  - 3.8.2@master
+  - 3.6.1@release-26.05
 
 ## Affected package maintainers
 
-@gador, @ShaddyDC
+@osbm, @k0ral
 
 # Next steps
 
@@ -69,4 +81,4 @@ Needs a backport
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583070
+GitHub: https://github.com/NixOS/nixpkgs/issues/583071
