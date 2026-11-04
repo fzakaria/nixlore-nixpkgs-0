@@ -1,12 +1,12 @@
 From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.plotext_6: init at 6.1.0
-Date: Wed, 04 Nov 2026 00:14:29 +0000
-Message-ID: <582912.patch.e59e63aeb487@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.quantconnect-stubs: init at 18289
+Date: Wed, 04 Nov 2026 00:14:30 +0000
+Message-ID: <582912.patch.b5a7e0d009fc@nixpkgs.nixlore.dev>
 In-Reply-To: <582912@nixpkgs.nixlore.dev>
 References: <582912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912/commits/e59e63aeb4878e653790a61ff9bb2c6f1d6cb32a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912/commits/b5a7e0d009fc86c599498d144c3d21dbe9111dc1
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,68 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (deepseek-v4.1-flash)
 ---
- pkgs/development/python-modules/plotext/6.nix | 41 +++++++++++++++++++
+ .../quantconnect-stubs/default.nix            | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/plotext/6.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quantconnect-stubs/default.nix
 
-diff --git a/pkgs/development/python-modules/plotext/6.nix b/pkgs/development/python-modules/plotext/6.nix
+diff --git a/pkgs/development/python-modules/quantconnect-stubs/default.nix b/pkgs/development/python-modules/quantconnect-stubs/default.nix
 new file mode 100644
-index 000000000000..76a94dd9acd5
+index 000000000000..1ddadc9ea5c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/plotext/6.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/quantconnect-stubs/default.nix
+@@ -0,0 +1,42 @@
 +{
-+  buildPythonPackage,
-+  fetchFromGitHub,
 +  lib,
++  buildPythonPackage,
++  fetchPypi,
++  matplotlib,
++  pandas,
++  python,
 +  setuptools,
-+  stdenv,
 +}:
 +
-+# 6.x reworks the API around figure objects and drops the module-level global
-+# state that `textual-plotext` (and therefore `fumis`) still relies on, so it is
-+# kept out of the default `plotext` attribute until that is resolved upstream.
-+buildPythonPackage rec {
-+  pname = "plotext";
-+  version = "6.1.0";
++buildPythonPackage (finalAttrs: {
++  pname = "quantconnect-stubs";
++  version = "18289";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "piccolomo";
-+    repo = "plotext";
-+    tag = version;
-+    hash = "sha256-K8OSufoYsQmjeBDtpxtYuNGipWF1FM53EoGNolsgVmQ=";
++  src = fetchPypi {
++    pname = "quantconnect_stubs";
++    inherit (finalAttrs) version;
++    hash = "sha256-dHQuNknLlQQCNQEGjWRBA+JcDTVVrvgbMPkLvmA4K3M=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  # `build_cpp.py` compiles the drawing kernel with plain `g++`, and the result
-+  # links against libstdc++.
-+  buildInputs = [ stdenv.cc.cc.lib ];
++  dependencies = [
++    matplotlib
++    pandas
++  ];
 +
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "plotext" ];
++  # The stubs are `.pyi` files and the `__init__.py` modules are only importable
++  # with pythonnet, so check that they were installed instead of importing them.
++  postInstallCheck = ''
++    test -f $out/${python.sitePackages}/AlgorithmImports/__init__.pyi
++    test -f $out/${python.sitePackages}/QuantConnect/Algorithm/__init__.pyi
++  '';
 +
 +  meta = {
-+    description = "Plotting directly in the terminal";
-+    mainProgram = "plotext";
-+    homepage = "https://github.com/piccolomo/plotext";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ samuela ];
++    description = "Type stubs for QuantConnect's LEAN engine";
++    homepage = "https://github.com/QuantConnect/quantconnect-stubs-generator";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nimakalantar ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7cbc8a3dd18..9b3e07173c42 100644
+index 9b3e07173c42..c131128853e7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13886,6 +13886,8 @@ self: super: with self; {
+@@ -17952,6 +17952,8 @@ self: super: with self; {
  
-   plotext = callPackage ../development/python-modules/plotext { };
+   quango = callPackage ../development/python-modules/quango { };
  
-+  plotext_6 = callPackage ../development/python-modules/plotext/6.nix { };
++  quantconnect-stubs = callPackage ../development/python-modules/quantconnect-stubs { };
 +
-   plotille = callPackage ../development/python-modules/plotille { };
+   quantile-forest = callPackage ../development/python-modules/quantile-forest { };
  
-   plotly = callPackage ../development/python-modules/plotly { };
+   quantile-python = callPackage ../development/python-modules/quantile-python { };
