@@ -1,119 +1,53 @@
-From: "Eman Resu" <elevenaka11@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] lib/modules: save thunks by avoiding inherit statements
-Date: Wed, 04 Nov 2026 06:38:03 +0000
-Message-ID: <583020.patch.40440ef72d40@nixpkgs.nixlore.dev>
-In-Reply-To: <583020@nixpkgs.nixlore.dev>
-References: <583020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.317 -> 2.1.318
+Date: Wed, 04 Nov 2026 06:39:23 +0000
+Message-ID: <583021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583020/commits/40440ef72d405d5beb86f380adbaee483ddeebaf
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583021
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 1b44928f10f6..9d1e41b60f9b 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -401,7 +401,7 @@ let
-         options = checked options;
-         config = checked (removeAttrs config [ "_module" ]);
-         _module = checked (config._module);
--        inherit (doCollect { }) graph;
-+        graph = (doCollect { }).graph;
-         inherit extendModules type class;
-       };
-     in
-@@ -597,7 +597,7 @@ let
- 
-           toModuleGraph = structuredModule: {
-             disabled = isDisabledModule structuredModule;
--            inherit (structuredModule) key;
-+            key = structuredModule.key;
-             file = structuredModule.module._file;
-             imports = map toModuleGraph structuredModule.modules;
-           };
-@@ -830,7 +830,7 @@ let
-             ''
-           else
-             mapAttrs (n: option: {
--              inherit (module) _file;
-+              _file = module._file;
-               pos = unsafeGetAttrPos n subtree;
-               options = option;
-             }) subtree
-@@ -844,7 +844,7 @@ let
-           mapAttrs (
-             n: value:
-             map (config: {
--              inherit (module) file;
-+              file = module.file;
-               config =
-                 if isAttrs config then
-                   config
-@@ -865,7 +865,7 @@ let
-         map (
-           module:
-           mapAttrs (n: value: {
--            inherit (module) file;
-+            file = module.file;
-             inherit value;
-           }) module.config
-         ) configs
-@@ -1211,12 +1211,12 @@ let
-         # yield a value computed from the definitions
-         if opt ? apply then opt.apply res.mergedValue else res.mergedValue
-       );
--      inherit (res.defsFinal') highestPrio;
-+      highestPrio = res.defsFinal'.highestPrio;
-       definitions = catAttrs "value" res.defsFinal;
-       files = catAttrs "file" res.defsFinal;
-       definitionsWithLocations = res.defsFinal;
--      inherit (res) isDefined;
--      inherit (res.checkedAndMerged) valueMeta;
-+      isDefined = res.isDefined;
-+      valueMeta = res.checkedAndMerged.valueMeta;
-       # This allows options to be correctly displayed using `${options.path.to.it}`
-       __toString = _: showOption loc;
-     };
-@@ -1277,7 +1277,7 @@ let
-                 value
-               else
-                 {
--                  inherit (m) file;
-+                  file = m.file;
-                   inherit value;
-                 }
-             ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
-@@ -1296,7 +1296,7 @@ let
-         in
-         {
-           values = defsSorted;
--          inherit (defsFiltered) highestPrio;
-+          highestPrio = defsFiltered.highestPrio;
-         };
-     defsFinal = defsFinal'.values;
- 
-@@ -1532,7 +1532,7 @@ let
-           def
-           // {
-             value = def.value.content;
--            inherit (def.value) priority;
-+            priority = def.value.priority;
-           }
-         else
-           def;
-@@ -1597,7 +1597,7 @@ let
-       in
-       {
-         value = merging.mergedValue;
--        inherit (merging.defsFinal') highestPrio;
-+        highestPrio = merging.defsFinal'.highestPrio;
-       }
-     ) defsByAttr;
- 
+Lockstep bump of claude-code and vscode-extensions.anthropic.claude-code to 2.1.318 (supersedes #582548, which only bumps the extension to 2.1.317).
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583021
+base-commit: c71344decbf3caf14de7caa4d15c81ae03a76c87
