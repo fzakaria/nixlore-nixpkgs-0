@@ -1,15 +1,38 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxmgr: init at 1.0.0
-Date: Wed, 04 Nov 2026 22:35:14 +0000
-Message-ID: <583289.c6643888162@nixpkgs.nixlore.dev>
-In-Reply-To: <583289@nixpkgs.nixlore.dev>
-References: <583289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.3.5 -> 3.3.6
+Date: Wed, 04 Nov 2026 22:51:18 +0000
+Message-ID: <583282.r5777045593@nixpkgs.nixlore.dev>
+In-Reply-To: <583282@nixpkgs.nixlore.dev>
+References: <583282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583289#issuecomment-6643888162
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583282#pullrequestreview-5777045593
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs. Could you verify that you have read our automation/AI policy and that your PR complies with it? We generally request that you use the default template when submitting; it provides lots of helpful information for both you and reviewers.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583282 --tests`
+Commit: `c5075aa5b6f6c5e02cf4ab76db542a0b65a39fb1`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- immich.tests.immich (immich-machine-learning.tests.immich)
+- immich.tests.immich-vectorchord-reindex
+
+  ✅ 3 packages built:
+
+- immich-cli
+- immich-machine-learning
+- immich
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
