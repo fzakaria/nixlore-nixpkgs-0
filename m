@@ -1,23 +1,39 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "homek1llua" <homek1llua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-periphery: 2.5.1 -> 2.5.2
-Date: Wed, 04 Nov 2026 19:00:17 +0000
-Message-ID: <583280.rc4471953368@nixpkgs.nixlore.dev>
-In-Reply-To: <583280.patch.e64cf9ee720d@nixpkgs.nixlore.dev>
-References: <583280@nixpkgs.nixlore.dev> <583280.patch.e64cf9ee720d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nxmgr: init at 1.0.0
+Date: Wed, 04 Nov 2026 19:02:13 +0000
+Message-ID: <583288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583280#discussion_r4471953368
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583288
+X-GitHub-Login: homek1llua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c-/c-periphery/package.nix b/pkgs/by-name/c-/c-periphery/package.nix
-> @@ -5,27 +5,21 @@
->    cmake,
->  }:
->  
-> -stdenv.mkDerivation (finalAttrs: {
-> +stdenv.mkDerivation (_finalAttrs: {
+    ### Summary
+    
+    - **Package name**: `nxmgr`
+    - **Version**: `1.0.0`
+    - **Homepage**: https://github.com/homek1llua/nxmgr
+    - **License**: MIT
+    
+    ### Description
+    
+    `nxmgr` is a fast, declarative command-line package manager for NixOS. It provides standard package management commands (`search`, `install`, `remove`, `list`, `info`, `update`,
+    `rollback`) while remaining fully declarative by managing `/etc/nixos/packages.nix` and synchronizing with `nixos-rebuild switch`.
+    
+    ### Motivation
 
-What is wrong with finalAttrs?
+    Simplifies the day-to-day workflow for users coming from traditional distributions (like Arch or Debian) by automating package additions to configuration files and providing sub-second
+    package search via the NixOS search index.
+
+    ### Checklist
+
+    - [x] Package adheres to the `pkgs/by-name` convention.
+    - [x] Package builds successfully on `x86_64-linux` (`nix-build -A nxmgr`).
+    - [x] Tested execution of commands (`pkg help`, `pkg search`, `nx`).
+    - [x] Code is licensed under MIT.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583288
+base-commit: aaa1f248d2772e6a792e88b4453d5521c43bd2a9
