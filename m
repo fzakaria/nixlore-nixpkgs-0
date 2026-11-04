@@ -1,27 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.8.1 -> 1.8.2
-Date: Wed, 04 Nov 2026 20:26:17 +0000
-Message-ID: <582839.c6641274687@nixpkgs.nixlore.dev>
-In-Reply-To: <582839@nixpkgs.nixlore.dev>
-References: <582839@nixpkgs.nixlore.dev>
+Subject: Re: nixos/noctalia-greeter: greeter finds no sessions (session dirs not passed via XDG_DATA_DIRS)
+Date: Wed, 04 Nov 2026 21:06:33 +0000
+Message-ID: <582861.c6642117189@nixpkgs.nixlore.dev>
+In-Reply-To: <582861@nixpkgs.nixlore.dev>
+References: <582861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582839#issuecomment-6641274687
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582861#issuecomment-6642117189
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582839`
-Commit: `ce4ce3e3bea994418a79e2b25c575d87f7f0e2f6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- carapace
+Well, I have certainly not had this problem. I'm using noctalia-greeter for my daily driver. To be fair I'm not against adding said line to the module, but also I'm very puzzled how you're running into this bug. Also, don't set `sessionPackages` manually, there's an umbriel module: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/wayland/umbriel.nix
