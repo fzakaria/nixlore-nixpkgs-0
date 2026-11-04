@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JeffDess" <JeffDess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-mermaid: 2.1.0 -> 2.1.1
-Date: Wed, 21 Oct 2026 23:26:35 +0000
-Message-ID: <480552.merged.1792625195@nixpkgs.nixlore.dev>
-In-Reply-To: <480552@nixpkgs.nixlore.dev>
-References: <480552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openconnect: add update script
+Date: Wed, 04 Nov 2026 02:22:15 +0000
+Message-ID: <480375.c6620810154@nixpkgs.nixlore.dev>
+In-Reply-To: <480375@nixpkgs.nixlore.dev>
+References: <480375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480552
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480375#issuecomment-6620810154
+X-GitHub-Login: JeffDess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0084d6d01f65b5dceae02219aa273876ed62fe3.
+Sorry, it's been so long! 
+Package move to `by-name` has already been merged in #529731, no need to address that here anymore.
+
+I've noticed openconnect has made two releases last June, so I guess we can use `nix-update-script` instead of `unstableGitUpdater`. @Pandapip1 You suggested following `master` branch earlier, but tags make more sense now?
