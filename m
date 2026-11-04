@@ -1,22 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: add libudev so that ZED can perform its auto-online role
-Date: Tue, 03 Nov 2026 23:52:23 +0000
-Message-ID: <570873.rc4461864121@nixpkgs.nixlore.dev>
-In-Reply-To: <570873.patch.eb9a1e56e011@nixpkgs.nixlore.dev>
-References: <570873@nixpkgs.nixlore.dev> <570873.patch.eb9a1e56e011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-08-06 -> 0-unstable-2026-10-17
+Date: Wed, 04 Nov 2026 01:17:58 +0000
+Message-ID: <570847.r5761848782@nixpkgs.nixlore.dev>
+In-Reply-To: <570847@nixpkgs.nixlore.dev>
+References: <570847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570873#discussion_r4461864121
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570847#pullrequestreview-5761848782
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -180,6 +180,7 @@ let
->            attr
->            libtirpc
->            pam
-> +          systemdMinimal
+Approved.
 
-This should be `udev`, not `systemdMinimal`. A) When something actually just needs `libudev`, it's best to use the `udev` package because that conditionally selects other implementations depending on the nixpkgs config, and B) Even if it needs specifically systemd's implementation, when something just needs systemd's `libsystemd` or `libudev` and not anything else, it should use `systemdLibs`.
+Reviewed-by: smancill <smancill@users.noreply.github.com>
