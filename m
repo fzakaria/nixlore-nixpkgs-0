@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zizmor: 1.31.1 -> 1.32.0
-Date: Wed, 04 Nov 2026 00:29:09 +0000
-Message-ID: <582925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zizmor: 1.31.1 -> 1.32.0
+Date: Wed, 04 Nov 2026 00:29:10 +0000
+Message-ID: <582925.patch.32990e4a8540@nixpkgs.nixlore.dev>
+In-Reply-To: <582925@nixpkgs.nixlore.dev>
+References: <582925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582925/commits/32990e4a8540e6d091b8090fb8a4984f2f8dcf21
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/zizmorcore/zizmor/releases/tag/v1.32.0
 Diff: https://github.com/zizmorcore/zizmor/compare/v1.31.1...v1.32.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582925
-base-commit: 06f60b38728adf1ee8a86451b9cd3b59db836cac
+ pkgs/by-name/zi/zizmor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
+index c960887dd5a0..20a2ef7e0c67 100644
+--- a/pkgs/by-name/zi/zizmor/package.nix
++++ b/pkgs/by-name/zi/zizmor/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zizmor";
+-  version = "1.31.1";
++  version = "1.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zizmorcore";
+     repo = "zizmor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eoFgGUBA4OjzW9ktCx25Ydg2ckIcBxLerEDRr4IFFfA=";
++    hash = "sha256-wBBMF6FNwzlJiVag5tE64YnDf5Se+J5kJ/beVfg9H/Q=";
+   };
+ 
+-  cargoHash = "sha256-i1tFtUUg7QOgepVjJH+KWtGh/Cw7oiSDQloh+eqc3yk=";
++  cargoHash = "sha256-b7tcTvECEFb1fBVSo6y+NL4YognKuOBjAVMIyrCXZGQ=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
