@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] suitesparse: 7.10.0 -> 7.14.1
-Date: Wed, 04 Nov 2026 21:00:53 +0000
-Message-ID: <485208.closed.1793826053@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 21:00:54 +0000
+Message-ID: <485208.reopened.1793826054@nixpkgs.nixlore.dev>
 In-Reply-To: <485208@nixpkgs.nixlore.dev>
 References: <485208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
