@@ -1,52 +1,129 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freetype: 2.14.3 -> 2.15.0, adopt
-Date: Wed, 04 Nov 2026 18:36:04 +0000
-Message-ID: <583279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freetype: 2.14.3 -> 2.15.0
+Date: Wed, 04 Nov 2026 18:36:05 +0000
+Message-ID: <583279.patch.0c0148cbe048@nixpkgs.nixlore.dev>
+In-Reply-To: <583279@nixpkgs.nixlore.dev>
+References: <583279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583279/commits/0c0148cbe048952346d4786a6cc69a63bfd44c91
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/freetype/freetype/-/raw/VER-2-15-0/docs/CHANGES
-
-Changelog notes: "Continued efforts to scrutinize FreeType with AI tools resulted in more bugs being fixed, some with  potential security implications (e.g., CVE-2026-95512)."
-We previously added a couple of unreleased patches already, see #528652. I don't have the capacity to check in depth whether there were any other security-relevant fixes in the meantime, but based on a quick glance at merged upstream PRs that doesn't seem to be the case, so I'm not adding a security label to this PR for now.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (only package itself atm, no tests)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583279
-base-commit: b731781b09ab3940eff22b06393ad81162ff5f23
+ .../fr/freetype/enable-table-validation.patch |  4 +-
+ pkgs/by-name/fr/freetype/package.nix          | 53 +------------------
+ 2 files changed, 4 insertions(+), 53 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetype/enable-table-validation.patch b/pkgs/by-name/fr/freetype/enable-table-validation.patch
+index bd964c3342d8..e05d9bd02c0b 100644
+--- a/pkgs/by-name/fr/freetype/enable-table-validation.patch
++++ b/pkgs/by-name/fr/freetype/enable-table-validation.patch
+@@ -3,7 +3,7 @@ Index: freetype-2.10.0/modules.cfg
+ --- freetype-2.10.0.orig/modules.cfg
+ +++ freetype-2.10.0/modules.cfg
+ @@ -120,6 +120,6 @@ AUX_MODULES += cache
+- # TrueType GX/AAT table validation.  Needs ftgxval.c below.
++ # TrueType GX/AAT table validation.  Needs `ftgxval.c' below.
+  #
+ -# AUX_MODULES += gxvalid
+ +AUX_MODULES += gxvalid
+@@ -11,7 +11,7 @@ Index: freetype-2.10.0/modules.cfg
+  # Support for streams compressed with gzip (files with suffix .gz).
+  #
+ @@ -143,6 +143,6 @@ AUX_MODULES += bzip2
+- # OpenType table validation.  Needs ftotval.c below.
++ # OpenType table validation.  Needs `ftotval.c' below.
+  #
+ -# AUX_MODULES += otvalid
+ +AUX_MODULES += otvalid
+diff --git a/pkgs/by-name/fr/freetype/package.nix b/pkgs/by-name/fr/freetype/package.nix
+index 460e787f59a6..5c07d83f9e4b 100644
+--- a/pkgs/by-name/fr/freetype/package.nix
++++ b/pkgs/by-name/fr/freetype/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   buildPackages,
+   pkgsHostHost,
+   pkg-config,
+@@ -13,7 +12,6 @@
+   brotli,
+   libpng,
+   gnumake,
+-  glib,
+ 
+   # FreeType supports LCD filtering (colloquially referred to as sub-pixel rendering).
+   # LCD filtering is also known as ClearType and covered by several Microsoft patents.
+@@ -40,11 +38,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freetype";
+-  version = "2.14.3";
++  version = "2.15.0";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/freetype/freetype-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-NrxPHMQTM1No7mVsQq/KZcWjmH6HaMwozxG6d154Wl8=";
++    hash = "sha256-k81H63GcMlEH8tPPCH0GKZ6UTDtIpAtVU3MCME3qHdU=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -66,53 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./enable-table-validation.patch
+-
+-    # https://project-zero.issues.chromium.org/issues/505355061
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1419
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1420
+-    (fetchpatch {
+-      name = "truetype-shz-limit-heap-buffer-overflow-part1.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/1803559c4ee407d0bcbf2a67dbe96690cee869d2.patch";
+-      hash = "sha256-zxtJ2pJz8pNofgYrJ6c8/eZqRvxTotanF2IdU9ckpM4=";
+-    })
+-    (fetchpatch {
+-      name = "truetype-shz-limit-heap-buffer-overflow-part2.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/7d600a022e1d813e85a8c94ffd395f6135872267.patch";
+-      hash = "sha256-aHE11C9Cr23D2lqNmTVUDA5E07xxUm+AcYdWJG9zLFs=";
+-    })
+-
+-    # https://project-zero.issues.chromium.org/issues/505357209
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1421
+-    (fetchpatch {
+-      name = "truetype-iup-integer-overflow.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/7974be74d8b5a2fbf99aa88f0461d1f80af51cee.patch";
+-      hash = "sha256-b5Px0ALsnC5K1+601YioAjCLkLVXNnvTIZ1aQtCeNoQ=";
+-    })
+-
+-    # https://project-zero.issues.chromium.org/issues/506902245
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1423
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/428
+-    (fetchpatch {
+-      name = "truetype-variation-handling-signednes-mismatch.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/0d45c7f1911bc6db0bf072eea0c8cdccd77bc6b3.patch";
+-      hash = "sha256-bw/9O86sZQa+vwdgx2MTqxWi6vjMcRTyC42ba9CaZ3I=";
+-    })
+-
+-    # prerequisite for the below to apply, since this changes formatting of
+-    # affected code.
+-    (fetchpatch {
+-      name = "ftobjs-formatting.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/590b77014bd920d0bdf64c039fddbce89a288b83.patch";
+-      hash = "sha256-govOzLBzQMAjSKABVFryDnSn2by2f/W9BgGG3o+qSuE=";
+-    })
+-
+-    # https://project-zero.issues.chromium.org/issues/507321912
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1425
+-    (fetchpatch {
+-      name = "sub-byte-bitmaps-heap-buffer-over-read.patch";
+-      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/cbe12767ea73d1006edc75fcd61c0b0d2a88f34e.patch";
+-      hash = "sha256-jMeqY9uX7Ryfdd8icGDT4kEKl6aGRWafSN8GzOhGW7g=";
+-    })
+   ]
+   ++ lib.optional useEncumberedCode ./enable-subpixel-rendering.patch;
+ 
