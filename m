@@ -1,31 +1,17 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: enable structuredAttrs
-Date: Wed, 04 Nov 2026 16:28:43 +0000
-Message-ID: <583223.patch.71d48b0a4bff@nixpkgs.nixlore.dev>
-In-Reply-To: <583223@nixpkgs.nixlore.dev>
-References: <583223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: use systemdLibs instead of systemd
+Date: Wed, 04 Nov 2026 16:29:44 +0000
+Message-ID: <583222.r5771938342@nixpkgs.nixlore.dev>
+In-Reply-To: <583222@nixpkgs.nixlore.dev>
+References: <583222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583223/commits/71d48b0a4bffbcff37534f594546c2714e7cea39
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583222#pullrequestreview-5771938342
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buf/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
-index e3303208024e..c3fa9a504da5 100644
---- a/pkgs/by-name/bu/buf/package.nix
-+++ b/pkgs/by-name/bu/buf/package.nix
-@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
-   pname = "buf";
-   version = "1.75.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
