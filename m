@@ -1,17 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Wed, 04 Nov 2026 02:49:31 +0000
-Message-ID: <574229.r5762522747@nixpkgs.nixlore.dev>
-In-Reply-To: <574229@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.3.12
+Date: Wed, 04 Nov 2026 07:20:52 +0000
+Message-ID: <574091.c6625100870@nixpkgs.nixlore.dev>
+In-Reply-To: <574091@nixpkgs.nixlore.dev>
+References: <574091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#pullrequestreview-5762522747
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574091#issuecomment-6625100870
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+@yzhou216 the issue you encountered is due to https://github.com/NixOS/nixpkgs/issues/577387, which is independent of this PR. https://github.com/NixOS/nixpkgs/pull/574271 shows that it has been reverted to 0.15.2 which is working fine. And in https://github.com/NixOS/nixpkgs/issues/577387#issuecomment-6542376753 it is stated that it will be upgraded to 0.19.3 after the branch off. So, I think the incus-spawn upgrade to 0.13.2 can go in fine. I'll try to get the merge bot to act on it
