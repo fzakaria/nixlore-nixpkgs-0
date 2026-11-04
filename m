@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redis: fix cross compilation
-Date: Wed, 04 Nov 2026 08:36:45 +0000
-Message-ID: <577514.rc4465387906@nixpkgs.nixlore.dev>
-In-Reply-To: <577514.patch.86fe0a62745d@nixpkgs.nixlore.dev>
-References: <577514@nixpkgs.nixlore.dev> <577514.patch.86fe0a62745d@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 08:39:01 +0000
+Message-ID: <577514.rc4465408129@nixpkgs.nixlore.dev>
+In-Reply-To: <577514.rc4465387906@nixpkgs.nixlore.dev>
+References: <577514@nixpkgs.nixlore.dev> <577514.rc4465387906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577514#discussion_r4465387906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577514#discussion_r4465408129
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --replace-fail 'CC = gcc' 'CC ?= gcc' \
 > +        --replace-fail 'LD = gcc' 'LD ?= gcc'
 
-```suggestion
-        --replace-fail 'LD = gcc' 'LD = $(CC)'
-```
+`stdenv` already set `LD` making `?=` does nothing here. Also saw upstream's pr doing this (https://github.com/redis/redis/pull/15458)
