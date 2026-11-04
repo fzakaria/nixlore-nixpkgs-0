@@ -1,12 +1,12 @@
 From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: regenerate package set, keep lua on lua5_4
-Date: Tue, 03 Nov 2026 23:22:15 +0000
-Message-ID: <579182.r5760899067@nixpkgs.nixlore.dev>
-In-Reply-To: <579182@nixpkgs.nixlore.dev>
-References: <579182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.changelog-d: fix
+Date: Wed, 04 Nov 2026 00:10:29 +0000
+Message-ID: <579188.r5761310923@nixpkgs.nixlore.dev>
+In-Reply-To: <579188@nixpkgs.nixlore.dev>
+References: <579188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579182#pullrequestreview-5760899067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579188#pullrequestreview-5761310923
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I tested this actually produces the same store paths with and without the patch
+LGTM
 
 Reviewed-by: mikatammi <mikatammi@users.noreply.github.com>
