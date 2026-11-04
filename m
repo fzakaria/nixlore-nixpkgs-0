@@ -1,192 +1,110 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] lib/modules/mergeOptionDecls: special-case a single declaration
-Date: Wed, 04 Nov 2026 06:37:51 +0000
-Message-ID: <583020.patch.d9cbd05f0da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] lib/modules/collectModules: only pass `args` once
+Date: Wed, 04 Nov 2026 06:37:52 +0000
+Message-ID: <583020.patch.855f47f80795@nixpkgs.nixlore.dev>
 In-Reply-To: <583020@nixpkgs.nixlore.dev>
 References: <583020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583020/commits/d9cbd05f0da8b8a2c7f01db2cf24b6dcf70c3165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583020/commits/855f47f80795922641b41d9711da60baa879259a
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Saves unnecessary function calls, since args are always constant.
 ---
- lib/modules.nix | 162 ++++++++++++++++++++++++++++--------------------
- 1 file changed, 94 insertions(+), 68 deletions(-)
+ lib/modules.nix | 31 ++++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 95a5ef065eba..ec808c86bc00 100644
+index ec808c86bc00..1270ecba894b 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1051,75 +1051,101 @@ let
-     : 2\. Function argument
-   */
-   mergeOptionDecls =
--    loc:
--    foldl'
--      (
--        res: opt:
--        let
--          optOptions = opt.options;
--          typeSet =
--            if res ? type && optOptions ? type then
--              let
--                mergedType = res.type.typeMerge optOptions.type.functor;
--              in
--              if mergedType != null then
--                {
--                  type = mergedType;
--                }
--              else
--                # Keep in sync with the same error below!
--                throw
--                  "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
--            else
--              { };
--          getSubModules = optOptions.type.getSubModules or null;
--          submodules =
--            if getSubModules != null then
--              map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
--            else
--              res.options;
--        in
--        if
--          (res ? default && optOptions ? default)
--          || (res ? example && optOptions ? example)
--          || (res ? description && optOptions ? description)
--          || (res ? apply && optOptions ? apply)
--        then
--          # Keep in sync with the same error above!
--          throw
--            "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
--        else
--          optOptions
--          // res
--          // {
--            declarations = res.declarations ++ [ opt._file ];
--            # In the case of modules that are generated dynamically, we won't
--            # have exact declaration lines; fall back to just the file being
--            # evaluated.
--            declarationPositions =
--              res.declarationPositions
--              ++ (
--                if opt.pos != null then
--                  [ opt.pos ]
--                else
--                  [
--                    {
--                      file = opt._file;
--                      line = null;
--                      column = null;
--                    }
--                  ]
--              );
--            options = submodules;
--          }
--          // typeSet
--      )
--      {
-+    loc: decls:
-+    if length decls == 1 then
-+      let
-+        opt = head decls;
-+        optOptions = opt.options;
-+        getSubModules = optOptions.type.getSubModules or null;
-+      in
-+      optOptions
-+      // {
-         inherit loc;
--        declarations = [ ];
--        declarationPositions = [ ];
--        options = [ ];
--      };
-+        declarations = [ opt._file ];
-+        declarationPositions =
-+          if opt.pos != null then
-+            [ opt.pos ]
-+          else
-+            [
-+              {
-+                file = opt._file;
-+                line = null;
-+                column = null;
-+              }
-+            ];
-+        options =
-+          if getSubModules != null then map (setDefaultModuleLocation opt._file) getSubModules else [ ];
-+      }
-+    else
-+      foldl'
-+        (
-+          res: opt:
+@@ -414,19 +414,20 @@ let
+   # Collects all modules recursively through `import` statements, filtering out
+   # all modules in disabledModules.
+   collectModules =
+-    class:
++    class: modulesPath: initialModules: args:
+     let
++      applyModuleArgs' = applyModuleArgs args;
+ 
+       # Like unifyModuleSyntax, but also imports paths and calls functions if necessary
+       loadModule =
+-        args: fallbackFile: fallbackKey: m:
++        fallbackFile: fallbackKey: m:
+         if isFunction m then
+-          unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgs fallbackKey m args)
++          unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgs' fallbackKey m)
+         else if isAttrs m then
+           if m._type or "module" == "module" then
+             unifyModuleSyntax fallbackFile fallbackKey m
+           else if m._type == "if" || m._type == "override" then
+-            loadModule args fallbackFile fallbackKey { config = m; }
++            loadModule fallbackFile fallbackKey { config = m; }
+           else
+             throw (
+               messages.not_a_module {
+@@ -448,8 +449,11 @@ let
+           in
+           throw "Module imports can't be nested lists. Perhaps you meant to remove one level of lists? Definitions: ${showDefs defs}"
+         else
 +          let
-+            optOptions = opt.options;
-+            typeSet =
-+              if res ? type && optOptions ? type then
-+                let
-+                  mergedType = res.type.typeMerge optOptions.type.functor;
-+                in
-+                if mergedType != null then
-+                  {
-+                    type = mergedType;
-+                  }
-+                else
-+                  # Keep in sync with the same error below!
-+                  throw
-+                    "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-+              else
-+                { };
-+            getSubModules = optOptions.type.getSubModules or null;
-+            submodules =
-+              if getSubModules != null then
-+                map (setDefaultModuleLocation opt._file) getSubModules ++ res.options
-+              else
-+                res.options;
++            contents = import m;
 +          in
-+          if
-+            (res ? default && optOptions ? default)
-+            || (res ? example && optOptions ? example)
-+            || (res ? description && optOptions ? description)
-+            || (res ? apply && optOptions ? apply)
-+          then
-+            # Keep in sync with the same error above!
-+            throw
-+              "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-+          else
-+            optOptions
-+            // res
-+            // {
-+              declarations = res.declarations ++ [ opt._file ];
-+              # In the case of modules that are generated dynamically, we won't
-+              # have exact declaration lines; fall back to just the file being
-+              # evaluated.
-+              declarationPositions =
-+                res.declarationPositions
-+                ++ (
-+                  if opt.pos != null then
-+                    [ opt.pos ]
-+                  else
-+                    [
-+                      {
-+                        file = opt._file;
-+                        line = null;
-+                        column = null;
-+                      }
-+                    ]
-+                );
-+              options = submodules;
-+            }
-+            // typeSet
-+        )
-+        {
-+          inherit loc;
-+          declarations = [ ];
-+          declarationPositions = [ ];
-+          options = [ ];
-+        }
-+        decls;
+           unifyModuleSyntax (toString m) (toString m) (
+-            applyModuleArgsIfFunction (toString m) (import m) args
++            if isFunction contents then applyModuleArgs' (toString m) contents else contents
+           );
+ 
+       checkModule =
+@@ -530,13 +534,13 @@ let
+             inherit modules;
+           };
+         in
+-        parentFile: parentKey: initialModules: args:
++        parentFile: parentKey: initialModules:
+         collectResults (
+           imap1 (
+             n: x:
+             let
+-              module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
+-              collectedImports = collectStructuredModules module._file module.key module.imports args;
++              module = checkModule (loadModule parentFile "${parentKey}:anon-${toString n}" x);
++              collectedImports = collectStructuredModules module._file module.key module.imports;
+             in
+             {
+               key = module.key;
+@@ -600,12 +604,12 @@ let
+         in
+         map toModuleGraph (filter (x: x.key != "lib/modules.nix") modules);
+     in
+-    modulesPath: initialModules: args: {
+-      modules = filterModules modulesPath (collectStructuredModules unknownModule "" initialModules args);
++    {
++      modules = filterModules modulesPath (collectStructuredModules unknownModule "" initialModules);
+       # Intentionally not shared with `modules` above: this allows
+       # the return value of `collectStructuredModules`
+       # to be garbage collected after `filterModules` returns.
+-      graph = toGraph modulesPath (collectStructuredModules unknownModule "" initialModules args);
++      graph = toGraph modulesPath (collectStructuredModules unknownModule "" initialModules);
+     };
  
    /**
-     Merge all the definitions of an option to produce the final
+@@ -719,12 +723,13 @@ let
+         config = addFreeformType (removeAttrs m shorthandAttrsToRemove);
+       };
+ 
++  # TODO: remove, now unused
+   applyModuleArgsIfFunction =
+-    key: f: args@{ config, ... }: if isFunction f then applyModuleArgs key f args else f;
++    key: f: args@{ config, ... }: if isFunction f then applyModuleArgs args key f else f;
+ 
+   applyModuleArgs =
+-    key: f:
+     args@{ config, ... }:
++    key: f:
+     let
+       # Module arguments are resolved in a strict manner when attribute set
+       # deconstruction is used.  As the arguments are now defined with the
