@@ -1,27 +1,42 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.{choreographer,kaleido,plotly}: updates
-Date: Wed, 04 Nov 2026 03:19:54 +0000
-Message-ID: <575385.rc4463183793@nixpkgs.nixlore.dev>
-In-Reply-To: <575385.rc4309415918@nixpkgs.nixlore.dev>
-References: <575385@nixpkgs.nixlore.dev> <575385.rc4309415918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-credential-manager: 2.7.3 -> 3.0.2
+Date: Wed, 04 Nov 2026 03:36:00 +0000
+Message-ID: <575233.c6621847956@nixpkgs.nixlore.dev>
+In-Reply-To: <575233@nixpkgs.nixlore.dev>
+References: <575233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385#discussion_r4463183793
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575233#issuecomment-6621847956
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
-> @@ -1,104 +1,129 @@
-> [...]
-> +      --replace-fail 'dynamic = ["version"]' "version = \"${finalAttrs.version}\""
-> +  '';
-> +
-> +  build-system = [ setuptools_80 ]; # requires `packaging`
-> +
-> +  dependencies = [
-> +    choreographer
-> +    chromium
+## :white_check_mark: `nixpkgs-review` result
 
-This is fine as a stop-gap but since the binaries are large, I'd really like to see if we can't get upstream to use something smaller like CEF (not that I *like* CEF but it's better than... this stuff). If you do go that approach, please add a comment to flag it as a temporary solution and point it at this discussion.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 575233`
+Commit: [`3580da94ce68acf8c5316575f7b44d08876c59e7`](https://github.com/NixOS/nixpkgs/commit/3580da94ce68acf8c5316575f7b44d08876c59e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3580da94ce68acf8c5316575f7b44d08876c59e7..pull/575233/head))
+Merge: [`2a04d94cb5be13ea661ffdd19340421de520b217`](https://github.com/NixOS/nixpkgs/commit/2a04d94cb5be13ea661ffdd19340421de520b217)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/41744887370/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- git-credential-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- git-credential-manager
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- git-credential-manager
