@@ -1,29 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.24.0 -> 1.27.1
-Date: Tue, 03 Nov 2026 19:28:35 +0000
-Message-ID: <580004.rc4459474176@nixpkgs.nixlore.dev>
-In-Reply-To: <580004.patch.477f54854ebb@nixpkgs.nixlore.dev>
-References: <580004@nixpkgs.nixlore.dev> <580004.patch.477f54854ebb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.0.0 -> 6.0.5
+Date: Wed, 04 Nov 2026 03:38:51 +0000
+Message-ID: <580019.c6621886868@nixpkgs.nixlore.dev>
+In-Reply-To: <580019@nixpkgs.nixlore.dev>
+References: <580019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580004#discussion_r4459474176
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580019#issuecomment-6621886868
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-> @@ -46,12 +46,13 @@ buildNpmPackage (finalAttrs: {
-> [...]
->      repo = "pangolin";
->      tag = finalAttrs.version;
-> -    hash = "sha256-EYyqT7yDz1KpkCyb1niOZcSNxkRMJ6LXjuAcXPhemgM=";
-> +    hash = "sha256-dhOnxuRW1DXji3TmgyrqR8dO4NAHJucd8EMVF2Ymu1k=";
->    };
->  
-> -  nodejs = nodejs_22;
-> +  # upstream uses '24.22.1' github.com/fosrl/pangolin/commit/f40cf0f
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-```
-I don't think we need that comment, also short hashes are not stable
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 580019`
+Commit: [`c3f47595038edabca52347a2ed7f008b36ed444c`](https://github.com/NixOS/nixpkgs/commit/c3f47595038edabca52347a2ed7f008b36ed444c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3f47595038edabca52347a2ed7f008b36ed444c..pull/580019/head))
+Merge: [`b69d6a955dfae28394194a03cd855fa7aa5c1b67`](https://github.com/NixOS/nixpkgs/commit/b69d6a955dfae28394194a03cd855fa7aa5c1b67)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/41768025778/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
