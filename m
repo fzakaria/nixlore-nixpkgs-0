@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pdns-recursor: 5.4.6 -> 5.4.9
-Date: Wed, 04 Nov 2026 06:50:08 +0000
-Message-ID: <582831.merged.1793775008@nixpkgs.nixlore.dev>
-In-Reply-To: <582831@nixpkgs.nixlore.dev>
-References: <582831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: drop
+Date: Wed, 04 Nov 2026 07:03:06 +0000
+Message-ID: <582838.c6624800988@nixpkgs.nixlore.dev>
+In-Reply-To: <582838@nixpkgs.nixlore.dev>
+References: <582838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582831
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6624800988
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 88a7e0a2c070e55a1bb45ab523e1810dedfad94f.
+Wow, okay...
+
+I mean, it's merged _already_... Didn't even get a chance to say goodbye :cry: 
+
+I guess we just wait around and see if any committers suddenly find their browser missing in a few days and feel like signing up for the job?
+
+To be fair to OP, I get it, PRs can sit around longer than they should (especially the manual 26.05 backports).
+I have a backport PR open at this very moment against 26.05 that's three days old.
+
+:shrug:
