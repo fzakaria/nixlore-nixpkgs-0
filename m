@@ -1,57 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.w3lib: 2.4.1 -> 2.5.0
-Date: Wed, 04 Nov 2026 23:33:12 +0000
-Message-ID: <583382.patch.ae5f7ae53a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.playwrightcapture: 1.41.2 -> 1.43.4
+Date: Wed, 04 Nov 2026 23:33:13 +0000
+Message-ID: <583382.patch.a1b200b40488@nixpkgs.nixlore.dev>
 In-Reply-To: <583382@nixpkgs.nixlore.dev>
 References: <583382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583382/commits/ae5f7ae53a31cf5cb5a4d2a2f21180ca653b6d83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583382/commits/a1b200b40488aab8df46802003457d9d9d5f4d8c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scrapy/w3lib/compare/v2.4.1...v2.5.0
+Diff: https://github.com/Lookyloo/PlaywrightCapture/compare/v1.41.2...v1.43.4
 
-Changelog: https://github.com/scrapy/w3lib/blob/v2.5.0/NEWS
+Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.43.4
 ---
- pkgs/development/python-modules/w3lib/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/playwrightcapture/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index f386a43ef40b..40e66962902d 100644
---- a/pkgs/development/python-modules/w3lib/default.nix
-+++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -3,24 +3,28 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  hypothesis,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
+index d82c8caaeacd..a92c52608163 100644
+--- a/pkgs/development/python-modules/playwrightcapture/default.nix
++++ b/pkgs/development/python-modules/playwrightcapture/default.nix
+@@ -27,14 +27,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "w3lib";
--  version = "2.4.1";
-+  version = "2.5.0";
+   pname = "playwrightcapture";
+-  version = "1.41.2";
++  version = "1.43.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "scrapy";
-     repo = "w3lib";
+     owner = "Lookyloo";
+     repo = "PlaywrightCapture";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RcjsuzlHx3vp0tBucCQZQTVq9FsxSpY9iLwlvoo02cE=";
-+    hash = "sha256-FaH3NrQ1qAH3tJbIiAVeJXxiTjF7861kl3U5Ux3HrlU=";
+-    hash = "sha256-aHdYewNwEc063QYLpZXTrg28uPVuy6NMS3JLokuH30k=";
++    hash = "sha256-NBIbMSKVM3IBbK0zdK4/cPzzwHD4iXhVIgE6AkY9Rv0=";
    };
  
-   build-system = [ hatchling ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "w3lib" ];
- 
+   pythonRelaxDeps = [
