@@ -1,22 +1,27 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feh: add desktop item to associate feh with images
-Date: Wed, 04 Nov 2026 15:30:25 +0000
-Message-ID: <583017.rc4469556708@nixpkgs.nixlore.dev>
-In-Reply-To: <583017.rc4465092517@nixpkgs.nixlore.dev>
-References: <583017@nixpkgs.nixlore.dev> <583017.rc4465092517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.10.67 -> 3.11.238
+Date: Wed, 04 Nov 2026 17:21:07 +0000
+Message-ID: <582965.c6637239536@nixpkgs.nixlore.dev>
+In-Reply-To: <582965@nixpkgs.nixlore.dev>
+References: <582965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583017#discussion_r4469556708
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582965#issuecomment-6637239536
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/feh/package.nix b/pkgs/by-name/fe/feh/package.nix
-> @@ -54,6 +55,32 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional stdenv.hostPlatform.isDarwin "verscmp=0"
->    ++ lib.optional enableAutoreload "inotify=1";
->  
-> +  desktopItems = [
+## `nixpkgs-review` result
 
-Using the builtin feh is an objectively better way. I’ll look into why it’s not installing correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582965 --checkout commit`
+Commit: `543fb4d30468a38b7bb6a56b6fd71d3679d5e93b`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- devin-desktop
