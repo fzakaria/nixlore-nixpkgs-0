@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datafusion: add zstd to buildInputs
-Date: Wed, 04 Nov 2026 17:11:29 +0000
-Message-ID: <581995.merged.1793812289@nixpkgs.nixlore.dev>
-In-Reply-To: <581995@nixpkgs.nixlore.dev>
-References: <581995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-debug-tools: 0.2.20 -> 0.2.22
+Date: Wed, 04 Nov 2026 19:51:14 +0000
+Message-ID: <582008.c6640530275@nixpkgs.nixlore.dev>
+In-Reply-To: <582008@nixpkgs.nixlore.dev>
+References: <582008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581995
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582008#issuecomment-6640530275
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2405ddabdc7c20d8ae7eb4fd49e9bcc0bac93d40.
+thanks!
