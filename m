@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.mqtt-vacuum-camera: init at 2026.10.0
-Date: Wed, 04 Nov 2026 17:42:35 +0000
-Message-ID: <582498.c6637684991@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 17:46:26 +0000
+Message-ID: <582498.c6637765687@nixpkgs.nixlore.dev>
 In-Reply-To: <582498@nixpkgs.nixlore.dev>
 References: <582498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582498#issuecomment-6637684991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582498#issuecomment-6637765687
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 582498`
 Commit: [`dde4c5f3f9a688ca5c4aafea28dff2bb271fb30e`](https://github.com/NixOS/nixpkgs/commit/dde4c5f3f9a688ca5c4aafea28dff2bb271fb30e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dde4c5f3f9a688ca5c4aafea28dff2bb271fb30e..pull/582498/head))
 Merge: [`e27759904dc322707ece252631b305412ef9eb16`](https://github.com/NixOS/nixpkgs/commit/e27759904dc322707ece252631b305412ef9eb16)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41875974921/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41878678677/attempts/1
 
 Download packages from cache:
 
@@ -82,11 +82,11 @@ nix-store -r \
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-custom-components.mqtt-vacuum-camera
-- python314Packages.mvcrender
-- python314Packages.valetudo-map-parser
 - python313Packages.mvcrender
+- python314Packages.mvcrender
 - python313Packages.valetudo-map-parser
+- python314Packages.valetudo-map-parser
+- home-assistant-custom-components.mqtt-vacuum-camera
 
 ---
 ### `aarch64-linux`
