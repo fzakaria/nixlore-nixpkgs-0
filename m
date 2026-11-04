@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: changed systemdMinimal to systemdLibs
-Date: Wed, 04 Nov 2026 18:51:45 +0000
-Message-ID: <582343.merged.1793818305@nixpkgs.nixlore.dev>
-In-Reply-To: <582343@nixpkgs.nixlore.dev>
-References: <582343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.panel: 1.9.4 -> 1.10.0
+Date: Wed, 04 Nov 2026 19:13:54 +0000
+Message-ID: <582341.rc4472119247@nixpkgs.nixlore.dev>
+In-Reply-To: <582341.patch.88e6aff356e2@nixpkgs.nixlore.dev>
+References: <582341@nixpkgs.nixlore.dev> <582341.patch.88e6aff356e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582343
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582341#discussion_r4472119247
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97059e5ecd707df94f104cfd77b0ac0e2c14881c.
+> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
+
+You didn’t add yourself as maintainer here.
