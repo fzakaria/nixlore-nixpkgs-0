@@ -1,57 +1,60 @@
-From: "Nima Kalantar" <nima.kalantar@focusrite.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclopts: 4.25.3 -> 5.3.3
-Date: Wed, 04 Nov 2026 00:25:31 +0000
-Message-ID: <582920.patch.e9e2adf4910f@nixpkgs.nixlore.dev>
-In-Reply-To: <582920@nixpkgs.nixlore.dev>
-References: <582920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiosqlite: 0.21.0 -> 0.22.1
+Date: Wed, 04 Nov 2026 00:25:33 +0000
+Message-ID: <582921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582920/commits/e9e2adf4910fa20c27046dd952215f8ace491f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582921
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (deepseek-v4.1-flash)
----
- .../python-modules/cyclopts/default.nix            | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Updates `aiosqlite` to 0.22.1, needed by `python3Packages.hassette` (submitted
+separately). The upstream test suite runs as part of the build.
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index 389a4488160a..74ccbe215dda 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclopts";
--  version = "4.25.3";
-+  version = "5.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BlxlOegVi5V4XS1Mm52xpDvLoqCwC9IYEAkgNbTesfQ=";
-+    hash = "sha256-/Ued5ds3kw++kQt07z9p5SzYTSrV6G9IZAsjN9bxT8k=";
-   };
- 
-   pythonRelaxDeps = [ "rich-rst" ];
-@@ -88,6 +88,16 @@ buildPythonPackage (finalAttrs: {
-     "test_behavior[zsh-subcommand-prefix]"
-     "test_path_completion_action"
-     "test_requires_equals_eq_form_value_completion"
-+    # zsh completion in the build sandbox returns the completion cancel
-+    # character instead of the candidates
-+    "test_e2e_option_value[zsh"
-+    "test_e2e_option_value_prefix[zsh"
-+    "test_e2e_descriptions[zsh"
-+    "test_e2e_subcommand_named_like_path_executable[zsh"
-+    "test_e2e_eq_form_option_value[zsh"
-+    "test_e2e_dependent_completion[zsh"
-+    "test_e2e_wire_protocol_forward_compat[zsh"
-+    "test_e2e_default_completer_positional_with_subcommands[zsh"
-   ];
- 
-   meta = {
+Supersedes the stale draft #497337.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]: AI assistance disclosure is in the PR body and in the commit trailer.
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Maintainer
+
+- [x] I am a maintainer of the packages I'm adding or updating.
+
+AI assistance: the derivation was drafted with `pi` (model `deepseek-v4.1-flash`)
+and verified by building and testing it locally before submission.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Depends on #582899, which adds the `nimakalantar` maintainer entry used by `meta.maintainers`.
+
+Targets `staging`: the update rebuilds 527 packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582921
+base-commit: 494c5da21ed81722434683b49b15312385206999
