@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-mcp-server: 1.4.0 -> 1.4.1
-Date: Wed, 04 Nov 2026 15:51:27 +0000
-Message-ID: <583215.patch.db2dc43abf98@nixpkgs.nixlore.dev>
-In-Reply-To: <583215@nixpkgs.nixlore.dev>
-References: <583215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.1.6 -> 0.1.7
+Date: Wed, 04 Nov 2026 15:55:08 +0000
+Message-ID: <583211.c6635290751@nixpkgs.nixlore.dev>
+In-Reply-To: <583211@nixpkgs.nixlore.dev>
+References: <583211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583215/commits/db2dc43abf987f87f20341f0ce8cdcc4d5142ee9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211#issuecomment-6635290751
+X-GitHub-Login: DontBlameMe99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-mcp-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/terraform-mcp-server/package.nix b/pkgs/by-name/te/terraform-mcp-server/package.nix
-index e5a6a2e3a604..e6b2dfab8528 100644
---- a/pkgs/by-name/te/terraform-mcp-server/package.nix
-+++ b/pkgs/by-name/te/terraform-mcp-server/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "terraform-mcp-server";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m5HbmFAebzErU8H5tKGZMUfkBRQ4D3jH//CzZ9DqwXA=";
-+    hash = "sha256-PxcoC1OPoS5aou9gsm3Z1UyIYhCKECD2RkEHO0PPZ4E=";
-   };
- 
-   vendorHash = "sha256-rWboeGocBPRXX3kpp1r0Xk4Wf7tpHXAZorI1biK3Sr8=";
+@_0x4bs3nt @iamanaws @qweered as the `t3code` maintainers, could you take a look when you have a moment? Built and smoke-tested on x86_64-linux (`t3 --version` reports `v0.1.7`, `t3 --help` and completions work). Thanks!
