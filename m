@@ -1,17 +1,19 @@
-From: "SophiaH67" <SophiaH67@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma-admin-fe: fix node-sass related build failure
-Date: Tue, 03 Nov 2026 23:23:56 +0000
-Message-ID: <569953.c6618058554@nixpkgs.nixlore.dev>
-In-Reply-To: <569953@nixpkgs.nixlore.dev>
-References: <569953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
+Date: Wed, 04 Nov 2026 06:25:53 +0000
+Message-ID: <569784.c6624219849@nixpkgs.nixlore.dev>
+In-Reply-To: <569784@nixpkgs.nixlore.dev>
+References: <569784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569953#issuecomment-6618058554
-X-GitHub-Login: SophiaH67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6624219849
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. I've now not updated my fedi instance for over a month because of this issue. Is there anything blocking a merge?
+> Do we really need those newer dependencies or does upstream just do pinning which we can ignore?
 
-There aren't any maintainers listed so noone to complain about a "suboptimal lock file patch" right?
+I suspect this is just upstream pinning, but I haven't tested a build with relaxed dependencies. I've been running a build with an overridden Python scope for some time now though (resulting in duplicate Python packages, but oh well) and that's been working well.
+
+I could give it a try but in general I'm no fan of relaxing deps because that is one more thing to maintain in this already large derivation. Also it takes over half an hour to run the tests so any experimentation requires patience.
