@@ -1,51 +1,38 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.stdlib: disable LTO on aarch64-linux
-Date: Wed, 04 Nov 2026 23:57:19 +0000
-Message-ID: <583385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.stdlib: disable LTO on aarch64-linux
+Date: Wed, 04 Nov 2026 23:57:20 +0000
+Message-ID: <583385.patch.de0258e61715@nixpkgs.nixlore.dev>
+In-Reply-To: <583385@nixpkgs.nixlore.dev>
+References: <583385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583385/commits/de0258e617153caa4a92fbabb93c0e4a69235087
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the Swift stdlib with LTO results in compiler crashes on aarch64-linux. e.g., https://hydra.nixos.org/build/351734944
-
-Fixes Swift compiler crash on staging-next https://github.com/NixOS/nixpkgs/pull/580394.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Building the Swift stdlib with LTO results in compiler crashes on
+aarch64-linux. e.g., https://hydra.nixos.org/build/351734944
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583385
-base-commit: cbc85f8f8a780756a00469936db00c978997bb6f
+ .../compilers/swift/by-name/st/stdlib/package.nix          | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
+index fe0c9da733f7..e510eb16bc04 100644
+--- a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
++++ b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
+@@ -12,8 +12,11 @@ let
+   swiftPlatform = stdenv.hostPlatform.swift.platform;
+   libraryExtension = stdenv.hostPlatform.extensions.library;
+ 
+-  # Swift 6.2 is used as a bootstrap compiler. Disable LTO for its stdlib to improve build time.
+-  enableLTO = lib.versions.majorMinor swift_release != "6.2";
++  enableLTO =
++    # Swift 6.2 is used as a bootstrap compiler. Disable LTO for its stdlib to improve build time.
++    lib.versions.majorMinor swift_release != "6.2"
++    # Enabling LTO in the stdlib causes `swiftc` to crash in the `MandatoryAllocBoxToStack` pass on aarch64-linux
++    && !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+   toolLTO = lib.cmakeFeature "SWIFT_TOOLS_ENABLE_LTO" "thin";
+ in
+ (swiftc.override {
