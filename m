@@ -1,53 +1,49 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/scx-loader: improve descriptions
-Date: Wed, 04 Nov 2026 00:36:22 +0000
-Message-ID: <582932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/scx-loader: improve descriptions
+Date: Wed, 04 Nov 2026 00:36:23 +0000
+Message-ID: <582932.patch.78faacd19814@nixpkgs.nixlore.dev>
+In-Reply-To: <582932@nixpkgs.nixlore.dev>
+References: <582932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582932/commits/78faacd19814d14efc5c615d8c618a2f19e321f1
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor since the old module is no more, I took the opportunity to improve the wording in this one.
-
-I also removed the mention of needed a kernel >= 6.12 since NixOS uses the latest LTS kernel by default (6.18 ATM), and this module already has an assert to handle this.
-
-Feel free to let me know if you see anything else worth changing, or if my changes could be better worded. Also, I've added myself as maintainer, should I add you as well?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582932
-base-commit: 78cdcd750d181df343753758c21a753fb463e348
+ nixos/modules/services/scheduling/scx-loader.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
+index 7a64b39ed4ef..2aaa6e574c47 100644
+--- a/nixos/modules/services/scheduling/scx-loader.nix
++++ b/nixos/modules/services/scheduling/scx-loader.nix
+@@ -17,7 +17,7 @@ let
+ in
+ {
+   options.services.scx-loader = {
+-    enable = lib.mkEnableOption "SCX Loader service, a daemon to run schedulers from userspace using dbus. This requires kernel version 6.12 and later.";
++    enable = lib.mkEnableOption "SCX-Loader service, a daemon to run sched_ext schedulers, with a D-Bus interface to manage them with `scxctl`";
+ 
+     package = lib.mkPackageOption pkgs "scx-loader" { };
+ 
+@@ -27,7 +27,7 @@ in
+       defaultText = lib.literalExpression "[ pkgs.scx.rustscheds ]";
+       example = lib.literalExpression "[ pkgs.scx.full ]";
+       description = ''
+-        `scx` package to use. Defaults to `scx.rustscheds`, which includes all currently by `scx_loader` supported schedulers.
++        `scx` package to use. Defaults to `scx.rustscheds`, which includes all currently supported schedulers.
+       '';
+     };
+ 
+@@ -42,7 +42,7 @@ in
+             example = "scx_bpfland";
+             description = ''
+               Default scheduler that will be started automatically when `scx_loader` starts.
+-              If not set or set to an empty string, `scx_loader` will not start any scheduler by default.
++              If not set or set to an empty string, `scx_loader` will not automatically start any scheduler.
+             '';
+           };
+         };
