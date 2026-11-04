@@ -1,19 +1,15 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.changelog-d: fix
-Date: Wed, 04 Nov 2026 00:10:29 +0000
-Message-ID: <579188.r5761310923@nixpkgs.nixlore.dev>
-In-Reply-To: <579188@nixpkgs.nixlore.dev>
-References: <579188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: regenerate package set, keep lua on lua5_4
+Date: Wed, 04 Nov 2026 00:31:33 +0000
+Message-ID: <579182.merged.1793752293@nixpkgs.nixlore.dev>
+In-Reply-To: <579182@nixpkgs.nixlore.dev>
+References: <579182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579188#pullrequestreview-5761310923
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579182
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mikatammi <mikatammi@users.noreply.github.com>
+Merged into haskell-updates as da2579d6e6d41a90e1777b655f0ec4564c98da99.
