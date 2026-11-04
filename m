@@ -1,51 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-cloud-spanner: disable failing async tests
-Date: Wed, 04 Nov 2026 19:18:45 +0000
-Message-ID: <583293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-cloud-spanner: disable failing async tests
+Date: Wed, 04 Nov 2026 19:18:46 +0000
+Message-ID: <583293.patch.28174b7289c8@nixpkgs.nixlore.dev>
+In-Reply-To: <583293@nixpkgs.nixlore.dev>
+References: <583293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583293/commits/28174b7289c8d4b65cfbf5395d5e7d38effc8b26
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/350546510
-
-Async tesst are failing due to newer `pytest-async`. Disable the broken tests.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583293
-base-commit: 667e21e84043be957699b37b3135729544530a72
+ .../python-modules/google-cloud-spanner/default.nix           | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index 3c5dcc432347..1be819d9dd98 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -125,6 +125,10 @@ buildPythonPackage (finalAttrs: {
+     "tests/unit/spanner_dbapi/test_connection.py"
+     "tests/unit/spanner_dbapi/test_cursor.py"
+     "samples/samples/"
++    # RuntimeError: There is no current event loop in thread 'MainThread'.
++    "tests/unit/gapic/spanner_admin_database_v1/test_database_admin.py"
++    "tests/unit/gapic/spanner_admin_instance_v1/test_instance_admin.py"
++    "tests/unit/gapic/spanner_v1/test_spanner.py"
+   ];
+ 
+   pythonImportsCheck = [
