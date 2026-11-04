@@ -1,49 +1,51 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.getmac: 0.9.5 -> 0.9.6
-Date: Wed, 04 Nov 2026 23:10:21 +0000
-Message-ID: <583358.c6644579580@nixpkgs.nixlore.dev>
-In-Reply-To: <583358@nixpkgs.nixlore.dev>
-References: <583358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypalazzetti: 0.1.20 -> 0.1.21
+Date: Wed, 04 Nov 2026 23:10:34 +0000
+Message-ID: <583371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583358#issuecomment-6644579580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583371
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/dotvav/py-palazzetti-api/compare/v0.1.20...v0.1.21
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/dotvav/py-palazzetti-api/blob/refs/tags/v0.1.21/CHANGELOG.md
 
-Command: `nixpkgs-review pr 583358`
-Commit: `3516558d2ca5b524f848d18093b34236e524c328`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 23 packages built:
-
-- home-assistant-custom-components.philips_airpurifier_coap
-- python313Packages.boschshcpy
-- python313Packages.vilfo-api-client
-- python313Packages.getmac
-- python313Packages.pymysensors
-- python313Packages.bitvis-protobuf
-- python314Packages.bitvis-protobuf
-- python314Packages.python-pooldose
-- python314Packages.vilfo-api-client
-- python314Packages.getmac
-- python314Packages.boschshcpy
-- python314Packages.pymysensors
-- python313Packages.python-pooldose
-- tests.home-assistant-components.bitvis
-- tests.home-assistant-components.pooldose
-- tests.home-assistant-components.samsungtv
-- tests.home-assistant-components.upnp
-- tests.home-assistant-components.vilfo
-- tests.home-assistant-components.mysensors
-- tests.home-assistant-components.dlna_dmr
-- tests.home-assistant-components.bosch_shc
-- tests.home-assistant-components.nmap_tracker
-- music-assistant
+GitHub: https://github.com/NixOS/nixpkgs/pull/583371
+base-commit: b38b71b57b3425acbd4887890dfe39054f61a2cc
