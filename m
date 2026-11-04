@@ -1,17 +1,15 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cgt-calc: 2.0.0 -> 3.0.0
-Date: Tue, 03 Nov 2026 22:08:41 +0000
-Message-ID: <582379.c6616638231@nixpkgs.nixlore.dev>
-In-Reply-To: <582379@nixpkgs.nixlore.dev>
-References: <582379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: avoid redundant bothHave closure and opt.options
+Date: Wed, 04 Nov 2026 01:15:59 +0000
+Message-ID: <582387.merged.1793754959@nixpkgs.nixlore.dev>
+In-Reply-To: <582387@nixpkgs.nixlore.dev>
+References: <582387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582379#issuecomment-6616638231
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582387
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dwoffinden yes, I'd be inclined to update to the new version.
-
-PTAL!
+Merged into master as 87c3b8b8cbb56cd576300c1a75e0a81b6c5ca8c1.
