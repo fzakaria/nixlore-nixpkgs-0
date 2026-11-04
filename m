@@ -1,109 +1,104 @@
 From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] hypre: fix the cmake include directory
-Date: Wed, 04 Nov 2026 06:12:01 +0000
-Message-ID: <583012.patch.e5892a905853@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] scnlib: init at 4.0.1
+Date: Wed, 04 Nov 2026 06:12:02 +0000
+Message-ID: <583012.patch.f5e444f12bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <583012@nixpkgs.nixlore.dev>
 References: <583012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/e5892a9058531f1bf7a10b5411a612f7edfd8202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/f5e444f12bbdde8116f7a9ac11800bb409599f60
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CMake build for HYPRE currently installs headers to `$dev` but the
-CMake files lists the include directory as `$out`, which breaks downstream
-CMake consumers that try to link against HYPRE. This is an issue in the
-upstream source which likely only surfaces in Nixpkgs due to our CMake
-patching.
-
-Concretely:
-
-- HYPRE installs the headers to `${CMAKE_INSTALL_INCLUDEDIR}`
-- HYPRE lists the include directory as `$<INSTALL_INTERFACE:include>`
-- The agree as long as `${CMAKE_INSTALL_INCLUDEDIR}` is left at the default
-- The Nixpkgs CMake hook sets `CMAKE_INSTALL_INCLUDEDIR=$dev/include` and
-  `CMAKE_INSTALL_LIBDIR=$out/lib`
-- This issue was not caught by the existing `passthru.tests` because CMake
-  only reports a missing dependency at generation time.
-
-While waiting for upstream to correct their CMake files, this commit patches
-them with the fix (replacing `$<INSTALL_INTERFACE:include>` with
-`$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>`). It also adds a test
-(`passthru.tests.cmake-link`) which links against HYPRE that fails on the
-current code but passes after this patch.
+[scnlib](https://github.com/eliaskosunen/scnlib) is an implementation
+of scanf for modern C++.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/hy/hypre/package.nix | 42 ++++++++++++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
+ pkgs/by-name/sc/scnlib/package.nix | 75 ++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scnlib/package.nix
 
-diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
-index 34cc564db103..3e7908cc1f67 100644
---- a/pkgs/by-name/hy/hypre/package.nix
-+++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -11,6 +11,7 @@
-   mpi,
-   llvmPackages,
-   mpiCheckPhaseHook,
-+  runCommandCC,
-   isILP64 ? false,
-   mpiSupport ? true,
-   precision ? "double",
-@@ -47,8 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  postPatch = ''
-+    # The relative `include` resolves to $out/include in the exported targets,
-+    # but headers are installed to $dev/include.
-+    substituteInPlace src/CMakeLists.txt src/config/cmake/HYPRE_CMakeUtilities.cmake \
-+      --replace-fail '$<INSTALL_INTERFACE:include>' '$<INSTALL_INTERFACE:''${CMAKE_INSTALL_INCLUDEDIR}>'
-+  ''
-   # fix sequence check
--  postPatch = lib.optionalString (!mpiSupport) ''
-+  + lib.optionalString (!mpiSupport) ''
-     substituteInPlace src/test/CMakeLists.txt \
-       --replace-fail ''\'''${MPIEXEC_EXECUTABLE} ''${MPIEXEC_NUMPROC_FLAG} 1' ""
-   '';
-@@ -98,6 +105,39 @@ stdenv.mkDerivation (finalAttrs: {
-         moduleNames = [ "HYPRE" ];
-         package = finalAttrs.finalPackage;
-       };
-+      # find_package alone doesn't validate the imported target's include
-+      # directories, so link against HYPRE::HYPRE as well.
-+      cmake-link =
-+        runCommandCC "hypre-cmake-link-test"
-+          {
-+            nativeBuildInputs = [ cmake ];
-+            buildInputs = [ finalAttrs.finalPackage ];
-+          }
-+          ''
-+            cat > CMakeLists.txt <<EOF
-+            cmake_minimum_required(VERSION 3.21)
-+            project(HypreLinkTest C)
-+            find_package(HYPRE REQUIRED CONFIG)
-+            add_executable(test main.c)
-+            target_link_libraries(test PRIVATE HYPRE::HYPRE)
-+            EOF
+diff --git a/pkgs/by-name/sc/scnlib/package.nix b/pkgs/by-name/sc/scnlib/package.nix
+new file mode 100644
+index 000000000000..33d79e823028
+--- /dev/null
++++ b/pkgs/by-name/sc/scnlib/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch2,
++  cmake,
++  fast-float,
++  gtest,
++  nix-update-script,
++}:
 +
-+            cat > main.c <<EOF
-+            #include <stdio.h>
-+            #include "HYPRE_utilities.h"
-+            int main(void) {
-+              char *version;
-+              HYPRE_Version(&version);
-+              printf("%s\n", version);
-+              return 0;
-+            }
-+            EOF
++stdenv.mkDerivation (finalAttrs: {
++  pname = "scnlib";
++  version = "4.0.1";
 +
-+            cmake -B build
-+            cmake --build build
-+            build/test | tee $out
-+            grep -F ${finalAttrs.version} $out
-+          '';
-       ilp64 = hypre.override { isILP64 = true; };
-       single = hypre.override { precision = "single"; };
-       serial = hypre.override { mpiSupport = false; };
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "eliaskosunen";
++    repo = "scnlib";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qEZAWhtvhKMkh7fk1yD17ErWGCpztEs0seV4AkBOy1I=";
++  };
++
++  patches = [
++    # Fix build against fast_float >= 7 (chars_format became an enum class)
++    # https://github.com/eliaskosunen/scnlib/commit/144a590f6c7861101579069e89dfb1db0ddfec25
++    (fetchpatch2 {
++      name = "scnlib-fix-newer-fast-float.patch";
++      url = "https://github.com/eliaskosunen/scnlib/commit/144a590f6c7861101579069e89dfb1db0ddfec25.patch?full_index=1";
++      includes = [ "src/scn/impl.cpp" ];
++      hash = "sha256-Z2or3xiu3NHHvgnO9Jen7yCv921Ls4SRPQ1URQPc3yQ=";
++    })
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  # scn-config.cmake calls find_dependency(FastFloat)
++  propagatedBuildInputs = [ fast-float ];
++
++  checkInputs = [ gtest ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "SCN_INSTALL" true)
++    (lib.cmakeBool "SCN_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "SCN_EXAMPLES" false)
++    (lib.cmakeBool "SCN_DOCS" false)
++    (lib.cmakeBool "SCN_BENCHMARKS" false)
++    (lib.cmakeBool "SCN_BENCHMARKS_BUILDTIME" false)
++    (lib.cmakeBool "SCN_BENCHMARKS_BINARYSIZE" false)
++    (lib.cmakeBool "SCN_PEDANTIC" false)
++    (lib.cmakeBool "SCN_USE_EXTERNAL_FAST_FLOAT" true)
++    (lib.cmakeBool "SCN_USE_EXTERNAL_GTEST" true)
++  ];
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Modern C++ library for replacing scanf and std::istream";
++    homepage = "https://scnlib.dev";
++    changelog = "https://github.com/eliaskosunen/scnlib/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ grahamnorris ];
++    platforms = lib.platforms.all;
++  };
++})
