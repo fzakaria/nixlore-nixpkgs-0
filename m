@@ -1,40 +1,31 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] rubberband: don't build jni on i686
-Date: Wed, 04 Nov 2026 09:25:31 +0000
-Message-ID: <583118.patch.25650757d258@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] rubberband: adopt by jopejoe1
+Date: Wed, 04 Nov 2026 09:25:32 +0000
+Message-ID: <583118.patch.60ed66f2796a@nixpkgs.nixlore.dev>
 In-Reply-To: <583118@nixpkgs.nixlore.dev>
 References: <583118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583118/commits/25650757d258d023ba9bac20b76e2292e26ff8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583118/commits/60ed66f2796aa8a25decacdeecc4e7041350e1e6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rubberband/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ru/rubberband/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-index bce434dbd3a8..8ad870d011c4 100644
+index 8ad870d011c4..914d67991640 100644
 --- a/pkgs/by-name/ru/rubberband/package.nix
 +++ b/pkgs/by-name/ru/rubberband/package.nix
-@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     meson
-     ninja
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isx86_32) [
-     jdk_headless
-   ];
- 
-@@ -54,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    (lib.mesonEnable "jni" true)
-+    (lib.mesonEnable "jni" (!stdenv.hostPlatform.isx86_32))
-     (lib.mesonEnable "ladspa" true)
-     (lib.mesonEnable "lv2" true)
-     (lib.mesonEnable "vamp" true)
+@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://breakfastquay.com/rubberband/";
+     # commercial license available as well, see homepage. You'll get some more optimized routines
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.jopejoe1 ];
+     platforms = lib.platforms.all;
+   };
+ })
