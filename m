@@ -1,17 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/tpm2: ensure systemd-pcrextend.socket is pulled in
-Date: Tue, 03 Nov 2026 21:30:10 +0000
-Message-ID: <582268.c6615896889@nixpkgs.nixlore.dev>
-In-Reply-To: <582268@nixpkgs.nixlore.dev>
-References: <582268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mlx: 0.11 -> 0.12
+Date: Wed, 04 Nov 2026 05:33:22 +0000
+Message-ID: <582281.merged.1793770402@nixpkgs.nixlore.dev>
+In-Reply-To: <582281@nixpkgs.nixlore.dev>
+References: <582281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582268#issuecomment-6615896889
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582281
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh and yeah, systemd does this nowadays as well afaik, by way of [systemd-pcrosseparator.service](https://www.freedesktop.org/software/systemd/man/latest/systemd-pcrosseparator.service.html), which just measures the word os-separator into a variety of registers that are commonly used during the pre-boot phase.
-
-Right, but that's about measuring a separator on different PCRs before initrd starts using the TPM2 at all, and its failure doesn't cause boot failure anyway, so it doesn't really address the problem in this case at all.
+Merged into master as bb48a7f0174f8f1c8a79b848c27e6d0a6c334c8d.
