@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resterm: 1.16.1 -> 1.17.2
-Date: Wed, 04 Nov 2026 11:00:46 +0000
-Message-ID: <583142.patch.7112c72097ad@nixpkgs.nixlore.dev>
-In-Reply-To: <583142@nixpkgs.nixlore.dev>
-References: <583142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg: fix patch hash
+Date: Wed, 04 Nov 2026 11:02:39 +0000
+Message-ID: <583143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583142/commits/7112c72097ad933f935e5fb2022fe9296952d48d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The ffmpeg family of packages currently fails to build due to a FOD hash mismatch. I tried to find the original patch, before it's hash changed, but was unable to, so I just changed the hash.
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-index 509521ef4264..9df33fd6ff5e 100644
---- a/pkgs/by-name/re/resterm/package.nix
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "resterm";
--  version = "1.16.1";
-+  version = "1.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "unkn0wn-root";
-     repo = "resterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vzyNJGqZO8eWXPOJemeXttsnuIx/z/GOVfAbu4MR/yI=";
-+    hash = "sha256-oTedc9TVh8VAR//qayjdJ2F9x7K1htbFkpy1txZe/ck=";
-   };
- 
--  vendorHash = "sha256-sAcV1O5ns7gAVomai68rkcrMYPHNoQZp7BKv3bEvD40=";
-+  vendorHash = "sha256-zkMcKNQPjM6IlnkttYfCwLhttVV9d56/DPN03JUen8E=";
- 
-   # modernc.org/libc (via modernc.org/sqlite) tries to read /etc/protocols
-   modPostBuild = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583143
+base-commit: 494c5da21ed81722434683b49b15312385206999
