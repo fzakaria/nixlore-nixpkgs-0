@@ -1,15 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: move libghostty-vt to a separate output instead of removing it
-Date: Tue, 03 Nov 2026 20:48:29 +0000
-Message-ID: <581938.closed.1793738909@nixpkgs.nixlore.dev>
-In-Reply-To: <581938@nixpkgs.nixlore.dev>
-References: <581938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] js-beautify: 1.15.4 -> 2.0.3
+Date: Wed, 04 Nov 2026 03:41:07 +0000
+Message-ID: <581927.c6621919275@nixpkgs.nixlore.dev>
+In-Reply-To: <581927@nixpkgs.nixlore.dev>
+References: <581927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581938
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581927#issuecomment-6621919275
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
