@@ -1,21 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dark-siders" <dark-siders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.{choreographer,kaleido,plotly}: updates
-Date: Wed, 04 Nov 2026 17:11:23 +0000
-Message-ID: <575385.c6637013227@nixpkgs.nixlore.dev>
-In-Reply-To: <575385@nixpkgs.nixlore.dev>
-References: <575385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
+Date: Wed, 04 Nov 2026 17:53:48 +0000
+Message-ID: <575244.rc4471215522@nixpkgs.nixlore.dev>
+In-Reply-To: <575244.rc4442897176@nixpkgs.nixlore.dev>
+References: <575244@nixpkgs.nixlore.dev> <575244.rc4442897176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385#issuecomment-6637013227
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#discussion_r4471215522
+X-GitHub-Login: dark-siders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `multiqc` seems like true breakage (might need a patch sent upstream to use kaleido >=1.0), the others look unrelated
+> diff --git a/pkgs/by-name/po/portprotonqt/package.nix b/pkgs/by-name/po/portprotonqt/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +      requests
+> +      tqdm
+> +      vdf
+> +      websocket-client
+> +    ]
+> +  );
+> +
+> +  steam-run = steam.run-free;
 
-I was able to fork off kaleido 0.2.1 as `python3Packages.kaleido_0`.
-
-This all is a moot point until I can figure out a browser package that works on both Linux and Darwin and which speaks the Chrome DevTools Protocol.
-
-I'm going to start an upstream discussion about possibly linking `skia` instead (chromium's rendering engine).
+Done, switched to the `steam-run-free` alias and dropped the `steam-run = steam.run-free;` let-binding. Thanks for the pointer.
