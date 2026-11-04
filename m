@@ -1,15 +1,21 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
-Date: Wed, 04 Nov 2026 22:12:21 +0000
-Message-ID: <583290.c6643448695@nixpkgs.nixlore.dev>
-In-Reply-To: <583290@nixpkgs.nixlore.dev>
-References: <583290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.3.5 -> 3.3.6
+Date: Wed, 04 Nov 2026 22:34:34 +0000
+Message-ID: <583282.c6643875952@nixpkgs.nixlore.dev>
+In-Reply-To: <583282@nixpkgs.nixlore.dev>
+References: <583282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290#issuecomment-6643448695
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583282#issuecomment-6643875952
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the Web UI with a simple Qwen model with the CUDA backend, built with CUDA 13.4. Haven't tried any of the new features though.
+> but I don't think our onnxruntime has telemetry anyway.
+
+Couldn't find anything in nixpkgs explicitly disabling it either :thinking: 
+
+For reference, relevant upstream code is:
+https://github.com/microsoft/onnxruntime/blob/8c1f2936809a17054d793aeba309c6b0e5236a85/onnxruntime/core/platform/telemetry_1ds.cc#L404
+https://github.com/microsoft/onnxruntime/blob/8c1f2936809a17054d793aeba309c6b0e5236a85/onnxruntime/core/platform/telemetry_environment.h#L276-L285
