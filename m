@@ -1,106 +1,160 @@
 From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] libceed: init at 1.0.1
-Date: Wed, 04 Nov 2026 06:12:04 +0000
-Message-ID: <583012.patch.95325d8ad706@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mfem: init at 4.10
+Date: Wed, 04 Nov 2026 06:12:05 +0000
+Message-ID: <583012.patch.0ad4d5747d5a@nixpkgs.nixlore.dev>
 In-Reply-To: <583012@nixpkgs.nixlore.dev>
 References: <583012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/95325d8ad7066b64130a82679a25e6c440580b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/0ad4d5747d5a4350df3d95d7f3e03db47fba378a
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[libCEED](https://github.com/CEED/libCEED) is a library for efficient
-element-based discretization, useful in finite element solvers.
+[MFEM](https://github.com/mfem/mfem) is a lightweight, general, scalable
+C++ library for finite element methods.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/li/libceed/package.nix | 78 +++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/li/libceed/package.nix
+ pkgs/by-name/mf/mfem/package.nix | 132 +++++++++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/mf/mfem/package.nix
 
-diff --git a/pkgs/by-name/li/libceed/package.nix b/pkgs/by-name/li/libceed/package.nix
+diff --git a/pkgs/by-name/mf/mfem/package.nix b/pkgs/by-name/mf/mfem/package.nix
 new file mode 100644
-index 000000000000..fc27e68154a4
+index 000000000000..7e6f15b6ac0f
 --- /dev/null
-+++ b/pkgs/by-name/li/libceed/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/mf/mfem/package.nix
+@@ -0,0 +1,132 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fixDarwinDylibNames,
-+  python3,
++  cmake,
++  blas,
++  lapack,
++  zlib,
++  mpi,
++  hypre,
++  metis,
++  parmetis,
++  superlu_dist,
++  gslib,
++  mpiCheckPhaseHook,
 +  llvmPackages,
++
++  mpiSupport ? true,
++  withLapack ? true,
++  withSuperLU ? mpiSupport,
++  withGslib ? mpiSupport,
++  # ParMETIS is unfree in nixpkgs; it is only used through SuperLU_DIST here.
++  withParmetis ? false,
 +  withOpenmp ? false,
-+  nix-update-script,
++  withExceptions ? false,
 +}:
 +
++assert withSuperLU -> mpiSupport;
++assert withParmetis -> withSuperLU;
++
++let
++  superlu_dist' = superlu_dist.override { inherit withParmetis; };
++  gslib' = gslib.override { inherit mpiSupport; };
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libceed";
-+  version = "1.0.1";
++  pname = "mfem";
++  version = "4.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "CEED";
-+    repo = "libCEED";
++    owner = "mfem";
++    repo = "mfem";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-757Ro/Y2HdA8XvA6zFfDUTTbYwD+WWvPIkhoVdPfPJ0=";
++    hash = "sha256-RMGkoqD6Y9a8ssSxXXlfhWbG/wUZp4t7IQrchpnBwFw=";
 +  };
 +
-+  # makeFlags/checkFlags below contain values with spaces
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++  # FindMPI needs the mpicxx wrapper
++  nativeBuildInputs = [ cmake ] ++ lib.optional mpiSupport mpi;
 +
-+  buildInputs = lib.optional (withOpenmp && stdenv.cc.isClang) llvmPackages.openmp;
-+
-+  nativeInstallCheckInputs = [ python3 ];
-+
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    # The default OPT adds -march=native / -mcpu=native; keep the build portable.
-+    "OPT=-O2 -g -ffp-contract=fast -fopenmp-simd"
-+    # Disable the Fortran interface/tests.
-+    "FC="
-+    # Built from a tarball, so `git describe` is unavailable.
-+    "GIT_DESCRIBE=${finalAttrs.src.tag}"
-+    # libCEED bakes the path to its JIT kernel sources into the library: the
-+    # source tree unless `install` is a make goal, $out/include if it is.
-+    # Force the installed path in every phase, so the library is built once
-+    # and the tests run against the copy that gets installed.
-+    "for_install=1"
++  buildInputs = [
++    zlib
 +  ]
-+  ++ lib.optional withOpenmp "OPENMP=1"
-+  ++ lib.optional stdenv.hostPlatform.isStatic "STATIC=1";
++  ++ lib.optionals withLapack [
++    blas
++    lapack
++  ]
++  ++ lib.optional withSuperLU superlu_dist'
++  ++ lib.optional withParmetis parmetis
++  ++ lib.optional withGslib gslib'
++  ++ lib.optional (withOpenmp && stdenv.cc.isClang) llvmPackages.openmp;
++
++  # MFEMConfig.cmake re-exports these to consumers
++  propagatedBuildInputs = lib.optionals mpiSupport [
++    mpi
++    hypre
++    metis
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "MFEM_USE_MPI" mpiSupport)
++    (lib.cmakeBool "MFEM_USE_METIS" mpiSupport)
++    (lib.cmakeBool "MFEM_USE_ZLIB" true)
++    (lib.cmakeBool "MFEM_USE_LAPACK" withLapack)
++    (lib.cmakeBool "MFEM_USE_SUPERLU" withSuperLU)
++    (lib.cmakeBool "MFEM_USE_GSLIB" withGslib)
++    (lib.cmakeBool "MFEM_USE_OPENMP" withOpenmp)
++    (lib.cmakeBool "MFEM_THREAD_SAFE" withOpenmp)
++    (lib.cmakeBool "MFEM_USE_EXCEPTIONS" withExceptions)
++    (lib.cmakeBool "MFEM_ENABLE_TESTING" false)
++    (lib.cmakeBool "MFEM_ENABLE_EXAMPLES" false)
++    (lib.cmakeBool "MFEM_ENABLE_MINIAPPS" false)
++  ]
++  ++ lib.optionals withSuperLU [
++    # The MFEM default also requires ParMETIS, which nixpkgs' superlu_dist
++    # only links when built withParmetis.
++    (lib.cmakeFeature "SuperLUDist_REQUIRED_PACKAGES" (
++      lib.concatStringsSep ";" ([ "MPI" ] ++ lib.optional withParmetis "ParMETIS" ++ [ "METIS" ])
++    ))
++  ];
 +
 +  enableParallelBuilding = true;
 +
-+  # The baked-in JIT source root ($out/include) only exists after install.
-+  # Keep the headers in $out (no `dev` output), or that path breaks.
-+  doInstallCheck = true;
-+  installCheckTarget = "test";
-+  installCheckFlags = [
-+    # Core unit tests (t*) on the always-available CPU backends.
-+    "search=t"
-+    "BACKENDS=/cpu/self/ref/serial /cpu/self/ref/blocked /cpu/self/opt/serial /cpu/self/opt/blocked"
-+  ];
++  # Smoke test: build and run the serial and parallel versions of example 1
++  # against the build tree.
++  doCheck = true;
++  nativeCheckInputs = lib.optional mpiSupport mpiCheckPhaseHook;
++  __darwinAllowLocalNetworking = mpiSupport;
++  checkPhase = ''
++    runHook preCheck
 +
-+  passthru.updateScript = nix-update-script { };
++    make -j$NIX_BUILD_CORES ex1 ${lib.optionalString mpiSupport "ex1p"}
++    (cd examples && ./ex1 -m ../../data/star.mesh -no-vis)
++  ''
++  + lib.optionalString mpiSupport ''
++    (cd examples && mpiexec -n 2 ./ex1p -m ../../data/star.mesh -no-vis)
++  ''
++  + ''
++    # Building an example copies the mesh data to build/data and `make install`
++    # would then install it to $out/data. Keep the output independent of doCheck.
++    rm -rf data
++
++    runHook postCheck
++  '';
++
++  passthru = {
++    inherit mpiSupport withSuperLU withGslib;
++    superlu_dist = superlu_dist';
++    gslib = gslib';
++  };
 +
 +  meta = {
-+    description = "Code for Efficient Extensible Discretizations";
-+    longDescription = ''
-+      libCEED is a low-level API library for the efficient high-order
-+      discretization methods developed by the ECP co-design Center for
-+      Efficient Exascale Discretizations (CEED). It provides portable
-+      matrix-free operator evaluation on CPUs and GPUs.
-+    '';
-+    homepage = "https://libceed.org";
-+    changelog = "https://github.com/CEED/libCEED/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd2;
++    description = "Lightweight, general, scalable C++ library for finite element methods";
++    homepage = "https://mfem.org";
++    changelog = "https://github.com/mfem/mfem/blob/${finalAttrs.src.tag}/CHANGELOG";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ grahamnorris ];
 +    platforms = lib.platforms.unix;
 +  };
