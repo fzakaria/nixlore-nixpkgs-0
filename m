@@ -1,17 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] loaf: init at 0.2.1
-Date: Wed, 04 Nov 2026 14:23:54 +0000
-Message-ID: <582808.r5769929587@nixpkgs.nixlore.dev>
-In-Reply-To: <582808@nixpkgs.nixlore.dev>
-References: <582808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.bodymiscale: 2026.10.3 -> 2026.10.5
+Date: Wed, 04 Nov 2026 14:28:24 +0000
+Message-ID: <582807.merged.1793802504@nixpkgs.nixlore.dev>
+In-Reply-To: <582807@nixpkgs.nixlore.dev>
+References: <582807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582808#pullrequestreview-5769929587
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This does not follow our PR template at all, please edit the description to do so. In particular please also be sure to review our various contribution documents and ai/llm policy
+Merged into master as a80913b3eba2071711e16ae49018e69a6b3b71a9.
