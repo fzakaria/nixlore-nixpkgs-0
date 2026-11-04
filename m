@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: use systemdLibs instead of systemd
-Date: Wed, 04 Nov 2026 22:46:11 +0000
-Message-ID: <583222.c6644094642@nixpkgs.nixlore.dev>
-In-Reply-To: <583222@nixpkgs.nixlore.dev>
-References: <583222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.26.0 -> 0.26.7
+Date: Wed, 04 Nov 2026 22:48:34 +0000
+Message-ID: <583214.merged.1793832514@nixpkgs.nixlore.dev>
+In-Reply-To: <583214@nixpkgs.nixlore.dev>
+References: <583214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583222#issuecomment-6644094642
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also you can target `staging-nixos` here, no need to go through `staging` for this.
+Merged into master as b7177cae7f9143daf7a4bc3863faa0230edfe10b.
