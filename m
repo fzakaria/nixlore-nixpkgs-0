@@ -1,39 +1,66 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] terraform-providers.aliyun_alicloud: 2.0.0 -> 2.1.0
-Date: Wed, 04 Nov 2026 10:08:20 +0000
-Message-ID: <583126.patch.331fb8dc1a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] everest: 6642 -> 6662
+Date: Wed, 04 Nov 2026 10:08:21 +0000
+Message-ID: <583126.patch.f7fa539d2090@nixpkgs.nixlore.dev>
 In-Reply-To: <583126@nixpkgs.nixlore.dev>
 References: <583126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126/commits/331fb8dc1a8db120f29e990048bb3e7b119ae260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126/commits/f7fa539d209068a379d074bb9ded6c0bb2decb8a
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ev/everest-bin/package.nix | 6 +++---
+ pkgs/by-name/ev/everest/package.nix     | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 57b8f0509171..543187677ed2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,13 +45,13 @@
-     "vendorHash": "sha256-HlX2EfTgDa7K7qkzmR/9Rsamyi/f4EXT3T7eaReGeK4="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-dbmgYVMT1DC+Ai8Tn+u9tDxxFj4Qx3xWpp5oOShdyCo=",
-+    "hash": "sha256-R/NNA0zLxno04YxQWvDeA+bXhgjM/7Q0WOoSu2lLMAM=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v2.0.0",
-+    "rev": "v2.1.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-/9AxZkWEXGtlEQ+p1utMhkC5z81XOkS1SCfp4ZgPT3g="
-+    "vendorHash": "sha256-xXqRH1UVZOtkGElprO7NCxiOWiyh0Jx9pb+7Iy0Cw/M="
-   },
-   "aminueza_minio": {
-     "hash": "sha256-f8li8rvdRd6UDDqemerI0+nH+OtDCW3stT1H/fLDnDk=",
+diff --git a/pkgs/by-name/ev/everest-bin/package.nix b/pkgs/by-name/ev/everest-bin/package.nix
+index fb7f35df0cff..fced5b17fec2 100644
+--- a/pkgs/by-name/ev/everest-bin/package.nix
++++ b/pkgs/by-name/ev/everest-bin/package.nix
+@@ -8,15 +8,15 @@
+ 
+ let
+   pname = "everest";
+-  version = "6642";
++  version = "6662";
+   phome = "$out/lib/Celeste";
+ in
+ stdenvNoCC.mkDerivation {
+   inherit pname version;
+   src = fetchzip {
+-    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6642.0/main.zip";
++    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6662.0/main.zip";
+     extension = "zip";
+-    hash = "sha256-BydT3wZPWiTdDJtJCVQ3tyLt5X7VHCHct1jS7bZ+GKU=";
++    hash = "sha256-5a0vNO1gGU/kWTb7OWxZzJsOawwIwKRHx/QiT5jp3ys=";
+   };
+   buildInputs = [
+     icu
+diff --git a/pkgs/by-name/ev/everest/package.nix b/pkgs/by-name/ev/everest/package.nix
+index f42970ded7c2..db497a5d3e64 100644
+--- a/pkgs/by-name/ev/everest/package.nix
++++ b/pkgs/by-name/ev/everest/package.nix
+@@ -11,8 +11,8 @@
+ 
+ let
+   pname = "everest";
+-  version = "6642";
+-  rev = "5abd7876821223c20711c1844a5187321d6e904c";
++  version = "6662";
++  rev = "322fb9e19d890564b997657fe362d8d44b1f338d";
+   phome = "$out/lib/Celeste";
+ in
+ buildDotnetModule {
+@@ -25,7 +25,7 @@ buildDotnetModule {
+     fetchSubmodules = true;
+     # TODO: use leaveDotGit = true and modify external/MonoMod in postFetch to please SourceLink
+     # Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty.
+-    hash = "sha256-3I/cIW/7q8y8C0PduAHmKNQx1IVZFD7i7dzoXa2GDE8=";
++    hash = "sha256-GgHZdSKL2evfMJztOn144nlYpZ59Y3tdEqzlSB48Ebw=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
