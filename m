@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liteparse: 2.17.0 -> 2.18.0
-Date: Wed, 04 Nov 2026 22:02:50 +0000
-Message-ID: <583146.merged.1793829770@nixpkgs.nixlore.dev>
-In-Reply-To: <583146@nixpkgs.nixlore.dev>
-References: <583146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf5_2: 2.2.0 -> 2.2.0-unstable-2026-11-04
+Date: Wed, 04 Nov 2026 22:23:32 +0000
+Message-ID: <583109.c6643664297@nixpkgs.nixlore.dev>
+In-Reply-To: <583109@nixpkgs.nixlore.dev>
+References: <583109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583146
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583109#issuecomment-6643664297
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05ea581916d28e6eb0e9dccac22c9050d56ed3b.
+Then in that case, putting these fixing commits _before_ the version bump commit will make it even clearer that this was broken before the version bump.
