@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] {ffmpeg,libgcc,minimal-bootstrap.gcc,amf-headers}: hash fixes
-Date: Wed, 04 Nov 2026 10:36:26 +0000
-Message-ID: <583126.closed.1793788586@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 10:36:28 +0000
+Message-ID: <583126.reopened.1793788588@nixpkgs.nixlore.dev>
 In-Reply-To: <583126@nixpkgs.nixlore.dev>
 References: <583126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
