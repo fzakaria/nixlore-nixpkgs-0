@@ -1,21 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-tracker: 1.14.6 -> 1.15.1
-Date: Wed, 04 Nov 2026 13:40:27 +0000
-Message-ID: <583189.c6632145484@nixpkgs.nixlore.dev>
-In-Reply-To: <583189@nixpkgs.nixlore.dev>
-References: <583189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pd777: 0-unstable-2026-09-11 -> 0-unstable-2026-10-30
+Date: Wed, 04 Nov 2026 13:43:40 +0000
+Message-ID: <583184.r5769337429@nixpkgs.nixlore.dev>
+In-Reply-To: <583184@nixpkgs.nixlore.dev>
+References: <583184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583189#issuecomment-6632145484
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583184#pullrequestreview-5769337429
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However I don't know how I can add you as a reviewer and add tags.
+Approved.
 
-Happened automatically. ;)
-
-> Should I do more than just a build?
-
-Yes, it would be nice if you could also test this. I assume you have some kind of deployment of speedtest-tracker, right? Maybe a nix flake? You can apply this to your configuration (for example via an overlay) and deploy it to see if it works as intended.
+Reviewed-by: iedame <iedame@users.noreply.github.com>
