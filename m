@@ -1,15 +1,15 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot
-Date: Wed, 04 Nov 2026 21:36:11 +0000
-Message-ID: <578910.reopened.1793828171@nixpkgs.nixlore.dev>
-In-Reply-To: <578910@nixpkgs.nixlore.dev>
-References: <578910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.26.0 -> 1.26.1
+Date: Wed, 04 Nov 2026 22:08:25 +0000
+Message-ID: <579010.c6643370799@nixpkgs.nixlore.dev>
+In-Reply-To: <579010@nixpkgs.nixlore.dev>
+References: <579010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578910
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579010#issuecomment-6643370799
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Done in #581649
