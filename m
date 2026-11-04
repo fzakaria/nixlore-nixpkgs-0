@@ -1,8 +1,8 @@
 From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cortex-tools: enable structuredAttrs
-Date: Wed, 04 Nov 2026 12:23:34 +0000
-Message-ID: <583150.closed.1793795014@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 12:23:37 +0000
+Message-ID: <583150.reopened.1793795017@nixpkgs.nixlore.dev>
 In-Reply-To: <583150@nixpkgs.nixlore.dev>
 References: <583150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
