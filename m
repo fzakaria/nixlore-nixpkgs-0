@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-cni-plugin: 3.32.1 -> 3.32.3
-Date: Wed, 04 Nov 2026 20:42:36 +0000
-Message-ID: <558178.c6641619249@nixpkgs.nixlore.dev>
-In-Reply-To: <558178@nixpkgs.nixlore.dev>
-References: <558178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-kube-controllers: 3.32.4 -> 3.33.1
+Date: Wed, 04 Nov 2026 20:43:24 +0000
+Message-ID: <558182.c6641635333@nixpkgs.nixlore.dev>
+In-Reply-To: <558182@nixpkgs.nixlore.dev>
+References: <558182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558178#issuecomment-6641619249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558182#issuecomment-6641635333
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 558178`
-Commit: [`0aded12b55cb66b83987711382897b784fa3caeb`](https://github.com/NixOS/nixpkgs/commit/0aded12b55cb66b83987711382897b784fa3caeb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0aded12b55cb66b83987711382897b784fa3caeb..pull/558178/head))
-Merge: [`6861d1a56b479d0e515af16320ff6a3354a79a49`](https://github.com/NixOS/nixpkgs/commit/6861d1a56b479d0e515af16320ff6a3354a79a49)
+Command: `nixpkgs-review pr 558182`
+Commit: [`a09695c04d18bf710341136d324dc666db38f8e7`](https://github.com/NixOS/nixpkgs/commit/a09695c04d18bf710341136d324dc666db38f8e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a09695c04d18bf710341136d324dc666db38f8e7..pull/558182/head))
+Merge: [`214bcc77208321a9bd232858b6f057d7f5ab5c20`](https://github.com/NixOS/nixpkgs/commit/214bcc77208321a9bd232858b6f057d7f5ab5c20)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41906172434/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41905981981/attempts/1
 
 Download packages from cache:
 
