@@ -1,78 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler
-Date: Wed, 04 Nov 2026 08:17:14 +0000
-Message-ID: <583073@nixpkgs.nixlore.dev>
+Subject: Libslirp: libslirp: out-of-bounds heap read in icmp_forward_error() leading to information disclosure
+Date: Wed, 04 Nov 2026 08:17:18 +0000
+Message-ID: <583074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583074
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3325)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3326)
 
-## [CVE-2026-121603](https://tracker.security.nixos.org/suggestions/by-id/65507) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121603))
+## [CVE-2026-120830](https://tracker.security.nixos.org/suggestions/by-id/65514) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120830))
 
-**8.5 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**7.4 HIGH** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): High (H)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler**
-Solanum before commit 2ea1382 contains a buffer overflow vulnerability in ms_kill() that allows malicious linked servers to corrupt memory by sending an overlong kill reason. Attackers controlling a rogue or compromised peer server can send a reason exceeding KILLLEN that overflows a static 512-byte buffer, crashing the ircd or potentially achieving remote code execution.
+**Libslirp: libslirp: out-of-bounds heap read in icmp_forward_error() leading to information disclosure**
+A flaw was found in libslirp in icmp_forward_error(). When building an ICMP error response, the length of the quoted original IPv4 packet was taken from the IP header without clamping it to the actual buffer length. A truncated or malformed packet could cause an out-of-bounds heap read, leaking host memory into the ICMP error packet returned to a guest or container.
 
 ### References
 
-- https://github.com/solanum-ircd/solanum/pull/550 (`issue-tracking`, `patch`)
-- https://github.com/solanum-ircd/solanum/commit/2ea1382e4262b212a91034258c466f0f6754cd61 (`patch`)
-- https://github.com/solanum-ircd/solanum/blob/7bc7e34c04711247b932666e19ae900cba884540/modules/core/m_kill.c#L277 (`technical-description`)
-- https://github.com/solanum-ircd/solanum (`product`)
-- [VulnCheck Advisory: Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler](https://www.vulncheck.com/advisories/solanum-before-commit-2ea1382-buffer-overflow-via-server-to-server-kill-handler) (`third-party-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-120830 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2565424](https://bugzilla.redhat.com/show_bug.cgi?id=2565424) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://gitlab.freedesktop.org/slirp/libslirp/-/commit/21b33a6c5588af9f58d15e528fdc1019452708e4
 
-### Additional comment
-```
-Needs a backport/patch on stable
-```
 ## Affected packages
 
-- `solanum` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+solanum+in%3Atitle+-%3E+in%3Atitle))
-  - 0-unstable-2026-09-22@master
-  - 0-unstable-2026-05-23@release-26.05
+- `libslirp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libslirp+in%3Atitle+-%3E+in%3Atitle))
+  - 4.9.5@master
+  - 4.9.3@release-26.05
 
 ## Affected package maintainers
 
-@mweinelt
+@jtojnar, @hesiod, @Hythera
 
 # Next steps
 
@@ -80,4 +58,4 @@ Needs a backport/patch on stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583073
+GitHub: https://github.com/NixOS/nixpkgs/issues/583074
