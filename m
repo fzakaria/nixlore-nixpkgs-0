@@ -1,37 +1,36 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/step-ca: set home via environment option
-Date: Wed, 04 Nov 2026 16:37:37 +0000
-Message-ID: <583229.patch.51ac654b98b6@nixpkgs.nixlore.dev>
-In-Reply-To: <583229@nixpkgs.nixlore.dev>
-References: <583229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.15 -> 0.4.9.16
+Date: Wed, 04 Nov 2026 16:37:52 +0000
+Message-ID: <583220.r5772060301@nixpkgs.nixlore.dev>
+In-Reply-To: <583220@nixpkgs.nixlore.dev>
+References: <583220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583229/commits/51ac654b98b685877d8b4170ea7a3bba6066867f
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583220#pullrequestreview-5772060301
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes overriding HOME possible in a system configuration without affecting any other environment variables.
----
- nixos/modules/services/security/step-ca.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-index 1fb880d067cd..90e75218ec52 100644
---- a/nixos/modules/services/security/step-ca.nix
-+++ b/nixos/modules/services/security/step-ca.nix
-@@ -102,12 +102,12 @@ in
-         unitConfig = {
-           ConditionFileNotEmpty = ""; # override upstream
-         };
-+        environment.HOME = "%S/step-ca";
-         serviceConfig = {
-           Type = "notify";
-           User = "step-ca";
-           Group = "step-ca";
-           UMask = "0077";
--          Environment = "HOME=%S/step-ca";
-           WorkingDirectory = ""; # override upstream
-           ReadWritePaths = ""; # override upstream
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583220`
+Commit: `85ddc0379a89acfc5c37d8565926d0c68ebe91bb`
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- wahay
+
+  ✅ 2 packages built:
+
+- tor
+- onionshare
+
+Reviewed-by: cvengler <cvengler@users.noreply.github.com>
