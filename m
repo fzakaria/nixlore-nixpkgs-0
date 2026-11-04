@@ -1,51 +1,38 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firebase-tools: migrate off node_22
-Date: Wed, 04 Nov 2026 17:55:37 +0000
-Message-ID: <583259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_firebase-tools:_unpin_nodejs_=E2=88=99_=E2=88=99_no?= =?utf-8?q?dejs_was_pinned_at_22_due_to_https://github.com/firebase/fireba?= =?utf-8?q?se-tools/issues/9781,_now_resolved?=
+Date: Wed, 04 Nov 2026 17:55:38 +0000
+Message-ID: <583259.patch.05306391e0a8@nixpkgs.nixlore.dev>
+In-Reply-To: <583259@nixpkgs.nixlore.dev>
+References: <583259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583259/commits/05306391e0a8574253ad083f09d2dd09312ba7eb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`firebase-tools` didn't build when we first switched to node 24, see #496997 so it used `node_22`. That pin is no longer required.
-
-Tracking: #581880
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583259
-base-commit: a8b833934800fab6eab3c66fc8cb67b270de2419
+ pkgs/by-name/fi/firebase-tools/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
+index 38dd80559274..5acff5dc2e33 100644
+--- a/pkgs/by-name/fi/firebase-tools/package.nix
++++ b/pkgs/by-name/fi/firebase-tools/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  nodejs_22,
+   python3,
+   xcbuild,
+   nix-update-script,
+@@ -12,7 +11,6 @@
+ buildNpmPackage rec {
+   pname = "firebase-tools";
+   version = "15.34.1";
+-  nodejs = nodejs_22;
+ 
+   src = fetchFromGitHub {
+     owner = "firebase";
