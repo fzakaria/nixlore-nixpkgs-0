@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-10-23 -> 0-unstable-2026-10-29
-Date: Wed, 04 Nov 2026 12:01:17 +0000
-Message-ID: <583125.c6630052408@nixpkgs.nixlore.dev>
-In-Reply-To: <583125@nixpkgs.nixlore.dev>
-References: <583125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-10-14 -> 0-unstable-2026-10-31
+Date: Wed, 04 Nov 2026 12:01:19 +0000
+Message-ID: <583144.c6630053070@nixpkgs.nixlore.dev>
+In-Reply-To: <583144@nixpkgs.nixlore.dev>
+References: <583144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583125#issuecomment-6630052408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583144#issuecomment-6630053070
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
