@@ -1,64 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] qq: preserve upstream code signatures on Darwin
-Date: Wed, 04 Nov 2026 17:02:11 +0000
-Message-ID: <583236.patch.2a3fd834ad2e@nixpkgs.nixlore.dev>
-In-Reply-To: <583236@nixpkgs.nixlore.dev>
-References: <583236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evcc: 0.318.1 -> 0.318.2
+Date: Wed, 04 Nov 2026 17:02:17 +0000
+Message-ID: <583237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583236/commits/2a3fd834ad2e33b6047b75a90f9397c85e44ef77
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583237
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qq/qq/darwin.nix  | 8 +++++---
- pkgs/by-name/qq/qq/package.nix | 2 +-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+https://github.com/evcc-io/evcc/releases/tag/0.318.2
 
-diff --git a/pkgs/by-name/qq/qq/darwin.nix b/pkgs/by-name/qq/qq/darwin.nix
-index 8a6b1b20c192..c418b995a365 100644
---- a/pkgs/by-name/qq/qq/darwin.nix
-+++ b/pkgs/by-name/qq/qq/darwin.nix
-@@ -1,6 +1,6 @@
- {
-   stdenv,
--  undmg,
-+  _7zz,
- 
-   pname,
-   passthru,
-@@ -13,8 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
-   inherit (finalAttrs.passthru.source) version;
-   inherit (finalAttrs.passthru) src;
- 
--  nativeBuildInputs = [ undmg ];
--  sourceRoot = ".";
-+  # _7zz uses "-sns-" to avoid invalidating the code signature.
-+  nativeBuildInputs = [ _7zz ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  dontStrip = true;
-+
-   passthru = passthru finalAttrs;
-   meta = meta finalAttrs;
- })
-diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-index c5cc4d4c0303..014b5c33b299 100644
---- a/pkgs/by-name/qq/qq/package.nix
-+++ b/pkgs/by-name/qq/qq/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   jq,
- 
--  undmg,
-+  _7zz,
-   autoPatchelfHook,
-   dpkg,
-   makeShellWrapper,
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583237
+base-commit: 4b566d4013546271cc1301fe20e62de6651e9834
