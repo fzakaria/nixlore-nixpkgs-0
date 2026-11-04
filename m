@@ -1,37 +1,33 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlyre: 0.13.0 -> 0.14.0
-Date: Wed, 04 Nov 2026 20:03:44 +0000
-Message-ID: <583303.c6640796708@nixpkgs.nixlore.dev>
-In-Reply-To: <583303@nixpkgs.nixlore.dev>
-References: <583303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio-server: 3.11.0 -> 3.12.0
+Date: Wed, 04 Nov 2026 20:05:03 +0000
+Message-ID: <583305.c6640824808@nixpkgs.nixlore.dev>
+In-Reply-To: <583305@nixpkgs.nixlore.dev>
+References: <583305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583303#issuecomment-6640796708
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583305#issuecomment-6640824808
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 583303`
-Commit: [`17913f81717d807861046399f6ac4bfd8fab2de2`](https://github.com/NixOS/nixpkgs/commit/17913f81717d807861046399f6ac4bfd8fab2de2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17913f81717d807861046399f6ac4bfd8fab2de2..pull/583303/head))
-Merge: [`1904673c5f52e38c3fddf98b3f1c1bb9fb7b93c4`](https://github.com/NixOS/nixpkgs/commit/1904673c5f52e38c3fddf98b3f1c1bb9fb7b93c4)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41901796190/attempts/1
+Command: `nixpkgs-review pr 583305`
+Commit: `6ace99599bcc89cedd3aac012a4e72625c75e750`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- texlyre
+- wealthfolio-server
 
----
-### `aarch64-linux`
+Ran successfully and confirmed UI worked and showed v3.12.0. No hash changes on `frontend.nix` this time.
 
-  :white_check_mark: 1 package built:
-
-- texlyre
+> [!NOTE]
+> I started looking into editing the module regarding the changes that will be introduced for NixOS 27.05 (as discussed with @RossSmyth [here](https://github.com/NixOS/nixpkgs/pull/581018)) but it looks like I still have a few days/weeks before the merge into master.
+I figured it would be best to merge that update in the meantime so that the app gets the new version before any build needs to be edited.
