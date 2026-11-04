@@ -1,102 +1,106 @@
 From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] gslib: init at 1.0.9
-Date: Wed, 04 Nov 2026 06:12:03 +0000
-Message-ID: <583012.patch.d75610322a43@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] libceed: init at 1.0.1
+Date: Wed, 04 Nov 2026 06:12:04 +0000
+Message-ID: <583012.patch.95325d8ad706@nixpkgs.nixlore.dev>
 In-Reply-To: <583012@nixpkgs.nixlore.dev>
 References: <583012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/d75610322a43d5c26fc0c8ffb551e697d5edbffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583012/commits/95325d8ad7066b64130a82679a25e6c440580b04
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[gslib](https://github.com/Nek5000/gslib) is a C library for sparse
-communications (gather/scatter).
+[libCEED](https://github.com/CEED/libCEED) is a library for efficient
+element-based discretization, useful in finite element solvers.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/gs/gslib/package.nix | 74 +++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/gs/gslib/package.nix
+ pkgs/by-name/li/libceed/package.nix | 78 +++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/li/libceed/package.nix
 
-diff --git a/pkgs/by-name/gs/gslib/package.nix b/pkgs/by-name/gs/gslib/package.nix
+diff --git a/pkgs/by-name/li/libceed/package.nix b/pkgs/by-name/li/libceed/package.nix
 new file mode 100644
-index 000000000000..e430baf4a02c
+index 000000000000..fc27e68154a4
 --- /dev/null
-+++ b/pkgs/by-name/gs/gslib/package.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/by-name/li/libceed/package.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  fixDarwinDylibNames,
-+  mpi,
-+  mpiSupport ? true,
++  python3,
++  llvmPackages,
++  withOpenmp ? false,
 +  nix-update-script,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gslib";
-+  version = "1.0.9";
++  pname = "libceed";
++  version = "1.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "Nek5000";
-+    repo = "gslib";
++    owner = "CEED";
++    repo = "libCEED";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cQYCuw1wszcbVv7WXMl8fKssab1ZytsYia6u13o5kts=";
++    hash = "sha256-757Ro/Y2HdA8XvA6zFfDUTTbYwD+WWvPIkhoVdPfPJ0=";
 +  };
 +
++  # makeFlags/checkFlags below contain values with spaces
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
 +
-+  # gslib.h includes mpi.h when built with MPI
-+  propagatedBuildInputs = lib.optional mpiSupport mpi;
++  buildInputs = lib.optional (withOpenmp && stdenv.cc.isClang) llvmPackages.openmp;
++
++  nativeInstallCheckInputs = [ python3 ];
 +
 +  makeFlags = [
-+    "CC=${if mpiSupport then "${lib.getDev mpi}/bin/mpicc" else "${stdenv.cc.targetPrefix}cc"}"
-+    "MPI=${if mpiSupport then "1" else "0"}"
-+    "BLAS=0"
-+    "CFLAGS=-O2"
-+    "LDFLAGS=-lm"
-+    "INSTALL_ROOT=${placeholder "out"}"
++    "prefix=${placeholder "out"}"
++    # The default OPT adds -march=native / -mcpu=native; keep the build portable.
++    "OPT=-O2 -g -ffp-contract=fast -fopenmp-simd"
++    # Disable the Fortran interface/tests.
++    "FC="
++    # Built from a tarball, so `git describe` is unavailable.
++    "GIT_DESCRIBE=${finalAttrs.src.tag}"
++    # libCEED bakes the path to its JIT kernel sources into the library: the
++    # source tree unless `install` is a make goal, $out/include if it is.
++    # Force the installed path in every phase, so the library is built once
++    # and the tests run against the copy that gets installed.
++    "for_install=1"
 +  ]
-+  ++ (
-+    if stdenv.hostPlatform.isStatic then
-+      [
-+        "STATIC=1"
-+        "SHARED=0"
-+      ]
-+    else
-+      [
-+        "STATIC=0"
-+        "SHARED=1"
-+      ]
-+  );
++  ++ lib.optional withOpenmp "OPENMP=1"
++  ++ lib.optional stdenv.hostPlatform.isStatic "STATIC=1";
 +
 +  enableParallelBuilding = true;
 +
-+  # The default target also installs; only build the library here.
-+  buildFlags = [ "lib" ];
++  # The baked-in JIT source root ($out/include) only exists after install.
++  # Keep the headers in $out (no `dev` output), or that path breaks.
++  doInstallCheck = true;
++  installCheckTarget = "test";
++  installCheckFlags = [
++    # Core unit tests (t*) on the always-available CPU backends.
++    "search=t"
++    "BACKENDS=/cpu/self/ref/serial /cpu/self/ref/blocked /cpu/self/opt/serial /cpu/self/opt/blocked"
++  ];
 +
-+  passthru = {
-+    inherit mpiSupport;
-+    updateScript = nix-update-script { };
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Scalable parallel gather/scatter and point-location library";
++    description = "Code for Efficient Extensible Discretizations";
 +    longDescription = ''
-+      gslib is a lightweight C library from Nek5000 providing scalable
-+      gather/scatter communication kernels (gs), the crystal router, and
-+      robust parallel point location and interpolation for high-order
-+      spectral element meshes (findpts).
++      libCEED is a low-level API library for the efficient high-order
++      discretization methods developed by the ECP co-design Center for
++      Efficient Exascale Discretizations (CEED). It provides portable
++      matrix-free operator evaluation on CPUs and GPUs.
 +    '';
-+    homepage = "https://github.com/Nek5000/gslib";
-+    license = lib.licenses.bsd3;
++    homepage = "https://libceed.org";
++    changelog = "https://github.com/CEED/libCEED/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ grahamnorris ];
 +    platforms = lib.platforms.unix;
 +  };
