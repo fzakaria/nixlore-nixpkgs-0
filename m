@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container2wasm: 0.8.4 -> 0.8.5
-Date: Wed, 04 Nov 2026 07:04:55 +0000
-Message-ID: <583023.patch.f002b82368f7@nixpkgs.nixlore.dev>
-In-Reply-To: <583023@nixpkgs.nixlore.dev>
-References: <583023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gitea-actions-runner_3.1.0_=E2=86=92_5.3.0?=
+Date: Wed, 04 Nov 2026 07:15:09 +0000
+Message-ID: <583024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583023/commits/f002b82368f7d1488f3336902bd5b29d25897318
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583024
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/container2wasm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/container2wasm/package.nix b/pkgs/by-name/co/container2wasm/package.nix
-index 9f691e2b2cf4..90d1e9e6264d 100644
---- a/pkgs/by-name/co/container2wasm/package.nix
-+++ b/pkgs/by-name/co/container2wasm/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "container2wasm";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "container2wasm";
-     repo = "container2wasm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vmEof0mcvBau/eYtUj5DzzZm5QgkM3G6TsG8doLju78=";
-+    hash = "sha256-epugPyDvvY/HypGuwlx5mds8zCsilySNLwmHJ1H0Q4k=";
-   };
- 
--  vendorHash = "sha256-Lg8gvbnyEcrwDGPiHrB7NR4waB2/yqyQbZsp/pQK0jc=";
-+  vendorHash = "sha256-/14U3SeZc5U1EJP6MbvOpR0wiFT7aPXKoI6OX2G4rNY=";
- 
-   ldflags = [
-     "-s"
+- Unstable (26.11)
+
+### Package name
+
+gitea-actions-runner
+
+### Upstream version
+
+5.3.0
+
+### Nixpkgs version
+
+3.1.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+I must login to view the changelog but I don't have an account, sorry.
+
+### Notify maintainers
+
+@techknowlogick
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/583024
