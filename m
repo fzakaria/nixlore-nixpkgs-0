@@ -1,31 +1,23 @@
-From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvm: fix native-image segfault from patchelf rpath rewrite
-Date: Wed, 04 Nov 2026 05:39:08 +0000
-Message-ID: <578694.r5763545086@nixpkgs.nixlore.dev>
-In-Reply-To: <578694@nixpkgs.nixlore.dev>
-References: <578694@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 06:17:53 +0000
+Message-ID: <578694.rc4464299041@nixpkgs.nixlore.dev>
+In-Reply-To: <578694.rc4463847922@nixpkgs.nixlore.dev>
+References: <578694@nixpkgs.nixlore.dev> <578694.rc4463847922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578694#pullrequestreview-5763545086
-X-GitHub-Login: luvvlyjude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578694#discussion_r4464299041
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+> @@ -127,9 +132,13 @@ let
+>  
+>        dontStrip = true;
+>  
+> +      # patchelf --set-rpath corrupts native-image; it is patched below instead.
+> +      dontAutoPatchelf = lib.optional stdenv.hostPlatform.isLinux true;
 
-Tested at 9c8ceb0 on x86_64-linux. Both of these build and pass the install check:
-
-- `graalvmPackages.graalvm-oracle` (25)
-- Oracle GraalVM 21.0.12.1 built with `buildGraalvm` (which I currently build
-  with `doInstallCheck = false` because of the segfault)
-
-Confirmed both segfault in the `native-image` AOT step at the base commit 63e62b4.
-
-This PR changes `buildGraalvm`, which `graalvmPackages.graalvm-ce` also uses, so I also checked that. It builds and passes the install check fine as well.
-
-Non-blocking inline nit.
-
-> Commands and reasoning assisted by Claude Code (Opus 5.5). I ran the tests and wrote the entire review myself.
-
-Reviewed-by: luvvlyjude <luvvlyjude@users.noreply.github.com>
+done
