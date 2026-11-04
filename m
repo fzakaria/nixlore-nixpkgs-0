@@ -1,29 +1,59 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
-Date: Wed, 04 Nov 2026 14:15:16 +0000
-Message-ID: <583190.rc4468624014@nixpkgs.nixlore.dev>
-In-Reply-To: <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
-References: <583190@nixpkgs.nixlore.dev> <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.163.2 -> 1.164.2
+Date: Wed, 04 Nov 2026 14:15:23 +0000
+Message-ID: <583176.c6632933240@nixpkgs.nixlore.dev>
+In-Reply-To: <583176@nixpkgs.nixlore.dev>
+References: <583176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4468624014
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583176#issuecomment-6632933240
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corrade/package.nix b/pkgs/by-name/co/corrade/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    repo = "corrade";
-> +    # 20 year anniversary commit
-> +    rev = "2b7251d8bd8833a12f0d9b8deffca7a290340d3c";
-> +    hash = "sha256-Jm11HY+Hyyf8KG4ET9IC2hEn1jLv0e4SZGo8dA5PYO8=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  propagatedBuildInputs = [ ];
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
 
-```
+Command: `nixpkgs-review pr 583176`
+Commit: [`28f4813d85343d26844f10c24af3d13f8d99f0c5`](https://github.com/NixOS/nixpkgs/commit/28f4813d85343d26844f10c24af3d13f8d99f0c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28f4813d85343d26844f10c24af3d13f8d99f0c5..pull/583176/head))
+Merge: [`f98c77ab4518717f99fabab076974866b18b4e63`](https://github.com/NixOS/nixpkgs/commit/f98c77ab4518717f99fabab076974866b18b4e63)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41840010829/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 7 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-unwrapped
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-ldap3
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 7 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-unwrapped
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-ldap3
