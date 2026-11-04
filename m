@@ -1,28 +1,32 @@
-From: "jeremyrempel" <jeremyrempel@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Simagic Force Feedback Support
-Date: Wed, 04 Nov 2026 00:36:03 +0000
-Message-ID: <582931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/scx-loader: improve descriptions
+Date: Wed, 04 Nov 2026 00:36:22 +0000
+Message-ID: <582932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582931
-X-GitHub-Login: jeremyrempel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582932
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This packages the Linux module and udev rules required to support [Simagic Racing Base](https://simagic.com/pages/details-alpha). The module is provided by [simagic-ff](https://github.com/JacKeTUs/simagic-ff)
+@JohnRTitor since the old module is no more, I took the opportunity to improve the wording in this one.
+
+I also removed the mention of needed a kernel >= 6.12 since NixOS uses the latest LTS kernel by default (6.18 ATM), and this module already has an assert to handle this.
+
+Feel free to let me know if you see anything else worth changing, or if my changes could be better worded. Also, I've added myself as maintainer, should I add you as well?
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. Tested Alpha Evo Mini only using Automobilsta2 and Assetto Corsa Evo
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -45,5 +49,5 @@ This packages the Linux module and udev rules required to support [Simagic Racin
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582931
-base-commit: ab1ad2678257294386af70ea4684b062ffd9d424
+GitHub: https://github.com/NixOS/nixpkgs/pull/582932
+base-commit: 78cdcd750d181df343753758c21a753fb463e348
