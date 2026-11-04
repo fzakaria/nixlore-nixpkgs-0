@@ -1,21 +1,108 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Tue, 03 Nov 2026 23:26:39 +0000
-Message-ID: <581542.c6618104750@nixpkgs.nixlore.dev>
-In-Reply-To: <581542@nixpkgs.nixlore.dev>
-References: <581542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
+Date: Wed, 04 Nov 2026 03:47:39 +0000
+Message-ID: <576605.rc4463351781@nixpkgs.nixlore.dev>
+In-Reply-To: <576605.patch.b0fbceb7cee3@nixpkgs.nixlore.dev>
+References: <576605@nixpkgs.nixlore.dev> <576605.patch.b0fbceb7cee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6618104750
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#discussion_r4463351781
+X-GitHub-Login: luvvlyjude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an analysis to run the policy as an example... should this PR be banned: https://github.com/NixOS/nixpkgs/pull/582387 ?
+> diff --git a/pkgs/os-specific/linux/it87/default.nix b/pkgs/os-specific/linux/it87/default.nix
+> @@ -31,7 +31,16 @@ stdenv.mkDerivation rec {
+>    makeFlags = kernelModuleMakeFlags ++ [
+>      "TARGET=${kernel.modDirVersion}"
+>      "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+> -    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
+> +    "MODDESTDIR=${placeholder "out"}"
+> +    "INSTALL_MOD_PATH=${placeholder "out"}"
+> +    "INSTALL_MOD_DIR=drivers/hwmon"
 
-As pointed out in the thread, that "byte-identical" in the comment description was a word written by Claude and copy-pasted. But notice how that call-out didn't derail the discussion; we proceeded to work towards further improvements. The initial idea was something I came up with, running it through AI found another optimization I didn't see at first and helped test+verify correctness, saving me time+toil. Then I used AI to write a first draft commit message. I fixed up a bit, but didn't concern myself with trying to hide claude-isms. Should we instead say that the commit message is forbidden just because it contains a "forbidden phrase"? Close the PR and hope someone re-opens?
+```suggestion
+    "INSTALL_MOD_DIR=updates"
+```
+Non-blocking: this PR's `drivers/hwmon` and the in-tree `kernel/drivers/hwmon` locations both have the same `depmod` priority. `depmod` keeps whichever module is found first in an unsorted `readdir()` (kmod `tools/depmod.c`), so which it87 module gets loaded ends up varying between builds.
 
-Disclosure is better than trying to force people into concealment or avoidance. Let's find ways to [reduce toil](https://nixos.org/governance/#community-values-automation). Are there dangers, sure... but hard bans go too far and encourage nit-picking and premature dismissal.
+At fd4ec34 the patched module is successfully loaded, but with the same flags on [`885ba4d`](https://github.com/NixOS/nixpkgs/commit/885ba4d038f10c3d17d7a92e8c3cc185b99c9158) the in-tree one is loaded instead.
 
-@rhendric: Regarding the asymmetry of spam: totally valid point. We are now in an era where that asymmetry quite large. I don't know exactly how to prevent that asymmetry, and we don't have to just accept it as-is - but a blanket ban while waiting for a better solution doesn't seem to help us find that better solution.
+In each of the details below the `it87.ko.xz` line shows which module modprobe picks. `drivers/hwmon/` and `updates/` are both the correct patched module, `kernel/drivers/hwmon/` is the in-tree unpatched one.
+
+fd4ec34 (6.18.57 and 7.3.0): patched module
+```
+$ nix build --impure --expr '
+  let
+    pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/fd4ec34f582a6d1b2965454218b535e72f25d75c.tar.gz") { };
+  in
+  pkgs.aggregateModules [
+    (pkgs.lib.getOutput "modules" pkgs.linuxPackages.kernel)
+    pkgs.linuxPackages.it87
+  ]
+'
+
+$ modprobe --show-depends -d ./result -S 6.18.57 it87
+insmod ./result/lib/modules/6.18.57/kernel/drivers/hwmon/hwmon-vid.ko.xz
+insmod ./result/lib/modules/6.18.57/drivers/hwmon/it87.ko.xz
+
+$ nix build --impure --expr '
+  let
+    pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/fd4ec34f582a6d1b2965454218b535e72f25d75c.tar.gz") { };
+  in
+  pkgs.aggregateModules [
+    (pkgs.lib.getOutput "modules" pkgs.linuxPackages_latest.kernel)
+    pkgs.linuxPackages_latest.it87
+  ]
+'
+
+$ modprobe --show-depends -d ./result -S 7.3.0 it87
+insmod ./result/lib/modules/7.3.0/kernel/drivers/hwmon/hwmon-vid.ko.xz
+insmod ./result/lib/modules/7.3.0/drivers/hwmon/it87.ko.xz
+```
+885ba4d (7.3.0), same install flags: in-tree module
+```
+$ nix build --impure --expr '
+  let
+    pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/885ba4d038f10c3d17d7a92e8c3cc185b99c9158.tar.gz") { };
+    lp = pkgs.linuxPackages_latest;
+    # the install flags from this PR
+    it87 = lp.it87.overrideAttrs (old: {
+      makeFlags = old.makeFlags ++ [
+        "MODDESTDIR=${placeholder "out"}"
+        "INSTALL_MOD_PATH=${placeholder "out"}"
+        "INSTALL_MOD_DIR=drivers/hwmon"
+      ];
+      installTargets = [ "modules_install" ];
+      installFlags = [ "-C" "${lp.kernel.dev}/lib/modules/${lp.kernel.modDirVersion}/build" "M=$(PWD)" ];
+    });
+  in
+  pkgs.aggregateModules [ (pkgs.lib.getOutput "modules" lp.kernel) it87 ]
+'
+
+$ modprobe --show-depends -d ./result -S 7.3.0 it87
+insmod ./result/lib/modules/7.3.0/kernel/drivers/hwmon/hwmon-vid.ko.xz
+insmod ./result/lib/modules/7.3.0/kernel/drivers/hwmon/it87.ko.xz
+```
+Because `updates` has a higher priority than `built-in` in `depmod`'s search order, it always gets used.
+
+fd4ec34 with INSTALL_MOD_DIR=updates
+```
+$ nix build --impure --expr '
+  let
+    pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/fd4ec34f582a6d1b2965454218b535e72f25d75c.tar.gz") { };
+  in
+  pkgs.aggregateModules [
+    (pkgs.lib.getOutput "modules" pkgs.linuxPackages_latest.kernel)
+    (pkgs.linuxPackages_latest.it87.overrideAttrs (old: { makeFlags = old.makeFlags ++ [ "INSTALL_MOD_DIR=updates" ]; }))
+  ]
+'
+
+$ modprobe --show-depends -d ./result -S 7.3.0 it87
+insmod ./result/lib/modules/7.3.0/kernel/drivers/hwmon/hwmon-vid.ko.xz
+insmod ./result/lib/modules/7.3.0/updates/it87.ko.xz
+```
+My board requires the patched it87 module for a chip not supported by the in-tree it87 (IT8688E) so it's important to me that the custom module is consistently picked over the in-tree one.
+
+> Commands and reasoning assisted by Claude Code (Opus 5.5). I ran the tests and wrote the entire review myself.
