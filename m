@@ -1,15 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_speedtest-tracker_1.14.6_=E2=86=92_1.15.1?=
-Date: Wed, 04 Nov 2026 14:07:12 +0000
-Message-ID: <583104.c6632738163@nixpkgs.nixlore.dev>
-In-Reply-To: <583104@nixpkgs.nixlore.dev>
-References: <583104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.16.2 -> 0.17.1
+Date: Wed, 04 Nov 2026 14:26:26 +0000
+Message-ID: <583110.merged.1793802386@nixpkgs.nixlore.dev>
+In-Reply-To: <583110@nixpkgs.nixlore.dev>
+References: <583110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583104#issuecomment-6632738163
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583110
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #583189
+Merged into master as 995c3d48b08b832158fb15bfb34582d371a8b34e.
