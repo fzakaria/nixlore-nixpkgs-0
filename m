@@ -1,63 +1,124 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "Walter McKelvie" <walt@mckelvie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: make removeLinuxDRM expose crypto API and NEON symbols
-Date: Wed, 04 Nov 2026 21:37:29 +0000
-Message-ID: <583329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: make removeLinuxDRM unlock crypto API and NEON symbols
+Date: Wed, 04 Nov 2026 21:37:30 +0000
+Message-ID: <583329.patch.a9dc18c89cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <583329@nixpkgs.nixlore.dev>
+References: <583329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583329/commits/a9dc18c89cb7ce49d351389d10b7291014fb93ba
 X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been working on a patch series for ZFS to allow taking advantage of useful kernel symbols if the kernel is patched to expose these to non-GPL modules. These include:
-- A [kernel crypto API backend](https://github.com/openzfs/zfs/pull/19194) that unlocks accelerated crypto on ARM hardware as well as any Linux-supported dedicated crypto accelerator on all architectures.
-- A [SIMD implementation based on the kernel neon symbols](https://github.com/openzfs/zfs/pull/19546) that unlocks SIMD on ARM.
-
-Both of these have been merged to master and will be part of the upcoming ZFS 2.5.0 release. They have yielded massive (orders of magnitude) performance improvements on my ARM machine.
-
-## Things done
-
-In order to make these improvements accessible to users, this PR makes `boot.zfs.removeLinuxDRM` unlock the symbols needed to let these backends work.
-
-To get ahead of any license concerns: the GPL permits anyone to modify Linux and its conditions only restrict distribution, so the CDDL/GPL incompatibility only concerns distributing a combined work. Since `removeLinuxDRM` defaults to false and no Hydra job enables it, no distribution ever happens and no license restrictions apply. Furthermore, I don't think that a ZFS module built against such a kernel would even be a combined work at all, for two reasons:
-1. The NEON symbols were exported to non-GPL modules (and used by ZFS) on arm64 until Linux 6.2. On 32-bit ARM the equivalent interface is still exported with EXPORT_SYMBOL today. Calling the same interface cannot plausibly create a combined work on one architecture and not the other.
-2. Linux exposes the crypto transforms unlocked by this patch to any user-space program through `AF_ALG`. This is strong evidence that the kernel treats them as a public API rather than an internal implementation detail (which is what `EXPORT_SYMBOL_GPL` is theoretically supposed to signal).
-
-I've tested this on my ARM machine against ZFS master.
-
-AI disclosure: an LLM was used for some mechanical programming (in particular, to write the `removeLinuxDRMPatch` patch generation script). I fully understand and take responsibility for this code, and I wrote all comments.
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583329
-base-commit: 934d4e1ee8e599698bac8d64a140744a1083277d
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/tasks/filesystems/zfs.nix       | 66 +++++++++++++++++--
+ 2 files changed, 64 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 4b72736cb1a7..46b4c84a2ae9 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -634,6 +634,8 @@ The above example can be migrated via the following structured code block:
+ - `services.phpfpm.pools.<name>.phpOptions`, `services.phpfpm.phpOptions` and `services.httpd.phpOptions` are now attribute sets instead of strings.
+   Supplying the PHP configuration as strings is still supported for this release but prints a deprecation warning and will be removed in a future release. Please migrate, e.g. `services.phpfpm.pools.<name>.phpOptions = { "date.timezone" = "CET"; };`.
+ 
++- [](#opt-boot.zfs.removeLinuxDRM) now exports the kernel's crypto API and NEON symbols to ZFS. This enables encryption through the kernel's crypto drivers (including accelerators) with ZFS 2.5 and later, as well as SIMD checksums and RAID-Z on aarch64.
++
+ - [`virtualisation.qemu.firmware.enable`](#opt-virtualisation.qemu.firmware.enable) has been added to install QEMU firmware descriptors to {file}`/etc/qemu/firmware`, making the corresponding firmware images discoverable by tools such as `systemd-vmspawn`. By default this exposes the firmware bundled with QEMU. Further firmware can be added via [`virtualisation.qemu.firmware.packages`](#opt-virtualisation.qemu.firmware.packages), for example the new `OVMF-amdsev` and `OVMF-inteltdx` packages, which provide UEFI firmware for AMD SEV-SNP and Intel TDX confidential VMs.
+ 
+ - `boot.loader.systemd-boot` gained support for [Automatic Boot Assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/) via the new [`boot.loader.systemd-boot.bootCounting`](#opt-boot.loader.systemd-boot.bootCounting.enable) options, allowing automatic detection of and recovery from bad NixOS generations. As part of this change, boot loader entries on the ESP/XBOOTLDR partition are now named `nixos-<content-hash>.conf` instead of `nixos-generation-<n>.conf`; existing entries are migrated automatically on the next `nixos-rebuild boot`/`switch`.
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 9355bdfc8340..1ab1eeb5fe5c 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -32,6 +32,53 @@ let
+   inInitrd = config.boot.initrd.supportedFilesystems.zfs or false;
+   inSystem = config.boot.supportedFilesystems.zfs or false;
+ 
++  # GPL-only kernel exports usable by ZFS
++  removeLinuxDRMSymbols = [
++    # Kernel crypto API
++    "crypto_aead_decrypt"
++    "crypto_aead_encrypt"
++    "crypto_aead_setauthsize"
++    "crypto_aead_setkey"
++    "crypto_alloc_aead"
++    "crypto_alloc_shash"
++    "crypto_destroy_tfm"
++    "crypto_req_done"
++    "crypto_shash_digest"
++    "crypto_shash_finup"
++    "crypto_shash_init"
++    "crypto_shash_setkey"
++    # Kernel NEON for SIMD on aarch64
++    "kernel_neon_begin"
++    "kernel_neon_end"
++  ];
++
++  # Generate patch from the kernel's source, using the method of
++  # makeHardcodeGsettingsPatch so that it doesn't break when surrounding code
++  # changes. Replaces EXPORT_SYMBOL_GPL with EXPORT_SYMBOL for each symbol in
++  # removeLinuxDRMSymbols.
++  removeLinuxDRMPatch =
++    kernel:
++    pkgs.runCommand "linux-${kernel.version}-zfs-remove-linux-drm.patch"
++      {
++        inherit (kernel) src;
++        nativeBuildInputs = [ pkgs.gitMinimal ];
++      }
++      ''
++        unpackPhase
++        cd "''${sourceRoot:-.}"
++        git init --quiet
++        git add --all --force
++
++        pattern='EXPORT_SYMBOL_GPL\((${lib.concatStringsSep "|" removeLinuxDRMSymbols})\)'
++        (git grep -z -l -E "$pattern" || true) | xargs -0 -r sed -i -E "s/$pattern/EXPORT_SYMBOL(\1)/"
++
++        git diff > $out
++        if [ ! -s $out ]; then
++          echo "boot.zfs.removeLinuxDRM: this kernel exports none of the symbols as GPL-only."
++          exit 1
++        fi
++      '';
++
+   autosnapPkg = pkgs.zfstools.override {
+     zfs = cfgZfs.package;
+   };
+@@ -432,11 +479,17 @@ in
+         type = lib.types.bool;
+         default = false;
+         description = ''
+-          Patch the kernel to change symbols needed by ZFS from
+-          EXPORT_SYMBOL_GPL to EXPORT_SYMBOL.
++          Patch the kernel to change symbols usable by ZFS from
++          EXPORT_SYMBOL_GPL to EXPORT_SYMBOL. This currently includes:
++
++          - Encryption through the kernel's crypto drivers. This enables
++            hardware-accelerated crypto on platforms unsupported by ZFS,
++            including aarch64 crypto extensions and dedicated crypto
++            accelerators on all architectures.
++          - Accelerated SIMD implementation of checksums and RAID-Z on
++            aarch64-linux.
+ 
+-          Currently has no effect, but may again in future if a kernel
+-          update breaks ZFS due to symbols being newly changed to GPL.
++          Enabling this option rebuilds the kernel.
+         '';
+       };
+     };
+@@ -720,6 +773,11 @@ in
+         extraModulePackages = [
+           cfgZfs.modulePackage
+         ];
++
++        kernelPatches = lib.optional cfgZfs.removeLinuxDRM {
++          name = "zfs-remove-linux-drm";
++          patch = removeLinuxDRMPatch config.boot.kernelPackages.kernel;
++        };
+       };
+ 
+       boot.initrd = lib.mkIf inInitrd {
