@@ -1,50 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] incus-spawn: 0.2.15 -> 0.3.12
-Date: Wed, 04 Nov 2026 10:08:13 +0000
-Message-ID: <583126.patch.fe6a76611409@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] werf: 3.11.0 -> 3.12.1
+Date: Wed, 04 Nov 2026 10:08:14 +0000
+Message-ID: <583126.patch.bdfbf9e01ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <583126@nixpkgs.nixlore.dev>
 References: <583126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126/commits/fe6a76611409f6a2a8f5b669c38f27b663f91dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126/commits/bdfbf9e01ac41d49535c36e05b2c516ff553788d
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/incus-spawn/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/we/werf/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/in/incus-spawn/package.nix b/pkgs/by-name/in/incus-spawn/package.nix
-index df6824faf752..5e65c423942b 100644
---- a/pkgs/by-name/in/incus-spawn/package.nix
-+++ b/pkgs/by-name/in/incus-spawn/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
+index 8b651d1030a9..744b8b8f29e8 100644
+--- a/pkgs/by-name/we/werf/package.nix
++++ b/pkgs/by-name/we/werf/package.nix
+@@ -10,19 +10,20 @@
  }:
+ buildGoModule (finalAttrs: {
+   pname = "werf";
+-  version = "3.11.0";
++  version = "3.12.1";
+   __structuredAttrs = true;
  
- stdenvNoCC.mkDerivation (finalAttrs: {
--  version = "0.2.15";
-+  version = "0.3.12";
-   pname = "incus-spawn";
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ai7EFuJDJBDeHS4CqY3kobG3RZi8Lii82i25kCHaydI=";
++    hash = "sha256-QAsb2mLCJR2GWXp3/J8DrIaKHlFx6D+fiW5Nf8ksmJc=";
+   };
  
-   src =
-@@ -66,15 +66,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-amd64";
--        hash = "sha256-3YEasRSG7n5MLIkKrA1m/8Uu20ZS6D2L0tcDKcbnPoI=";
-+        hash = "sha256-2gJnH6cfQzL1BVDD80yHtWBiJ5p95SjcVshbEF1mIPo=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-aarch64";
--        hash = "sha256-ZoMiinluk8VAb28xIHcYv26K95torSIK+bd8AGvE/Po=";
-+        hash = "sha256-Iwg71OUhJNdZc7/z1lVa87CMSKzvVisaat7W1Poxl2c=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-macos-aarch64";
--        hash = "sha256-dnmm4GwU5pB/ME+W4stW+jUMSUOiKGsuXnQJBRgTkps=";
-+        hash = "sha256-sfEY1AQYJKTEFBOX91QTpQtCgCrd/++eXWLZIgtXE/s=";
-       };
-     };
+   proxyVendor = true;
+-  vendorHash = "sha256-sA0Vz5UjIL3NfEV5AM8RG9KcQ1QVqQRV79dv+0d/qxI=";
++  vendorHash = "sha256-XNBoFr7dF41tL0JqRv/MB6cO8z6HZ53NMoXcKs5eqjg=";
  
++  strictDeps = true;
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isLinux [ btrfs-progs ]
