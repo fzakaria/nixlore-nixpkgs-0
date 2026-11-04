@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pd777: 0-unstable-2026-09-11 -> 0-unstable-2026-10-30
-Date: Wed, 04 Nov 2026 13:58:10 +0000
-Message-ID: <583184.merged.1793800690@nixpkgs.nixlore.dev>
-In-Reply-To: <583184@nixpkgs.nixlore.dev>
-References: <583184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] floorp-bin: 12.21.0 -> 12.21.1
+Date: Wed, 04 Nov 2026 14:01:03 +0000
+Message-ID: <583166.merged.1793800863@nixpkgs.nixlore.dev>
+In-Reply-To: <583166@nixpkgs.nixlore.dev>
+References: <583166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583184
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583166
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a832b250bc965c3fe7fd1e1d4e509c43dc8a7dca.
+Merged into release-26.05 as 347962c169325f96514fe6c9e21dd8571e74b99d.
