@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hypr-darkwindow: 0.56.2 -> 0.57.0
-Date: Wed, 04 Nov 2026 05:55:23 +0000
-Message-ID: <583006.patch.128bae3fde86@nixpkgs.nixlore.dev>
-In-Reply-To: <583006@nixpkgs.nixlore.dev>
-References: <583006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-lsp: init at 0.4.0
+Date: Wed, 04 Nov 2026 05:57:04 +0000
+Message-ID: <582971.c6623781818@nixpkgs.nixlore.dev>
+In-Reply-To: <582971@nixpkgs.nixlore.dev>
+References: <582971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583006/commits/128bae3fde8648053502cab0ce4bdce2136bbdf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582971#issuecomment-6623781818
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/hyprland-plugins/hypr-darkwindow.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-index 85d0fb434740..faf6a6525508 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-@@ -7,13 +7,13 @@
- 
- mkHyprlandPlugin (finalAttrs: {
-   pluginName = "hypr-darkwindow";
--  version = "0.56.2";
-+  version = "0.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "micha4w";
-     repo = "Hypr-DarkWindow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2upGTy7IRhrhxf+5VPjzrua8ebOtED6i8kSN8ka+ffg=";
-+    hash = "sha256-Yq1P+FqXhzCl5bTlsOSVYM2bY/dGtOb6IcNdg1wHN/w=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 582971`
+Commit: [`e12a7a1df4696aa7a05bb49a436b9a0661e82d58`](https://github.com/NixOS/nixpkgs/commit/e12a7a1df4696aa7a05bb49a436b9a0661e82d58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e12a7a1df4696aa7a05bb49a436b9a0661e82d58..pull/582971/head))
+Merge: [`4c135165685c5a28b1657becf2ae8012e82f3292`](https://github.com/NixOS/nixpkgs/commit/4c135165685c5a28b1657becf2ae8012e82f3292)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/41781806759/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hledger-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hledger-lsp
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hledger-lsp
