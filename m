@@ -1,19 +1,19 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-desktop: 2.0.0-unstable-2026-08-31 -> 2.1.0-pre1-unstable-2026-11-07
-Date: Wed, 04 Nov 2026 21:50:55 +0000
-Message-ID: <580900.c6643018666@nixpkgs.nixlore.dev>
-In-Reply-To: <580900@nixpkgs.nixlore.dev>
-References: <580900@nixpkgs.nixlore.dev>
+Subject: Re: LibreSSL ocspcheck through 4.4.0 Memory Exhaustion via Unbounded OCSP HTTP Response
+Date: Wed, 04 Nov 2026 22:06:41 +0000
+Message-ID: <580857.c6643334565@nixpkgs.nixlore.dev>
+In-Reply-To: <580857@nixpkgs.nixlore.dev>
+References: <580857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580900#issuecomment-6643018666
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580857#issuecomment-6643334565
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at runtime on NixOS x86_64 (hybrid Intel UHD 630 + GTX 1060, Mesa 26.1.8).
+As far as I can tell, upstream did not backport fixes. There is https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.2.2-relnotes.txt and https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.3.3-relnotes.txt which do mention
 
-jellyfin-desktop on master segfaults on startup on this laptop. With this bump it starts normally and plays with direct play.
+> Fix OCSP responder authorization bypass in libtls and ocspcheck(8)
 
-LGTM.
+But that sounds like a different issue.
