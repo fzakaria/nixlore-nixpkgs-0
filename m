@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.262.0 -> 1.263.0
-Date: Wed, 04 Nov 2026 22:02:52 +0000
-Message-ID: <583319.c6643258897@nixpkgs.nixlore.dev>
-In-Reply-To: <583319@nixpkgs.nixlore.dev>
-References: <583319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 10.5.0 -> 10.5.1
+Date: Wed, 04 Nov 2026 22:08:17 +0000
+Message-ID: <583296.merged.1793830097@nixpkgs.nixlore.dev>
+In-Reply-To: <583296@nixpkgs.nixlore.dev>
+References: <583296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583319#issuecomment-6643258897
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583296
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 640c036cc58fd11061d3134d00ca566d49e92cb4.
