@@ -1,42 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202611031 -> 0.1.202611041
-Date: Wed, 04 Nov 2026 08:48:49 +0000
-Message-ID: <583103.patch.1b2b096e9432@nixpkgs.nixlore.dev>
-In-Reply-To: <583103@nixpkgs.nixlore.dev>
-References: <583103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_speedtest-tracker_1.14.6_=E2=86=92_1.15.1?=
+Date: Wed, 04 Nov 2026 08:49:16 +0000
+Message-ID: <583104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583103/commits/1b2b096e94328f745fd100b422b96f0f8c4a557f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583104
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202611031...v0.1.202611041
+### Nixpkgs version
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202611041
+- Unstable (26.11)
+
+### Package name
+
+speedtest-tracker
+
+### Upstream version
+
+1.15.1
+
+### Nixpkgs version
+
+1.14.6
+
+### Changelog
+
+https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.15.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@katexochen
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index ae520207a411..fd4e0af361a4 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202611031";
-+  version = "0.1.202611041";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CmFFIqJ+gDpnm9taT+EUh74CfRTZLUgEYQcD8PQJDyA=";
-+    hash = "sha256-QL6dPA4kSf6yW2cRI1jfqRV3ARrKvQFBq651u5nd1rc=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/583104
