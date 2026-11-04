@@ -1,15 +1,24 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.jiter:_0.12.0_=E2=86=92_0.17.0,?= =?utf-8?q?_python3Packages.openai:_2.53.0_=E2=86=92_3.14.1,_python3Packag?= =?utf-8?q?es.openai-agents:_0.18.1_=E2=86=92_0.22.2?=
-Date: Mon, 02 Nov 2026 00:46:12 +0000
-Message-ID: <556554.closed.1793580372@nixpkgs.nixlore.dev>
-In-Reply-To: <556554@nixpkgs.nixlore.dev>
-References: <556554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Wed, 04 Nov 2026 03:55:17 +0000
+Message-ID: <556272.rc4463393721@nixpkgs.nixlore.dev>
+In-Reply-To: <556272.rc3898988049@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev> <556272.rc3898988049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556554
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#discussion_r4463393721
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -144,7 +144,10 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
+>  
+>  def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
+>      if path.is_dir():
+> -        return path.rglob(pattern) if recursive else path.glob(pattern)
+> +        # Sort siblings: readdir order is not reproducible.
+> +        return iter(sorted(
+
+Dropped. Both callers only iterate, so `glob()` returns `list[Path]`, like the other branch.
