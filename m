@@ -1,53 +1,44 @@
-From: "ddymko" <ddymko@users.noreply.github.com>
+From: "David Dymko" <dymkod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goreleaser: 2.19.0 -> 2.20.0
-Date: Wed, 04 Nov 2026 23:10:12 +0000
-Message-ID: <583370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goreleaser: 2.19.0 -> 2.20.0
+Date: Wed, 04 Nov 2026 23:10:13 +0000
+Message-ID: <583370.patch.c23f2ff43809@nixpkgs.nixlore.dev>
+In-Reply-To: <583370@nixpkgs.nixlore.dev>
+References: <583370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583370/commits/c23f2ff43809a9f86708a007bf72b4ea4d00682f
 X-GitHub-Login: ddymko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates GoReleaser from 2.19.0 to 2.20.0.
-
-Update source and vendor hashes.
-
-Changelog: https://github.com/goreleaser/goreleaser/releases/tag/v2.20.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583370
-base-commit: b38b71b57b3425acbd4887890dfe39054f61a2cc
+ pkgs/by-name/go/goreleaser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
+index be759b9593b9..a892e26ab263 100644
+--- a/pkgs/by-name/go/goreleaser/package.nix
++++ b/pkgs/by-name/go/goreleaser/package.nix
+@@ -10,7 +10,7 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "goreleaser";
+-  version = "2.19.0";
++  version = "2.20.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ buildGo127Module (finalAttrs: {
+     owner = "goreleaser";
+     repo = "goreleaser";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-J0KEUPPWIcV6SVo5qU/Dr+46vK6gNRoK61xRDbGUeX4=";
++    hash = "sha256-RVuLoFiApR4zYL1qlCtPO8Qm1iRtQVRYAFEUFrmKTXQ=";
+   };
+ 
+-  vendorHash = "sha256-rl11GsE/lH0IWUhMDoIJKPzmlZOp4PVVVXivtbmc/Fw=";
++  vendorHash = "sha256-d/WZfWzUVe2yJEbHuaMAuiJnuOCDsCfcnGFiQcMU954=";
+ 
+   ldflags = [
+     "-s"
