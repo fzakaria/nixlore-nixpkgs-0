@@ -1,37 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-11 -> GE-Proton11-12
-Date: Wed, 04 Nov 2026 07:59:52 +0000
-Message-ID: <582591.c6625748697@nixpkgs.nixlore.dev>
-In-Reply-To: <582591@nixpkgs.nixlore.dev>
-References: <582591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: disable more timing sensitive tests
+Date: Wed, 04 Nov 2026 10:07:50 +0000
+Message-ID: <582602.c6628086286@nixpkgs.nixlore.dev>
+In-Reply-To: <582602@nixpkgs.nixlore.dev>
+References: <582602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582591#issuecomment-6625748697
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582602#issuecomment-6628086286
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schembriaiden wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: schembriaiden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :x: schembriaiden is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - Scrumplex
-> - Shawn8901
-> - NotAShelf
-> - Gliczy
-
-:x: Pull Request could not be merged (#305350)
+When building for aarch64-linux through QEMU on x86_64-linux this test appears to hang:
+```
+atuin-aarch64-linux> test db::sqlite::observe::driver::tests::concurrent_writers_no_loss has been running for over 60 seconds
+```
+It has been stuck there for over 30 minutes.
