@@ -1,31 +1,15 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fan2go: enable structuredAttrs
-Date: Wed, 04 Nov 2026 12:03:33 +0000
-Message-ID: <583167.patch.143a1dd81e44@nixpkgs.nixlore.dev>
-In-Reply-To: <583167@nixpkgs.nixlore.dev>
-References: <583167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-10-23 -> 0-unstable-2026-10-29
+Date: Wed, 04 Nov 2026 12:07:19 +0000
+Message-ID: <583125.merged.1793794039@nixpkgs.nixlore.dev>
+In-Reply-To: <583125@nixpkgs.nixlore.dev>
+References: <583125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583167/commits/143a1dd81e443d08d367870bd2766735477c061b
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fan2go/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/fa/fan2go/package.nix b/pkgs/by-name/fa/fan2go/package.nix
-index 1559695d5646..6a6f5ad2ba1d 100644
---- a/pkgs/by-name/fa/fan2go/package.nix
-+++ b/pkgs/by-name/fa/fan2go/package.nix
-@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
-   pname = "fan2go";
-   version = "0.15.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "markusressel";
-     repo = "fan2go";
+Merged into master as 88d33b1dc4c9a28fe7b735e802ef34b11a151f2b.
