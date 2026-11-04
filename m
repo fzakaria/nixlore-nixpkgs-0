@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsrx: 1.0.3 -> 1.1.2
-Date: Wed, 04 Nov 2026 17:07:25 +0000
-Message-ID: <583241.patch.0cb411d5dce9@nixpkgs.nixlore.dev>
-In-Reply-To: <583241@nixpkgs.nixlore.dev>
-References: <583241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniproxy: 0.24.2 -> 0.25.0
+Date: Wed, 04 Nov 2026 17:10:23 +0000
+Message-ID: <583232.merged.1793812223@nixpkgs.nixlore.dev>
+In-Reply-To: <583232@nixpkgs.nixlore.dev>
+References: <583232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583241/commits/0cb411d5dce92abdf9ad3ab0d7b804e6b6f2cf57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583232
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fs/fsrx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fs/fsrx/package.nix b/pkgs/by-name/fs/fsrx/package.nix
-index e752757531eb..d97dd50f75d9 100644
---- a/pkgs/by-name/fs/fsrx/package.nix
-+++ b/pkgs/by-name/fs/fsrx/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fsrx";
--  version = "1.0.3";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "jrnxf";
-     repo = "fsrx";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-4tepUeNAMeIArxXt5BEJbOivwXA5B53QheWP93yxW0A=";
-+    sha256 = "sha256-iiVY1p0Yn9+JHUoUvPVKJmh+6JhSUvbcvWlRYWNRsCU=";
-   };
- 
--  cargoHash = "sha256-AnpMpfPLeL3ztSkfPqYvERyh4D397gcvlk45A+fE0aU=";
-+  cargoHash = "sha256-Fr/HIaHmmKW9y+NAsGM+VHcnfoLi6t4GZblmW5OunOY=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Merged into master as 90975116bf799a0073b6935036d3c9523765e687.
