@@ -1,30 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-desktop: fix forced system sqlite
-Date: Wed, 04 Nov 2026 14:44:22 +0000
-Message-ID: <582859.c6633607878@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 15:05:28 +0000
+Message-ID: <582859.c6634103993@nixpkgs.nixlore.dev>
 In-Reply-To: <582859@nixpkgs.nixlore.dev>
 References: <582859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582859#issuecomment-6633607878
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582859#issuecomment-6634103993
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Am I missing something? Building this (on x86_64-linux), I cannot replicate sqlite3 being linked.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
-
-Command: `nixpkgs-review pr 582859`
-Commit: [`c7da3d20823978b392e676bef307845943e97b38`](https://github.com/NixOS/nixpkgs/commit/c7da3d20823978b392e676bef307845943e97b38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7da3d20823978b392e676bef307845943e97b38..pull/582859/head))
-Merge: [`3c6ad3118ace3bfd291b5528793aa9b359ed6113`](https://github.com/NixOS/nixpkgs/commit/3c6ad3118ace3bfd291b5528793aa9b359ed6113)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41846180449/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bitwarden-desktop
+```
+$ lddtree ./result/opt/Bitwarden/resources/app.asar.unpacked/node_modules/@bitwarden/desktop-napi/desktop_napi.linux-x64-gnu.node
+./result/opt/Bitwarden/resources/app.asar.unpacked/node_modules/@bitwarden/desktop-napi/desktop_napi.linux-x64-gnu.node (interpreter => None)
+    libgcc_s.so.1 => /nix/store/7a2cjhcgzyym5zaz6m4fksw47qvm150w-gcc-16.2.0-lib/lib/libgcc_s.so.1
+    libm.so.6 => /nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libm.so.6
+    libc.so.6 => /nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6
+    ld-linux-x86-64.so.2 => /nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/ld-linux-x86-64.so.2
+```
