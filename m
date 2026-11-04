@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-plugin-git: 2.11.0 -> 2.12.0
-Date: Wed, 04 Nov 2026 12:34:58 +0000
-Message-ID: <583174.patch.1adbdabd549a@nixpkgs.nixlore.dev>
-In-Reply-To: <583174@nixpkgs.nixlore.dev>
-References: <583174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glab: 1.126.0 -> 1.128.0
+Date: Wed, 04 Nov 2026 12:37:29 +0000
+Message-ID: <583175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583174/commits/1adbdabd549ae38e74deed9bbe7059ee733749fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583175
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/woodpecker-plugin-git/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://gitlab.com/gitlab-org/cli/-/compare/v1.126.0...v1.128.0
 
-diff --git a/pkgs/by-name/wo/woodpecker-plugin-git/package.nix b/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-index 209a5ff8a55c..613b1caa15c2 100644
---- a/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-+++ b/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "woodpecker-plugin-git";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "woodpecker-ci";
-     repo = "plugin-git";
-     tag = finalAttrs.version;
--    hash = "sha256-5LcIs+EFKfS5vutRsT+X34XawX+AHdkEych6Sn4hJaM=";
-+    hash = "sha256-mLGGMt8XGbc235oLl/gcRLLIEioQEfzUgq6ofx4L7Tw=";
-   };
- 
-   vendorHash = "sha256-d9FbboPtqh856zcsDOvm3uzLUsU7PuvaUiO1/U1kooM=";
+Changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.128.0
+
+Drop `leaveDotGit` and embed `src.rev` (the release tag ref) as `main.commit` instead of the short commit hash, which isn't worth it IMHO:
+
+- `leaveDotGit` forces a full git clone instead of a plain tarball download, which is slower, and keeping `.git` occasionally yields unreproducible source hashes (see https://github.com/NixOS/nixpkgs/issues/8567).
+- Using `leaveDotGit` also break the nix-update auto updater.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583175
+base-commit: feb1bf872d5309565fe94a7dc31a47aaf861a915
