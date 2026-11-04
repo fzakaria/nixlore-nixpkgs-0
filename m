@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fairywren: 0-unstable-2026-10-24 -> 0-unstable-2026-11-01
-Date: Wed, 04 Nov 2026 21:46:47 +0000
-Message-ID: <583335.patch.cb2c7f4a4c93@nixpkgs.nixlore.dev>
-In-Reply-To: <583335@nixpkgs.nixlore.dev>
-References: <583335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qui: 1.33.1 -> 1.35.0
+Date: Wed, 04 Nov 2026 21:46:54 +0000
+Message-ID: <583336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583335/commits/cb2c7f4a4c9310eaefed1ee784e7366be94cda5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583336
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fairywren/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+closes #583308
 
-diff --git a/pkgs/by-name/fa/fairywren/package.nix b/pkgs/by-name/fa/fairywren/package.nix
-index bac455a3ac19..84e033aed791 100644
---- a/pkgs/by-name/fa/fairywren/package.nix
-+++ b/pkgs/by-name/fa/fairywren/package.nix
-@@ -22,13 +22,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2026-10-24";
-+    version = "0-unstable-2026-11-01";
- 
-     src = fetchFromGitLab {
-       owner = "FreshDoctor";
-       repo = "FairyWren-Icons";
--      rev = "86f539cdf02a41bde442d50c70a73a92e11ed007";
--      hash = "sha256-WYumOno45RInh85e34wN1mAH2cC3Y9ZBFmsBgir/k0M=";
-+      rev = "bfd1885e12d39dc21ded0b154d04642e2ebb401c";
-+      hash = "sha256-OFMnjVi+I/l5PmTRj810HybAMX1N3uQYqNKx18bXj74=";
-     };
- 
-     propagatedBuildInputs = [
+- https://github.com/autobrr/qui/releases/tag/v1.35.0
+- https://github.com/autobrr/qui/releases/tag/v1.34.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583336
+base-commit: cda465fb151340b8c1a627b8e366ebe57f62115a
