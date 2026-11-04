@@ -1,8 +1,8 @@
 From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.5.0 -> 3.5.2
-Date: Wed, 04 Nov 2026 10:29:53 +0000
-Message-ID: <583133.closed.1793788193@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 10:30:13 +0000
+Message-ID: <583133.reopened.1793788213@nixpkgs.nixlore.dev>
 In-Reply-To: <583133@nixpkgs.nixlore.dev>
 References: <583133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
