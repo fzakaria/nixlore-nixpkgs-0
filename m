@@ -1,48 +1,47 @@
-From: "pabloaul" <pabloaul@users.noreply.github.com>
+From: "Nojus" <contact@nojus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iloader: 2.4.0 -> 2.4.1
-Date: Wed, 04 Nov 2026 18:35:03 +0000
-Message-ID: <583277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iloader: 2.4.0 -> 2.4.1
+Date: Wed, 04 Nov 2026 18:35:04 +0000
+Message-ID: <583277.patch.a033e62b0786@nixpkgs.nixlore.dev>
+In-Reply-To: <583277@nixpkgs.nixlore.dev>
+References: <583277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583277/commits/a033e62b078687c8c8e55f7e03799d97f5b1d723
 X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nab138/iloader/releases/tag/v2.4.1
-
-this iloader release (temporarily) fixes the anisette sms 2fa login issues.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583277
-base-commit: defdcc796bcaa916127eb792a4adbb83016605c8
+ pkgs/by-name/il/iloader/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/il/iloader/package.nix b/pkgs/by-name/il/iloader/package.nix
+index d5d254949ba7..f435339eb579 100644
+--- a/pkgs/by-name/il/iloader/package.nix
++++ b/pkgs/by-name/il/iloader/package.nix
+@@ -23,13 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "iloader";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "nab138";
+     repo = "iloader";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-fiMLl0OkG9/+T/gEIAeK23TrPOQzm5e0yk6oX9VFsr8=";
++    sha256 = "sha256-AJMzQJcLEdfQic6chV2CwNzCzSfnGJ1NWzEef+Y8nn8=";
+   };
+ 
+   nodeModules = stdenv.mkDerivation {
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = "src-tauri";
+-  cargoHash = "sha256-hn+TQtDLs8/JA/XH4w8rPjC7vujJ1OzX5k80koeZ2s8=";
++  cargoHash = "sha256-Pv9V4aAU+QoCjJZSNpokDn+xt1uzQE6JtxH41y7vNQc=";
+ 
+   doCheck = false;
+ 
