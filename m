@@ -1,28 +1,15 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [cgit] update settings w/ served paths when virtual-root is set
-Date: Wed, 04 Nov 2026 02:05:33 +0000
-Message-ID: <582851.c6620570320@nixpkgs.nixlore.dev>
-In-Reply-To: <582851@nixpkgs.nixlore.dev>
-References: <582851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: elaborate the bare-metal Rust target platform
+Date: Wed, 04 Nov 2026 04:28:49 +0000
+Message-ID: <582820.c6622567786@nixpkgs.nixlore.dev>
+In-Reply-To: <582820@nixpkgs.nixlore.dev>
+References: <582820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582851#issuecomment-6620570320
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582820#issuecomment-6622567786
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582851`
-Commit: `1944853bcac00807a7a27bc6f86454e148d749ec`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Will look in a few days, quite busy right now with uni. One thought, do we know if the arm-embedded target is softfloat?
