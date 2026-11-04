@@ -1,18 +1,47 @@
-From: "decromo" <decromo@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: add libraries needed for Remote Play Together to Steam environment
-Date: Wed, 04 Nov 2026 00:01:29 +0000
-Message-ID: <582780.c6618659143@nixpkgs.nixlore.dev>
-In-Reply-To: <582780@nixpkgs.nixlore.dev>
-References: <582780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.15.10 -> 0.15.12
+Date: Wed, 04 Nov 2026 00:15:23 +0000
+Message-ID: <582793.c6618891094@nixpkgs.nixlore.dev>
+In-Reply-To: <582793@nixpkgs.nixlore.dev>
+References: <582793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582780#issuecomment-6618659143
-X-GitHub-Login: decromo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582793#issuecomment-6618891094
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, both are present in steam's runtime, but this directory (.local/share/Steam/ubuntu12_32/steam-runtime) looks vestigial in the SteamRT3 client.
-Before I said I tested both the beta and non-beta, however I got mixed up: both attempts were made on the SteamRT3 client (as it's a separate setting from the beta channel). After some testing on my other machine (same nixos/nixpkgs version as my main one), it looks like that remote play works flawlessly on the "legacy" client, but switching to the SteamRT3 made the same error pop up.
-`/home/dec/.local/share/Steam/steamrt64/streaming_client: error while loading shared libraries: libXtst.so.6: cannot open shared object file: No such file or directory`
-Is this an upstream issue?
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 582793`
+Commit: [`e8e0172aaabfdcd672b2e22f3459c702e7f93408`](https://github.com/NixOS/nixpkgs/commit/e8e0172aaabfdcd672b2e22f3459c702e7f93408) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8e0172aaabfdcd672b2e22f3459c702e7f93408..pull/582793/head))
+Merge: [`35fbc06816411c3d833327949989d816c9b9301b`](https://github.com/NixOS/nixpkgs/commit/35fbc06816411c3d833327949989d816c9b9301b)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/41735922241/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+- inkycap
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+- inkycap
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
