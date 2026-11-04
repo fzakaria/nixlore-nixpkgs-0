@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokuwiki: 2026-07-14c -> 2026-07-14d
-Date: Thu, 10 Dec 2026 03:50:10 +0000
-Message-ID: <600139.patch.033bfba0bc2f@nixpkgs.nixlore.dev>
-In-Reply-To: <600139@nixpkgs.nixlore.dev>
-References: <600139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hdf5_2: 2.2.0 -> 2.2.0-unstable-2026-11-04
+Date: Wed, 04 Nov 2026 08:57:11 +0000
+Message-ID: <583109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600139/commits/033bfba0bc2f92466d52a8500ca9a5c2a3897215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583109
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dokuwiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Fixes CVEs
+CVE-2026-120689
+CVE-2026-120757
+CVE-2026-120756
+CVE-2026-120758
 
-diff --git a/pkgs/by-name/do/dokuwiki/package.nix b/pkgs/by-name/do/dokuwiki/package.nix
-index 79a40f6b3ae2..a77b33881f36 100644
---- a/pkgs/by-name/do/dokuwiki/package.nix
-+++ b/pkgs/by-name/do/dokuwiki/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokuwiki";
--  version = "2026-07-14c";
-+  version = "2026-07-14d";
- 
-   src = fetchFromGitHub {
-     owner = "dokuwiki";
-     repo = "dokuwiki";
-     rev = "release-${finalAttrs.version}";
--    sha256 = "sha256-84kMuFTWYo6Cjd6qpkZsLZoECIP9IzSrc9dX1uKMp0M=";
-+    sha256 = "sha256-MoWhHjRYKdHAYMAich35kVwZTdtb0Zfiw6edo48IRZk=";
-   };
- 
-   preload = writeText "preload.php" ''
+* cmake outputs (was still broken)
+* MPI build
+
+See https://github.com/NixOS/nixpkgs/issues/583060
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583109
+base-commit: 9a00ab12dd497af4cb4a8aad03b305ead9640bda
