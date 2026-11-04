@@ -1,12 +1,12 @@
 From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ouilookup: init at 0.3.1
-Date: Wed, 04 Nov 2026 00:10:14 +0000
-Message-ID: <582911.patch.c39d4edc215d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.arpscan_tracker: init at 2.1.8
+Date: Wed, 04 Nov 2026 00:10:15 +0000
+Message-ID: <582911.patch.019290776a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <582911@nixpkgs.nixlore.dev>
 References: <582911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582911/commits/c39d4edc215d131d6e92859960ef6e53d6f87e77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582911/commits/019290776a5b4898733f30f0dd17dc5b9a17dbed
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (deepseek-v4.1-flash)
 ---
- .../python-modules/ouilookup/default.nix      | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/ouilookup/default.nix
+ .../arpscan_tracker/package.nix               | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
 
-diff --git a/pkgs/development/python-modules/ouilookup/default.nix b/pkgs/development/python-modules/ouilookup/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
 new file mode 100644
-index 000000000000..74cdcd882e20
+index 000000000000..a56e4f9a4ac8
 --- /dev/null
-+++ b/pkgs/development/python-modules/ouilookup/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
 @@ -0,0 +1,33 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
++  ouilookup,
++  scapy,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "ouilookup";
-+  version = "0.3.1";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "cyberjunky";
++  domain = "arpscan_tracker";
++  version = "2.1.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "ndejong";
-+    repo = "ouilookup";
-+    tag = finalAttrs.version;
-+    hash = "sha256-KQMEB5cSG/j0r0vhqDKnRwyGvagkkraG3FCK6cEhavE=";
++    inherit owner;
++    repo = "home-assistant-arpscan_tracker";
++    tag = version;
++    hash = "sha256-9WurVLLERUSo6guKJDWUQzkszvm9swmcqbYApdhgDFI=";
 +  };
 +
-+  build-system = [ poetry-core ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "ouilookup" ];
++  dependencies = [
++    ouilookup
++    scapy
++  ];
 +
 +  meta = {
-+    description = "Library and CLI for looking up MAC address vendors from the IEEE OUI registry";
-+    homepage = "https://github.com/ndejong/ouilookup";
-+    license = lib.licenses.bsd2;
++    changelog = "https://github.com/cyberjunky/home-assistant-arpscan_tracker/releases/tag/${version}";
++    description = "Device tracker that discovers network devices with ARP scans";
++    homepage = "https://github.com/cyberjunky/home-assistant-arpscan_tracker";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ nimakalantar ];
 +  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a587565dd2c1..965ebc7b07bd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13191,6 +13191,8 @@ self: super: with self; {
- 
-   otxv2 = callPackage ../development/python-modules/otxv2 { };
- 
-+  ouilookup = callPackage ../development/python-modules/ouilookup { };
-+
-   ouman-eh-800-api = callPackage ../development/python-modules/ouman-eh-800-api { };
- 
-   ourgroceries = callPackage ../development/python-modules/ourgroceries { };
++}
