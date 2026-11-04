@@ -1,51 +1,117 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.nccl-tests: fix build with mpiSupport
-Date: Wed, 04 Nov 2026 10:15:30 +0000
-Message-ID: <583131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.nccl-tests: fix build with mpiSupport
+Date: Wed, 04 Nov 2026 10:15:31 +0000
+Message-ID: <583131.patch.caa82507e9fc@nixpkgs.nixlore.dev>
+In-Reply-To: <583131@nixpkgs.nixlore.dev>
+References: <583131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583131/commits/caa82507e9fcf5037f0d5f095875a86325d515de
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix `cudaPackages.nccl-tests` when `mpiSupport` is enabled.
-
-cc @nixos/cuda-maintainers
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583131
-base-commit: 007efe64940495be62be4f79a97e6a03df88debb
+ .../cuda-modules/packages/nccl-tests.nix      | 41 ++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/cuda-modules/packages/nccl-tests.nix b/pkgs/development/cuda-modules/packages/nccl-tests.nix
+index eb4290871530..24bfd686f93c 100644
+--- a/pkgs/development/cuda-modules/packages/nccl-tests.nix
++++ b/pkgs/development/cuda-modules/packages/nccl-tests.nix
+@@ -2,6 +2,7 @@
+ # the names of dependencies from that package set directly to avoid evaluation errors
+ # in the case redistributable packages are not available.
+ {
++  autoAddDriverRunpath,
+   backendStdenv,
+   _cuda,
+   cccl,
+@@ -15,12 +16,20 @@
+   mpi,
+   mpiSupport ? false,
+   nccl,
++  nccl-tests,
++  removeReferencesTo,
+   which,
+ }:
+ let
+   inherit (_cuda.lib) _mkMetaBroken;
+   inherit (lib) licenses maintainers teams;
+-  inherit (lib.attrsets) getBin getInclude getLib;
++  inherit (lib.attrsets)
++    getBin
++    getDev
++    getInclude
++    getLib
++    getOutput
++    ;
+   inherit (lib.lists) optionals;
+ in
+ backendStdenv.mkDerivation (finalAttrs: {
+@@ -35,7 +44,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "nccl-tests";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-elcboLj+5NWbtOieMsj5skOUsozPPnde2Qs/XN8szwo=";
+   };
+ 
+@@ -50,6 +59,11 @@ backendStdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     which
+     cuda_nvcc
++    removeReferencesTo
++  ]
++  ++ optionals mpiSupport [
++    # The GIN device API benchmarks link against libcuda (see env.NIX_LDFLAGS below).
++    autoAddDriverRunpath
+   ];
+ 
+   buildInputs = [
+@@ -71,6 +85,14 @@ backendStdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ optionals mpiSupport [ "MPI=1" ];
+ 
++  env = lib.optionalAttrs mpiSupport {
++    NIX_LDFLAGS = toString [
++      # With MPI, the GIN device API benchmarks (src/device_api/gin) are built too, and link with
++      # `-lcuda`: the stub at build time, the driver's libcuda.so.1 at run time.
++      "-L${getOutput "stubs" cuda_cudart}/lib/stubs"
++    ];
++  };
++
+   enableParallelBuilding = true;
+ 
+   installPhase = ''
+@@ -82,6 +104,16 @@ backendStdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  # Some binaries embed the path of an NCCL header (from `__FILE__`, e.g. in assertions), which
++  # would make NCCL's dev output a runtime dependency.
++  postFixup = ''
++    remove-references-to -t "${getDev nccl}" "$out"/bin/*
++  '';
++
++  disallowedRequisites = [
++    (getDev nccl)
++  ];
++
+   passthru = {
+     brokenAssertions = [
+       {
+@@ -90,6 +122,11 @@ backendStdenv.mkDerivation (finalAttrs: {
+       }
+     ];
+ 
++    tests = {
++      # Not built by default: keeps the extra MPI-only link step from regressing unnoticed.
++      withMpi = nccl-tests.override { mpiSupport = true; };
++    };
++
+     updateScript = gitUpdater {
+       inherit (finalAttrs) pname version;
+       rev-prefix = "v";
