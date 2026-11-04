@@ -1,50 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.25 -> 1.5.27
-Date: Wed, 04 Nov 2026 18:46:42 +0000
-Message-ID: <583281.c6639100578@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 18:47:21 +0000
+Message-ID: <583281.r5773879444@nixpkgs.nixlore.dev>
 In-Reply-To: <583281@nixpkgs.nixlore.dev>
 References: <583281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583281#issuecomment-6639100578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583281#pullrequestreview-5773879444
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583281`
-Commit: `858d207abbddd96e850b2737130872a35af54c53`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- oelint-adv
-- bitbake-language-server
-- python314Packages.oelint-data
-- python313Packages.oelint-data
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- bitbake-language-server
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-- bitbake-language-server
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
