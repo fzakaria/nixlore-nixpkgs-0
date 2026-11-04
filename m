@@ -1,56 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libslirp: libslirp: queue pointer corruption in if_output() leading to denial of service
-Date: Wed, 04 Nov 2026 08:18:57 +0000
-Message-ID: <583082@nixpkgs.nixlore.dev>
+Subject: libwebsockets MQTT Protocol PUBACK Packet Handling Out-Of-Bounds Write Remote Code Execution Vulnerability
+Date: Wed, 04 Nov 2026 08:18:59 +0000
+Message-ID: <583083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583083
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3334)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3335)
 
-## [CVE-2026-120831](https://tracker.security.nixos.org/suggestions/by-id/65869) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120831))
+## [CVE-2026-114550](https://tracker.security.nixos.org/suggestions/by-id/65904) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114550))
 
-**6.5 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Adjacent (A)
-- Attack Complexity (AC): Low (L)
+**8.1 HIGH** | CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Adjacent (A)
-- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
+- Modified Integrity (MI): High (H)
 - Modified Availability (MA): High (H)
 
-**Libslirp: libslirp: queue pointer corruption in if_output() leading to denial of service**
-A flaw was found in libslirp in if_output(). When moving a session from the fast queue to the batch queue, the code unlinked and reinserted an arbitrary packet via ifm->m_nextpkt instead of the session queue head, corrupting queue pointers. A guest generating burst traffic could crash the host networking process, causing a denial of service.
+**libwebsockets MQTT Protocol PUBACK Packet Handling Out-Of-Bounds Write Remote Code Execution Vulnerability**
+libwebsockets MQTT Protocol PUBACK Packet Handling Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of libwebsockets. Authentication is not required to exploit this vulnerability.
+
+The specific flaw exists within the handling of PUBACK packets. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31039.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-120831 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2565425](https://bugzilla.redhat.com/show_bug.cgi?id=2565425) (`x_refsource_REDHAT`, `issue-tracking`)
-- https://gitlab.freedesktop.org/slirp/libslirp/-/commit/bad35bd3b529dc47aa109980a69a36da7848ab76
+- [ZDI-26-792](https://www.zerodayinitiative.com/advisories/ZDI-26-792/) (`x_research-advisory`)
+- [vendor-provided URL](https://github.com/warmcat/libwebsockets/commit/c9e8e1834d7f13038c82963086b90e2ee9c5b44c) (`vendor-advisory`)
 
 ## Affected packages
 
-- `libslirp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libslirp+in%3Atitle+-%3E+in%3Atitle))
-  - 4.9.5@master
-  - 4.9.3@release-26.05
+- `libwebsockets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libwebsockets+in%3Atitle+-%3E+in%3Atitle))
+  - 4.5.8@master
+  - 4.4.1@release-26.05
 
 ## Affected package maintainers
 
-@jtojnar, @hesiod, @Hythera
+@Mindavi
 
 # Next steps
 
@@ -58,4 +59,4 @@ A flaw was found in libslirp in if_output(). When moving a session from the fast
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583082
+GitHub: https://github.com/NixOS/nixpkgs/issues/583083
