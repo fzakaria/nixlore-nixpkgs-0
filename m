@@ -1,64 +1,125 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.edgartools: init at 5.62.1
-Date: Wed, 04 Nov 2026 00:02:52 +0000
-Message-ID: <582901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.edgartools: init at 5.62.1
+Date: Wed, 04 Nov 2026 00:02:53 +0000
+Message-ID: <582901.patch.d18e181e1403@nixpkgs.nixlore.dev>
+In-Reply-To: <582901@nixpkgs.nixlore.dev>
+References: <582901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582901/commits/d18e181e14035c3cad9187fee4b05f3fe7f64f71
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [edgartools](https://github.com/dgunning/edgartools), a Python library for
-reading SEC EDGAR filings.
-
-The sdist ships no test suite, so the package is covered by `pythonImportsCheck`
-plus a writable `HOME` for the check, since importing `edgar` creates
-`~/.edgar`. `certifi` is relaxed because upstream's floor is newer than the
-version in nixpkgs and is only used through httpx's CA bundle.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: AI assistance disclosure is in the PR body and in the commit trailer.
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Depends on #582900 (`python3Packages.httpxthrottlecache`), which provides the
-`httpxthrottlecache[httpx]` dependency.
-
-## Maintainer
-
-- [x] I am a maintainer of the packages I'm adding or updating.
-
-AI assistance: the derivation was drafted with `pi` (model `deepseek-v4.1-flash`)
-and verified by building and testing it locally before submission.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Depends on #582899, which adds the `nimakalantar` maintainer entry used by `meta.maintainers`.
-
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582901
-base-commit: 40c7d8751ffb8d9faad086757b83d9ba7669a7b3
+ .../python-modules/edgartools/default.nix     | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/edgartools/default.nix
+
+diff --git a/pkgs/development/python-modules/edgartools/default.nix b/pkgs/development/python-modules/edgartools/default.nix
+new file mode 100644
+index 000000000000..d0d653c11a53
+--- /dev/null
++++ b/pkgs/development/python-modules/edgartools/default.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  beautifulsoup4,
++  buildPythonPackage,
++  certifi,
++  fetchPypi,
++  hatchling,
++  httpx,
++  httpxthrottlecache,
++  humanize,
++  jinja2,
++  lxml,
++  nest-asyncio,
++  orjson,
++  pandas,
++  pyarrow,
++  pydantic,
++  pyrate-limiter,
++  rank-bm25,
++  rapidfuzz,
++  rich,
++  stamina,
++  tabulate,
++  textdistance,
++  tqdm,
++  truststore,
++  unidecode,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "edgartools";
++  version = "5.62.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-ToxP6B9rgtAaaySnCdT1/hZfRxxnFgLZJMc5awclNAg=";
++  };
++
++  build-system = [ hatchling ];
++
++  # nixpkgs ships an older certifi than upstream's floor; edgartools only uses
++  # it through httpx's default CA bundle.
++  pythonRelaxDeps = [ "certifi" ];
++
++  dependencies = [
++    beautifulsoup4
++    certifi
++    httpx
++    httpxthrottlecache
++    humanize
++    jinja2
++    lxml
++    nest-asyncio
++    orjson
++    pandas
++    pyarrow
++    pydantic
++    pyrate-limiter
++    rank-bm25
++    rapidfuzz
++    rich
++    stamina
++    tabulate
++    textdistance
++    tqdm
++    truststore
++    unidecode
++  ];
++
++  # Importing `edgar` creates ~/.edgar; give the check a writable HOME.
++  preInstallCheck = ''
++    export HOME="$TMPDIR"
++  '';
++
++  pythonImportsCheck = [ "edgar" ];
++
++  meta = {
++    description = "Python library for accessing SEC EDGAR filings";
++    homepage = "https://github.com/dgunning/edgartools";
++    changelog = "https://github.com/dgunning/edgartools/releases";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nimakalantar ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa03991a627b..a469f65261b3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5491,6 +5491,8 @@ self: super: with self; {
+ 
+   edge-tts = callPackage ../development/python-modules/edge-tts { };
+ 
++  edgartools = callPackage ../development/python-modules/edgartools { };
++
+   editables = callPackage ../development/python-modules/editables { };
+ 
+   editdistance = callPackage ../development/python-modules/editdistance { };
