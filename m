@@ -1,27 +1,21 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: Enable precise plugins selection
-Date: Wed, 04 Nov 2026 18:29:49 +0000
-Message-ID: <576158.c6638731543@nixpkgs.nixlore.dev>
-In-Reply-To: <576158@nixpkgs.nixlore.dev>
-References: <576158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshadinglanguage: 1.15.6.0 -> 1.15.8.0, fix LLVM 23 compatibility
+Date: Wed, 04 Nov 2026 23:05:59 +0000
+Message-ID: <576221.r5777190983@nixpkgs.nixlore.dev>
+In-Reply-To: <576221@nixpkgs.nixlore.dev>
+References: <576221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576158#issuecomment-6638731543
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576221#pullrequestreview-5777190983
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+built with llvm 21 and llvm 23 on x86_64-linux. with llvm 21, tested some basic usage of `oslc` and `oslinfo`, as well as built the revdep `openusd`.
 
-Command: `nixpkgs-review pr 576158`
-Commit: `d52a20f1e0707f753fdcf2230a826987461c22cc`
+we'll leave this for a few days in case @amarshall wants to loop back around to test the new update (and they can merge by commenting `@NixOS/nixpkgs-merge-bot merge`, if they wish). otherwise, we'll go ahead and merge. feel free to ping me in a week or so if we haven't come back and merged this yet.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- far2l
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
