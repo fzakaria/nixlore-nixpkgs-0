@@ -1,30 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onnxruntime: explicitly disable telemetry
-Date: Wed, 04 Nov 2026 18:34:53 +0000
-Message-ID: <583276.patch.5ea991869aef@nixpkgs.nixlore.dev>
-In-Reply-To: <583276@nixpkgs.nixlore.dev>
-References: <583276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iloader: 2.4.0 -> 2.4.1
+Date: Wed, 04 Nov 2026 18:35:03 +0000
+Message-ID: <583277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583276/commits/5ea991869aef1e0c23644436dd3066d6c83445f7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583277
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onnxruntime/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://github.com/nab138/iloader/releases/tag/v2.4.1
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index ee6e42c45723..28c3e21cc775 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -298,6 +298,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "onnxruntime_USE_MIGRAPHX" rocmSupport)
-     (lib.cmakeBool "onnxruntime_USE_COREML" coremlSupport)
-     (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
-+    (lib.cmakeBool "onnxruntime_USE_TELEMETRY" false)
-     # GCC 16 implemented P0952R2, which changes the output of libstdc++'s
-     # std::generate_canonical. Some of onnxruntime('s tests) rely on this old
-     # behavior, so we restore the old behavior with the provided macro. Based
+this iloader release (temporarily) fixes the anisette sms 2fa login issues.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583277
+base-commit: defdcc796bcaa916127eb792a4adbb83016605c8
