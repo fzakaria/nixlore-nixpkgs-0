@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devin-desktop: 3.10.67 -> 3.11.238
-Date: Wed, 04 Nov 2026 02:41:16 +0000
-Message-ID: <582965.patch.543fb4d30468@nixpkgs.nixlore.dev>
-In-Reply-To: <582965@nixpkgs.nixlore.dev>
-References: <582965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxe-pe: drop
+Date: Wed, 04 Nov 2026 02:44:13 +0000
+Message-ID: <582966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582965/commits/543fb4d30468a38b7bb6a56b6fd71d3679d5e93b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582966
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devin-desktop/info.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+https://www.xmlmind.com/eol.html
 
-diff --git a/pkgs/by-name/de/devin-desktop/info.json b/pkgs/by-name/de/devin-desktop/info.json
-index 83ddfee86366..654da33f8495 100644
---- a/pkgs/by-name/de/devin-desktop/info.json
-+++ b/pkgs/by-name/de/devin-desktop/info.json
-@@ -1,14 +1,14 @@
- {
-   "aarch64-darwin": {
--    "version": "3.10.67",
-+    "version": "3.11.238",
-     "vscodeVersion": "1.126.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/0b186d6e13a1a48a46430c51fe414dd0747d46f6/Devin-darwin-arm64-3.10.67.zip",
--    "sha256": "8063233fcc937a9fdb53191ff25de5313b0a580f1b0eb6be6f660a154f40b817"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/9e593c73d4ca24802eb3b302035f33cedad59802/Devin-darwin-arm64-3.11.238.zip",
-+    "sha256": "040e8c99db2f8c59a0886e99f4cf392282d7cea2fb7bdb54c0a691d8d7b19eab"
-   },
-   "x86_64-linux": {
--    "version": "3.10.67",
-+    "version": "3.11.238",
-     "vscodeVersion": "1.126.0",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/0b186d6e13a1a48a46430c51fe414dd0747d46f6/Devin-linux-x64-3.10.67.tar.gz",
--    "sha256": "3295f8bdfb460180a7e96961c0a6156f108b6502684287f17b8b512246c35803"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/9e593c73d4ca24802eb3b302035f33cedad59802/Devin-linux-x64-3.11.238.tar.gz",
-+    "sha256": "061172bd88eafde1c16bbecae243425ad0ce52c6cd4e66473e57b75afde103af"
-   }
- }
+> All XMLmind products will maintained and possibly enhanced normally until April 3, 2027. After this date, they'll all be discontinued. A few months later, XMLmind Software will definitely close.
+
+Closes #568186
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582966
+base-commit: d8a1cb17fea3ea381c7b16203213ffcb76d8e8ce
