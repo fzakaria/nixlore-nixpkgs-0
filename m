@@ -1,52 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikey: init at 1.0.31
-Date: Wed, 04 Nov 2026 19:50:26 +0000
-Message-ID: <583233.c6640512766@nixpkgs.nixlore.dev>
-In-Reply-To: <583233@nixpkgs.nixlore.dev>
-References: <583233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 26.06.9 -> 26.06.10
+Date: Wed, 04 Nov 2026 21:07:12 +0000
+Message-ID: <583251.c6642130563@nixpkgs.nixlore.dev>
+In-Reply-To: <583251@nixpkgs.nixlore.dev>
+References: <583251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583233#issuecomment-6640512766
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583251#issuecomment-6642130563
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
-
-Command: `nixpkgs-review pr 583233`
-Commit: [`b4a4b202eaa7b5c38a4e15a4d1c305dfaff8313e`](https://github.com/NixOS/nixpkgs/commit/b4a4b202eaa7b5c38a4e15a4d1c305dfaff8313e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4a4b202eaa7b5c38a4e15a4d1c305dfaff8313e..pull/583233/head))
-Merge: [`8e7e9fb6c79f68db0327cb45d5948b579e8f72e6`](https://github.com/NixOS/nixpkgs/commit/8e7e9fb6c79f68db0327cb45d5948b579e8f72e6)
-
-Triggered by @imcvampire (9426721)
-Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/41873168409/attempts/3
+@prusnak I attempted to rebuild, test, and approve the PR, but came across the following:
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
+The package hangs during build until 2026-11-05 00:00 UTC.
 
-- vikey (ibus-engines.vikey)
+Every file in `clightning-v26.06.10.zip` has an mtime of `2026-11-05 00:00`. Before that time `Makefile` is in the future, so `make` keeps re-running `./configure --reconfigure`:
 
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
+```
+clightning> make: Warning: File 'Makefile' has modification time 13105 s in the future
+clightning> ./configure --reconfigure
+clightning> Compiling ccan/tools/configurator/configurator...done
+...
+```
 
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
+On x86_64-linux this repeated 130 times in about 20 minutes without compiling any objects. After that time the build will probably go through, so a passing build afterwards doesn't show the problem is fixed. A backport built early would hang the same way.
 
-- vikey (ibus-engines.vikey)
+Resetting the mtimes after unpacking fixes it:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+```nix
+  postUnpack = ''
+    find "$sourceRoot" -exec touch -h -d @1 {} +
+  '';
+```
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+With that change, it builds on x86_64-linux and `lightningd --version` reports `v26.06.10`. I haven't tested darwin.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
