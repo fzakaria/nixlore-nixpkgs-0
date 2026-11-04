@@ -1,47 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_5: 5.2.18 -> 5.2.19
-Date: Wed, 04 Nov 2026 10:35:22 +0000
-Message-ID: <583134.patch.074b3fc94c77@nixpkgs.nixlore.dev>
-In-Reply-To: <583134@nixpkgs.nixlore.dev>
-References: <583134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] {ffmpeg,libgcc,minimal-bootstrap.gcc,amf-headers}: hash fixes
+Date: Wed, 04 Nov 2026 10:35:54 +0000
+Message-ID: <583126.r5766978550@nixpkgs.nixlore.dev>
+In-Reply-To: <583126@nixpkgs.nixlore.dev>
+References: <583126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583134/commits/074b3fc94c77340799ff8c07f8fb68d0b606d43d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126#pullrequestreview-5766978550
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.2/releases/5.2.19/
-https://www.djangoproject.com/weblog/2026/nov/03/security-releases/
-
-Fixes:
-CVE-2026-108147, CVE-2026-111211, CVE-2026-111362, CVE-2026-113593,
-CVE-2026-113733, CVE-2026-114582
-
-(cherry picked from commit 39b3e4ef581647d7e8430c6fdb457f4b1f742642)
----
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 8a8186c96e02..d979c252125d 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.2.18";
-+  version = "5.2.19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "django";
-     tag = version;
--    hash = "sha256-XoNmtE4gmpm/i9vfaQwHZw1q6ctxSvotu0I+02UZutk=";
-+    hash = "sha256-XnSmncUWLnWLGRCvWC1AsBfNJnxg2dLnv5asLGXV3c0=";
-   };
- 
-   patches = [
+The PR's base branch is set to `master`, but 2953 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 31e42a378942f2fc1988b2114c0c727ed18761b1 494c5da21ed81722434683b49b15312385206999
+  git push --force-with-lease
+  ```
