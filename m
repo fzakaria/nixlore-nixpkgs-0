@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirldownloader: 0.5 -> 0.6.1
-Date: Wed, 04 Nov 2026 08:36:46 +0000
-Message-ID: <583038.merged.1793781406@nixpkgs.nixlore.dev>
-In-Reply-To: <583038@nixpkgs.nixlore.dev>
-References: <583038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlyre: add patch for xss via icon
+Date: Wed, 04 Nov 2026 08:54:02 +0000
+Message-ID: <583022.r5765773446@nixpkgs.nixlore.dev>
+In-Reply-To: <583022@nixpkgs.nixlore.dev>
+References: <583022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583038
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583022#pullrequestreview-5765773446
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ca3a8c07ddec98849c1eef7757fbc54c2c8fac.
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
