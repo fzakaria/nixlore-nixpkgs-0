@@ -1,15 +1,15 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.5.0 -> 3.5.2
-Date: Wed, 04 Nov 2026 10:53:32 +0000
-Message-ID: <583133.reopened.1793789612@nixpkgs.nixlore.dev>
-In-Reply-To: <583133@nixpkgs.nixlore.dev>
-References: <583133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] {ffmpeg,libgcc,minimal-bootstrap.gcc,amf-headers}: hash fixes
+Date: Wed, 04 Nov 2026 10:54:25 +0000
+Message-ID: <583126.closed.1793789665@nixpkgs.nixlore.dev>
+In-Reply-To: <583126@nixpkgs.nixlore.dev>
+References: <583126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583133
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583126
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
