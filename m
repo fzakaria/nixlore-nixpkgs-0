@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libgphoto2 through 2.5.34 Buffer Overflow via jl2005c Camera Driver
-Date: Wed, 04 Nov 2026 08:12:48 +0000
-Message-ID: <583061@nixpkgs.nixlore.dev>
+Subject: TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import
+Date: Wed, 04 Nov 2026 08:12:53 +0000
+Message-ID: <583062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583062
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3313)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3314)
 
-## [CVE-2026-120451](https://tracker.security.nixos.org/suggestions/by-id/65276) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120451))
+## [CVE-2026-121588](https://tracker.security.nixos.org/suggestions/by-id/65299) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121588))
 
-**7.0 HIGH** | CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Physical (P)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Physical (P)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,27 +49,25 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libgphoto2 through 2.5.34 Buffer Overflow via jl2005c Camera Driver**
-libgphoto2 through 2.5.34 contains stack-based and heap-based buffer overflow vulnerabilities in jl2005c_init() that allow malicious USB devices to corrupt memory by supplying an unbounded allocation table entry count. Attackers can connect a spoofed Jeilin JL2005B/C/D camera reporting 1022 or more entries to overwrite the saved return address and heap data, potentially achieving code execution.
+**TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import**
+TeXlyre from 0.11.0 before 0.13.5 contains a stored cross-site scripting vulnerability that allows attackers to execute script by supplying malicious LSP or typesetter recipe icons. Attackers can trick victims into importing a recipe whose icon contains an HTML event handler, persistently accessing local projects and repository credentials.
 
 ### References
 
-- https://github.com/gphoto/libgphoto2/issues/1326 (`issue-tracking`)
-- https://github.com/gphoto/libgphoto2/commit/af3b8e9c542cda863fb5f2f3cfeb261bd78e4442 (`patch`)
-- https://github.com/gphoto/libgphoto2/commit/6a3393dd996502457ab965432cf0b2035278825e (`patch`)
-- https://github.com/gphoto/libgphoto2/blob/v2.5.34/camlibs/jl2005c/jl2005c.c#L138-L154 (`technical-description`)
-- https://hackmd.io/@haindpwn/libgphoto2-jl2005c-init-alloc-table-buffer-overflow (`technical-description`)
-- [VulnCheck Advisory: libgphoto2 through 2.5.34 Buffer Overflow via jl2005c Camera Driver](https://www.vulncheck.com/advisories/libgphoto2-through-2.5.34-buffer-overflow-via-jl2005c-camera-driver) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-gg75-v533-34cq)](https://github.com/TeXlyre/texlyre/security/advisories/GHSA-gg75-v533-34cq) (`vendor-advisory`)
+- https://github.com/TeXlyre/texlyre/commit/92b50ca050af8473f0fd51a048a7e1d60dcdb2dc (`patch`)
+- https://github.com/TeXlyre/texlyre/blob/9621db54893cc2203be5aed8615f54a17653be4d/src/components/settings/ToolConfigCards.tsx#L174 (`technical-description`)
+- [VulnCheck Advisory: TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import](https://www.vulncheck.com/advisories/texlyre-from-0.11.0-before-0.13.5-stored-xss-via-recipe-icon-import) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libgphoto2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libgphoto2+in%3Atitle+-%3E+in%3Atitle))
-  - 2.5.34@master
-  - 2.5.34@release-26.05
+- `texlyre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+texlyre+in%3Atitle+-%3E+in%3Atitle))
+  - 0.13.0@master
+  - 0.13.0@release-26.05
 
 ## Affected package maintainers
 
-@jcumming
+@phanirithvij, @Prince213, @eljamm, @ethancedwards8
 
 # Next steps
 
@@ -77,4 +75,4 @@ libgphoto2 through 2.5.34 contains stack-based and heap-based buffer overflow vu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583061
+GitHub: https://github.com/NixOS/nixpkgs/issues/583062
