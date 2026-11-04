@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 1.1.2 -> 1.1.3
-Date: Wed, 04 Nov 2026 05:41:35 +0000
-Message-ID: <580404.merged.1793770895@nixpkgs.nixlore.dev>
-In-Reply-To: <580404@nixpkgs.nixlore.dev>
-References: <580404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkProtonBinDerivation: init
+Date: Wed, 04 Nov 2026 05:47:32 +0000
+Message-ID: <580401.c6623649905@nixpkgs.nixlore.dev>
+In-Reply-To: <580401@nixpkgs.nixlore.dev>
+References: <580401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580404
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580401#issuecomment-6623649905
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31e42a378942f2fc1988b2114c0c727ed18761b1.
+alright, I was going to add the fix from #581490, but I figure it'd be better to keep this as a no rebuild PR, and get @xkeyC to rebase on top of this (if it gets merged beforehand) so they keep author credit and their fix PR keeps everything self contained
