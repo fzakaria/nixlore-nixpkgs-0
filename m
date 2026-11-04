@@ -1,80 +1,87 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] handy: honor WEBKIT_DISABLE_DMABUF_RENDERER, add dotool and gsettings schemas on Linux
-Date: Wed, 04 Nov 2026 12:54:36 +0000
-Message-ID: <583182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] handy: honor WEBKIT_DISABLE_DMABUF_RENDERER, add dotool and gsettings schemas on Linux
+Date: Wed, 04 Nov 2026 12:54:37 +0000
+Message-ID: <583182.patch.cda4b8f9af76@nixpkgs.nixlore.dev>
+In-Reply-To: <583182@nixpkgs.nixlore.dev>
+References: <583182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583182/commits/cda4b8f9af7602d3e6c03a6e5e84c9af6182c350
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+Backport cjpais/Handy#2249 so an explicit WEBKIT_DISABLE_DMABUF_RENDERER
+(e.g. =0) is respected, keeping the crash-protective default when unset,
+and make the wrapper use --set-default to match. Also put dotool on the
+wrapper PATH, since Handy spawns it for paste and typing on Wayland, and
+add gsettings-desktop-schemas to the runtime inputs.
 
-```diff
- Linux environment / runtime
-- force WEBKIT_DISABLE_DMABUF_RENDERER=1 in app and wrapper
-+ honor an explicit value; keep =1 when unset
-+ dotool on wrapper PATH
-+ desktop GSettings schemas in wrapper data search path
-```
-
-Backport the application hunk from [cjpais/Handy#2249](https://github.com/cjpais/Handy/pull/2249), pinned to [48a3d8e](https://github.com/cjpais/Handy/commit/48a3d8e9ee456c1c6a3b7223779271c457890b4d). Handy 0.9.8 still assigns the variable unconditionally. Match the accepted upstream wrapper semantics with `--set-default`: explicitly supplied values, including `0`, survive; the crash-protective `1` default remains.
-
-Add `dotool` to the Linux wrapper PATH, since [the clipboard implementation](https://github.com/cjpais/Handy/blob/v0.9.8/src-tauri/src/clipboard.rs) discovers and invokes it for Wayland typing/paste. Add `gsettings-desktop-schemas` to Linux `buildInputs`, so `wrapGAppsHook4` exposes the desktop schemas used by GTK/WebKit. The upstream [Linux development environment](https://github.com/cjpais/Handy/blob/v0.9.8/flake.nix) also includes these schemas.
-
-No Cargo optimization/profile changes or version bump are included. A future update to a release containing #2249 should drop the fetchpatch while retaining the wrapper/dependency corrections.
-
-## Evidence
-
-- **Before (source inspection):** application and wrapper override explicitly supplied renderer settings; dotool is searched for on PATH but not supplied by the wrapper.
-- **After (source):** the application uses `var_os(...).is_none()` and the wrapper uses `--set-default`; the wrapper supplies dotool and the schemas through existing GApps-hook conventions.
-- Graphical behavior and WebKit sizing have not been manually tested.
-
-## Merge Danger
-
-**Door:** two-way
-
-**Blast Radius:** Linux
-
-The default renderer workaround stays enabled; only explicit caller settings take precedence. New runtime dependencies enlarge the Linux closure.
-
-Build evidence: `nix build --no-link --print-out-paths --impure --expr '(import ./. { system = "x86_64-linux"; }).handy'` succeeded on x86_64-linux, producing `/nix/store/kcarwlq76pg6mjkd8zah3f5larprxb18-handy-0.9.8`. The fetchpatch applied cleanly, 275 Rust unit tests passed, and the GApps wrapper was generated. No graphical launch, hardware-backed typing/transcription, nixpkgs-review, or NixOS VM test was run.
-
-Prepared with an AI coding assistant; I reviewed and tested the change.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: omp (openai-codex/gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583182
-base-commit: 13e53762c5afaf384d4614e94527a9ccfafe41d0
+ pkgs/by-name/ha/handy/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
+index 138b0f9c61d6..2163458c88b1 100644
+--- a/pkgs/by-name/ha/handy/package.nix
++++ b/pkgs/by-name/ha/handy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   rustPlatform,
+   pkg-config,
+   cmake,
+@@ -36,6 +37,8 @@
+   libx11,
+   pipewire,
+   alsa-plugins,
++  gsettings-desktop-schemas,
++  dotool,
+   wrapGAppsHook4,
+ 
+   # Cross-platform
+@@ -67,6 +70,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-3j73ss9pwkcK4MfeNY/9PFp//Cbc0OSICDdlmHprSso=";
+   };
+ 
++  patches = [
++    # Keep DMA-BUF rendering disabled by default, but honor an explicit
++    # WEBKIT_DISABLE_DMABUF_RENDERER so users can opt out with =0.
++    # https://github.com/cjpais/Handy/pull/2249
++    (fetchpatch {
++      name = "honor-webkit-disable-dmabuf-renderer.patch";
++      url = "https://github.com/cjpais/Handy/commit/48a3d8e9ee456c1c6a3b7223779271c457890b4d.patch";
++      includes = [ "src-tauri/src/main.rs" ];
++      hash = "sha256-Yo62689hWkdL/+u5FJiMQcdx+17vll1EZMQONEEgTv4=";
++    })
++  ];
++
+   cargoRoot = "src-tauri";
+   cargoHash = "sha256-I9OLUF96PgqdcYlycBICfl43rENkiyzZDLmtmnNX87A=";
+ 
+@@ -143,6 +158,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     vulkan-headers
+     glib-networking
+     libx11
++    gsettings-desktop-schemas
+   ];
+ 
+   ortLibLocation = "${lib.getLib onnxruntime}/lib";
+@@ -196,10 +212,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     gappsWrapperArgs+=(
+-      --set WEBKIT_DISABLE_DMABUF_RENDERER 1
++      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
+       --set ALSA_PLUGIN_DIR "${finalAttrs.passthru.alsaPluginDirectory}"
+       # Disable the in-app updater
+       --set HANDY_DISABLE_UPDATER 1
++      # Handy shells out to dotool for paste and typing on Wayland
++      --prefix PATH : ${lib.makeBinPath [ dotool ]}
+     )
+   '';
+ 
