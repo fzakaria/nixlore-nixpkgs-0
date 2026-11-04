@@ -1,29 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysnooz: 0.10.0 -> 0.10.1
-Date: Wed, 04 Nov 2026 23:19:32 +0000
-Message-ID: <583372.c6644818119@nixpkgs.nixlore.dev>
-In-Reply-To: <583372@nixpkgs.nixlore.dev>
-References: <583372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers/teams: document evolution and split of cuda team
+Date: Wed, 04 Nov 2026 23:20:00 +0000
+Message-ID: <583373.rc4474586231@nixpkgs.nixlore.dev>
+In-Reply-To: <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
+References: <583373@nixpkgs.nixlore.dev> <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583372#issuecomment-6644818119
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583373#discussion_r4474586231
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -181,6 +181,20 @@ with lib.maintainers;
+> [...]
+> +      GaetanLepage
+> +      prusnak
+> +      samuela
+> +      SomeoneSerge
+> +    ];
+> +    # https://discourse.nixos.org/t/announcing-the-nixos-cuda-maintainers-team-and-a-call-for-maintainers/18074
+> +    scope = "Supporting GPU-Accelerated Scientific Computing";
+> +    shortName = "Cuda";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looking forward to find out how nixos-homepage and SNO handle the name collisions 🙃 
 
-Command: `nixpkgs-review pr 583372`
-Commit: `ff267b6c86e0b623b467f5867e7d2238a5ead6ff`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.pysnooz
-- python313Packages.pysnooz
-- tests.home-assistant-components.snooz
+EDIT: https://web.archive.org/web/20261104235050/https://github.com/NixOS/nixpkgs/actions/runs/41932698843/job/126933521471?pr=583373#annotation:7:847
