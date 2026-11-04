@@ -1,25 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] gnome: 50.5 -> 50.6
-Date: Wed, 04 Nov 2026 16:14:51 +0000
-Message-ID: <575751.r5771710478@nixpkgs.nixlore.dev>
-In-Reply-To: <575751@nixpkgs.nixlore.dev>
-References: <575751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httpx-aiohttp: 0.1.12 -> 0.2.0
+Date: Wed, 04 Nov 2026 18:14:31 +0000
+Message-ID: <575779.c6638390426@nixpkgs.nixlore.dev>
+In-Reply-To: <575779@nixpkgs.nixlore.dev>
+References: <575779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575751#pullrequestreview-5771710478
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575779#issuecomment-6638390426
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Checked the diff
-- Checked the changelogs, all changes look unproblematic
-- Builds fine on `x86_64-linux`
-  - `msitools` also [fails on Hydra](https://hydra.nixos.org/build/351154809).
-  - `ltspice` is unfree.
-  
-Haven't had the opportunity to test this in a VM.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+@GaetanLepage are we good to merge?
