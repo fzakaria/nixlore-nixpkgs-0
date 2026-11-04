@@ -1,27 +1,61 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fadri14" <fadri14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Subject: =?utf-8?q?Update_Request:_pimsync_0.6.0_=E2=86=92_0.7.0?=
 Date: Wed, 04 Nov 2026 14:09:37 +0000
-Message-ID: <583190.rc4468556072@nixpkgs.nixlore.dev>
-In-Reply-To: <583190.patch.489bebfa2605@nixpkgs.nixlore.dev>
-References: <583190@nixpkgs.nixlore.dev> <583190.patch.489bebfa2605@nixpkgs.nixlore.dev>
+Message-ID: <583196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4468556072
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583196
+X-GitHub-Login: fadri14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/basis-universal/package.nix b/pkgs/by-name/ba/basis-universal/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    # This patch is from the unmerged https://github.com/BinomialLLC/basis_universal/pull/420 PR
-> +    (fetchpatch {
-> +      url = "https://github.com/BinomialLLC/basis_universal/commit/8c4c65b6ed079a3a012a895b10d044fd9452dea5.patch";
-> +      hash = "sha256-ksISAzxyEXnTs6/wVjLYX3C/rDctgxdNmGCNqPD8FQM="; # Replace with the patch hash (or use lib.fakeHash to let Nix find it)
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
+### Nixpkgs version
 
-we don't use `meta = with lib;` anymore, ref. https://github.com/NixOS/nixpkgs/issues/208242
+Please select a version.
+
+### Package name
+
+pimsync
+
+### Upstream version
+
+0.7.0
+
+### Nixpkgs version
+
+0.6.0
+
+### Changelog
+
+https://git.sr.ht/~whynothugo/pimsync/commit/0cee905cf2eb5b72f6a6c7aa5b85172b02c1172b
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@qxrein 
+@antonmosich
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/583196
