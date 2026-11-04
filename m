@@ -1,59 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mistralai: 3.6.0 -> 3.7.0
-Date: Wed, 04 Nov 2026 17:34:06 +0000
-Message-ID: <582655.c6637519011@nixpkgs.nixlore.dev>
-In-Reply-To: <582655@nixpkgs.nixlore.dev>
-References: <582655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doublecmd: add aarch64-darwin build and bump version
+Date: Wed, 04 Nov 2026 18:56:34 +0000
+Message-ID: <582683.rc4471914804@nixpkgs.nixlore.dev>
+In-Reply-To: <582683.patch.72379b53fab0@nixpkgs.nixlore.dev>
+References: <582683@nixpkgs.nixlore.dev> <582683.patch.72379b53fab0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582655#issuecomment-6637519011
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582683#discussion_r4471914804
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
+> @@ -86,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.gpl2Plus;
+>      mainProgram = "doublecmd";
+>      maintainers = [ ];
+> -    platforms = lib.platforms.linux;
+> +    platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582655`
-Commit: `dea825fe9f6f1505386469b1e309ac99c16aefb4`
-
----
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- mistral-vibe
-- oterm
-- python313Packages.mistralai
-- lasuite-docs
-- python313Packages.kserve
-- python313Packages.vllm
-- python314Packages.mistralai
-- vllm
-- python313Packages.outlines
-- python313Packages.torchrl
-
----
-### `aarch64-linux`
-
-  ✅ 6 packages built:
-
-- oterm
-- mistral-vibe
-- python313Packages.mistralai
-- python314Packages.mistralai
-- python313Packages.outlines
-- lasuite-docs
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- mistral-vibe
-- python313Packages.mistralai
-- oterm
-- python313Packages.outlines
-- python314Packages.mistralai
+Isn’t it the same that just `lib.platforms.darwin` now? AFAIK x86_64-darwin is not supported anymore.
