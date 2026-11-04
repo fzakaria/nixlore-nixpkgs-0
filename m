@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fabric: fix invoke 3 compat
-Date: Wed, 04 Nov 2026 17:18:35 +0000
-Message-ID: <582595.merged.1793812715@nixpkgs.nixlore.dev>
-In-Reply-To: <582595@nixpkgs.nixlore.dev>
-References: <582595@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_biome_2.5.15_=E2=86=92_2.6.4?=
+Date: Wed, 04 Nov 2026 18:12:19 +0000
+Message-ID: <582618.closed.1793815939@nixpkgs.nixlore.dev>
+In-Reply-To: <582618@nixpkgs.nixlore.dev>
+References: <582618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582595
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582618
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f0cf236440d5b1b61606a73c1e5e14f3e2dba6d.
+Closed.
