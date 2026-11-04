@@ -1,142 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.flashinfer-python: 0.7.2.post1 -> 0.7.3
-Date: Wed, 04 Nov 2026 23:26:27 +0000
-Message-ID: <583378.patch.dfbe284fc621@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.flashinfer-python: fix trtllm-gen routing module with a read-only cubin dir
+Date: Wed, 04 Nov 2026 23:26:28 +0000
+Message-ID: <583378.patch.6d1c716487ea@nixpkgs.nixlore.dev>
 In-Reply-To: <583378@nixpkgs.nixlore.dev>
 References: <583378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583378/commits/dfbe284fc621b80f5c649c0708d408214f86276a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583378/commits/6d1c716487ea89af4be4b797ec0cdb655c56ea40
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flashinfer-ai/flashinfer/compare/v0.7.2.post1...v0.7.3
+gen_trtllm_gen_routing_module() creates a header symlink inside FLASHINFER_CUBIN_DIR, which is
+the read-only flashinfer-cubin package in the store:
+  PermissionError: [Errno 13] Permission denied: '.../flashinfer_cubin/cubins/flashinfer'
 
-Changelog: https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.3
+Use FLASHINFER_GEN_SRC_DIR instead, like the other trtllm-gen modules. flashinfer-jit-cache builds
+from the same source, so it applies flashinfer-python's patches too.
 ---
- .../flashinfer-cubin/default.nix              | 35 +++++++++++++++++++
- .../flashinfer-jit-cache/default.nix          |  9 ++++-
- .../flashinfer-python/default.nix             |  4 +--
- pkgs/top-level/python-packages.nix            |  2 ++
- 4 files changed, 47 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/python-modules/flashinfer-cubin/default.nix
+ .../flashinfer-jit-cache/default.nix          |  3 +++
+ .../flashinfer-python/default.nix             |  8 ++++++++
+ ...m-gen-routing-symlink-in-gen-src-dir.patch | 19 +++++++++++++++++++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flashinfer-python/trtllm-gen-routing-symlink-in-gen-src-dir.patch
 
-diff --git a/pkgs/development/python-modules/flashinfer-cubin/default.nix b/pkgs/development/python-modules/flashinfer-cubin/default.nix
-new file mode 100644
-index 000000000000..7d2fe1cdf46f
---- /dev/null
-+++ b/pkgs/development/python-modules/flashinfer-cubin/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  config,
-+  buildPythonPackage,
-+  flashinfer-python,
-+  fetchurl,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "flashinfer-cubin";
-+  # FlashInfer ignores a mismatched one. Bumping flashinfer-python changes the URL: update the hash.
-+  inherit (flashinfer-python) version;
-+  format = "wheel";
-+
-+  # Not on PyPI. Listed on https://flashinfer.ai/whl/flashinfer-cubin/ (1.5 GiB, every architecture)
-+  src = fetchurl {
-+    url = "https://github.com/flashinfer-ai/flashinfer/releases/download/v${finalAttrs.version}/flashinfer_cubin-${finalAttrs.version}-py3-none-any.whl";
-+    hash = "sha256-EVuWBl+i3MFnTHT8sFROwokKb6SoUZsiUdH2qz14AJM=";
-+  };
-+
-+  pythonImportsCheck = [ "flashinfer_cubin" ];
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Precompiled cubins for FlashInfer";
-+    homepage = "https://github.com/flashinfer-ai/flashinfer";
-+    inherit (flashinfer-python.meta) changelog;
-+    broken = !config.cudaSupport;
-+    license = lib.licenses.asl20;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    teams = [ lib.teams.cuda ];
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
 diff --git a/pkgs/development/python-modules/flashinfer-jit-cache/default.nix b/pkgs/development/python-modules/flashinfer-jit-cache/default.nix
-index 77d54dfdc76d..b479651d13a1 100644
+index b479651d13a1..469121c5dd22 100644
 --- a/pkgs/development/python-modules/flashinfer-jit-cache/default.nix
 +++ b/pkgs/development/python-modules/flashinfer-jit-cache/default.nix
-@@ -18,6 +18,7 @@
-   cudaPackages,
- 
-   # dependencies
-+  flashinfer-cubin,
-   flashinfer-python,
- 
-   # passthru
-@@ -73,6 +74,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     CUDA_HOME = flashinfer-python.cudaHome;
-     # Dependencies of the shim: one `flashinfer-jit-cache-smXX` provider per architecture
-     FLASHINFER_JIT_CACHE_PROVIDER_ARCHS = lib.concatStringsSep " " cudaCapabilities;
-+    # The trtllm-gen/DeepGEMM artifacts come from `flashinfer-cubin`: fail early if one is missing
-+    # instead of retrying to download it in the sandbox
-+    FLASHINFER_NO_DOWNLOAD = "1";
-   };
-   # Exposed as a bash array (`__structuredAttrs`) to build one provider per architecture
-   inherit cudaCapabilities;
-@@ -115,6 +119,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   hardeningDisable = [ "bindnow" ];
- 
-   dependencies = [
-+    # Provides the trtllm-gen/DeepGEMM artifacts (headers, checksums.txt and cubins), both when
-+    # building the AOT modules and at runtime
-+    flashinfer-cubin
-     flashinfer-python
-   ];
- 
-@@ -165,7 +172,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     broken = !cudaSupport;
-     description = "Pre-compiled JIT cache for FlashInfer";
-     homepage = "https://github.com/flashinfer-ai/flashinfer/tree/main/flashinfer-jit-cache";
--    changelog = "https://github.com/flashinfer-ai/flashinfer/releases/tag/${finalAttrs.src.tag}";
-+    inherit (flashinfer-python.meta) changelog;
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.cuda ];
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-diff --git a/pkgs/development/python-modules/flashinfer-python/default.nix b/pkgs/development/python-modules/flashinfer-python/default.nix
-index e5d618e54206..4a7ab2efe044 100644
---- a/pkgs/development/python-modules/flashinfer-python/default.nix
-+++ b/pkgs/development/python-modules/flashinfer-python/default.nix
-@@ -49,7 +49,7 @@
- 
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "flashinfer-python";
--  version = "0.7.2.post1";
-+  version = "0.7.3";
+@@ -34,6 +34,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   inherit (flashinfer-python) version src;
    pyproject = true;
  
-   src = fetchFromGitHub {
-@@ -57,7 +57,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     repo = "flashinfer";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-a63PMJ/OE9214w7Alj+RTcMZhJ3aqqQeHFTNmfWaH0s=";
-+    hash = "sha256-guOI+9MMisB/uvmLF5Gg7ZCJ8YLnGirJ867nz0AMnxo=";
++  # Same source as flashinfer-python: also apply its patches
++  inherit (flashinfer-python) patches;
++
+   postPatch =
+     # The FP4 KV dequantization module only supports SM >= 8.0, but is added unconditionally.
+     # Building the sm75 provider fails with:
+diff --git a/pkgs/development/python-modules/flashinfer-python/default.nix b/pkgs/development/python-modules/flashinfer-python/default.nix
+index 4a7ab2efe044..ec5bd99508e8 100644
+--- a/pkgs/development/python-modules/flashinfer-python/default.nix
++++ b/pkgs/development/python-modules/flashinfer-python/default.nix
+@@ -60,6 +60,14 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     hash = "sha256-guOI+9MMisB/uvmLF5Gg7ZCJ8YLnGirJ867nz0AMnxo=";
    };
  
-   build-system = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f2f454aa1514..f743e7fc0b01 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6279,6 +6279,8 @@ self: super: with self; {
- 
-   flash-mla = callPackage ../development/python-modules/flash-mla { };
- 
-+  flashinfer-cubin = callPackage ../development/python-modules/flashinfer-cubin { };
++  patches = [
++    # The trtllm-gen routing module creates a symlink inside FLASHINFER_CUBIN_DIR, which is the
++    # read-only `flashinfer-cubin` package when installed:
++    #   PermissionError: [Errno 13] Permission denied: '.../flashinfer_cubin/cubins/flashinfer'
++    # Use FLASHINFER_GEN_SRC_DIR instead, like the other trtllm-gen modules.
++    ./trtllm-gen-routing-symlink-in-gen-src-dir.patch
++  ];
 +
-   flashinfer-jit-cache = callPackage ../development/python-modules/flashinfer-jit-cache { };
- 
-   flashinfer-python = callPackage ../development/python-modules/flashinfer-python { };
+   build-system = [
+     apache-tvm-ffi
+     packaging
+diff --git a/pkgs/development/python-modules/flashinfer-python/trtllm-gen-routing-symlink-in-gen-src-dir.patch b/pkgs/development/python-modules/flashinfer-python/trtllm-gen-routing-symlink-in-gen-src-dir.patch
+new file mode 100644
+index 000000000000..e4707946674c
+--- /dev/null
++++ b/pkgs/development/python-modules/flashinfer-python/trtllm-gen-routing-symlink-in-gen-src-dir.patch
+@@ -0,0 +1,19 @@
++--- a/flashinfer/jit/fused_moe.py
+++++ b/flashinfer/jit/fused_moe.py
++@@ -486,7 +486,7 @@
++         h = get_artifact(f"{bmm_export_path}/{header}", get_meta_hash(checksum, header))
++         assert h, f"{header} not found"
++     symlink_path = (
++-        jit_env.FLASHINFER_CUBIN_DIR
+++        jit_env.FLASHINFER_GEN_SRC_DIR
++         / "flashinfer"
++         / "trtllm"
++         / "batched_gemm"
++@@ -531,6 +531,7 @@
++             jit_env.FLASHINFER_CSRC_DIR,
++             jit_env.FLASHINFER_CSRC_DIR / "nv_internal",
++             jit_env.FLASHINFER_CSRC_DIR / "nv_internal/include",
+++            jit_env.FLASHINFER_GEN_SRC_DIR,
++             jit_env.FLASHINFER_CUBIN_DIR,
++         ],
++     )
