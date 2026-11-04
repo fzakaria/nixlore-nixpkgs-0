@@ -1,31 +1,15 @@
-From: "rntpts" <git@rntpts.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: enable structuredAttrs
-Date: Wed, 04 Nov 2026 18:40:06 +0000
-Message-ID: <583283.patch.ee35c1363da7@nixpkgs.nixlore.dev>
-In-Reply-To: <583283@nixpkgs.nixlore.dev>
-References: <583283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.prometheus_sensor: 1.3.1 -> 1.3.2
+Date: Wed, 04 Nov 2026 18:43:05 +0000
+Message-ID: <583270.merged.1793817785@nixpkgs.nixlore.dev>
+In-Reply-To: <583270@nixpkgs.nixlore.dev>
+References: <583270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583283/commits/ee35c1363da7a58218611aeddad9f63cbbca746b
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583270
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lima/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/li/lima/package.nix b/pkgs/by-name/li/lima/package.nix
-index c998ae4731b6..093f3639d10e 100644
---- a/pkgs/by-name/li/lima/package.nix
-+++ b/pkgs/by-name/li/lima/package.nix
-@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
- 
-   inherit (source) version src vendorHash;
- 
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     makeWrapper
-     installShellFiles
+Merged into master as 1571246d26352f7fe8092eb63fa3ab2fdb3c8fb0.
