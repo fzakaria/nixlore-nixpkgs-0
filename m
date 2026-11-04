@@ -1,43 +1,55 @@
-From: "remix7531" <131352678+remix7531@users.noreply.github.com>
+From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocqPackages.vcfloat: add releases 2.1, 2.4 and 2.4.1
-Date: Wed, 04 Nov 2026 15:31:52 +0000
-Message-ID: <583210.patch.584a8b16859b@nixpkgs.nixlore.dev>
-In-Reply-To: <583210@nixpkgs.nixlore.dev>
-References: <583210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: 0.1.6 -> 0.1.7
+Date: Wed, 04 Nov 2026 15:47:41 +0000
+Message-ID: <583211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583210/commits/584a8b16859b405890639cef68b3d612d55a6b96
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211
+X-GitHub-Login: DontBlameMe99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None of them becomes a default: 2.4 and 2.4.1 need Interval below
-4.11.5, and 2.1 needs Interval below 4.8.0, so they are reachable by
-overriding both the version and interval. The 2.1 tag has no v prefix.
+Update `t3code` from 0.1.6 to 0.1.7.
 
-Built 2.4.1 on Rocq 9.1 and 2.4 on Rocq 9.0 with Interval 4.11.3, and
-2.1 on Coq 8.16 with Interval 4.7.0.
+- [Changelog](https://github.com/pingdotgg/t3code/releases/tag/v0.1.7)
+
+Only the `src` and `pnpmDeps` hashes change. The `apps/web/vite.config.ts` host patch still applies, the workspace names in `pnpmWorkspaces` are unchanged (new workspace packages are covered by the existing `...` suffixes), and `native/resource-monitor/Cargo.lock` is unchanged so its `cargoHash` stays valid.
+
+*This pull request was drafted with the help of an AI assistant (pi, deepseek-v4.1-flash) and reviewed by the author before submission.*
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (via maintainer `nixpkgs-review`)
+  - [x] aarch64-darwin (via maintainer `nixpkgs-review`)
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/rocq-modules/vcfloat/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/rocq-modules/vcfloat/default.nix b/pkgs/development/rocq-modules/vcfloat/default.nix
-index 090de4d3e72b..0778af7781a8 100644
---- a/pkgs/development/rocq-modules/vcfloat/default.nix
-+++ b/pkgs/development/rocq-modules/vcfloat/default.nix
-@@ -39,9 +39,14 @@ let
-         }
-       ] null;
-     release."2.4.2".hash = "sha256-IpsPFEWSlCPtZ3LwikhE4Z+/ICqCpbC6GZAXCQxy7w8=";
-+    release."2.4.1".hash = "sha256-AVm4Gj1vxus0Jqvpy5uX5Zy21X1wEMXcqikWAdxEJCk=";
-+    release."2.4".hash = "sha256-jA0Ch/efxg2VL9+lFj3JVq+fKhiwMkPUMvGZF2HGPVY=";
-     release."2.3".hash = "sha256-fV7w/kYTpcBxrHFzEvx+eydDHbGH05/seucrgSjKK3w=";
-     release."2.2".hash = "sha256-PyMm84ZYh+dOnl8Kk2wlYsQ+S/d1Hsp6uv2twTedEPg=";
-     release."2.1.1".hash = "sha256-bd/XSQhyFUAnSm2bhZEZBWB6l4/Ptlm9JrWu6w9BOpw=";
-+    release."2.1".hash = "sha256-6h0oA1nnKX2MDOpdLPw1+0zJ7sPBEcyPzkSnsFNZkN8=";
-+    # The 2.1 tag, unlike the later ones, has no v prefix.
-+    release."2.1".rev = "2.1";
-     releaseRev = v: "v${v}";
- 
-     propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/583211
+base-commit: a4c4ea2b30878d15155be329cf8383af6b6f55e8
