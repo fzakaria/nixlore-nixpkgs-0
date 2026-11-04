@@ -1,47 +1,72 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.declinate: 0.0.6 -> 0.0.7, python3Packages.rosbags: 0.11.0 -> 0.11.9
-Date: Wed, 04 Nov 2026 12:34:13 +0000
-Message-ID: <583173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.declinate: 0.0.6 -> 0.0.7
+Date: Wed, 04 Nov 2026 12:34:14 +0000
+Message-ID: <583173.patch.75a1bb3148bd@nixpkgs.nixlore.dev>
+In-Reply-To: <583173@nixpkgs.nixlore.dev>
+References: <583173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583173/commits/75a1bb3148bd4cab77fdf908567570fbed8abe85
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://gitlab.com/ternaris/declinate/-/compare/v0.0.6...v0.0.7
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://gitlab.com/ternaris/declinate/-/blob/v0.0.7/CHANGES.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583173
-base-commit: 13e53762c5afaf384d4614e94527a9ccfafe41d0
+ .../python-modules/declinate/default.nix           | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/declinate/default.nix b/pkgs/development/python-modules/declinate/default.nix
+index 58bd28b1d53e..4eb08120bacd 100644
+--- a/pkgs/development/python-modules/declinate/default.nix
++++ b/pkgs/development/python-modules/declinate/default.nix
+@@ -8,22 +8,23 @@
+   setuptools-scm,
+ 
+   # dependencies
++  ty,
+   typing-extensions,
+ 
+   # nativeCheckInputs
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "declinate";
+-  version = "0.0.6";
++  version = "0.0.7";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "ternaris";
+     repo = "declinate";
+-    tag = "v${version}";
+-    hash = "sha256-JEO/GtbG/yQuj8vJJaWex9mGy6qpWOPHGlKrdG9vt28=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GkIg9PcH3VexwFdHLLDiM3yQfV8ryyBMprBNUSAC2L0=";
+   };
+ 
+   build-system = [
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    ty
+     typing-extensions
+   ];
+ 
+@@ -46,8 +48,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Command line interface generator";
+     homepage = "https://gitlab.com/ternaris/declinate";
+-    changelog = "https://gitlab.com/ternaris/declinate/-/blob/${src.tag}/CHANGES.rst";
++    changelog = "https://gitlab.com/ternaris/declinate/-/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ nim65s ];
+   };
+-}
++})
