@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: fix darwin build
-Date: Tue, 03 Nov 2026 22:36:39 +0000
-Message-ID: <581189.merged.1793745399@nixpkgs.nixlore.dev>
-In-Reply-To: <581189@nixpkgs.nixlore.dev>
-References: <581189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.11.1 -> 2.11.3
+Date: Wed, 04 Nov 2026 20:00:31 +0000
+Message-ID: <581224.r5774924930@nixpkgs.nixlore.dev>
+In-Reply-To: <581224@nixpkgs.nixlore.dev>
+References: <581224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581224#pullrequestreview-5774924930
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8112eefccbf0f6109fda2749364b070e1b2f998d.
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
