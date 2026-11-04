@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.15 -> 0.4.9.16
-Date: Wed, 04 Nov 2026 16:15:38 +0000
-Message-ID: <583220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.9.15 -> 0.4.9.16
+Date: Wed, 04 Nov 2026 16:15:39 +0000
+Message-ID: <583220.patch.85ddc0379a89@nixpkgs.nixlore.dev>
+In-Reply-To: <583220@nixpkgs.nixlore.dev>
+References: <583220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583220/commits/85ddc0379a89acfc5c37d8565926d0c68ebe91bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #583207.
+release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.16/ReleaseNotes
+diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.15...tor-0.4.9.16
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 70f72769bf47f0f1c8ac0d0cd5664149079e8dbf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583220
-base-commit: 3d212a7e8a96939b75877cc04679339d7d838be1
+ pkgs/by-name/to/tor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
+index c1b123efd170..a4d8685037f0 100644
+--- a/pkgs/by-name/to/tor/package.nix
++++ b/pkgs/by-name/to/tor/package.nix
+@@ -46,11 +46,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tor";
+-  version = "0.4.9.15";
++  version = "0.4.9.16";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-GRH1shamgU7RQ6CLvP8cbcltLKO1Bd+aIYdggKkpY/M=";
++    hash = "sha256-YYDhkxUvRSW9ylR1FoQZsqIDW5Y8PGAWKhh/huYWDkg=";
+   };
+ 
+   outputs = [
