@@ -1,48 +1,63 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] dux-search: 2.0.0 -> 2.1.0
-Date: Wed, 04 Nov 2026 08:24:56 +0000
-Message-ID: <583093.patch.0e08968abb3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] dux-shell: 2.0.0 -> 2.1.0
+Date: Wed, 04 Nov 2026 08:24:57 +0000
+Message-ID: <583093.patch.13510077ec86@nixpkgs.nixlore.dev>
 In-Reply-To: <583093@nixpkgs.nixlore.dev>
 References: <583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093/commits/0e08968abb3c311534827d837cc9d21f81519497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093/commits/13510077ec86866166a1d7752a479e87224293f5
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-search/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/du/dux-shell/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
-index 49cc7c233584..2ef4cb9b6b45 100644
---- a/pkgs/by-name/du/dux-search/package.nix
-+++ b/pkgs/by-name/du/dux-search/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/du/dux-shell/package.nix b/pkgs/by-name/du/dux-shell/package.nix
+index 1e4db45d69b6..2e3f2c1dbd04 100644
+--- a/pkgs/by-name/du/dux-shell/package.nix
++++ b/pkgs/by-name/du/dux-shell/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGo127Module,
++  buildGoLatestModule,
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
+@@ -13,7 +13,7 @@
+   qt6,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "dux-search";
--  version = "2.0.0";
-+  version = "2.1.0";
+-buildGo127Module (
++buildGoLatestModule (
+   finalAttrs:
+   let
+     qmlPkgs = with kdePackages; [
+@@ -29,7 +29,7 @@ buildGo127Module (
+   in
+   {
+     pname = "dux-shell";
+-    version = "2.0.0";
++    version = "2.1.0";
  
-   __structuredAttrs = true;
+     __structuredAttrs = true;
  
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-search";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GOnNob/tex//NBchfVXAjzk9Gw4K+GxyVmZBZqx0nLA=";
-+    hash = "sha256-XIRwlBusj/6wk4+/0kk6RzseQgVoh56eA5TtWmqU2rk=";
-   };
+@@ -38,12 +38,12 @@ buildGo127Module (
+       repo = "dux-shell";
+       tag = "v${finalAttrs.version}";
+       fetchSubmodules = true;
+-      hash = "sha256-TLb0rbQlxBJOFTVzp7PMEZiKytWn4UnJE2Gfpa+wrbk=";
++      hash = "sha256-Qp3Md/8UWjzUdC78IbgwKABY+1F2sOGmzWwavWEVS3o=";
+     };
  
-   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
-@@ -51,6 +51,6 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.mit;
-     teams = [ lib.teams.duxlabs ];
-     mainProgram = "dsearch";
--    platforms = lib.platforms.unix;
-+    platforms = lib.platforms.linux;
-   };
- })
+     sourceRoot = "${finalAttrs.src.name}/core";
+ 
+-    vendorHash = "sha256-fN7v7DuWaqhtD28cTr0FZUIyW7nUqhQoVuatsL2fuo4=";
++    vendorHash = "sha256-TZVq/BHFu6brw8MMdGDZWUiZUxtjNjKRKxR8SSV7W50=";
+ 
+     tags = [ "withshell" ];
+ 
