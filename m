@@ -1,26 +1,17 @@
-From: "MatthewSabre" <MatthewSabre@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: garage: Add `darwin` to platforms
-Date: Wed, 04 Nov 2026 08:40:02 +0000
-Message-ID: <583101@nixpkgs.nixlore.dev>
+Subject: Re: Stanza: RCE via pickle deserialization in the lemmatizer
+Date: Wed, 04 Nov 2026 08:42:25 +0000
+Message-ID: <583085.c6626533589@nixpkgs.nixlore.dev>
+In-Reply-To: <583085@nixpkgs.nixlore.dev>
+References: <583085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583101
-X-GitHub-Login: MatthewSabre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583085#issuecomment-6626533589
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Garage only lists `linux` as a supported platform, but it works without any patches or modification on `darwin`. Would it be possible to update the platform list?
+stanza's version [in nixos-26.05 is 1.12.2](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/development/python-modules/stanza/default.nix#L23), with [manual backports](https://github.com/NixOS/nixpkgs/commit/8d1d1f81a4106b558611c1231496e9516a64afba) to patch other CVEs.
 
-Running checkPhase with `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` shows the built-in tests pass, and then after using it in a devShell with `overrideAttrs`, my own application worked fine with it.
-
-aarch64-darwin, nixpkgs 1c89083e451e891152365b799595cf7790a43325, garage_2/garage 2.5.0, build outputs `/nix/store/ffbnam9qz0f0bx1p0frcbcflrag3x9g2-garage-2.5.0.drv`, `/nix/store/46pd85lns072141g78y3bfp37ygyybzl-garage-2.5.0`
-
----
-
-CC: @adamcstephens @NickCao @0x4A6F @teutat3s @herbetom 
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/583101
+https://github.com/stanfordnlp/stanza/security/advisories/GHSA-gh9r-c94j-cmp5 was introduced in 1.14.0 and we have the fixed version 1.15.1 in master/unstable, so there's nothing to do.
