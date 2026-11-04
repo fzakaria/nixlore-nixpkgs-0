@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.60.0 -> 0.61.0
-Date: Wed, 04 Nov 2026 00:28:12 +0000
-Message-ID: <580798.c6619104174@nixpkgs.nixlore.dev>
-In-Reply-To: <580798@nixpkgs.nixlore.dev>
-References: <580798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kicad{,-small}: 10.0.7 -> 10.0.8
+Date: Wed, 04 Nov 2026 00:39:05 +0000
+Message-ID: <580809.merged.1793752745@nixpkgs.nixlore.dev>
+In-Reply-To: <580809@nixpkgs.nixlore.dev>
+References: <580809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580798#issuecomment-6619104174
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580809
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good , would be nice to have a nixpkgs review that runs the tests for vector
+Merged into master as b59a8ca156967160b19fae55a2f800d8d9e1496e.
