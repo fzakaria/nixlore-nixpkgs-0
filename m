@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.paho-mqtt: 2.1.0 -> 2.2.0
-Date: Wed, 04 Nov 2026 21:44:27 +0000
-Message-ID: <583330.r5776278752@nixpkgs.nixlore.dev>
-In-Reply-To: <583330@nixpkgs.nixlore.dev>
-References: <583330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: discard unit test output on all platforms
+Date: Wed, 04 Nov 2026 21:46:33 +0000
+Message-ID: <583325.c6642931861@nixpkgs.nixlore.dev>
+In-Reply-To: <583325@nixpkgs.nixlore.dev>
+References: <583325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583330#pullrequestreview-5776278752
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583325#issuecomment-6642931861
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1360 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closing as a duplicate of https://github.com/NixOS/nixpkgs/pull/579992, which backports the same upstream fix (https://github.com/duckdb/duckdb/pull/27894) and is already in staging; it reaches master with https://github.com/NixOS/nixpkgs/pull/580394.
