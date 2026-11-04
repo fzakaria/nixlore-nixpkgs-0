@@ -1,97 +1,88 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ksio2124" <ksio2124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ppsspp: 1.20.4 -> 2.0
-Date: Thu, 10 Dec 2026 04:03:23 +0000
-Message-ID: <600103.c7574587602@nixpkgs.nixlore.dev>
-In-Reply-To: <600103@nixpkgs.nixlore.dev>
-References: <600103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootRock64{,v2}: avoid initrd overlap with large kernels
+Date: Wed, 04 Nov 2026 22:28:47 +0000
+Message-ID: <583349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600103#issuecomment-7574587602
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583349
+X-GitHub-Login: ksio2124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210040323.syJZ_MQqaHYbnULTomcJzRrzV8vCeR8AGvjYvN3oWAY@z>
+Message-ID: <20261104222847.mGB5gkiqibKab00T61p5tfiFDF032P_BXhhhDn81O-o@z>
 
-I did some testing and here are some suggested changes:
+## Description of changes
 
-- we need curl to enable HTTPS (otherwise the store and RetroAchievements fall back to plain HTTP, including the login)
-- there's a tiny typo in the wrapper
-- ffmpeg patch can go because it is not needed anymore, and ~without it system ffmpeg builds. It built with the default ffmpeg (9.0.2) too, but I'd keep 6 and only switch to a newer one after properly testing it.~ Edit: it builds, but fails upstream test suite. I will investigate, but as-is it is not 100% compatible and upstream knows it.
-- `rev` -> `tag`
+Fix the default U-Boot load addresses used by `ubootRock64` and `ubootRock64v2` when a large NixOS kernel overlaps the initrd.
 
-Regarding ppsspp-qt, I'd suggest using a throw since the Qt frontend was removed upstream and pointing ppsspp-qt at the SDL build silently changes what Qt users get. But that's an optional nit.
+On a ROCK64 v2 with 4 GiB RAM, `ubootRock64v2` 2026.10 and the NixOS image `26.11pre1107793.1d060086d60c` (Linux 6.18.60) failed before Linux started:
 
-Diff for the suggested changes
-```diff
-diff --git a/pkgs/by-name/pp/ppsspp/fix-ffmpeg-6.patch b/pkgs/by-name/pp/ppsspp/fix-ffmpeg-6.patch
-deleted file mode 100644
-index fb7f41621539..000000000000
-diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-index 61a8f6d9df68..4127e31a3efa 100644
---- a/pkgs/by-name/pp/ppsspp/package.nix
-+++ b/pkgs/by-name/pp/ppsspp/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   copyDesktopItems,
-+  curl,
-   ffmpeg_6,
-   fontconfig,
-   fribidi,
-@@ -33,17 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-xRaFRH1BvMO3gMxl6u0Baa0wDX4CUI2L+XsWSmB8oTE=";
-   };
- 
--  patches = lib.optionals useSystemFfmpeg [
--    ./fix-ffmpeg-6.patch
--  ];
--
-   postPatch = ''
--    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.rev}
-+    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.tag}
-     substituteInPlace UI/NativeApp.cpp --replace-fail /usr/share $out/share
-   '';
- 
-@@ -56,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    curl
-     fontconfig
-     fribidi
-     glew
-@@ -107,8 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
-     mv assets $out/share/ppsspp
-     mv ../icons/hicolor $out/share/icons
-     makeWrapper $out/share/ppsspp/bin/PPSSPPSDL $out/bin/ppsspp --prefix LD_LIBRARY_PATH : ${
--      lib.makeLibraryPath [ vulkan-loader ]
--    }''';
-+      lib.makeLibraryPath [
-+        curl
-+        vulkan-loader
-+      ]
-+    }
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d3a843987d93..5caafb5a48e3 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2342,7 +2342,7 @@ mapAliases {
-   powerdns = throw "'powerdns' has been renamed to/replaced by 'pdns'"; # Converted to throw 2025-10-27
-   powwow = throw "'powwow' has been removed, since it's unmaintained since 2021 and doesn't build with glibc 2.42"; # Added 2025-09-28
-   pplatex = throw "'pplatex' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-09-17
--  ppsspp-qt = ppsspp; # Added 2026-12-10
-+  ppsspp-qt = throw "'ppsspp-qt' has been removed, as upstream dropped the Qt frontend in 2.0. Use 'ppsspp' instead"; # Added 2026-12-10
-   ppsspp-sdl = ppsspp; # Added 2026-12-10
-   ppsspp-sdl-wayland = ppsspp; # Added 2026-12-10
-   pqos-wrapper = throw "'pqos-wrapper' has been removed, since it's unmaintained since 2022 and archived upstream"; # Added 2026-05-13
+```text
+Moving Image from 0x2080000 to 0x2200000, end=0x6800000
+ERROR: RD image overlaps OS image (OS=2200000..6800000)
 ```
+
+The packaged source defaults put `ramdisk_addr_r` at `0x06000000`, inside that relocated kernel range. Move the initrd to `0x10000000` (256 MiB) and the FDT to `0x20000000` (512 MiB). Leave the kernel load address, compressed-kernel buffer, and overlay address unchanged. The patch is attached only to the two ROCK64 derivations; other RK3328 packages retain their defaults.
+
+The address pair matches the recorded hardware workaround:
+
+```text
+setenv ramdisk_addr_r 0x10000000
+setenv fdt_addr_r 0x20000000
+boot
+```
+
+That workaround reached the NixOS serial login and mounted the SD root filesystem on the 4 GiB board. Both variables were changed together: the initrd move directly addresses the reported overlap, while the need for the FDT move still needs to be isolated. The old environment was not captured; the original addresses above come from the packaged U-Boot source.
+
+### Validation and remaining work
+
+Cross-built both variants on x86_64-linux for aarch64-linux:
+
+```sh
+nix build --impure --expr 'let pkgs = import ./. {}; in [ pkgs.pkgsCross.aarch64-multiplatform.ubootRock64 pkgs.pkgsCross.aarch64-multiplatform.ubootRock64v2 ]' --no-link
+```
+
+Both builds passed. Verified that each output contains nonempty `idbloader.img`, `u-boot.itb`, and `u-boot-rockchip.bin`, and that each compiled `u-boot.itb` contains the new initrd/FDT environment values and unchanged kernel address, with the old initrd/FDT defaults absent. `git diff --check` passed. These static checks do not replace a hardware boot test.
+
+This is a draft. The manual environment workaround was hardware-tested; the patched bootloader binaries have not been flashed or cold-booted. The 1 GiB/2 GiB models, standard-speed ROCK64 variant, and compressed-kernel boot paths still need runtime validation. Both new load addresses are below 1 GiB, but that alone does not prove the complete layout is valid for every kernel/initrd size.
+
+Existing saved U-Boot environments can override the new compiled defaults. Updating the bootloader alone may not change those environments; update these two variables explicitly when testing rather than indiscriminately resetting unrelated saved settings.
+
+The fix is packaged in nixpkgs, but the underlying issue is the U-Boot default memory layout, not a Linux kernel patch. Broader upstream U-Boot coordination and minimizing the FDT change remain review items.
+
+Automation disclosure: OpenAI Codex (GPT-6) assisted with investigation, the patch, build validation, and this PR text. Human review is required before marking the draft ready.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (cross-compilation to aarch64-linux)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583349
+base-commit: 1a2aaffcc2ed7902649b7f084abe797ea08b4637
