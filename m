@@ -1,89 +1,29 @@
-From: "kilyanni" <github@nkilian.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-statemachine: 3.2.1 -> 3.2.2
-Date: Wed, 04 Nov 2026 22:31:41 +0000
-Message-ID: <583350.patch.7ed8e9adb13d@nixpkgs.nixlore.dev>
-In-Reply-To: <583350@nixpkgs.nixlore.dev>
-References: <583350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.5.0 -> 0.5.1
+Date: Wed, 04 Nov 2026 22:32:36 +0000
+Message-ID: <583346.c6643837428@nixpkgs.nixlore.dev>
+In-Reply-To: <583346@nixpkgs.nixlore.dev>
+References: <583346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583350/commits/7ed8e9adb13dbff447434e1e7177d446373c4b15
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583346#issuecomment-6643837428
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-statemachine/default.nix  | 13 ++++++++-----
- pkgs/top-level/python-packages.nix                  |  4 +++-
- 2 files changed, 11 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-statemachine/default.nix b/pkgs/development/python-modules/python-statemachine/default.nix
-index ff83985c6761..5dcb05125313 100644
---- a/pkgs/development/python-modules/python-statemachine/default.nix
-+++ b/pkgs/development/python-modules/python-statemachine/default.nix
-@@ -11,14 +11,17 @@
-   pytest-timeout,
-   pytest-django,
-   pydot,
-+  graphviz,
-   docutils,
-   pyyaml,
-   jsonschema,
-+  sphinx,
-+  sphinxcontrib-mermaid,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-statemachine";
--  version = "3.2.1";
-+  version = "3.2.2";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -26,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "python_statemachine";
-     inherit (finalAttrs) version;
--    hash = "sha256-3/NmgsqwC6f3l+AevdkMTbssLgD+fPzJ+Sb2PFAmZQc=";
-+    hash = "sha256-WWjF4HpTf3UxuLHQoNUGejRSyIlB+grGwkSHDUj3gyU=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -39,9 +42,12 @@ buildPythonPackage (finalAttrs: {
-     pytest-timeout
-     pytest-django
-     pydot
-+    graphviz
-     docutils
-     pyyaml
-     jsonschema
-+    sphinx
-+    sphinxcontrib-mermaid
-   ];
- 
-   pytestFlags = [ "--benchmark-disable" ];
-@@ -50,9 +56,6 @@ buildPythonPackage (finalAttrs: {
-     # quite slow
-     "tests/test_weighted_transitions.py"
-     "tests/scxml/"
--
--    # requires sphinx, which is not worth pulling in for this relatively low-signal test
--    "statemachine/contrib/diagram/sphinx_ext.py"
-   ];
- 
-   disabledTests = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa03991a627b..3eb2e6c0c9d8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17397,7 +17397,9 @@ self: super: with self; {
- 
-   python-sql = callPackage ../development/python-modules/python-sql { };
- 
--  python-statemachine = callPackage ../development/python-modules/python-statemachine { };
-+  python-statemachine = callPackage ../development/python-modules/python-statemachine {
-+    inherit (pkgs) graphviz;
-+  };
- 
-   python-status = callPackage ../development/python-modules/python-status { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583346`
+Commit: `fca42af4a6b30139ac82d6af24c13424b58964f0`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.voip-utils
+- python313Packages.voip-utils
+- tests.home-assistant-components.voip
