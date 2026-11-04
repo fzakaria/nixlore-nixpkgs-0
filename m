@@ -1,93 +1,168 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] corrade: init
-Date: Wed, 04 Nov 2026 13:26:51 +0000
-Message-ID: <583190.patch.ab3b046b8051@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] magnum: init
+Date: Wed, 04 Nov 2026 13:26:52 +0000
+Message-ID: <583190.patch.2a202ff4c58b@nixpkgs.nixlore.dev>
 In-Reply-To: <583190@nixpkgs.nixlore.dev>
 References: <583190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/ab3b046b8051cc9b05241713c8d0741f28bc2f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/2a202ff4c58bf8b40996ebd5df384164827ced23
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/corrade/package.nix | 68 +++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/co/corrade/package.nix
+magnum: add withPlugins support
 
-diff --git a/pkgs/by-name/co/corrade/package.nix b/pkgs/by-name/co/corrade/package.nix
+magnum: support audio
+
+magnum: build deprecated option
+
+magnum: withPlugin now supports multiple drvs
+
+magnum: glcontext, vulkan (failing), license, passthru
+
+magnum: keep sorted
+---
+ pkgs/by-name/ma/magnum/package.nix | 132 +++++++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/ma/magnum/package.nix
+
+diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
 new file mode 100644
-index 000000000000..8f6b69c79240
+index 000000000000..d21e7e9566d5
 --- /dev/null
-+++ b/pkgs/by-name/co/corrade/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/ma/magnum/package.nix
+@@ -0,0 +1,132 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
++  symlinkJoin,
 +  cmake,
++  corrade,
++  libGL,
++  libX11,
++  openal,
++  glfw,
++  vulkan-loader,
++  SDL2,
++
++  # keep-sorted start case=no numeric=no block=yes
++  buildDeprecated ? false,
++  withAnyImageImporter ? true,
++  withAnySceneImporter ? true,
++  withAssimpImporter ? true,
++  withAudio ? true,
++  withGlfwApplication ? true,
++  withGlxApplication ? true,
++  withGlxContext ? true,
++  withObjImporter ? true,
++  withSDL2Application ? true,
++  withStbImageImporter ? false,
++  withWindowlessGlxApplication ? true,
++  # keep-sorted end
++
++  # failing
++  #  Starting Magnum::Vk::Test::ShaderTest with 12 test cases...
++  # magnum> Utility::Path::read(): can't open ShaderTestFiles/vert-frag.spv: error 2 (No such file or directory)
++  # magnum>   FAIL [01] spirvPatchSwiftShaderConflictingMultiEntrypointLocations() at /build/source/src/Magnum/Vk/Test/ShaderTest.cpp:78
++  # magnum>         Expression data failed.
++  # magnum>  XFAIL [07] createInfoConstructNoInit() at /build/source/src/Magnum/Vk/Test/ShaderTest.cpp:223
++  # magnum>         GCC 16+ misoptimizes and overwrites the value. info->sType and VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2 failed the comparison.
++  withVulkan ? false,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "corrade";
-+  version = "0.0.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "magnum";
++  version = "2020.06-unstable-2026-10-19";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mosra";
-+    repo = "corrade";
-+    # 20 year anniversary commit
-+    rev = "2b7251d8bd8833a12f0d9b8deffca7a290340d3c";
-+    hash = "sha256-Jm11HY+Hyyf8KG4ET9IC2hEn1jLv0e4SZGo8dA5PYO8=";
++    repo = "magnum";
++    rev = "369e9620ab22224ae66a376290b9b36e872209ce";
++    hash = "sha256-ld8liF60ImYVNr4qEbcacu/8wtaC7jZEzpamKW380TU=";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  propagatedBuildInputs = [ ];
++  nativeBuildInputs = [
++    cmake
++    corrade # Makes corrade-rc accessible during build
++  ];
++  propagatedBuildInputs = [
++    corrade
++    libGL
++    openal
++    glfw
++  ]
++  ++ lib.optional withVulkan vulkan-loader
++  ++ lib.optional withGlfwApplication libX11
++  ++ lib.optional withSDL2Application SDL2;
 +
 +  cmakeFlags = [
-+    (lib.cmakeBool "CORRADE_BUILD_TESTS" true)
++    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
++    # keep-sorted start case=no numeric=no block=yes
++    (lib.cmakeBool "MAGNUM_BUILD_DEPRECATED" buildDeprecated)
++    (lib.cmakeBool "MAGNUM_WITH_ANYIMAGEIMPORTER" withAnyImageImporter)
++    (lib.cmakeBool "MAGNUM_WITH_ANYSCENEIMPORTER" withAnySceneImporter)
++    (lib.cmakeBool "MAGNUM_WITH_ASSIMPIMPORTER" withAssimpImporter)
++    (lib.cmakeBool "MAGNUM_WITH_AUDIO" withAudio)
++    (lib.cmakeBool "MAGNUM_WITH_GLFWAPPLICATION" withGlfwApplication)
++    (lib.cmakeBool "MAGNUM_WITH_GLXAPPLICATION" withGlxApplication)
++    (lib.cmakeBool "MAGNUM_WITH_GLXCONTEXT" withGlxContext)
++    (lib.cmakeBool "MAGNUM_WITH_OBJIMPORTER" withObjImporter)
++    (lib.cmakeBool "MAGNUM_WITH_SDL2APPLICATION" withGlfwApplication)
++    (lib.cmakeBool "MAGNUM_WITH_STBIMAGEIMPORTER" withStbImageImporter)
++    (lib.cmakeBool "MAGNUM_WITH_VK" withVulkan)
++    (lib.cmakeBool "MAGNUM_WITH_WINDOWLESSGLXAPPLICATION" withWindowlessGlxApplication)
++    # keep-sorted end
 +  ];
 +
 +  doCheck = true;
-+  postPatch = ''
-+    # Helper function to skip tests in the root-privileged Nix sandbox
-+    skip_test() {
-+      substituteInPlace "$1" \
-+        --replace-fail "void $2() {" "void $2() { CORRADE_SKIP(\"Skipped in Nix sandbox\");"
-+    }
-+
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::mapWriteNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::copyWriteNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::writeNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::appendNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::mkpathNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::moveDestinationNoPermission
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::configurationDir
-+    skip_test src/Corrade/Utility/Test/DirectoryTest.cpp DirectoryTest::home
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::mapWriteNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::copyWriteNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::writeNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::appendNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::configurationDirectory
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::moveDestinationNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::makeNoPermission
-+    skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::homeDirectory
-+    skip_test src/Corrade/PluginManager/Test/ManagerTest.cpp ManagerTest::pluginDirectoryNotReadable
++  preCheck = ''
++    # Needed for unit tests trying to use Alsa, which is not available in the sandbox
++    export ALSOFT_DRIVERS=null
 +  '';
-+  # or instead of the postPatch above, maybe it makes sense to do
-+  # preCheck = ''
-+  # export HOME=/root
-+  # '';
++
++  passthru = {
++    args = {
++      inherit
++        # keep-sorted start case=no numeric=no block=yes
++        buildDeprecated
++        withAnyImageImporter
++        withAnySceneImporter
++        withAssimpImporter
++        withAudio
++        withGlfwApplication
++        withGlxApplication
++        withGlxContext
++        withObjImporter
++        withSDL2Application
++        withStbImageImporter
++        withVulkan
++        withWindowlessGlxApplication
++        # keep-sorted end
++        ;
++    };
++
++    withPlugins =
++      extensions:
++      symlinkJoin {
++        name = "${finalAttrs.pname}-with-plugins-${finalAttrs.version}";
++        paths = [
++          finalAttrs.finalPackage
++        ]
++        ++ extensions;
++      };
++  };
 +
 +  meta = with lib; {
-+    description = "C++11 multiplatform utility library ";
-+    homepage = "https://github.com/msora/corrade";
++    description = "Lightweight and modular C++11 graphics middleware for games and data visualization ";
++    homepage = "https://github.com/msora/magnum";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ arntanguy ];
 +    platforms = platforms.all;
 +  };
-+}
++})
