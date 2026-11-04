@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qwen-code: 0.26.0 -> 0.26.7
+Subject: [PATCH 1/1] terraform-mcp-server: 1.4.0 -> 1.4.1
 Date: Wed, 04 Nov 2026 15:51:27 +0000
-Message-ID: <583214.patch.2e4b3cbac2ed@nixpkgs.nixlore.dev>
-In-Reply-To: <583214@nixpkgs.nixlore.dev>
-References: <583214@nixpkgs.nixlore.dev>
+Message-ID: <583215.patch.db2dc43abf98@nixpkgs.nixlore.dev>
+In-Reply-To: <583215@nixpkgs.nixlore.dev>
+References: <583215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583214/commits/2e4b3cbac2ed26c63280acfc5f38e5f905c0693f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583215/commits/db2dc43abf987f87f20341f0ce8cdcc4d5142ee9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/terraform-mcp-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index ffa8fb4e9a7a..7a0c6d96c532 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -70,13 +70,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.26.0";
-+  version = "0.26.7";
+diff --git a/pkgs/by-name/te/terraform-mcp-server/package.nix b/pkgs/by-name/te/terraform-mcp-server/package.nix
+index e5a6a2e3a604..e6b2dfab8528 100644
+--- a/pkgs/by-name/te/terraform-mcp-server/package.nix
++++ b/pkgs/by-name/te/terraform-mcp-server/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "terraform-mcp-server";
+-  version = "1.4.0";
++  version = "1.4.1";
  
    src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
+     owner = "hashicorp";
+     repo = "terraform-mcp-server";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-+BiWEP7BZ84AqWmB5UPWbD75UFa+0ZF0Y72JVTffKJc=";
-+    hash = "sha256-sJFjQEmB3Tfpb4hiZ7FNOwyy5ONo0Rg77JxqOjbVdvU=";
+-    hash = "sha256-m5HbmFAebzErU8H5tKGZMUfkBRQ4D3jH//CzZ9DqwXA=";
++    hash = "sha256-PxcoC1OPoS5aou9gsm3Z1UyIYhCKECD2RkEHO0PPZ4E=";
    };
  
-   npmDeps = null;
-@@ -88,7 +88,7 @@ buildNpmPackage (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-0tjZX/YHu5gs9eUxYIpCv18iKlNMveL8wRCV1nfQSCY=";
-+    hash = "sha256-Zq9uFXaDxajcHz/E0KH0lmmxgnGilVQgA/WtAYi+XlA=";
-   };
-   npmConfigHook = pnpmConfigHook;
-   dontNpmPrune = true;
+   vendorHash = "sha256-rWboeGocBPRXX3kpp1r0Xk4Wf7tpHXAZorI1biK3Sr8=";
