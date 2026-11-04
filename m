@@ -1,39 +1,35 @@
 From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] amiberry: 8.3.0 -> 8.5.0
-Date: Wed, 04 Nov 2026 09:04:41 +0000
-Message-ID: <583112.patch.ba8dbb70c96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] amiberry: add changelog and samirbgno as maintainer
+Date: Wed, 04 Nov 2026 09:04:42 +0000
+Message-ID: <583112.patch.e33b36af86f8@nixpkgs.nixlore.dev>
 In-Reply-To: <583112@nixpkgs.nixlore.dev>
 References: <583112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583112/commits/ba8dbb70c96e71874707e2ef5369565cd24ca3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583112/commits/e33b36af86f89554f44335aea814983855d50408
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/BlitterStudio/amiberry/releases/tag/v8.5.0
 ---
- pkgs/by-name/am/amiberry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/am/amiberry/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
-index 7051a3b72c19..6b712a853918 100644
+index 6b712a853918..f69dda8a63ac 100644
 --- a/pkgs/by-name/am/amiberry/package.nix
 +++ b/pkgs/by-name/am/amiberry/package.nix
-@@ -21,13 +21,13 @@
+@@ -55,10 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "amiberry";
--  version = "8.3.0";
-+  version = "8.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "BlitterStudio";
-     repo = "amiberry";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8kkI+xINpV58riZxwJOycy0sJ0lmcMc5OFLOUkSrKiE=";
-+    hash = "sha256-lYkscGoSVgiZbVwvoR0hXpKbnfRloiKL0NGhnD5NItU=";
+   meta = {
+     homepage = "https://github.com/BlitterStudio/amiberry";
++    changelog = "https://github.com/BlitterStudio/amiberry/releases/tag/v${finalAttrs.version}";
+     description = "Optimized Amiga emulator for Linux/macOS";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ samirbgno ];
+     mainProgram = "amiberry";
    };
- 
-   nativeBuildInputs = [
+ })
