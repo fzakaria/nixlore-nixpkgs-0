@@ -1,15 +1,30 @@
-From: "ignic" <ignic@users.noreply.github.com>
+From: "Thomashighbaugh" <Thomashighbaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
-Date: Wed, 04 Nov 2026 10:20:17 +0000
-Message-ID: <576605.c6628296535@nixpkgs.nixlore.dev>
-In-Reply-To: <576605@nixpkgs.nixlore.dev>
-References: <576605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
+Date: Wed, 04 Nov 2026 21:51:04 +0000
+Message-ID: <581542.c6643021521@nixpkgs.nixlore.dev>
+In-Reply-To: <581542@nixpkgs.nixlore.dev>
+References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-6628296535
-X-GitHub-Login: ignic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6643021521
+X-GitHub-Login: Thomashighbaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for the suggestion @luvvlyjude. I was not aware that the `updates` directory takes higher priority when loading modules. This also resolves my issue where, at times, the in-tree module was being loaded instead of this.
+Here's the issues underlying this proposal that it does not actually address:
+     1. **Its not the LLM posting the low quality text, its the human that thinks its good enough** - The LLM didn't prompt itself to write this slop, it was a human who didn't bother to prompt it not to do that when asking it to fill out the PR. That same careless human had, before LLMs could ever write anything about dancing dotes or the smell of ozone (actual prose slop phrases often repeated in long-form fictional text) written human slop in half-English and thought it was good enough and it made it into nixpkgs because instead of either rejecting the PR (no  desire to discourage help, I get it) or rewriting the nonsense slop the maintainer had incentive only to kick the can down the road and merge it. That's 2 humans responsible for the failing, the LLM is like nix itself, only doing what the human asks it to, we can't pretend human ignorance or perversive incentives will be fixed by this ban-hammering of AI slop writing for PR requests we find lacking. That AI slop is merely the symptom of a greater issue involving the PR and without doing a scientific analysis, am satisfied suggesting, upon deeper inspection is something reflected in the quality of the code attached to the request. We still have not addressed the underlying human issues here by ban-hammer dropping AI synthesized text that was produced so sloppily as to be evidently such. The "*most*" in the title leaves open the inclusion of *well-formed-through-sufficient-prompting* AI text, but that makes it clear that this is not about AI text so much as lazy humans submitting PR requests with the bare minimums that they know to be enforced or believe as much given their reading of the rules for those submissions, in which case we should just be up-front and thorough in expressing then enforcing quality standards without giving anyone's ego the escape hatch of blaming AI slop, they are likely contributing as much for the ease of their own use of nixpkgs instead of local patches propagated by other distribution channels and so raising the bar slightly by requiring them to invest a few calories of thought extra with the PR still will not incentivize many, if any, to chose to propagate their patches solely within their own or alternative channels more cumbersome than submitting the patch and iterating through the process that ensues they are already incentivized to do. There is enough recognition of nixpkgs as not being a repo taking just any PRs already that inherently discourages those who would be discouraged by this firm quality stance, we should stop being overly neurotic on that front since we do clearly have standards enough to consider this proposal at all)  
+     2. **Nixpkgs/nix/NixOS is surrounded by a badly laid out but necessary to grasp technical jargon unique to it** the community's branches need to settle finally and then work out a clear guide to aka a glossary or manual of style, then the slop churning too good to bother writing contributors can bundle this into their prompt with a few contrapositive prohibitory clauses (you can't say "Don't do X" to LLMs without getting it to now reliably spit out "X" or "Not X, Y" so you frame that rule as "do not-X, which is exemplified non-exhaustively by Y") which provides the token associations and prioritizes them that would steer the LLM towards generating text in ways more meaningful to PR reviewers *with the added benefit of resolving some of the lingering documentation flaws in the community that aren't due to lacking docs but lacking coherent definitions to key concepts*. The secondary, community offerings groping for a flakes definition make it clear this is sorely needed as it is because instead of some one liner like: `Nix flakes are per-project or per-directory, reproducible Nix configurations that define dependencies, build environments, and the tooling needed to reproduce them consistently across machines.` which is not recycling the same jargon redefined in the specific nix context that a newcomer will try to juggle while trying to grasp the concept when already aware of analogous concepts from various coding languages (like package.json, requirements.txt or Cargo.toml; not precise analogies maybe but concepts they have familiarity with enough that illuminating the differences makes more sense than making their head swim with the jargon's implied definition of declarative, consistent, system etc all of which have nuances compared even to their usage in adjacent technical communities). 
+     
+     
+**Who the hell am I? What do I know?** 
+
+*Who am I?* Charlie summed it up best: 
+
+> Nobody. I'm nobody. 
+> I'm a tramp, a bum, a hobo. 
+> I'm a boxcar and a jug of wine.... 
+> ...and a straight razor, if you get too close to me.
+- Charles Manson 
+
+Whoever I am, **it doesn't matter really**, that's not the topic, neither are arguments you are tired of hearing, the broader AI generated textual information subject or anything else out of scope of the actual proposal and if it should or should not be adopted, which I am deliberately suggesting to adopt it would be to ignore a bigger set of underlying problems that it would fail to address, which make the ancillary debates above merely more meaningless, unhelpful virtue signalling for attention, please spare us. Unless the proposal's scope has changed then the author or a maintainer should adjust the title (more lazy human issues? If so, adds more evidence to my argument in an ironic sort of way).
