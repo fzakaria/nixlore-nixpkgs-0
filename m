@@ -1,51 +1,103 @@
-From: "grahamnorris" <grahamnorris@users.noreply.github.com>
+From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gslib: init at 1.0.9
-Date: Wed, 04 Nov 2026 05:44:08 +0000
-Message-ID: <583000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gslib: init at 1.0.9
+Date: Wed, 04 Nov 2026 05:44:09 +0000
+Message-ID: <583000.patch.3c9a7a3f84f1@nixpkgs.nixlore.dev>
+In-Reply-To: <583000@nixpkgs.nixlore.dev>
+References: <583000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583000/commits/3c9a7a3f84f19f4343736e0e9559ad98c9cf9b99
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[gslib](https://github.com/Nek5000/gslib) is a C library for sparse communications (gather/scatter). It is a dependency of [MFEM](https://github.com/mfem/mfem) (the subject of a future PR) which is a dependency of [palace](https://github.com/awslabs/palace), a 3D finite-element solver for electromagnetics, that I am working to add to Nixpkgs.
+[gslib](https://github.com/Nek5000/gslib) is a C library for sparse
+communications (gather/scatter).
 
-The code in this PR was generated with assistance of Claude Opus 5.5. I reviewed all code and wrote this text myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583000
-base-commit: 31e42a378942f2fc1988b2114c0c727ed18761b1
+ pkgs/by-name/gs/gslib/package.nix | 74 +++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/gs/gslib/package.nix
+
+diff --git a/pkgs/by-name/gs/gslib/package.nix b/pkgs/by-name/gs/gslib/package.nix
+new file mode 100644
+index 000000000000..e430baf4a02c
+--- /dev/null
++++ b/pkgs/by-name/gs/gslib/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fixDarwinDylibNames,
++  mpi,
++  mpiSupport ? true,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gslib";
++  version = "1.0.9";
++
++  src = fetchFromGitHub {
++    owner = "Nek5000";
++    repo = "gslib";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cQYCuw1wszcbVv7WXMl8fKssab1ZytsYia6u13o5kts=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++
++  # gslib.h includes mpi.h when built with MPI
++  propagatedBuildInputs = lib.optional mpiSupport mpi;
++
++  makeFlags = [
++    "CC=${if mpiSupport then "${lib.getDev mpi}/bin/mpicc" else "${stdenv.cc.targetPrefix}cc"}"
++    "MPI=${if mpiSupport then "1" else "0"}"
++    "BLAS=0"
++    "CFLAGS=-O2"
++    "LDFLAGS=-lm"
++    "INSTALL_ROOT=${placeholder "out"}"
++  ]
++  ++ (
++    if stdenv.hostPlatform.isStatic then
++      [
++        "STATIC=1"
++        "SHARED=0"
++      ]
++    else
++      [
++        "STATIC=0"
++        "SHARED=1"
++      ]
++  );
++
++  enableParallelBuilding = true;
++
++  # The default target also installs; only build the library here.
++  buildFlags = [ "lib" ];
++
++  passthru = {
++    inherit mpiSupport;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Scalable parallel gather/scatter and point-location library";
++    longDescription = ''
++      gslib is a lightweight C library from Nek5000 providing scalable
++      gather/scatter communication kernels (gs), the crystal router, and
++      robust parallel point location and interpolation for high-order
++      spectral element meshes (findpts).
++    '';
++    homepage = "https://github.com/Nek5000/gslib";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ grahamnorris ];
++    platforms = lib.platforms.unix;
++  };
++})
