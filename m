@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] docker-compose: {5.4.0 -> 5.6.1,move to by-name,cleanup}
-Date: Tue, 03 Nov 2026 21:58:43 +0000
-Message-ID: <582230.merged.1793743123@nixpkgs.nixlore.dev>
-In-Reply-To: <582230@nixpkgs.nixlore.dev>
-References: <582230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 3.11.0 -> 3.12.1
+Date: Wed, 04 Nov 2026 06:38:43 +0000
+Message-ID: <582233.merged.1793774323@nixpkgs.nixlore.dev>
+In-Reply-To: <582233@nixpkgs.nixlore.dev>
+References: <582233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582233
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4709b0521ce4ac414d7ae0fd256e3b1968f322f0.
+Merged into master as c71344decbf3caf14de7caa4d15c81ae03a76c87.
