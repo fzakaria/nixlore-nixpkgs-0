@@ -1,15 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellystat: update to nodejs_24 #581880
-Date: Wed, 04 Nov 2026 09:17:55 +0000
-Message-ID: <582102.merged.1793783875@nixpkgs.nixlore.dev>
-In-Reply-To: <582102@nixpkgs.nixlore.dev>
-References: <582102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2026.10 -> 2026.10.1
+Date: Wed, 04 Nov 2026 14:47:22 +0000
+Message-ID: <582071.r5770303106@nixpkgs.nixlore.dev>
+In-Reply-To: <582071@nixpkgs.nixlore.dev>
+References: <582071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582102
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582071#pullrequestreview-5770303106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d70bf2b696340a8a5c860da274b1dd2a5c2d64b6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
