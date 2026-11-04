@@ -1,15 +1,15 @@
-From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.1.6 -> 0.1.7
-Date: Wed, 04 Nov 2026 16:38:08 +0000
-Message-ID: <583211.c6636238056@nixpkgs.nixlore.dev>
-In-Reply-To: <583211@nixpkgs.nixlore.dev>
-References: <583211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.15 -> 0.4.9.16
+Date: Wed, 04 Nov 2026 16:42:49 +0000
+Message-ID: <583220.merged.1793810569@nixpkgs.nixlore.dev>
+In-Reply-To: <583220@nixpkgs.nixlore.dev>
+References: <583220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211#issuecomment-6636238056
-X-GitHub-Login: DontBlameMe99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583220
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Noted on the reviewer bot, I will skip the manual ping next time.
+Merged into release-26.05 as 994bb33e72c62410ab235db751fc15fde6c7908a.
