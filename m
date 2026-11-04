@@ -1,226 +1,148 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] magnum: better plugin defaults + allow to skip tests
-Date: Wed, 04 Nov 2026 13:27:09 +0000
-Message-ID: <583190.patch.f7fc918b7602@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] magnum: upgrade and remove vk test patch
+Date: Wed, 04 Nov 2026 13:27:10 +0000
+Message-ID: <583190.patch.9352930f1d8c@nixpkgs.nixlore.dev>
 In-Reply-To: <583190@nixpkgs.nixlore.dev>
 References: <583190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/f7fc918b7602c4f608042598b388e18f74da041c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/9352930f1d8c3db8631925dfa4671114cb1bdadb
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/magnum-extras/package.nix     |  2 +-
- .../by-name/ma/magnum-integration/package.nix |  6 +-
- pkgs/by-name/ma/magnum-plugins/package.nix    | 70 +++++++++----------
- pkgs/by-name/ma/magnum/package.nix            |  2 +-
- 4 files changed, 40 insertions(+), 40 deletions(-)
+ pkgs/by-name/co/corrade/package.nix           |  6 ++--
+ .../ma/magnum/magnum-fix-vk-test.patch        | 28 -------------------
+ pkgs/by-name/ma/magnum/package.nix            | 18 +++++-------
+ 3 files changed, 9 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/magnum/magnum-fix-vk-test.patch
 
-diff --git a/pkgs/by-name/ma/magnum-extras/package.nix b/pkgs/by-name/ma/magnum-extras/package.nix
-index 6c9dac226754..5d6594b3ae69 100644
---- a/pkgs/by-name/ma/magnum-extras/package.nix
-+++ b/pkgs/by-name/ma/magnum-extras/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
-+    (lib.cmakeBool "MAGNUM_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeBool "MAGNUM_WITH_PLAYER" withPlayer)
-     # cmake_dependent_option(MAGNUM_WITH_UI "Build Ui library" OFF "NOT MAGNUM_WITH_PLAYER" ON)
-     # cmake_dependent_option(MAGNUM_WITH_UI_GALLERY "Build magnum-ui-gallery executable" OFF "MAGNUM_WITH_UI" OFF)
-diff --git a/pkgs/by-name/ma/magnum-integration/package.nix b/pkgs/by-name/ma/magnum-integration/package.nix
-index db54c233f36f..e441b51f09c8 100644
---- a/pkgs/by-name/ma/magnum-integration/package.nix
-+++ b/pkgs/by-name/ma/magnum-integration/package.nix
-@@ -35,7 +35,7 @@ let
- 
- in
- 
--stdenv.mkDerivation (_finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "magnum-integration";
-   version = "2020.06-unstable-2026-10-07";
- 
-@@ -65,13 +65,15 @@ stdenv.mkDerivation (_finalAttrs: {
-   ++ lib.optional withYogaIntegration yoga;
- 
-   cmakeFlags = [
--    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
-+    (lib.cmakeBool "MAGNUM_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+    # keep-sorted start case=no numeric=no block=yes
-     (lib.cmakeBool "MAGNUM_WITH_BULLETINTEGRATION" withBulletIntegration)
-     (lib.cmakeBool "MAGNUM_WITH_DARTINTEGRATION" withDartIntegration)
-     (lib.cmakeBool "MAGNUM_WITH_EIGENINTEGRATION" withEigenIntegration)
-     (lib.cmakeBool "MAGNUM_WITH_GLMINTEGRATION" withGlmIntegration)
-     (lib.cmakeBool "MAGNUM_WITH_IMGUIINTEGRATION" withImguiIntegration)
-     (lib.cmakeBool "MAGNUM_WITH_YOGAINTEGRATION" withYogaIntegration)
-+    # keep-sorted end
-   ]
-   ++ lib.optional withDartIntegration "-DCMAKE_CXX_VERSION=17";
- 
-diff --git a/pkgs/by-name/ma/magnum-plugins/package.nix b/pkgs/by-name/ma/magnum-plugins/package.nix
-index 89d71992655f..4e663c00462b 100644
---- a/pkgs/by-name/ma/magnum-plugins/package.nix
-+++ b/pkgs/by-name/ma/magnum-plugins/package.nix
+diff --git a/pkgs/by-name/co/corrade/package.nix b/pkgs/by-name/co/corrade/package.nix
+index 7936f5f0500c..7d823dbe90e2 100644
+--- a/pkgs/by-name/co/corrade/package.nix
++++ b/pkgs/by-name/co/corrade/package.nix
 @@ -3,6 +3,7 @@
    lib,
    fetchFromGitHub,
    cmake,
 +  ctestCheckHook,
- 
-   # keep-sorted start case=no numeric=no block=yes
-   assimp,
-@@ -29,54 +30,51 @@
- 
-   # keep-sorted start case=no numeric=no block=yes
-   withAssimpImporter ? true,
--  withAstcImporter ? false,
--  withAvifImporter ? false,
-+  withAstcImporter ? true,
-+  withAvifImporter ? true,
-   withBasisImageConverter ? false,
-   withBasisImporter ? false,
--  withBcdeImageConverter ? false,
-+  withBcdeImageConverter ? true,
-   withDdsImporter ? true,
--  withDrFlacAudioImporter ? false,
--  withDrMp3AudioImporter ? false,
-+  withDrFlacAudioImporter ? true,
-+  withDrMp3AudioImporter ? true,
-   withDrWavAudioImporter ? true,
--  withEtcDecImageConverter ? false,
-+  withEtcDecImageConverter ? true,
-   withFaad2AudioImporter ? false,
--  withFreetypeFont ? false,
-+  withFreetypeFont ? true,
-   withGlslangShaderConverter ? false,
-   withGltfImporter ? true,
-   withGltfSceneConverter ? true,
-   withHarfBuzzFont ? false,
--  withIcoImporter ? false,
-+  withIcoImporter ? true,
-   withJpegImageConverter ? true,
-   withJpegImporter ? true,
--  withKtxImageConverter ? false,
--  withKtxImporter ? false,
-+  withKtxImageConverter ? true,
-+  withKtxImporter ? true,
-   withLunaSvgImporter ? false,
--  withMeshOptimizerSceneConverter ? false,
--  withMiniExrImageConverter ? false,
--  withOpenExrImageConverter ? true,
--  withOpenExrImporter ? true,
-+  withMeshOptimizerSceneConverter ? true,
-+  withMiniExrImageConverter ? true,
-+  withOpenExrImageConverter ? false,
-+  withOpenExrImporter ? false,
-   withPlutoSvgImporter ? false,
-   withPngImageConverter ? true,
-   withPngImporter ? true,
--  withPrimitiveImporter ? false,
--  withResvgImporter ? false,
--  withSpirvToolsShaderConverter ? true,
-+  withPrimitiveImporter ? true,
-+  withResvgImporter ? true,
-+  withSpirvToolsShaderConverter ? false,
-   withSpngImporter ? false,
--  withStanfordImporter ? false,
--  withStanfordSceneConverter ? false,
--  withStbdxImageConverter ? false,
-+  withStanfordImporter ? true,
-+  withStanfordSceneConverter ? true,
-+  withStbdxImageConverter ? true,
-   withStbImageConverter ? true,
-   withStbImageImporter ? true,
--  withStbResizeImageConverter ? false,
-+  withStbResizeImageConverter ? true,
-   withStbTrueTypeFont ? true,
-   withStbVorbisAudioImporter ? true,
--  withUfbxImporter ? false,
-+  withUfbxImporter ? true,
-   withWebpImageConverter ? true,
-   withWebpImporter ? true,
-   # keep-sorted end
--
--  # Not supported yet
--  withDevilImageImporter ? false, # XXX devil dependency missing https://openil.sourceforge.net/
  }:
  
- let
-@@ -92,10 +90,10 @@ let
- in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
- assert lib.assertMsg (
--  !(withHarfBuzzFont && withFreetypeFont)
-+  !(withHarfBuzzFont && !withFreetypeFont)
- ) "magnum-plugins: withHarfBuzzFont needs withFreetypeFont to be enabled";
- 
--stdenv.mkDerivation (_finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "magnum-plugins";
-   version = "2020.06-unstable-2026-11-07";
- 
-@@ -114,6 +112,9 @@ stdenv.mkDerivation (_finalAttrs: {
-     cmake
-     corrade
-   ];
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+  ];
-   propagatedBuildInputs = [
-     corrade
-     magnum
-@@ -143,8 +144,8 @@ stdenv.mkDerivation (_finalAttrs: {
-   ++ lib.optional withLunaSvgImporter lunasvg;
+   nativeBuildInputs = [ cmake ];
++  nativeCheckInputs = [ ctestCheckHook ];
  
    cmakeFlags = [
-+    (lib.cmakeBool "MAGNUM_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     # keep-sorted start case=no numeric=no block=yes
--    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
-     (lib.cmakeBool "MAGNUM_WITH_ASSIMPIMPORTER" withAssimpImporter)
-     (lib.cmakeBool "MAGNUM_WITH_ASSTCIMPORTER" withAstcImporter)
-     (lib.cmakeBool "MAGNUM_WITH_AVIFIMPORTER" withAvifImporter)
-@@ -152,7 +153,6 @@ stdenv.mkDerivation (_finalAttrs: {
-     (lib.cmakeBool "MAGNUM_WITH_BASISIMPORTER" withBasisImporter)
-     (lib.cmakeBool "MAGNUM_WITH_BCDECIMAGECONVERTER" withBcdeImageConverter)
-     (lib.cmakeBool "MAGNUM_WITH_DDSIMPORTER" withDdsImporter)
--    (lib.cmakeBool "MAGNUM_WITH_DEVILIMAGEIMPORTER" withDevilImageImporter)
-     (lib.cmakeBool "MAGNUM_WITH_DRFLACAUDIOIMPORTER" withDrFlacAudioImporter)
-     (lib.cmakeBool "MAGNUM_WITH_DRMP3AUDIOIMPORTER" withDrMp3AudioImporter)
-     (lib.cmakeBool "MAGNUM_WITH_DRWAVAUDIOIMPORTER" withDrWavAudioImporter)
-@@ -195,13 +195,11 @@ stdenv.mkDerivation (_finalAttrs: {
-     "-DKTX2_ZSTANDARD=ON"
-   ];
- 
--  # FIXME:
--  # Failing tests are :
--  # - Faad2AudioImporter -> decoding error
--  postPatch = ''
--    substituteInPlace src/MagnumPlugins/Faad2AudioImporter/CMakeLists.txt \
--      --replace "add_subdirectory(Test" "#add_subdirectory(Test"
--  '';
-+  disabledTests = [
-+    "Faad2AudioImporterTest" # -> decoding error
-+    # Images *image and *pngImage have mean delta above threshold, actual 0.069987 but at most 0.069 expected. Max delta 2.75 is within threshold 2.75.
-+    "PlutoSvgImporterTest"
-+  ];
+     (lib.cmakeBool "CORRADE_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+@@ -52,10 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     skip_test src/Corrade/Utility/Test/PathTest.cpp PathTest::homeDirectory
+     skip_test src/Corrade/PluginManager/Test/ManagerTest.cpp ManagerTest::pluginDirectoryNotReadable
+   '';
+-  # or instead of the postPatch above, maybe it makes sense to do
+-  # preCheck = ''
+-  # export HOME=/root
+-  # '';
  
    meta = {
-     description = "Plugins for the Magnum C++11 graphics engine";
+     description = "C++11 multiplatform utility library";
+diff --git a/pkgs/by-name/ma/magnum/magnum-fix-vk-test.patch b/pkgs/by-name/ma/magnum/magnum-fix-vk-test.patch
+deleted file mode 100644
+index 28c7c44fabb0..000000000000
+--- a/pkgs/by-name/ma/magnum/magnum-fix-vk-test.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/src/Magnum/Vk/Test/CMakeLists.txt b/src/Magnum/Vk/Test/CMakeLists.txt
+-index a9606770d..af407cef9 100644
+---- a/src/Magnum/Vk/Test/CMakeLists.txt
+-+++ b/src/Magnum/Vk/Test/CMakeLists.txt
+-@@ -29,17 +29,17 @@
+- # property that would have to be set on each target separately.
+- set(CMAKE_FOLDER "Magnum/Vk/Test")
+- 
+-+if(CORRADE_TARGET_ANDROID)
+-+    set(VK_TEST_DIR ".")
+-+else()
+-+    set(VK_TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+-+endif()
+-+
+- # Inputs to configure.h needed only by Vulkan tests
+- if(MAGNUM_BUILD_VK_TESTS)
+-     # Otherwise CMake complains that Corrade::PluginManager is not found, wtf
+-     find_package(Corrade REQUIRED PluginManager)
+- 
+--    if(CORRADE_TARGET_ANDROID)
+--        set(VK_TEST_DIR ".")
+--    else()
+--        set(VK_TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+--    endif()
+--
+-     if(NOT MAGNUM_BUILD_PLUGINS_STATIC)
+-         if(MAGNUM_WITH_ANYIMAGEIMPORTER)
+-             set(ANYIMAGEIMPORTER_PLUGIN_FILENAME $<TARGET_FILE:AnyImageImporter>)
 diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
-index f0e7f88829a3..4e8b8b180922 100644
+index 4e8b8b180922..11d197023fb7 100644
 --- a/pkgs/by-name/ma/magnum/package.nix
 +++ b/pkgs/by-name/ma/magnum/package.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional withSdl2Application SDL2;
+@@ -43,7 +43,7 @@
  
-   cmakeFlags = [
--    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
-+    (lib.cmakeBool "MAGNUM_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     # (lib.cmakeBool "MAGNUM_BUILD_VK_TESTS" true)
-     # keep-sorted start case=no numeric=no block=yes
-     (lib.cmakeBool "MAGNUM_TARGET_GL" withTargetGL)
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "magnum";
+-  version = "2020.06-unstable-2026-10-19";
++  version = "2020.06-unstable-2026-11-07";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -51,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "mosra";
+     repo = "magnum";
+-    rev = "369e9620ab22224ae66a376290b9b36e872209ce";
+-    hash = "sha256-ld8liF60ImYVNr4qEbcacu/8wtaC7jZEzpamKW380TU=";
++    rev = "d2ef8a037791734eb06e63b1e2685e7cf1db3485";
++    hash = "sha256-MNZJ5+VeE4TkHMSMprbPnA2ekwBYzT7R9PwrvUgxfdU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -93,8 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+   preCheck = ''
+     # Needed for unit tests trying to use Alsa, which is not available in the sandbox
+     export ALSOFT_DRIVERS=null
+-    ls /build/source/src/Magnum/Vk/Test/ShaderTestFiles/vert-frag.spv
+-    ls /build/source/src/Magnum/Vk/Test/ShaderTestFiles
+   '';
+ 
+   postPatch = ''
+@@ -106,11 +104,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # XPASS [12] createInfoConstructNoInit() at /build/source/src/Magnum/Vk/Test/SamplerTest.cpp:200
+     #       info->sType and VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO were expected to fail the comparison.
+-    skip_test src/Magnum/Vk/Test/SamplerTest.cpp SamplerTest::createInfoConstructNoInit
++    # skip_test src/Magnum/Vk/Test/SamplerTest.cpp SamplerTest::createInfoConstructNoInit
+   '';
+ 
+-  patches = [ ./magnum-fix-vk-test.patch ];
+-
+   passthru = {
+     args = {
+       inherit
+@@ -164,12 +160,12 @@ stdenv.mkDerivation (finalAttrs: {
+         };
+       in
+       # Wrap it in a lightweight stdenv.mkDerivation to guarantee propagatedBuildInputs are honored downstream
+-      stdenv.mkDerivation rec {
+-        name = "${joined.name}-wrapped";
++      stdenv.mkDerivation {
++        name = "${joined.name}";
+         src = null;
+         dontUnpack = true;
+         dontBuild = true;
+-        propagatedBuildInputs = builtins.trace "${name} has propagatedBuildInputs: ${toString allPropagated}" allPropagated;
++        propagatedBuildInputs = allPropagated;
+         installPhase = ''
+           mkdir -p $out
+           # Link everything from the joined store path into this derivation output
