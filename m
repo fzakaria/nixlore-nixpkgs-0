@@ -1,49 +1,61 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python313Packages.notobuilder:_0-unstable-2026-09-2?= =?utf-8?q?4_->_0-unstable-20=E2=80=A6?=
-Date: Wed, 04 Nov 2026 10:40:28 +0000
-Message-ID: <583135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.notobuilder: 0-unstable-2026-09-24 -> 0-unstable-2026-10-12
+Date: Wed, 04 Nov 2026 10:40:29 +0000
+Message-ID: <583135.patch.7e45432d603d@nixpkgs.nixlore.dev>
+In-Reply-To: <583135@nixpkgs.nixlore.dev>
+References: <583135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583135/commits/7e45432d603d764f390c9e08056efa4dbc1f26b9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…26-10-12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583135
-base-commit: 009ded828c9c04e0b999850022ef8a2f9dff4ba1
+ .../python-modules/notobuilder/default.nix           | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
+index 8c0eb436c1d0..bd85cc15e1eb 100644
+--- a/pkgs/development/python-modules/notobuilder/default.nix
++++ b/pkgs/development/python-modules/notobuilder/default.nix
+@@ -16,19 +16,20 @@
+   chevron,
+   sh,
+   font-v,
++  pyyaml,
+   ninja,
+ }:
+ 
+ buildPythonPackage {
+   pname = "notobuilder";
+-  version = "0-unstable-2026-09-24";
++  version = "0-unstable-2026-10-12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "notofonts";
+     repo = "notobuilder";
+-    rev = "efda64ea4bdb249cfa69cad28d9cf2febfc7b0c8";
+-    hash = "sha256-xAddENwuFPc3Yk0xqWZKbnUAdj3Ka7hoOl+YmYSh3XI=";
++    rev = "a5b5b0435705b4bdc30e291e827a7c11cc15bd1a";
++    hash = "sha256-jP2gxWzKCZAF4tnvb45dqsh1WpGVGfi5xOTH6zwzftY=";
+   };
+ 
+   postPatch = ''
+@@ -55,9 +56,14 @@ buildPythonPackage {
+     chevron
+     sh
+     font-v
++    pyyaml
+   ]
+   ++ gftools.optional-dependencies.qa;
+ 
++  pythonRelaxDeps = [
++    "chevron"
++  ];
++
+   pythonImportsCheck = [
+     "notobuilder"
+     "notoqa"
