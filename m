@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buku 5.0 through 5.1.1 Stored XSS via bukuserver Bookmark List URL
-Date: Wed, 04 Nov 2026 19:54:30 +0000
-Message-ID: <583076.c6640601913@nixpkgs.nixlore.dev>
-In-Reply-To: <583076@nixpkgs.nixlore.dev>
-References: <583076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Dux Suite: 2.0.0 -> 2.1.0
+Date: Wed, 04 Nov 2026 19:56:41 +0000
+Message-ID: <583093.c6640648780@nixpkgs.nixlore.dev>
+In-Reply-To: <583093@nixpkgs.nixlore.dev>
+References: <583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583076#issuecomment-6640601913
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093#issuecomment-6640648780
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No package released yet AFAICS.
+> dux-gop
+
+dux-gop should be marked as Linux-only. now dsearch I'm not sure about darwin support, I personally don't have a darwin device to be able to test and don't think most people use it in darwin anyway... maybe it could be dropped support here for now, too.
