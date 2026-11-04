@@ -1,15 +1,15 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpupad: 3.4.1 -> 4.7.0
-Date: Wed, 04 Nov 2026 14:45:53 +0000
-Message-ID: <555353.c6633642863@nixpkgs.nixlore.dev>
-In-Reply-To: <555353@nixpkgs.nixlore.dev>
-References: <555353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule.goModules: enable strictDeps, __structuredAttrs
+Date: Wed, 04 Nov 2026 14:57:41 +0000
+Message-ID: <555294.c6633917362@nixpkgs.nixlore.dev>
+In-Reply-To: <555294@nixpkgs.nixlore.dev>
+References: <555294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555353#issuecomment-6633642863
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555294#issuecomment-6633917362
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest is now 4.6.0
+We should probably wait to merge this until after branch off.
