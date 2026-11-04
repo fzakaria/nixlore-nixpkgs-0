@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "backspace-phill" <backspace-phill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] althttpd: 0-unstable-2026-10-22 -> 0-unstable-2026-10-29
-Date: Wed, 04 Nov 2026 16:58:08 +0000
-Message-ID: <583234.patch.0892e7c12cec@nixpkgs.nixlore.dev>
-In-Reply-To: <583234@nixpkgs.nixlore.dev>
-References: <583234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spork: init at 1.3.0
+Date: Wed, 04 Nov 2026 17:02:05 +0000
+Message-ID: <583235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583234/commits/0892e7c12cec43ee72ccfb985b0b4c5e6e3c66a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583235
+X-GitHub-Login: backspace-phill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/althttpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/al/althttpd/package.nix b/pkgs/by-name/al/althttpd/package.nix
-index 63fb30222089..557efb94e146 100644
---- a/pkgs/by-name/al/althttpd/package.nix
-+++ b/pkgs/by-name/al/althttpd/package.nix
-@@ -8,12 +8,12 @@
- 
- stdenv.mkDerivation {
-   pname = "althttpd";
--  version = "0-unstable-2026-10-22";
-+  version = "0-unstable-2026-10-29";
- 
-   src = fetchfossil {
-     url = "https://sqlite.org/althttpd/";
--    rev = "0912eae49b4f7fcf";
--    hash = "sha256-KnSHSFvD1qI4UF1jYPyX5/2QsqnQs4RP+W2T9PviImM=";
-+    rev = "eb0de533f4f7f663";
-+    hash = "sha256-J2ul+cJ6cfI3tAOHZOPmB7fKdwYoKnjXoadBvZmqZ9s=";
-   };
- 
-   buildInputs = [ openssl ];
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583235
+base-commit: 9c2dd0edb715a64266b5e759121cfbb1dcb26432
