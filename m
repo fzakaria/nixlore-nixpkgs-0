@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-spanner: disable failing async tests
-Date: Wed, 04 Nov 2026 20:40:00 +0000
-Message-ID: <583293.closed.1793824800@nixpkgs.nixlore.dev>
-In-Reply-To: <583293@nixpkgs.nixlore.dev>
-References: <583293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: enable structuredAttrs
+Date: Wed, 04 Nov 2026 21:10:27 +0000
+Message-ID: <583283.r5775853147@nixpkgs.nixlore.dev>
+In-Reply-To: <583283@nixpkgs.nixlore.dev>
+References: <583283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583293
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583283#pullrequestreview-5775853147
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
