@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.71.1 -> 0.72.0
-Date: Wed, 04 Nov 2026 18:30:04 +0000
-Message-ID: <583274.patch.2a0d7b810de1@nixpkgs.nixlore.dev>
-In-Reply-To: <583274@nixpkgs.nixlore.dev>
-References: <583274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jprofiler: 14.0.5 -> 16.3.1, add versioned packages
+Date: Wed, 04 Nov 2026 18:30:27 +0000
+Message-ID: <583275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583274/commits/2a0d7b810de185164e2c0433d6f842f511bd06c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583275
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updated the default JProfiler package to 16.3.1 while keeping older major releases available as `jprofiler14` (14.0.6) and `jprofiler15` (15.0.4).
+`jprofiler` now aliases `jprofiler16`.
 
-diff --git a/pkgs/by-name/fr/frp/package.nix b/pkgs/by-name/fr/frp/package.nix
-index c1a9aa581ad1..9eb81e1932f4 100644
---- a/pkgs/by-name/fr/frp/package.nix
-+++ b/pkgs/by-name/fr/frp/package.nix
-@@ -10,15 +10,15 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "frp";
--  version = "0.71.1";
-+  version = "0.72.0";
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = "frp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s+D8CL0wGfnl9xPHFQ0poIHaV55hpKHKOt/be27YJvA=";
-+    hash = "sha256-5uN65zB8Gj4IL/o+DGrXfWgy0W90pr8i73iQqEsUcs0=";
-   };
- 
--  vendorHash = "sha256-2JLUcSfvZjwTWPbvdJbhgi6eE9m4ep+75vLpF7ILrRQ=";
-+  vendorHash = "sha256-+ron+/WjoiTZrsrfZ0GkRFtYphvFGI0hIfkxMhKursk=";
- 
-   doCheck = false;
- 
+[JProfiler changelog](https://www.ej-technologies.com/jprofiler/changelog)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583275
+base-commit: 93ef4f583bcde39df85616f8b53f56f74f7e0437
