@@ -1,40 +1,84 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nnn through 5.3 Insecure Temporary File Symlink Overwrite via pdfread and nuke Plugins
-Date: Wed, 04 Nov 2026 08:19:39 +0000
-Message-ID: <583088@nixpkgs.nixlore.dev>
+Subject: buildkit: security issues < 0.34.2
+Date: Wed, 04 Nov 2026 08:20:04 +0000
+Message-ID: <583089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583089
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3340)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3341)
 
-## [CVE-2026-121549](https://tracker.security.nixos.org/suggestions/by-id/65946) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121549))
+## [CVE-2026-121520](https://tracker.security.nixos.org/suggestions/by-id/65742) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121520))
 
-**4.1 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
+**4.5 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:N/VI:N/VA:N/SC:N/SI:H/SA:H
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Availability (SA): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Availability (MSA): High (H)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Malicious client could set xattr value outside of BuildKit state directory**
+In BuildKit versions prior to v0.34.1, a malicious client with access to the BuildKit control APIs can submit a build request that sets an extended attribute on a file outside the BuildKit state directory. Extended attributes in the trusted. or security. namespaces may also be set, potentially giving a program on the host elevated privileges. This issue affects build services that accept build requests from untrusted users. The issue is fixed in v0.34.1.
+
+### References
+
+- https://github.com/moby/buildkit/security/advisories/GHSA-w26x-xg27-7qjc (`vendor-advisory`)
+
+## [CVE-2026-121522](https://tracker.security.nixos.org/suggestions/by-id/65652) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121522))
+
+**6.7 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): Active (A)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Active (A)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,27 +93,22 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**nnn through 5.3 Insecure Temporary File Symlink Overwrite via pdfread and nuke Plugins**
-nnn through 5.3 contains an insecure temporary file vulnerability in the pdfread and nuke plugins that allows local attackers to overwrite files by exploiting predictable paths in /tmp. Attackers can pre-create a symlink at the name-derived or PID-derived path so the victim's plugin truncates and overwrites any file the victim can write.
+**Possible panic from Git source resolver**
+In BuildKit versions v0.26.0 through v0.34.1, a specific build definition that resolves metadata for the same Git source reference twice can cause the BuildKit daemon to panic and crash, interrupting builds handled by that daemon. The issue is fixed in v0.34.2.
 
 ### References
 
-- [GitHub Issue #2188](https://github.com/jarun/nnn/issues/2188) (`issue-tracking`)
-- https://github.com/jarun/nnn (`product`)
-- [Fix commit](https://github.com/jarun/nnn/commit/04715921aece0257fef7a8558c0783493d98efff) (`patch`)
-- https://github.com/jarun/nnn/blob/v5.3/plugins/pdfread#L9-L10 (`technical-description`)
-- https://github.com/jarun/nnn/blob/v5.3/plugins/nuke#L280 (`technical-description`)
-- [VulnCheck Advisory: nnn through 5.3 Insecure Temporary File Symlink Overwrite via pdfread and nuke Plugins](https://www.vulncheck.com/advisories/nnn-through-5.3-insecure-temporary-file-symlink-overwrite-via-pdfread-and-nuke-plugins) (`third-party-advisory`)
+- https://github.com/moby/buildkit/security/advisories/GHSA-2fqp-xg6f-v7gj (`vendor-advisory`)
 
 ## Affected packages
 
-- `nnn` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nnn+in%3Atitle+-%3E+in%3Atitle))
-  - 5.3@master
-  - 5.2@release-26.05
+- `buildkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+buildkit+in%3Atitle+-%3E+in%3Atitle))
+  - 0.34.0@master
+  - 0.30.0@release-26.05
 
 ## Affected package maintainers
 
-@sikmir
+@vdemeester, @developer-guy
 
 # Next steps
 
@@ -77,4 +116,4 @@ nnn through 5.3 contains an insecure temporary file vulnerability in the pdfread
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583088
+GitHub: https://github.com/NixOS/nixpkgs/issues/583089
