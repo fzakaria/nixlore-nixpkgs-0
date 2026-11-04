@@ -1,55 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dtvillafana" <dtvillafana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.paho-mqtt: use finalAttrs
-Date: Wed, 04 Nov 2026 21:38:28 +0000
-Message-ID: <583330.patch.e947b3336f30@nixpkgs.nixlore.dev>
-In-Reply-To: <583330@nixpkgs.nixlore.dev>
-References: <583330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hokum: init at 0.1.3
+Date: Wed, 04 Nov 2026 21:39:33 +0000
+Message-ID: <583331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583330/commits/e947b3336f3049a7e8ad61825e3890954b5acff3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583331
+X-GitHub-Login: dtvillafana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paho-mqtt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Package the stable Wayland notification daemon from source, with desktop, D-Bus and systemd user-session integration. Track stable releases with nix-update-script.
 
-diff --git a/pkgs/development/python-modules/paho-mqtt/default.nix b/pkgs/development/python-modules/paho-mqtt/default.nix
-index 5565f276298c..3fc7763e6a32 100644
---- a/pkgs/development/python-modules/paho-mqtt/default.nix
-+++ b/pkgs/development/python-modules/paho-mqtt/default.nix
-@@ -16,7 +16,7 @@ let
-     hash = "sha256-SQoNdkWMjnasPjpXQF2yV97MUra8gb27pc3rNoA8Rjw=";
-   };
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "paho-mqtt";
-   version = "2.2.0";
-   pyproject = true;
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "paho.mqtt.python";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-gYCV8n+pNh62eDitfh4/mj4wu24GEthRtWV5Pa6M9bY=";
-   };
- 
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/eclipse/paho.mqtt.python/blob/${src.rev}/ChangeLog.txt";
-+    changelog = "https://github.com/eclipse/paho.mqtt.python/blob/${finalAttrs.src.tag}/ChangeLog.txt";
-     description = "MQTT version 5.0/3.1.1 client class";
-     homepage = "https://eclipse.org/paho";
-     license = lib.licenses.epl20;
-@@ -64,4 +64,4 @@ buildPythonPackage rec {
-       dotlambda
-     ];
-   };
--}
-+})
+Patch activation files before compilation, use an absolute systemctl path, and derive the changelog URL from the source tag.
+
+Assisted-by: OpenCode (GPT-6.1 Sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583331
+base-commit: baa38fc4a50ad1caa776e694c2629aa8c531ff33
