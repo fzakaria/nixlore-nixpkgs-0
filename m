@@ -1,19 +1,15 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ersatztv-next: init at 0.2.4; ersatztv: 26.11.3 -> 26.11.6, fix default Next engine
-Date: Tue, 03 Nov 2026 14:18:27 +0000
-Message-ID: <581614.r5753729316@nixpkgs.nixlore.dev>
-In-Reply-To: <581614@nixpkgs.nixlore.dev>
-References: <581614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] brave: 1.98.62 -> 1.98.63
+Date: Wed, 04 Nov 2026 22:21:58 +0000
+Message-ID: <581620.c6643634439@nixpkgs.nixlore.dev>
+In-Reply-To: <581620@nixpkgs.nixlore.dev>
+References: <581620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581614#pullrequestreview-5753729316
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581620#issuecomment-6643634439
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: allout58 <allout58@users.noreply.github.com>
+related https://github.com/NixOS/nixpkgs/pull/582874
