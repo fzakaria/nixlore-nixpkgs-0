@@ -1,17 +1,27 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.aaron-bond.better-comments: 3.0.2 -> 3.2.0
-Date: Wed, 04 Nov 2026 18:01:51 +0000
-Message-ID: <583256.r5773240216@nixpkgs.nixlore.dev>
-In-Reply-To: <583256@nixpkgs.nixlore.dev>
-References: <583256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebase-tools: migrate off node_22
+Date: Wed, 04 Nov 2026 18:02:10 +0000
+Message-ID: <583259.c6638116561@nixpkgs.nixlore.dev>
+In-Reply-To: <583259@nixpkgs.nixlore.dev>
+References: <583259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583256#pullrequestreview-5773240216
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583259#issuecomment-6638116561
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583259`
+Commit: `92bee751528cd776c766d8cdbbe7487ee9d00bde`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- firebase-tools
