@@ -1,38 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immich: 3.3.5 -> 3.3.6
-Date: Wed, 04 Nov 2026 22:51:18 +0000
-Message-ID: <583282.r5777045593@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 22:53:20 +0000
+Message-ID: <583282.c6644223556@nixpkgs.nixlore.dev>
 In-Reply-To: <583282@nixpkgs.nixlore.dev>
 References: <583282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583282#pullrequestreview-5777045593
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583282#issuecomment-6644223556
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583282 --tests`
-Commit: `c5075aa5b6f6c5e02cf4ab76db542a0b65a39fb1`
-
----
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- immich.tests.immich (immich-machine-learning.tests.immich)
-- immich.tests.immich-vectorchord-reindex
-
-  ✅ 3 packages built:
-
-- immich-cli
-- immich-machine-learning
-- immich
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Telemetry is off by default if you use CMake directly: https://github.com/microsoft/onnxruntime/blob/8c1f2936809a17054d793aeba309c6b0e5236a85/cmake/CMakeLists.txt#L173
+If we used the Python script to build onnxruntime, it would be enabled by default: https://github.com/microsoft/onnxruntime/blob/8c1f2936809a17054d793aeba309c6b0e5236a85/tools/ci_build/build_args.py#L896
+Anyway, I opened https://github.com/NixOS/nixpkgs/pull/583276.
