@@ -1,40 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.13.0 -> 10.14.0
-Date: Wed, 04 Nov 2026 00:22:51 +0000
-Message-ID: <582863.c6619016119@nixpkgs.nixlore.dev>
-In-Reply-To: <582863@nixpkgs.nixlore.dev>
-References: <582863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [cgit] update settings w/ served paths when virtual-root is set
+Date: Wed, 04 Nov 2026 02:05:33 +0000
+Message-ID: <582851.c6620570320@nixpkgs.nixlore.dev>
+In-Reply-To: <582851@nixpkgs.nixlore.dev>
+References: <582851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582863#issuecomment-6619016119
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582851#issuecomment-6620570320
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · b25955b2093963e15b230ea43c9003a4754a0468 → dec70ccff506f8155ae4422dd16e788614c80afe
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base b25955b2093963e15b230ea43c9003a4754a0468 --head b49e6d18d739a2d75376e4444a8a4c21dc2cf13e --patch b49e6d18d739a2d75376e4444a8a4c21dc2cf13e...dec70ccff506f8155ae4422dd16e788614c80afe
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582851`
+Commit: `1944853bcac00807a7a27bc6f86454e148d749ec`
+
+---
 ### `x86_64-linux`
 
-✅ → ✅ · 1 package
-- `eslint`
+  ⏩ 2 packages blacklisted:
 
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `eslint`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `eslint`
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
