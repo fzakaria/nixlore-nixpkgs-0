@@ -1,53 +1,52 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.google-cloud-testutils: 1.7.1 -> 1.10.1; migrate to new repo
-Date: Wed, 04 Nov 2026 23:05:06 +0000
-Message-ID: <583368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.google-cloud-testutils: migrate to finalAttrs
+Date: Wed, 04 Nov 2026 23:05:07 +0000
+Message-ID: <583368.patch.24b1a9e9bce7@nixpkgs.nixlore.dev>
+In-Reply-To: <583368@nixpkgs.nixlore.dev>
+References: <583368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583368/commits/24b1a9e9bce782abf06ad24279937995f34a4362
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Applied `finalAttrs`
-2. Migrated to `googleapis/google-cloud-python` (#579923) with version bump to match lowest available
-3. Version bump
-
-AI: used `devin` with the `SWE 2-high` model. All results checked and built manually.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(Not ai-assisted)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583368
-base-commit: 0dfdd819160ed4442d4e71dca7236da90009dc79
+ .../python-modules/google-cloud-testutils/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+index 74f96b899bfd..378ad9aca1e6 100644
+--- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
++++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+@@ -9,7 +9,7 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-testutils";
+   version = "1.7.0";
+   pyproject = true;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-test-utils";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-g7XwDQp4c+duKfUWqhnI8T001fu6cM22oWLriyCZZag=";
+   };
+ 
+@@ -39,8 +39,8 @@ buildPythonPackage rec {
+     description = "System test utilities for google-cloud-python";
+     mainProgram = "lower-bound-checker";
+     homepage = "https://github.com/googleapis/python-test-utils";
+-    changelog = "https://github.com/googleapis/python-test-utils/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/python-test-utils/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.sarahec ];
+   };
+-}
++})
