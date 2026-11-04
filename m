@@ -1,27 +1,20 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Re4mstr" <Re4mstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pw-volume: drop
-Date: Wed, 04 Nov 2026 10:51:46 +0000
-Message-ID: <583137.c6628819500@nixpkgs.nixlore.dev>
-In-Reply-To: <583137@nixpkgs.nixlore.dev>
-References: <583137@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wails_2.17.0_=E2=86=92_3.1.0?=
+Date: Wed, 04 Nov 2026 10:52:45 +0000
+Message-ID: <583130.c6628836198@nixpkgs.nixlore.dev>
+In-Reply-To: <583130@nixpkgs.nixlore.dev>
+References: <583130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583137#issuecomment-6628819500
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583130#issuecomment-6628836198
+X-GitHub-Login: Re4mstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 2\. There is already a `wails3` package available in nixpkgs, so this may not require updating the existing `wails` package.
+>         You can find it under `pkgs/by-name/wa/wails3`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I might be mistaken here, but are not "non-numbered" packages supposed to be "stable" version of whatever the software is? wails3 package is 3.0.0-beta.3, and the latest stable is 3.1.0.
 
-Command: `nixpkgs-review pr 583137`
-Commit: `3f81874004daadd30f920a56baa16076ecce13f1`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- pw-volume
+To me, the wails3 and wails should both be 3.1.0, and then a wails2 package should exist (maybe; i'm new to nix)
