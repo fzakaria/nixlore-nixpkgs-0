@@ -1,79 +1,154 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/limine,refind,systemd-boot: fail to install from live USB when configuration uses Lix
-Date: Wed, 04 Nov 2026 11:11:52 +0000
-Message-ID: <583148@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: cortex-tools
+Date: Wed, 04 Nov 2026 11:13:43 +0000
+Message-ID: <583149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583148
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583149
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### Nixpkgs Revision
 
-- Unstable (26.11)
+31e42a378942f2fc1988b2114c0c727ed18761b1
 
-### Describe the bug
+### Introduction
 
-Installing or reinstalling the bootloader of an existing NixOS installation from a standard NixOS live USB fails when the installed system is configured to use Lix (`nix.package = pkgs.lix`).
+Building **cortex-tools** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
 
-The affected bootloader installation scripts use `nix-env --list-generations` to enumerate NixOS system generations. However, they invoke the `nix-env` executable specified by the installed system's nix.package, rather than using the Nix executable available in the recovery environment.
-
-When the installed system uses Lix but the live USB uses standard Nix, the invoked Lix executable expects its daemon socket to be available. Since the live environment does not have the expected Lix daemon running, generation enumeration fails and bootloader installation aborts.
-
-I used this [GitHub search](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+path%3Anixos%2Fmodules%2Fsystem+content%3Alist-generations&type=code) to find which bootloaders were affected, and tested each of them on a live USB. nixPath/NIX are set within the bootloaders' respective modules :
-
-- [Limine](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/limine/limine-install.py#L87-L105) ([nixPath definition](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/limine/limine.nix#L13))
-- [rEFInd](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/refind/refind-install.py#L50-L61) ([nixPath definition](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/refind/refind.nix#L21))
-- [systemd-boot](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L434-L455) ([NIX definition](https://github.com/NixOS/nixpkgs/blob/007efe64940495be62be4f79a97e6a03df88debb/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix#L50))
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
 
 ### Steps to reproduce
 
-1. Set `nix.package = pkgs.lix`;
-2. Set one of `boot.loader.limine.enable = true;`, `boot.loader.refind.enable = true;`, or `boot.loader.systemd-boot.enable = true;`
-3. Boot into one of the official NixOS installation ISO
-4. Mount your drives
-5. Try to install or update your mounted system using `nixos-install`
+### 1. Build the package
 
-### Expected behaviour
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
 
-Bootloader should install.
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A cortex-tools && nix-build '<nixpkgs>' -A cortex-tools --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#cortex-tools && nix build nixpkgs#cortex-tools --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
 
-### Screenshots
-https://github.com/user-attachments/assets/174fb2e3-b342-4bb0-a6e9-e7de70cb3d54
-https://github.com/user-attachments/assets/359f3dce-530f-4a80-9603-66c55041b79a
-https://github.com/user-attachments/assets/9ca6952b-30cc-4e98-b804-c99043fe81d4
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-❯ nix shell n#nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.1, NixOS, 26.11 (Zokor), 26.11pre1106360.0bb2eedc20e4`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.36pre20261020_f3f18483`
- - nixpkgs: `not found`
-
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A cortex-tools)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#cortex-tools)
+```
+### Diffoscope log
+```console
+--- /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1
++++ /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1.check
+│   --- /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1/share
+├── +++ /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1.check/share
+│ │   --- /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1/share/man
+│ ├── +++ /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1.check/share/man
+│ │ │   --- /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1/share/man/man1
+│ │ ├── +++ /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1.check/share/man/man1
+│ │ │ │   --- /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1/share/man/man1/cortextool.1.gz
+│ │ │ ├── +++ /nix/store/223sifgf5ccy4xlp8w3gdj639yh15ih4-cortex-tools-0.21.1.check/share/man/man1/cortextool.1.gz
+│ │ │ │ ├── cortextool.1
+│ │ │ │ │ @@ -414,18 +414,18 @@
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--read-timeout=30s\fR
+│ │ │ │ │  timeout for read requests
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--selector="up"\fR
+│ │ │ │ │  PromQL selector to filter metrics on. To return all metrics '{__name__!=""}' can be used.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--from="2026-11-04T09:57:41Z"\fR
+│ │ │ │ │ -\fB--from="2026-10-21T20:15:19Z"\fR
+│ │ │ │ │  Start of the time window to select metrics.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--to="2026-11-04T10:57:41Z"\fR
+│ │ │ │ │ -\fB--to="2026-10-21T21:15:19Z"\fR
+│ │ │ │ │  End of the time window to select metrics.
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--tsdb-path=""\fR
+│ │ │ │ │  Path to the folder where to store the TSDB blocks, if not set a new directory in $TEMP is created.
+│ │ │ │ │  .SS
+│ │ │ │ │  \fBremote-read dump --address=ADDRESS [<flags>]\fR
+│ │ │ │ │  .PP
+│ │ │ │ │ @@ -445,18 +445,18 @@
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--read-timeout=30s\fR
+│ │ │ │ │  timeout for read requests
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--selector="up"\fR
+│ │ │ │ │  PromQL selector to filter metrics on. To return all metrics '{__name__!=""}' can be used.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--from="2026-11-04T09:57:41Z"\fR
+│ │ │ │ │ -\fB--from="2026-10-21T20:15:19Z"\fR
+│ │ │ │ │  Start of the time window to select metrics.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--to="2026-11-04T10:57:41Z"\fR
+│ │ │ │ │ -\fB--to="2026-10-21T21:15:19Z"\fR
+│ │ │ │ │  End of the time window to select metrics.
+│ │ │ │ │  .SS
+│ │ │ │ │  \fBremote-read stats --address=ADDRESS [<flags>]\fR
+│ │ │ │ │  .PP
+│ │ │ │ │  Show statistic of remote read series.
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--address=ADDRESS\fR
+│ │ │ │ │ @@ -473,18 +473,18 @@
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--read-timeout=30s\fR
+│ │ │ │ │  timeout for read requests
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--selector="up"\fR
+│ │ │ │ │  PromQL selector to filter metrics on. To return all metrics '{__name__!=""}' can be used.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--from="2026-11-04T09:57:41Z"\fR
+│ │ │ │ │ -\fB--from="2026-10-21T20:15:19Z"\fR
+│ │ │ │ │  Start of the time window to select metrics.
+│ │ │ │ │  .TP
+│ │ │ │ │ +\fB--to="2026-11-04T10:57:41Z"\fR
+│ │ │ │ │ -\fB--to="2026-10-21T21:15:19Z"\fR
+│ │ │ │ │  End of the time window to select metrics.
+│ │ │ │ │  .SS
+│ │ │ │ │  \fBacl generate-header --id=ID --rule=RULE\fR
+│ │ │ │ │  .PP
+│ │ │ │ │  Generate the header that needs to be passed to the datasource for setting ACLs.
+│ │ │ │ │  .TP
+│ │ │ │ │  \fB--id=ID\fR
+│ │ │ │ ├── stat {}
+│ │ │ │ │ @@ -1,7 +1,7 @@
+│ │ │ │ │
+│ │ │ │ │ +  Size: 3774      	Blocks: 10         IO Block: 4096   regular file
+│ │ │ │ │ -  Size: 3772      	Blocks: 10         IO Block: 4096   regular file
+│ │ │ │ │  Device: 0,36	Access: (0444/-r--r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+│ │ │ │ │
+│ │ │ │ │  Modify: 1970-01-01 00:00:01.000000000 +0000
+```
 ### Notify maintainers
 
-Limine :
-@JohnRTitor
-@lzcunt
-@Prince213
-@programmerlexi
-@ryand56
-
-rEFInd :
-@JohnRTitor
-@RossComputerGuy
-
-systemd-boot :
-@JulienMalka
+@videl
 
 ---
 
@@ -81,8 +156,7 @@ systemd-boot :
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 - [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
@@ -94,4 +168,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583148
+GitHub: https://github.com/NixOS/nixpkgs/issues/583149
