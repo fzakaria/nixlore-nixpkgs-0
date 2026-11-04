@@ -1,78 +1,81 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lean-cli: init at 1.0.233
-Date: Wed, 04 Nov 2026 00:14:28 +0000
-Message-ID: <582912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.plotext_6: init at 6.1.0
+Date: Wed, 04 Nov 2026 00:14:29 +0000
+Message-ID: <582912.patch.e59e63aeb487@nixpkgs.nixlore.dev>
+In-Reply-To: <582912@nixpkgs.nixlore.dev>
+References: <582912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912/commits/e59e63aeb4878e653790a61ff9bb2c6f1d6cb32a
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [LEAN CLI](https://github.com/QuantConnect/lean-cli), the `lean`
-command that drives QuantConnect's LEAN engine through Docker, built from the
-upstream tag.
-
-Two packaging details:
-
-- The CLI downloads its catalogue of brokerages, data providers and plugins from
-  the QuantConnect CDN once a day and stores it next to the package, which is
-  read-only in the Nix store. The patch moves the refreshable copy into `~/.lean`
-  and keeps a pinned snapshot as the offline fallback.
-- The repository keeps `__version__ = "0.0.0-dev"` and its release workflow sets
-  the real one, so `postPatch` sets it here.
-
-The repository's test suite runs: 2777 passed, 81 skipped. Two are deselected:
-one assumes an empty `HOME`, the other is a test helper that returns a mock.
-
-Also adds the dependencies the CLI cannot do without:
-
-- `python3Packages.quantconnect-stubs` (18228), which `setup.py` lists and only
-  publishes to PyPI.
-- `python3Packages.plotext_6` (6.1.0): the CLI needs the 6.x figure API. The
-  default `plotext` stays at 5.3.2 because `textual-plotext` 1.0.1 imports 5.x
-  internals (`plotext._figure`, `plotext._dict`) and caps the version.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: AI assistance disclosure is in the PR body and in the commit trailer.
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Depends on #565159 (`python3Packages.plotext: 5.3.2 -> 6.1.0`, required by
-`lean-cli`) and #582903 (`python3Packages.quantconnect-stubs`).
-
-## Maintainer
-
-- [x] I am a maintainer of the packages I'm adding or updating.
-
-AI assistance: the derivation was drafted with `pi` (model `deepseek-v4.1-flash`)
-and verified by building and testing it locally before submission.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582912
-base-commit: 57ed03d20ba33416d6fbb81406dde0f6928e1fe6
+ pkgs/development/python-modules/plotext/6.nix | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plotext/6.nix
+
+diff --git a/pkgs/development/python-modules/plotext/6.nix b/pkgs/development/python-modules/plotext/6.nix
+new file mode 100644
+index 000000000000..76a94dd9acd5
+--- /dev/null
++++ b/pkgs/development/python-modules/plotext/6.nix
+@@ -0,0 +1,41 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++  stdenv,
++}:
++
++# 6.x reworks the API around figure objects and drops the module-level global
++# state that `textual-plotext` (and therefore `fumis`) still relies on, so it is
++# kept out of the default `plotext` attribute until that is resolved upstream.
++buildPythonPackage rec {
++  pname = "plotext";
++  version = "6.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "piccolomo";
++    repo = "plotext";
++    tag = version;
++    hash = "sha256-K8OSufoYsQmjeBDtpxtYuNGipWF1FM53EoGNolsgVmQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  # `build_cpp.py` compiles the drawing kernel with plain `g++`, and the result
++  # links against libstdc++.
++  buildInputs = [ stdenv.cc.cc.lib ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "plotext" ];
++
++  meta = {
++    description = "Plotting directly in the terminal";
++    mainProgram = "plotext";
++    homepage = "https://github.com/piccolomo/plotext";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c7cbc8a3dd18..9b3e07173c42 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13886,6 +13886,8 @@ self: super: with self; {
+ 
+   plotext = callPackage ../development/python-modules/plotext { };
+ 
++  plotext_6 = callPackage ../development/python-modules/plotext/6.nix { };
++
+   plotille = callPackage ../development/python-modules/plotille { };
+ 
+   plotly = callPackage ../development/python-modules/plotly { };
