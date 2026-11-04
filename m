@@ -1,49 +1,36 @@
-From: "jeremyrempel" <jeremyrempel@users.noreply.github.com>
+From: "Jeremy Rempel" <git@jrempel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Simagic ff
-Date: Wed, 04 Nov 2026 00:58:12 +0000
-Message-ID: <582938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add jeremyrempel
+Date: Wed, 04 Nov 2026 00:58:13 +0000
+Message-ID: <582938.patch.b5150b28854d@nixpkgs.nixlore.dev>
+In-Reply-To: <582938@nixpkgs.nixlore.dev>
+References: <582938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582938/commits/b5150b28854d83b4e0c44d6f1fe3a71f1500c161
 X-GitHub-Login: jeremyrempel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This packages the Linux module and udev rules required to support [Simagic Racing Base](https://simagic.com/pages/details-alpha). The module is provided by [simagic-ff](https://github.com/JacKeTUs/simagic-ff)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tested Alpha Evo Mini only using Automobilsta2 and Assetto Corsa Evo. Using Linux 7.3.1
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582938
-base-commit: 74d7462e4ec66f524c75a213387488d2da4116a2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d0433950cb7..0854d1038bd9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13402,6 +13402,12 @@
+     matrix = "@jeremiahs:matrix.org";
+     name = "Jeremiah Secrist";
+   };
++  jeremyrempel = {
++    email = "git@jrempel.com";
++    github = "jeremyrempel";
++    githubId = 1776510;
++    name = "Jeremy Rempel";
++  };
+   jeremyschlatter = {
+     email = "github@jeremyschlatter.com";
+     github = "jeremyschlatter";
