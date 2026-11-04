@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anomaly-hex: init at 3.3.0
-Date: Wed, 04 Nov 2026 12:46:31 +0000
-Message-ID: <583099.r5768498804@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 12:56:26 +0000
+Message-ID: <583099.c6631184527@nixpkgs.nixlore.dev>
 In-Reply-To: <583099@nixpkgs.nixlore.dev>
 References: <583099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583099#pullrequestreview-5768498804
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583099#issuecomment-6631184527
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
