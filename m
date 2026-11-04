@@ -1,48 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Re4mstr" <Re4mstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_6_0: 6.0.9 -> 6.0.10
-Date: Wed, 04 Nov 2026 10:11:13 +0000
-Message-ID: <583129.patch.cdceb554df2d@nixpkgs.nixlore.dev>
-In-Reply-To: <583129@nixpkgs.nixlore.dev>
-References: <583129@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wails_2.17.0_=E2=86=92_3.1.0?=
+Date: Wed, 04 Nov 2026 10:11:28 +0000
+Message-ID: <583130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583129/commits/cdceb554df2dff10c05b5c4f018e2ad513a1cfbd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583130
+X-GitHub-Login: Re4mstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/6.0/releases/6.0.10/
-https://djangoproject.com/weblog/2026/nov/03/security-releases
+### Nixpkgs version
 
-Fixes:
-CVE-2026-108147, CVE-2026-111211, CVE-2026-111362, CVE-2026-113593,
-CVE-2026-113733, CVE-2026-114582
+- Unstable (26.11)
 
-(cherry picked from commit c392b9b14db54c85e49d92a0cf47650c4f7c1e6e)
+### Package name
+
+wails
+
+### Upstream version
+
+3.1.0
+
+### Nixpkgs version
+
+2.17.0
+
+### Changelog
+
+https://github.com/wailsapp/wails/releases/tag/v3.1.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@thtrf
 ---
- pkgs/development/python-modules/django/6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
-index 5dde911d0d60..eb48e7ad7ec5 100644
---- a/pkgs/development/python-modules/django/6.nix
-+++ b/pkgs/development/python-modules/django/6.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django";
--  version = "6.0.9";
-+  version = "6.0.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-rDa+er1XjE6RuHPtGC4lHKjAhm+brL/S7WmU9yJYXjY=";
-+    hash = "sha256-U/nJDtQWu7jsS3QPBTGZmcY4DxCjLIPZUsDnqZqzxfk=";
-   };
- 
-   patches = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/583130
