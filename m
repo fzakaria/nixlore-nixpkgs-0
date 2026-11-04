@@ -1,27 +1,27 @@
 From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lean-cli: init at 1.0.233
-Date: Wed, 04 Nov 2026 15:50:18 +0000
-Message-ID: <582912.rc4469797803@nixpkgs.nixlore.dev>
-In-Reply-To: <582912.rc4468975110@nixpkgs.nixlore.dev>
-References: <582912@nixpkgs.nixlore.dev> <582912.rc4468975110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.66.0
+Date: Wed, 04 Nov 2026 15:50:22 +0000
+Message-ID: <582923.rc4469798555@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.rc4469004661@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.rc4469004661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912#discussion_r4469797803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4469798555
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lean-cli/package.nix b/pkgs/by-name/le/lean-cli/package.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/development/python-modules/hassette-client/default.nix b/pkgs/development/python-modules/hassette-client/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  };
-> +in
-> +python3Packages.buildPythonApplication (finalAttrs: {
-> +  pname = "lean-cli";
-> +  version = "1.0.233";
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "hassette-client";
+> +  version = "0.62.0";
 > +  pyproject = true;
 > +
 > +  src = fetchPypi {
 
-Now builds from the GitHub tag. The repository's tests run too: 2777 pass.
+Done: same src, sourceRoot = ${src.name}/client.
