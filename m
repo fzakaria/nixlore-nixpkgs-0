@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Solanum before commit 2ce64de Heap Buffer Overflow via JOIN and SJOIN
-Date: Wed, 04 Nov 2026 08:17:12 +0000
-Message-ID: <583072@nixpkgs.nixlore.dev>
+Subject: Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler
+Date: Wed, 04 Nov 2026 08:17:14 +0000
+Message-ID: <583073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583073
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3324)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3325)
 
-## [CVE-2026-121602](https://tracker.security.nixos.org/suggestions/by-id/65497) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121602))
+## [CVE-2026-121603](https://tracker.security.nixos.org/suggestions/by-id/65507) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121603))
 
 **8.5 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,17 +49,16 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Solanum before commit 2ce64de Heap Buffer Overflow via JOIN and SJOIN**
-Solanum before commit 2ce64de contains a heap-based buffer overflow vulnerability that allows a malicious linked server to corrupt memory by sending overlong channel names in JOIN or SJOIN messages. Attackers controlling a peer server can trigger strcpy and sprintf overflows in ms_join and ms_sjoin to crash the ircd or potentially achieve remote code execution.
+**Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler**
+Solanum before commit 2ea1382 contains a buffer overflow vulnerability in ms_kill() that allows malicious linked servers to corrupt memory by sending an overlong kill reason. Attackers controlling a rogue or compromised peer server can send a reason exceeding KILLLEN that overflows a static 512-byte buffer, crashing the ircd or potentially achieving remote code execution.
 
 ### References
 
-- https://github.com/solanum-ircd/solanum/pull/551 (`issue-tracking`, `patch`)
-- https://github.com/solanum-ircd/solanum/commit/2ce64debf65e9710e9eea099ada93dbf6655b5ff (`patch`)
-- https://github.com/solanum-ircd/solanum/blob/2ea1382e4262b212a91034258c466f0f6754cd61/modules/core/m_join.c#L507 (`technical-description`)
-- https://github.com/solanum-ircd/solanum/blob/2ea1382e4262b212a91034258c466f0f6754cd61/ircd/channel.c#L371-L385 (`technical-description`)
+- https://github.com/solanum-ircd/solanum/pull/550 (`issue-tracking`, `patch`)
+- https://github.com/solanum-ircd/solanum/commit/2ea1382e4262b212a91034258c466f0f6754cd61 (`patch`)
+- https://github.com/solanum-ircd/solanum/blob/7bc7e34c04711247b932666e19ae900cba884540/modules/core/m_kill.c#L277 (`technical-description`)
 - https://github.com/solanum-ircd/solanum (`product`)
-- [VulnCheck Advisory: Solanum before commit 2ce64de Heap Buffer Overflow via JOIN and SJOIN](https://www.vulncheck.com/advisories/solanum-before-commit-2ce64de-heap-buffer-overflow-via-join-and-sjoin) (`third-party-advisory`)
+- [VulnCheck Advisory: Solanum before commit 2ea1382 Buffer Overflow via Server-to-Server KILL Handler](https://www.vulncheck.com/advisories/solanum-before-commit-2ea1382-buffer-overflow-via-server-to-server-kill-handler) (`third-party-advisory`)
 
 ### Additional comment
 ```
@@ -81,4 +80,4 @@ Needs a backport/patch on stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583072
+GitHub: https://github.com/NixOS/nixpkgs/issues/583073
