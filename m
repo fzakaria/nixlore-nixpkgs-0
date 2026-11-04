@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reticulum-group-chat: 1.17.3 -> 1.18.1
-Date: Wed, 04 Nov 2026 02:38:08 +0000
-Message-ID: <582962.patch.1eb4123b9ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <582962@nixpkgs.nixlore.dev>
-References: <582962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xidlehook: init module
+Date: Wed, 04 Nov 2026 02:39:24 +0000
+Message-ID: <582963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582962/commits/1eb4123b9ca08d2ab164f51c996c036003ae7e71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582963
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reticulum-group-chat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Does anyone (other than me) still use x11?
 
-diff --git a/pkgs/by-name/re/reticulum-group-chat/package.nix b/pkgs/by-name/re/reticulum-group-chat/package.nix
-index ce906212c86c..808e639a70a9 100644
---- a/pkgs/by-name/re/reticulum-group-chat/package.nix
-+++ b/pkgs/by-name/re/reticulum-group-chat/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "reticulum-group-chat";
--  version = "1.17.3";
-+  version = "1.18.1";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
- 
-@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
-     owner = "thatSFguy";
-     repo = "reticulum-group-chat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-meCdO9k/Z49UXhvARBAqh0xmAdGAC8rYbKryr32ggqs=";
-+    hash = "sha256-dORdsrLYrWyJvgMDhuv9IBgJr2rCSEQuYIKFxDAHE1Y=";
-   };
- 
--  vendorHash = "sha256-g8kryzKJWURvO6PT3Eff/usAbjtnQ0Q6SeX8IktXcb4=";
-+  vendorHash = "sha256-c/UUeg1bZRGFm2HLB3s/yzvfe7mg8w+WpBjLdvTvCmw=";
- 
-   ldflags = [ "-s" ];
- 
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/582963
+base-commit: 8c9f35124f82b0cc3a96375d07857a631a007c9d
