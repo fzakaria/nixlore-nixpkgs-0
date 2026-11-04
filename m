@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.17.1 -> 2.17.2
-Date: Wed, 04 Nov 2026 17:52:41 +0000
-Message-ID: <582948.merged.1793814761@nixpkgs.nixlore.dev>
-In-Reply-To: <582948@nixpkgs.nixlore.dev>
-References: <582948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin: 0.2.21 -> 0.2.22
+Date: Wed, 04 Nov 2026 21:10:43 +0000
+Message-ID: <582957.r5775856187@nixpkgs.nixlore.dev>
+In-Reply-To: <582957@nixpkgs.nixlore.dev>
+References: <582957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582948
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582957#pullrequestreview-5775856187
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b833934800fab6eab3c66fc8cb67b270de2419.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
