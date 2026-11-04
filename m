@@ -1,69 +1,97 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{httpxthrottlecache,edgartools}: init at 0.7.0, 5.62.1
-Date: Wed, 04 Nov 2026 00:01:47 +0000
-Message-ID: <582900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.httpxthrottlecache: init at 0.7.0
+Date: Wed, 04 Nov 2026 00:01:48 +0000
+Message-ID: <582900.patch.d14b31ed9f72@nixpkgs.nixlore.dev>
+In-Reply-To: <582900@nixpkgs.nixlore.dev>
+References: <582900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900/commits/d14b31ed9f72ef0426e02b35a6264a9ebaad7baa
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds two packages as two commits, `httpxthrottlecache` first because
-`edgartools` depends on `httpxthrottlecache[httpx]`:
-
-- [httpxthrottlecache](https://github.com/paultiq/httpxthrottlecache), a
-  caching and rate-limiting client wrapper for `httpx`, plus its `httpx`,
-  `httpx2` and `primp` extras.
-- [edgartools](https://github.com/dgunning/edgartools), a Python library for
-  reading SEC EDGAR filings.
-
-Both are fetched from the upstream repositories. Their test suites need live
-network access (and `EDGAR_IDENTITY`), so neither runs in the sandbox; the
-builds are covered by `pythonImportsCheck`. `certifi` is relaxed in `edgartools`
-because upstream's floor is newer than the version in nixpkgs and is only used
-through httpx's CA bundle.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: AI assistance disclosure is in the PR body and in the commit trailer.
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## Maintainer
-
-- [x] I am a maintainer of the packages I'm adding or updating.
-
-AI assistance: the derivations were drafted with `pi` (model
-`deepseek-v4.1-flash`) and verified by building them locally before submission.
-
-Depends on #582899, which adds the `nimakalantar` maintainer entry used by
-`meta.maintainers`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582900
-base-commit: b14be9eee42b123ab10a15c1b8b03fcc116c189d
+ .../httpxthrottlecache/default.nix            | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpxthrottlecache/default.nix
+
+diff --git a/pkgs/development/python-modules/httpxthrottlecache/default.nix b/pkgs/development/python-modules/httpxthrottlecache/default.nix
+new file mode 100644
+index 000000000000..bd00b88f9185
+--- /dev/null
++++ b/pkgs/development/python-modules/httpxthrottlecache/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  aiofiles,
++  buildPythonPackage,
++  fetchFromGitHub,
++  filelock,
++  hatchling,
++  httpx,
++  httpx2,
++  primp,
++  pyrate-limiter,
++  uv-dynamic-versioning,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "httpxthrottlecache";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "paultiq";
++    repo = "httpxthrottlecache";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UTio/RU/r8pAhtogIKvOunC554BHmQ6UfhQ0OaELmqM=";
++  };
++
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
++
++  dependencies = [
++    aiofiles
++    filelock
++    pyrate-limiter
++  ];
++
++  optional-dependencies = {
++    httpx = [ httpx ];
++    httpx2 = [ httpx2 ];
++    primp = [ primp ];
++  };
++
++  # Provides the optional HTTP client that `pythonImportsCheck` imports. The
++  # upstream test suite is not run: it talks to SEC EDGAR and requires
++  # EDGAR_IDENTITY to be set.
++  nativeCheckInputs = [ httpx ];
++
++  pythonImportsCheck = [ "httpxthrottlecache" ];
++
++  meta = {
++    description = "Caching and rate limiting HTTP client for httpx";
++    homepage = "https://github.com/paultiq/httpxthrottlecache";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nimakalantar ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7be755c05e25..b6acbbac9a56 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7961,6 +7961,8 @@ self: super: with self; {
+ 
+   httpx2-pytest = callPackage ../development/python-modules/httpx2-pytest { };
+ 
++  httpxthrottlecache = callPackage ../development/python-modules/httpxthrottlecache { };
++
+   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
+ 
+   inherit (callPackage ../development/python-modules/huaweicloudsdk { })
