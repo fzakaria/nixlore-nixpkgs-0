@@ -1,17 +1,32 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.5.15 -> 2.6.4
-Date: Wed, 04 Nov 2026 15:12:57 +0000
-Message-ID: <583036.c6634281646@nixpkgs.nixlore.dev>
-In-Reply-To: <583036@nixpkgs.nixlore.dev>
-References: <583036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] lib.modules: further performance cleanups
+Date: Wed, 04 Nov 2026 15:33:45 +0000
+Message-ID: <583020.rc4469597773@nixpkgs.nixlore.dev>
+In-Reply-To: <583020.patch.40440ef72d40@nixpkgs.nixlore.dev>
+References: <583020@nixpkgs.nixlore.dev> <583020.patch.40440ef72d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583036#issuecomment-6634281646
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583020#discussion_r4469597773
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you have not actually followed the ai/automation policy
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -856,10 +845,19 @@ let
+> [...]
+> -              inherit config;
+> +              config =
+> +                if isAttrs config then
+> +                  config
+> +                else
+> +                  throw (
+> +                    messages.non_attrs_config {
+> +                      inherit config prefix;
 
-Yeah, I've changed commit message to Assisted-by. Thanks for the head up
+I think you're dropping a path here.
+
+```suggestion
+                      inherit config;
+                      prefix = prefix ++ [ n ];
+```
