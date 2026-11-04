@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pajgps-api: 0.4.1 -> 0.4.2
-Date: Wed, 04 Nov 2026 21:48:27 +0000
-Message-ID: <582868.merged.1793828907@nixpkgs.nixlore.dev>
-In-Reply-To: <582868@nixpkgs.nixlore.dev>
-References: <582868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-sort-cli: 3.0.3 -> 3.0.4
+Date: Wed, 04 Nov 2026 21:50:46 +0000
+Message-ID: <582870.merged.1793829046@nixpkgs.nixlore.dev>
+In-Reply-To: <582870@nixpkgs.nixlore.dev>
+References: <582870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582870
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 085bda553df5ca0503bf6f7dbe29ef46e11f77a5.
+Merged into master as 5e1bb369decf8d151223d67991096635d29b0cb7.
