@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: 0.0.43-unstable-2026-10-23 -> 0.0.43-unstable-2026-11-15
-Date: Wed, 04 Nov 2026 08:28:59 +0000
-Message-ID: <583094.patch.caa191371c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <583094@nixpkgs.nixlore.dev>
-References: <583094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: enable structuredAttrs
+Date: Wed, 04 Nov 2026 08:29:52 +0000
+Message-ID: <583095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583094/commits/caa191371c1bd8440e3914310a1a14eb81885336
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583095
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+no change in CA hashes
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 48f4de5e9a4f..2bdbafbab5af 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -49,19 +49,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpcs3";
--  version = "0.0.43-unstable-2026-10-23";
-+  version = "0.0.43-unstable-2026-11-15";
- 
-   src = fetchFromGitHub {
-     owner = "RPCS3";
-     repo = "rpcs3";
--    rev = "1f2e2eb953eb87c548f317b16c68850ab9e4b9e1";
-+    rev = "8d6b42e78adae5cc4685b45ecf2f370273e91810";
-     postCheckout = ''
-       cd $out/3rdparty
-       git submodule update --init \
-         fusion/fusion asmjit/asmjit yaml-cpp/yaml-cpp SoundTouch/soundtouch stblib/stb \
-         feralinteractive/feralinteractive wolfssl/wolfssl
-     '';
--    hash = "sha256-aHLAap3HPQcuUyKB/AyFEOtjW8r1gEKEjsJlNQ+XUIU=";
-+    hash = "sha256-r9juwS2tYDvFBR9HYg34LvNM9ZeuGnrBcNJVeAnYqTM=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583095
+base-commit: 1e9388e917bb6f3c0871d44cdc1ecaf1eeb5ba7e
