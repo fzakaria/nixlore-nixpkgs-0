@@ -1,15 +1,15 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Tue, 03 Nov 2026 17:27:57 +0000
-Message-ID: <537215.c6610905381@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rocksdb_10_10: init at 10.10.1
+Date: Wed, 04 Nov 2026 17:23:09 +0000
+Message-ID: <537105.c6637285280@nixpkgs.nixlore.dev>
+In-Reply-To: <537105@nixpkgs.nixlore.dev>
+References: <537105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-6610905381
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537105#issuecomment-6637285280
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a PR against @minegameYTB's branch (minegameYTB/nixpkgs#2) updating the package to 4.4212.0 and simplifying the FHS wrapper architecture (bundled virtiofsd fallback without ASAR patching, Ozone Wayland flags, and passing nixpkgs-vet).
+close in favor of: #576026
