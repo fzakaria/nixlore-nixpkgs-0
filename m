@@ -1,252 +1,215 @@
-From: "Willy" <jemand771@gmx.net>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] imtui: patch for imgui >= 1.91.5
-Date: Wed, 04 Nov 2026 13:26:47 +0000
-Message-ID: <583190.patch.4b8957012d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] dartsim: 6.15.0 -> 6.20.3
+Date: Wed, 04 Nov 2026 13:26:48 +0000
+Message-ID: <583190.patch.662455a45c0d@nixpkgs.nixlore.dev>
 In-Reply-To: <583190@nixpkgs.nixlore.dev>
 References: <583190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/4b8957012d6d21bfd92f084649a196a003c127f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/662455a45c0dadf902ffc1a6309420850481c048
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...-for-compatibility-with-modern-imgui.patch | 209 ++++++++++++++++++
- pkgs/by-name/im/imtui/package.nix             |   6 +
- 2 files changed, 215 insertions(+)
- create mode 100644 pkgs/by-name/im/imtui/62_update-for-compatibility-with-modern-imgui.patch
+Diff: https://github.com/dartsim/dart/compare/v6.15.0...v6.20.3
 
-diff --git a/pkgs/by-name/im/imtui/62_update-for-compatibility-with-modern-imgui.patch b/pkgs/by-name/im/imtui/62_update-for-compatibility-with-modern-imgui.patch
-new file mode 100644
-index 000000000000..d4336a5344f2
---- /dev/null
-+++ b/pkgs/by-name/im/imtui/62_update-for-compatibility-with-modern-imgui.patch
-@@ -0,0 +1,209 @@
-+From 54e92c15176cfe05d854ccc1d1f071111c80de7f Mon Sep 17 00:00:00 2001
-+From: Willy <jemand771@gmx.net>
-+Date: Mon, 30 Mar 2026 21:28:17 +0200
-+Subject: [PATCH] update for compatibility with modern imgui
-+
-+`KeysDown` and `KeyMap` have been removed in version 1.91.5
-+---
-+ examples/hnterm/main.cpp   | 20 ++++++------
-+ src/imtui-impl-ncurses.cpp | 64 +++++++++++---------------------------
-+ 2 files changed, 28 insertions(+), 56 deletions(-)
-+
-+diff --git a/examples/hnterm/main.cpp b/examples/hnterm/main.cpp
-+index 741a22438ea2734bc9250b5aa8b0abeb318453f5..31b4eb2526253375f46ddc60ddf960cb0dbf8433 100644
-+--- a/examples/hnterm/main.cpp
-++++ b/examples/hnterm/main.cpp
-+@@ -386,7 +386,7 @@ extern "C" {
-+ 
-+                     if (windowId == stateUI.hoveredWindowId) {
-+                         if (ImGui::IsMouseDoubleClicked(0) ||
-+-                            ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_Enter], false)) {
-++                            ImGui::IsKeyPressed(ImGuiKey_Enter, false)) {
-+                             if (stateUI.showHelpModal == false && window.hoveredStoryId < (int) storyIds.size()) {
-+                                 window.showComments = true;
-+                                 window.selectedStoryId = storyIds[window.hoveredStoryId];
-+@@ -398,12 +398,12 @@ extern "C" {
-+                         }
-+ 
-+                         if (ImGui::IsKeyPressed('k', true) ||
-+-                            ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_UpArrow], true)) {
-++                            ImGui::IsKeyPressed(ImGuiKey_UpArrow, true)) {
-+                             window.hoveredStoryId = std::max(0, window.hoveredStoryId - 1);
-+                         }
-+ 
-+                         if (ImGui::IsKeyPressed('j', true) ||
-+-                            ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_DownArrow], true)) {
-++                            ImGui::IsKeyPressed(ImGuiKey_DownArrow, true)) {
-+                             window.hoveredStoryId = std::max(0, std::min(nShow - 1, window.hoveredStoryId + 1));
-+                         }
-+ 
-+@@ -415,7 +415,7 @@ extern "C" {
-+                             window.hoveredStoryId = nShow - 1;
-+                         }
-+ 
-+-                        if (ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_Tab])) {
-++                        if (ImGui::IsKeyPressed(ImGuiKey_Tab)) {
-+                             stateUI.windows[stateUI.hoveredWindowId].content =
-+                                 (UI::WindowContent) ((int(stateUI.windows[stateUI.hoveredWindowId].content) + 1)%int(UI::WindowContent::Count));
-+                         }
-+@@ -503,7 +503,7 @@ extern "C" {
-+                                     }
-+ 
-+                                     if (ImGui::IsMouseDoubleClicked(0) ||
-+-                                        ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_Enter], false)) {
-++                                        ImGui::IsKeyPressed(ImGuiKey_Enter, false)) {
-+                                         stateUI.collapsed[id] = !stateUI.collapsed[id];
-+                                     }
-+                                 }
-+@@ -539,12 +539,12 @@ extern "C" {
-+ 
-+                         if (windowId == stateUI.hoveredWindowId) {
-+                             if (ImGui::IsKeyPressed('k', true) ||
-+-                                ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_UpArrow], true)) {
-++                                ImGui::IsKeyPressed(ImGuiKey_UpArrow, true)) {
-+                                 window.hoveredCommentId = std::max(0, window.hoveredCommentId - 1);
-+                             }
-+ 
-+                             if (ImGui::IsKeyPressed('j', true) ||
-+-                                ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_DownArrow], true)) {
-++                                ImGui::IsKeyPressed(ImGuiKey_DownArrow, true)) {
-+                                 window.hoveredCommentId = std::min(curCommentId - 1, window.hoveredCommentId + 1);
-+                             }
-+ 
-+@@ -564,7 +564,7 @@ extern "C" {
-+                                 ImGui::IsMouseClicked(2) ||
-+                                 ImGui::IsKeyPressed('q', false) ||
-+                                 ImGui::IsKeyPressed('b', false) ||
-+-                                ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_Backspace], false)) {
-++                                ImGui::IsKeyPressed(ImGuiKey_Backspace, false)) {
-+                                 window.showComments = false;
-+                             }
-+                         }
-+@@ -576,11 +576,11 @@ extern "C" {
-+                 ImGui::End();
-+             }
-+ 
-+-            if (ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_LeftArrow], true)) {
-++            if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow, true)) {
-+                 stateUI.hoveredWindowId = std::max(0, stateUI.hoveredWindowId - 1);
-+             }
-+ 
-+-            if (ImGui::IsKeyPressed(ImGui::GetIO().KeyMap[ImGuiKey_RightArrow], true)) {
-++            if (ImGui::IsKeyPressed(ImGuiKey_RightArrow, true)) {
-+                 stateUI.hoveredWindowId = std::min(stateUI.nWindows - 1, stateUI.hoveredWindowId + 1);
-+             }
-+ 
-+diff --git a/src/imtui-impl-ncurses.cpp b/src/imtui-impl-ncurses.cpp
-+index 1d454ba36139ce08b1da415f78a635c5481d16c3..6ecab101cdb376b9c4989a79fa06771899e2d42e 100644
-+--- a/src/imtui-impl-ncurses.cpp
-++++ b/src/imtui-impl-ncurses.cpp
-+@@ -119,29 +119,6 @@ ImTui::TScreen * ImTui_ImplNcurses_Init(bool mouseSupport, float fps_active, flo
-+         printf("\033[?1003h\n");
-+     }
-+ 
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Tab]         = 9;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_LeftArrow]   = 260;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_RightArrow]  = 261;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_UpArrow]     = 259;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_DownArrow]   = 258;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_PageUp]      = 339;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_PageDown]    = 338;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Home]        = 262;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_End]         = 360;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Insert]      = 331;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Delete]      = 330;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Backspace]   = 263;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Space]       = 32;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Enter]       = 10;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Escape]      = 27;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_KeyPadEnter] = 343;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_A]           = 1;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_C]           = 3;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_V]           = 22;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_X]           = 24;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Y]           = 25;
-+-    ImGui::GetIO().KeyMap[ImGuiKey_Z]           = 26;
-+-
-+     ImGui::GetIO().KeyRepeatDelay = 0.050;
-+     ImGui::GetIO().KeyRepeatRate = 0.050;
-+ 
-+@@ -185,9 +162,6 @@ bool ImTui_ImplNcurses_NewFrame() {
-+ 
-+     input[2] = 0;
-+ 
-+-    auto & keysDown = ImGui::GetIO().KeysDown;
-+-    std::fill(keysDown, keysDown + 512, 0);
-+-
-+     ImGui::GetIO().KeyCtrl = false;
-+     ImGui::GetIO().KeyShift = false;
-+ 
-+@@ -218,51 +192,49 @@ bool ImTui_ImplNcurses_NewFrame() {
-+             input[1] = (c & 0x0000FF00) >> 8;
-+             //printf("c = %d, c0 = %d, c1 = %d xxx\n", c, input[0], input[1]);
-+             if (c < 127) {
-+-                if (c != ImGui::GetIO().KeyMap[ImGuiKey_Enter]) {
-++                if (c != '\n') {
-+                     ImGui::GetIO().AddInputCharactersUTF8(input);
-+                 }
-+             }
-+             if (c == 330) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_Delete]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_Delete, true);
-+             } else if (c == KEY_BACKSPACE || c == KEY_DC || c == 127) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_Backspace]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_Backspace, true);
-+             // Shift + arrows (probably not portable :()
-+             } else if (c == 393) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_LeftArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_LeftArrow, true);
-+                 ImGui::GetIO().KeyShift = true;
-+             } else if (c == 402) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_RightArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_RightArrow, true);
-+                 ImGui::GetIO().KeyShift = true;
-+             } else if (c == 337) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_UpArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_UpArrow, true);
-+                 ImGui::GetIO().KeyShift = true;
-+             } else if (c == 336) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_DownArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_DownArrow, true);
-+                 ImGui::GetIO().KeyShift = true;
-+             } else if (c == KEY_BACKSPACE) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_Backspace]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_Backspace, true);
-+             } else if (c == KEY_LEFT) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_LeftArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_LeftArrow, true);
-+             } else if (c == KEY_RIGHT) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_RightArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_RightArrow, true);
-+             } else if (c == KEY_UP) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_UpArrow]] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_UpArrow, true);
-+             } else if (c == KEY_DOWN) {
-+-                ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_DownArrow]] = true;
-+-            } else {
-+-                keysDown[c] = true;
-++                ImGui::GetIO().AddKeyEvent(ImGuiKey_DownArrow, true);
-+             }
-+         }
-+ 
-+         hasInput = true;
-+     }
-+ 
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_A]]) ImGui::GetIO().KeyCtrl = true;
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_C]]) ImGui::GetIO().KeyCtrl = true;
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_V]]) ImGui::GetIO().KeyCtrl = true;
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_X]]) ImGui::GetIO().KeyCtrl = true;
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_Y]]) ImGui::GetIO().KeyCtrl = true;
-+-    if (ImGui::GetIO().KeysDown[ImGui::GetIO().KeyMap[ImGuiKey_Z]]) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_A)) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_C)) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_V)) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_X)) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_Y)) ImGui::GetIO().KeyCtrl = true;
-++    if (ImGui::IsKeyDown(ImGuiKey_Z)) ImGui::GetIO().KeyCtrl = true;
-+ 
-+     ImGui::GetIO().MousePos.x = mx;
-+     ImGui::GetIO().MousePos.y = my;
-diff --git a/pkgs/by-name/im/imtui/package.nix b/pkgs/by-name/im/imtui/package.nix
-index 3236fe0a0cbf..3f9b274ec7f5 100644
---- a/pkgs/by-name/im/imtui/package.nix
-+++ b/pkgs/by-name/im/imtui/package.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optional withCurl curl
-     ++ lib.optional withNcurses ncurses;
+Changelog: https://github.com/dartsim/dart/blob/v6.20.3/CHANGELOG.md
+---
+ .../da/dartsim/disable-failing-tests.patch    | 78 -------------------
+ pkgs/by-name/da/dartsim/package.nix           | 58 +++++---------
+ 2 files changed, 18 insertions(+), 118 deletions(-)
+ delete mode 100644 pkgs/by-name/da/dartsim/disable-failing-tests.patch
+
+diff --git a/pkgs/by-name/da/dartsim/disable-failing-tests.patch b/pkgs/by-name/da/dartsim/disable-failing-tests.patch
+deleted file mode 100644
+index d808dc837246..000000000000
+--- a/pkgs/by-name/da/dartsim/disable-failing-tests.patch
++++ /dev/null
+@@ -1,78 +0,0 @@
+-diff --git a/tests/integration/CMakeLists.txt b/tests/integration/CMakeLists.txt
+-index 623102952bfa..c193d6e405fa 100644
+---- a/tests/integration/CMakeLists.txt
+-+++ b/tests/integration/CMakeLists.txt
+-@@ -74,11 +74,6 @@ if(TARGET dart-utils)
+- endif()
+- 
+- if(TARGET dart-utils-urdf)
+--  if(NOT MSVC)
+--    dart_add_test("integration" test_DartLoader)
+--    target_link_libraries(test_DartLoader dart-utils-urdf)
+--  endif()
+--
+-   dart_add_library(SharedLibraryWamIkFast SharedLibraryWamIkFast.hpp SharedLibraryWamIkFast.cpp)
+-   target_link_libraries(SharedLibraryWamIkFast PUBLIC dart)
+-   target_compile_definitions(SharedLibraryWamIkFast PUBLIC IKFAST_NO_MAIN IKFAST_CLIBRARY)
+-@@ -88,12 +83,6 @@ if(TARGET dart-utils-urdf)
+-   target_link_libraries(GeneratedWamIkFast PUBLIC dart)
+-   target_compile_definitions(GeneratedWamIkFast PUBLIC IKFAST_NO_MAIN IKFAST_CLIBRARY)
+-   target_compile_options(GeneratedWamIkFast PRIVATE -w)
+--
+--  if(BUILD_SHARED_LIBS)
+--    dart_add_test("integration" test_IkFast)
+--    target_link_libraries(test_IkFast dart-utils-urdf)
+--    add_dependencies(test_IkFast GeneratedWamIkFast SharedLibraryWamIkFast)
+--  endif()
+- endif()
+- 
+- dart_format_add(
+-@@ -117,24 +106,8 @@ if(TARGET dart-collision-bullet)
+-   target_link_libraries(test_Raycast dart-collision-bullet)
+- endif()
+- 
+--if(TARGET dart-collision-ode)
+--  # This test doesn't work with FCL because it converts simple shapes to meshes, which makes
+--  # it difficult to come up with correct test expectations.
+--  dart_add_test("integration" test_ForceDependentSlip)
+--  target_link_libraries(test_ForceDependentSlip dart-collision-ode)
+--endif()
+--
+- if(TARGET dart-utils)
+- 
+--  dart_add_test("integration" test_Collision)
+--  target_link_libraries(test_Collision dart-utils)
+--  if(TARGET dart-collision-bullet)
+--    target_link_libraries(test_Collision dart-collision-bullet)
+--  endif()
+--  if(TARGET dart-collision-ode)
+--    target_link_libraries(test_Collision dart-collision-ode)
+--  endif()
+--
+-   dart_add_test("integration" test_Dynamics)
+-   target_link_libraries(test_Dynamics dart-utils)
+- 
+-@@ -159,9 +132,4 @@ if(TARGET dart-utils)
+-     target_link_libraries(test_World dart-collision-bullet)
+-   endif()
+- 
+--  if(TARGET dart-utils-urdf)
+--    dart_add_test("integration" test_ForwardKinematics)
+--    target_link_libraries(test_ForwardKinematics dart-utils-urdf)
+--  endif()
+--
+- endif()
+-diff --git a/tests/regression/CMakeLists.txt b/tests/regression/CMakeLists.txt
+-index e0dd73c6a461..fa3f7c61c7b0 100644
+---- a/tests/regression/CMakeLists.txt
+-+++ b/tests/regression/CMakeLists.txt
+-@@ -12,9 +12,6 @@ endif()
+- 
+- if(TARGET dart-utils-urdf)
+- 
+--  dart_add_test("regression" test_Issue838)
+--  target_link_libraries(test_Issue838 dart-utils-urdf)
+--
+-   dart_add_test("regression" test_Issue892)
+- 
+-   dart_add_test("regression" test_Issue895)
+diff --git a/pkgs/by-name/da/dartsim/package.nix b/pkgs/by-name/da/dartsim/package.nix
+index c1c120016c29..65106fd1ff1b 100644
+--- a/pkgs/by-name/da/dartsim/package.nix
++++ b/pkgs/by-name/da/dartsim/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
  
-+  patches = [
-+    # update for keyboard interaction in imgui >=1.91.5
-+    # ref. https://github.com/ggerganov/imtui/pull/62
-+    ./62_update-for-compatibility-with-modern-imgui.patch
+   pythonSupport ? false,
+   python3Packages,
+@@ -36,6 +35,9 @@
+   urdfdom,
+   urdfdom-headers,
+ 
++  # nativeCheckInputs
++  ctestCheckHook,
++
+   # checkInputs
+   gbenchmark,
+   gtest,
+@@ -43,51 +45,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dartsim";
+-  version = "6.15.0";
++  version = "6.20.3";
+ 
+   src = fetchFromGitHub {
+     owner = "dartsim";
+     repo = "dart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ik6FwrN5Ta1LinrXpZZc7AmzdFPoLjG07/zo1IZdmgI=";
++    hash = "sha256-hOFJEV3cWo83QrBIMSYY27Mb0WCsQj7bBNa2B2TW0ME=";
+   };
+ 
+-  patches = [
+-    # disable failing tests. CMAKE_CTEST_ARGUMENTS does not work.
+-    ./disable-failing-tests.patch
+-    # Fix use of system gbenchmark, merged upstream
+-    # ref. https://github.com/dartsim/dart/pull/1904
+-    (fetchpatch {
+-      url = "https://github.com/dartsim/dart/commit/c18c48a1b0beff6660b9923e8a6f8f09a86a6039.patch";
+-      hash = "sha256-i8Ga0FGVQ3OMprEoGEwVy0j139wjnmR6ABxr/3syhzw=";
+-    })
+-    # Fix use of system pybind11, merged upstream
+-    # ref. https://github.com/dartsim/dart/pull/1907
+-    (fetchpatch {
+-      url = "https://github.com/dartsim/dart/commit/940c425c19e50a9ded2629422db54785802143af.patch";
+-      hash = "sha256-T3992uD0Z36tTxlcFaikVaLt08N9EP4gOHP0Y2AFBzQ=";
+-    })
+-    # fix use of absolute CMake paths in .pc, merged upstream
+-    # ref. https://github.com/dartsim/dart/pull/2006
+-    (fetchpatch {
+-      url = "https://github.com/dartsim/dart/commit/6f3d6086780a311ef6e1928697f56a4d845ae028.patch";
+-      hash = "sha256-sfbTm9C74fl7lVnGPZ1h3cvKXILHhkeNYxd/BpSQvg8=";
+-    })
+-  ];
+-
+-  # Install python bindings
+-  postPatch = ''
+-    echo "install(TARGETS $""{pybind_module} DESTINATION ${python3Packages.python.sitePackages})" \
+-      >> python/dartpy/CMakeLists.txt
+-  '';
+-
+-  buildFlags = [
+-    # build unit tests
+-    "tests"
+-  ]
+-  ++ lib.optionals pythonSupport [
+-    "dartpy"
+-  ];
++  buildFlags =
++    lib.optional finalAttrs.finalPackage.doCheck "tests" ++ lib.optional pythonSupport "dartpy";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -133,11 +101,20 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+   ];
+ 
+-  nativeCheckInputs = lib.optionals pythonSupport [
++  nativeCheckInputs = [
++    ctestCheckHook
++  ]
++  ++ lib.optionals pythonSupport [
+     python3Packages.pytest
+     python3Packages.pythonImportsCheckHook
+   ];
+ 
++  disabledTests = [
++    "test_Collision"
++    "test_ForceDependentSlip"
++    "test_SoftFootSimbiconModel"
 +  ];
 +
-   postPatch = ''
-     cp -r ${imgui.src}/* third-party/imgui/imgui
-     chmod -R u+w third-party/imgui
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=deprecated-literal-operator";
+ 
+   doCheck = true;
+@@ -147,6 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "DART_VERBOSE" true)
+     (lib.cmakeBool "DART_BUILD_DARTPY" pythonSupport)
++    (lib.cmakeBool "DART_BUILD_EXAMPLES" false)
+     (lib.cmakeBool "DART_USE_SYSTEM_GOOGLEBENCHMARK" true)
+     (lib.cmakeBool "DART_USE_SYSTEM_GOOGLETEST" true)
+     (lib.cmakeBool "DART_USE_SYSTEM_IMGUI" true)
