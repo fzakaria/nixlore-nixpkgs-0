@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algol68g: 3.12.3 -> 3.13.4
-Date: Wed, 04 Nov 2026 10:32:01 +0000
-Message-ID: <582290.merged.1793788321@nixpkgs.nixlore.dev>
-In-Reply-To: <582290@nixpkgs.nixlore.dev>
-References: <582290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-dock: make Dbusmenu typelib available
+Date: Wed, 04 Nov 2026 15:14:44 +0000
+Message-ID: <582299.c6634324231@nixpkgs.nixlore.dev>
+In-Reply-To: <582299@nixpkgs.nixlore.dev>
+References: <582299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582290
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582299#issuecomment-6634324231
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009ded828c9c04e0b999850022ef8a2f9dff4ba1.
+> dock icon quicklists are reduced
+
+How did you test that they are not reduced after this change? Do I need a specific application that makes use of this feature? In other words, what's the expected visual change or change in functionality and how can I trigger it?
