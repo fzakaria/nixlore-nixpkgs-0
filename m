@@ -1,38 +1,76 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] various: fix builds and unbreak on darwin
-Date: Wed, 04 Nov 2026 02:46:30 +0000
-Message-ID: <581583.c6621152445@nixpkgs.nixlore.dev>
-In-Reply-To: <581583@nixpkgs.nixlore.dev>
-References: <581583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gecode: 6.4.0 -> 6.5.0
+Date: Wed, 04 Nov 2026 08:17:32 +0000
+Message-ID: <581560.c6626071887@nixpkgs.nixlore.dev>
+In-Reply-To: <581560@nixpkgs.nixlore.dev>
+References: <581560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581583#issuecomment-6621152445
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581560#issuecomment-6626071887
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame @sarahec Thank you both for caring about Darwin platform. This PR and discussion are focused on Darwin, but I don't feel Darwin is _singled out_ in its treatment: similar tracker issues were created for each major platform.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+
+Command: `nixpkgs-review pr 581560`
+Commit: [`7cbd027677dd0949b748d9fa6100d0a87c0ac3e1`](https://github.com/NixOS/nixpkgs/commit/7cbd027677dd0949b748d9fa6100d0a87c0ac3e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cbd027677dd0949b748d9fa6100d0a87c0ac3e1..pull/581560/head))
+Merge: [`5ae9fe75970a7af52197a0fe5a6707b75fde10a8`](https://github.com/NixOS/nixpkgs/commit/5ae9fe75970a7af52197a0fe5a6707b75fde10a8)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41796544028/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/q17j965x2r4v5y35dgdnyhh62fcapkp3-minizinc-ide-2.10.1 \
+  /nix/store/1zyhlfd4nfwfisarqr7d411k6035z2ji-minizinc-2.10.1 \
+  /nix/store/7xj63xqyz439ijn64z7f8drg5bnprxzq-gecode-6.5.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/mz0ns91vgzpvlxqc6fqaa5r40nibpby4-minizinc-ide-2.10.1 \
+  /nix/store/p5li4ywnsw7a5gi22fpb70aivg6p4rb6-gecode-6.5.0 \
+  /nix/store/4r67fdshsf834rcd4abvs1gfzinjip94-minizinc-2.10.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gecode
+- minizinc
+- minizinc-ide
 
 ---
+### `aarch64-linux`
 
-To address the process:
+  :white_check_mark: 3 packages built:
 
-On one hand, we don't want to keep packages enabled if they don't ever build in Hydra. On the other hand, when we mark a package broken, we lose the _current_ signal, and it becomes hard to tell if re-enabling it back will not re-introduce a Hydra issue. Moreover, when we mark as broken and don't _document_ the exact reason _why_ we do so (in a comment or in a commit message), there's no _explicit_ criteria that one would need to fulfill to justify the revert later. It's hard to prove that, if re-enabled, the build won't fail in _some_ way, but it's usually possible to demonstrate that it won't fail in a _specific_ way.
-
-(To be clear: I am _not_ making a claim that this process is not followed; just capturing what I as a maintainer would want to see captured whenever I come back to a package to re-enable a platform support.)
-
-There are also _legitimate_ questions about how the lists are made. I understand there's some tooling used, but it's not widely shared. It would be helpful to see it in the open, so that reviewers could double-check the logic is sound and agreed upon. That would alleviate some concerns over _perceived_ arbitrariness or execution.
-
-(And to be clear, sharing the tooling would help in case of other lists too. For example, those tracking inactive maintainers.)
+- gecode
+- minizinc
+- minizinc-ide
 
 ---
+### `aarch64-darwin` (sandbox = true)
 
-Can we maybe agree that:
+  :x: 3 packages failed to build:
 
-- tools / scripts / methodologies / criteria used to build "chopping block" lists should be in the open;
-- specific _actionable_ reasons to mark as broken should be captured ("_doesn't build on Hydra_" is not actionable).
-
-Of course, it doesn't mean the person to mark package broken has to _root cause_ the issue; just capturing an observed problem in _some detail_ can be more than enough.
-
-Finally, I'll say: let's be kind to each other. Everyone makes mistakes.
+- gecode
+- minizinc
+- minizinc-ide
