@@ -1,12 +1,12 @@
 From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.httpxthrottlecache: init at 0.7.0
-Date: Wed, 04 Nov 2026 00:01:48 +0000
-Message-ID: <582900.patch.d14b31ed9f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.edgartools: init at 5.62.1
+Date: Wed, 04 Nov 2026 00:01:49 +0000
+Message-ID: <582900.patch.aef508c614ca@nixpkgs.nixlore.dev>
 In-Reply-To: <582900@nixpkgs.nixlore.dev>
 References: <582900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900/commits/d14b31ed9f72ef0426e02b35a6264a9ebaad7baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900/commits/aef508c614ca68197778357e65eaece6c7cb984a
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,112 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (deepseek-v4.1-flash)
 ---
- .../httpxthrottlecache/default.nix            | 57 +++++++++++++++++++
+ .../python-modules/edgartools/default.nix     | 85 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpxthrottlecache/default.nix
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/edgartools/default.nix
 
-diff --git a/pkgs/development/python-modules/httpxthrottlecache/default.nix b/pkgs/development/python-modules/httpxthrottlecache/default.nix
+diff --git a/pkgs/development/python-modules/edgartools/default.nix b/pkgs/development/python-modules/edgartools/default.nix
 new file mode 100644
-index 000000000000..bd00b88f9185
+index 000000000000..788c8c180281
 --- /dev/null
-+++ b/pkgs/development/python-modules/httpxthrottlecache/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/edgartools/default.nix
+@@ -0,0 +1,85 @@
 +{
 +  lib,
-+  aiofiles,
++  beautifulsoup4,
 +  buildPythonPackage,
++  certifi,
 +  fetchFromGitHub,
-+  filelock,
 +  hatchling,
 +  httpx,
-+  httpx2,
-+  primp,
++  httpxthrottlecache,
++  humanize,
++  jinja2,
++  lxml,
++  nest-asyncio,
++  orjson,
++  pandas,
++  pyarrow,
++  pydantic,
 +  pyrate-limiter,
-+  uv-dynamic-versioning,
++  rank-bm25,
++  rapidfuzz,
++  rich,
++  stamina,
++  tabulate,
++  textdistance,
++  tqdm,
++  truststore,
++  unidecode,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "httpxthrottlecache";
-+  version = "0.7.0";
++  pname = "edgartools";
++  version = "5.62.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "paultiq";
-+    repo = "httpxthrottlecache";
++    owner = "dgunning";
++    repo = "edgartools";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UTio/RU/r8pAhtogIKvOunC554BHmQ6UfhQ0OaELmqM=";
++    hash = "sha256-Af3XXWTpi51CFh9Zn9gY/MF1CuystG1fT8VQupD3s5w=";
 +  };
 +
-+  build-system = [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
++  build-system = [ hatchling ];
++
++  pythonRelaxDeps = [ "certifi" ];
 +
 +  dependencies = [
-+    aiofiles
-+    filelock
++    beautifulsoup4
++    certifi
++    httpx
++    httpxthrottlecache
++    humanize
++    jinja2
++    lxml
++    nest-asyncio
++    orjson
++    pandas
++    pyarrow
++    pydantic
 +    pyrate-limiter
++    rank-bm25
++    rapidfuzz
++    rich
++    stamina
++    tabulate
++    textdistance
++    tqdm
++    truststore
++    unidecode
 +  ];
 +
-+  optional-dependencies = {
-+    httpx = [ httpx ];
-+    httpx2 = [ httpx2 ];
-+    primp = [ primp ];
-+  };
++  # Importing `edgar` creates ~/.edgar; give the check a writable HOME.
++  preInstallCheck = ''
++    export HOME="$TMPDIR"
++  '';
 +
-+  # Provides the optional HTTP client that `pythonImportsCheck` imports. The
-+  # upstream test suite is not run: it talks to SEC EDGAR and requires
-+  # EDGAR_IDENTITY to be set.
-+  nativeCheckInputs = [ httpx ];
-+
-+  pythonImportsCheck = [ "httpxthrottlecache" ];
++  pythonImportsCheck = [ "edgar" ];
 +
 +  meta = {
-+    description = "Caching and rate limiting HTTP client for httpx";
-+    homepage = "https://github.com/paultiq/httpxthrottlecache";
++    description = "Python library for accessing SEC EDGAR filings";
++    homepage = "https://github.com/dgunning/edgartools";
++    changelog = "https://github.com/dgunning/edgartools/releases";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ nimakalantar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7be755c05e25..b6acbbac9a56 100644
+index b6acbbac9a56..2735dc2b6422 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7961,6 +7961,8 @@ self: super: with self; {
+@@ -5491,6 +5491,8 @@ self: super: with self; {
  
-   httpx2-pytest = callPackage ../development/python-modules/httpx2-pytest { };
+   edalize = callPackage ../development/python-modules/edalize { };
  
-+  httpxthrottlecache = callPackage ../development/python-modules/httpxthrottlecache { };
++  edgartools = callPackage ../development/python-modules/edgartools { };
 +
-   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
+   edge-tts = callPackage ../development/python-modules/edge-tts { };
  
-   inherit (callPackage ../development/python-modules/huaweicloudsdk { })
+   editables = callPackage ../development/python-modules/editables { };
