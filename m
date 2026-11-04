@@ -1,106 +1,159 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] qq: package version configuration with writeShellApplication
-Date: Wed, 04 Nov 2026 17:02:09 +0000
-Message-ID: <583236.patch.af388b39aca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] qq: generate source metadata as JSON
+Date: Wed, 04 Nov 2026 17:02:10 +0000
+Message-ID: <583236.patch.530fbdc2b73d@nixpkgs.nixlore.dev>
 In-Reply-To: <583236@nixpkgs.nixlore.dev>
 References: <583236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583236/commits/af388b39aca118893d7d0358922cbe0ec8cfdaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583236/commits/530fbdc2b73d284bdd2b94e4a3e27ad1f88774fb
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qq/qq/linux.nix         | 15 ++++++++++++---
- pkgs/by-name/qq/qq/package.nix       |  4 +++-
- pkgs/by-name/qq/qq/version-config.sh |  6 ++----
- 3 files changed, 17 insertions(+), 8 deletions(-)
+ pkgs/by-name/qq/qq/package.nix  |  4 +--
+ pkgs/by-name/qq/qq/sources.json | 23 ++++++++++++++
+ pkgs/by-name/qq/qq/sources.nix  | 20 ------------
+ pkgs/by-name/qq/qq/update.sh    | 54 +++++++++++++++++++--------------
+ 4 files changed, 57 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/qq/qq/sources.json
+ delete mode 100644 pkgs/by-name/qq/qq/sources.nix
 
-diff --git a/pkgs/by-name/qq/qq/linux.nix b/pkgs/by-name/qq/qq/linux.nix
-index ecd12ab1100f..8e04da4429ca 100644
---- a/pkgs/by-name/qq/qq/linux.nix
-+++ b/pkgs/by-name/qq/qq/linux.nix
-@@ -5,12 +5,14 @@
-   makeShellWrapper,
-   wrapGAppsHook3,
-   dpkg,
--  writeShellScript,
-+  writeShellApplication,
- 
-   alsa-lib,
-   at-spi2-core,
-+  coreutils,
-   cups,
-   glib,
-+  gnused,
-   gtk3,
-   libdrm,
-   libpulseaudio,
-@@ -91,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "''${gappsWrapperArgs[@]}" ${lib.optionalString disableAutoUpdate ''
-         \
-         --set INTERNAL_VERSION "$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' $out/opt/QQ/resources/app/package.json)" \
--        --run '${finalAttrs.passthru.versionConfigScript} || true'
-+        --run '${lib.getExe finalAttrs.passthru.versionConfigScript} || true'
-       ''}
- 
-     # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
-@@ -108,7 +110,14 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = passthru finalAttrs // {
--    versionConfigScript = writeShellScript "qq-version-config.sh" (lib.readFile ./version-config.sh);
-+    versionConfigScript = writeShellApplication {
-+      name = "qq-version-config.sh";
-+      runtimeInputs = [
-+        coreutils
-+        gnused
-+      ];
-+      text = lib.readFile ./version-config.sh;
-+    };
-   };
-   meta = meta finalAttrs;
- })
 diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-index 72ae343f901e..292a681ad50b 100644
+index 292a681ad50b..c5cc4d4c0303 100644
 --- a/pkgs/by-name/qq/qq/package.nix
 +++ b/pkgs/by-name/qq/qq/package.nix
-@@ -9,12 +9,14 @@
-   dpkg,
-   makeShellWrapper,
-   wrapGAppsHook3,
--  writeShellScript,
-+  writeShellApplication,
+@@ -38,12 +38,12 @@
  
-   alsa-lib,
-   at-spi2-core,
-+  coreutils,
-   cups,
-   glib,
-+  gnused,
-   gtk3,
-   libGL,
-   libayatana-appindicator,
-diff --git a/pkgs/by-name/qq/qq/version-config.sh b/pkgs/by-name/qq/qq/version-config.sh
-index 8bfd3994ab06..3b16f9ce923a 100644
---- a/pkgs/by-name/qq/qq/version-config.sh
-+++ b/pkgs/by-name/qq/qq/version-config.sh
-@@ -1,6 +1,4 @@
--set -e
--
--if [[ -z "$INTERNAL_VERSION" ]]; then
-+if [[ -z "${INTERNAL_VERSION:-}" ]]; then
-   echo "INTERNAL_VERSION is not set, skipping version config management"
-   exit 0
- fi
-@@ -37,7 +35,7 @@ fi
+ let
+   passthru = finalAttrs: {
+-    sources = import ./sources.nix { };
++    sources = lib.importJSON ./sources.json;
+     source =
+       finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
+         or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
- cat > "$CONFIG_PATH" << EOF
- {
--  "_comment": "This file is managed by the qq-version-config.sh to disable auto updates, do not edit it manually. Set the `disableAutoUpdate` option to false to disable this behavior.",
-+  "_comment": "This file is managed by the qq-version-config.sh to disable auto updates, do not edit it manually. Set the \`disableAutoUpdate\` option to false to disable this behavior.",
-   "baseVersion": "$INTERNAL_VERSION",
-   "curVersion": "$INTERNAL_VERSION",
-   "buildId": "${INTERNAL_VERSION##*-}"
+-    src = with finalAttrs.passthru; fetchqq source.url source.hash;
++    src = with finalAttrs.passthru; fetchqq source.src.url source.src.hash;
+ 
+     fetchqq =
+       url: hash:
+diff --git a/pkgs/by-name/qq/qq/sources.json b/pkgs/by-name/qq/qq/sources.json
+new file mode 100644
+index 000000000000..6265cfb317ac
+--- /dev/null
++++ b/pkgs/by-name/qq/qq/sources.json
+@@ -0,0 +1,23 @@
++{
++  "aarch64-darwin": {
++    "version": "7.0.3-2026-11-03",
++    "src": {
++      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a8ffd03b/QQ_7.0.3_261103_01.dmg",
++      "hash": "sha256-Lx2a4dHwK/fhsKYjOYF9TwFvSlncK9PAqiigz0yja7E="
++    }
++  },
++  "aarch64-linux": {
++    "version": "3.2.35-2026-11-03",
++    "src": {
++      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_arm64_01.deb",
++      "hash": "sha256-X5PqYjR913LHvkEVQTyV0qYNGJ892BvBlINL1Nc0PPI="
++    }
++  },
++  "x86_64-linux": {
++    "version": "3.2.35-2026-11-03",
++    "src": {
++      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_amd64_01.deb",
++      "hash": "sha256-feA4YjJ6u9FtonEwQTaYyVF3grJxlK/Fk7w6v5tV+aw="
++    }
++  }
++}
+diff --git a/pkgs/by-name/qq/qq/sources.nix b/pkgs/by-name/qq/qq/sources.nix
+deleted file mode 100644
+index 5ae6291a2bd6..000000000000
+--- a/pkgs/by-name/qq/qq/sources.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-# Generated by ./update.sh - do not update manually!
+-# Last updated: 2026-11-25
+-{ }:
+-{
+-  aarch64-darwin = {
+-    version = "7.0.3-2026-11-03";
+-    url = "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a8ffd03b/QQ_7.0.3_261103_01.dmg";
+-    hash = "sha256-Lx2a4dHwK/fhsKYjOYF9TwFvSlncK9PAqiigz0yja7E=";
+-  };
+-  aarch64-linux = {
+-    version = "3.2.35-2026-11-03";
+-    url = "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_arm64_01.deb";
+-    hash = "sha256-X5PqYjR913LHvkEVQTyV0qYNGJ892BvBlINL1Nc0PPI=";
+-  };
+-  x86_64-linux = {
+-    version = "3.2.35-2026-11-03";
+-    url = "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_amd64_01.deb";
+-    hash = "sha256-feA4YjJ6u9FtonEwQTaYyVF3grJxlK/Fk7w6v5tV+aw=";
+-  };
+-}
+diff --git a/pkgs/by-name/qq/qq/update.sh b/pkgs/by-name/qq/qq/update.sh
+index 1f831dc2ffeb..7740c8304f85 100755
+--- a/pkgs/by-name/qq/qq/update.sh
++++ b/pkgs/by-name/qq/qq/update.sh
+@@ -40,25 +40,35 @@ linux_x86_64_hash=$(nix-prefetch-url "$(sign_url "$linux_x86_64_url")")
+ linux_aarch64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$linux_aarch64_hash")
+ linux_x86_64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$linux_x86_64_hash")
+ 
+-cat >sources.nix <<EOF
+-# Generated by ./update.sh - do not update manually!
+-# Last updated: $(date +%F)
+-{ }:
+-{
+-  aarch64-darwin = {
+-    version = "$darwin_version";
+-    url = "$darwin_url";
+-    hash = "$darwin_hash";
+-  };
+-  aarch64-linux = {
+-    version = "$linux_version";
+-    url = "$linux_aarch64_url";
+-    hash = "$linux_aarch64_hash";
+-  };
+-  x86_64-linux = {
+-    version = "$linux_version";
+-    url = "$linux_x86_64_url";
+-    hash = "$linux_x86_64_hash";
+-  };
+-}
+-EOF
++jq -n \
++  --arg darwin_version "$darwin_version" \
++  --arg darwin_url "$darwin_url" \
++  --arg darwin_hash "$darwin_hash" \
++  --arg linux_version "$linux_version" \
++  --arg linux_aarch64_url "$linux_aarch64_url" \
++  --arg linux_aarch64_hash "$linux_aarch64_hash" \
++  --arg linux_x86_64_url "$linux_x86_64_url" \
++  --arg linux_x86_64_hash "$linux_x86_64_hash" \
++  '{
++    "aarch64-darwin": {
++      version: $darwin_version,
++      src: {
++        url: $darwin_url,
++        hash: $darwin_hash
++      }
++    },
++    "aarch64-linux": {
++      version: $linux_version,
++      src: {
++        url: $linux_aarch64_url,
++        hash: $linux_aarch64_hash
++      }
++    },
++    "x86_64-linux": {
++      version: $linux_version,
++      src: {
++        url: $linux_x86_64_url,
++        hash: $linux_x86_64_hash
++      }
++    }
++  }' >sources.json
