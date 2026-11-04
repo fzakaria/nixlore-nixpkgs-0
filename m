@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rubberband: clean up and fix on i686
-Date: Wed, 04 Nov 2026 12:40:27 +0000
-Message-ID: <583118.r5768403184@nixpkgs.nixlore.dev>
-In-Reply-To: <583118@nixpkgs.nixlore.dev>
-References: <583118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-tools: enable structuredAttrs
+Date: Wed, 04 Nov 2026 12:53:32 +0000
+Message-ID: <583150.c6631112276@nixpkgs.nixlore.dev>
+In-Reply-To: <583150@nixpkgs.nixlore.dev>
+References: <583150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583118#pullrequestreview-5768403184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583150#issuecomment-6631112276
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey there, thanks for the PR. Is it linked to your issue https://github.com/NixOS/nixpkgs/issues/583149?
 
-I did not know that, sorry and I also did not know that rubberband is not that actively maintained but I guess it is fine if it keeps working.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Seems the issue is caused by the manual generation (from your diff) so I am surprised the nix build can fix this.
+Could you maybe rebase to trigger a new CI try? There were GH issues a few hours ago.
