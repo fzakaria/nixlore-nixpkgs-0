@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.26.0 -> 0.26.7
-Date: Wed, 04 Nov 2026 22:48:34 +0000
-Message-ID: <583214.merged.1793832514@nixpkgs.nixlore.dev>
-In-Reply-To: <583214@nixpkgs.nixlore.dev>
-References: <583214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 159.0-1 -> 159.0.1-1
+Date: Wed, 04 Nov 2026 23:01:47 +0000
+Message-ID: <583244.r5776867262@nixpkgs.nixlore.dev>
+In-Reply-To: <583244@nixpkgs.nixlore.dev>
+References: <583244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583214
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583244#pullrequestreview-5776867262
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7177cae7f9143daf7a4bc3863faa0230edfe10b.
+Approved.
+
+Barks, runs, works. All policies are getting applied correctly. Maybe someone has a better suggestion on how to skip the patch or is this bash fine like this? LGTM otherwise.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
