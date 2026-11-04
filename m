@@ -1,19 +1,27 @@
 From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] carapace: 1.8.1 -> 1.8.2
-Date: Wed, 04 Nov 2026 19:47:34 +0000
-Message-ID: <582839.rc4472494623@nixpkgs.nixlore.dev>
-In-Reply-To: <582839.rc4468922100@nixpkgs.nixlore.dev>
-References: <582839@nixpkgs.nixlore.dev> <582839.rc4468922100@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 19:57:18 +0000
+Message-ID: <582839.c6640661811@nixpkgs.nixlore.dev>
+In-Reply-To: <582839@nixpkgs.nixlore.dev>
+References: <582839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582839#discussion_r4472494623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582839#issuecomment-6640661811
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carapace/package.nix b/pkgs/by-name/ca/carapace/package.nix
+## `nixpkgs-review` result
 
-Hi @MadeInShineA!
-Could you add the changelog metadata entry below to the homepage?
-Thanks so much in advance!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582839`
+Commit: `ce4ce3e3bea994418a79e2b25c575d87f7f0e2f6`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- carapace
