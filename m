@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli: 0.16.7 -> 0.16.11
-Date: Wed, 04 Nov 2026 08:13:30 +0000
-Message-ID: <572445.c6625994111@nixpkgs.nixlore.dev>
-In-Reply-To: <572445@nixpkgs.nixlore.dev>
-References: <572445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crengine-ng: 0.9.13 -> 0.9.15
+Date: Wed, 04 Nov 2026 08:14:33 +0000
+Message-ID: <572476.c6626014134@nixpkgs.nixlore.dev>
+In-Reply-To: <572476@nixpkgs.nixlore.dev>
+References: <572476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572445#issuecomment-6625994111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572476#issuecomment-6626014134
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 572445`
-Commit: [`4216d206aba25d95347a49ab4fc8cd4868eeb9fe`](https://github.com/NixOS/nixpkgs/commit/4216d206aba25d95347a49ab4fc8cd4868eeb9fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4216d206aba25d95347a49ab4fc8cd4868eeb9fe..pull/572445/head))
-Merge: [`5036a40df737b2fcfd1576f16944fc98dbed9592`](https://github.com/NixOS/nixpkgs/commit/5036a40df737b2fcfd1576f16944fc98dbed9592)
+Command: `nixpkgs-review pr 572476`
+Commit: [`8e8211810f4d91c2e9bc15d769d800a295dc274f`](https://github.com/NixOS/nixpkgs/commit/8e8211810f4d91c2e9bc15d769d800a295dc274f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e8211810f4d91c2e9bc15d769d800a295dc274f..pull/572476/head))
+Merge: [`9e1675fc742a50ad4bc2a69db03601111cfc3511`](https://github.com/NixOS/nixpkgs/commit/9e1675fc742a50ad4bc2a69db03601111cfc3511)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41797334027/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41797153820/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fjdwdc52db1f1w3wn25d9qkr7yffpm6v-shaarli-0.16.10-doc \
-  /nix/store/8cg905vansiisk4v57fn56yd27kbz581-shaarli-0.16.10
+  /nix/store/y6v88gfs96r1cczw1sfbm2yl6zlpj993-crengine-ng-0.9.15
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/b0zkxqng51vlza302xjcjcbvaz9px4jk-shaarli-0.16.10-doc \
-  /nix/store/289c795p191b18yxn1yijaladbmnrfsx-shaarli-0.16.10
+  /nix/store/lswik5j68irqcfz73hsvd1klbqgsnb8l-crengine-ng-0.9.15
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,26 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9gd3lr0j375mxg4q4pj1y2nqzivnwzm0-shaarli-0.16.10-doc \
-  /nix/store/7pf7sbjj39cbbk8lyrbq0rziwryclbid-shaarli-0.16.10
+  /nix/store/4gnazgwjkxkf6y047s7hw1c73jh3pfyr-crengine-ng-0.9.15
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- shaarli
+- crengine-ng
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- shaarli
+- crengine-ng
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- shaarli
+- crengine-ng
