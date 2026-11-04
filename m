@@ -1,53 +1,76 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] macvim: 182 -> 184
-Date: Wed, 04 Nov 2026 10:43:04 +0000
-Message-ID: <583138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] macvim: 182 -> 184
+Date: Wed, 04 Nov 2026 10:43:05 +0000
+Message-ID: <583138.patch.f9bf02038a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <583138@nixpkgs.nixlore.dev>
+References: <583138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583138/commits/f9bf02038a2aa43bf1757d7f51954a2d94189d14
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates MacVim to r184 and also enables the `+image` and `+image_popup` features (see `:h popup-image`).
-
-Changelogs:
-- [MacVim r183](https://github.com/macvim-dev/macvim/releases/tag/release-183)
-- [MacVim r184](https://github.com/macvim-dev/macvim/releases/tag/release-184)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583138
-base-commit: 009ded828c9c04e0b999850022ef8a2f9dff4ba1
+ pkgs/applications/editors/vim/macvim.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+index 36e22ddc2b0a..ec16216f649a 100644
+--- a/pkgs/applications/editors/vim/macvim.nix
++++ b/pkgs/applications/editors/vim/macvim.nix
+@@ -3,12 +3,11 @@
+   stdenv,
+   callPackage,
+   fetchFromGitHub,
+-  apple-sdk_14,
+   ncurses,
+   gettext,
+   pkg-config,
+   cscope,
+-  ruby_3_4,
++  ruby_4_0,
+   tcl,
+   perl,
+   luajit,
+@@ -21,8 +20,8 @@
+ 
+ # Try to match MacVim's documented script interface compatibility
+ let
+-  # Ruby 3.4
+-  ruby = ruby_3_4;
++  # Ruby 4.0
++  ruby = ruby_4_0;
+ in
+ 
+ let
+@@ -31,7 +30,7 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "macvim";
+ 
+-  version = "182";
++  version = "184";
+ 
+   src = fetchFromGitHub {
+     owner = "macvim-dev";
+@@ -41,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+         releaseType = if lib.hasInfix "." finalAttrs.version then "prerelease" else "release";
+       in
+       "${releaseType}-${finalAttrs.version}";
+-    hash = "sha256-JEb71wZcvFsz94vb3+gC83BhlEccjlPrpr9RCXDUEIo=";
++    hash = "sha256-1bsoqL5tQiRJT/bS9Usbzzl4ccsJ23lTrN4WlqHrSLc=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -51,9 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   buildInputs = [
+     # MacVim references up to MAC_OS_VERSION_14_0 in its source
+-    # Update this SDK if it adds APIs that use newer versions
++    # Add the SDK here if it adds APIs that use newer versions
+     # (check both MAC_OS_VERSION_* and MAC_OS_X_VERSION_*)
+-    apple-sdk_14
+     gettext
+     ncurses
+     cscope
