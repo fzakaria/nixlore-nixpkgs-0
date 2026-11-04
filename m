@@ -1,38 +1,19 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.9.15 -> 0.4.9.16
-Date: Wed, 04 Nov 2026 15:18:21 +0000
-Message-ID: <583207.patch.70f72769bf47@nixpkgs.nixlore.dev>
-In-Reply-To: <583207@nixpkgs.nixlore.dev>
-References: <583207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.roma: 1.6.0 -> 1.8.0
+Date: Wed, 04 Nov 2026 15:19:05 +0000
+Message-ID: <583193.r5770811032@nixpkgs.nixlore.dev>
+In-Reply-To: <583193@nixpkgs.nixlore.dev>
+References: <583193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583207/commits/70f72769bf47f0f1c8ac0d0cd5664149079e8dbf
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583193#pullrequestreview-5770811032
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.16/ReleaseNotes
-diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.15...tor-0.4.9.16
----
- pkgs/by-name/to/tor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-index 849b3335fcad..1cc5703a21bf 100644
---- a/pkgs/by-name/to/tor/package.nix
-+++ b/pkgs/by-name/to/tor/package.nix
-@@ -46,11 +46,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tor";
--  version = "0.4.9.15";
-+  version = "0.4.9.16";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
--    hash = "sha256-GRH1shamgU7RQ6CLvP8cbcltLKO1Bd+aIYdggKkpY/M=";
-+    hash = "sha256-YYDhkxUvRSW9ylR1FoQZsqIDW5Y8PGAWKhh/huYWDkg=";
-   };
- 
-   outputs = [
+Hashes match, builds fine on x64 linux.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
