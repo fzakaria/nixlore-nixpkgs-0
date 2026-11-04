@@ -1,31 +1,17 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkman: enable structuredAttrs
-Date: Wed, 04 Nov 2026 11:33:43 +0000
-Message-ID: <583157.patch.0f5cc2528ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <583157@nixpkgs.nixlore.dev>
-References: <583157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.5.0 -> 3.5.2
+Date: Wed, 04 Nov 2026 11:36:31 +0000
+Message-ID: <583133.r5767569595@nixpkgs.nixlore.dev>
+In-Reply-To: <583133@nixpkgs.nixlore.dev>
+References: <583133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583157/commits/0f5cc2528ca4b1d1194ac46d9736ce96f4f74a2b
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583133#pullrequestreview-5767569595
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkman/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/da/darkman/package.nix b/pkgs/by-name/da/darkman/package.nix
-index f19f78a56f31..2aa4a19e6182 100644
---- a/pkgs/by-name/da/darkman/package.nix
-+++ b/pkgs/by-name/da/darkman/package.nix
-@@ -10,6 +10,8 @@ buildGoModule (finalAttrs: {
-   pname = "darkman";
-   version = "2.3.1";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitLab {
-     owner = "WhyNotHugo";
-     repo = "darkman";
+The PR's base branch is set to `master`, but this PR causes 2738 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
