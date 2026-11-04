@@ -1,15 +1,15 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.21 -> 1.2.26
-Date: Sun, 01 Nov 2026 12:13:03 +0000
-Message-ID: <549533.closed.1793535183@nixpkgs.nixlore.dev>
-In-Reply-To: <549533@nixpkgs.nixlore.dev>
-References: <549533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.7.19 -> 0.7.21
+Date: Wed, 04 Nov 2026 15:09:57 +0000
+Message-ID: <549430.c6634209681@nixpkgs.nixlore.dev>
+In-Reply-To: <549430@nixpkgs.nixlore.dev>
+References: <549430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549533
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549430#issuecomment-6634209681
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Update already in master
