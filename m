@@ -1,73 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import
-Date: Wed, 04 Nov 2026 08:12:53 +0000
-Message-ID: <583062@nixpkgs.nixlore.dev>
+Subject: freerdp: security issues < 3.32.2 (backport needed)
+Date: Wed, 04 Nov 2026 08:15:01 +0000
+Message-ID: <583063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583063
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3314)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3315)
 
-## [CVE-2026-121588](https://tracker.security.nixos.org/suggestions/by-id/65299) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121588))
+Note: this issue's content was too large to include CVE details directly. See the tracker link above for full information.
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import**
-TeXlyre from 0.11.0 before 0.13.5 contains a stored cross-site scripting vulnerability that allows attackers to execute script by supplying malicious LSP or typesetter recipe icons. Attackers can trick victims into importing a recipe whose icon contains an HTML event handler, persistently accessing local projects and repository credentials.
-
-### References
-
-- [GitHub Security Advisory (GHSA-gg75-v533-34cq)](https://github.com/TeXlyre/texlyre/security/advisories/GHSA-gg75-v533-34cq) (`vendor-advisory`)
-- https://github.com/TeXlyre/texlyre/commit/92b50ca050af8473f0fd51a048a7e1d60dcdb2dc (`patch`)
-- https://github.com/TeXlyre/texlyre/blob/9621db54893cc2203be5aed8615f54a17653be4d/src/components/settings/ToolConfigCards.tsx#L174 (`technical-description`)
-- [VulnCheck Advisory: TeXlyre from 0.11.0 before 0.13.5 Stored XSS via Recipe Icon Import](https://www.vulncheck.com/advisories/texlyre-from-0.11.0-before-0.13.5-stored-xss-via-recipe-icon-import) (`third-party-advisory`)
+- **8.2 HIGH** [CVE-2026-121398](https://tracker.security.nixos.org/suggestions/by-id/65291) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121398))
+- **8.7 HIGH** [CVE-2026-121386](https://tracker.security.nixos.org/suggestions/by-id/65316) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121386))
+- **5.3 MEDIUM** [CVE-2026-121405](https://tracker.security.nixos.org/suggestions/by-id/65339) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121405))
+- **2.3 LOW** [CVE-2026-121411](https://tracker.security.nixos.org/suggestions/by-id/65346) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121411))
+- **7.1 HIGH** [CVE-2026-121402](https://tracker.security.nixos.org/suggestions/by-id/65360) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121402))
+- **5.3 MEDIUM** [CVE-2026-121410](https://tracker.security.nixos.org/suggestions/by-id/65439) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121410))
+- **5.3 MEDIUM** [CVE-2026-121397](https://tracker.security.nixos.org/suggestions/by-id/65442) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121397))
+- **5.3 MEDIUM** [CVE-2026-121401](https://tracker.security.nixos.org/suggestions/by-id/65570) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121401))
+- **7.1 HIGH** [CVE-2026-121412](https://tracker.security.nixos.org/suggestions/by-id/65640) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121412))
+- **5.3 MEDIUM** [CVE-2026-121399](https://tracker.security.nixos.org/suggestions/by-id/65689) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121399))
+- **5.3 MEDIUM** [CVE-2026-121396](https://tracker.security.nixos.org/suggestions/by-id/65705) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121396))
+- **9.1 CRITICAL** [CVE-2026-121392](https://tracker.security.nixos.org/suggestions/by-id/65735) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121392))
+- **8.2 HIGH** [CVE-2026-121409](https://tracker.security.nixos.org/suggestions/by-id/65836) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121409))
+- **7.1 HIGH** [CVE-2026-121407](https://tracker.security.nixos.org/suggestions/by-id/65847) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121407))
+- **7.1 HIGH** [CVE-2026-121404](https://tracker.security.nixos.org/suggestions/by-id/65874) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121404))
+- **5.3 MEDIUM** [CVE-2026-121391](https://tracker.security.nixos.org/suggestions/by-id/65971) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121391))
+- **5.3 MEDIUM** [CVE-2026-121406](https://tracker.security.nixos.org/suggestions/by-id/65979) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121406))
+- **7.1 HIGH** [CVE-2026-121388](https://tracker.security.nixos.org/suggestions/by-id/65330) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121388))
+- **5.3 MEDIUM** [CVE-2026-121387](https://tracker.security.nixos.org/suggestions/by-id/65983) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121387))
+- **6.0 MEDIUM** [CVE-2026-121408](https://tracker.security.nixos.org/suggestions/by-id/66044) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121408))
+- **5.3 MEDIUM** [CVE-2026-121403](https://tracker.security.nixos.org/suggestions/by-id/65925) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121403))
+- **5.3 MEDIUM** [CVE-2026-121390](https://tracker.security.nixos.org/suggestions/by-id/65750) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121390))
+- **2.3 LOW** [CVE-2026-121389](https://tracker.security.nixos.org/suggestions/by-id/65406) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121389))
+- **7.1 HIGH** [CVE-2026-121393](https://tracker.security.nixos.org/suggestions/by-id/65781) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121393))
+- **7.1 HIGH** [CVE-2026-121400](https://tracker.security.nixos.org/suggestions/by-id/65395) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121400))
+- **7.1 HIGH** [CVE-2026-121394](https://tracker.security.nixos.org/suggestions/by-id/65842) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121394))
 
 ## Affected packages
 
-- `texlyre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+texlyre+in%3Atitle+-%3E+in%3Atitle))
-  - 0.13.0@master
-  - 0.13.0@release-26.05
+- `freerdp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+freerdp+in%3Atitle+-%3E+in%3Atitle))
+  - 3.32.2@master
+  - 3.32.0@release-26.05
 
 ## Affected package maintainers
 
-@phanirithvij, @Prince213, @eljamm, @ethancedwards8
+@DeimElias, @cizra
 
 # Next steps
 
@@ -75,4 +57,4 @@ TeXlyre from 0.11.0 before 0.13.5 contains a stored cross-site scripting vulnera
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583062
+GitHub: https://github.com/NixOS/nixpkgs/issues/583063
