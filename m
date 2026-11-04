@@ -1,72 +1,49 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
+From: "suominen" <suominen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnissa-horizon-client: 2606 -> 2609
-Date: Wed, 04 Nov 2026 07:32:20 +0000
-Message-ID: <583030.patch.51d55402f8e6@nixpkgs.nixlore.dev>
-In-Reply-To: <583030@nixpkgs.nixlore.dev>
-References: <583030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reposurgeon: add suominen to maintainers
+Date: Wed, 04 Nov 2026 07:35:44 +0000
+Message-ID: <583031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583030/commits/51d55402f8e69966003fd94d6ae0313f1e249a0a
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583031
+X-GitHub-Login: suominen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnissa-horizon-client/package.nix | 8 ++++----
- pkgs/by-name/om/omnissa-horizon-client/update.sh   | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/om/omnissa-horizon-client/package.nix b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-index 326a695f2683..5e1e4ebc0fba 100644
---- a/pkgs/by-name/om/omnissa-horizon-client/package.nix
-+++ b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-@@ -14,7 +14,7 @@
-   configText ? "",
- }:
- let
--  version = "2606";
-+  version = "2609";
- 
-   sysArch =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-@@ -72,8 +72,8 @@ let
-     pname = "omnissa-horizon-files";
-     inherit version;
-     src = fetchurl {
--      url = "https://download3.omnissa.com/software/CART27FQ2_LIN_2606_TARBALL/Omnissa-Horizon-Client-Linux-2606-8.19.0-32216036411.tar.gz";
--      hash = "sha256-5kpZAPeiY4R3a8WRLLjWLndWXGhqrg7rC4d6EBoC2Ao=";
-+      url = "https://download3.omnissa.com/software/CART27FQ3_LIN_2609_TARBALL/Omnissa-Horizon-Client-Linux-2609-8.20.0-39006907675.tar.gz";
-+      hash = "sha256-wfbJ3gwrxc/iE70Ky9snrejS4UXhTFG1sg+dBQOTkbk=";
-     };
-     nativeBuildInputs = [ makeWrapper ];
-     installPhase = ''
-@@ -121,7 +121,6 @@ let
-           glib
-           gst_all_1.gst-plugins-base
-           gst_all_1.gstreamer
--          gtk2
-           gtk3-x11
-           harfbuzz
-           liberation_ttf
-@@ -151,6 +150,7 @@ let
-           omnissaHorizonClientFiles
-           pango
-           pcsclite
-+          pipewire
-           pixman
-           udev
-           zlib
-diff --git a/pkgs/by-name/om/omnissa-horizon-client/update.sh b/pkgs/by-name/om/omnissa-horizon-client/update.sh
-index bbda0fc1592d..a253923fd7ff 100755
---- a/pkgs/by-name/om/omnissa-horizon-client/update.sh
-+++ b/pkgs/by-name/om/omnissa-horizon-client/update.sh
-@@ -2,7 +2,7 @@
- #!nix-shell -p curl -p jq -p common-updater-scripts -i bash
- set -e
- 
--entryPointURL='https://customerconnect.omnissa.com/channel/public/api/v1.0/products/getRelatedDLGList?locale=en_US&category=desktop_end_user_computing&product=omnissa_horizon_clients&version=8&dlgType=PRODUCT_BINARY'
-+entryPointURL='https://customerconnect.omnissa.com/channel/public/api/v1.0/products/getRelatedDLGList?locale=en_US&category=virtual_desktop_and_apps&product=omnissa_horizon_clients&version=8&dlgType=PRODUCT_BINARY'
- 
- function getTarballMetaUrl {
-     curl "$entryPointURL" | jq -r '
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Ref #576945
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583031
+base-commit: c71344decbf3caf14de7caa4d15c81ae03a76c87
