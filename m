@@ -1,19 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.73.4 -> 0.73.5
-Date: Wed, 04 Nov 2026 21:51:20 +0000
-Message-ID: <582034.r5776362632@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 22:00:55 +0000
+Message-ID: <582034.merged.1793829655@nixpkgs.nixlore.dev>
 In-Reply-To: <582034@nixpkgs.nixlore.dev>
 References: <582034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582034#pullrequestreview-5776362632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582034
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working well for me on x86_64-linux!
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into master as 90100eaa0ab8f5c8e6b5f015a3a77dde84b8c5ac.
