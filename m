@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-repair: 0.64.1 -> 0.64.4
-Date: Wed, 04 Nov 2026 04:01:35 +0000
-Message-ID: <582980.patch.68b6c248e7e9@nixpkgs.nixlore.dev>
-In-Reply-To: <582980@nixpkgs.nixlore.dev>
-References: <582980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7kaa: 2.15.6 -> 2.15.7
+Date: Wed, 04 Nov 2026 04:03:10 +0000
+Message-ID: <582977.c6622210143@nixpkgs.nixlore.dev>
+In-Reply-To: <582977@nixpkgs.nixlore.dev>
+References: <582977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582980/commits/68b6c248e7e9a0a335b1c220acaae66bca0c0906
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582977#issuecomment-6622210143
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/json-repair/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/json-repair/default.nix b/pkgs/development/python-modules/json-repair/default.nix
-index 7b0cbe872a26..c20de2a580e7 100644
---- a/pkgs/development/python-modules/json-repair/default.nix
-+++ b/pkgs/development/python-modules/json-repair/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "json-repair";
--  version = "0.64.1";
-+  version = "0.64.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mangiucugna";
-     repo = "json_repair";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ceWp6dz8YovvktIUIOAUP5pUIrBGbwiik9LaClRzLmo=";
-+    hash = "sha256-I29YHGSxYGdTwszJisN5CYb9atZlnQnEXimBA4dDUME=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 582977`
+Commit: [`e545f759bab94389055d2d040f34dd438e0e3b4f`](https://github.com/NixOS/nixpkgs/commit/e545f759bab94389055d2d040f34dd438e0e3b4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e545f759bab94389055d2d040f34dd438e0e3b4f..pull/582977/head))
+Merge: [`7e76f4c65e79ad25f69e619cee5d19e23292e1cd`](https://github.com/NixOS/nixpkgs/commit/7e76f4c65e79ad25f69e619cee5d19e23292e1cd)
+
+Triggered by @magicquark (198001825)
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/41769973984/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- _7kaa
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- _7kaa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- _7kaa
