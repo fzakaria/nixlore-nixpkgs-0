@@ -1,27 +1,15 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Tue, 03 Nov 2026 09:32:08 +0000
-Message-ID: <524420.rc4452916910@nixpkgs.nixlore.dev>
-In-Reply-To: <524420.rc4452722055@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev> <524420.rc4452722055@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 18:57:27 +0000
+Message-ID: <524420.r5749375081@nixpkgs.nixlore.dev>
+In-Reply-To: <524420@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4452916910
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#pullrequestreview-5749375081
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
-> @@ -0,0 +1,339 @@
-> [...]
-> +            "mysql.service"
-> +            "redis-pelican.service"
-> +          ];
-> +          before = [
-> +            "phpfpm-pelican.service"
-> +            "pelican-queue.service"
-> +          ]
-> +          ++ optional (cfg.webserver == "caddy") "caddy.service";
-
-Actually, I'm not sure. Feel free to disregard.
+Changes requested.
