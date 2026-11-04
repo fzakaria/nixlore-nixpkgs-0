@@ -1,15 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] brave: drop
-Date: Wed, 04 Nov 2026 14:41:34 +0000
-Message-ID: <582874.merged.1793803294@nixpkgs.nixlore.dev>
-In-Reply-To: <582874@nixpkgs.nixlore.dev>
-References: <582874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: fix forced system sqlite
+Date: Wed, 04 Nov 2026 14:44:22 +0000
+Message-ID: <582859.c6633607878@nixpkgs.nixlore.dev>
+In-Reply-To: <582859@nixpkgs.nixlore.dev>
+References: <582859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582874
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582859#issuecomment-6633607878
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 78bcb5b05b9e8af5cea9238a6d4fc6a892399ea1.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 582859`
+Commit: [`c7da3d20823978b392e676bef307845943e97b38`](https://github.com/NixOS/nixpkgs/commit/c7da3d20823978b392e676bef307845943e97b38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7da3d20823978b392e676bef307845943e97b38..pull/582859/head))
+Merge: [`3c6ad3118ace3bfd291b5528793aa9b359ed6113`](https://github.com/NixOS/nixpkgs/commit/3c6ad3118ace3bfd291b5528793aa9b359ed6113)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41846180449/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
