@@ -1,47 +1,52 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reflection: 0.4 -> 0.5
-Date: Wed, 04 Nov 2026 20:33:42 +0000
-Message-ID: <583314.patch.d12d65f8e868@nixpkgs.nixlore.dev>
-In-Reply-To: <583314@nixpkgs.nixlore.dev>
-References: <583314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.google-cloud-spanner: 3.63.0 -> 3.71.0; migrate to active repo
+Date: Wed, 04 Nov 2026 20:38:39 +0000
+Message-ID: <583315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583314/commits/d12d65f8e8683dd2690a74bff76d894295dcd277
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583315
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p2panda/reflection/compare/0.4...0.5
+1. Move off the archived `googleapis/python-spanner` (#579923)
+2. Version bump
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(All done by hand)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/reflection/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/reflection/package.nix b/pkgs/by-name/re/reflection/package.nix
-index e282beb2bb07..20ff24376f27 100644
---- a/pkgs/by-name/re/reflection/package.nix
-+++ b/pkgs/by-name/re/reflection/package.nix
-@@ -26,18 +26,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reflection";
--  version = "0.4";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "p2panda";
-     repo = "reflection";
-     tag = finalAttrs.version;
--    hash = "sha256-VPfYbMAyKv+2lWJ/TcQ7Em6kbutnJQIgbBTEqOnEDcc=";
-+    hash = "sha256-ZkOTF9i3N49QhU3oLrJUEcRL/RhZ8tguPxsoGPFckfk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-3RR/YfJsq0eaRhaVVnocV5R1fbQ6YKsQ3QVZ1dc5HsI=";
-+    hash = "sha256-7ZWpeZ3r9ITcI/IQwPEeNvM9OWlJJGBLx9gZ1KvyWgY=";
-   };
- 
-   env = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/583315
+base-commit: adff9cd5b5af70a101cfb68cba1a8a53c3c853fc
