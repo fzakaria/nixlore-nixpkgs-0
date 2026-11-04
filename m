@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paretosecurity: 0.3.22 -> 0.3.24
-Date: Wed, 04 Nov 2026 07:28:20 +0000
-Message-ID: <583028.patch.2192cdb7ea0f@nixpkgs.nixlore.dev>
-In-Reply-To: <583028@nixpkgs.nixlore.dev>
-References: <583028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6642 -> 6662
+Date: Wed, 04 Nov 2026 07:29:31 +0000
+Message-ID: <583027.c6625250570@nixpkgs.nixlore.dev>
+In-Reply-To: <583027@nixpkgs.nixlore.dev>
+References: <583027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583028/commits/2192cdb7ea0fde6649f9ce394a65cf4b80f37aaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583027#issuecomment-6625250570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paretosecurity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index eac6947918ce..d724a6eb2d47 100644
---- a/pkgs/by-name/pa/paretosecurity/package.nix
-+++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
-     webkitgtk_4_1
-   ];
-   pname = "paretosecurity";
--  version = "0.3.22";
-+  version = "0.3.24";
- 
-   src = fetchFromGitHub {
-     owner = "ParetoSecurity";
-     repo = "agent";
-     rev = finalAttrs.version;
--    hash = "sha256-LNN0rl17pCvosJoftQd5KRDhrjnIntfrSfvkFGKrHKY=";
-+    hash = "sha256-9ZdBtIeUcmMQg4D6vwyMMjvPYxZ4ehQdHeCRJJgzwWk=";
-   };
- 
-   vendorHash = "sha256-tQkiAVrV1Tjv1VlBJWtfP9vBiiK845EBqM7QvJVsVB8=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
