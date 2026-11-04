@@ -1,22 +1,23 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.142.0 -> 1.144.0
-Date: Tue, 03 Nov 2026 12:11:02 +0000
-Message-ID: <580502.rc4454457608@nixpkgs.nixlore.dev>
-In-Reply-To: <580502.rc4422386406@nixpkgs.nixlore.dev>
-References: <580502@nixpkgs.nixlore.dev> <580502.rc4422386406@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 14:15:00 +0000
+Message-ID: <580502.c6632924385@nixpkgs.nixlore.dev>
+In-Reply-To: <580502@nixpkgs.nixlore.dev>
+References: <580502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580502#discussion_r4454457608
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580502#issuecomment-6632924385
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -24,7 +24,6 @@ let
->    plat =
->      {
->        x86_64-linux = "linux-x64";
-> -      x86_64-darwin = "darwin";
-
-Thank you!
+After updating, I get:
+```
+Running phase: unpackPhase
+unpacking source archive /nix/store/nddxnzrjcnlyx5d414506qnq0da0xqb9-VSCode_1.144.0_linux-x64.tar.gz
+source root is VSCode-linux-x64
+setting SOURCE_DATE_EPOCH to timestamp 1793133762 of file "VSCode-linux-x64/bin/copilot-shim/copilot"
+Running phase: patchPhase
+rm: cannot remove 'resources/app/node_modules/@vscode/ripgrep/bin/rg': No such file or directory
+```
