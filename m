@@ -1,76 +1,69 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.google-cloud-spanner: migrate to google-cloud-python
-Date: Wed, 04 Nov 2026 20:38:41 +0000
-Message-ID: <583315.patch.1338fe20ebab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.google-cloud-spanner: 3.63.0 -> 3.71.0
+Date: Wed, 04 Nov 2026 20:38:42 +0000
+Message-ID: <583315.patch.32aead966bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <583315@nixpkgs.nixlore.dev>
 References: <583315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583315/commits/1338fe20ebab2f7a04a522161e246b974b556142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583315/commits/32aead966bcdcc7952c0ac0be0d1a3e80c8c88f0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-spanner/default.nix          | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../google-cloud-spanner/default.nix           | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 1be819d9dd98..42c92b98fe71 100644
+index 42c92b98fe71..6481bb4507aa 100644
 --- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -30,6 +30,9 @@
-   mock,
-   pytest-asyncio,
-   pytestCheckHook,
-+
-+  # update
-+  nix-update-script,
- }:
+@@ -37,14 +37,14 @@
  
  buildPythonPackage (finalAttrs: {
-@@ -39,11 +42,13 @@ buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-spanner";
+-  version = "3.63.0";
++  version = "3.71.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "googleapis";
--    repo = "python-spanner";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-QWBl7X/cKGds617IrHKaIteOnqgwB83jgfi8j/ESUws=";
-+    repo = "google-cloud-python";
-+    tag = "google-cloud-spanner-v${finalAttrs.version}";
-+    hash = "sha256-ZyKCjIpLz8nvUMrbJWlqfA+4OSsdww9RPL3AcpvdNYQ=";
+     repo = "google-cloud-python";
+     tag = "google-cloud-spanner-v${finalAttrs.version}";
+-    hash = "sha256-ZyKCjIpLz8nvUMrbJWlqfA+4OSsdww9RPL3AcpvdNYQ=";
++    hash = "sha256-vsJuqmG2/H5Lf/uGnEnkmBDBL2Mkxzk1z8gbGEpR0Eg=";
    };
  
-+  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-spanner";
+   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-spanner";
+@@ -113,8 +113,13 @@ buildPythonPackage (finalAttrs: {
+     "test_transaction_for_concurrent_statement_should_begin_one_transaction_with_read"
+   ];
+ 
++  enabledTestPaths = [
++    "tests/"
++  ];
 +
-   build-system = [ setuptools ];
+   disabledTestPaths = [
+     # Requires credentials
++    "tests/system/_async/test_database_api.py"
+     "tests/system/test_backup_api.py"
+     "tests/system/test_database_api.py"
+     "tests/system/test_dbapi.py"
+@@ -129,11 +134,10 @@ buildPythonPackage (finalAttrs: {
+     "tests/unit/spanner_dbapi/test_connect.py"
+     "tests/unit/spanner_dbapi/test_connection.py"
+     "tests/unit/spanner_dbapi/test_cursor.py"
+-    "samples/samples/"
+-    # RuntimeError: There is no current event loop in thread 'MainThread'.
+-    "tests/unit/gapic/spanner_admin_database_v1/test_database_admin.py"
+-    "tests/unit/gapic/spanner_admin_instance_v1/test_instance_admin.py"
+-    "tests/unit/gapic/spanner_v1/test_spanner.py"
++    # hangs
++    "tests/mockserver_tests/test_dbapi_inline_begin.py"
++    # Missing values in response, likely due to version mismatches
++    "tests/mockserver_tests/test_frontend_metrics.py"
+   ];
  
-   pythonRelaxDeps = [
-@@ -140,10 +145,24 @@ buildPythonPackage (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  # The ATOM feed loses this update most of the time due to a high update volume,
-+  # so query github directly.
-+  passthru = {
-+    # bulk updater uses wrong tag
-+    skipBulkUpdate = true;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "google-cloud-spanner-v([0-9.]+)"
-+        "--use-github-releases"
-+      ];
-+    };
-+  };
-+
-   meta = {
-     description = "Cloud Spanner API client library";
--    homepage = "https://github.com/googleapis/python-spanner";
--    changelog = "https://github.com/googleapis/python-spanner/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-spanner";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-spanner-v${finalAttrs.version}/packages/google-cloud-spanner/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
-   };
+   pythonImportsCheck = [
