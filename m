@@ -1,52 +1,82 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_zulip:_5.13.2_=E2=86=92_5.14.2?=
-Date: Wed, 04 Nov 2026 05:05:01 +0000
-Message-ID: <582993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.13.2_=E2=86=92_5.14.2?=
+Date: Wed, 04 Nov 2026 05:05:02 +0000
+Message-ID: <582993.patch.71590c12b365@nixpkgs.nixlore.dev>
+In-Reply-To: <582993@nixpkgs.nixlore.dev>
+References: <582993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582993/commits/71590c12b36573bd22ab53381972cb14f41f882c
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade the Zulip Desktop client from 5.13.2 to 5.14.2.
-
-- https://github.com/zulip/zulip-desktop/releases/tag/v5.14.2
-- https://github.com/zulip/zulip-desktop/compare/v5.13.2...v5.14.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582993
-base-commit: f95b3ae9afb6d393c618f4a22da0b3fdb654e40a
+ pkgs/by-name/zu/zulip/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
+index 8ac5545f098c..cc3ae0452e6e 100644
+--- a/pkgs/by-name/zu/zulip/package.nix
++++ b/pkgs/by-name/zu/zulip/package.nix
+@@ -7,25 +7,25 @@
+   pnpm_12,
+   pnpmConfigHook,
+   python3,
+-  electron_44,
++  electron_45,
+   makeDesktopItem,
+   makeBinaryWrapper,
+   copyDesktopItems,
+ }:
+ 
+ let
+-  electron = electron_44;
++  electron = electron_45;
+   pnpm = pnpm_12;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zulip";
+-  version = "5.13.2";
++  version = "5.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "zulip";
+     repo = "zulip-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QFKyslnO+C64ursHyFWFbBzOqFHFXwiavDNfA13eJww=";
++    hash = "sha256-RyYRwD3bx+ZnVhFscf5fK8D0K8TQ+QnbtiZ8CUZiH50=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -34,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-7F1mRrNgU9Ki7yfkz46LXgw10bY5roJP12oo4wSg91s=";
++    fetcherVersion = 5;
++    hash = "sha256-7U26LEHueQzNURp8sQuHwzc7zHD0mNXMCxPTeMf0s4Y=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = "zulip";
++      name = "org.zulip.Zulip";
+       exec = "zulip %U";
+       icon = "zulip";
+       desktopName = "Zulip";
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+         "Network"
+         "InstantMessaging"
+       ];
+-      startupWMClass = "Zulip";
++      startupWMClass = "org.zulip.Zulip";
+       terminal = false;
+     })
+   ];
