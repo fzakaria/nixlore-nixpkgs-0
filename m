@@ -1,54 +1,52 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
-Date: Wed, 04 Nov 2026 19:05:12 +0000
-Message-ID: <583290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llama-cpp: 0.8.0 -> 0.9.0
+Date: Wed, 04 Nov 2026 19:05:13 +0000
+Message-ID: <583290.patch.93447c33faf5@nixpkgs.nixlore.dev>
+In-Reply-To: <583290@nixpkgs.nixlore.dev>
+References: <583290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290/commits/93447c33faf58ec72d5e0f95eabba1aad1ed4bc9
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/ggml-org/llama.cpp/compare/v0.8.0...v0.9.0
-Changelog: https://github.com/ggml-org/llama.cpp/releases/tag/v0.9.0
-
-FRom the changelog:
-
-> This release adds OCP FP8 E4M3 quantization support, […] Four new architectures are supported (Clover, Limite, Metis-1.6 and Mistral Large 4), […]
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode (GPT 6.1 Terra)
+Co-Authored-By: Katsumi Takeuchi <contact@recutita.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583290
-base-commit: fa97421de3d65ef925d13a8730c50a7943574a83
+ pkgs/by-name/ll/llama-cpp/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 3365bb8aa2f9..7ed4a3e80992 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -102,7 +102,7 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "llama-cpp";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -116,7 +116,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WQAtD8Hos6fEtgPQId7nZiLGyP4asAMKJYEXZid1nqc=";
++    hash = "sha256-6LqtpfqTAbYUr/wPPBAM/dXHv3LDTg+1A81k/cFcAjY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -259,6 +259,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     "test-arg-parser"
+     "test-thread-safety"
+     "test-llama-context-model"
++    # Tests convert_hf_to_gguf, which is not installed, and needs torch.
++    "test-conversion-fp8"
+   ]
+   # icpx DAZ/FTZ makes nlohmann treat 5e-324 as 0 and pass 0.0 to Python.
+   ++ optionals syclSupport [
