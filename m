@@ -1,53 +1,53 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "mirdukkkkk" <karmulav@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wails3: 3.0.0-beta.3 -> 3.1.0
-Date: Wed, 04 Nov 2026 11:29:33 +0000
-Message-ID: <583153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wails3: 3.0.0-beta.3 -> 3.1.0
+Date: Wed, 04 Nov 2026 11:29:34 +0000
+Message-ID: <583153.patch.669d15ee768d@nixpkgs.nixlore.dev>
+In-Reply-To: <583153@nixpkgs.nixlore.dev>
+References: <583153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583153/commits/669d15ee768df50ec950876410f07238c86c4d07
 X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `wails3` to 3.1.0.
-
-Ref #583130
-
-Changelog: https://github.com/wailsapp/wails/releases/tag/v3.1.0 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583153
-base-commit: 302f29c7b0d29921245aa6cc2e94ed11b6993407
+ pkgs/by-name/wa/wails3/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wails3/package.nix b/pkgs/by-name/wa/wails3/package.nix
+index d7f277e83f42..65725a0b69b9 100644
+--- a/pkgs/by-name/wa/wails3/package.nix
++++ b/pkgs/by-name/wa/wails3/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "wails3";
+-  version = "3.0.0-beta.3";
++  version = "3.1.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,15 +17,19 @@ buildGoModule (finalAttrs: {
+     owner = "wailsapp";
+     repo = "wails";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bQIiE2Ah0MnIJUVSHZy8nUK3E6WGjI/qrxMwM+zy+Ww=";
++    hash = "sha256-Eqi2QEOdgjeJXYRtFJSYgqovDXn8PFoF5QExwhFg/+8=";
+   };
+ 
+   sourceRoot = "source/v3";
+ 
+-  vendorHash = "sha256-evBFmY8hyd0PqUbcoigZ/6h/j3k8pGJSqry45z6L/1k=";
++  vendorHash = "sha256-VmWjstXfAcbNf/3XpP6pUPbq5K3EApSCANFVzKsruVE=";
+ 
+   subPackages = [ "cmd/wails3" ];
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ webkitgtk_6_0 ];
+ 
