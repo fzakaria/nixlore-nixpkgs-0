@@ -1,27 +1,25 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teams/redox: init
-Date: Mon, 02 Nov 2026 11:06:34 +0000
-Message-ID: <475235.rc4441626253@nixpkgs.nixlore.dev>
-In-Reply-To: <475235.rc4440322171@nixpkgs.nixlore.dev>
-References: <475235@nixpkgs.nixlore.dev> <475235.rc4440322171@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 04:50:29 +0000
+Message-ID: <475235.rc4463715685@nixpkgs.nixlore.dev>
+In-Reply-To: <475235.patch.7cb0c8ba58c1@nixpkgs.nixlore.dev>
+References: <475235@nixpkgs.nixlore.dev> <475235.patch.7cb0c8ba58c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475235#discussion_r4441626253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475235#discussion_r4463715685
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -691,6 +691,17 @@ with lib.maintainers;
-> [...]
+> @@ -700,6 +700,15 @@ with lib.maintainers;
+>      github = "redis";
 >    };
 >  
 > +  redox = {
 > +    members = [
-> +      theoparis
 > +      eveeifyeve
 > +      ericson2314
-> +      anderscs
 
-Removed, feel free to create a pr to add yourself back if you wanted to rejoin again.
+@Ericson2314 Do you still want to stay in this team? I am asking you because we have had a lot of people pull out from the team.
