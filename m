@@ -1,54 +1,45 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hdf5_2: fix mpi build
-Date: Wed, 04 Nov 2026 08:57:12 +0000
-Message-ID: <583109.patch.fc3100dfe6a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hdf5_2: fix cmake outputs
+Date: Wed, 04 Nov 2026 08:57:13 +0000
+Message-ID: <583109.patch.e33f36122f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <583109@nixpkgs.nixlore.dev>
 References: <583109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583109/commits/fc3100dfe6a1d138fadbe69610c6d94afebb3459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583109/commits/e33f36122f3a1a62ccb140c6e42425d1a10a807f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5_2/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/hd/hdf5_2/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 7ba5180ae358..361b1df6806f 100644
+index 361b1df6806f..c865e43e4f48 100644
 --- a/pkgs/by-name/hd/hdf5_2/package.nix
 +++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -7,6 +7,7 @@
-   ninja,
-   gfortran,
-   mpi,
-+  mpiCheckPhaseHook,
-   jdk,
-   libaec,
-   zlib,
-@@ -107,7 +108,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     ctestCheckHook
-   ]
--  ++ lib.optional fortranSupport gfortran;
-+  ++ lib.optional fortranSupport gfortran
-+  # FindMPI locates MPI through the mpicc compiler wrapper
-+  ++ lib.optionals mpiSupport [
-+    mpi
-+    mpiCheckPhaseHook
-+  ];
+@@ -67,7 +67,21 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src/CMakeLists.txt fortran/src/CMakeLists.txt c++/src/CMakeLists.txt hl/c++/src/CMakeLists.txt hl/fortran/src/CMakeLists.txt hl/src/CMakeLists.txt \
+       --replace-fail '\''${exec_prefix}/''${HDF5_INSTALL_LIB_DIR}' '"''${HDF5_INSTALL_LIB_DIR}"' \
+-      --replace-fail '\''${prefix}/''${HDF5_INSTALL_INCLUDE_DIR}' '"''${HDF5_INSTALL_LIB_DIR}"'
++      --replace-fail '\''${prefix}/''${HDF5_INSTALL_INCLUDE_DIR}' '"''${HDF5_INSTALL_INCLUDE_DIR}"'
++
++    # HDF5_INSTALL_INCLUDE_DIR is absolute (CMAKE_INSTALL_INCLUDEDIR), so prefixing
++    # it with $<INSTALL_PREFIX> yields ''${_IMPORT_PREFIX}//nix/store/... in the
++    # exported targets. INSTALL_INTERFACE handles relative paths on its own.
++    for f in $(grep -rlF --include=CMakeLists.txt '$<INSTALL_PREFIX>/''${HDF5_INSTALL_INCLUDE_DIR}' .); do
++      substituteInPlace "$f" \
++        --replace-fail '$<INSTALL_PREFIX>/''${HDF5_INSTALL_INCLUDE_DIR}' "\''${HDF5_INSTALL_INCLUDE_DIR}"
++    done
++
++    # The hardcoded relative "include" is resolved against $out, which has no headers.
++    for f in $(grep -rlF --include=CMakeLists.txt 'INCLUDES DESTINATION include' .); do
++      substituteInPlace "$f" \
++        --replace-fail 'INCLUDES DESTINATION include' "INCLUDES DESTINATION \''${HDF5_INSTALL_INCLUDE_DIR}"
++    done
  
-   buildInputs = lib.optional javaSupport jdk;
- 
-@@ -142,7 +148,8 @@ stdenv.mkDerivation (finalAttrs: {
-       with stdenv.hostPlatform; !(isDarwin && isx86_64)
-     ))
-   ]
--  ++ lib.optional (apiVersion != null) (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion);
-+  ++ lib.optional (apiVersion != null) (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion)
-+  ++ lib.optional mpiSupport (lib.cmakeFeature "MPIEXEC_MAX_NUMPROCS" "2");
- 
-   doCheck = true;
- 
+     # The install prefix variables are a mess and break with abolsute paths,
+     # as well as don't seem to know what is what.
