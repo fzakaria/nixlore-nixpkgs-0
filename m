@@ -1,55 +1,68 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libhwy: Extend EMU128 borked status to GCC16 on powerpc64-linux
-Date: Wed, 04 Nov 2026 13:40:07 +0000
-Message-ID: <583192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhwy: Extend EMU128 borked status to GCC16 on powerpc64-linux
+Date: Wed, 04 Nov 2026 13:40:08 +0000
+Message-ID: <583192.patch.a7c8d420dd2c@nixpkgs.nixlore.dev>
+In-Reply-To: <583192@nixpkgs.nixlore.dev>
+References: <583192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583192/commits/a7c8d420dd2c356d6153cb68b039eea8656614ad
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With it enabled, a test in Highway itself is borked (https://github.com/google/highway/pull/3024#issuecomment-4353363794, https://github.com/google/highway/pull/3027#discussion_r3176165520), and it causes >140 tests to become borked in `libjxl`'s test suite.
-
-Implemented this as an always-applied patch that with a placeholder that can be `replaceVars`'d to avoid bitrot - on platforms that aren't powerpc64-linux, we just insert back the original value. This felt more robust than using `substituteInPlace`. Likely needs to be adjusted on a future bump: https://github.com/google/highway/commit/9053887f8bdba3fee7eb26148e2a752f7835341f
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-    (causes rebuilds to avoid bitrot, functionally no-op though)
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-    (no more test failures in `libhwy` or `libjxl`)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Causes failure in highway's own test suite, and >140 failures in libjxl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583192
-base-commit: dce2f3a0fbf7e185a9768a214e209e3b53b862cd
+ .../li/libhwy/extend-broken-emu128-check.patch      | 13 +++++++++++++
+ pkgs/by-name/li/libhwy/package.nix                  | 10 ++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/li/libhwy/extend-broken-emu128-check.patch
+
+diff --git a/pkgs/by-name/li/libhwy/extend-broken-emu128-check.patch b/pkgs/by-name/li/libhwy/extend-broken-emu128-check.patch
+new file mode 100644
+index 000000000000..71e092607987
+--- /dev/null
++++ b/pkgs/by-name/li/libhwy/extend-broken-emu128-check.patch
+@@ -0,0 +1,13 @@
++diff --git a/hwy/detect_targets.h b/hwy/detect_targets.h
++index 16d59c21..bf5b5ceb 100644
++--- a/hwy/detect_targets.h
+++++ b/hwy/detect_targets.h
++@@ -408,7 +408,7 @@
++ // because it affects the fallback target, which must always be enabled. If 1,
++ // we instead choose HWY_SCALAR even without HWY_COMPILE_ONLY_SCALAR being set.
++ #if !defined(HWY_BROKEN_EMU128)  // allow overriding
++-#if (HWY_COMPILER_GCC_ACTUAL && HWY_COMPILER_GCC_ACTUAL < 1600) || \
+++#if (HWY_COMPILER_GCC_ACTUAL && HWY_COMPILER_GCC_ACTUAL < @gccMajorVersionWithBorkedEmu128@00) || \
++     defined(HWY_NO_LIBCXX)
++ #define HWY_BROKEN_EMU128 1
++ #else
+diff --git a/pkgs/by-name/li/libhwy/package.nix b/pkgs/by-name/li/libhwy/package.nix
+index b9b9e612adab..5fd4b0dcdcdb 100644
+--- a/pkgs/by-name/li/libhwy/package.nix
++++ b/pkgs/by-name/li/libhwy/package.nix
+@@ -6,6 +6,7 @@
+   gtest,
+   fetchFromGitHub,
+   fetchpatch,
++  replaceVars,
+   testers,
+   nix-update-script,
+ }:
+@@ -31,6 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./move-contrib-to-its-own-output.patch
+ 
++    # EMU128 still seems busted w/ GCC16 on at least powerpc64-linux
++    # https://github.com/google/highway/pull/3024
++    # https://github.com/google/highway/pull/3027
++    # Having it as the fallback w/ GCC16 causes >140 failures in libjxl test suite, all goes away with SCALAR
++    (replaceVars ./extend-broken-emu128-check.patch {
++      gccMajorVersionWithBorkedEmu128 =
++        if (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isBigEndian) then "17" else "16";
++    })
++
+     # backport GCC 16/aarch64 fix
+     (fetchpatch {
+       url = "https://github.com/google/highway/commit/8a0da774fe6b3f9ab02f5f33e763b8c2133f38fc.patch";
