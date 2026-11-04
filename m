@@ -1,65 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: 0.106.0 -> 0.106.1
-Date: Wed, 04 Nov 2026 08:34:24 +0000
-Message-ID: <583098.patch.f6c0824d4794@nixpkgs.nixlore.dev>
-In-Reply-To: <583098@nixpkgs.nixlore.dev>
-References: <583098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anomaly-hex: init at 3.3.0
+Date: Wed, 04 Nov 2026 08:35:38 +0000
+Message-ID: <583099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583098/commits/f6c0824d47942c9860d2e4c7053fdcbca5b82239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583099
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trilium-desktop/package.nix | 8 ++++----
- pkgs/by-name/tr/trilium-server/package.nix  | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+[Hex](https://anoma.ly/hex/) is a local-first voice dictation app by Anomaly ([source](https://github.com/anomalyco/hex), MIT). This PR packages it as `anomaly-hex`, because `hex` is already taken by the hexdump tool. The name follows upstream's app ID `anomaly.hex`. The binary is still `hex`.
 
-diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-index 895b2a802106..d1565ada4a06 100644
---- a/pkgs/by-name/tr/trilium-desktop/package.nix
-+++ b/pkgs/by-name/tr/trilium-desktop/package.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.106.0";
-+  version = "0.106.1";
- 
-   triliumSource = os: arch: hash: {
-     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
-@@ -26,9 +26,9 @@ let
-   darwinSource = triliumSource "macos";
- 
-   # exposed like this for update.sh
--  x86_64-linux.hash = "sha256-7tNdk1m5aryKuuLUxpCcoLSPlNgZnN/kzkhbdvm4G/Q=";
--  aarch64-linux.hash = "sha256-ie8xGTCxfe+zLgHMZXqrOEYshIi1XHA5ZtzVMXdxVLU=";
--  aarch64-darwin.hash = "sha256-R1namqGh9scFL9tUfXKsSsU5RjF90J6oiVg5FLRD8kI=";
-+  x86_64-linux.hash = "sha256-17vbwXptOxJfDHaTU0XptKktiJ0StHCR4h/u0ZZtDtw=";
-+  aarch64-linux.hash = "sha256-ld7p3Dk1NAfXO6JchulzdQPfhkYR4QemiXGBnTLsfpo=";
-+  aarch64-darwin.hash = "sha256-sexaeZ+saWNd8euPKUDyHAf3bnY4gGSfEj9yNFWiaCs=";
- 
-   sources = {
-     x86_64-linux = linuxSource "x64" x86_64-linux.hash;
-diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
-index c3101d80c15c..9d999a4005b2 100644
---- a/pkgs/by-name/tr/trilium-server/package.nix
-+++ b/pkgs/by-name/tr/trilium-server/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- let
--  version = "0.106.0";
-+  version = "0.106.1";
- 
-   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
--  serverSource_x64.hash = "sha256-xpOijrhtKJLjBVPY/ZoXH01y5cdvAt0/szX2vUdrauw=";
-+  serverSource_x64.hash = "sha256-WbWR275Cizo4pJPYlUuwOE8RjFyT5F2b/YuJJwwo1iA=";
-   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
--  serverSource_arm64.hash = "sha256-di+BwgYiHIpqxSN0TKy7KWk2lq1/F7Bf81hfPSl9jxw=";
-+  serverSource_arm64.hash = "sha256-COw0h0egWCX7Bhtz9LewYC2Y9xx8Tf7KZqBa93DbvsE=";
- 
-   serverSource =
-     if stdenv.hostPlatform.isx86_64 then
+The derivation is adapted from upstream's own [`nix/package.nix`](https://github.com/anomalyco/hex/blob/v3.3.0/nix/package.nix) at the same tag. It runs the upstream test suite (1455 passed, 20 `#[ignore]`d upstream). Hex's built-in updater detects a `/nix/store` install and never replaces itself, so no patching is needed.
+
+Only `x86_64-linux` for now, matching the 3.3.0 upstream flake. aarch64-linux can follow with the next bump.
+
+AI disclosure: I used OpenCode with Claude Opus 5.5 (`claude-opus-5-5`) to draft the derivation and this description. I reviewed both and tested the build myself. The commit carries an `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583099
+base-commit: c9e1c5f1b197a28c6935b297a3b2772a9ff69c0b
