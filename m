@@ -1,46 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feh: add desktop item to associate feh with images
-Date: Wed, 04 Nov 2026 07:44:34 +0000
-Message-ID: <583017.c6625497619@nixpkgs.nixlore.dev>
-In-Reply-To: <583017@nixpkgs.nixlore.dev>
-References: <583017@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 08:01:40 +0000
+Message-ID: <583017.rc4465092517@nixpkgs.nixlore.dev>
+In-Reply-To: <583017.patch.2daaf1d59d7b@nixpkgs.nixlore.dev>
+References: <583017@nixpkgs.nixlore.dev> <583017.patch.2daaf1d59d7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583017#issuecomment-6625497619
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583017#discussion_r4465092517
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fe/feh/package.nix b/pkgs/by-name/fe/feh/package.nix
+> @@ -54,6 +55,32 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional stdenv.hostPlatform.isDarwin "verscmp=0"
+>    ++ lib.optional enableAutoreload "inotify=1";
+>  
+> +  desktopItems = [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+`feh` [bundles its own](https://codeberg.org/derf/feh/src/branch/master/share/applications) desktop file that should/could be made as part of the build process.
 
-Command: `nixpkgs-review pr 583017 -p feh`
-Commit: [`2daaf1d59d7b4eed9b2c53e2dbfe0cb4d9be7b27`](https://github.com/NixOS/nixpkgs/commit/2daaf1d59d7b4eed9b2c53e2dbfe0cb4d9be7b27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2daaf1d59d7b4eed9b2c53e2dbfe0cb4d9be7b27..pull/583017/head))
-Merge: [`1dcc840d208972433159f28ef0fdc437e5fbccc8`](https://github.com/NixOS/nixpkgs/commit/1dcc840d208972433159f28ef0fdc437e5fbccc8)
+That said, I am not opposed to including one in the way that you have.
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/41793855856/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- feh
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- feh
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- feh
+It might be worth taking some inspiration from the upstream one for things like the categories.
