@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.banacorn.agda-mode: 0.10.9 -> 0.10.11
-Date: Wed, 04 Nov 2026 21:59:58 +0000
-Message-ID: <583257.merged.1793829598@nixpkgs.nixlore.dev>
-In-Reply-To: <583257@nixpkgs.nixlore.dev>
-References: <583257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
+Date: Wed, 04 Nov 2026 22:12:21 +0000
+Message-ID: <583290.c6643448695@nixpkgs.nixlore.dev>
+In-Reply-To: <583290@nixpkgs.nixlore.dev>
+References: <583290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583257
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290#issuecomment-6643448695
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0462a98fd5b6caa81fa33eb3d53abf1e460cef14.
+Tested the Web UI with a simple Qwen model with the CUDA backend, built with CUDA 13.4. Haven't tried any of the new features though.
