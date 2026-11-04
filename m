@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dolphin: 0-unstable-2026-10-23 -> 0-unstable-2026-10-29
-Date: Wed, 04 Nov 2026 10:04:53 +0000
-Message-ID: <583125.patch.ecaa944adf26@nixpkgs.nixlore.dev>
-In-Reply-To: <583125@nixpkgs.nixlore.dev>
-References: <583125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bx-python: 0.14.0 -> 0.16.0
+Date: Wed, 04 Nov 2026 10:05:29 +0000
+Message-ID: <583121.c6628046131@nixpkgs.nixlore.dev>
+In-Reply-To: <583121@nixpkgs.nixlore.dev>
+References: <583121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583125/commits/ecaa944adf26523cbb39a523670db5a800032420
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583121#issuecomment-6628046131
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/dolphin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/dolphin.nix b/pkgs/by-name/li/libretroPackages/cores/dolphin.nix
-index 724f47da151c..ee226adf95cc 100644
---- a/pkgs/by-name/li/libretroPackages/cores/dolphin.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/dolphin.nix
-@@ -20,13 +20,13 @@
- }:
- mkLibretroCore {
-   core = "dolphin";
--  version = "0-unstable-2026-10-23";
-+  version = "0-unstable-2026-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "dolphin";
--    rev = "eb68258ab5559a5c6dc8011bf9a746a0d1bab48e";
--    hash = "sha256-uJ3e3fybVVrMbNYYz1oOGMCM7+q48r2bqLWQDH9O9Fs=";
-+    rev = "b93001ed50c8b34e6ead4eed713c2005a80386e4";
-+    hash = "sha256-MzGXESJfTl0gJb1/y5tldLNScId9gO66LrDyP178l94=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583121`
+Commit: `e0a0d6c13bbda4038f87df08952571f749ea83bb`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- hap-py
+- python314Packages.bx-python
+- python313Packages.bx-python
