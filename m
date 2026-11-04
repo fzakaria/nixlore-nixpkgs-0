@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: add patch for xss via icon
-Date: Wed, 04 Nov 2026 12:26:41 +0000
-Message-ID: <583113.merged.1793795201@nixpkgs.nixlore.dev>
-In-Reply-To: <583113@nixpkgs.nixlore.dev>
-References: <583113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.106.6 -> 1.108.0
+Date: Wed, 04 Nov 2026 12:28:05 +0000
+Message-ID: <583162.c6630594515@nixpkgs.nixlore.dev>
+In-Reply-To: <583162@nixpkgs.nixlore.dev>
+References: <583162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583113
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583162#issuecomment-6630594515
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as eec005ac1211ca252eba97819c957e50ebfc8b87.
+Hold on, this broke the `litellm-proxy-extras` build now due to a version mismatch.
