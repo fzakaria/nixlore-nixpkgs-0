@@ -1,32 +1,51 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] maintainers/teams: document evolution and split of cuda team
-Date: Wed, 04 Nov 2026 23:24:50 +0000
-Message-ID: <583373.rc4474624841@nixpkgs.nixlore.dev>
-In-Reply-To: <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
-References: <583373@nixpkgs.nixlore.dev> <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-llvm-cov: 0.9.0 -> 0.9.1
+Date: Wed, 04 Nov 2026 23:24:56 +0000
+Message-ID: <583377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583373#discussion_r4474624841
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583377
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -181,6 +181,20 @@ with lib.maintainers;
->  
->    cuda = {
->      github = "cuda-maintainers";
-> +    members = [
-> +      connorbaker
-> +      GaetanLepage
+## Things done
 
-CC @NixOS/cuda-maintainers cuda-ng  maintainers, idk if you still want to be part of the same _Nixpkgs_ team. I presume that you want a team without me.
+https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.9.1
 
-But seeing as you also want to radically change the Team's mission and make it CUDA-specific instead of general HPC/SciComp/GPGPU, this means you will have to abandon the "Nixpkgs CUDA" brand, the `lib.teams.cuda` name, and the `@NixOS/cuda-maintainers` tag. In that case, you still haven't told me what you would like to be named. I've been using the phrase "NixOS Foundation CUDA Team" in prose, which is a mouthful, and picked `cuda-ng` arbitrarily here. Could make it `NixOS NVIDIA Team`, that's probably the most factual?
+Note: this targets `staging-next` since fixing the build requires https://github.com/NixOS/nixpkgs/pull/578990 which is not yet merged into `master`
 
-If Flox=Board=SC wants to claim "authority" to dictate that a Nixpkgs team member must stop their work and give way to a new competing team wishing pursue a different (competing) mission but under the old name for the sake of saving Flox=Board's reputation for the n'th time, the SC must also admit claiming authority over the committer list and the technical direction of Nixpkgs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The SC should think carefully about what do they mean when they say they "removed" someone from "the CUDA Team": which of the two CUDA Teams do they mean, the `{SomeoneSerge}` "CUDA Team" pursuing "support for Accelerated SciComp" and pushing for self-employed maintainers, or the competing `{connorbaker, dhoffer, glepage, yoriksar}` "CUDA Team" pursuing "`cudaPackages` and mistral libraries" and pushing for employed-only maintainers? They need to answer for themselves, who precisely are they to decide that one is real and the other is not, that `{SomeoneSerge}` did not exist and has no right to self-determination or should abandon its mission.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Fundamentally, the time bomb was left by the NCA.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583377
+base-commit: 5c38595a7d3485aefd45a905ef7458d6aa3e2ac8
