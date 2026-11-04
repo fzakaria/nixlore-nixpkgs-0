@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spiderpy: drop
-Date: Wed, 04 Nov 2026 14:03:57 +0000
-Message-ID: <583013.merged.1793801037@nixpkgs.nixlore.dev>
-In-Reply-To: <583013@nixpkgs.nixlore.dev>
-References: <583013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfyui: 0.42.5 -> 0.44.0
+Date: Wed, 04 Nov 2026 14:04:15 +0000
+Message-ID: <583003.merged.1793801055@nixpkgs.nixlore.dev>
+In-Reply-To: <583003@nixpkgs.nixlore.dev>
+References: <583003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583003
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af9dcb107f03a8d6437d3ae9198d51e2654039a.
+Merged into master as e55b4abaeef1bb9ab8be2100d13f0dc76afcc9eb.
