@@ -1,23 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnidiff: init at 0.3.0
-Date: Wed, 04 Nov 2026 06:08:13 +0000
-Message-ID: <581923.rc4464227037@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.3ddc5400d467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unftp: 0.15.2 -> 0.16.0
+Date: Wed, 04 Nov 2026 07:25:45 +0000
+Message-ID: <581935.r5764735304@nixpkgs.nixlore.dev>
+In-Reply-To: <581935@nixpkgs.nixlore.dev>
+References: <581935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r4464227037
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581935#pullrequestreview-5764735304
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+Approved.
 
-```suggestion
-    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-```
-
-Else it would eval to smth like https://github.com/ivankovic/omnidiff/blob/refs/tags/v0.36.2/CHANGELOG.md which isn't a valid GitHub link.
-
-`rev` defaults too `"refs/tags/${tag}"`
+Reviewed-by: AiyionPrime <AiyionPrime@users.noreply.github.com>
