@@ -1,13 +1,13 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "charlycoste" <charlycoste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ast-metrics: init at 0.43.1
-Date: Wed, 04 Nov 2026 10:47:31 +0000
-Message-ID: <562000.rc4466541565@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 10:50:19 +0000
+Message-ID: <562000.rc4466564600@nixpkgs.nixlore.dev>
 In-Reply-To: <562000.rc4446480088@nixpkgs.nixlore.dev>
 References: <562000@nixpkgs.nixlore.dev> <562000.rc4446480088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#discussion_r4466541565
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#discussion_r4466564600
+X-GitHub-Login: charlycoste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://ast-metrics.dev/";
 > +    changelog = "https://github.com/ast-metrics/ast-metrics/releases/tag/v${finalAttrs.version}";
 
-`nix-instantiate --eval --expr '(import ./. {}).ast-metrics.meta.changelog'`
+Perfect. Thank you !
