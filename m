@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnscrypt-proxy: 2.1.18 -> 2.1.20, add maintainer, enable checkPhase
-Date: Tue, 03 Nov 2026 20:08:34 +0000
-Message-ID: <576681.merged.1793736514@nixpkgs.nixlore.dev>
-In-Reply-To: <576681@nixpkgs.nixlore.dev>
-References: <576681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 7.3
+Date: Wed, 04 Nov 2026 04:52:28 +0000
+Message-ID: <576602.c6622888034@nixpkgs.nixlore.dev>
+In-Reply-To: <576602@nixpkgs.nixlore.dev>
+References: <576602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576602#issuecomment-6622888034
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d3b8db48266c17be0b5f9c6360c3ecfbac3d1f5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7901
