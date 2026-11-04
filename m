@@ -1,22 +1,36 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] various: fix darwin builds and unbreak (4/4)
-Date: Wed, 04 Nov 2026 09:24:28 +0000
-Message-ID: <581958.rc4465851047@nixpkgs.nixlore.dev>
-In-Reply-To: <581958.rc4465762103@nixpkgs.nixlore.dev>
-References: <581958@nixpkgs.nixlore.dev> <581958.rc4465762103@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 21:10:06 +0000
+Message-ID: <581958.c6642191245@nixpkgs.nixlore.dev>
+In-Reply-To: <581958@nixpkgs.nixlore.dev>
+References: <581958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581958#discussion_r4465851047
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581958#issuecomment-6642191245
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pomodoro/package.nix b/pkgs/by-name/po/pomodoro/package.nix
-> @@ -16,15 +16,20 @@ rustPlatform.buildRustPackage {
->      sha256 = "sha256-ZA1q1YVJcdSUF9NTikyT3vrRnqbsu5plzRI2gMu+qnQ=";
->    };
->  
-> +  # the Darwin sandbox forbids writing to ~/.cache/clang, so we override CLANG_MODULE_CACHE_PATH
+## `nixpkgs-review` result
 
-IIRC the cargo setup/configure hook does verify that the lockfile between the cargo deps and src match, so failing to update the hash should result in a build failure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581958`
+Commit: `d5d2cb297f097443f3c4fcede880c7f5ec650b20`
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  ✅ 10 packages built:
+
+- dapl
+- dapl-native
+- inav-blackbox-tools
+- kea
+- lc0
+- libmpd
+- jp2a
+- omorfi
+- pomodoro
+- magika-cli
