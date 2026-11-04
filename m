@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mealie: add openFirewall option
-Date: Mon, 07 Sep 2026 07:13:47 +0000
-Message-ID: <438001.merged.1788765227@nixpkgs.nixlore.dev>
-In-Reply-To: <438001@nixpkgs.nixlore.dev>
-References: <438001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Wed, 04 Nov 2026 16:50:44 +0000
+Message-ID: <437723.c6636534455@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438001
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-6636534455
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b530b1fcc07bb106bf5d60b28398b51623fa8ac.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cuda-is-dead-long-live-cuda/80942/1
