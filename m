@@ -1,62 +1,89 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] magnum-integration: use updated dartsim
-Date: Wed, 04 Nov 2026 13:26:56 +0000
-Message-ID: <583190.patch.ce84fe75b116@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] magnum-extras: init
+Date: Wed, 04 Nov 2026 13:26:57 +0000
+Message-ID: <583190.patch.a112c5508f83@nixpkgs.nixlore.dev>
 In-Reply-To: <583190@nixpkgs.nixlore.dev>
 References: <583190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/ce84fe75b11621df85178c50ef40044d17e3731f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/a112c5508f837b3bfdd084f62030e0d885914d6b
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: https://github.com/NixOS/nixpkgs/pull/582140
 ---
- pkgs/by-name/ma/magnum-integration/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/by-name/ma/magnum-extras/package.nix | 64 +++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ma/magnum-extras/package.nix
 
-diff --git a/pkgs/by-name/ma/magnum-integration/package.nix b/pkgs/by-name/ma/magnum-integration/package.nix
-index 7c6b413aad8c..fb20ef4f9b13 100644
---- a/pkgs/by-name/ma/magnum-integration/package.nix
-+++ b/pkgs/by-name/ma/magnum-integration/package.nix
-@@ -29,19 +29,11 @@ let
-     })
-   ];
- 
--  # Override dartsim to build with C++17 to avoid C++20 deprecation errors
--  # TODO: remove when https://github.com/NixOS/nixpkgs/pull/581945 lands
--  dartsimC17 = dartsim.overrideAttrs (old: {
--    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
--      "-DCMAKE_CXX_STANDARD=17"
--      "-DCMAKE_CXX_STANDARD_REQUIRED=ON"
--    ];
--  });
- in
- 
- stdenv.mkDerivation (_finalAttrs: {
-   pname = "magnum-integration";
--  version = "0.0.0";
+diff --git a/pkgs/by-name/ma/magnum-extras/package.nix b/pkgs/by-name/ma/magnum-extras/package.nix
+new file mode 100644
+index 000000000000..70ec348aecc7
+--- /dev/null
++++ b/pkgs/by-name/ma/magnum-extras/package.nix
+@@ -0,0 +1,64 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  corrade,
++  magnum,
++  withUi ? true,
++  withUiGallery ? true,
++  withPlayer ? false,
++}:
++
++assert lib.assertMsg (
++  !(withUi && !magnum.args.withGlxApplication)
++) "magnum-extras: withUi=true requires magnum needs to be built with withGlxApplication=true";
++
++assert lib.assertMsg (
++  !(withUiGallery && !magnum.args.withGlxApplication)
++) "magnum-extras: withUi=true requires magnum needs to be built with withGlxApplication=true";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "magnum-extras";
 +  version = "2020.06-unstable-2026-10-07";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -62,7 +54,7 @@ stdenv.mkDerivation (_finalAttrs: {
-     magnumWithPlugins
-   ]
-   ++ lib.optional withBulletIntegration bullet
--  ++ lib.optional withDartIntegration dartsimC17
-+  ++ lib.optional withDartIntegration dartsim
-   ++ lib.optional withEigenIntegration eigen
-   ++ lib.optional withGlmIntegration glm
-   ++ lib.optional withImguiIntegration imgui
-@@ -84,7 +76,7 @@ stdenv.mkDerivation (_finalAttrs: {
-   meta = with lib; {
-     description = "Integration libraries for the Magnum C++11 graphics engine";
-     homepage = "https://github.com/mosra/magnum-integration";
--    license = licenses.bsd2;
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "mosra";
++    repo = "magnum-extras";
++    rev = "79fff8c401a577f4bb68de730929e2a9b556d251";
++    hash = "sha256-mWHGVm6kOJjgMYGMcoD/iehbCtFr/6LMEkdB1ov1vfQ=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    corrade # Makes corrade-rc accessible during build
++  ];
++  propagatedBuildInputs = [
++    magnum
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
++    (lib.cmakeBool "MAGNUM_WITH_PLAYER" withPlayer)
++    # cmake_dependent_option(MAGNUM_WITH_UI "Build Ui library" OFF "NOT MAGNUM_WITH_PLAYER" ON)
++    # cmake_dependent_option(MAGNUM_WITH_UI_GALLERY "Build magnum-ui-gallery executable" OFF "MAGNUM_WITH_UI" OFF)
++    (lib.cmakeBool "MAGNUM_WITH_UI" withUi)
++    (lib.cmakeBool "MAGNUM_WITH_UI_GALLERY" withUiGallery)
++  ];
++
++  doCheck = true;
++  preCheck = ''
++    # Needed for unit tests trying to use Alsa, which is not available in the sandbox
++    export ALSOFT_DRIVERS=null
++  '';
++
++  meta = with lib; {
++    description = "Extras for the Magnum C++11 graphics engine";
++    homepage = "https://github.com/msora/magnum-extras";
 +    license = licenses.mit;
-     maintainers = with maintainers; [ arntanguy ];
-     platforms = platforms.all;
-   };
++    platforms = platforms.all;
++  };
++})
