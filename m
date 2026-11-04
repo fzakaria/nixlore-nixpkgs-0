@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.whenever: 0.10.5 -> 0.11.0
-Date: Wed, 04 Nov 2026 21:35:08 +0000
-Message-ID: <582922.merged.1793828108@nixpkgs.nixlore.dev>
-In-Reply-To: <582922@nixpkgs.nixlore.dev>
-References: <582922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eliza: 0-unstable-2026-09-19 -> 0-unstable-2026-10-25
+Date: Wed, 04 Nov 2026 21:41:43 +0000
+Message-ID: <582913.merged.1793828503@nixpkgs.nixlore.dev>
+In-Reply-To: <582913@nixpkgs.nixlore.dev>
+References: <582913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582922
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582913
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd8bb5dc142cf33550a1a5cba7c8a97f75095df5.
+Merged into master as fa3b8b78eb5d9f821c4bbcc17c57d920343232d5.
