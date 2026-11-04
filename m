@@ -1,59 +1,81 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fair-async-rlock: init at 1.0.7
-Date: Wed, 04 Nov 2026 00:05:14 +0000
-Message-ID: <582904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fair-async-rlock: init at 1.0.7
+Date: Wed, 04 Nov 2026 00:05:15 +0000
+Message-ID: <582904.patch.c51ff58dbefc@nixpkgs.nixlore.dev>
+In-Reply-To: <582904@nixpkgs.nixlore.dev>
+References: <582904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582904/commits/c51ff58dbefc135dc731a8d7ae12e2f99af37239
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [fair-async-rlock](https://github.com/Joshuaalbert/FairAsyncRLock), a fair
-asynchronous reentrant lock. It is a dependency of
-`python3Packages.hassette`, submitted separately.
-
-The upstream test suite (25 tests) runs as part of the build.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: AI assistance disclosure is in the PR body and in the commit trailer.
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## Maintainer
-
-- [x] I am a maintainer of the packages I'm adding or updating.
-
-AI assistance: the derivation was drafted with `pi` (model `deepseek-v4.1-flash`)
-and verified by building and testing it locally before submission.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Depends on #582899, which adds the `nimakalantar` maintainer entry used by `meta.maintainers`.
-
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582904
-base-commit: c00ccbcb740fa6737ee9cd2ac36769a59e597f95
+ .../fair-async-rlock/default.nix              | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fair-async-rlock/default.nix
+
+diff --git a/pkgs/development/python-modules/fair-async-rlock/default.nix b/pkgs/development/python-modules/fair-async-rlock/default.nix
+new file mode 100644
+index 000000000000..7a8290b738e4
+--- /dev/null
++++ b/pkgs/development/python-modules/fair-async-rlock/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "fair-async-rlock";
++  version = "1.0.7";
++  pyproject = true;
++
++  # Upstream publishes no tags; this is the commit that `setup.py` reports as
++  # 1.0.7.
++  src = fetchFromGitHub {
++    owner = "Joshuaalbert";
++    repo = "FairAsyncRLock";
++    rev = "7c3ed4e08892638dba262eaf0b1a7b1fad4b2608";
++    hash = "sha256-4Iln4WSQUPfiLRbjNx7mruP8mchVZT8fNXtpEJPJNn4=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "fair_async_rlock" ];
++
++  meta = {
++    description = "Fair, reentrant asynchronous read-write lock";
++    homepage = "https://github.com/Joshuaalbert/FairAsyncRLock";
++    # The classifiers claim Apache-2.0, but the LICENSE file is MIT:
++    # https://github.com/Joshuaalbert/FairAsyncRLock/issues/30
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nimakalantar ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa03991a627b..d1d205303b5c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5925,6 +5925,8 @@ self: super: with self; {
+ 
+   faicons = callPackage ../development/python-modules/faicons { };
+ 
++  fair-async-rlock = callPackage ../development/python-modules/fair-async-rlock { };
++
+   fairscale = callPackage ../development/python-modules/fairscale { };
+ 
+   fairseq = callPackage ../development/python-modules/fairseq { };
