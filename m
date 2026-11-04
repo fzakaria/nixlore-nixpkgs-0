@@ -1,53 +1,39 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amiberry: 8.3.0 -> 8.5.0
-Date: Wed, 04 Nov 2026 09:04:40 +0000
-Message-ID: <583112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] amiberry: 8.3.0 -> 8.5.0
+Date: Wed, 04 Nov 2026 09:04:41 +0000
+Message-ID: <583112.patch.ba8dbb70c96e@nixpkgs.nixlore.dev>
+In-Reply-To: <583112@nixpkgs.nixlore.dev>
+References: <583112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583112/commits/ba8dbb70c96e71874707e2ef5369565cd24ca3b9
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #573029 (r-ryantm was still on 8.4.2, 8.5.0 is already out)
-
-Release notes: https://github.com/BlitterStudio/amiberry/releases/tag/v8.5.0 
-
-Updates amiberry from 8.3.0 to 8.5.0.
-Also adds `meta.changelog` and myself as maintainer, as the package had none.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/BlitterStudio/amiberry/releases/tag/v8.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583112
-base-commit: 82098d373f952c753fcf42adaa6237d6f0e36d92
+ pkgs/by-name/am/amiberry/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
+index 7051a3b72c19..6b712a853918 100644
+--- a/pkgs/by-name/am/amiberry/package.nix
++++ b/pkgs/by-name/am/amiberry/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amiberry";
+-  version = "8.3.0";
++  version = "8.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BlitterStudio";
+     repo = "amiberry";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8kkI+xINpV58riZxwJOycy0sJ0lmcMc5OFLOUkSrKiE=";
++    hash = "sha256-lYkscGoSVgiZbVwvoR0hXpKbnfRloiKL0NGhnD5NItU=";
+   };
+ 
+   nativeBuildInputs = [
