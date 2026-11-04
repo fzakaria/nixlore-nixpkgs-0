@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.django_6: 6.0.9 -> 6.0.10
-Date: Wed, 04 Nov 2026 10:11:12 +0000
-Message-ID: <583129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django_6_0: 6.0.9 -> 6.0.10
+Date: Wed, 04 Nov 2026 10:11:13 +0000
+Message-ID: <583129.patch.cdceb554df2d@nixpkgs.nixlore.dev>
+In-Reply-To: <583129@nixpkgs.nixlore.dev>
+References: <583129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583129/commits/cdceb554df2dff10c05b5c4f018e2ad513a1cfbd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,33 @@ https://docs.djangoproject.com/en/6.0/releases/6.0.10/
 https://djangoproject.com/weblog/2026/nov/03/security-releases
 
 Fixes:
-https://github.com/advisories/GHSA-9v48-h9hx-rjpv, https://github.com/advisories/GHSA-cc89-hg86-h2hx, https://github.com/advisories/GHSA-gmp6-3w93-2w6x, https://github.com/advisories/GHSA-rpcg-ffqj-qpjw,
-https://github.com/advisories/GHSA-p5cm-h6hp-4g48, https://github.com/advisories/GHSA-c37w-4pqp-2hm7
+CVE-2026-108147, CVE-2026-111211, CVE-2026-111362, CVE-2026-113593,
+CVE-2026-113733, CVE-2026-114582
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c392b9b14db54c85e49d92a0cf47650c4f7c1e6e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583129
-base-commit: e7f6a17dac9f97770569b31d7d2173ada1e8ec08
+ pkgs/development/python-modules/django/6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
+index 5dde911d0d60..eb48e7ad7ec5 100644
+--- a/pkgs/development/python-modules/django/6.nix
++++ b/pkgs/development/python-modules/django/6.nix
+@@ -42,7 +42,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "django";
+-  version = "6.0.9";
++  version = "6.0.10";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "django";
+     repo = "django";
+     tag = finalAttrs.version;
+-    hash = "sha256-rDa+er1XjE6RuHPtGC4lHKjAhm+brL/S7WmU9yJYXjY=";
++    hash = "sha256-U/nJDtQWu7jsS3QPBTGZmcY4DxCjLIPZUsDnqZqzxfk=";
+   };
+ 
+   patches = [
