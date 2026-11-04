@@ -1,29 +1,29 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] clightning: set meta.mainProgram
-Date: Wed, 04 Nov 2026 19:44:41 +0000
-Message-ID: <583299.patch.c19b3fe051bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lnd: set meta.mainProgram
+Date: Wed, 04 Nov 2026 19:44:42 +0000
+Message-ID: <583299.patch.5e3f9b12a5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <583299@nixpkgs.nixlore.dev>
 References: <583299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583299/commits/c19b3fe051bbbc672721e0e589f9dfaf20afc36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583299/commits/5e3f9b12a5cadc01ea0b40d2f76999f21bba40e7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clightning/package.nix | 1 +
+ pkgs/by-name/ln/lnd/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
-index 036e4160064e..d4553de9f21b 100644
---- a/pkgs/by-name/cl/clightning/package.nix
-+++ b/pkgs/by-name/cl/clightning/package.nix
-@@ -120,5 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ln/lnd/package.nix b/pkgs/by-name/ln/lnd/package.nix
+index fb43fbd4514e..f93796c5cc5a 100644
+--- a/pkgs/by-name/ln/lnd/package.nix
++++ b/pkgs/by-name/ln/lnd/package.nix
+@@ -51,5 +51,6 @@ buildGoModule (finalAttrs: {
+       cypherpunk2140
+       prusnak
      ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "lightningd";
++    mainProgram = "lnd";
    };
  })
