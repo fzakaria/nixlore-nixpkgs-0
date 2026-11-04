@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reticulum-group-chat: 1.17.3 -> 1.18.1
-Date: Wed, 04 Nov 2026 08:25:19 +0000
-Message-ID: <582962.r5765439777@nixpkgs.nixlore.dev>
-In-Reply-To: <582962@nixpkgs.nixlore.dev>
-References: <582962@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pwvucontrol
+Date: Wed, 04 Nov 2026 08:25:31 +0000
+Message-ID: <583018.c6626224634@nixpkgs.nixlore.dev>
+In-Reply-To: <583018@nixpkgs.nixlore.dev>
+References: <583018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582962#pullrequestreview-5765439777
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583018#issuecomment-6626224634
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here's a tarball of the build directory nix left after the hash fail: 
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+[583018-tarball.tar.gz](https://github.com/user-attachments/files/34361712/583018-tarball.tar.gz)
