@@ -1,31 +1,28 @@
-From: "ByteZ1337" <42820438+ByteZ1337@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatterino7: ignore old v7.x.x versions in updateScript
-Date: Wed, 04 Nov 2026 14:29:20 +0000
-Message-ID: <583199.patch.0a828f24a1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <583199@nixpkgs.nixlore.dev>
-References: <583199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Date: Wed, 04 Nov 2026 14:29:34 +0000
+Message-ID: <583190.rc4468795644@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583199/commits/0a828f24a1c503369ac922e2ae8cc44941cb582d
-X-GitHub-Login: ByteZ1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4468795644
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatterino7/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ma/magnum-plugins/package.nix b/pkgs/by-name/ma/magnum-plugins/package.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +  # Failing tests are :
+> +  # - AssimpImporter -> probably due to ASSIMP 6 not being fully supported upstream
+> +  # - Faad2AudioImporter -> decoding error
+> +  postPatch = ''
+> +    substituteInPlace src/MagnumPlugins/AssimpImporter/CMakeLists.txt \
+> +      --replace "add_subdirectory(Test" "#add_subdirectory(Test"
+> +    substituteInPlace src/MagnumPlugins/Faad2AudioImporter/CMakeLists.txt \
+> +      --replace "add_subdirectory(Test" "#add_subdirectory(Test"
 
-diff --git a/pkgs/by-name/ch/chatterino7/package.nix b/pkgs/by-name/ch/chatterino7/package.nix
-index 111cb1760692..c92068152be9 100644
---- a/pkgs/by-name/ch/chatterino7/package.nix
-+++ b/pkgs/by-name/ch/chatterino7/package.nix
-@@ -28,7 +28,7 @@
- 
-       passthru.updateScript = gitUpdater {
-         rev-prefix = "v";
--        ignoredVersions = "beta";
-+        ignoredVersions = "beta|^7\\.";
-       };
- 
-       meta = {
+`substituteInPlace` can manage multiple files at once. 
+But also ctestCheckHook :)
