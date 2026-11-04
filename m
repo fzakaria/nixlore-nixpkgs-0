@@ -1,24 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 159.0-1 -> 159.0.1-1
-Date: Wed, 04 Nov 2026 21:17:27 +0000
-Message-ID: <583244.rc4473446530@nixpkgs.nixlore.dev>
-In-Reply-To: <583244.rc4471441179@nixpkgs.nixlore.dev>
-References: <583244@nixpkgs.nixlore.dev> <583244.rc4471441179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsrx: 1.0.3 -> 1.1.2
+Date: Wed, 04 Nov 2026 21:47:18 +0000
+Message-ID: <583241.r5776312952@nixpkgs.nixlore.dev>
+In-Reply-To: <583241@nixpkgs.nixlore.dev>
+References: <583241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583244#discussion_r4473446530
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583241#pullrequestreview-5776312952
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-> @@ -58,6 +58,11 @@ rec {
->      cp ${source}/patches/pref-pane/librewolf.inc.xhtml browser/components/preferences
->      cp ${source}/patches/pref-pane/librewolf.js browser/components/preferences
->  
-> +    cp ${source}/settings/librewolf.cfg lw/
-> +    cp ${source}/settings/distribution/policies.json lw/
-> +    cp ${source}/settings/defaults/pref/local-settings.js lw/
+Approved.
 
-applied
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
