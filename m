@@ -1,29 +1,29 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] btcpayserver: set meta.mainProgram
-Date: Wed, 04 Nov 2026 19:44:40 +0000
-Message-ID: <583299.patch.e8d9842dcbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] clightning: set meta.mainProgram
+Date: Wed, 04 Nov 2026 19:44:41 +0000
+Message-ID: <583299.patch.c19b3fe051bb@nixpkgs.nixlore.dev>
 In-Reply-To: <583299@nixpkgs.nixlore.dev>
 References: <583299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583299/commits/e8d9842dcbdde7308e663a720884eb46f99fe191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583299/commits/c19b3fe051bbbc672721e0e589f9dfaf20afc36d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bt/btcpayserver/package.nix | 1 +
+ pkgs/by-name/cl/clightning/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/bt/btcpayserver/package.nix b/pkgs/by-name/bt/btcpayserver/package.nix
-index 4c2223860981..3fd81f077182 100644
---- a/pkgs/by-name/bt/btcpayserver/package.nix
-+++ b/pkgs/by-name/bt/btcpayserver/package.nix
-@@ -41,5 +41,6 @@ buildDotnetModule rec {
+diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
+index 036e4160064e..d4553de9f21b 100644
+--- a/pkgs/by-name/cl/clightning/package.nix
++++ b/pkgs/by-name/cl/clightning/package.nix
+@@ -120,5 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
      ];
      license = lib.licenses.mit;
      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "btcpayserver";
++    mainProgram = "lightningd";
    };
- }
+ })
