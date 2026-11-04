@@ -1,31 +1,29 @@
-From: "rntpts" <git@rntpts.de>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: enable structuredAttrs
-Date: Wed, 04 Nov 2026 14:03:40 +0000
-Message-ID: <583194.patch.1726170fc54c@nixpkgs.nixlore.dev>
-In-Reply-To: <583194@nixpkgs.nixlore.dev>
-References: <583194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Date: Wed, 04 Nov 2026 14:04:45 +0000
+Message-ID: <583190.rc4468501359@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.patch.489bebfa2605@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.patch.489bebfa2605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583194/commits/1726170fc54cce8c5ea1d76d4ef3465a74ea1a31
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4468501359
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/godns/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/ba/basis-universal/package.nix b/pkgs/by-name/ba/basis-universal/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "basis-universal";
+> +  version = "2.50.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "BinomialLLC";
+> +    repo = "basis_universal";
+> +    tag = "v2_50";
 
-diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
-index 6e18ac4a8911..5c6773dab829 100644
---- a/pkgs/by-name/go/godns/package.nix
-+++ b/pkgs/by-name/go/godns/package.nix
-@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
-   pname = "godns";
-   version = "3.3.6";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
+```suggestion
+    tag = "v${lib.strings.replaceString "." "_" (lib.versions.majorMinor finalAttrs.version)}";
+```
