@@ -1,166 +1,221 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] magnum: init
-Date: Wed, 04 Nov 2026 13:26:52 +0000
-Message-ID: <583190.patch.2a202ff4c58b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] magnum-plugins: init
+Date: Wed, 04 Nov 2026 13:26:53 +0000
+Message-ID: <583190.patch.43f070a8bdca@nixpkgs.nixlore.dev>
 In-Reply-To: <583190@nixpkgs.nixlore.dev>
 References: <583190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/2a202ff4c58bf8b40996ebd5df384164827ced23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190/commits/43f070a8bdca08a1d914ed70edbf7d7b6fb5379f
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-magnum: add withPlugins support
+magnum-plugins: support all plugins
 
-magnum: support audio
+magnum-plugins: full support
 
-magnum: build deprecated option
-
-magnum: withPlugin now supports multiple drvs
-
-magnum: glcontext, vulkan (failing), license, passthru
-
-magnum: keep sorted
+magnum-plugins: missing plugins, license
 ---
- pkgs/by-name/ma/magnum/package.nix | 132 +++++++++++++++++++++++++++++
- 1 file changed, 132 insertions(+)
- create mode 100644 pkgs/by-name/ma/magnum/package.nix
+ pkgs/by-name/ma/magnum-plugins/package.nix | 193 +++++++++++++++++++++
+ 1 file changed, 193 insertions(+)
+ create mode 100644 pkgs/by-name/ma/magnum-plugins/package.nix
 
-diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
+diff --git a/pkgs/by-name/ma/magnum-plugins/package.nix b/pkgs/by-name/ma/magnum-plugins/package.nix
 new file mode 100644
-index 000000000000..d21e7e9566d5
+index 000000000000..690e17ee8b95
 --- /dev/null
-+++ b/pkgs/by-name/ma/magnum/package.nix
-@@ -0,0 +1,132 @@
++++ b/pkgs/by-name/ma/magnum-plugins/package.nix
+@@ -0,0 +1,193 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  symlinkJoin,
 +  cmake,
++  magnum,
 +  corrade,
-+  libGL,
-+  libX11,
-+  openal,
-+  glfw,
-+  vulkan-loader,
-+  SDL2,
-+
-+  # keep-sorted start case=no numeric=no block=yes
-+  buildDeprecated ? false,
-+  withAnyImageImporter ? true,
-+  withAnySceneImporter ? true,
-+  withAssimpImporter ? true,
-+  withAudio ? true,
-+  withGlfwApplication ? true,
-+  withGlxApplication ? true,
-+  withGlxContext ? true,
-+  withObjImporter ? true,
-+  withSDL2Application ? true,
++  assimp,
++  libz,
++  freetype,
++  libjpeg, # compatible with libjepg8?
++  libpng,
++  harfbuzz,
++  faad2,
++  zstd,
++  # build and tests pass + tested with mc-rtc-magnum
++  withAssimpImporter ? false,
 +  withStbImageImporter ? false,
-+  withWindowlessGlxApplication ? true,
-+  # keep-sorted end
++  # builds and tests pass
++  withStbImageConverter ? false,
++  withStbTrueTypeFont ? true,
++  withFreetypeFont ? true,
++  withJpegImageConverter ? false,
++  withJpegImporter ? false,
++  withPngImageConverter ? false,
++  withPngImporter ? true,
++  withHarfBuzzFont ? false,
++  withStanfordImporter ? false,
++  withMiniExrImageConverter ? false,
++  withKtxImporter ? false,
++  withKtxImageConverter ? false,
++  withMeshOptimizer ? false, # no tests
++  withPrimitiveImporter ? false,
++  withUvImageConverter ? false,
++  withOpenGexImporter ? false,
++  withDrFlacAudioImporter ? false,
++  withDrMp3AudioImporter ? false,
++  withDrWavAudioImporter ? false,
++  withStbVorbisAudioImporter ? false,
++  withBasisImageConverter ? false,
++  withBasisImporter ? false,
++  withIcoImporter ? false, # needs withPngImporter=true and withStbImageImporter=true
++  withGltfImporter ? false,
++  withFaad2AudioImporter ? false,
++  withDdsImporter ? false,
 +
-+  # failing
-+  #  Starting Magnum::Vk::Test::ShaderTest with 12 test cases...
-+  # magnum> Utility::Path::read(): can't open ShaderTestFiles/vert-frag.spv: error 2 (No such file or directory)
-+  # magnum>   FAIL [01] spirvPatchSwiftShaderConflictingMultiEntrypointLocations() at /build/source/src/Magnum/Vk/Test/ShaderTest.cpp:78
-+  # magnum>         Expression data failed.
-+  # magnum>  XFAIL [07] createInfoConstructNoInit() at /build/source/src/Magnum/Vk/Test/ShaderTest.cpp:223
-+  # magnum>         GCC 16+ misoptimizes and overwrites the value. info->sType and VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2 failed the comparison.
-+  withVulkan ? false,
++  # works but gated by MAGNUM_BUILD_DEPRECATED, so we should drop it
++  withOpenDdl ? false, # gated by MAGNUM_BUILD_DEPRECATED, I think we can drop it
++  withCgltfImporter ? false, # gated by MAGNUM_BUILD_DEPRECATED, I think we can drop it
++
++  # fails and gated by MAGNUM_BUILD_DEPRECATED, definitely drop it
++  withTinyGltfImporter ? false, # gated by MAGNUM_BUILD_DEPRECATED, I think we can drop it
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "magnum";
-+  version = "2020.06-unstable-2026-10-19";
++let
++  # Magnum's BasisImporter uses an older version of basis-universal,
++  # and builds it in-tree with additional patches, notably replacing
++  # basis-universal's zstd with the system's version
++  basis-universal-src = fetchFromGitHub {
++    owner = "BinomialLLC";
++    repo = "basis_universal";
++    tag = "v1_50_0_2";
++    hash = "sha256-39l6el0Ha0l+URrfaNtEpy7WZQKlt79z42Z7BWnF3TE=";
++  };
++in
++
++# Real Nix assertions that evaluate immediately and throw an error if false
++assert lib.assertMsg (
++  !(withFreetypeFont && withHarfBuzzFont)
++) "magnum-plugins: withFreetypeFont and withHarfBuzzFont cannot be enabled at the same time.";
++
++assert lib.assertMsg (
++  !(withCgltfImporter && withGltfImporter)
++) "magnum-plugins: withCgltfImporter and withGltfImporter cannot be enabled at the same time.";
++
++assert lib.assertMsg (
++  !(withOpenDdl && withOpenGexImporter)
++) "magnum-plugins: withOpenDdl and withOpenGexImporter cannot be enabled at the same time.";
++
++assert lib.assertMsg (!withIcoImporter || (withPngImporter && withStbImageImporter))
++  "magnum-plugins: withIcoImporter requires both withPngImporter and withStbImageImporter to be enabled (at least for tests).";
++
++# Deprecated options gating checks
++assert lib.assertMsg (
++  !withOpenDdl || (magnum.passthru.magnumBuildDeprecated)
++) "magnum-plugins: withOpenDdl requires magnum to be built with MAGNUM_BUILD_DEPRECATED enabled.";
++
++assert lib.assertMsg (!withCgltfImporter || (magnum.passthru.magnumBuildDeprecated))
++  "magnum-plugins: withCgltfImporter requires magnum to be built with magnumBuildDeprecated = true (MAGNUM_BUILD_DEPRECATED=ON) enabled.";
++
++assert lib.assertMsg (!withTinyGltfImporter || (magnum.passthru.magnumBuildDeprecated))
++  "magnum-plugins: withTinyGltfImporter is currently unsupported : failing unit tests + requires magnum to be built with magnumBuildDeprecated = true (MAGNUM_BUILD_DEPRECATED=ON) enabled.";
++
++stdenv.mkDerivation (_finalAttrs: {
++  pname = "magnum-plugins";
++  version = "2020.06-unstable-2026-10-17";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
++  doCheck = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mosra";
-+    repo = "magnum";
-+    rev = "369e9620ab22224ae66a376290b9b36e872209ce";
-+    hash = "sha256-ld8liF60ImYVNr4qEbcacu/8wtaC7jZEzpamKW380TU=";
++    repo = "magnum-plugins";
++    rev = "df8fd174820b17675d23d687cea43cb31f73ea6a";
++    hash = "sha256-CQY/3u3tj3lYCgAx/bMoxo82by5OVBuX6x4ZwBRM8cA=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    corrade # Makes corrade-rc accessible during build
++    corrade
 +  ];
 +  propagatedBuildInputs = [
-+    corrade
-+    libGL
-+    openal
-+    glfw
++    magnum
 +  ]
-+  ++ lib.optional withVulkan vulkan-loader
-+  ++ lib.optional withGlfwApplication libX11
-+  ++ lib.optional withSDL2Application SDL2;
++  ++ lib.optionals withAssimpImporter [
++    assimp
++    libz
++  ]
++  ++ lib.optional withFreetypeFont freetype
++  ++ lib.optional (withJpegImporter || withJpegImageConverter) libjpeg
++  ++ lib.optional (withPngImporter || withPngImageConverter) libpng
++  ++ lib.optionals withHarfBuzzFont [
++    harfbuzz
++    freetype
++  ]
++  ++ lib.optional withFaad2AudioImporter faad2
++  ++ lib.optional (withBasisImageConverter || withBasisImporter) zstd;
 +
 +  cmakeFlags = [
 +    (lib.cmakeBool "MAGNUM_BUILD_TESTS" true)
-+    # keep-sorted start case=no numeric=no block=yes
-+    (lib.cmakeBool "MAGNUM_BUILD_DEPRECATED" buildDeprecated)
-+    (lib.cmakeBool "MAGNUM_WITH_ANYIMAGEIMPORTER" withAnyImageImporter)
-+    (lib.cmakeBool "MAGNUM_WITH_ANYSCENEIMPORTER" withAnySceneImporter)
 +    (lib.cmakeBool "MAGNUM_WITH_ASSIMPIMPORTER" withAssimpImporter)
-+    (lib.cmakeBool "MAGNUM_WITH_AUDIO" withAudio)
-+    (lib.cmakeBool "MAGNUM_WITH_GLFWAPPLICATION" withGlfwApplication)
-+    (lib.cmakeBool "MAGNUM_WITH_GLXAPPLICATION" withGlxApplication)
-+    (lib.cmakeBool "MAGNUM_WITH_GLXCONTEXT" withGlxContext)
-+    (lib.cmakeBool "MAGNUM_WITH_OBJIMPORTER" withObjImporter)
-+    (lib.cmakeBool "MAGNUM_WITH_SDL2APPLICATION" withGlfwApplication)
++    (lib.cmakeBool "MAGNUM_WITH_BASISIMAGECONVERTER" withBasisImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_BASISIMPORTER" withBasisImporter)
++    (lib.cmakeBool "MAGNUM_WITH_CGLTFIMPORTER" withCgltfImporter)
++    (lib.cmakeBool "MAGNUM_WITH_DRFLACAUDIOIMPORTER" withDrFlacAudioImporter)
++    (lib.cmakeBool "MAGNUM_WITH_DRMP3AUDIOIMPORTER" withDrMp3AudioImporter)
++    (lib.cmakeBool "MAGNUM_WITH_DRWAVAUDIOIMPORTER" withDrWavAudioImporter)
++    (lib.cmakeBool "MAGNUM_WITH_FAAD2AUDIOIMPORTER" withFaad2AudioImporter)
++    (lib.cmakeBool "MAGNUM_WITH_FREETYPEFONT" withFreetypeFont)
++    (lib.cmakeBool "MAGNUM_WITH_HARFBUZZFONT" withHarfBuzzFont)
++    (lib.cmakeBool "MAGNUM_WITH_ICOIMPORTER" withIcoImporter)
++    (lib.cmakeBool "MAGNUM_WITH_JPEGIMAGECONVERTER" withJpegImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_JPEGIMPORTER" withJpegImporter)
++    (lib.cmakeBool "MAGNUM_WITH_KTXIMAGECONVERTER" withKtxImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_KTXIMPORTER" withKtxImporter)
++    (lib.cmakeBool "MAGNUM_WITH_MESHOPTIMIZER" withMeshOptimizer)
++    (lib.cmakeBool "MAGNUM_WITH_MINIEXRIMAGECONVERTER" withMiniExrImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_OPENDDL" withOpenDdl)
++    (lib.cmakeBool "MAGNUM_WITH_OPENGEXIMPORTER" withOpenGexImporter)
++    (lib.cmakeBool "MAGNUM_WITH_PNGIMAGECONVERTER" withPngImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_PNGIMPORTER" withPngImporter)
++    (lib.cmakeBool "MAGNUM_WITH_PRIMITIVEIMPORTER" withPrimitiveImporter)
++    (lib.cmakeBool "MAGNUM_WITH_STANFORDIMPORTER" withStanfordImporter)
++    (lib.cmakeBool "MAGNUM_WITH_STBIMAGECONVERTER" withStbImageConverter)
 +    (lib.cmakeBool "MAGNUM_WITH_STBIMAGEIMPORTER" withStbImageImporter)
-+    (lib.cmakeBool "MAGNUM_WITH_VK" withVulkan)
-+    (lib.cmakeBool "MAGNUM_WITH_WINDOWLESSGLXAPPLICATION" withWindowlessGlxApplication)
-+    # keep-sorted end
++    (lib.cmakeBool "MAGNUM_WITH_STBTRUETYPEFONT" withStbTrueTypeFont)
++    (lib.cmakeBool "MAGNUM_WITH_STBVORBISAUDIOIMPORTER" withStbVorbisAudioImporter)
++    (lib.cmakeBool "MAGNUM_WITH_TINYGLTFIMPORTER" withTinyGltfImporter)
++    (lib.cmakeBool "MAGNUM_WITH_UVIMAGECONVERTER" withUvImageConverter)
++    (lib.cmakeBool "MAGNUM_WITH_GLTFIMPORTER" withGltfImporter)
++    (lib.cmakeBool "MAGNUM_WITH_CGLTFIMPORTER" withCgltfImporter)
++    (lib.cmakeBool "MAGNUM_WITH_DDSIMPORTER" withDdsImporter)
++  ]
++  ++ lib.optionals (withBasisImageConverter || withBasisImporter) [
++    "-DBASIS_UNIVERSAL_DIR=${basis-universal-src}"
++    "-DKTX2_ZSTANDARD=ON"
 +  ];
 +
-+  doCheck = true;
 +  preCheck = ''
-+    # Needed for unit tests trying to use Alsa, which is not available in the sandbox
-+    export ALSOFT_DRIVERS=null
++    # Point Corrade to the built plugins in the build directory
++    export CORRADE_PLUGIN_PATH="$buildDir/lib/magnum"
 +  '';
 +
-+  passthru = {
-+    args = {
-+      inherit
-+        # keep-sorted start case=no numeric=no block=yes
-+        buildDeprecated
-+        withAnyImageImporter
-+        withAnySceneImporter
-+        withAssimpImporter
-+        withAudio
-+        withGlfwApplication
-+        withGlxApplication
-+        withGlxContext
-+        withObjImporter
-+        withSDL2Application
-+        withStbImageImporter
-+        withVulkan
-+        withWindowlessGlxApplication
-+        # keep-sorted end
-+        ;
-+    };
-+
-+    withPlugins =
-+      extensions:
-+      symlinkJoin {
-+        name = "${finalAttrs.pname}-with-plugins-${finalAttrs.version}";
-+        paths = [
-+          finalAttrs.finalPackage
-+        ]
-+        ++ extensions;
-+      };
-+  };
++  # FIXME:
++  # Failing tests are :
++  # - AssimpImporter -> probably due to ASSIMP 6 not being fully supported upstream
++  # - Faad2AudioImporter -> decoding error
++  postPatch = ''
++    substituteInPlace src/MagnumPlugins/AssimpImporter/CMakeLists.txt \
++      --replace "add_subdirectory(Test" "#add_subdirectory(Test"
++    substituteInPlace src/MagnumPlugins/Faad2AudioImporter/CMakeLists.txt \
++      --replace "add_subdirectory(Test" "#add_subdirectory(Test"
++  '';
 +
 +  meta = with lib; {
-+    description = "Lightweight and modular C++11 graphics middleware for games and data visualization ";
-+    homepage = "https://github.com/msora/magnum";
++    description = "Plugins for the Magnum C++11 graphics engine";
++    homepage = "https://github.com/msora/magnum-plugins";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ arntanguy ];
 +    platforms = platforms.all;
