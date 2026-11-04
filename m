@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PostfixAdmin through 4.0.5 Stored XSS via TOTP Exception Description
-Date: Wed, 04 Nov 2026 08:17:39 +0000
-Message-ID: <583077@nixpkgs.nixlore.dev>
+Subject: ruTorrent before 5.3.20 Path Traversal via datadir Plugin Symlink Following
+Date: Wed, 04 Nov 2026 08:17:41 +0000
+Message-ID: <583078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583078
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3329)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3330)
 
-## [CVE-2026-121551](https://tracker.security.nixos.org/suggestions/by-id/65676) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121551))
+## [CVE-2026-121546](https://tracker.security.nixos.org/suggestions/by-id/65686) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121546))
 
-**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
+**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,29 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PostfixAdmin through 4.0.5 Stored XSS via TOTP Exception Description**
-PostfixAdmin through 4.0.5 contains a stored cross-site scripting vulnerability that allows authenticated mailbox users to inject script by creating a TOTP exception with an unescaped description. When a global administrator views totp-exceptions.php, the script runs in the admin session and can issue authenticated admin requests using the page's CSRF token.
+**ruTorrent before 5.3.20 Path Traversal via datadir Plugin Symlink Following**
+ruTorrent before 5.3.20 contains a path traversal vulnerability in the datadir plugin that allows authenticated users to escape the topDirectory jail because correctDirectory() does not resolve symbolic links. Attackers can submit a datadir path through a symlink under their top directory to create directories and move torrent data to locations writable by the web server or rtorrent.
 
 ### References
 
-- [GitHub Issue #1185](https://github.com/postfixadmin/postfixadmin/issues/1185) (`issue-tracking`)
-- https://github.com/postfixadmin/postfixadmin (`product`)
-- [Fix commit](https://github.com/postfixadmin/postfixadmin/commit/0a894b08769481ce1a7f0f42af901c6d9f88fa9c) (`patch`)
-- https://github.com/postfixadmin/postfixadmin/blob/v4.0.5/public/users/totp-exceptions.php#L128 (`technical-description`)
-- https://github.com/postfixadmin/postfixadmin/blob/v4.0.5/templates/totp-exceptions.tpl#L56 (`technical-description`)
-- https://github.com/postfixadmin/postfixadmin/pull/1172 (`issue-tracking`, `patch`, `technical-description`)
-- https://github.com/postfixadmin/postfixadmin/pull/1186 (`issue-tracking`, `patch`, `technical-description`)
-- [VulnCheck Advisory: PostfixAdmin through 4.0.5 Stored XSS via TOTP Exception Description](https://www.vulncheck.com/advisories/postfixadmin-through-4.0.5-stored-xss-via-totp-exception-description) (`third-party-advisory`)
+- [GitHub Issue #3474](https://github.com/Novik/ruTorrent/issues/3474) (`issue-tracking`)
+- https://github.com/Novik/ruTorrent (`product`)
+- [Fix commit](https://github.com/Novik/ruTorrent/commit/2059ff12464b2ce14fd0f53df8d6b19fb6b8a5eb) (`patch`)
+- https://github.com/Novik/ruTorrent/blob/v5.3.19/plugins/datadir/action.php#L60 (`technical-description`)
+- https://github.com/Novik/ruTorrent/blob/v5.3.19/php/settings.php#L526-L541 (`technical-description`)
+- [VulnCheck Advisory: ruTorrent before 5.3.20 Path Traversal via datadir Plugin Symlink Following](https://www.vulncheck.com/advisories/rutorrent-before-5.3.20-path-traversal-via-datadir-plugin-symlink-following) (`third-party-advisory`)
 
 ## Affected packages
 
-- `postfixadmin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postfixadmin+in%3Atitle+-%3E+in%3Atitle))
-  - 4.0.1@master
-  - 4.0.1@release-26.05
-
-## Affected package maintainers
-
-@yayayayaka
+- `rutorrent` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rutorrent+in%3Atitle+-%3E+in%3Atitle))
+  - 5.3.19@master
+  - 5.2.10@release-26.05
 
 # Next steps
 
@@ -79,4 +73,4 @@ PostfixAdmin through 4.0.5 contains a stored cross-site scripting vulnerability 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583077
+GitHub: https://github.com/NixOS/nixpkgs/issues/583078
