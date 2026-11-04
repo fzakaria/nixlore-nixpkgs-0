@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] multiple-outputs.sh: move gi-docgen docs automatically
-Date: Tue, 03 Nov 2026 08:36:00 +0000
-Message-ID: <482888.c6599044754@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 17:57:26 +0000
+Message-ID: <482888.c6638013925@nixpkgs.nixlore.dev>
 In-Reply-To: <482888@nixpkgs.nixlore.dev>
 References: <482888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482888#issuecomment-6599044754
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482888#issuecomment-6638013925
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kdoctools LGTM.
+> A treewide commit wouldn't have caused CI to request reviews from maintainers. It seems to have worked.
+
+It didn't request reviews though?
+You can fixup it now so the commit messages aren't spammy once merged
