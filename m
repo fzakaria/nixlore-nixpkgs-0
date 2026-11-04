@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.paho-mqtt: 2.1.0 -> 2.2.0
-Date: Wed, 04 Nov 2026 22:01:02 +0000
-Message-ID: <583330.closed.1793829662@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 22:01:04 +0000
+Message-ID: <583330.reopened.1793829664@nixpkgs.nixlore.dev>
 In-Reply-To: <583330@nixpkgs.nixlore.dev>
 References: <583330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
