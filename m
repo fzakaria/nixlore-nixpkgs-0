@@ -1,49 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.locust: 2.46.3 -> 2.47.0
-Date: Wed, 04 Nov 2026 07:51:45 +0000
-Message-ID: <583033.c6625613372@nixpkgs.nixlore.dev>
-In-Reply-To: <583033@nixpkgs.nixlore.dev>
-References: <583033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biome: 2.5.15 -> 2.6.4
+Date: Wed, 04 Nov 2026 07:58:12 +0000
+Message-ID: <583036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583033#issuecomment-6625613372
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583036
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/biomejs/biome/blob/main/packages/%40biomejs/biome/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+## Things done
 
-Command: `nixpkgs-review pr 583033`
-Commit: [`12708e5d55ead60a73a310b62f440e31b5ba909c`](https://github.com/NixOS/nixpkgs/commit/12708e5d55ead60a73a310b62f440e31b5ba909c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12708e5d55ead60a73a310b62f440e31b5ba909c..pull/583033/head))
-Merge: [`d45198af1fdd8a1afffbab81b4586dddd791c0c5`](https://github.com/NixOS/nixpkgs/commit/d45198af1fdd8a1afffbab81b4586dddd791c0c5)
+- OOM in checkPhase: `cargo test --profile release` builds the `biome_cli` lib tests, the `biome` bin and `tests/main.rs` in parallel, each with fat LTO and each using ~8–10 GB of RAM. That's about 26 GB at once, so it OOMs a 30 GB builder. `NIX_BUILD_CORES` is now capped at 2 during checks. The build phase and the shipped binary are unchanged.
+- Snapshot test failure: in the sandbox biome can't create its cache dir under `$HOME`, so it falls back to `$TMPDIR` (`/build`). The snapshot redactor then replaces `/build` inside test output (`!**/build/` → `!** <BIOME_DIR>/`). Setting `XDG_CACHE_HOME` to a subdirectory gives it a real cache dir.
 
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/41794318799/attempts/1
+Resolves #582618
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.locust
-- python314Packages.locust
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.locust
-- python313Packages.locust
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.locust
-- python314Packages.locust
+GitHub: https://github.com/NixOS/nixpkgs/pull/583036
+base-commit: 45757ad2850cc70cdfb0c9320ae476a4d40bc5de
