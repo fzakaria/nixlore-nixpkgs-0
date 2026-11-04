@@ -1,62 +1,65 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "ksio2124" <ksio2124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckdb: discard unit test output on all platforms
-Date: Wed, 04 Nov 2026 21:21:17 +0000
-Message-ID: <583325.patch.e9e4e53ad9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <583325@nixpkgs.nixlore.dev>
-References: <583325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linuxPackages.ixgbe: init at 6.4.5
+Date: Wed, 04 Nov 2026 21:25:11 +0000
+Message-ID: <583326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583325/commits/e9e4e53ad9a19ad46ed9fb0dd3100c2a02e39f93
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583326
+X-GitHub-Login: ksio2124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install check sends the stdout of DuckDB's unit test runner to
-/dev/null, but only on x86_64 (4f1b1fac3d3d16854a998e3f2171f2f42e18dbae,
-https://hydra.nixos.org/build/337747651). On aarch64-linux the output
-still goes to the build log and exceeds Hydra's default log size limit
-(64 MiB): on the nixos-cuda Hydra the duckdb-1.5.5 build in
-https://hydra.nixos-cuda.org/build/1285288 hit it, and 469 aarch64 jobs
-in https://hydra.nixos-cuda.org/eval/52113 were aborted with "Log limit
-exceeded" as a result.
+Add Intel's out-of-tree ixgbe 6.4.5 driver as `linuxPackages.ixgbe`, alongside the existing ixgbevf package. This is the physical-function driver for Intel 10 Gigabit adapters, including X550; it is separate from the virtual-function driver provided by ixgbevf.
 
-Locally on aarch64-linux, the unpatched install check wrote ~184 MiB,
-99.8% of it spaces: the runner's stdout is the builder's pseudo-terminal,
-so DuckDB's Catch prints test progress in its TTY mode and pads every
-line to the terminal width, which it reads with ioctl(TIOCGWINSZ) on
-stdin. Stdin is /dev/null in the sandbox, so the call fails and the
-width is uninitialized garbage (~44k columns here).
+The use case is making Intel's vendor driver available for workflows such as nvmupdate64e device-memory access. The package is adapted from a local NixOS derivation used for this purpose. This PR does not change the default in-tree driver or load a module automatically. Opt in with `boot.extraModulePackages = [ config.boot.kernelPackages.ixgbe ];`.
 
-Discard the output on every platform. Failures stay visible: the
-sqllogictest failure details and the final failure summary are written
-to stderr, and the runner's exit status is non-zero when a test fails.
+The build handles Nix's split kernel source/build outputs and the upstream Makefile's conflicting `src` variable. Installation uses `modules_install` and `mandocs_install`, leaving depmod and initramfs updates to NixOS, and removes per-package module indexes.
 
-The x86_64 drvPath is unchanged.
+Validation:
+- `nix-build -A linuxPackages.ixgbe --no-out-link` succeeded on x86_64-linux against Linux 6.18.60.
+- `modinfo` reports ixgbe 6.4.5 and vermagic `6.18.60 SMP preempt mod_unload`.
+- Verified that no generated `modules.*` indexes are installed.
+- `nixfmt --check` and `git diff --check` passed.
+- Attempted `linuxPackages_latest.ixgbe` against Linux 7.3.1: compilation fails because `ixgbe_devlink_minsrev_validate` has an incompatible devlink callback signature. The package marks Linux >= 7.3 broken pending upstream compatibility work.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Draft follow-ups: runtime validation of this exact package on an X550, confirmation of compatibility boundaries for other kernel versions, and package maintainer assignment. No driver was loaded and no firmware was flashed during these checks.
+
+Source: https://github.com/intel/ethernet-linux-ixgbe/releases/tag/v6.4.5
+
+AI disclosure: OpenAI Codex (GPT-6) assisted with the package, validation, commit message, and this PR description. The submitter reviewed the package and registration before requesting draft submission.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs, subject to the draft follow-ups above.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/du/duckdb/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index 6958e97117f3..fd77f6f26a4c 100644
---- a/pkgs/by-name/du/duckdb/package.nix
-+++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -171,12 +171,14 @@ stdenv.mkDerivation (finalAttrs: {
-       );
-       LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isDarwin "DY" + "LD_LIBRARY_PATH";
-     in
--    # FIXME: do something about the excessive logging on x86_64-linux (> 250 MiB).
-+    # FIXME: the unit tests' stdout is huge (> 250 MiB on x86_64-linux,
-+    # ~184 MiB on aarch64-linux), mostly progress lines padded to a garbage terminal
-+    # width, far beyond Hydra's default log size limit (64 MiB); discard it everywhere.
-     ''
-       runHook preInstallCheck
-       (($(ulimit -n) < 1024)) && ulimit -n 1024
- 
--      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}${lib.optionalString stdenv.hostPlatform.isx86_64 " >/dev/null"}
-+      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes} >/dev/null
- 
-       runHook postInstallCheck
-     '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/583326
+base-commit: ed1c855b7e1518e797d9866e844cfd4b3c669640
