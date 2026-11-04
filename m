@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [release-26.05] lemmy-server: 0.19.19 -> 0.19.21
-Date: Wed, 04 Nov 2026 00:30:46 +0000
-Message-ID: <582284.merged.1793752246@nixpkgs.nixlore.dev>
-In-Reply-To: <582284@nixpkgs.nixlore.dev>
-References: <582284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.14.5 -> 1.15.0
+Date: Wed, 04 Nov 2026 00:46:07 +0000
+Message-ID: <582302.r5761603752@nixpkgs.nixlore.dev>
+In-Reply-To: <582302@nixpkgs.nixlore.dev>
+References: <582302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582284
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582302#pullrequestreview-5761603752
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a3b332c7ad5d8a80085ada9ff2f38c33ce321973.
+Approved.
+
+builds across all platforms for me
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
