@@ -1,17 +1,17 @@
-From: "Curious-r" <Curious-r@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Dux Suite: 2.0.0 -> 2.1.0
-Date: Wed, 04 Nov 2026 21:06:12 +0000
-Message-ID: <583093.r5775796481@nixpkgs.nixlore.dev>
-In-Reply-To: <583093@nixpkgs.nixlore.dev>
-References: <583093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-form-panel: 6.3.5 -> 6.3.6
+Date: Wed, 04 Nov 2026 21:45:02 +0000
+Message-ID: <583100.r5776286732@nixpkgs.nixlore.dev>
+In-Reply-To: <583100@nixpkgs.nixlore.dev>
+References: <583100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093#pullrequestreview-5775796481
-X-GitHub-Login: Curious-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583100#pullrequestreview-5776286732
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Curious-r <Curious-r@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
