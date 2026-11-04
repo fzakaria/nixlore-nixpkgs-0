@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.22.13 -> 4.22.17
-Date: Wed, 04 Nov 2026 11:56:58 +0000
-Message-ID: <583132.c6629968144@nixpkgs.nixlore.dev>
-In-Reply-To: <583132@nixpkgs.nixlore.dev>
-References: <583132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 1.1.2 -> 1.2.2
+Date: Wed, 04 Nov 2026 11:57:55 +0000
+Message-ID: <583141.merged.1793793475@nixpkgs.nixlore.dev>
+In-Reply-To: <583141@nixpkgs.nixlore.dev>
+References: <583141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583132#issuecomment-6629968144
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7a461b75529ef1740009e34c56ba5bd4cec02aeb.
