@@ -1,38 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.torch: link NCCL dynamically by default
-Date: Wed, 04 Nov 2026 15:09:00 +0000
-Message-ID: <582897.c6634187064@nixpkgs.nixlore.dev>
-In-Reply-To: <582897@nixpkgs.nixlore.dev>
-References: <582897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{httpxthrottlecache,edgartools}: init at 0.7.0, 5.62.1
+Date: Wed, 04 Nov 2026 15:49:37 +0000
+Message-ID: <582900.rc4469789632@nixpkgs.nixlore.dev>
+In-Reply-To: <582900.rc4468594960@nixpkgs.nixlore.dev>
+References: <582900@nixpkgs.nixlore.dev> <582900.rc4468594960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582897#issuecomment-6634187064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900#discussion_r4469789632
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/httpxthrottlecache/default.nix b/pkgs/development/python-modules/httpxthrottlecache/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  dependencies = [
+> +    aiofiles
+> +    filelock
+> +    pyrate-limiter
+> +  ];
+> +
+> +  # The HTTP client is picked up from one of these at runtime; there is no
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582897 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python313Packages.torch --package python3Packages.torch.tests`
-Commit: `6704f674b3df7a2763d5cd5e868280e9fcde9419`
-
----
-### `x86_64-linux`
-
-  ✅ 8 tests built:
-
-- python3Packages.torch.tests.torchcodec
-- python3Packages.torch.tests.compileCpu
-- python3Packages.torch.tests.torchvision
-- python3Packages.torch.tests.tester-compileCpu
-- python3Packages.torch.tests.tester-compileCuda
-- python3Packages.torch.tests.torchaudio
-- python3Packages.torch.tests.tester-cudaAvailable
-- python3Packages.torch.tests.mnist-example
-
-  ✅ 1 package built:
-
-- python313Packages.torch
+Removed.
