@@ -1,16 +1,15 @@
-From: "daniel-jakob" <daniel-jakob@users.noreply.github.com>
+From: "parkuman" <parkuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/immich-public-proxy: Add `publicBaseUrl` setting
-Date: Wed, 28 Oct 2026 15:29:32 +0000
-Message-ID: <429753.c6473194498@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 18:32:32 +0000
+Message-ID: <429753.c6638792293@nixpkgs.nixlore.dev>
 In-Reply-To: <429753@nixpkgs.nixlore.dev>
 References: <429753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429753#issuecomment-6473194498
-X-GitHub-Login: daniel-jakob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429753#issuecomment-6638792293
+X-GitHub-Login: parkuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has any work been done on this? 
-This also affects the Back to gallery link in the new IPP upload screen.
+@daniel-jakob A PR is up for this now!
