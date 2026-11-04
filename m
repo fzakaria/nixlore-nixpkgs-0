@@ -1,24 +1,28 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: drop
-Date: Wed, 04 Nov 2026 07:03:06 +0000
-Message-ID: <582838.c6624800988@nixpkgs.nixlore.dev>
-In-Reply-To: <582838@nixpkgs.nixlore.dev>
-References: <582838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] webkitgtk_6_0: fix build with enableExperimental
+Date: Wed, 04 Nov 2026 08:47:44 +0000
+Message-ID: <582834.c6626629249@nixpkgs.nixlore.dev>
+In-Reply-To: <582834@nixpkgs.nixlore.dev>
+References: <582834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6624800988
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582834#issuecomment-6626629249
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, okay...
+## `nixpkgs-review` result
 
-I mean, it's merged _already_... Didn't even get a chance to say goodbye :cry: 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I guess we just wait around and see if any committers suddenly find their browser missing in a few days and feel like signing up for the job?
+Command: `nixpkgs-review pr 582834 --package webkitgtk_4_1.tests.experimental --package dorion`
+Commit: `399de232e0f37c8318e31ea87ab06021a5e47ce6`
 
-To be fair to OP, I get it, PRs can sit around longer than they should (especially the manual 26.05 backports).
-I have a backport PR open at this very moment against 26.05 that's three days old.
+---
+### `x86_64-linux`
 
-:shrug:
+  :white_check_mark: 2 packages built:
+
+- dorion
+- webkitgtk_4_1.tests.experimental
