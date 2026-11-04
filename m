@@ -1,56 +1,50 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlyre: add patch for xss via icon
-Date: Wed, 04 Nov 2026 06:39:26 +0000
-Message-ID: <583022.patch.3bf60a93602a@nixpkgs.nixlore.dev>
-In-Reply-To: <583022@nixpkgs.nixlore.dev>
-References: <583022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.317 -> 2.1.318
+Date: Wed, 04 Nov 2026 06:46:49 +0000
+Message-ID: <583021.c6624539879@nixpkgs.nixlore.dev>
+In-Reply-To: <583021@nixpkgs.nixlore.dev>
+References: <583021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583022/commits/3bf60a93602ad00e4ea31ba83c28b623f7680f5f
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583021#issuecomment-6624539879
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/TeXlyre/texlyre/security/advisories/GHSA-gg75-v533-34cq
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 583021`
+Commit: [`1a426b49de0812b98783dedfbfa97ae05f83ee4c`](https://github.com/NixOS/nixpkgs/commit/1a426b49de0812b98783dedfbfa97ae05f83ee4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a426b49de0812b98783dedfbfa97ae05f83ee4c..pull/583021/head))
+Merge: [`23d11adad0323aa1508e79d7acce000e980c46a3`](https://github.com/NixOS/nixpkgs/commit/23d11adad0323aa1508e79d7acce000e980c46a3)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/41787047524/attempts/1
+
 ---
- pkgs/by-name/te/texlyre/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/te/texlyre/package.nix b/pkgs/by-name/te/texlyre/package.nix
-index c931b775ac4c..97eedf9915e4 100644
---- a/pkgs/by-name/te/texlyre/package.nix
-+++ b/pkgs/by-name/te/texlyre/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   xsel,
-   serve,
--  fetchzip,
-+  fetchpatch,
-   stdenvNoCC,
-   makeWrapper,
-   buildNpmPackage,
-@@ -22,6 +22,21 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-oYt+DG8lTAOY8MEZsJw2nkg7LGE/hEY7nw5UT9EQfZU=";
-   };
- 
-+  patches = [
-+    # fixes https://github.com/TeXlyre/texlyre/security/advisories/GHSA-gg75-v533-34cq
-+    # remove on next release (> 0.13.0)
-+    (fetchpatch {
-+      name = "sanitize-icon.patch";
-+      url = "https://github.com/TeXlyre/texlyre/commit/92b50ca050af8473f0fd51a048a7e1d60dcdb2dc.patch";
-+      includes = [
-+        "src/components/settings/ToolConfigCards.tsx"
-+        "src/utils/toolConfigUtils.ts"
-+        "tests/unit/utils/toolConfigUtils.test.ts"
-+      ];
-+      hash = "sha256-cgkHHL7zA4dJO+L0yRX6rpgf0MPlYUWijCDfG2vffVs=";
-+    })
-+  ];
-+
-   npmDepsHash = "sha256-MlxMej9huxgC73FUG8iifkxUnJHFWS9y50NaZ4C+aBE=";
- 
-   postPatch = ''
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
