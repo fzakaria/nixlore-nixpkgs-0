@@ -1,55 +1,63 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feh: add desktop item to associate feh with images
-Date: Wed, 04 Nov 2026 06:25:08 +0000
-Message-ID: <583017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feh: add desktop item
+Date: Wed, 04 Nov 2026 06:25:09 +0000
+Message-ID: <583017.patch.36fdf70be24b@nixpkgs.nixlore.dev>
+In-Reply-To: <583017@nixpkgs.nixlore.dev>
+References: <583017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583017/commits/36fdf70be24b8b8513470a7415a0b277b568737c
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a desktop icon. I used binary-ninja-free as a guide. also noogle https://noogle.dev/f/pkgs/makeDesktopItem/. AI was used to list out the image types.
-
-The reason I am making this PR is because zathura is opening images by default and its applying my theme (maybe this is another pr :thinking: ):
-
-https://github.com/user-attachments/assets/fb954e73-3420-40ca-b3e7-76710ca3d504
-
-The nodisplay option is set to false so it doesn't appear in j4-desktop-menu.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583017
-base-commit: 766b47182f6c6527d2094b1bb95de48f3af4486a
+ pkgs/by-name/fe/feh/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/pkgs/by-name/fe/feh/package.nix b/pkgs/by-name/fe/feh/package.nix
+index 7ec25a91d322..5ed91c0ef031 100644
+--- a/pkgs/by-name/fe/feh/package.nix
++++ b/pkgs/by-name/fe/feh/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  makeDesktopItem,
+   makeWrapper,
+   libxt,
+   libxinerama,
+@@ -54,6 +55,32 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional stdenv.hostPlatform.isDarwin "verscmp=0"
+   ++ lib.optional enableAutoreload "inotify=1";
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "feh";
++      desktopName = "feh";
++      comment = "Light-weight image viewer";
++      exec = "feh %F";
++      icon = "feh";
++      noDisplay = true;
++      terminal = false;
++      mimeTypes = [
++        "image/avif"
++        "image/bmp"
++        "image/gif"
++        "image/heic"
++        "image/heif"
++        "image/jpeg"
++        "image/jxl"
++        "image/png"
++        "image/svg+xml"
++        "image/tiff"
++        "image/webp"
++      ];
++      categories = [ "Utility" ];
++    })
++  ];
++
+   installTargets = [ "install" ];
+   postInstall = ''
+     wrapProgram "$out/bin/feh" --prefix PATH : "${
