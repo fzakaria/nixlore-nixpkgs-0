@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liteparse: 2.17.0 -> 2.18.0
-Date: Wed, 04 Nov 2026 11:06:14 +0000
-Message-ID: <583146.patch.86f446a4141c@nixpkgs.nixlore.dev>
-In-Reply-To: <583146@nixpkgs.nixlore.dev>
-References: <583146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wails_2.17.0_=E2=86=92_3.1.0?=
+Date: Wed, 04 Nov 2026 11:09:58 +0000
+Message-ID: <583130.c6629120315@nixpkgs.nixlore.dev>
+In-Reply-To: <583130@nixpkgs.nixlore.dev>
+References: <583130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583146/commits/86f446a4141c2e375dc8e75ad1adc0ff69c6f7fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583130#issuecomment-6629120315
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liteparse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the context! I'm already working on updating wails3 to 3.1.0 - a PR is coming soon.
 
-diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-index 1202f9643cf8..fff3c3343de5 100644
---- a/pkgs/by-name/li/liteparse/package.nix
-+++ b/pkgs/by-name/li/liteparse/package.nix
-@@ -64,14 +64,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "liteparse";
--  version = "2.17.0";
-+  version = "2.18.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "liteparse";
-     tag = "crates-v${finalAttrs.version}";
--    hash = "sha256-46q3sGRM37lgmQ7GiVXwIhUR/Do08fwRXCU7UJNEuMc=";
-+    hash = "sha256-Wx3M6IQeQG0NrrW/XgcfDiLvXP+AU6kf+47X+DgpnUw=";
-   };
- 
-   postPatch = ''
-@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     tesseract
-   ];
- 
--  cargoHash = "sha256-eD96m1HRiC25+muqUZNPybloOUYbBE2+JQWHXKiTe+s=";
-+  cargoHash = "sha256-YjSQDsbvq5tCBi/tO6WhYiqTlkrhztw/X8mWkhLyey8=";
-   cargoBuildFlags = [
-     "--package"
-     "liteparse"
+About naming: in nixpkgs, an unnumbered attribute isn't necessarily the "latest stable". It's just the default package for that name. A numbered one like `wails3` is used when a major version is kept as a separate package, usually because major versions differ a lot. So `wails` = 2.x and `wails3` = 3.x is a normal setup, and the 3.1.0 bump belongs in `wails3`.
