@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosqlite: 0.21.0 -> 0.22.1
-Date: Wed, 04 Nov 2026 14:46:10 +0000
-Message-ID: <582921.r5770284788@nixpkgs.nixlore.dev>
-In-Reply-To: <582921@nixpkgs.nixlore.dev>
-References: <582921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.66.0
+Date: Wed, 04 Nov 2026 14:46:51 +0000
+Message-ID: <582923.rc4469004661@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.8692b89a0594@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.8692b89a0594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582921#pullrequestreview-5770284788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4469004661
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/hassette-client/default.nix b/pkgs/development/python-modules/hassette-client/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "hassette-client";
+> +  version = "0.62.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-https://github.com/omnilib/aiosqlite/compare/v0.21.0...v0.22.1#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711L22
+This should re-use the src from hassete and sourceRoot
