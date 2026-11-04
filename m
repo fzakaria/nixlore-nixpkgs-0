@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudaPackages.cuda_nvcc: wrap nvlink to remove references to the Nix store from its output
-Date: Wed, 04 Nov 2026 00:28:24 +0000
-Message-ID: <574566.merged.1793752104@nixpkgs.nixlore.dev>
-In-Reply-To: <574566@nixpkgs.nixlore.dev>
-References: <574566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 20.0.1 -> 20.0.2
+Date: Wed, 04 Nov 2026 01:45:23 +0000
+Message-ID: <575043.closed.1793756723@nixpkgs.nixlore.dev>
+In-Reply-To: <575043@nixpkgs.nixlore.dev>
+References: <575043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574566
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575043
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eef82391435bd1616fabc52eb4ec007f22a5c883.
+Closed without merging.
