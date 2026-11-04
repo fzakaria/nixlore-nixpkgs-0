@@ -1,274 +1,140 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reflex: 0.9.12 -> 0.10.1
-Date: Wed, 04 Nov 2026 23:39:59 +0000
-Message-ID: <583384.patch.79c60dea749c@nixpkgs.nixlore.dev>
-In-Reply-To: <583384@nixpkgs.nixlore.dev>
-References: <583384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.rfc3161-client: fix build
+Date: Wed, 04 Nov 2026 23:49:05 +0000
+Message-ID: <583382.c6645436936@nixpkgs.nixlore.dev>
+In-Reply-To: <583382@nixpkgs.nixlore.dev>
+References: <583382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583384/commits/79c60dea749c5e8a18ff3c37f400c22528fa54d6
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583382#issuecomment-6645436936
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.10.1
----
- .../python-modules/reflex/default.nix         | 125 +++++++++++++-----
- 1 file changed, 90 insertions(+), 35 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 2167dac11878..6bdf61d59c81 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -12,6 +12,7 @@
-   click,
-   granian,
-   httpx,
-+  httpx2,
-   packaging,
-   platformdirs,
-   psutil,
-@@ -25,18 +26,21 @@
- 
-   # sub package dependencies
-   aiohttp,
-+  brotli,
-   griffelib,
-   mistletoe,
-   opentelemetry-api,
-   opentelemetry-instrumentation,
-   opentelemetry-instrumentation-asgi,
-   pyyaml,
-+  sqlalchemy,
-   tomli,
-   towncrier,
-   typing-inspection,
-   tzdata,
-   email-validator,
-   ruff-format,
-+  websockets,
- 
-   # tests
-   attrs,
-@@ -84,12 +88,33 @@ let
-       pyproject = true;
-       sourceRoot = workspace.sourceRoot or "${src.name}/packages/${pname}";
- 
--      postPatch = lib.optionalString (pname == "reflex-release") ''
--        substituteInPlace pyproject.toml \
--          --replace-fail '"towncrier >=24.8.0,<26"' '"towncrier"' \
--          --replace-fail '"hatchling == 1.31.0"' '"hatchling"' \
--          --replace-fail '"uv-dynamic-versioning == 0.14.0"' '"uv-dynamic-versioning"'
--      '';
-+      postPatch =
-+        lib.optionalString (pname == "reflex-release") ''
-+          substituteInPlace pyproject.toml \
-+            --replace-fail \
-+              '"uv-dynamic-versioning == 0.14.0"' \
-+              '"uv-dynamic-versioning"'
-+        ''
-+        + lib.optionalString (pname == "reflex-hosting-cli") ''
-+          substituteInPlace pyproject.toml \
-+            --replace-fail \
-+              '"reflex-build-sdk[httpx] >=0.1.1,<0.1.2.post,!=0.1.2"' \
-+              '"reflex-build-sdk[httpx]"'
-+        ''
-+        +
-+          lib.optionalString
-+            (lib.elem pname [
-+              "reflex-components-core"
-+              "reflex-components-code"
-+              "reflex-components-sonner"
-+              "reflex-components-radix"
-+            ])
-+            ''
-+              substituteInPlace pyproject.toml \
-+                --replace-fail \
-+                  '"reflex-components-lucide >= 1.1.0"' \
-+                  '"reflex-components-lucide"'
-+            '';
- 
-       build-system = [
-         hatchling
-@@ -117,14 +142,14 @@ in
- 
- buildPythonPackage (finalAttrs: {
-   pname = "reflex";
--  version = "0.9.12";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "reflex-dev";
-     repo = "reflex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rGwDSaYtkMZH+pxTT8Tee0OqMxAUlJ5Zii7OddeB2J4=";
-+    hash = "sha256-cbmtWg1IMgVJQYjJ+3IPEJdoju+xkScIXZkVC0RcQzk=";
-   };
- 
-   build-system = [
-@@ -147,8 +172,8 @@ buildPythonPackage (finalAttrs: {
-         '"redis >=6.4,<8.0"' \
-         '"redis >=6.4,<9.0"' \
-       --replace-fail \
--        '"wrapt >=1.17.0,<2.4"' \
--        '"wrapt >=1.17.0"'
-+        '"reflex-components-lucide >= 1.1.1"' \
-+        '"reflex-components-lucide"'
-   '';
- 
-   nativeBuildInputs = [
-@@ -216,6 +241,7 @@ buildPythonPackage (finalAttrs: {
-       versionCheckHook
-       gitMinimal
-       writableTmpDirAsHomeHook
-+      subPkgs.reflex-bench
-       subPkgs.reflex-build-sdk
-       subPkgs.reflex-otel
-       subPkgs.reflex-release
-@@ -237,6 +263,34 @@ buildPythonPackage (finalAttrs: {
-     # tries to run bun or npm
-     "test_output_system_info"
- 
-+    # missing assets in reflex-bench that its build does not add to the wheel
-+    # upstream requires running the test from a checkout
-+    "test_playground_dir_is_the_checkouts_playground"
-+    "test_fixture_hash_is_the_fixtures_content_hash"
-+    "test_the_hash_is_the_committed_line"
-+    "test_materialize_playground_copies_the_tracked_files"
-+    "test_materialize_playground_skips_build_output"
-+    "test_staged_playground_keeps_its_content_hash_across_an_edit"
-+    "test_the_readme_lists_every_route"
-+    "test_the_repo_budgets_name_declared_metrics"
-+
-+    # requires a git checkout
-+    "test_examples_import_reflex_only_as_rx"
-+
-+    # sensitive to whether stderr is a tty
-+    "test_rich_output_parity"
-+    "test_markup_rendered_when_opted_in"
-+    "test_markup_literal_by_default"
-+    "test_warning_with_markup_tags_stays_literal"
-+    "test_level_gating"
-+    "test_default_level_gates_like_info"
-+    "test_dedupe"
-+    "test_timing_logs_at_debug"
-+    "test_console_shims_delegate"
-+
-+    # Failed: DID NOT RAISE OSError
-+    "test_write_stateful_pages_marker_closes_descriptor_on_open_failure"
-+
-     # reflex.utils.exceptions.StateSerializationError: Failed to serialize state
-     # reflex___istate___dynamic____dill_state due to unpicklable object.
-     "test_fallback_pickle"
-@@ -250,42 +304,31 @@ buildPythonPackage (finalAttrs: {
-     "test_page_names_the_module_the_class_is_defined_in"
-   ];
- 
-+  enabledTestPaths = [ "tests/" ]; # this excludes doc tests
-+
-   disabledTestPaths = [
-     "tests/benchmarks/"
-     "tests/integration/"
- 
--    # unable to import agent_files (should be in docs/app/agent_files/)
--    "docs/app/tests/test_agent_files.py"
--    "docs/app/tests/test_rendered_markdown.py"
-+    # requires pytest-codspeed which is not packaged
-+    "tests/units/benchmarks/test_shared_state.py"
-+
-+    # missing assets in reflex-bench that its build does not add to the wheel
-+    # upstream requires running the test from a checkout
-+    "tests/units/reflex_bench/drivers/"
-+    "tests/units/reflex_bench/suites/"
-+    "tests/units/reflex_bench/fixtures/test_playground.py"
-+    "tests/units/reflex_bench/fixtures/test_playground_app.py"
- 
-     # circular imports (reflex-docgen)
-     "tests/units/docgen/test_class_and_component.py"
-     "tests/units/docgen/test_markdown.py"
-     "tests/units/docgen/test_reflex_transformer.py"
--    "docs/app/tests/test_api_reference_layout.py"
--    "docs/app/tests/test_breadcrumbs.py"
--    "docs/app/tests/test_changelogs.py"
--    "docs/app/tests/test_doc_description.py"
--    "docs/app/tests/test_doc_links.py"
--    "docs/app/tests/test_docgen_double_eval.py"
--    "docs/app/tests/test_docpage_pager.py"
--    "docs/app/tests/test_docs_landing_links.py"
--    "docs/app/tests/test_docs_navbar.py"
--    "docs/app/tests/test_frontmatter_meta.py"
--    "docs/app/tests/test_overview_pages.py"
--    "docs/app/tests/test_redirects.py"
--    "docs/app/tests/test_sidebar.py"
--    "docs/app/tests/test_site_quality.py"
--
--    # circular imports (reflex-integrations-docs)
--    "docs/app/tests/test_integrations.py"
- 
-     # circular imports (reflex-components-internal)
-     "tests/units/reflex_components_internal/"
- 
-     # circular imports (reflex-site-shared)
--    "docs/app/tests/test_config.py"
--    "docs/app/tests/test_routes.py"
-     "tests/units/reflex_site_shared/"
-   ];
- 
-@@ -303,7 +346,6 @@ buildPythonPackage (finalAttrs: {
-     "reflex.components"
-     "reflex.config"
-     "reflex.constants"
--    "reflex.custom_components"
-     "reflex.environment"
-     "reflex.event"
-     "reflex.experimental"
-@@ -347,10 +389,19 @@ buildPythonPackage (finalAttrs: {
-           rich
-           typing-extensions
-         ];
-+        reflex-bench.dependencies = [
-+          brotli
-+          click
-+          packaging
-+          playwright
-+          psutil
-+          rich
-+          websockets
-+        ];
-         reflex-build-sdk.dependencies = [
-           aiohttp
-           httpx
--          platformdirs
-+          httpx2
-         ];
-         reflex-components-code.dependencies = [
-           subPkgs.reflex-base
-@@ -460,6 +511,7 @@ buildPythonPackage (finalAttrs: {
-           httpx
-           packaging
-           platformdirs
-+          subPkgs.reflex-build-sdk
-           rich
-         ];
-         reflex-otel.dependencies = [
-@@ -470,7 +522,6 @@ buildPythonPackage (finalAttrs: {
-         ];
-         reflex-release.dependencies = [
-           packaging
--          tomli
-           towncrier
-           tzdata
-         ];
-@@ -499,6 +550,10 @@ buildPythonPackage (finalAttrs: {
-           ruff
-           ruff-format
-         ];
-+        reflex-workflow.dependencies = [
-+          sqlalchemy
-+          tzdata
-+        ];
-       };
- 
-     inherit buildSubPackage;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583382`
+Commit: `f546e24096f6996aa2d37d4de908683801221459`
+
+---
+### `x86_64-linux`
+
+  ❌ 17 packages failed to build:
+
+- python313Packages.kernels
+- python313Packages.kagglehub
+- python313Packages.model-signing
+- ggshield
+- python313Packages.playwrightcapture
+- python313Packages.sigstore
+- lacus
+- python314Packages.kernels
+- python314Packages.lacuscore
+- python314Packages.model-signing
+- python314Packages.playwrightcapture
+- python314Packages.sigstore
+- python314Packages.kagglehub
+- python313Packages.lacuscore
+- heretic
+- python313Packages.heretic-llm
+- python314Packages.heretic-llm
+
+  ✅ 2 packages built:
+
+- python313Packages.rfc3161-client
+- python314Packages.rfc3161-client
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.playwrightcapture
+<pre>  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/rm0rvb03awsc448vj2sifkynqjpz158x-python3-3.13.18/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1404, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1369, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1340, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1027, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/2f8vcnzcnwrcvygffr1l8w0s31h96ggs-python3.13-playwrightcapture-1.41.2/lib/python3.13/site-packages/playwrightcapture/__init__.py&quot;, line 1, in &lt;module&gt;
+    from .capture import Capture  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/2f8vcnzcnwrcvygffr1l8w0s31h96ggs-python3.13-playwrightcapture-1.41.2/lib/python3.13/site-packages/playwrightcapture/capture.py&quot;, line 44, in &lt;module&gt;
+    from .socks5dnslookup import Socks5Resolver
+  File &quot;/nix/store/2f8vcnzcnwrcvygffr1l8w0s31h96ggs-python3.13-playwrightcapture-1.41.2/lib/python3.13/site-packages/playwrightcapture/socks5dnslookup.py&quot;, line 14, in &lt;module&gt;
+    from dns._asyncio_backend import _maybe_wait_for, StreamSocket, Backend
+ImportError: cannot import name &#x27;StreamSocket&#x27; from &#x27;dns._asyncio_backend&#x27; (/nix/store/gx479r556ajdmjhl88ywgcmrj23p276g-python3.13-dnspython-2.9.0/lib/python3.13/site-packages/dns/_asyncio_backend.py)</pre>
+
+python313Packages.sigstore
+<pre>Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/4dlwwymp3vpmrr619v6mgydv7ls40z6y-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/uv.lock&quot;
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+ERROR Unmet dependencies (checked against /nix/store/rm0rvb03awsc448vj2sifkynqjpz158x-python3-3.13.18/bin/python3.13):
+        uv_build&lt;0.13.0,&gt;=0.12.0
+                wanted: &lt;0.13.0,&gt;=0.12.0
+                found: 0.13.4</pre>
+
+python314Packages.playwrightcapture
+<pre>  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/lib/python3.14/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1406, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1371, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1342, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 938, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 763, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 491, in _call_with_frames_removed
+  File &quot;/nix/store/4b0fyac4w4qwnnlwzci2hcg1m9cfjjv6-python3.14-playwrightcapture-1.41.2/lib/python3.14/site-packages/playwrightcapture/__init__.py&quot;, line 1, in &lt;module&gt;
+    from .capture import Capture  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/4b0fyac4w4qwnnlwzci2hcg1m9cfjjv6-python3.14-playwrightcapture-1.41.2/lib/python3.14/site-packages/playwrightcapture/capture.py&quot;, line 44, in &lt;module&gt;
+    from .socks5dnslookup import Socks5Resolver
+  File &quot;/nix/store/4b0fyac4w4qwnnlwzci2hcg1m9cfjjv6-python3.14-playwrightcapture-1.41.2/lib/python3.14/site-packages/playwrightcapture/socks5dnslookup.py&quot;, line 14, in &lt;module&gt;
+    from dns._asyncio_backend import _maybe_wait_for, StreamSocket, Backend
+ImportError: cannot import name &#x27;StreamSocket&#x27; from &#x27;dns._asyncio_backend&#x27; (/nix/store/bqj517lgn84gas9vrx445niwpr0vkdk0-python3.14-dnspython-2.9.0/lib/python3.14/site-packages/dns/_asyncio_backend.py)</pre>
+
+python314Packages.sigstore
+<pre>Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/4dlwwymp3vpmrr619v6mgydv7ls40z6y-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/uv.lock&quot;
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+ERROR Unmet dependencies (checked against /nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/bin/python3.14):
+        uv_build&lt;0.13.0,&gt;=0.12.0
+                wanted: &lt;0.13.0,&gt;=0.12.0
+                found: 0.13.4</pre>
