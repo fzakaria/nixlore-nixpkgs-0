@@ -1,34 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anomaly-hex: init at 3.3.0
-Date: Wed, 04 Nov 2026 13:31:13 +0000
-Message-ID: <583099.c6631947011@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 13:45:39 +0000
+Message-ID: <583099.merged.1793799939@nixpkgs.nixlore.dev>
 In-Reply-To: <583099@nixpkgs.nixlore.dev>
 References: <583099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583099#issuecomment-6631947011
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583099
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b97195b`](https://github.com/Defelo/nixpkgs-review-gha/commit/b97195bc0662f940a3114d15a5f177bbe093cc0e))
-
-Command: `nixpkgs-review pr 583099`
-Commit: [`6b7ebd08324a2d3091265320e7fb01b98e9b212a`](https://github.com/NixOS/nixpkgs/commit/6b7ebd08324a2d3091265320e7fb01b98e9b212a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b7ebd08324a2d3091265320e7fb01b98e9b212a..pull/583099/head))
-Merge: [`284721c924f1245ca019402dacf1999ca79cdd7e`](https://github.com/NixOS/nixpkgs/commit/284721c924f1245ca019402dacf1999ca79cdd7e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/41832233651/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anomaly-hex
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Merged into master as 9c1ea31f1d3714af1146866f3340f5be95f7839f.
