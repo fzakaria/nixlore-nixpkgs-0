@@ -1,12 +1,12 @@
 From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mesh-llm: init at 0.76.1
-Date: Wed, 04 Nov 2026 01:02:30 +0000
-Message-ID: <582939.patch.2b2e2cc20f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mesh-llm-nodejs: init at 0.80.0
+Date: Wed, 04 Nov 2026 01:02:31 +0000
+Message-ID: <582939.patch.1b418086a1a2@nixpkgs.nixlore.dev>
 In-Reply-To: <582939@nixpkgs.nixlore.dev>
 References: <582939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939/commits/2b2e2cc20f573ac55ec4b5fc115e19d21c9a37ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939/commits/1b418086a1a2fb045cbb2d168a6144695a28574b
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,86 +15,109 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Antigravity (gemini-2.5-pro)
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/mesh-llm/default.nix       | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/mesh-llm/default.nix
+ pkgs/by-name/me/mesh-llm-nodejs/package.nix | 96 +++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+ create mode 100644 pkgs/by-name/me/mesh-llm-nodejs/package.nix
 
-diff --git a/pkgs/development/python-modules/mesh-llm/default.nix b/pkgs/development/python-modules/mesh-llm/default.nix
+diff --git a/pkgs/by-name/me/mesh-llm-nodejs/package.nix b/pkgs/by-name/me/mesh-llm-nodejs/package.nix
 new file mode 100644
-index 000000000000..7fd0d4377189
+index 000000000000..f3c005fbe4d9
 --- /dev/null
-+++ b/pkgs/development/python-modules/mesh-llm/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/me/mesh-llm-nodejs/package.nix
+@@ -0,0 +1,96 @@
 +{
 +  lib,
 +  stdenv,
-+  buildPythonPackage,
-+  hatchling,
-+  mesh-llm-ffi,
-+  pytestCheckHook,
++  rustPlatform,
++  aws-lc,
++  pkg-config,
++  sqlite,
++  nodejs,
++  writableTmpDirAsHomeHook,
++  mesh-llm,
++  skippy-native-runtime,
 +}:
 +
 +# nixpkgs-update: no auto update
-+# Follows the mesh-llm release, which mesh-llm's update script updates.
-+buildPythonPackage {
-+  pname = "mesh-llm";
-+  # The SDK ships with each MeshLLM release but has its own version
-+  # (mesh/sdk/python/pyproject.toml). Its generated bindings must match
-+  # mesh-llm-ffi's native library, so it builds from the same release source.
-+  version = "0.76.1";
-+  inherit (mesh-llm-ffi) src;
-+  pyproject = true;
++# mesh-llm's update script updates the release.
++rustPlatform.buildRustPackage {
++  pname = "mesh-llm-nodejs";
 +
-+  sourceRoot = "${mesh-llm-ffi.src.name}/mesh/sdk/python";
++  __structuredAttrs = true;
 +
-+  build-system = [
-+    hatchling
++  inherit (skippy-native-runtime) version;
++  src = skippy-native-runtime.meshLlmSrc;
++  inherit (mesh-llm) cargoDeps postPatch env;
++
++  cargoBuildFlags = [
++    "--package"
++    "mesh-llm-nodejs"
 +  ];
 +
-+  preBuild = ''
-+    cp ${mesh-llm-ffi}/lib/libmeshllm_ffi${stdenv.hostPlatform.extensions.sharedLibrary} \
-+      src/meshllm/_generated/libuniffi${stdenv.hostPlatform.extensions.sharedLibrary}
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  nativeBuildInputs = [
++    pkg-config
 +  ];
 +
-+  # The tests put src/ first on sys.path; without it they import the installed package.
-+  preCheck = ''
-+    rm -r src
++  # Found through pkg-config by aws-lc-sys and rusqlite's libsqlite3-sys.
++  buildInputs = [
++    aws-lc
++    sqlite
++  ];
++
++  # mesh-llm runs the workspace's tests, this crate's included.
++  doCheck = false;
++
++  installPhase = ''
++    runHook preInstall
++    sdk=$out/lib/node_modules/@mesh-llm/sdk
++    mkdir -p $sdk/native
++    # What package.json's "files" publishes, without console/: the release puts a
++    # prebuilt web console there, which nothing in the SDK reads.
++    cp LICENSE $sdk/
++    (cd mesh/sdk/node && cp -r package.json index.js index.d.ts inference.js models.js \
++      live-transcription.js memberships.js native-runtime.js README.md $sdk/)
++    install -Dm755 target/*/release/libmesh_llm_nodejs${stdenv.hostPlatform.extensions.sharedLibrary} \
++      $sdk/native/mesh_llm_nodejs.node
++    runHook postInstall
 +  '';
 +
-+  pythonImportsCheck = [ "meshllm" ];
++  # Some tests start an embedded node on 127.0.0.1.
++  __darwinAllowLocalNetworking = true;
++  # On Darwin, iroh's interface detection reads ICU data from the system, as for mesh-llm.
++  sandboxProfile = ''
++    (allow file-read* (subpath "/usr/share/icu"))
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    nodejs
++    writableTmpDirAsHomeHook
++  ];
++  # Upstream's test suite (npm test) against the installed package, which loads the addon.
++  installCheckPhase = ''
++    runHook preInstallCheck
++    cp -r $out/lib/node_modules/@mesh-llm/sdk $TMPDIR/sdk
++    chmod -R u+w $TMPDIR/sdk
++    cp -r mesh/sdk/node/test $TMPDIR/sdk/
++    (cd $TMPDIR/sdk && node --test test/*.test.js)
++    runHook postInstallCheck
++  '';
 +
 +  meta = {
-+    description = "Python SDK and in-process native node for the MeshLLM mesh";
++    description = "Node.js and TypeScript SDK with the native addon for MeshLLM";
 +    longDescription = ''
-+      Client mode needs no model runtime. To serve models, set the variables in
++      By default the SDK downloads upstream's prebuilt llama.cpp runtime, which
++      doesn't run on NixOS. Set the variables in
 +      `mesh-llm.passthru.runtimeEnvironment` (`MESH_LLM_NATIVE_RUNTIME_BUNDLE_DIR`)
-+      to use the runtimes built by Nixpkgs; upstream's prebuilt runtimes don't run
-+      on NixOS.
++      to use the runtimes built by Nixpkgs instead.
 +    '';
-+    homepage = "https://github.com/Mesh-LLM/mesh-llm/tree/main/mesh/sdk/python";
-+    inherit (mesh-llm-ffi.meta) changelog platforms;
++    homepage = "https://github.com/Mesh-LLM/mesh-llm/tree/main/mesh/sdk/node";
++    inherit (skippy-native-runtime.meta) changelog;
 +    license = with lib.licenses; [
 +      asl20
 +      mit
 +    ];
 +    maintainers = with lib.maintainers; [ kleinbem ];
++    inherit (skippy-native-runtime.meta) platforms;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c974c1e5af50..9280c94585a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10923,6 +10923,8 @@ self: super: with self; {
- 
-   meross-iot = callPackage ../development/python-modules/meross-iot { };
- 
-+  mesh-llm = callPackage ../development/python-modules/mesh-llm { };
-+
-   meshcat = callPackage ../development/python-modules/meshcat { };
- 
-   meshcore = callPackage ../development/python-modules/meshcore { };
