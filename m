@@ -1,55 +1,50 @@
-From: "DontBlameMe99" <DontBlameMe99@users.noreply.github.com>
+From: "DontBlameMe" <dontblameme@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: 0.1.6 -> 0.1.7
-Date: Wed, 04 Nov 2026 15:47:41 +0000
-Message-ID: <583211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: 0.1.6 -> 0.1.7
+Date: Wed, 04 Nov 2026 15:47:42 +0000
+Message-ID: <583211.patch.2ab1908e8bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <583211@nixpkgs.nixlore.dev>
+References: <583211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211/commits/2ab1908e8bfa46c375184e57bd356c6e49baeb89
 X-GitHub-Login: DontBlameMe99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `t3code` from 0.1.6 to 0.1.7.
-
-- [Changelog](https://github.com/pingdotgg/t3code/releases/tag/v0.1.7)
-
-Only the `src` and `pnpmDeps` hashes change. The `apps/web/vite.config.ts` host patch still applies, the workspace names in `pnpmWorkspaces` are unchanged (new workspace packages are covered by the existing `...` suffixes), and `native/resource-monitor/Cargo.lock` is unchanged so its `cargoHash` stays valid.
-
-*This pull request was drafted with the help of an AI assistant (pi, deepseek-v4.1-flash) and reviewed by the author before submission.*
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux (via maintainer `nixpkgs-review`)
-  - [x] aarch64-darwin (via maintainer `nixpkgs-review`)
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583211
-base-commit: a4c4ea2b30878d15155be329cf8383af6b6f55e8
+ pkgs/by-name/t3/t3code/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index e5f14a2a5268..755af7faaeac 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.1.6";
++    version = "0.1.7";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-GWO+/gJWLu9GUwZCbmrBYIVn9Y7N8PwXrjQYFLOtmWk=";
++      hash = "sha256-oQLmDCDuJPNBsf8MHMD2xhMq+CF6L836/PQesM91Clw=";
+     };
+ 
+     postPatch = ''
+@@ -107,7 +107,7 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 5;
+-      hash = "sha256-ABzAEEFeotEz6cePB3M4EaGrM+tbfjGZScy2BRAyLVc=";
++      hash = "sha256-o3RujO4r84ncdp75XE6wiiwhbD9DLmZDXgYHjpLCGMA=";
+     };
+ 
+     preBuild = ''
