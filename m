@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.philips-sonicare-ble: init at 0.32.1, home-assistant-custom-lovelace-modules.toothbrush-card: init at 0.38.0
-Date: Wed, 04 Nov 2026 16:59:22 +0000
-Message-ID: <582493.merged.1793811562@nixpkgs.nixlore.dev>
-In-Reply-To: <582493@nixpkgs.nixlore.dev>
-References: <582493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.datalad: 1.3.4 -> 1.7.4
+Date: Wed, 04 Nov 2026 17:15:24 +0000
+Message-ID: <582474.rc4470795611@nixpkgs.nixlore.dev>
+In-Reply-To: <582474.rc4466300896@nixpkgs.nixlore.dev>
+References: <582474@nixpkgs.nixlore.dev> <582474.rc4466300896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582474#discussion_r4470795611
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b566d4013546271cc1301fe20e62de6651e9834.
+> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+> @@ -143,12 +151,16 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>      "test_gitannex_local"
+>      "test_save_hierarchy"
+>      "test_recurse_existing"
+>      "test_source_candidate_subdataset"
+> +    "test_get_subdatasets"
+> +    "test_gitrepo_save_all"
+> +    "test_ria_postclonecfg"
+> +
+
+Done
