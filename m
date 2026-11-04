@@ -1,49 +1,48 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dux-greeter: 2.0.0 -> 2.1.0
-Date: Wed, 04 Nov 2026 08:24:55 +0000
-Message-ID: <583093.patch.5eed31c5ef6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] dux-search: 2.0.0 -> 2.1.0
+Date: Wed, 04 Nov 2026 08:24:56 +0000
+Message-ID: <583093.patch.0e08968abb3c@nixpkgs.nixlore.dev>
 In-Reply-To: <583093@nixpkgs.nixlore.dev>
 References: <583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093/commits/5eed31c5ef6c0bf2feecbbd0bb312c296ec18d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583093/commits/0e08968abb3c311534827d837cc9d21f81519497
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-greeter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/du/dux-search/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
-index dba98f39be43..95fc1d90e049 100644
---- a/pkgs/by-name/du/dux-greeter/package.nix
-+++ b/pkgs/by-name/du/dux-greeter/package.nix
-@@ -1,14 +1,14 @@
- {
-   lib,
-   stdenvNoCC,
--  buildGo127Module,
-+  buildGoLatestModule,
-   fetchFromGitHub,
-   installShellFiles,
-   nix-update-script,
- }:
--buildGo127Module (finalAttrs: {
-+buildGoLatestModule (finalAttrs: {
-   pname = "dux-greeter";
+diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
+index 49cc7c233584..2ef4cb9b6b45 100644
+--- a/pkgs/by-name/du/dux-search/package.nix
++++ b/pkgs/by-name/du/dux-search/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dux-search";
 -  version = "2.0.0";
 +  version = "2.1.0";
  
    __structuredAttrs = true;
  
-@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
      owner = "duxlabs-dev";
-     repo = "dux-greeter";
+     repo = "dux-search";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-iUEGxdMLPMrS9sHP0LEWRc5DzyUGZquP+Ds0Eyc1Ibc=";
-+    hash = "sha256-PFaB7HT5qL4Q9kaX43DlTeiYCwaVI2HrKvYFksPUHS0=";
-     fetchSubmodules = true;
+-    hash = "sha256-GOnNob/tex//NBchfVXAjzk9Gw4K+GxyVmZBZqx0nLA=";
++    hash = "sha256-XIRwlBusj/6wk4+/0kk6RzseQgVoh56eA5TtWmqU2rk=";
    };
  
+   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
+@@ -51,6 +51,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     teams = [ lib.teams.duxlabs ];
+     mainProgram = "dsearch";
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
+   };
+ })
