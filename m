@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: enable structuredAttrs
-Date: Wed, 04 Nov 2026 14:21:08 +0000
-Message-ID: <582878.merged.1793802068@nixpkgs.nixlore.dev>
-In-Reply-To: <582878@nixpkgs.nixlore.dev>
-References: <582878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapr-cli: 1.19.0 -> 1.19.1
+Date: Wed, 04 Nov 2026 15:33:14 +0000
+Message-ID: <582883.r5771060374@nixpkgs.nixlore.dev>
+In-Reply-To: <582883@nixpkgs.nixlore.dev>
+References: <582883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582883#pullrequestreview-5771060374
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aceaca5135c2f09e9de3df153c11655072fd9ba0.
+Approved.
+
+Reviewed-by: JoshVanL <JoshVanL@users.noreply.github.com>
