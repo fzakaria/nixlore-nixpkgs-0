@@ -1,49 +1,47 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] omniorb: 4.3.4 -> 4.3.5, python3Packages.omniorbpy: 4.3.2 -> 4.3.5 + sync version with omniorb
-Date: Wed, 04 Nov 2026 14:50:24 +0000
-Message-ID: <583204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.omniorbpy: 4.3.2 -> 4.3.4 + sync version with omniorb
+Date: Wed, 04 Nov 2026 14:50:25 +0000
+Message-ID: <583204.patch.a86e5c5134ab@nixpkgs.nixlore.dev>
+In-Reply-To: <583204@nixpkgs.nixlore.dev>
+References: <583204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583204/commits/a86e5c5134abe63e1b56ef6241d9207eb56b0a0a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this was missed in #395050 & #477326
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583204
-base-commit: 3920f1fc58ab83ee41bce0db79246bcbd8c97ca9
+ pkgs/development/python-modules/omniorbpy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/omniorbpy/default.nix b/pkgs/development/python-modules/omniorbpy/default.nix
+index 5587f6206f34..ae1398e4027e 100644
+--- a/pkgs/development/python-modules/omniorbpy/default.nix
++++ b/pkgs/development/python-modules/omniorbpy/default.nix
+@@ -7,14 +7,14 @@
+   python,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "omniorbpy";
+-  version = "4.3.2";
++  inherit (omniorb) version;
+   pyproject = false;
+ 
+   src = fetchurl {
+-    url = "https://downloads.sourceforge.net/omniorb/omniORBpy-${version}.tar.bz2";
+-    hash = "sha256-y1cX1BKhAbr0MPWYysfWkjGITa5DctjirfPd7rxffrs=";
++    url = "https://downloads.sourceforge.net/omniorb/omniORBpy-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-pwnDx3ucawhhbhyeEqWpudXMwfLc9vZH8gUBjXf4Gac=";
+   };
+ 
+   outputs = [
+@@ -55,4 +55,4 @@ buildPythonPackage rec {
+     maintainers = with lib.maintainers; [ nim65s ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
