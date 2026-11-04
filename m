@@ -1,62 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.whenever: 0.10.5 -> 0.11.0
-Date: Wed, 04 Nov 2026 21:13:47 +0000
-Message-ID: <582922.c6642268233@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 21:13:59 +0000
+Message-ID: <582922.c6642272412@nixpkgs.nixlore.dev>
 In-Reply-To: <582922@nixpkgs.nixlore.dev>
 References: <582922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582922#issuecomment-6642268233
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582922#issuecomment-6642272412
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582922`
-Commit: `8e7dde06d62bdc15e51cc83f87be35ac1cba2ffd`
-
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- python314Packages.osxphotos
-- python313Packages.osxphotos
-
-  ✅ 7 packages built:
-
-- python313Packages.whenever
-- python314Packages.whenever
-- python313Packages.pyzotero
-- python314Packages.pyzotero
-- prefect
-- python313Packages.prefect
-- python314Packages.prefect
-
----
-
-python314Packages.osxphotos
-<pre>adding &#x27;tests/plugins/__init__.py&#x27;
-adding &#x27;tests/plugins/env_vars.py&#x27;
-adding &#x27;osxphotos-0.76.1.dist-info/METADATA&#x27;
-adding &#x27;osxphotos-0.76.1.dist-info/WHEEL&#x27;
-adding &#x27;osxphotos-0.76.1.dist-info/entry_points.txt&#x27;
-adding &#x27;osxphotos-0.76.1.dist-info/top_level.txt&#x27;
-adding &#x27;osxphotos-0.76.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built osxphotos-0.76.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/osxphotos-0.76.1...OK
-Repacking wheel as ./osxphotos-0.76.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for osxphotos-0.76.1-py3-none-any.whl
-  - wrapt&lt;2.0.0,&gt;=1.14.1 not satisfied by version 2.2.2</pre>
+https://hydra.nixos.org/build/350420512
