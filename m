@@ -1,49 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 44.181.0 -> 44.216.0
-Date: Wed, 04 Nov 2026 21:26:16 +0000
-Message-ID: <583327.patch.e27b07387e37@nixpkgs.nixlore.dev>
-In-Reply-To: <583327@nixpkgs.nixlore.dev>
-References: <583327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: discard unit test output on all platforms
+Date: Wed, 04 Nov 2026 21:27:09 +0000
+Message-ID: <583325.r5776063809@nixpkgs.nixlore.dev>
+In-Reply-To: <583325@nixpkgs.nixlore.dev>
+References: <583325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583327/commits/e27b07387e371ed169639ff86c898e8be06bd7ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583325#pullrequestreview-5776063809
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index bb142bdfe50b..b79be3fff2d6 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -22,7 +22,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "44.181.0";
-+  version = "44.216.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-u13YbgCuZNIMFMLXIBR33lLu9cwtLRfp9qOSt9cNFZk=";
-+    hash = "sha256-FPRHXWcHgBnDSads+S8w3zT/MZIc6fXljbr3MOnDQpI=";
-   };
- 
-   postPatch = ''
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-IvNJCbIjt7FGw+8uLvN1513QDbFuoZ7U2r1VcA66n2A=";
-+    hash = "sha256-rCOThd1yIpHocL0NVRbHZjGjbOQcV7B5KEQzU+eIYvA=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+The PR's base branch is set to `master`, and this PR causes 778 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
