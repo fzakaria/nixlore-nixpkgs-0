@@ -1,25 +1,50 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdf5_2: 2.2.0 -> 2.2.0-unstable-2026-11-04
-Date: Wed, 04 Nov 2026 09:54:29 +0000
-Message-ID: <583109.rc4466115736@nixpkgs.nixlore.dev>
-In-Reply-To: <583109.rc4465718519@nixpkgs.nixlore.dev>
-References: <583109@nixpkgs.nixlore.dev> <583109.rc4465718519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncdu: 2.11.1 -> 2.12.0
+Date: Wed, 04 Nov 2026 10:00:10 +0000
+Message-ID: <583123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583109#discussion_r4466115736
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583123
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-> @@ -60,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    patches = [
->      ./reproducible-build.patch
-> +    (fetchpatch {
-> +      name = "CVE-2026-19026_CVE-2026-19027_CVE-2026-19028";
-> +      url = "https://patch-diff.githubusercontent.com/raw/HDFGroup/hdf5/pull/6685.patch";
+Changelog: https://github.com/BratishkaErik/ncdu/releases/v2.12.0
+Diff: https://github.com/BratishkaErik/ncdu/compare/v2.11.1...v2.12.0
 
-ok. in that case we only need one commit. I changed it.
-However, for PRs with multiple commits, this format is more convenient since it produces a diff for the whole PR.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583123
+base-commit: 007efe64940495be62be4f79a97e6a03df88debb
