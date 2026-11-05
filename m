@@ -1,15 +1,17 @@
-From: "alevy" <alevy@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: downloads with `curlOpts = "--data ..."` fail with curl 8.23.0 ("HTTP upload cannot be resumed")
-Date: Tue, 03 Nov 2026 23:33:53 +0000
-Message-ID: <580434.c6618221576@nixpkgs.nixlore.dev>
-In-Reply-To: <580434@nixpkgs.nixlore.dev>
-References: <580434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.10.3 -> 2.11.1
+Date: Thu, 05 Nov 2026 10:40:36 +0000
+Message-ID: <580475.r5783570995@nixpkgs.nixlore.dev>
+In-Reply-To: <580475@nixpkgs.nixlore.dev>
+References: <580475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580434#issuecomment-6618221576
-X-GitHub-Login: alevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580475#pullrequestreview-5783570995
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirm this is also affecting me.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
