@@ -1,28 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.201 -> 3.1.202
-Date: Thu, 05 Nov 2026 07:46:53 +0000
-Message-ID: <583499.c6652641268@nixpkgs.nixlore.dev>
-In-Reply-To: <583499@nixpkgs.nixlore.dev>
-References: <583499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat-jakartaee-migration: init at 1.0.13
+Date: Thu, 05 Nov 2026 07:49:32 +0000
+Message-ID: <583495.c6652684043@nixpkgs.nixlore.dev>
+In-Reply-To: <583495@nixpkgs.nixlore.dev>
+References: <583495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583499#issuecomment-6652641268
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583495#issuecomment-6652684043
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 583499`
-Commit: `9019b1488c9c5faa3cac1011c460b423117d3211`
+Command: `nixpkgs-review pr 583495`
+Commit: [`1878608b9e8208f4b2b1a4e33fc3d26e104aef68`](https://github.com/NixOS/nixpkgs/commit/1878608b9e8208f4b2b1a4e33fc3d26e104aef68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1878608b9e8208f4b2b1a4e33fc3d26e104aef68..pull/583495/head))
+Merge: [`dd70dc866e5919de0bab0e4186586b1e0c5f6f0e`](https://github.com/NixOS/nixpkgs/commit/dd70dc866e5919de0bab0e4186586b1e0c5f6f0e)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/41989102661/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 2 packages built:
+- tomcat-jakartaee-migration
 
-- python314Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tomcat-jakartaee-migration
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tomcat-jakartaee-migration
