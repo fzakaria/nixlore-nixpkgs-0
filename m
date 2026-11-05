@@ -1,41 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.39.6 -> 2.46.6
-Date: Thu, 05 Nov 2026 18:01:29 +0000
-Message-ID: <583675.c6665373318@nixpkgs.nixlore.dev>
-In-Reply-To: <583675@nixpkgs.nixlore.dev>
-References: <583675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pi-coding-agent: remove unneeded patch for removed dep
+Date: Thu, 05 Nov 2026 18:10:57 +0000
+Message-ID: <583638.merged.1793902257@nixpkgs.nixlore.dev>
+In-Reply-To: <583638@nixpkgs.nixlore.dev>
+References: <583638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583675#issuecomment-6665373318
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583638
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583675 --package n8n`
-Commit: `3b0fb478016b39a83cc24aaeabdfaeff2731eddb`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- n8n
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- n8n
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- n8n
+Merged into master as a9db7048cbad74d3b08b30e5405c0c8963a8c2f1.
