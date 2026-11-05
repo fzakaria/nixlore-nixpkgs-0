@@ -1,15 +1,15 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.helium: 7.0.2 -> 7.0.3
-Date: Thu, 05 Nov 2026 11:47:28 +0000
-Message-ID: <582237.merged.1793879248@nixpkgs.nixlore.dev>
-In-Reply-To: <582237@nixpkgs.nixlore.dev>
-References: <582237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: add ngi team
+Date: Thu, 05 Nov 2026 11:51:01 +0000
+Message-ID: <582192.merged.1793879461@nixpkgs.nixlore.dev>
+In-Reply-To: <582192@nixpkgs.nixlore.dev>
+References: <582192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582192
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 23244618860bdac38833a557ba324c3373a07698.
+Merged into master as 1da668522e7a7588d391b0ceb513a0d0de885d0e.
