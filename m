@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kelivo: 1.3.0 -> 1.3.4
-Date: Thu, 05 Nov 2026 03:23:02 +0000
-Message-ID: <583432.merged.1793848982@nixpkgs.nixlore.dev>
-In-Reply-To: <583432@nixpkgs.nixlore.dev>
-References: <583432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-ai-generativelanguage: 0.12.0 -> 0.12.1
+Date: Thu, 05 Nov 2026 03:37:44 +0000
+Message-ID: <583403.merged.1793849864@nixpkgs.nixlore.dev>
+In-Reply-To: <583403@nixpkgs.nixlore.dev>
+References: <583403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583432
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583403
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82cf089396061fca9c5067427757c2e6e9620974.
+Merged into staging-next as cbc85f8f8a780756a00469936db00c978997bb6f.
