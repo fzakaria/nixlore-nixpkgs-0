@@ -1,17 +1,16 @@
-From: "fritz-m-h" <fritz-m-h@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: streamlit
-Date: Thu, 05 Nov 2026 10:18:58 +0000
-Message-ID: <582718.c6655476465@nixpkgs.nixlore.dev>
-In-Reply-To: <582718@nixpkgs.nixlore.dev>
-References: <582718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 5.6.1 -> 5.7.0
+Date: Thu, 05 Nov 2026 10:37:11 +0000
+Message-ID: <582694.c6655836304@nixpkgs.nixlore.dev>
+In-Reply-To: <582694@nixpkgs.nixlore.dev>
+References: <582694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582718#issuecomment-6655476465
-X-GitHub-Login: fritz-m-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582694#issuecomment-6655836304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could be overcome by updating to the latest version of streamlit:
-
-[Link to the corresponding streamlit issue](https://github.com/streamlit/streamlit/issues/17586) [and the corresponding pull request](https://github.com/streamlit/streamlit/pull/17589)
+Successfully created backport PR for `release-26.05`:
+- #583563
