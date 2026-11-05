@@ -1,59 +1,64 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] blender: 5.2.3 -> 5.3.1
-Date: Thu, 05 Nov 2026 03:48:40 +0000
-Message-ID: <583448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] joltphysics: init at 5.6.0
+Date: Thu, 05 Nov 2026 03:48:41 +0000
+Message-ID: <583448.patch.30fe892424b3@nixpkgs.nixlore.dev>
+In-Reply-To: <583448@nixpkgs.nixlore.dev>
+References: <583448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448/commits/30fe892424b3cb7625d9dfefdb4107ca30df2dcb
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Draft until the following PRs are merged (that are cherry-picked into this branch):
-
-- https://github.com/NixOS/nixpkgs/pull/584261
-- https://github.com/NixOS/nixpkgs/pull/584269
-- https://github.com/NixOS/nixpkgs/pull/583758
-
-See individual commits and their msgs for details.
-
-IANAL, but changed the way licenses are evaled. I think it is "more accurate" but I may be wrong.
-
-## Things done
-
-At least as of using Blender `7e7c173d45c8684c469aa688ba3f7744e88258f8`, `blender`, `pkgsCuda.blender`, `pkgsRocm.blender` builds all okay with basic render tested.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583448
-base-commit: bb97f06b15d5d5531e8ebd6c27daadab500bb139
+ pkgs/by-name/jo/jolt-physics/package.nix | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/jo/jolt-physics/package.nix
+
+diff --git a/pkgs/by-name/jo/jolt-physics/package.nix b/pkgs/by-name/jo/jolt-physics/package.nix
+new file mode 100644
+index 000000000000..ccaa6e420a84
+--- /dev/null
++++ b/pkgs/by-name/jo/jolt-physics/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  nix-update-script,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jolt-physics";
++  version = "5.6.0";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "jrouwe";
++    repo = "JoltPhysics";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-igPNGwYtXjR2BXKD20/uzfn7x7JwBdbVjMQIk957+TU=";
++  };
++
++  cmakeDir = "../Build";
++  cmakeBuildDir = "builddir"; # avoid case-insensitive conflict with ./Build
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A multi core friendly rigid body physics and collision detection library.";
++    homepage = "https://github.com/jrouwe/JoltPhysics";
++    changelog = "https://github.com/jrouwe/JoltPhysics/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ amarshall ];
++    platforms = lib.platforms.unix;
++  };
++})
