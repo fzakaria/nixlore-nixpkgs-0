@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jujutsu: 0.47.0 -> 0.47.1
-Date: Thu, 05 Nov 2026 05:37:47 +0000
-Message-ID: <583476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jujutsu: 0.47.0 -> 0.47.1
+Date: Thu, 05 Nov 2026 05:37:48 +0000
+Message-ID: <583476.patch.67d4dc41cc54@nixpkgs.nixlore.dev>
+In-Reply-To: <583476@nixpkgs.nixlore.dev>
+References: <583476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583476/commits/67d4dc41cc54d37ae8d35d464972a9bc921cd682
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jj-vcs/jj/releases/tag/v0.47.1
 Diff: https://github.com/jj-vcs/jj/compare/v0.47.0...v0.47.1
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583476
-base-commit: 5b71a87bb7c7f5129b95486b650d0bddb0d8a487
+ pkgs/by-name/ju/jujutsu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
+index 91eaec6e213c..3bdb5424dbfc 100644
+--- a/pkgs/by-name/ju/jujutsu/package.nix
++++ b/pkgs/by-name/ju/jujutsu/package.nix
+@@ -14,7 +14,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jujutsu";
+-  version = "0.47.0";
++  version = "0.47.1";
+   outputs = [
+     "out"
+     "doc"
+@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "jj-vcs";
+     repo = "jj";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ggcah2btQD2Z8r34qOrlUFHQWU29TBszrNMYfWiiSq4=";
++    hash = "sha256-vyV2QpOlCnr8WUijJYYx7oVhMhEy+jRJxXe9rRBlowA=";
+   };
+ 
+-  cargoHash = "sha256-pVa1BESjxL9hTq+wI7wJkKyXTxw8GTYekavaxF6suMA=";
++  cargoHash = "sha256-1lJwKpI1NE3Q7RgEgWkdITHj7nt4WRLk9fC5yWndJKs=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
