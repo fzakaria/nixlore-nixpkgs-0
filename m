@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim-atlas: 0.16.3 -> 0.16.4
-Date: Thu, 05 Nov 2026 10:03:38 +0000
-Message-ID: <583549.patch.c51afc7e895d@nixpkgs.nixlore.dev>
-In-Reply-To: <583549@nixpkgs.nixlore.dev>
-References: <583549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sandhole: use system aws-lc
+Date: Thu, 05 Nov 2026 10:06:55 +0000
+Message-ID: <583550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583549/commits/c51afc7e895dbe49cd2081f7fc1d99e1af09397b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583550
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nim-atlas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prevents breakage in `staging` due to #537108
 
-diff --git a/pkgs/by-name/ni/nim-atlas/package.nix b/pkgs/by-name/ni/nim-atlas/package.nix
-index 590c103265a9..b5e6de86e4e4 100644
---- a/pkgs/by-name/ni/nim-atlas/package.nix
-+++ b/pkgs/by-name/ni/nim-atlas/package.nix
-@@ -21,12 +21,12 @@ in
- buildNimPackage (
-   final: prev: rec {
-     pname = "atlas";
--    version = "0.16.3";
-+    version = "0.16.4";
-     src = fetchFromGitHub {
-       owner = "nim-lang";
-       repo = "atlas";
-       rev = "${version}";
--      hash = "sha256-Lsb/m1r9NIy44OtdfDvEjPVLjfkXg0/9AUbnOPbXyPM=";
-+      hash = "sha256-zEj945h7Aw0dzzy1HBKVeAjHoO9HEW52jxem58N+7Cw=";
-     };
-     buildInputs = [ openssl ];
-     preConfigure = ''
+Tracking: #570938
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583550
+base-commit: 2633de7e5477e7aa99930fe9e8b0438b16133939
