@@ -1,39 +1,26 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] awscli: drop redundant installCheckPhase
-Date: Thu, 05 Nov 2026 11:39:28 +0000
-Message-ID: <583585.patch.5fe56d0774a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] awscli: deprecate and mark for removal in 27.05
+Date: Thu, 05 Nov 2026 11:40:09 +0000
+Message-ID: <583585.r5784299776@nixpkgs.nixlore.dev>
 In-Reply-To: <583585@nixpkgs.nixlore.dev>
 References: <583585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583585/commits/5fe56d0774a992f83d0a3ca5954cfd1820335f87
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583585#pullrequestreview-5784299776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awscli/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 210ab4437c92..9cbd9805c3e8 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -57,16 +57,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rm $out/bin/aws.cmd
-   '';
- 
--  doInstallCheck = true;
--
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    $out/bin/aws --version | grep "${finalAttrs.version}"
--
--    runHook postInstallCheck
--  '';
--
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
