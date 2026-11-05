@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: fix build by adding system libs
-Date: Thu, 05 Nov 2026 14:48:26 +0000
-Message-ID: <583453.c6660973215@nixpkgs.nixlore.dev>
-In-Reply-To: <583453@nixpkgs.nixlore.dev>
-References: <583453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] knossosnet: modernize, cleanup
+Date: Thu, 05 Nov 2026 14:59:28 +0000
+Message-ID: <583452.r5787015964@nixpkgs.nixlore.dev>
+In-Reply-To: <583452@nixpkgs.nixlore.dev>
+References: <583452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583453#issuecomment-6660973215
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583452#pullrequestreview-5787015964
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/583644/changes
+Approved.
+
+Reviewed-by: cdombroski <cdombroski@users.noreply.github.com>
