@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rustup: 1.29.2 -> 1.29.3
-Date: Thu, 05 Nov 2026 20:49:05 +0000
-Message-ID: <583782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustup: 1.29.2 -> 1.29.3
+Date: Thu, 05 Nov 2026 20:49:06 +0000
+Message-ID: <583782.patch.ddc0d0932eeb@nixpkgs.nixlore.dev>
+In-Reply-To: <583782@nixpkgs.nixlore.dev>
+References: <583782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583782/commits/ddc0d0932eebd8f7f906b33eb86d6dae21815ca0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #582951.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 77ea5d1b38abf337d83ed81d435e343022c1fe05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583782
-base-commit: ccc7f3aa714c220a2710171fed2c9351fd8f8ca3
+ pkgs/development/tools/rust/rustup/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+index 2be6093f5736..4ebf69b4c91e 100644
+--- a/pkgs/development/tools/rust/rustup/default.nix
++++ b/pkgs/development/tools/rust/rustup/default.nix
+@@ -25,16 +25,16 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustup";
+-  version = "1.29.2";
++  version = "1.29.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rustup";
+     tag = finalAttrs.version;
+-    hash = "sha256-vtfZNMkUAmbdXv0sv7wdm62AjCkYJY188jLx8RrmO2M=";
++    hash = "sha256-KEfqZtjUSVg0aJTgf5jC7jNJOPYIRuf+8uZRtOXQQ9o=";
+   };
+ 
+-  cargoHash = "sha256-UL6nS3SbxKXFWftJLeFY622VQEyAimhNz+YJgZsLHJc=";
++  cargoHash = "sha256-7NvkXWG8sa7zDveU1jWJ5C+KMpoSg/zSoP44UXNyjUw=";
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
