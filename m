@@ -1,27 +1,19 @@
 From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Thu, 05 Nov 2026 16:53:49 +0000
-Message-ID: <547171.rc4483372093@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc4333583945@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc4333583945@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 16:57:17 +0000
+Message-ID: <547171.c6663970465@nixpkgs.nixlore.dev>
+In-Reply-To: <547171@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r4483372093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-6663970465
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/secrets/default.nix b/nixos/modules/security/secrets/default.nix
-> @@ -0,0 +1,346 @@
-> [...]
-> +              - hidden: A hidden text (e.g. password)
-> +              - line: A single line of text
-> +              - multiline: A multiline text
-> +          '';
-> +          type = enum [
-> +            "hidden"
-> +            "line"
-> +            "multiline"
+> I'd also like to use `vars` without NixOS. For devShells, containers, and so on. I think tight coupling to this beeing a NixOS module is a mistake.
 
-Marking this as resolved, since prompt types have been removed altogether. The user is now expected to use separate backends for the different behaviors.
+As discussed in prior meetings, the CLI is not tied to the NixOS module. One can use whatever underlying shape they desire as long as the input schema is satisfied (i.e. as long at they write their own version of `jsonify.nix`).
+
+As for secret sharing. I'm curious what the ideal solution would look like to you.
