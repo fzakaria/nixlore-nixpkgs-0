@@ -1,34 +1,53 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.9.12 -> 0.10.1
-Date: Thu, 05 Nov 2026 00:05:39 +0000
-Message-ID: <583384.c6645730498@nixpkgs.nixlore.dev>
-In-Reply-To: <583384@nixpkgs.nixlore.dev>
-References: <583384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plotnine: 0.15.8 -> 0.15.9
+Date: Thu, 05 Nov 2026 00:09:33 +0000
+Message-ID: <583389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583384#issuecomment-6645730498
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583389
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/has2k1/plotnine/compare/v0.15.8...v0.15.9
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.15.9
 
-Command: `nixpkgs-review pr 583384 --extra-nixpkgs-config '{  }'`
-Commit: `79c60dea749c5e8a18ff3c37f400c22528fa54d6`
+cc @onny
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.reflex
-- python313Packages.reflex-hosting-cli
-- python313Packages.reflex-hosting-cli.dist
-- python313Packages.reflex.dist
-- python314Packages.reflex
-- python314Packages.reflex-hosting-cli
-- python314Packages.reflex-hosting-cli.dist
-- python314Packages.reflex.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/583389
+base-commit: f302ca427f06601dacfaef254928ca1365b259b3
