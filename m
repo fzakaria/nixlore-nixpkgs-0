@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.20.1 -> 4.25.0
-Date: Thu, 05 Nov 2026 10:31:45 +0000
-Message-ID: <577948.c6655729589@nixpkgs.nixlore.dev>
-In-Reply-To: <577948@nixpkgs.nixlore.dev>
-References: <577948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] portable generation of configuration files
+Date: Thu, 05 Nov 2026 10:52:26 +0000
+Message-ID: <577887.r5783714818@nixpkgs.nixlore.dev>
+In-Reply-To: <577887@nixpkgs.nixlore.dev>
+References: <577887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577948#issuecomment-6655729589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#pullrequestreview-5783714818
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583561
+Changes requested.
+
+There is still some cleanup still need to be done, mainly `modules/generic/pkgs/*` and maybe looking at moving some of the library to `lib`.
