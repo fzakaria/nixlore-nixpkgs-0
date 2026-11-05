@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findent: 4.4.2 -> 4.4.3
-Date: Thu, 05 Nov 2026 11:36:28 +0000
-Message-ID: <583449.r5784247063@nixpkgs.nixlore.dev>
-In-Reply-To: <583449@nixpkgs.nixlore.dev>
-References: <583449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: 0.5.24 -> 0.5.25
+Date: Thu, 05 Nov 2026 13:35:53 +0000
+Message-ID: <583445.merged.1793885753@nixpkgs.nixlore.dev>
+In-Reply-To: <583445@nixpkgs.nixlore.dev>
+References: <583445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583449#pullrequestreview-5784247063
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583445
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Merged into master as 920eaa7ba8092ec3148ffc892d0653d36610ea03.
