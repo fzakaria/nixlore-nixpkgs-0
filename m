@@ -1,48 +1,65 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xray-rules-dat: use v2ray path for compatibility
-Date: Thu, 05 Nov 2026 19:38:50 +0000
-Message-ID: <583757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xray-rules-dat: use v2ray path for compatibility
+Date: Thu, 05 Nov 2026 19:38:51 +0000
+Message-ID: <583757.patch.09a83ccda0eb@nixpkgs.nixlore.dev>
+In-Reply-To: <583757@nixpkgs.nixlore.dev>
+References: <583757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583757/commits/09a83ccda0eb1491f71d52aeda8ffc43daabc04e
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the issue reported here: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6666343418
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583757
-base-commit: 72eaffa1920fcee9e899299d58bf06f2d345ec53
+ pkgs/by-name/am/amnezia-vpn/package.nix    | 2 +-
+ pkgs/by-name/xr/xray-rules-dat/package.nix | 6 +++---
+ pkgs/by-name/xr/xray/package.nix           | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
+index 0855cd8f657b..bb6e1b3c1736 100644
+--- a/pkgs/by-name/am/amnezia-vpn/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn/package.nix
+@@ -152,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Xray otherwise looks for geoip.dat and geosite.dat beside the service binary.
+     substituteInPlace service/server/xray.cpp \
+-      --replace-fail 'qDebug() << "Xray::startXray()";' $'qDebug() << "Xray::startXray()";\n    qputenv("XRAY_LOCATION_ASSET", QByteArrayLiteral("${xray-rules-dat}/share/xray"));'
++      --replace-fail 'qDebug() << "Xray::startXray()";' $'qDebug() << "Xray::startXray()";\n    qputenv("XRAY_LOCATION_ASSET", QByteArrayLiteral("${xray-rules-dat}/share/v2ray"));'
+ 
+     # Link the Nix-built bindings directly instead of using a Conan package.
+     substituteInPlace service/server/CMakeLists.txt \
+diff --git a/pkgs/by-name/xr/xray-rules-dat/package.nix b/pkgs/by-name/xr/xray-rules-dat/package.nix
+index 715833ec6195..b2363934eff3 100644
+--- a/pkgs/by-name/xr/xray-rules-dat/package.nix
++++ b/pkgs/by-name/xr/xray-rules-dat/package.nix
+@@ -25,9 +25,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/xray
+-    ln -s ${finalAttrs.src}/geoip.dat $out/share/xray/geoip.dat
+-    ln -s ${finalAttrs.src}/geosite.dat $out/share/xray/geosite.dat
++    mkdir -p $out/share/v2ray # Use the v2ray directory name for compatibility.
++    ln -s ${finalAttrs.src}/geoip.dat $out/share/v2ray/geoip.dat
++    ln -s ${finalAttrs.src}/geosite.dat $out/share/v2ray/geosite.dat
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/by-name/xr/xray/package.nix b/pkgs/by-name/xr/xray/package.nix
+index cae2112d7a3f..898fbeefa3af 100644
+--- a/pkgs/by-name/xr/xray/package.nix
++++ b/pkgs/by-name/xr/xray/package.nix
+@@ -56,8 +56,8 @@ buildGo127Module (finalAttrs: {
+ 
+   postFixup = ''
+     wrapProgram $out/bin/xray \
+-      --set-default V2RAY_LOCATION_ASSET $assetsDrv/share/xray \
+-      --set-default XRAY_LOCATION_ASSET $assetsDrv/share/xray
++      --set-default V2RAY_LOCATION_ASSET $assetsDrv/share/v2ray \
++      --set-default XRAY_LOCATION_ASSET $assetsDrv/share/v2ray
+   '';
+ 
+   passthru = {
