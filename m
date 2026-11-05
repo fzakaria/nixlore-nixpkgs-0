@@ -1,26 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Thu, 05 Nov 2026 13:22:56 +0000
-Message-ID: <556271.r5785593588@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 14:48:21 +0000
+Message-ID: <556271.r5786823921@nixpkgs.nixlore.dev>
 In-Reply-To: <556271@nixpkgs.nixlore.dev>
 References: <556271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#pullrequestreview-5785593588
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#pullrequestreview-5786823921
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Code changes LGTM
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+I built a few packages and it seems like the non-reproducible files are gone!
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
