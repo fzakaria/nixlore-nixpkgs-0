@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] fsrx: 1.0.3 -> 1.1.2
-Date: Thu, 05 Nov 2026 08:12:57 +0000
-Message-ID: <583510.patch.0cb411d5dce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] candy-icons: 0-unstable-2026-10-19 -> 0-unstable-2026-10-26
+Date: Thu, 05 Nov 2026 08:12:58 +0000
+Message-ID: <583510.patch.d9325db6c09b@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/0cb411d5dce92abdf9ad3ab0d7b804e6b6f2cf57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/d9325db6c09b806917eddf1a404d80802d3437ec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fs/fsrx/package.nix | 6 +++---
+ pkgs/by-name/ca/candy-icons/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fs/fsrx/package.nix b/pkgs/by-name/fs/fsrx/package.nix
-index e752757531eb..d97dd50f75d9 100644
---- a/pkgs/by-name/fs/fsrx/package.nix
-+++ b/pkgs/by-name/fs/fsrx/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
+index 75fc39aaf51e..9c6234b8725e 100644
+--- a/pkgs/by-name/ca/candy-icons/package.nix
++++ b/pkgs/by-name/ca/candy-icons/package.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fsrx";
--  version = "1.0.3";
-+  version = "1.1.2";
+ stdenvNoCC.mkDerivation {
+   pname = "candy-icons";
+-  version = "0-unstable-2026-10-19";
++  version = "0-unstable-2026-10-26";
  
    src = fetchFromGitHub {
-     owner = "jrnxf";
-     repo = "fsrx";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-4tepUeNAMeIArxXt5BEJbOivwXA5B53QheWP93yxW0A=";
-+    sha256 = "sha256-iiVY1p0Yn9+JHUoUvPVKJmh+6JhSUvbcvWlRYWNRsCU=";
+     owner = "EliverLara";
+     repo = "candy-icons";
+-    rev = "8d21022f3b77d6a3b44f9a4a1ed26d6a974c41f6";
+-    hash = "sha256-OIVYHhSZV965eJ4mmCqzW4X8/t7aGDVjXRP1Y/wP6ms=";
++    rev = "750fe2ca7909a721179ec34336042b15808d8ab9";
++    hash = "sha256-aXskjAxfvP9P3WZo7YGsSg0iGXVIAQfHXLEi/EgyRJw=";
    };
  
--  cargoHash = "sha256-AnpMpfPLeL3ztSkfPqYvERyh4D397gcvlk45A+fE0aU=";
-+  cargoHash = "sha256-Fr/HIaHmmKW9y+NAsGM+VHcnfoLi6t4GZblmW5OunOY=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+   nativeBuildInputs = [ gtk3 ];
