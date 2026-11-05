@@ -1,51 +1,57 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: don't promise that CGO_ENABLED=0 results in a static output
-Date: Thu, 05 Nov 2026 01:06:37 +0000
-Message-ID: <583416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: don't promise that CGO_ENABLED=0 results in a static output
+Date: Thu, 05 Nov 2026 01:06:38 +0000
+Message-ID: <583416.patch.8783a3d7797d@nixpkgs.nixlore.dev>
+In-Reply-To: <583416@nixpkgs.nixlore.dev>
+References: <583416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583416/commits/8783a3d7797d0186b8a67ae1359602ced1d5b6da
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #582800. This is a breaking change, but making this distinction will allow us to maximize the amount of derivations that support PIE. It also avoids locking us into supporting this implicit secondary static flag, instead of only caring about the one all the rest of Nixpkgs uses.
-
-Will resolve conflicts after a thumbs-up, given the constant conflicts with this new of patch notes.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583416
-base-commit: 0b9285242ba3763f8efee31a4c4ca0af3452e86d
+ doc/languages-frameworks/go.section.md | 5 ++++-
+ doc/release-notes/rl-2705.section.md   | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+index 565884597553..2ff452aaacad 100644
+--- a/doc/languages-frameworks/go.section.md
++++ b/doc/languages-frameworks/go.section.md
+@@ -256,7 +256,7 @@ The Go build can be further tweaked by setting environment variables via the `en
+ ### `env.CGO_ENABLED` {#var-go-CGO_ENABLED}
+ 
+ When set to `0`, the [cgo](https://pkg.go.dev/cmd/cgo) command is disabled. As a consequence, the build
+-program can't link against C libraries anymore, and the resulting binary is statically linked.
++program can't link against C libraries anymore.
+ 
+ When building with CGO enabled, Go will likely link some packages from the Go standard library against C libraries,
+ even when the target code does not explicitly call into C dependencies. With `env.CGO_ENABLED = 0;`, Go
+@@ -265,6 +265,9 @@ will always use the Go native implementation of these internal packages. For ref
+ Notice that the decision whether these packages should use native Go implementation or not can also be controlled
+ on a per package level using build tags (`tags`). In case CGO is disabled, these tags have no additional effect.
+ 
++Disabling CGO doesn't necessarily result in a static output.
++If this is required, use `pkgsStatic` instead, with or without CGO.
++
+ When a Go program depends on C libraries, place those dependencies in `buildInputs`:
+ 
+ ```nix
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 726bae1b482c..ff6ae46e1c99 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -9,7 +9,9 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- Create the first release note entry in this section!
++- In `buildGoModule`, setting `CGO_ENABLED = 0` no longer necessarily implies that the output binary will be
++  statically linked and loaded. Making this change allows us to apply further security hardening by default.
++  If static outputs are necessary, use `pkgsStatic` instead, which will disable the incompatible hardening.
+ 
+ ## Other Notable Changes {#sec-nixpkgs-release-27.05-notable-changes}
+ 
