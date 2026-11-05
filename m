@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.echo: 0.12.1 -> 0.16.0
-Date: Tue, 03 Nov 2026 03:49:47 +0000
-Message-ID: <504695.closed.1793677787@nixpkgs.nixlore.dev>
-In-Reply-To: <504695@nixpkgs.nixlore.dev>
-References: <504695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websocat: 1.14.0 -> 1.14.1, adopt
+Date: Thu, 05 Nov 2026 01:51:31 +0000
+Message-ID: <504808.c6647423219@nixpkgs.nixlore.dev>
+In-Reply-To: <504808@nixpkgs.nixlore.dev>
+References: <504808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504695
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504808#issuecomment-6647423219
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please rebase.
