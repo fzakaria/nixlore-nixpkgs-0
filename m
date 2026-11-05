@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mihomo-tui: init at 0.6.0
-Date: Wed, 04 Nov 2026 13:06:16 +0000
-Message-ID: <547113.merged.1793797576@nixpkgs.nixlore.dev>
-In-Reply-To: <547113@nixpkgs.nixlore.dev>
-References: <547113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmt: 6.6.0 -> 6.7.0
+Date: Thu, 05 Nov 2026 02:42:25 +0000
+Message-ID: <547271.merged.1793846545@nixpkgs.nixlore.dev>
+In-Reply-To: <547271@nixpkgs.nixlore.dev>
+References: <547271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547271
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bdea4ce8d06983a2434b5cc7e47a43b7334d675.
+Merged into master as 45e2696404abf3e5a2fcf92e9205f472b7c51943.
