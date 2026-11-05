@@ -1,15 +1,18 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhexen2: enable strictDeps, enable structuredAttrs
-Date: Thu, 05 Nov 2026 04:11:45 +0000
-Message-ID: <581873.merged.1793851905@nixpkgs.nixlore.dev>
-In-Reply-To: <581873@nixpkgs.nixlore.dev>
-References: <581873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 2.7.2 -> 3.3.13
+Date: Thu, 05 Nov 2026 14:35:13 +0000
+Message-ID: <581890.c6660666920@nixpkgs.nixlore.dev>
+In-Reply-To: <581890@nixpkgs.nixlore.dev>
+References: <581890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581873
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581890#issuecomment-6660666920
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ca11b3ebf02528163cf94f4a092609b7378c434.
+I haven't yet checked if the v2->v3 update is breaking, but I'm assuming it is.
+Supposedly we can't make breaking changes now (#567567), but it seems reasonable to make an exception for this given we don't want to ship a vulnerable package if we can avoid it. I'll ask around.
+
+I'll try to review later today if I find the time.
