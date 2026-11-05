@@ -1,15 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
-Date: Thu, 05 Nov 2026 19:49:10 +0000
-Message-ID: <583646.c6667688139@nixpkgs.nixlore.dev>
-In-Reply-To: <583646@nixpkgs.nixlore.dev>
-References: <583646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] lumen: fix build by adding system libs
+Date: Thu, 05 Nov 2026 19:58:12 +0000
+Message-ID: <583644.merged.1793908692@nixpkgs.nixlore.dev>
+In-Reply-To: <583644@nixpkgs.nixlore.dev>
+References: <583644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646#issuecomment-6667688139
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583644
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conclusion from above, Darwin failures are an upstream issue (that function seems to be conditional to only Linux and Windows)
+Merged into staging-next as 44f7d890418b72442e99bdd8ba63ac27c8f4fe2b.
