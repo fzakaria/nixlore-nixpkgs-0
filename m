@@ -1,15 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anytype: 0.57.4 -> 0.57.7, anytype-heart: 0.51.5 -> 0.51.7
-Date: Thu, 05 Nov 2026 14:57:57 +0000
-Message-ID: <583584.merged.1793890677@nixpkgs.nixlore.dev>
-In-Reply-To: <583584@nixpkgs.nixlore.dev>
-References: <583584@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovide
+Date: Thu, 05 Nov 2026 14:59:11 +0000
+Message-ID: <583616.c6661231324@nixpkgs.nixlore.dev>
+In-Reply-To: <583616@nixpkgs.nixlore.dev>
+References: <583616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583616#issuecomment-6661231324
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f928b7387cbd7d5f1416244db5a3cabcd8fed01.
+It appears to have been introduced by #583110: the Neovide source, Cargo vendor output and Skia source were all assigned the same hash.
+
+The Neovide and Skia fetches consequently resolve to the same fixed-output store path. In my build, that path contained the Skia source, which has no Cargo.lock, so Cargo vendoring failed with the reported error. The Neovide source and Cargo vendor hashes need to be recalculated separately, the Skia hash should also be verified.
+
+I also noticed that the PR did not check the boxes for tests run or compliance with the contribution and AI policies. Those unchecked boxes don’t establish whether testing or compliance occurred, but they leave that information unclear.
