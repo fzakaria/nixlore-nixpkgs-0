@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotatui: 0.46.0 -> 0.47.0
-Date: Thu, 05 Nov 2026 14:00:10 +0000
-Message-ID: <583621.patch.dbdb0cefd498@nixpkgs.nixlore.dev>
-In-Reply-To: <583621@nixpkgs.nixlore.dev>
-References: <583621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: build with default nodejs
+Date: Thu, 05 Nov 2026 14:01:39 +0000
+Message-ID: <583619.c6659912344@nixpkgs.nixlore.dev>
+In-Reply-To: <583619@nixpkgs.nixlore.dev>
+References: <583619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583621/commits/dbdb0cefd498549d478d845f27bd52fb847c7563
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583619#issuecomment-6659912344
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotatui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spotatui/package.nix b/pkgs/by-name/sp/spotatui/package.nix
-index ea85ffb1b536..7d9818f5f7ec 100644
---- a/pkgs/by-name/sp/spotatui/package.nix
-+++ b/pkgs/by-name/sp/spotatui/package.nix
-@@ -14,16 +14,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spotatui";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "LargeModGames";
-     repo = "spotatui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-icLaRMAvpHWbUT/3A5ZIdonu/c62G3OBSqFn74igsWE=";
-+    hash = "sha256-PmAN/8auHMTuC5IczbPJvs0aHW2RDhScjNi8nsR3Enc=";
-   };
- 
--  cargoHash = "sha256-V04go0B1xSuUdZVjWJN01BmPYyQ4NtNuOw3W+/6UOzg=";
-+  cargoHash = "sha256-24a8M6OyaK7vYwlTD+BQfnoATeMWqG8Ui1O7X/zg6LQ=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optional withPipewireVisualizer rustPlatform.bindgenHook;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 583619`
+Commit: [`5c18336b3e0ec5c79a8f9f10bf575b44b70acd0a`](https://github.com/NixOS/nixpkgs/commit/5c18336b3e0ec5c79a8f9f10bf575b44b70acd0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c18336b3e0ec5c79a8f9f10bf575b44b70acd0a..pull/583619/head))
+Merge: [`c55840dcf8e61f684ddf544251202dd2df80ae82`](https://github.com/NixOS/nixpkgs/commit/c55840dcf8e61f684ddf544251202dd2df80ae82)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/42040026959/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- mullvad-vpn
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- mullvad-vpn
