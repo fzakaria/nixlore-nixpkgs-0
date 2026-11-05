@@ -1,53 +1,42 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: fix build by adding system libs
-Date: Thu, 05 Nov 2026 04:06:33 +0000
-Message-ID: <583453.patch.41dce2a29e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <583453@nixpkgs.nixlore.dev>
-References: <583453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] knossosnet: modernize, cleanup
+Date: Thu, 05 Nov 2026 04:07:04 +0000
+Message-ID: <583452.c6649399761@nixpkgs.nixlore.dev>
+In-Reply-To: <583452@nixpkgs.nixlore.dev>
+References: <583452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583453/commits/41dce2a29e3db72db26fa5a588ac2cd4346e7dc0
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583452#issuecomment-6649399761
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/md/mdcat/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdcat/package.nix b/pkgs/by-name/md/mdcat/package.nix
-index 89cfe2c583d5..8698ba565067 100644
---- a/pkgs/by-name/md/mdcat/package.nix
-+++ b/pkgs/by-name/md/mdcat/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   curl,
-+  oniguruma,
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-@@ -18,10 +19,12 @@ rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
-   version = "2.19.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "BIRSAx2";
-     repo = "mdcat";
--    rev = "mdcat-${version}";
-+    tag = "mdcat-${version}";
-     hash = "sha256-DJa6NPO8P5AjtVh7AuEZSPFN5pGuis3SIZI7rX00Eik=";
-   };
- 
-@@ -33,6 +36,7 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = [
-     curl
-+    oniguruma
-     openssl
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 583452`
+Commit: [`9ff52ea29bdc89a34685b5f2ffaea724755ca272`](https://github.com/NixOS/nixpkgs/commit/9ff52ea29bdc89a34685b5f2ffaea724755ca272) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ff52ea29bdc89a34685b5f2ffaea724755ca272..pull/583452/head))
+Merge: [`488919229b356e67de23b35fea3fa7510f10ae05`](https://github.com/NixOS/nixpkgs/commit/488919229b356e67de23b35fea3fa7510f10ae05)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41965061596/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- knossosnet
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- knossosnet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- knossosnet
