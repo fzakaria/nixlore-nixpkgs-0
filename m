@@ -1,17 +1,27 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: enable structuredAttrs
-Date: Thu, 05 Nov 2026 14:41:47 +0000
-Message-ID: <583260.r5786723062@nixpkgs.nixlore.dev>
-In-Reply-To: <583260@nixpkgs.nixlore.dev>
-References: <583260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
+Date: Thu, 05 Nov 2026 16:39:55 +0000
+Message-ID: <583290.rc4483208023@nixpkgs.nixlore.dev>
+In-Reply-To: <583290.rc4474660611@nixpkgs.nixlore.dev>
+References: <583290@nixpkgs.nixlore.dev> <583290.rc4474660611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583260#pullrequestreview-5786723062
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290#discussion_r4483208023
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -240,7 +240,16 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        jinja2
+> +        numpy
+> +        pyyaml
+> +        safetensors
+> +        torch
+> +        transformers
+> +      ]
+> +    ))
 
-Reviewed-by: dvn0 <dvn0@users.noreply.github.com>
+Thanks, I applied this verbatim.
