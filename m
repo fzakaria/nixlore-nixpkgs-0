@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode
-Date: Thu, 05 Nov 2026 18:34:53 +0000
-Message-ID: <583719@nixpkgs.nixlore.dev>
+Subject: libmt32emu before 2.8.4 Heap Buffer Overflow via MidiStreamParserImpl::parseSysex
+Date: Thu, 05 Nov 2026 18:34:58 +0000
+Message-ID: <583720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583720
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3345)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3346)
 
-## [CVE-2026-122233](https://tracker.security.nixos.org/suggestions/by-id/66105) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122233))
+## [CVE-2026-121941](https://tracker.security.nixos.org/suggestions/by-id/66133) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121941))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,29 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode**
-FrankenPHP before 1.13.4 contains an information disclosure vulnerability in worker mode that fails to clear last HTTP stream response headers between requests, because the reset only happens in RSHUTDOWN, which worker requests skip. Later requests calling http_get_last_response_headers() can read headers fetched by earlier requests on the same worker thread, exposing other users' Set-Cookie or token headers from backend APIs.
+**libmt32emu before 2.8.4 Heap Buffer Overflow via MidiStreamParserImpl::parseSysex**
+libmt32emu before 2.8.4 contains a heap buffer overflow vulnerability in MidiStreamParserImpl::parseSysex that allows attackers to write past a heap allocation by supplying oversized unterminated SysEx messages. Attackers can feed more than 32768 SysEx data bytes through the mt32emu_parse_stream API via MIDI files, ports, or sequencer clients to corrupt heap memory and crash the application.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-pmvg-8483-mw84)](https://github.com/php/frankenphp/security/advisories/GHSA-pmvg-8483-mw84) (`vendor-advisory`)
-- https://github.com/php/frankenphp/commit/3fade63bb1c1d246926ed8a00520015f94cdc819 (`patch`)
-- [frankenphp v1.13.4 Release Notes](https://github.com/php/frankenphp/releases/tag/v1.13.4) (`release-notes`)
-- [VulnCheck Advisory: FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode](https://www.vulncheck.com/advisories/frankenphp-before-1.13.4-cross-request-response-header-leak-in-worker-mode) (`third-party-advisory`)
+- https://github.com/munt/munt/issues/149 (`issue-tracking`)
+- https://hackmd.io/@haindpwn/munt-midistreamparser-oversized-sysex-heap-overflow (`third-party-advisory`)
+- https://github.com/munt/munt/commit/1749f7fed5cdb3a9015acce076a1512b1615dc3b (`patch`)
+- https://github.com/munt/munt/blob/libmt32emu_2_8_3/mt32emu/src/MidiStreamParser.cpp#L223-L257 (`technical-description`)
+- [VulnCheck Advisory: libmt32emu before 2.8.4 Heap Buffer Overflow via MidiStreamParserImpl::parseSysex](https://www.vulncheck.com/advisories/libmt32emu-before-2.8.4-heap-buffer-overflow-via-midistreamparserimpl-parsesysex) (`third-party-advisory`)
+- https://hackmd.io/@haindpwn/cve-2026-121941-munt-midistreamparser-oversized-sysex-heap-overflow (`exploit`)
 
-### Additional comment
-```
-Needs something for stable
-```
 ## Affected packages
 
-- `frankenphp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+frankenphp+in%3Atitle))
-  - 1.13.4@master
-  - 1.12.7@release-26.05
+- `libmt32emu` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libmt32emu+in%3Atitle))
+  - 2.8.3@master
+  - 2.8.0@release-26.05
 
 ## Affected package maintainers
 
-@piotrkwiecinski
+@OPNA2608
 
 # Next steps
 
@@ -79,4 +77,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583719
+GitHub: https://github.com/NixOS/nixpkgs/issues/583720
