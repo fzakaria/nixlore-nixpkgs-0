@@ -1,16 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vlc: init module
-Date: Sun, 01 Nov 2026 18:55:33 +0000
-Message-ID: <554009.c6562390930@nixpkgs.nixlore.dev>
-In-Reply-To: <554009@nixpkgs.nixlore.dev>
-References: <554009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bkt: 0.8.0 -> 0.8.2
+Date: Thu, 05 Nov 2026 02:03:06 +0000
+Message-ID: <553899.c6647591350@nixpkgs.nixlore.dev>
+In-Reply-To: <553899@nixpkgs.nixlore.dev>
+References: <553899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554009#issuecomment-6562390930
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553899#issuecomment-6647591350
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SandaruKasa Having been in similar situations, I understand your frustration, I really do. I have approved that PR, but I am still not going to merge it without hearing back from other committers.
-Let's continue the discussion there if we have to, and leave this PR alone :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553899`
+Commit: `2126027357b47c6d8ed667103e48752ce12180dd`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- bkt
