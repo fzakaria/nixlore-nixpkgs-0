@@ -1,158 +1,47 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] faugus-launcher: format with pedantix
-Date: Thu, 05 Nov 2026 00:35:50 +0000
-Message-ID: <583394.patch.c1ad92446701@nixpkgs.nixlore.dev>
-In-Reply-To: <583394@nixpkgs.nixlore.dev>
-References: <583394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.striprtf: unpin hatchling
+Date: Thu, 05 Nov 2026 00:36:25 +0000
+Message-ID: <583395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583394/commits/c1ad92446701275df4dcd54112575cef472f06a5
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583395
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 73 ++++++++++-----------
- 1 file changed, 36 insertions(+), 37 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index d561fb47104a..01f9a2ededb6 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -1,33 +1,32 @@
- {
--  coreutils,
-+  lib,
-   fetchFromGitHub,
-+  coreutils,
-   gamemode,
-   gawk,
-   gnugrep,
-   gobject-introspection,
-   gst_all_1,
-   icoextract,
--  lib,
-   libadwaita,
-   libgudev,
-   libmanette,
-   lsfg-vk,
--  lsfgSupport ? false,
--  withGameMode ? true,
-   meson,
-   ninja,
-   nix-update-script,
--  python3Packages,
-   pciutils,
-+  python3Packages,
-   umu-launcher,
-   wrapGAppsHook4,
-   xdg-utils,
-+  lsfgSupport ? false,
-+  withGameMode ? true,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
-   version = "2.5.7";
--  pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-@@ -36,6 +35,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-lB7/X7ilnoIc27Ggr+xCL/B0Gb9fTHWJNE9ajfYPccI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace faugus-launcher \
-+      --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
-+
-+    substituteInPlace faugus/path_manager.py \
-+      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
-+  ''
-+  + lib.optionalString lsfgSupport ''
-+    substituteInPlace faugus/path_manager.py \
-+      --replace-fail "/usr/lib/liblsfg-vk-layer.so" "${lib.getLib lsfg-vk}/lib/liblsfg-vk-layer.so"
-+  '';
-+
-   nativeBuildInputs = [
-     gobject-introspection
-     meson
-@@ -54,6 +65,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     gstreamer
-   ]);
- 
-+  # has no tests
-+  doCheck = false;
-+
-+  postFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "$program_PYTHONPATH"
-+      ${lib.optionalString withGameMode ''
-+        --prefix LD_PRELOAD : libgamemode.so
-+        --prefix LD_LIBRARY_PATH : "${lib.getLib gamemode}/lib"
-+      ''}
-+      --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath finalAttrs.runtimeInputs)}
-+    )
-+    wrapGApp $out/bin/faugus-launcher
-+  '';
-+
-   dependencies = with python3Packages; [
-     pefile
-     pillow
-@@ -63,17 +89,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     vdf
-   ];
- 
--  postPatch = ''
--    substituteInPlace faugus-launcher \
--      --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
--
--    substituteInPlace faugus/path_manager.py \
--      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
--  ''
--  + lib.optionalString lsfgSupport ''
--    substituteInPlace faugus/path_manager.py \
--      --replace-fail "/usr/lib/liblsfg-vk-layer.so" "${lib.getLib lsfg-vk}/lib/liblsfg-vk-layer.so"
--  '';
-+  dontWrapGApps = true;
-+  pyproject = false;
-+  pythonImportsCheck = [ "faugus" ];
- 
-   runtimeInputs = [
-     coreutils
-@@ -86,25 +104,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ]
-   ++ lib.optional withGameMode gamemode;
- 
--  dontWrapGApps = true;
--
--  postFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PYTHONPATH : "$program_PYTHONPATH"
--      ${lib.optionalString withGameMode ''
--        --prefix LD_PRELOAD : libgamemode.so
--        --prefix LD_LIBRARY_PATH : "${lib.getLib gamemode}/lib"
--      ''}
--      --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath finalAttrs.runtimeInputs)}
--    )
--    wrapGApp $out/bin/faugus-launcher
--  '';
--
--  # has no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "faugus" ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-@@ -116,7 +115,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       RoGreat
-       keenanweaver
-     ];
--    mainProgram = "faugus-launcher";
-     platforms = lib.platforms.linux;
-+    mainProgram = "faugus-launcher";
-   };
- })
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583395
+base-commit: b0cafddb6da84ccdbe4debc8f2779c287bcff9a8
