@@ -1,59 +1,50 @@
 From: "RoGreat" <roguegreat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tetragon: 1.7.1 -> 1.8.0
-Date: Thu, 05 Nov 2026 04:54:19 +0000
-Message-ID: <583466.patch.ad39120116ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tetragon: versionCheckHook
+Date: Thu, 05 Nov 2026 04:54:20 +0000
+Message-ID: <583466.patch.769e9353d589@nixpkgs.nixlore.dev>
 In-Reply-To: <583466@nixpkgs.nixlore.dev>
 References: <583466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583466/commits/ad39120116ba0ddd3ce0983aa0e47ab78bca986a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583466/commits/769e9353d5899c2e8f4ca857c1a83d341802d716
 X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tetragon/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/by-name/te/tetragon/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-index e053a7475b2d..d311f3c2f282 100644
+index d311f3c2f282..d263e6d490fc 100644
 --- a/pkgs/by-name/te/tetragon/package.nix
 +++ b/pkgs/by-name/te/tetragon/package.nix
-@@ -3,9 +3,9 @@
-   stdenv,
-   fetchFromGitHub,
-   pkg-config,
--  go,
--  llvm,
--  clang_20,
-+  go_1_27,
-+  llvm_22,
-+  clang_22,
-   bash,
-   writableTmpDirAsHomeHook,
+@@ -11,6 +11,7 @@
    gitMinimal,
-@@ -13,18 +13,19 @@
+   installShellFiles,
    nix-update-script,
++  versionCheckHook,
  }:
  let
--  # https://github.com/cilium/tetragon/issues/5389
--  clang = clang_20;
-+  go = go_1_27;
-+  llvm = llvm_22;
-+  clang = clang_22;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tetragon";
--  version = "1.7.1";
-+  version = "1.8.0";
+   go = go_1_27;
+@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "tetragon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ls+nEx5pGCpirhXve6taKW/5A1fiLGLMT7KjYPEiWHE=";
-+    hash = "sha256-/UnmA3k3NcCEFA+JW19dbQCN9fUYAWkbKV+SGmRmdhw=";
-   };
+   env = {
++    VERSION = finalAttrs.version;
+     LOCAL_CLANG = 1;
+     LOCAL_CLANG_FORMAT = 1;
+     NIX_CFLAGS_COMPILE = "-fno-stack-protector -Qunused-arguments -Wno-default-const-init-var-unsafe";
+@@ -92,6 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
+   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+ 
++  versionCheckProgram = "${placeholder "out"}/bin/tetra";
++  versionCheckProgramArg = "version";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Real-time, eBPF-based Security Observability and Runtime Enforcement tool";
+     homepage = "https://github.com/cilium/tetragon";
