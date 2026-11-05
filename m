@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Naved124" <Naved124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: Correct desktop item name and startupWMClass
-Date: Thu, 05 Nov 2026 10:39:13 +0000
-Message-ID: <583488.c6655875664@nixpkgs.nixlore.dev>
-In-Reply-To: <583488@nixpkgs.nixlore.dev>
-References: <583488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] galmuri: init at 2.40.4
+Date: Thu, 05 Nov 2026 12:51:25 +0000
+Message-ID: <583472.c6658441686@nixpkgs.nixlore.dev>
+In-Reply-To: <583472@nixpkgs.nixlore.dev>
+References: <583472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583488#issuecomment-6655875664
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583472#issuecomment-6658441686
+X-GitHub-Login: Naved124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may want to wait for
-
-- pingdotgg/t3code#31405
+Thanks! Could you squash this into the init commit? For new packages we keep it to `maintainers: add` + `galmuri: init at 2.40.4`.
