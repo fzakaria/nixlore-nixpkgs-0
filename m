@@ -1,21 +1,30 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] webkitgtk_6_0: 2.54.1 -> 2.54.2
-Date: Thu, 05 Nov 2026 16:39:21 +0000
-Message-ID: <583655.r5788492987@nixpkgs.nixlore.dev>
-In-Reply-To: <583655@nixpkgs.nixlore.dev>
-References: <583655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] oniux: 0.14.0 -> 0.15.0
+Date: Thu, 05 Nov 2026 16:41:18 +0000
+Message-ID: <583661.c6663609146@nixpkgs.nixlore.dev>
+In-Reply-To: <583661@nixpkgs.nixlore.dev>
+References: <583661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583655#pullrequestreview-5788492987
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583661#issuecomment-6663609146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tnias wants to merge this PR.
 
-- Change should be acceptable for the release
-- Verified that all of `webkitgtk_{4_1,6_0}{,.tests}`, `devhelp`, and `epiphany` build on `x86_64-linux`
-- Verified basic functionality of `devhelp` and `epiphany` on `x86_64-linux`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tnias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tnias is a maintainer of all touched packages on the release-26.05 branch.
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
