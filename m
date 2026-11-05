@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZaferOrucoglu" <ZaferOrucoglu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] base91: 0.3.2 -> 0.3.3
-Date: Thu, 05 Nov 2026 12:01:12 +0000
-Message-ID: <583594.patch.16e62e738ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <583594@nixpkgs.nixlore.dev>
-References: <583594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.tuxedo-drivers: install hwdb and modprobe rules
+Date: Thu, 05 Nov 2026 12:01:15 +0000
+Message-ID: <583595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583594/commits/16e62e738ff167bd3a5821d368506bb864b24913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583595
+X-GitHub-Login: ZaferOrucoglu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/base91/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Follow-up to #577948.
 
-diff --git a/pkgs/by-name/ba/base91/package.nix b/pkgs/by-name/ba/base91/package.nix
-index 0529cdc840e9..3555c542ab4b 100644
---- a/pkgs/by-name/ba/base91/package.nix
-+++ b/pkgs/by-name/ba/base91/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "base91";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   __structuredAttrs = true;
- 
-@@ -18,13 +18,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "douzebis";
-     repo = "base91";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1v/kvv+IUoYmrs6MrBmnA4UYIRjN4KICW/Q0zaiiGq0=";
-+    hash = "sha256-6rZ2eenDxQcAAi6CA8EejVwqQxlqlEsniBwjBRZytDw=";
-   };
- 
-   cargoRoot = "rust";
-   buildAndTestSubdir = "rust/base91-cli";
- 
--  cargoHash = "sha256-5ubqTQQz0OBZoe3Ql/e1H5S1cL1EhYVabcZ9FkfQzao=";
-+  cargoHash = "sha256-ytaZPSdttJaiK9aPPJ/CiFwxWJp61VYoL3e/1K+3dpE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Install upstream `hwdb.d` and `modprobe.d` configuration files introduced in 4.25.0:
+- `hwdb.d`: Provides keyboard mappings and sensor rules for Tuxedo hardware.
+- `modprobe.d`: Blacklists conflicting upstream modules.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583595
+base-commit: 09a4813921f0900aae5c45cb4ef0f8b5175f215e
