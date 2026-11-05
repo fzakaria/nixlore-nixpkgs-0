@@ -1,22 +1,49 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: use systemdLibs instead of systemd
-Date: Thu, 05 Nov 2026 05:27:24 +0000
-Message-ID: <583222.r5780286321@nixpkgs.nixlore.dev>
-In-Reply-To: <583222@nixpkgs.nixlore.dev>
-References: <583222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl8Packages.yajl-tcl: 1.8.1 -> 1.9.0
+Date: Thu, 05 Nov 2026 06:58:34 +0000
+Message-ID: <583225.c6651852499@nixpkgs.nixlore.dev>
+In-Reply-To: <583225@nixpkgs.nixlore.dev>
+References: <583225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583222#pullrequestreview-5780286321
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583225#issuecomment-6651852499
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 2957 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto a7e23fd0d88c160623ec7387a22dd411d374ca40 2a1e4769e42f173eeb1f41e2330a36cefc888438
-  git push --force-with-lease
-  ```
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 583225`
+Commit: [`f1de15c583dcb49bff5f582e25110adc57bed6a2`](https://github.com/NixOS/nixpkgs/commit/f1de15c583dcb49bff5f582e25110adc57bed6a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1de15c583dcb49bff5f582e25110adc57bed6a2..pull/583225/head))
+Merge: [`978e78722863946ff0def201fa751e4c0f80d025`](https://github.com/NixOS/nixpkgs/commit/978e78722863946ff0def201fa751e4c0f80d025)
+
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/41983503977/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
