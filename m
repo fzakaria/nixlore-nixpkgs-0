@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 156.0.8078.79-1 -> 157.0.8103.38-1
-Date: Thu, 05 Nov 2026 19:39:26 +0000
-Message-ID: <583696.merged.1793907566@nixpkgs.nixlore.dev>
-In-Reply-To: <583696@nixpkgs.nixlore.dev>
-References: <583696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gliner: 0.2.29 -> 0.2.30
+Date: Thu, 05 Nov 2026 19:39:32 +0000
+Message-ID: <583746.r5790972374@nixpkgs.nixlore.dev>
+In-Reply-To: <583746@nixpkgs.nixlore.dev>
+References: <583746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583696
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583746#pullrequestreview-5790972374
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9e90b81a2225f8dab985a89519d2569416a6a88c.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
