@@ -1,31 +1,26 @@
 From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
-Date: Wed, 04 Nov 2026 23:58:34 +0000
-Message-ID: <545397.c6645610355@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 00:22:51 +0000
+Message-ID: <545397.c6646034371@nixpkgs.nixlore.dev>
 In-Reply-To: <545397@nixpkgs.nixlore.dev>
 References: <545397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6645610355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6646034371
 X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->This seems off. How did you test this?
+[Latest version of snowflake-cli](https://github.com/snowflakedb/snowflake-cli/blob/main/pyproject.toml) asks for connector 4.8.1. `snowflake-python-connector` had three major changes since 4.7.1:
 
-I have a branch stacked on top of this one where I built and manually tested `snowflake-cli`. I was hoping this PR would be quick to merge.
+- 4.7.3 turns on log secret masking, restricts WIF and changes PrivateLink OCSP URL cache handling.
+- OCSP revocation checks are now off by default (security-relevant) in 4.8.0
+- 4.8.1 dropped py310 support, but I guess since it has been removed anyway that's not a problem?
 
-More info in the [original issue](https://github.com/NixOS/nixpkgs/issues/543941#issuecomment-5074638053). [Branch in question](https://github.com/VTimofeenko/nixpkgs/tree/bump-snowflake-cli). There has been a number of updates to snowcli since though.
+[Release notes link](https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026).
 
-> Your commit message should have the prefix python3Packages.snowflake-connector-python: ... instead of snowflake-connector-python. The latter attribute doesn't exist.
+I can see two paths forward:
 
-Fixed.
-
-> Please make sure you follow our [policy on AI/automation](https://github.com/NixOS/nixpkgs/blob/cb05a63e8584e596c5747f368669e7c7ff3615aa/CONTRIBUTING.md#automationai-policy).
-
-Assuming it's about the missing `Assisted-by` trailer, I fixed that.
-
-With regards to AIO tests: as a non-maintainer of this package, I am not sure how surgical a bump can really be. In principle, I am for disabling those tests due to preview nature of the feature.
-
-I have force-pushed an updated commit, but I have not rebased it or re-ran `nixpkgs-review`
+1. Push 4.7.1 through. Rebase, remove aio tests, fix `nixpkgs-review`. Doable, the backport to 26.05 is easier(?). Snowflake CLI will need another PR bumping the connector.
+2. Go straight to 4.8.1. Rebase, remove aio tests, bump, fix `nixpkgs-review`. Not sure if the things I highlighted above complicate the backport.
