@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lerc: 4.2.0 -> 4.3.0
-Date: Wed, 04 Nov 2026 23:10:47 +0000
-Message-ID: <582003.c6644590443@nixpkgs.nixlore.dev>
-In-Reply-To: <582003@nixpkgs.nixlore.dev>
-References: <582003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mainsail: remove pinned nodejs version
+Date: Thu, 05 Nov 2026 00:31:13 +0000
+Message-ID: <582017.c6646172642@nixpkgs.nixlore.dev>
+In-Reply-To: <582017@nixpkgs.nixlore.dev>
+References: <582017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582003#issuecomment-6644590443
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582017#issuecomment-6646172642
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-582003-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-582003-to-staging-26.05
-git switch --create backport-582003-to-staging-26.05
-git cherry-pick -x c8db46b8bbe71ee3fef5b41d64b6961e61106d9b
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582017 --tests`
+Commit: `d4d0abab7b597dce9b637ec7bed7addc834ab2af`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mainsail
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- mainsail
