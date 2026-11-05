@@ -1,15 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
-Date: Thu, 05 Nov 2026 16:30:43 +0000
-Message-ID: <575458.c6663364884@nixpkgs.nixlore.dev>
-In-Reply-To: <575458@nixpkgs.nixlore.dev>
-References: <575458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: 9.4.0 -> 10.0.0
+Date: Thu, 05 Nov 2026 17:17:13 +0000
+Message-ID: <575151.r5789023563@nixpkgs.nixlore.dev>
+In-Reply-To: <575151@nixpkgs.nixlore.dev>
+References: <575151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575458#issuecomment-6663364884
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575151#pullrequestreview-5789023563
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes absolutely!
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
