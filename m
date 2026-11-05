@@ -1,15 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.5.3.26051504-unstable-2026-05-17 -> 8.5.3.26051504
-Date: Thu, 05 Nov 2026 10:26:11 +0000
-Message-ID: <583553.closed.1793874371@nixpkgs.nixlore.dev>
-In-Reply-To: <583553@nixpkgs.nixlore.dev>
-References: <583553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goupile: switch to reproducible 'Fast' profile
+Date: Thu, 05 Nov 2026 10:33:21 +0000
+Message-ID: <583555.c6655760632@nixpkgs.nixlore.dev>
+In-Reply-To: <583555@nixpkgs.nixlore.dev>
+References: <583555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583553
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583555#issuecomment-6655760632
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Started https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42011659565
