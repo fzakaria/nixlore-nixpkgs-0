@@ -1,156 +1,53 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xcp.aarch64-darwin
-Date: Thu, 05 Nov 2026 07:11:06 +0000
-Message-ID: <583491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: fix StartupWMClass
+Date: Thu, 05 Nov 2026 07:18:37 +0000
+Message-ID: <583492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583491
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583492
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Set `StartupWMClass` to `deltachat-desktop` to match the Linux window class since [Delta Chat 2.62.0](https://github.com/deltachat/deltachat-desktop/blob/v2.62.0/CHANGELOG.md#L25), allowing shells to associate the window with its launcher and icon.
 
-- Unstable (26.11)
+[Upstream PR #6559](https://github.com/deltachat/deltachat-desktop/pull/6559) explicitly calls out Nixpkgs as needing this metadata update.
 
-### Steps to reproduce
+Validated the generated desktop entry on x86_64-linux with `desktop-file-validate`; `nixfmt --check` also passed.
 
-```
-nix run 'github:NixOS/nixpkgs/nixpkgs-unstable#xcp'
-```
+## Things done
 
-### Can Hydra reproduce this build failure?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Yes, Hydra can reproduce this build failure.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/351937981
-
-### Relevant log output
-
-```console
-running 53 tests
-test basic_help ... ok
-test copy_all_dirs::test_case_1_test_with_parallel_file_driver ... ok
-test copy_all_dirs_rel::test_case_1_test_with_parallel_file_driver ... ok
-test copy_dirs_backup::test_case_1_test_with_parallel_file_driver ... ok
-test copy_dirs_files::test_case_1_test_with_parallel_file_driver ... ok
-test copy_dirs_overwrites::test_case_1_test_with_parallel_file_driver ... ok
-test copy_dirs_overwrites_no_target_dir ... ok
-test copy_empty_dir::test_case_1_test_with_parallel_file_driver ... ok
-test copy_generated_tree::test_case_1_test_with_parallel_file_driver ... ignored, Stress test
-test copy_pattern_no_glob::test_case_1_test_with_parallel_file_driver ... ok
-test copy_target_directory::test_case_1_test_with_parallel_file_driver ... ok
-test copy_with_glob::test_case_1_test_with_parallel_file_driver ... ok
-test dest_file_exists::test_case_1_test_with_parallel_file_driver ... ok
-test dest_file_exists_noclobber::test_case_1_test_with_parallel_file_driver ... ok
-test dest_file_exists_not_writable::test_case_1_test_with_parallel_file_driver ... ignored, No FS support
-test dest_file_exists_overwrites::test_case_1_test_with_parallel_file_driver ... ok
-test dest_file_in_dir_exists::test_case_1_test_with_parallel_file_driver ... ok
-test dir_copy_containing_symlinks::test_case_1_test_with_parallel_file_driver ... ok
-test dir_copy_deref_symlinks::test_case_1_test_with_parallel_file_driver ... ok
-test dir_copy_to_nonexistent_is_rename::test_case_1_test_with_parallel_file_driver ... ok
-test dir_copy_with_hidden_dir::test_case_1_test_with_parallel_file_driver ... ok
-test dir_overwrite_with_noclobber::test_case_1_test_with_parallel_file_driver ... ok
-test dir_with_gitignore::test_case_1_test_with_parallel_file_driver ... ok
-test directory_to_a_file::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_multiple::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_no_perms::test_case_1_test_with_parallel_file_driver ... ignored, No FS support
-test file_copy_no_timestamps::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_ownership::test_case_1_test_with_parallel_file_driver ... ignored, Not root, skipping
-test file_copy_perms::test_case_1_test_with_parallel_file_driver ... ignored, No FS support
-test file_copy_reflink_auto::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_reflink_never::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_rel::test_case_1_test_with_parallel_file_driver ... ok
-test file_copy_timestamps::test_case_1_test_with_parallel_file_driver ... ok
-test glob_pattern_error::test_case_1_test_with_parallel_file_driver ... ok
-test mix_noclobber_force::test_case_1_test_with_parallel_file_driver ... ok
-test multiple_files_to_a_file::test_case_1_test_with_parallel_file_driver ... ok
-test no_args ... ok
-test same_file_no_overwrite::test_case_1_test_with_parallel_file_driver ... ok
-test source_broken_symlink::test_case_1_test_with_parallel_file_driver ... ok
-test source_dir_same_as_dest_stub::test_case_1_test_with_parallel_file_driver ... ok
-test source_file_same_as_dest_stub::test_case_1_test_with_parallel_file_driver ... ok
-test source_missing::test_case_1_test_with_parallel_file_driver ... ok
-test source_missing_globbed::test_case_1_test_with_parallel_file_driver ... ok
-test source_same_as_dest::test_case_1_test_with_parallel_file_driver ... ok
-test source_symlink::test_case_1_test_with_parallel_file_driver ... ok
-test source_symlink_deref::test_case_1_test_with_parallel_file_driver ... ok
-test test_deep_symlinks::test_case_1_test_with_parallel_file_driver ... ok
-test test_nested_symlinks::test_case_1_test_with_parallel_file_driver ... ok
-test test_socket_file::test_case_1_test_with_parallel_file_driver ... FAILED
-test test_sockets_dir::test_case_1_test_with_parallel_file_driver ... FAILED
-test unreadable_file_error::test_case_1_test_with_parallel_file_driver ... ignored, No FS support
-test util::test_hasher ... ok
-
-failures:
-
----- test_socket_file::test_case_1_test_with_parallel_file_driver stdout ----
-STDOUT: 04:05:01 [WARN] Socket copy not supported by this OS: /nix/var/nix/builds/nix-54039-3043723691/source/target/.tmpkK8voq/from.sock
-
-STDERR: 
-
-thread 'test_socket_file::test_case_1_test_with_parallel_file_driver' (63199484) panicked at tests/common.rs:1214:5:
-assertion failed: to.exists()
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- test_sockets_dir::test_case_1_test_with_parallel_file_driver stdout ----
-STDOUT: 04:05:01 [WARN] Socket copy not supported by this OS: /nix/var/nix/builds/nix-54039-3043723691/source/target/.tmpbduBVN/fromdir/from.sock
-
-STDERR: 
-
-thread 'test_sockets_dir::test_case_1_test_with_parallel_file_driver' (63199492) panicked at tests/common.rs:1243:5:
-assertion failed: to.exists()
-
-
-failures:
-    test_socket_file::test_case_1_test_with_parallel_file_driver
-    test_sockets_dir::test_case_1_test_with_parallel_file_driver
-
-test result: FAILED. 45 passed; 2 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.96s
-
-error: test failed, to rerun pass `-p xcp --test common`
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.6.0, macOS 26.7.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/b2qy42pzwzyj0l0ha6q7p91w862793gf-source`
-
-### Notify maintainers
-
-:(
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/583491
+GitHub: https://github.com/NixOS/nixpkgs/pull/583492
+base-commit: 02f90a87cdef44d47d40505c11002a62b22b960e
