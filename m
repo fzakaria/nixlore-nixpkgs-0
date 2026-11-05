@@ -1,27 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: use electron 44
-Date: Thu, 05 Nov 2026 14:28:06 +0000
-Message-ID: <583569.c6660500137@nixpkgs.nixlore.dev>
-In-Reply-To: <583569@nixpkgs.nixlore.dev>
-References: <583569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] fribidi: 1.0.17 -> 1.0.18
+Date: Thu, 05 Nov 2026 16:01:16 +0000
+Message-ID: <583572.merged.1793894476@nixpkgs.nixlore.dev>
+In-Reply-To: <583572@nixpkgs.nixlore.dev>
+References: <583572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583569#issuecomment-6660500137
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583572
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583569`
-Commit: `df6f1a8c1b48fd412b7a57c589d0eecdc4d7c967`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- teams-for-linux
+Merged into staging-26.05 as 4bb241c260d674df054b3b2b169a0c6ec9978a96.
