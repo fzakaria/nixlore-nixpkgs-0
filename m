@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: 0.99.1 -> 0.100.0
-Date: Thu, 05 Nov 2026 18:17:07 +0000
-Message-ID: <582538.merged.1793902627@nixpkgs.nixlore.dev>
-In-Reply-To: <582538@nixpkgs.nixlore.dev>
-References: <582538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] perlPackages: security updates 03 nov 2026
+Date: Thu, 05 Nov 2026 20:59:00 +0000
+Message-ID: <582503.merged.1793912340@nixpkgs.nixlore.dev>
+In-Reply-To: <582503@nixpkgs.nixlore.dev>
+References: <582503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582538
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582503
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c699bd8c87e8a18b92e8bb095b723f90c2e2d3.
+Merged into staging as d8953cbb348b78d8df3e4590bae4372a2d1dc445.
