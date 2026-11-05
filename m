@@ -1,12 +1,12 @@
 From: "brudel" <brudel13742@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] pdf-mcp: fix mcp compatibility
-Date: Thu, 05 Nov 2026 03:09:43 +0000
-Message-ID: <583437.patch.1a7731090f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] powerview: fix mcp compatibility
+Date: Thu, 05 Nov 2026 03:09:44 +0000
+Message-ID: <583437.patch.3a48c2b0156e@nixpkgs.nixlore.dev>
 In-Reply-To: <583437@nixpkgs.nixlore.dev>
 References: <583437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437/commits/1a7731090f510d7eaad37a3c013c136addfb67e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437/commits/3a48c2b0156e21d8780806f6658a9a0f64a70367
 X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode, claude-opus-5-5
 ---
- pkgs/by-name/pd/pdf-mcp/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/by-name/po/powerview/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/pd/pdf-mcp/package.nix b/pkgs/by-name/pd/pdf-mcp/package.nix
-index 7c65c6f2044c..b2ddcbc8b1e2 100644
---- a/pkgs/by-name/pd/pdf-mcp/package.nix
-+++ b/pkgs/by-name/pd/pdf-mcp/package.nix
-@@ -6,7 +6,15 @@
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/by-name/po/powerview/package.nix b/pkgs/by-name/po/powerview/package.nix
+index 22d1cb633b40..4410ea06372d 100644
+--- a/pkgs/by-name/po/powerview/package.nix
++++ b/pkgs/by-name/po/powerview/package.nix
+@@ -1,10 +1,18 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
  }:
  
--python3Packages.buildPythonApplication rec {
+-python3.pkgs.buildPythonApplication (finalAttrs: {
 +let
 +  pythonPackages = python3Packages.overrideScope (
 +    final: prev: {
@@ -34,34 +38,28 @@ index 7c65c6f2044c..b2ddcbc8b1e2 100644
 +    }
 +  );
 +in
-+pythonPackages.buildPythonApplication rec {
-   pname = "pdf-mcp";
-   version = "1.21.0";
++pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "powerview";
+   version = "2026.2.1";
    pyproject = true;
-@@ -19,7 +27,7 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-/CuVdfkJkc95JkZZZMA5euvdysdPObRcww+zImhCY5M=";
-   };
+@@ -24,9 +32,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
--  build-system = [ python3Packages.hatchling ];
-+  build-system = [ pythonPackages.hatchling ];
+   pythonRelaxDeps = [ "chardet" ];
  
-   pythonRelaxDeps = [
-     "click"
-@@ -28,7 +36,7 @@ python3Packages.buildPythonApplication rec {
-     "pydantic-settings"
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with pythonPackages; [ setuptools ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with pythonPackages; [
+     chardet
+     dnspython
+     dsinternals
+@@ -43,7 +51,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     validators
    ];
  
--  dependencies = with python3Packages; [
-+  dependencies = with pythonPackages; [
-     click
-     fastmcp
-     httpx
-@@ -55,7 +63,7 @@ python3Packages.buildPythonApplication rec {
-     tesseract
-     writableTmpDirAsHomeHook
-   ]
--  ++ (with python3Packages; [
-+  ++ (with pythonPackages; [
-     pytestCheckHook
-     pytest-asyncio
-     pillow
+-  optional-dependencies = with python3.pkgs; {
++  optional-dependencies = with pythonPackages; {
+     mcp = [
+       mcp
+     ];
