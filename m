@@ -1,49 +1,40 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl8Packages.yajl-tcl: 1.8.1 -> 1.9.0
-Date: Thu, 05 Nov 2026 06:58:34 +0000
-Message-ID: <583225.c6651852499@nixpkgs.nixlore.dev>
-In-Reply-To: <583225@nixpkgs.nixlore.dev>
-References: <583225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: use systemdLibs instead of systemd
+Date: Thu, 05 Nov 2026 07:07:21 +0000
+Message-ID: <583222.c6651991447@nixpkgs.nixlore.dev>
+In-Reply-To: <583222@nixpkgs.nixlore.dev>
+References: <583222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583225#issuecomment-6651852499
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583222#issuecomment-6651991447
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 583225`
-Commit: [`f1de15c583dcb49bff5f582e25110adc57bed6a2`](https://github.com/NixOS/nixpkgs/commit/f1de15c583dcb49bff5f582e25110adc57bed6a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1de15c583dcb49bff5f582e25110adc57bed6a2..pull/583225/head))
-Merge: [`978e78722863946ff0def201fa751e4c0f80d025`](https://github.com/NixOS/nixpkgs/commit/978e78722863946ff0def201fa751e4c0f80d025)
-
-Triggered by @fgaz (8182846)
-Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/41983503977/attempts/1
+Command: `nixpkgs-review pr 583222`
+Commit: `eabd36bdadcf2e25d9298b5d72953b568773be79`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- tcl8Packages.yajl-tcl
-- tcl9Packages.yajl-tcl
+  ⏩ 1 package blacklisted:
 
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
+- tests.nixos-functions.nixos-test
 
-- tcl8Packages.yajl-tcl
-- tcl9Packages.yajl-tcl
+  ✅ 2 tests built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nixosTests.simple-container
+- nixosTests.simple-vm
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
+  ✅ 5 packages built:
 
-- tcl8Packages.yajl-tcl
-- tcl9Packages.yajl-tcl
+- dbus-broker
+- tests.testers.nixosTest-example
+- tests.trivial-builders.references
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
