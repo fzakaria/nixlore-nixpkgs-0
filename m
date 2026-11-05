@@ -1,32 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxcontrib-openapi: fix changelog URL
-Date: Thu, 05 Nov 2026 04:43:38 +0000
-Message-ID: <583464.patch.476ee033fe19@nixpkgs.nixlore.dev>
-In-Reply-To: <583464@nixpkgs.nixlore.dev>
-References: <583464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_movim:_0.35.4_=E2=86=92_0.35.5?=
+Date: Thu, 05 Nov 2026 04:50:12 +0000
+Message-ID: <583465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583464/commits/476ee033fe19a622b98084f9e69eb5f0a4fd964b
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583465
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tags don't use a 'v' prefix.
----
- .../python-modules/sphinxcontrib-openapi/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index 82d207bea4f7..c5d2f54eef10 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -50,7 +50,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "OpenAPI (fka Swagger) spec renderer for Sphinx";
-     homepage = "https://github.com/ikalnytskyi/sphinxcontrib-openapi";
--    changelog = "https://github.com/sphinx-contrib/openapi/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/sphinx-contrib/openapi/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd0;
-     maintainers = [ lib.maintainers.flokli ];
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583465
+base-commit: 8ee28f68b0c1cb9066d19065f34361c8fdb23440
