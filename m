@@ -1,37 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmikmod: 3.3.13 -> 3.3.16
-Date: Thu, 05 Nov 2026 15:29:28 +0000
-Message-ID: <583659.patch.f8fe2ba057cd@nixpkgs.nixlore.dev>
-In-Reply-To: <583659@nixpkgs.nixlore.dev>
-References: <583659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] nixos/filesender: re-introduce
+Date: Thu, 05 Nov 2026 15:30:35 +0000
+Message-ID: <583660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583659/commits/f8fe2ba057cd192ea9420829444a19e963c62f49
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583660
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4aded211819e25d1163880ff6c6fecc918a4640)
----
- pkgs/by-name/li/libmikmod/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[FileSender](https://nlnet.nl/project/FileSender-OCM) has been removed from Nixpkgs as collateral in https://github.com/NixOS/nixpkgs/pull/452965 because it depended on `simplesamlphp`, which was vulnerable and outdated at the time. This PR re-introduces it, but replaces the default auth backend by OIDC, which is probably the best to manage for now.
 
-diff --git a/pkgs/by-name/li/libmikmod/package.nix b/pkgs/by-name/li/libmikmod/package.nix
-index 4666ed47a7da..e46ae12ecb03 100644
---- a/pkgs/by-name/li/libmikmod/package.nix
-+++ b/pkgs/by-name/li/libmikmod/package.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmikmod";
--  version = "3.3.13";
-+  version = "3.3.16";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mikmod/libmikmod-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-n8F5n36mqVx8WILemL6F/H0gugpKb8rK4RyMazgrsgc=";
-+    sha256 = "sha256-eyTkFGiw3+f64RBK5qDXxS4Epl4YUbJoxwdOTQZoWlM=";
-   };
- 
-   buildInputs = [ texinfo ] ++ optional stdenv.hostPlatform.isLinux alsa-lib;
+> [!NOTE]
+> - Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort.
+> - Assisted-By: `DeepSeek V4.1 Flash Free` and `Claude Sonnet 5.5`, mainly in adding and testing OIDC support. This said, I've checked all their output, myself, and built upon it.
+
+> [!TIP]
+> This PR is best reviewed commit-by-commit. I kept the revert commit and all the intermediary steps in aim of making this more reviewable, but I'll squash everything once we're ready to merge.
+
+Tracking: https://github.com/ngi-nix/projects/issues/2361
+Closes: https://github.com/ngi-nix/projects/issues/2402
+
+https://github.com/user-attachments/assets/f3e5adba-2596-4884-8b73-42f2ec732ef6
+
+https://github.com/user-attachments/assets/1224ea26-7277-4f30-a234-0e6d1bfa95fb
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583660
+base-commit: 12edb36b2f58c7986e1ced0043795318a08f4431
