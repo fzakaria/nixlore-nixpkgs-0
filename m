@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Thu, 05 Nov 2026 16:45:49 +0000
-Message-ID: <574229.c6663709808@nixpkgs.nixlore.dev>
-In-Reply-To: <574229@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
+Date: Thu, 05 Nov 2026 17:49:04 +0000
+Message-ID: <574361.c6665117638@nixpkgs.nixlore.dev>
+In-Reply-To: <574361@nixpkgs.nixlore.dev>
+References: <574361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#issuecomment-6663709808
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361#issuecomment-6665117638
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7919
+This broke `nixpkgs.release-checks`: https://hydra.nixos.org/job/nixos/unstable-small/nixpkgs.release-checks.
+Reverting.
