@@ -1,75 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.bignums: propagate findlib
-Date: Thu, 05 Nov 2026 21:06:33 +0000
-Message-ID: <582830.c6669558141@nixpkgs.nixlore.dev>
-In-Reply-To: <582830@nixpkgs.nixlore.dev>
-References: <582830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: drop
+Date: Thu, 05 Nov 2026 23:51:14 +0000
+Message-ID: <582838.c6672633992@nixpkgs.nixlore.dev>
+In-Reply-To: <582838@nixpkgs.nixlore.dev>
+References: <582838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582830#issuecomment-6669558141
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6672633992
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> Was there any attempt to find new maintainers before this decision was made?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+Since the removal was without notice, I felt having an immediate solution was useful. I didn't feel like browser-hopping on a random Tuesday, and I thought other people might be in the same boat. It doesn't have to be a permanent decision.
 
-Command: `nixpkgs-review pr 582830`
-Commit: [`2daa4ea4eb55266cc72323e39cbafcd922c7f49f`](https://github.com/NixOS/nixpkgs/commit/2daa4ea4eb55266cc72323e39cbafcd922c7f49f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2daa4ea4eb55266cc72323e39cbafcd922c7f49f..pull/582830/head))
-Merge: [`074a0e5655506a91aa5ba0967717fc5e241688e9`](https://github.com/NixOS/nixpkgs/commit/074a0e5655506a91aa5ba0967717fc5e241688e9)
+> Wouldn't it be easier to just apply for commit rights?
 
-Triggered by @remix7531 (131352678)
-Logs: https://github.com/remix7531/nixpkgs-review-gha/actions/runs/42106512986/attempts/1
+The hard part of opensource is coordination. Maintaining a flake is easy.
 
----
-### `x86_64-linux`
-:white_check_mark: 10 packages built:
-
-- rocqPackages.CoLoR
-- rocqPackages.bignums
-- rocqPackages.coqeal
-- rocqPackages.coqprime
-- rocqPackages.ConCert
-- rocqPackages.math-classes
-- rocqPackages.interval
-- rocqPackages.mathcomp-infotheo
-- rocqPackages.libvalidsdp
-- rocqPackages.validsdp
-
----
-### `aarch64-linux`
-:white_check_mark: 10 packages built:
-
-- rocqPackages.CoLoR
-- rocqPackages.bignums
-- rocqPackages.coqprime
-- rocqPackages.coqeal
-- rocqPackages.ConCert
-- rocqPackages.math-classes
-- rocqPackages.interval
-- rocqPackages.mathcomp-infotheo
-- rocqPackages.libvalidsdp
-- rocqPackages.validsdp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 4 packages failed to build:
-
-- rocqPackages.interval
-- rocqPackages.libvalidsdp
-- rocqPackages.mathcomp-infotheo
-- rocqPackages.validsdp
-:white_check_mark: 6 packages built:
-
-- rocqPackages.CoLoR
-- rocqPackages.ConCert
-- rocqPackages.bignums
-- rocqPackages.coqeal
-- rocqPackages.coqprime
-- rocqPackages.math-classes
+I hadn't looked into applying for committer status before. I am giving that a look, but even if I did that and got accepted, it's not a quick solution. Security updates wait for no one; more security updates came out today, even.
