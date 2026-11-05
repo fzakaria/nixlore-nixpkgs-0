@@ -1,40 +1,73 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pi-coding-agent: remove unneeded patch for removed dep
-Date: Thu, 05 Nov 2026 14:36:52 +0000
-Message-ID: <583638.patch.97fada0b363d@nixpkgs.nixlore.dev>
-In-Reply-To: <583638@nixpkgs.nixlore.dev>
-References: <583638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{unsloth,unsloth-zoo}: 2026.8.* -> 2026.11.2
+Date: Thu, 05 Nov 2026 14:38:48 +0000
+Message-ID: <583639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583638/commits/97fada0b363d142197544c2119f9f1ff3f10e20f
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sandbox-runtime` was [removed upstream][1] and is in release v1.5.0
-already.
+Both packages were broken: the `unsloth-zoo` patch no longer applied, and the `unsloth` 2026.8.19 sdist was removed from PyPI (404).
 
-[1]: https://github.com/earendil-works/pi/commit/b4c2e92acbecdab7a1ff1cc36bde92f3206f5ddd
+- `unsloth`: [Changelog](https://github.com/unslothai/unsloth/releases) (new tag: `v0.1.915-beta`)
+- `unsloth-zoo`: no tags upstream, [repo](https://github.com/unslothai/unsloth-zoo)
+
+### unsloth-zoo: 2026.8.13 -> 2026.11.2
+- Replace the no-longer-applying patch with a `substituteInPlace`
+- Add new dependencies (`certifi`, `einops`, `requests`, `wheel`)
+- Enable `pythonImportsCheck`: importing now falls back to the CPU backend without a GPU
+- License: add `agpl3Only` (several AGPL-3.0-only sections) and `mit` (vendored flash-linear-attention)
+
+### unsloth: 2026.8.19 -> 2026.11.2
+- Fetch from GitHub: upstream only publishes wheels now. The tags follow the Studio version, so `postPatch` checks that `unsloth/_version.py` matches. The installed `unsloth/` tree is identical to the PyPI wheel.
+- `passthru.tests` uses the tests from `src` instead of a second fetch
+- **License change**: 119 of the 204 Python files of the core `unsloth/` package are now `AGPL-3.0-only`, and `unsloth/__init__.py` imports some of them. They can no longer be stripped, so the license becomes `[ asl20 agpl3Only ]`.
+- The CLI and Studio (and their dependencies) are still dropped
+- Enable `pythonImportsCheck`
+
+GPU tests (`passthru.tests.cuda`, `gpuCheck`) evaluate but were not run (no GPU available).
+
+This PR was prepared with the help of Claude Code (Claude Opus 5.5) and reviewed by me.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pi/pi-coding-agent/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
-index 9e20e5d555c6..7900d76461c5 100644
---- a/pkgs/by-name/pi/pi-coding-agent/package.nix
-+++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
-@@ -92,13 +92,6 @@ buildNpmPackage (finalAttrs: {
- 
-     # Clean up now-dangling .bin symlinks
-     find "$nm/.bin" -xtype l -delete
--  ''
--  + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
--    # Remove foreign Linux binaries that make audit-tmpdir try to inspect ELF
--    # RPATHs with patchelf
--    rm -rf \
--      "$nm/@anthropic-ai/sandbox-runtime/dist/vendor/seccomp" \
--      "$nm/@anthropic-ai/sandbox-runtime/vendor/seccomp"
-   '';
- 
-   postFixup = ''
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583639
+base-commit: 86831c18e73948e0192b39fa37d9bea565a88019
