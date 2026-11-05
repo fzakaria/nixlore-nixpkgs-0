@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_201310w: keep the resource file name relative in the PPD
-Date: Thu, 05 Nov 2026 00:05:12 +0000
-Message-ID: <568735.c6645723027@nixpkgs.nixlore.dev>
-In-Reply-To: <568735@nixpkgs.nixlore.dev>
-References: <568735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parca: 0.28.0 -> 0.29.1
+Date: Thu, 05 Nov 2026 01:53:55 +0000
+Message-ID: <569003.r5778708140@nixpkgs.nixlore.dev>
+In-Reply-To: <569003@nixpkgs.nixlore.dev>
+References: <569003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568735#issuecomment-6645723027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569003#pullrequestreview-5778708140
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7908
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
