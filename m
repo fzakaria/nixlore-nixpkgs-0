@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.22.0 -> 2.23.0
-Date: Thu, 05 Nov 2026 22:07:49 +0000
-Message-ID: <583552.merged.1793916469@nixpkgs.nixlore.dev>
-In-Reply-To: <583552@nixpkgs.nixlore.dev>
-References: <583552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update rtl8188eus aircrack
+Date: Thu, 05 Nov 2026 23:33:20 +0000
+Message-ID: <583548.r5793623221@nixpkgs.nixlore.dev>
+In-Reply-To: <583548@nixpkgs.nixlore.dev>
+References: <583548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583552
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583548#pullrequestreview-5793623221
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f0335eabc5a1136c6309366ad8a5b55f232e2ec.
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
