@@ -1,68 +1,49 @@
-From: "Skye Soss" <skye@soss.website>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml_pcre: drop
-Date: Thu, 05 Nov 2026 18:08:50 +0000
-Message-ID: <583709.patch.a63af63d8142@nixpkgs.nixlore.dev>
-In-Reply-To: <583709@nixpkgs.nixlore.dev>
-References: <583709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci: build release-checks during ci
+Date: Thu, 05 Nov 2026 18:10:36 +0000
+Message-ID: <583710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583709/commits/a63af63d81423c798bfb55c1d85cf25051f47c4c
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583710
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/pcre/default.nix            | 29 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 31 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/pcre/default.nix
+Got caught by this multiple times last one in #574361, so let's just add this to CI so that it will not cause a channel block so easily.
 
-diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
-deleted file mode 100644
-index 792a74632fc3..000000000000
---- a/pkgs/development/ocaml-modules/pcre/default.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{
--  lib,
--  buildDunePackage,
--  fetchurl,
--  pcre2,
--  dune-configurator,
--}:
--
--buildDunePackage (finalAttrs: {
--  pname = "pcre";
--  version = "8.0.5";
--
--  src = fetchurl {
--    url = "https://github.com/mmottl/pcre-ocaml/releases/download/${finalAttrs.version}/pcre-${finalAttrs.version}.tbz";
--    hash = "sha256-7ZvPiNeBdnrWp8BICv8J1YifL8UA3aDRYgoXhtTkRJA=";
--  };
--
--  buildInputs = [ dune-configurator ];
--
--  propagatedBuildInputs = [ pcre2 ];
--
--  meta = {
--    broken = true; # stuck on legacy pcre
--    homepage = "https://mmottl.github.io/pcre-ocaml";
--    description = "Efficient C-library for pattern matching with Perl-style regular expressions in OCaml";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = [ ];
--  };
--})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e7a6b034200d..726ed5d703be 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1519,8 +1519,6 @@ let
- 
-         ocaml_oasis = callPackage ../development/tools/ocaml/oasis { };
- 
--        ocaml_pcre = callPackage ../development/ocaml-modules/pcre { };
--
-         ocaml-print-intf = callPackage ../development/ocaml-modules/ocaml-print-intf { };
- 
-         ocaml-protoc = callPackage ../development/ocaml-modules/ocaml-protoc { };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583710
+base-commit: 6893720fff0e5b9e9e2c9af44e68e70a8c53603b
