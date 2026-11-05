@@ -1,40 +1,38 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/qemu-vm: catch virtiofsd shutdown timeout
-Date: Thu, 05 Nov 2026 13:49:45 +0000
-Message-ID: <583618.patch.e8416d45842a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/qemu-vm: propagate qemu exit status
+Date: Thu, 05 Nov 2026 13:49:46 +0000
+Message-ID: <583618.patch.84202e257cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <583618@nixpkgs.nixlore.dev>
 References: <583618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583618/commits/e8416d45842a728a08cfde9e9843d525fdedd2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583618/commits/84202e257cd4e9d906af3a52f9921a3bf4449114
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asyncio.timeout raises TimeoutError, not subprocess.TimeoutExpired.
+This also fixes __main__ that was effectively running asyncio.run(None).
 ---
- .../run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py          | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-index cd2ca3c911d8..9c37369b1bba 100644
+index 9c37369b1bba..950bbc9e4533 100644
 --- a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
 +++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-@@ -2,7 +2,6 @@ import argparse
- import asyncio
- import logging
- import signal
--import subprocess
- from contextlib import AsyncExitStack, asynccontextmanager
- from os import environ
- from pathlib import Path
-@@ -47,7 +46,7 @@ async def virtiofsd(virtiofs_dir: Path, tag: str, source: Path, cache: str, flag
-                 await proc.communicate()
-         except ProcessLookupError:
-             pass
--        except subprocess.TimeoutExpired:
-+        except TimeoutError:
-             logger.warning(
-                 f"virtiofsd process for '{tag}' still running after SIGTERM. Killing."
-             )
+@@ -111,10 +111,12 @@ async def amain():
+         loop.add_signal_handler(signal.SIGINT, lambda: proc.terminate())
+         await proc.communicate()
+ 
++    return proc.returncode
++
+ 
+ def main():
+-    asyncio.run(amain())
++    return asyncio.run(amain())
+ 
+ 
+ if __name__ == "__main__":
+-    asyncio.run(main())
++    exit(main())
