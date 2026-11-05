@@ -1,17 +1,15 @@
-From: "zeha" <zeha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: skip failing elf-related test
-Date: Thu, 05 Nov 2026 22:49:51 +0000
-Message-ID: <583783.c6671586950@nixpkgs.nixlore.dev>
-In-Reply-To: <583783@nixpkgs.nixlore.dev>
-References: <583783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] forgejo{,-lts}: fix tests with Go 1.27
+Date: Thu, 05 Nov 2026 22:50:14 +0000
+Message-ID: <583796.merged.1793919014@nixpkgs.nixlore.dev>
+In-Reply-To: <583796@nixpkgs.nixlore.dev>
+References: <583796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583783#issuecomment-6671586950
-X-GitHub-Login: zeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583796
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian's diffoscope 337 build here failed in the same test, but the log shows more details. Maybe the nixos build can be made to also show more details?
-
-https://buildd.debian.org/status/fetch.php?pkg=diffoscope&arch=all&ver=337&stamp=1793914873&raw=0
+Merged into staging-next as efcaf553c0298a37722dbb34bd23755d8f16b53e.
