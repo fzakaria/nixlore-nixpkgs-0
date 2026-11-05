@@ -1,49 +1,43 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport 26.05] teams-for-linux: 2.25.0 -> 2.29.0
-Date: Thu, 05 Nov 2026 11:44:51 +0000
-Message-ID: <583586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams-for-linux: 2.25.0 -> 2.27.0
+Date: Thu, 05 Nov 2026 11:44:52 +0000
+Message-ID: <583586.patch.145346afeea3@nixpkgs.nixlore.dev>
+In-Reply-To: <583586@nixpkgs.nixlore.dev>
+References: <583586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583586/commits/145346afeea346666af00495187bb5ca82773d7f
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes https://github.com/NixOS/nixpkgs/pull/578130 and https://github.com/NixOS/nixpkgs/pull/583341
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3ba58e8c45f0deff3825439249e394981162c9fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583586
-base-commit: 832ffd125fa893c3fb0fffcff32ed1af778830bf
+ pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index 03ae48915a58..5d8471181585 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -19,16 +19,16 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+-  version = "2.25.0";
++  version = "2.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = "teams-for-linux";
+     tag = "v${version}";
+-    hash = "sha256-SZdTonS/D2OUX9jaeRGopU1drfIlwMMYLKIe+g+W6UQ=";
++    hash = "sha256-Jf/J2xBlU/NlsHgAhvUL5qrXEr6GeqjFlOWdmJ7Vv1Y=";
+   };
+ 
+-  npmDepsHash = "sha256-i7vX/JwJCx28vQlFIPc1gt8EGWdOBBSTR7p9xHaxvrU=";
++  npmDepsHash = "sha256-g5wy73eCna1KhRh7r3KrdI4l78wQz25EKmRZLsRj4jY=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
