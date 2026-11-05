@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] quarkdown: 1.6.1 -> 2.7.0
-Date: Thu, 05 Nov 2026 17:00:16 +0000
-Message-ID: <583640.merged.1793898016@nixpkgs.nixlore.dev>
-In-Reply-To: <583640@nixpkgs.nixlore.dev>
-References: <583640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.communications: 1.2.7 -> 1.2.8
+Date: Thu, 05 Nov 2026 17:00:52 +0000
+Message-ID: <583682.r5788800079@nixpkgs.nixlore.dev>
+In-Reply-To: <583682@nixpkgs.nixlore.dev>
+References: <583682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583640
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583682#pullrequestreview-5788800079
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 34b4ca7100b2b2e5260a9cc0773c496814725d19.
+Approved.
+
+```
+Summary:
+
+  PASS                              610
+  FAIL                                0
+
+See the file fntests.log for additional details.
+
+19 (of 126) .m files have no tests.
+```
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
