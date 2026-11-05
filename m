@@ -1,39 +1,49 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: ensure there is enough room for install names on Darwin
-Date: Thu, 05 Nov 2026 13:10:46 +0000
-Message-ID: <583610.patch.9a25b3efabd3@nixpkgs.nixlore.dev>
-In-Reply-To: <583610@nixpkgs.nixlore.dev>
-References: <583610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak-builder: migrate to by-name
+Date: Thu, 05 Nov 2026 13:12:38 +0000
+Message-ID: <583611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583610/commits/9a25b3efabd3d8ae494f9dbf2a9afe8c52ba2487
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583611
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to make sure there’s enough space in the binary for the new
-install name when installing the dylibs and updating references to them.
-Otherwise, it can fail. While this is only affecting Swift 6.4 on Hydra,
-the change is also being applied to 6.2 just in case the failure happens
-intermittently and just hasn’t affected 6.2 yet.
----
- .../compilers/swift/by-name/sw/swiftc/package.nix            | 5 +++++
- 1 file changed, 5 insertions(+)
+migrate flatpak builder and custom argument to by-name
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-index 706a5503ac9e..f73776fdc387 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-@@ -327,6 +327,11 @@ stdenv.mkDerivation (finalAttrs: {
-       # dependent packages to require a linker plugin to read the LLVM bitcode.
-       ++ lib.optionals (bootstrapStage == 2 && stdenv.hostPlatform.isElf) [ "-ffat-lto-objects" ]
-     );
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Avoid the following error when running `install_name_tool`:
-+    #    changing install names or rpaths can't be redone for: <some exe> (for architecture arm64) because larger updated load commands do not fit
-+    NIX_LDFLAGS = "-headerpad_max_install_names";
-   };
- 
-   preConfigure =
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583611
+base-commit: aa37ec767c930d8f767695d9057a36f6403522fc
