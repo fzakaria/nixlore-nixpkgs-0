@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] webkitgtk_6_0: 2.54.1 -> 2.54.2
-Date: Thu, 05 Nov 2026 16:46:08 +0000
-Message-ID: <583655.merged.1793897168@nixpkgs.nixlore.dev>
-In-Reply-To: <583655@nixpkgs.nixlore.dev>
-References: <583655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] oniux: 0.14.0 -> 0.15.0
+Date: Thu, 05 Nov 2026 16:47:33 +0000
+Message-ID: <583661.merged.1793897253@nixpkgs.nixlore.dev>
+In-Reply-To: <583661@nixpkgs.nixlore.dev>
+References: <583661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583655
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c04a2ca84978b0c2c0133074354bf7c5ae07cca1.
+Merged into release-26.05 as e1c9b7e6cd5113a2dc5ddc5fdc054524955fac60.
