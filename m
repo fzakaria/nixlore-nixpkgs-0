@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 21.1.1 -> 21.1.2
-Date: Thu, 05 Nov 2026 03:11:09 +0000
-Message-ID: <583438.patch.d7bdd02a6b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <583438@nixpkgs.nixlore.dev>
-References: <583438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.41 -> 0.5.42
+Date: Thu, 05 Nov 2026 03:15:01 +0000
+Message-ID: <583436.c6648690410@nixpkgs.nixlore.dev>
+In-Reply-To: <583436@nixpkgs.nixlore.dev>
+References: <583436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583438/commits/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583436#issuecomment-6648690410
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davinci-resolve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index c331aad41da5..21ce5d27219f 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -56,7 +56,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "21.1.1";
-+      version = "21.1.2";
- 
-       nativeBuildInputs = [
-         appimageTools.appimage-exec
-@@ -78,9 +78,9 @@ let
-             outputHashAlgo = "sha256";
-             outputHash =
-               if studioVariant then
--                "sha256-rURkNmPzRjeD2aadEpZE9h/uQfsmVm43sJTJVODqP30="
-+                "sha256-65cKds8/Sf9OcLIvgoX8mDSUIv2wjq/bicgS7RdEapY="
-               else
--                "sha256-hU27MRgjuBv201uR4tdI1P4ay8dCKyhNBtxwZ9CajJM=";
-+                "sha256-NBLM7UyaVEwG4801p9fXWpeKgPPaG/p1pFJZFhXQnq0=";
- 
-             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 583436`
+Commit: [`396ed461ac36c1a264c8cd6d90c932ec44b27f19`](https://github.com/NixOS/nixpkgs/commit/396ed461ac36c1a264c8cd6d90c932ec44b27f19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/396ed461ac36c1a264c8cd6d90c932ec44b27f19..pull/583436/head))
+Merge: [`54b282d46efe9c7158f82248eb89b2ce32111f96`](https://github.com/NixOS/nixpkgs/commit/54b282d46efe9c7158f82248eb89b2ce32111f96)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41959952020/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- darkly
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- darkly
