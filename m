@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
-Date: Thu, 05 Nov 2026 13:22:24 +0000
-Message-ID: <575763.closed.1793884944@nixpkgs.nixlore.dev>
-In-Reply-To: <575763@nixpkgs.nixlore.dev>
-References: <575763@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli: evaluation fails because Fabric is marked broken with Invoke >=3
+Date: Thu, 05 Nov 2026 14:00:56 +0000
+Message-ID: <575989.closed.1793887256@nixpkgs.nixlore.dev>
+In-Reply-To: <575989@nixpkgs.nixlore.dev>
+References: <575989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575763
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575989
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
