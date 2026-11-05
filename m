@@ -1,19 +1,15 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
-Date: Thu, 05 Nov 2026 02:30:52 +0000
-Message-ID: <583290.r5779028544@nixpkgs.nixlore.dev>
-In-Reply-To: <583290@nixpkgs.nixlore.dev>
-References: <583290@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: zerobyte
+Date: Thu, 05 Nov 2026 07:56:10 +0000
+Message-ID: <583268.c6652802531@nixpkgs.nixlore.dev>
+In-Reply-To: <583268@nixpkgs.nixlore.dev>
+References: <583268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290#pullrequestreview-5779028544
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583268#issuecomment-6652802531
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@attilaolah IMO pulling in torch and transformers for a test of scripts we don't ship isn't worth it. What do you think?
-
-cc @booxter @GaetanLepage
+I opened a pull request https://github.com/NixOS/nixpkgs/pull/583504. Could you please review it?
