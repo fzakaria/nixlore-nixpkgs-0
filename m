@@ -1,19 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-agent-acp: 0.99.1 -> 0.100.0
-Date: Thu, 05 Nov 2026 08:33:55 +0000
-Message-ID: <582538.r5781921873@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 18:17:07 +0000
+Message-ID: <582538.merged.1793902627@nixpkgs.nixlore.dev>
 In-Reply-To: <582538@nixpkgs.nixlore.dev>
 References: <582538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582538#pullrequestreview-5781921873
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582538
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Merged into master as 08c699bd8c87e8a18b92e8bb095b723f90c2e2d3.
