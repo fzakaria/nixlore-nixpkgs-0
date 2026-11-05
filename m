@@ -1,39 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] candy-icons: 0-unstable-2026-10-19 -> 0-unstable-2026-10-26
-Date: Thu, 05 Nov 2026 08:12:58 +0000
-Message-ID: <583510.patch.d9325db6c09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.whenever: 0.10.5 -> 0.11.0
+Date: Thu, 05 Nov 2026 08:12:59 +0000
+Message-ID: <583510.patch.acb5e4ff7c42@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/d9325db6c09b806917eddf1a404d80802d3437ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/acb5e4ff7c421b6cc991d48fd3d106cf5c7ca8dd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/candy-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enable the test suite, which needed pytest-order plus the new benchmarks path,
+and add the test dependencies it gained.
 
-diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-index 75fc39aaf51e..9c6234b8725e 100644
---- a/pkgs/by-name/ca/candy-icons/package.nix
-+++ b/pkgs/by-name/ca/candy-icons/package.nix
-@@ -8,13 +8,13 @@
+Assisted-by: pi (deepseek-v4.1-flash)
+---
+ .../python-modules/whenever/default.nix       | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
+index 7767a5601904..36be3ece0770 100644
+--- a/pkgs/development/python-modules/whenever/default.nix
++++ b/pkgs/development/python-modules/whenever/default.nix
+@@ -11,6 +11,7 @@
+   setuptools-rust,
+   pytestCheckHook,
+   pytest-mypy-plugins,
++  pytest-order,
+   hypothesis,
+   freezegun,
+   time-machine,
+@@ -19,14 +20,14 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "candy-icons";
--  version = "0-unstable-2026-10-19";
-+  version = "0-unstable-2026-10-26";
+ buildPythonPackage rec {
+   pname = "whenever";
+-  version = "0.10.5";
++  version = "0.11.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "EliverLara";
-     repo = "candy-icons";
--    rev = "8d21022f3b77d6a3b44f9a4a1ed26d6a974c41f6";
--    hash = "sha256-OIVYHhSZV965eJ4mmCqzW4X8/t7aGDVjXRP1Y/wP6ms=";
-+    rev = "750fe2ca7909a721179ec34336042b15808d8ab9";
-+    hash = "sha256-aXskjAxfvP9P3WZo7YGsSg0iGXVIAQfHXLEi/EgyRJw=";
+     owner = "ariebovenberg";
+     repo = "whenever";
+     tag = version;
+-    hash = "sha256-axysocowBamYcNZ9IS58SefSltWC8mdO1Ovf65vMxTk=";
++    hash = "sha256-oSrHu2DicPWg1x1hpq1vHhVQ/3Fsc17zNMuwsGAYo/E=";
    };
  
-   nativeBuildInputs = [ gtk3 ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -49,6 +50,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mypy-plugins
++    pytest-order
+     # pytest-benchmark # developer sanity check, should not block distribution
+     hypothesis
+     freezegun
+@@ -56,18 +58,17 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
+-    # benchmarks
+-    "benchmarks/python/test_date.py"
+-    "benchmarks/python/test_instant.py"
+-    "benchmarks/python/test_local_datetime.py"
+-    "benchmarks/python/test_zoned_datetime.py"
++    # benchmarks need pytest-benchmark, a developer sanity check only
++    "benchmarks"
+   ];
+ 
+-  pythonImportsCheck = [ "whenever" ];
++  disabledTests = [
++    # runs `python -I`, which ignores the test PYTHONPATH, so `whenever` is not
++    # importable in the sandbox
++    "test_import_does_not_load_typing_extensions"
++  ];
+ 
+-  # a bunch of failures, including an assumption of what the timezone on the host is
+-  # TODO: try enabling on bump
+-  doCheck = false;
++  pythonImportsCheck = [ "whenever" ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
