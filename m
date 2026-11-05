@@ -1,39 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.elpi:_3.9.2_=E2=86=92_4.0.1?=
-Date: Thu, 05 Nov 2026 11:58:48 +0000
-Message-ID: <583593.patch.101074f16fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <583593@nixpkgs.nixlore.dev>
-References: <583593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: 0.13.0 -> 0.14.0
+Date: Thu, 05 Nov 2026 12:00:51 +0000
+Message-ID: <583587.c6657444747@nixpkgs.nixlore.dev>
+In-Reply-To: <583587@nixpkgs.nixlore.dev>
+References: <583587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583593/commits/101074f16fb1ff284cfbdc95190b9af9be816743
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583587#issuecomment-6657444747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/elpi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index cee2c8bbac92..4e9feee8257e 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -16,7 +16,7 @@
-   ppx_deriving_0_33,
-   ppx_optcomp,
-   rocqPackages,
--  version ? if lib.versionAtLeast ocaml.version "4.13" then "3.9.2" else "1.20.0",
-+  version ? if lib.versionAtLeast ocaml.version "4.13" then "4.0.1" else "1.20.0",
- }:
- 
- let
-@@ -28,6 +28,7 @@ in
- 
- let
-   fetched = rocqPackages.metaFetch {
-+    release."4.0.1".hash = "sha256-jtWC3orRI2S/QEiF0NHUYz20MPO0nxePJrvp7s9fDi8=";
-     release."3.9.2".hash = "sha256-aagDRp1wKfz7lOpM7fOezX8Tr5Dln2nn9ciWdPVwd8E=";
-     release."3.8.0".hash = "sha256-hMJ9CX0CRHiWRDHM8t8oWvKSRip9Z0OyyKX4vV8vDNQ=";
-     release."3.7.1".hash = "sha256-AQn0T9bAj17tAcVZdl3PTj4ri0fCXQJvAVN1dFn19GY=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
