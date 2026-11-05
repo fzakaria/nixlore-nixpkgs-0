@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fatou: 0.24.0 -> 0.25.0
-Date: Thu, 05 Nov 2026 13:33:50 +0000
-Message-ID: <583613.patch.52255c7c5d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <583613@nixpkgs.nixlore.dev>
-References: <583613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knockd: init at 0.8
+Date: Thu, 05 Nov 2026 13:35:01 +0000
+Message-ID: <583614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583613/commits/52255c7c5d0b895b92ef19893062a27bda302322
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583614
+X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fatou/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds a very simple and stable port knocking client/server.
 
-diff --git a/pkgs/by-name/fa/fatou/package.nix b/pkgs/by-name/fa/fatou/package.nix
-index 945228542888..692d845f6ff9 100644
---- a/pkgs/by-name/fa/fatou/package.nix
-+++ b/pkgs/by-name/fa/fatou/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fatou";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jolars";
-     repo = "fatou";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HoVoWLoakN1oAVPAwd1JPhs9jLn0OP8FEIU+OfurNRA=";
-+    hash = "sha256-SzNNvJkUx8EESwgga+Wlb3nesY4M+lJNfs5RqfRB+fc=";
-   };
- 
--  cargoHash = "sha256-Oal6RHJ+aGzvv2vXpij1kOt/r216LFaIXhGLRdtaAfs=";
-+  cargoHash = "sha256-NkMDdDidS96fJ9RHYkxea4S56swvN8SfRDWBxLGMSMg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+There is `fwknop` already in nixpkgs which (I think) can do traditional/insecure port knocking (mostly useful to deter exploit scanning) but it's deprecated.
+
+I don't know if it's a valid inclusion criterai, but it's been in Debian since forever (https://manpages.debian.org/testing/knockd/knockd.1.en.html).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583614
+base-commit: 7576f447205965e9dcfea5e3f8e4e9bc1d18a77a
