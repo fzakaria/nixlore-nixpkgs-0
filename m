@@ -1,12 +1,12 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] elk: switch pnpmDeps to fetcherVersion 5, update hash for pnpm 12.18
-Date: Thu, 05 Nov 2026 18:53:18 +0000
-Message-ID: <583739.patch.19d237282b91@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] froide: switch pnpmDeps to fetcherVersion 5, update hash for pnpm 12.18
+Date: Thu, 05 Nov 2026 18:53:19 +0000
+Message-ID: <583739.patch.6c06749c161e@nixpkgs.nixlore.dev>
 In-Reply-To: <583739@nixpkgs.nixlore.dev>
 References: <583739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583739/commits/19d237282b919a3faeaceb1bec06f9fe972da7b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583739/commits/6c06749c161ee0b272840b537989a31f5cd38130
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,21 +23,21 @@ Verified on x86_64-linux and aarch64-darwin.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/el/elk/package.nix | 4 ++--
+ pkgs/by-name/fr/froide/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/elk/package.nix b/pkgs/by-name/el/elk/package.nix
-index a7e8ca6a94dc..791219e2176e 100644
---- a/pkgs/by-name/el/elk/package.nix
-+++ b/pkgs/by-name/el/elk/package.nix
-@@ -52,8 +52,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+index 77c6ec70f8c9..f6e71e1ed01d 100644
+--- a/pkgs/by-name/fr/froide/package.nix
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -130,8 +130,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
        version
        src
        ;
 -    fetcherVersion = 4;
--    hash = "sha256-+5hbR1nBInUKTalF7ZHMqPfi/etplR5aNsEE/a/ZASs=";
+-    hash = "sha256-+ywpcwF4H2s6s+ls71S+sy6l3gikz62haXCBuI4z+f4=";
 +    fetcherVersion = 5;
-+    hash = "sha256-k43ZJ60SUMrqqVk2cC2L5FFZ2Fb5DCaw+Tk2/Lv+1qQ=";
++    hash = "sha256-tJFBlGMEkHKFerk6ecw6X1VjxtFxtijBFepkUxbwJyw=";
    };
  
-   env.NUXT_TELEMETRY_DISABLED = "1";
+   postBuild = ''
