@@ -1,29 +1,55 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klayout: 0.30.12 -> 0.30.13
-Date: Thu, 05 Nov 2026 20:08:21 +0000
-Message-ID: <583767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klayout: 0.30.12 -> 0.30.13
+Date: Thu, 05 Nov 2026 20:08:22 +0000
+Message-ID: <583767.patch.658112300339@nixpkgs.nixlore.dev>
+In-Reply-To: <583767@nixpkgs.nixlore.dev>
+References: <583767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583767/commits/6581123003393d655873cedd4d2564ac898cbf1e
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave Matthias from Klayout a hard time with my QT patches, finally he got around to do it himself properly and release, so I had my LLM generate this (it should be self-explaining):
+Upstream fixed Qt 6.12 support properly (#2515), so drop the
+-without-qtbinding workaround and build with full Qt GSI bindings
+again.
 
-## Summary
-- Updates `klayout` to 0.30.13.
-- Upstream properly fixed Qt 6.12 support in this release ([#2515](https://github.com/KLayout/klayout/issues/2515)), so the `-without-qtbinding` workaround (added to work around the issue before it was fixed upstream) is no longer needed and is removed. Full Qt GSI bindings (`RBA::Qt`/`pya.Qt`) are back.
-
-## Test plan
-- [x] `nix build .#klayout` succeeds on `x86_64-linux`, with the full Qt GSI binding layer (`gsiqt`) compiling cleanly against Qt 6.12
-- [x] Smoke-tested the resulting binary: `RBA::Layout` works, and `RBA::Qt` is now available again (previously raised `NameError` under the workaround)
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
-
+Assisted-by: Claude Code (Claude Sonnet 5, claude-sonnet-5)
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583767
-base-commit: a340c984a9dd5abf1ca1924dfda288e183ba9685
+ pkgs/by-name/kl/klayout/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
+index 6721ab365362..c339141fc368 100644
+--- a/pkgs/by-name/kl/klayout/package.nix
++++ b/pkgs/by-name/kl/klayout/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "klayout";
+-  version = "0.30.12";
++  version = "0.30.13";
+ 
+   src = fetchFromGitHub {
+     owner = "KLayout";
+     repo = "klayout";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZNljSRX7zAS8owzc6qxwsU2CBjS7j1IFzKeNh1DOlBU=";
++    hash = "sha256-XPHV0pfHnRuwnMU5FLwPFyJramP23dLxPbCRc7NcGMs=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -76,8 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+       -rpath $out/lib \
+       -libpng \
+       -libcurl \
+-      -libexpat \
+-      -without-qtbinding # avoids https://github.com/KLayout/klayout/issues/2515 (Qt 6.12)
++      -libexpat
+ 
+     runHook postBuild
+   '';
