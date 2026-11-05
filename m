@@ -1,27 +1,19 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Wed, 04 Nov 2026 22:20:52 +0000
-Message-ID: <569784.rc4474076115@nixpkgs.nixlore.dev>
-In-Reply-To: <569784.rc4461407256@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev> <569784.rc4461407256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia.withPackages: two performance improvements
+Date: Thu, 05 Nov 2026 10:52:00 +0000
+Message-ID: <569972.r5783709823@nixpkgs.nixlore.dev>
+In-Reply-To: <569972@nixpkgs.nixlore.dev>
+References: <569972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#discussion_r4474076115
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569972#pullrequestreview-5783709823
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
-> @@ -0,0 +1,296 @@
-> [...]
-> +    tiktokenEncodings
-> +  ];
-> +
-> +  pythonImportsCheck = [ "headroom" ];
-> +
-> +  disabledTests = [
-> +    # These tests cover service/process management or platform behavior untestable in the test sandbox.
-> +    "test_bash_native_installer_supports_persistent_docker_lifecycle"
+Approved.
 
-See my comment above.
+Tested on x86_64-linux. Verified that the General registry is no longer copied during closure resolution and stdlib recompilation is eliminated (Unicode, Mmap, etc. are correctly skipped and picked up from `${julia}/share/julia)`. LGTM!
+
+Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
