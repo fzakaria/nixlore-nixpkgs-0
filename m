@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Tue, 03 Nov 2026 17:31:39 +0000
-Message-ID: <546052.c6610985512@nixpkgs.nixlore.dev>
-In-Reply-To: <546052@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patatt: 0.7.0 -> 0.8.0
+Date: Thu, 05 Nov 2026 02:57:59 +0000
+Message-ID: <546000.merged.1793847479@nixpkgs.nixlore.dev>
+In-Reply-To: <546000@nixpkgs.nixlore.dev>
+References: <546000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#issuecomment-6610985512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546000
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #582757
+Merged into master as 4588413e5214249350f287770ade47c5c1351749.
