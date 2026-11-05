@@ -1,51 +1,30 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pi-coding-agent: remove unneeded patch for removed dep
-Date: Thu, 05 Nov 2026 14:36:50 +0000
-Message-ID: <583638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pi-coding-agent: remove unused param
+Date: Thu, 05 Nov 2026 14:36:51 +0000
+Message-ID: <583638.patch.d635c4d6afce@nixpkgs.nixlore.dev>
+In-Reply-To: <583638@nixpkgs.nixlore.dev>
+References: <583638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583638/commits/d635c4d6afced24632f7e6e9782561db982c0f75
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sandbox-runtime` was [removed upstream][1] and is in release v1.5.0 already.
-
-[1]: https://github.com/earendil-works/pi/commit/b4c2e92acbecdab7a1ff1cc36bde92f3206f5ddd
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583638
-base-commit: 21b2e7e6546d7679337396a1f31b0b5af1c241a0
+ pkgs/by-name/pi/pi-coding-agent/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
+index e556dd861db8..9e20e5d555c6 100644
+--- a/pkgs/by-name/pi/pi-coding-agent/package.nix
++++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
+@@ -9,7 +9,6 @@
+   ripgrep,
+   fd,
+   makeBinaryWrapper,
+-  stdenvNoCC,
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "pi-coding-agent";
