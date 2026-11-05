@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.25.0 -> 1.26.0
-Date: Thu, 05 Nov 2026 06:56:49 +0000
-Message-ID: <582294.closed.1793861809@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 06:56:51 +0000
+Message-ID: <582294.reopened.1793861811@nixpkgs.nixlore.dev>
 In-Reply-To: <582294@nixpkgs.nixlore.dev>
 References: <582294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
