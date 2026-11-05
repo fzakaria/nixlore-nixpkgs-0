@@ -1,27 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] faugus-launcher: 2.5.4 -> 2.5.7, cleanup
-Date: Thu, 05 Nov 2026 01:56:16 +0000
-Message-ID: <583394.rc4475681258@nixpkgs.nixlore.dev>
-In-Reply-To: <583394.rc4475614596@nixpkgs.nixlore.dev>
-References: <583394@nixpkgs.nixlore.dev> <583394.rc4475614596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tikz-editor: 1.0.0 -> 1.1.0
+Date: Thu, 05 Nov 2026 02:00:24 +0000
+Message-ID: <583388.c6647551027@nixpkgs.nixlore.dev>
+In-Reply-To: <583388@nixpkgs.nixlore.dev>
+References: <583388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583394#discussion_r4475681258
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583388#issuecomment-6647551027
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-> @@ -53,36 +64,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +  doCheck = false;
->  
->    preFixup = ''
->      gappsWrapperArgs+=(
-> -      --set PYTHONPATH "$out/${python3Packages.python.sitePackages}:$PYTHONPATH"
-> -      --set LD_PRELOAD "libgamemode.so:$LD_PRELOAD"
-> -      --set LD_LIBRARY_PATH "${lib.getLib gamemode}/lib:$LD_LIBRARY_PATH"
-> +      --set PYTHONPATH "$out/${python3Packages.python.sitePackages}:${python3Packages.makePythonPath finalAttrs.passthru.dependencies}"
+## `nixpkgs-review` result
 
-I think if we change this to a postFixup we can use the same pattern as amethyst.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583388 --tests`
+Commit: `7792aa669d76d87cd3de78d094b4d6c6a644a476`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tikz-editor
