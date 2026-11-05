@@ -1,51 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.97 -> 0.0.98
-Date: Thu, 05 Nov 2026 17:58:45 +0000
-Message-ID: <583704.patch.4a51f235272b@nixpkgs.nixlore.dev>
-In-Reply-To: <583704@nixpkgs.nixlore.dev>
-References: <583704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "lib.licenses.helpers: handle string and list licenses correctly"
+Date: Thu, 05 Nov 2026 17:58:47 +0000
+Message-ID: <583700.c6665319885@nixpkgs.nixlore.dev>
+In-Reply-To: <583700@nixpkgs.nixlore.dev>
+References: <583700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583704/commits/4a51f235272bffe937e99a363fb9bf5036ef9e3f
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583700#issuecomment-6665319885
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.98
-Diff: https://github.com/astral-sh/ty/compare/0.0.97...0.0.98
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 00b19010ca7b..b4548042ab1b 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -18,7 +18,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.97";
-+  version = "0.0.98";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-J2r34NB/OQ5fxBXHl6Thzg/Xpq/pPTUNFKTPGtXEGuI=";
-+    hash = "sha256-MxdZnjzyjNlWZrau2NywwwnBdJS5P49pD7oNB+iAwuI=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-6lMUIwHCpiC/AbnvRL0EtVoN0lszqPZk2rfpo48/LJI=";
-+  cargoHash = "sha256-emq9FOUAlj6CXZjZS+1Y/kc2SH+dgw0HrBIzqC+xAxo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+I validated that this PR fixes the test.
