@@ -1,15 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmt: 6.6.0 -> 6.7.0
-Date: Thu, 05 Nov 2026 02:42:25 +0000
-Message-ID: <547271.merged.1793846545@nixpkgs.nixlore.dev>
-In-Reply-To: <547271@nixpkgs.nixlore.dev>
-References: <547271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Thu, 05 Nov 2026 16:53:49 +0000
+Message-ID: <547171.rc4483372093@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc4333583945@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc4333583945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547271
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r4483372093
+X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e2696404abf3e5a2fcf92e9205f472b7c51943.
+> diff --git a/nixos/modules/security/secrets/default.nix b/nixos/modules/security/secrets/default.nix
+> @@ -0,0 +1,346 @@
+> [...]
+> +              - hidden: A hidden text (e.g. password)
+> +              - line: A single line of text
+> +              - multiline: A multiline text
+> +          '';
+> +          type = enum [
+> +            "hidden"
+> +            "line"
+> +            "multiline"
+
+Marking this as resolved, since prompt types have been removed altogether. The user is now expected to use separate backends for the different behaviors.
