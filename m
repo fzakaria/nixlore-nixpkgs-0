@@ -1,50 +1,100 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "thelolcoder2007" <thomas.erents@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
-Date: Thu, 05 Nov 2026 14:49:24 +0000
-Message-ID: <583646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zabbix80: Init at 8.0.0
+Date: Thu, 05 Nov 2026 14:49:25 +0000
+Message-ID: <583646.patch.233da3e5bc86@nixpkgs.nixlore.dev>
+In-Reply-To: <583646@nixpkgs.nixlore.dev>
+References: <583646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646/commits/233da3e5bc860337963b89124022afb256bddb72
 X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extend the Zabbix packages to include Zabbix 8.0, which has been released as stable on November 5th, 2026 <https://www.zabbix.com/rn/rn8.0.0>
-Since the `zabbix{60,70,74}.*` maintainers get reused for Zabbix 8.0, I want to ask those maintainers (specifically @bstanderline @mmahut @PsyanticY @aanderse (for the Zabbix server, proxy, agent, agent2, and web, including variants) and @gador (for `zabbix{60,70,74}.plugins.postgresql`) if they want to be associated with the Zabbix 8.0. If not, please send me a message through either Matrix (`@erents:dapperepoging.nl`), email (`thomas =dot= erents =at= gmail =dot= com`, with GPG keys available on keys.openpgp.org, keyserver.ubuntu.com and pgp.surf.nl), or as a response to this PR, and we will work something out.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583646
-base-commit: 6640e3630124f6cfa6b3b2475fa418ae39a62450
+ pkgs/servers/monitoring/zabbix/versions.nix   |  8 ++++++++
+ .../zabbix-agent2-plugins/ember-plus.nix      | 19 +++++++++++++++++++
+ .../zabbix-agent2-plugins/postgresql.nix      |  2 ++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 30 insertions(+)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index cfd82ba08b20..7af95911c887 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -1,4 +1,12 @@
+ generic: {
++  v80 = generic {
++    version = "8.0.0";
++    hash = "sha256-VUaaxZn9FEM3Ds9CiGVdTWIQmtOmhnEcTz4NQoM4ync=";
++    emberPlusHash = "sha256-1eR3o9VvHmfR3DdanGsj/17Bc1egR4nYD5+hPdHQUUo=";
++    mongodbHash = "sha256-k9UguQTqcLvRoyfsy/yq47KP2u/ZV9OJZB12Vk72CBk=";
++    mssqlHash = "sha256-/xMD3UmoVo9OqK1WsfgFMwT0u6jRPW0WrF1uOC7KdEs=";
++    postgresqlHash = "sha256-I0lXBMSZ2aiXnNwUquCI8EoYK10aEmcCUOT7CM/kBr4=";
++  };
+   v74 = generic {
+     version = "7.4.16";
+     hash = "sha256-Diw5HcGErM6ONCUOcyalHhnIvO4x5nuEl/VSYkfs0mE=";
+diff --git a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix
+index 9c312ba7e7b9..209deb66ab87 100644
+--- a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix
++++ b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix
+@@ -2,6 +2,9 @@
+   lib,
+   buildGoModule,
+   fetchurl,
++  gnumake,
++  bash,
++  cmake,
+ }:
+ 
+ import ../versions.nix (
+@@ -15,6 +18,22 @@ import ../versions.nix (
+       hash = emberPlusHash;
+     };
+ 
++    buildInputs = [
++      gnumake
++    ];
++
++    nativeBuildInputs = [
++      cmake
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      make SHELL=${lib.getExe bash}
++
++      runHook postBuild
++    '';
++
+     vendorHash = null;
+ 
+     meta = {
+diff --git a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/postgresql.nix b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/postgresql.nix
+index 54d7b9a54a2f..7a9dd7b35685 100644
+--- a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/postgresql.nix
++++ b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/postgresql.nix
+@@ -17,6 +17,8 @@ import ../versions.nix (
+ 
+     vendorHash = null;
+ 
++    checkFlags = "-skip=^Test_getParameters/(common_parameters|empty_additions_map|with_additional_parameter)$";
++
+     meta = {
+       description = "Required tool for Zabbix agent integrated PostgreSQL monitoring";
+       mainProgram = "postgresql";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6d75db5486c..f12f14276b5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7497,6 +7497,7 @@ with pkgs;
+     server = server-pgsql;
+   };
+ 
++  zabbix80 = recurseIntoAttrs (zabbixFor "v80");
+   zabbix74 = recurseIntoAttrs (zabbixFor "v74");
+   zabbix70 = recurseIntoAttrs (zabbixFor "v70");
+   zabbix60 = recurseIntoAttrs (zabbixFor "v60");
