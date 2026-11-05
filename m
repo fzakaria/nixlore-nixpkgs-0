@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "toXel" <toXel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.19.0 -> 0.19.1
+Subject: Re: [PATCH 0/1] davinci-resolve: 21.1.1 -> 21.1.2
 Date: Thu, 05 Nov 2026 21:28:39 +0000
-Message-ID: <583428.merged.1793914119@nixpkgs.nixlore.dev>
-In-Reply-To: <583428@nixpkgs.nixlore.dev>
-References: <583428@nixpkgs.nixlore.dev>
+Message-ID: <583438.c6670016546@nixpkgs.nixlore.dev>
+In-Reply-To: <583438@nixpkgs.nixlore.dev>
+References: <583438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583428
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583438#issuecomment-6670016546
+X-GitHub-Login: toXel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5d7eb29829f08b94ffff2ef6582bf516f8ab07d.
+LGTM. Tested on x86_64 with GNOME and Wayland.
+
+@NixOS/nixpkgs-merge-bot merge
