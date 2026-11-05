@@ -1,23 +1,17 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
-Date: Tue, 03 Nov 2026 17:03:17 +0000
-Message-ID: <560248.rc4457933070@nixpkgs.nixlore.dev>
-In-Reply-To: <560248.rc4457854192@nixpkgs.nixlore.dev>
-References: <560248@nixpkgs.nixlore.dev> <560248.rc4457854192@nixpkgs.nixlore.dev>
+Subject: Re: onnxruntime: Crashes on AMD due to OpenVINO
+Date: Thu, 05 Nov 2026 22:30:05 +0000
+Message-ID: <560185.c6671226093@nixpkgs.nixlore.dev>
+In-Reply-To: <560185@nixpkgs.nixlore.dev>
+References: <560185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248#discussion_r4457933070
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560185#issuecomment-6671226093
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5835,7 +5834,7 @@ with pkgs;
->      libprom
->      ;
->  
-> -  libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
-> +  libtorrent-rasterbar = libtorrent-rasterbar-2_1_x;
+note that the `ONEAPI_DEVICE_SELECTOR` fix doesn't work if used in a server environment where you have neither dGPU nor iGPU (at least in my case)
 
-If I cannot make it work with the latest `libtorrent-rasterbar` then I will check if it's an issue upstream create an issue accordingly. If it's simple enough, then I might patch it too.
+i had to recompile onnxruntime with `openvinoSupport = false` to make it work for immich. this might be because of LTO like in #573088, since the error occurs in `libopenvino_intel_cpu_plugin.so`
