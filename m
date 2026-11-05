@@ -1,37 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.alibabacloud-*: updates
+Subject: [PATCH 0/1] goreleaser: add updateScript
 Date: Thu, 05 Nov 2026 00:57:31 +0000
-Message-ID: <583401.c6646599011@nixpkgs.nixlore.dev>
-In-Reply-To: <583401@nixpkgs.nixlore.dev>
-References: <583401@nixpkgs.nixlore.dev>
+Message-ID: <583410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583401#issuecomment-6646599011
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583410
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Uses the nix-update-script for goreleaser so new packages get picked up. Tested with `nix run nixpkgs#nix-update -- goreleaser`
 
-Command: `nixpkgs-review pr 583401`
-Commit: `f099f3e4445263cea7a3eb1123f3a5c06eed8e6f`
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- python314Packages.alibabacloud-cs20151215
-- python314Packages.alibabacloud-ram20150501
-- python314Packages.alibabacloud-vpc20160428
-- python314Packages.alibabacloud-rds20140815
-- python314Packages.alibabacloud-ecs20140526
-- python313Packages.alibabacloud-rds20140815
-- python313Packages.alibabacloud-ecs20140526
-- python313Packages.alibabacloud-ram20150501
-- python313Packages.alibabacloud-vpc20160428
-- python313Packages.alibabacloud-cs20151215
-- prowler
+GitHub: https://github.com/NixOS/nixpkgs/pull/583410
+base-commit: 0b4e77fd4f67dab4c01da9635ca5fe4ce8425270
