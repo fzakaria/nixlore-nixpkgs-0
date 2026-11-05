@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatou: 0.24.0 -> 0.25.0
-Date: Thu, 05 Nov 2026 14:16:56 +0000
-Message-ID: <583613.c6660249496@nixpkgs.nixlore.dev>
-In-Reply-To: <583613@nixpkgs.nixlore.dev>
-References: <583613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxidezap: init at 0-unstable-2026-11-01
+Date: Thu, 05 Nov 2026 14:18:49 +0000
+Message-ID: <583588.c6660291614@nixpkgs.nixlore.dev>
+In-Reply-To: <583588@nixpkgs.nixlore.dev>
+References: <583588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583613#issuecomment-6660249496
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583588#issuecomment-6660291614
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 583588`
+Commit: [`58b064796bb5d511a944633d1f85d623fa26f13c`](https://github.com/NixOS/nixpkgs/commit/58b064796bb5d511a944633d1f85d623fa26f13c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58b064796bb5d511a944633d1f85d623fa26f13c..pull/583588/head))
+Merge: [`79fe823d41e2f67628045ad633b1a8a206061389`](https://github.com/NixOS/nixpkgs/commit/79fe823d41e2f67628045ad633b1a8a206061389)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/42036784745/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxidezap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxidezap
