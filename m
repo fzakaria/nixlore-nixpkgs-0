@@ -1,57 +1,77 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sngrep: 1.8.4 -> 1.9.0
-Date: Thu, 05 Nov 2026 18:55:10 +0000
-Message-ID: <583740.patch.98b086426f21@nixpkgs.nixlore.dev>
-In-Reply-To: <583740@nixpkgs.nixlore.dev>
-References: <583740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.97 -> 0.0.98
+Date: Thu, 05 Nov 2026 19:00:05 +0000
+Message-ID: <583704.c6666606960@nixpkgs.nixlore.dev>
+In-Reply-To: <583704@nixpkgs.nixlore.dev>
+References: <583704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583740/commits/98b086426f2188a88684deb61806f370b2b591cb
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583704#issuecomment-6666606960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/sngrep/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/sngrep/package.nix b/pkgs/by-name/sn/sngrep/package.nix
-index a047885fc73f..db161f3dec48 100644
---- a/pkgs/by-name/sn/sngrep/package.nix
-+++ b/pkgs/by-name/sn/sngrep/package.nix
-@@ -10,18 +10,17 @@
-   openssl,
-   pcre2,
-   pkg-config,
--  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sngrep";
--  version = "1.8.4";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "irontec";
-     repo = "sngrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tKIyU8W6Jvp0hoegCpOOIsJkMfEEtmfv9Se7VIQ7hVo=";
-+    hash = "sha256-g+YHa69CJNndWqmtLSH6K0U1QOG5AQLxDPoApZXfhKE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,13 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   patches = [
--    # TODO: Remove this patch when updating to version 1.8.5
--    (fetchpatch {
--      name = "CVE-2026-90558.patch";
--      url = "https://github.com/irontec/sngrep/commit/1ff74ee3ab5ff280e8ba976aa8c744dca57eb35b.patch";
--      hash = "sha256-QizEvKztbosj3GoRtG9yxeqTglyBNLuuOmPF92XU7BE=";
--    })
--
-     ./fix-sng_strncpy-declaration.patch
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583704`
+Commit: `4a51f235272bffe937e99a363fb9bf5036ef9e3f`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- nixosTests.simple-container
+
+  ✅ 1 test built:
+
+- nixosTests.simple-vm
+
+  ✅ 9 packages built:
+
+- python314Packages.ty
+- python313Packages.ty
+- ty
+- nixos-test-driver
+- vscode-extensions.astral-sh.ty
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- tests.testers.lycheeLinkCheck.network
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- nixosTests.simple-container
+
+  ✅ 1 test built:
+
+- nixosTests.simple-vm
+
+  ✅ 9 packages built:
+
+- python314Packages.ty
+- ty
+- python313Packages.ty
+- vscode-extensions.astral-sh.ty
+- nixos-test-driver
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.nixosTest-example
+- tests.trivial-builders.references
+- tests.testers.lycheeLinkCheck.network
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python313Packages.ty
+- ty
+- nixos-test-driver
+- python314Packages.ty
+- vscode-extensions.astral-sh.ty
