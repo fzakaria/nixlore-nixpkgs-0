@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] ocamlPackages.xenstore: 2.3.0 -> 2.4.1
-Date: Thu, 05 Nov 2026 08:13:08 +0000
-Message-ID: <583510.patch.f8c64f962842@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] immich: 3.3.5 -> 3.3.6
+Date: Thu, 05 Nov 2026 08:13:09 +0000
+Message-ID: <583510.patch.c5075aa5b6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/f8c64f9628427c36577730f139ac1520e91eb4a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/c5075aa5b6f6c5e02cf4ab76db542a0b65a39fb1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/immich-app/immich/compare/v3.3.5...v3.3.6
+
+Changelog: https://github.com/immich-app/immich/releases/tag/v3.3.6
 ---
- pkgs/development/ocaml-modules/xenstore/default.nix | 4 ++--
+ pkgs/by-name/im/immich/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-index 7f06255953f6..31e80be86782 100644
---- a/pkgs/development/ocaml-modules/xenstore/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 9e311cd6fa72..698f0dc28898 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -112,7 +112,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "3.3.5";
++  version = "3.3.6";
  
- buildDunePackage rec {
-   pname = "xenstore";
--  version = "2.3.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "mirage";
-     repo = "ocaml-xenstore";
-     tag = "v${version}";
--    hash = "sha256-LaynsbCE/+2QfbQCOLZi8nw1rqmZtgrwAov9cSxYZw8=";
-+    hash = "sha256-a90pCVpgW3xR1fXrXUaEMek4/0DBXq4ysmQKg3NxwE8=";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QIp6i+6Hz4ZfXkbdBzK63cNp2OkkOdeWDwkrSiVHUcc=";
++    hash = "sha256-SI2iucNKHU19db62KLYn8+JRf8DaqO7BDMapDv0cXwg=";
    };
  
-   propagatedBuildInputs = [ lwt ];
+   pnpmDeps = fetchPnpmDeps {
