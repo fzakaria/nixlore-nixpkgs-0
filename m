@@ -1,55 +1,97 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datadog-integrations-core: fix default integration metadata
-Date: Thu, 05 Nov 2026 16:09:16 +0000
-Message-ID: <583671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datadog-integrations-core: fix default integration metadata
+Date: Thu, 05 Nov 2026 16:09:17 +0000
+Message-ID: <583671.patch.7704c5a0f3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <583671@nixpkgs.nixlore.dev>
+References: <583671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583671/commits/7704c5a0f3ae8668b67e1c48fb59613ac327ab88
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix package metadata for checks-base and all six default integrations, and align MongoDB/PostgreSQL runtime dependencies with the pinned sources.
-
-ZHF: #584347
+Use canonical distribution names and component versions for the base and default integrations, and align MongoDB/PostgreSQL runtime dependencies with the pinned sources.
 
 Assisted-by: Pi (gpt-6.1-sol)
-
-## Things done
-
-Both agents freshly rebuilt on x86_64-linux; all seven integration metadata/import checks passed on Python 3.13/3.14. The shared version test was rerun with `--check`; full native `nixpkgs-review --tests` passed using these outputs. No ARM/Darwin or live-service validation.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583671
-base-commit: 06fc3193c8d00af875458e7fb1ba3f53d9dc37ab
+ .../networking/dd-agent/integrations-core.nix | 36 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
+index 5cd012ad4434..99c1cf0e1d15 100644
+--- a/pkgs/tools/networking/dd-agent/integrations-core.nix
++++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
+@@ -57,8 +57,9 @@ let
+     python3Packages.buildPythonPackage (
+       args
+       // {
+-        inherit src version;
+-        name = "datadog-integration-${pname}-${version}";
++        inherit src;
++        version = args.version or version;
++        name = "datadog-integration-${pname}-${args.version or version}";
+         pyproject = true;
+ 
+         sourceRoot = "${src.name}/${args.sourceRoot or pname}";
+@@ -72,7 +73,8 @@ let
+ 
+   # Base package depended on by all other integrations.
+   datadog_checks_base = buildIntegration {
+-    pname = "checks-base";
++    pname = "datadog-checks-base";
++    version = "37.18.1";
+     sourceRoot = "datadog_checks_base";
+ 
+     dependencies = with python3Packages; [
+@@ -105,25 +107,45 @@ let
+   # Default integrations that should be built:
+   defaultIntegrations = {
+     disk = (ps: [ ps.psutil ]);
+-    mongo = (ps: [ ps.pymongo ]);
++    mongo = (
++      ps: [
++        ps.mmh3
++        ps.packaging
++        ps.pymongo
++      ]
++    );
+     network = (ps: [ ps.psutil ]);
+     nginx = (ps: [ ]);
+     postgres = (
+       ps: with ps; [
+-        pg8000
+-        psycopg2
++        azure-identity
++        boto3
++        mmh3
++        psycopg
++        psycopg-pool
+         semver
+       ]
+     );
+     process = (ps: [ ps.psutil ]);
+   };
+ 
++  defaultIntegrationVersions = {
++    disk = "7.1.0";
++    mongo = "10.3.0";
++    network = "5.3.0";
++    nginx = "9.0.1";
++    postgres = "22.18.0";
++    process = "5.1.0";
++  };
++
+   # All integrations (default + extra):
+   integrations = defaultIntegrations // extraIntegrations;
+   builtIntegrations = mapAttrs (
+     pname: fdeps:
+     buildIntegration {
+-      inherit pname;
++      pname = "datadog-${pname}";
++      version = defaultIntegrationVersions.${pname} or version;
++      sourceRoot = pname;
+       propagatedBuildInputs = (fdeps python3Packages) ++ [ datadog_checks_base ];
+     }
+   ) integrations;
