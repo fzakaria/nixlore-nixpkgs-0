@@ -1,51 +1,45 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "Peter Bittner" <peter@painless.software>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recordly: build with default Node.js
-Date: Thu, 05 Nov 2026 10:47:13 +0000
-Message-ID: <583571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recordly: build with default Node.js
+Date: Thu, 05 Nov 2026 10:47:14 +0000
+Message-ID: <583571.patch.0d655aad0a62@nixpkgs.nixlore.dev>
+In-Reply-To: <583571@nixpkgs.nixlore.dev>
+References: <583571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583571/commits/0d655aad0a62a37f9123cc3dc31005a61098ddb5
 X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node.js 22 reaches its end of life in April 2027, while Nixpkgs 26.11 is still supported. Recordly only uses Node.js at build time (at runtime it runs on nixpkgs' Electron), and upstream declares no `engines` range; no dependency in the lockfile caps Node below 24. This drops the `nodejs_22` pin so the package builds with the default `nodejs` (currently 24.21.0).
+Node.js 22 reaches its end of life in April 2027, before the Nixpkgs
+26.11 release stops being supported. Recordly only needs Node.js to build
+the application, and it builds fine with the current default version, so
+the package no longer asks for the older one.
 
 Tracking: #581880
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583571
-base-commit: b76d35fb5fee0c7874805f28a2e27c898affe461
+ pkgs/by-name/re/recordly/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/recordly/package.nix b/pkgs/by-name/re/recordly/package.nix
+index 9d9e1c22b8d7..cc4a804a058b 100644
+--- a/pkgs/by-name/re/recordly/package.nix
++++ b/pkgs/by-name/re/recordly/package.nix
+@@ -13,7 +13,6 @@
+   makeDesktopItem,
+   makeWrapper,
+   nix-update-script,
+-  nodejs_22,
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "recordly";
+@@ -26,8 +25,6 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-2vyaSpyfjQA8p9sfw5Gksj5jDTGKWu31FDLiPW9F+ow=";
+   };
+ 
+-  nodejs = nodejs_22;
+-
+   __structuredAttrs = true;
+ 
+   npmDepsHash = "sha256-GvW+VOaRyWVd2MMu9VRVQIktswGgeFJFpQVM5U+2PCw=";
