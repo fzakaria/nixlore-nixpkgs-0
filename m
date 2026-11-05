@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-bsblan: 6.1.9 -> 6.2.1
-Date: Thu, 05 Nov 2026 20:06:37 +0000
-Message-ID: <583343.closed.1793909197@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 20:06:39 +0000
+Message-ID: <583343.reopened.1793909199@nixpkgs.nixlore.dev>
 In-Reply-To: <583343@nixpkgs.nixlore.dev>
 References: <583343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
