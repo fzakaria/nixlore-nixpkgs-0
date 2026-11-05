@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 14.16 -> 16.5
-Date: Thu, 05 Nov 2026 19:44:05 +0000
-Message-ID: <583528.c6667580299@nixpkgs.nixlore.dev>
-In-Reply-To: <583528@nixpkgs.nixlore.dev>
-References: <583528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biblesync: add mBornand as maintainer
+Date: Thu, 05 Nov 2026 19:51:37 +0000
+Message-ID: <583544.r5791130291@nixpkgs.nixlore.dev>
+In-Reply-To: <583544@nixpkgs.nixlore.dev>
+References: <583544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583528#issuecomment-6667580299
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583544#pullrequestreview-5791130291
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgREST is already at 16.4 on the `haskell-updates` branch (#521260), it's just that we haven't been able to merge the last iteration for months...
+Approved.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
