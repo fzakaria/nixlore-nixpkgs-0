@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 4.1.25 -> 4.1.26
-Date: Thu, 05 Nov 2026 21:57:37 +0000
-Message-ID: <583697.merged.1793915857@nixpkgs.nixlore.dev>
-In-Reply-To: <583697@nixpkgs.nixlore.dev>
-References: <583697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slacky: 1.0.0 -> 1.2.0
+Date: Thu, 05 Nov 2026 21:58:42 +0000
+Message-ID: <583707.merged.1793915922@nixpkgs.nixlore.dev>
+In-Reply-To: <583707@nixpkgs.nixlore.dev>
+References: <583707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583707
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99a6ae88c21af8dc78d9b463ab36ba2de38195c6.
+Merged into master as f39bbe9d07b83d2fb1f88e96693b49a93b4b39a9.
