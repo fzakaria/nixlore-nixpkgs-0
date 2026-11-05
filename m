@@ -1,127 +1,275 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] galene-stt: init at 0.4
-Date: Thu, 05 Nov 2026 12:05:39 +0000
-Message-ID: <583596.patch.b22b9de32691@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/galene-stt: init module
+Date: Thu, 05 Nov 2026 12:05:40 +0000
+Message-ID: <583596.patch.f34028df4b30@nixpkgs.nixlore.dev>
 In-Reply-To: <583596@nixpkgs.nixlore.dev>
 References: <583596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596/commits/b22b9de32691f600107d3b1f1eed00a0407da27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596/commits/f34028df4b301bc6eac67c37ad8678c4e9e307c4
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/galene-stt/package.nix | 56 ++++++++++++++++++++++++++
- pkgs/by-name/ga/galene-stt/update.sh   | 25 ++++++++++++
- pkgs/top-level/aliases.nix             |  1 -
- 3 files changed, 81 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ga/galene-stt/package.nix
- create mode 100755 pkgs/by-name/ga/galene-stt/update.sh
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/galene-stt.nix  | 223 ++++++++++++++++++
+ 3 files changed, 226 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/galene-stt.nix
 
-diff --git a/pkgs/by-name/ga/galene-stt/package.nix b/pkgs/by-name/ga/galene-stt/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index d7c53bbdd4f9..19d5652ce3a9 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -177,6 +177,8 @@
+ 
+ - [gophernicus](https://github.com/gophernicus/gophernicus), a modern gopher daemon. Available at [services.gophernicus](#opt-services.gophernicus.enable).
+ 
++- [Galene STT](https://github.com/jech/galene-stt), a real-time speech-to-text (subtitling) bot for the Galene videoconferencing server powered by whisper.cpp. Available as [services.galene-stt](#opt-services.galene-stt.enable).
++
+ - [GARM](https://github.com/cloudbase/garm), a self-hosted, multi-provider runner manager for GitHub Actions and Gitea Actions. Available as [services.garm](#opt-services.garm.enable).
+ 
+ - [Loops](https://joinloops.org), web application for federated short video sharing. Available at [services.loops-server](#opt-services.loops-server.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bfdd876c5c07..a0ebbeb5707c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1742,6 +1742,7 @@
+   ./services/web-apps/freescout.nix
+   ./services/web-apps/freshrss.nix
+   ./services/web-apps/froide-govplan.nix
++  ./services/web-apps/galene-stt.nix
+   ./services/web-apps/galene.nix
+   ./services/web-apps/gancio.nix
+   ./services/web-apps/geoserver.nix
+diff --git a/nixos/modules/services/web-apps/galene-stt.nix b/nixos/modules/services/web-apps/galene-stt.nix
 new file mode 100644
-index 000000000000..8d351ebf4110
+index 000000000000..608f59ae9634
 --- /dev/null
-+++ b/pkgs/by-name/ga/galene-stt/package.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/services/web-apps/galene-stt.nix
+@@ -0,0 +1,223 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  fetchurl,
-+
-+  pkg-config,
-+  libopus,
-+  whisper-cpp,
-+
-+  nixosTests,
-+  galene,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "galene-stt";
-+  version = "0.4";
-+  strictDeps = true;
-+  __structuredAttrs = true;
++let
++  cfg = config.services.galene-stt;
++in
++{
++  options = {
++    services.galene-stt = {
++      enable = lib.mkEnableOption "Galene Speech-to-Text bot";
 +
-+  src = fetchFromGitHub {
-+    owner = "jech";
-+    repo = "galene-stt";
-+    tag = "galene-stt-${finalAttrs.version}";
-+    hash = "sha256-JJp29QW3Tb6/sZRSFjXcCaQ0MbPhjGUjuYg0+qK/YKo=";
-+  };
++      package = lib.mkPackageOption pkgs "galene-stt" { };
 +
-+  vendorHash = "sha256-AY1nAN1bxk+sjub/NOjpARmR95jq1AvRPIsmm+vJlhI=";
++      groupUrl = lib.mkOption {
++        type = lib.types.str;
++        example = "https://galene.example.org:8443/group/public/";
++        description = "URL of the Galene group to connect to.";
++      };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    libopus
-+    whisper-cpp
-+  ];
++      model = lib.mkOption {
++        type = lib.types.path;
++        example = "/var/lib/whisper/ggml-medium.bin";
++        description = ''
++          Path to the whisper.cpp model file (GGML format). Upstream recommends at least
++          the 'medium' model for useful real-time transcription.
++        '';
++      };
 +
-+  ldflags = [ "-s" ];
++      username = lib.mkOption {
++        type = lib.types.str;
++        default = "speech-to-text";
++        description = ''
++          Username to use for login. The user must exist in the Galene group with
++          the 'caption' permission (or 'message' permission if `chat` is enabled).
++        '';
++      };
 +
-+  passthru = {
-+    # This model is licensed mit: https://github.com/openai/whisper#license
-+    testModel = fetchurl {
-+      url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin";
-+      hash = "sha256-kh5M+Ghv3Zk9zQgaXaW2w2W/3hFi5ysI11rHUomSCx8=";
++      passwordFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.externalPath;
++        default = null;
++        example = "/run/keys/stt-password";
++        description = "File containing the password for login.";
++      };
++
++      caption = lib.mkOption {
++        type = lib.types.bool;
++        default = !cfg.chat;
++        defaultText = lib.literalExpression "!config.services.galene-stt.chat";
++        description = ''
++          Whether to display inferred text as captions in the Galene room.
++          Requires the user in Galene to have the 'caption' permission.
++          Note that if both `caption` and `chat` are true, `caption` takes precedence upstream.
++        '';
++      };
++
++      chat = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to display inferred text as chat messages in the Galene room.
++          Requires the user in Galene to have the 'message' permission.
++        '';
++      };
++
++      language = lib.mkOption {
++        type = lib.types.str;
++        default = "en";
++        description = "Language of input, or 'auto' for autodetection.";
++      };
++
++      translate = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to translate foreign languages into English.";
++      };
++
++      gpu = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to run inference on GPU if possible.";
++      };
++
++      insecure = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to skip server certificate verification.";
++      };
++
++      silence = lib.mkOption {
++        type = lib.types.nullOr lib.types.float;
++        default = null;
++        example = 0.07;
++        description = "Maximum volume required to start a new phrase (default: 0.07).";
++      };
++
++      silenceTime = lib.mkOption {
++        type = lib.types.nullOr lib.types.float;
++        default = null;
++        example = 0.3;
++        description = "Seconds of silence required to start a new phrase (default: 0.3).";
++      };
++
++      keepSilence = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to pass silence segments to the engine instead of discarding them.";
++      };
++
++      debug = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to enable protocol debug logging.";
++      };
++
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "Extra command-line arguments passed to galene-stt.";
++      };
 +    };
-+    tests = nixosTests.galene;
-+    updateScript = ./update.sh;
 +  };
 +
-+  meta = {
-+    description = "Speech-to-text support for Galene";
-+    homepage = "https://github.com/jech/galene-stt";
-+    changelog = "https://github.com/jech/galene-stt/blob/${finalAttrs.src.rev}/CHANGES";
-+    license = lib.licenses.mit;
-+    inherit (galene.meta) maintainers teams;
-+    mainProgram = "galene-stt";
++  config = lib.mkIf cfg.enable {
++    systemd.services.galene-stt = {
++      description = "Galene Speech-to-Text bot";
++      after = [
++        "network-online.target"
++      ]
++      ++ lib.optional (config.services.galene.enable or false) "galene.service";
++      wants = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        ExecStart =
++          let
++            startScript = pkgs.writeShellScript "galene-stt-start" ''
++              ARGS=(
++                ${lib.optionalString cfg.caption "-caption"}
++                ${lib.optionalString cfg.chat "-chat"}
++                ${lib.optionalString cfg.debug "-debug"}
++                ${lib.optionalString cfg.insecure "-insecure"}
++                ${lib.optionalString (!cfg.gpu) "-gpu=false"}
++                ${lib.optionalString cfg.translate "-translate"}
++                ${lib.optionalString cfg.keepSilence "-keep-silence"}
++                ${lib.optionalString (cfg.silence != null) "-silence ${toString cfg.silence}"}
++                ${lib.optionalString (cfg.silenceTime != null) "-silence-time ${toString cfg.silenceTime}"}
++                -lang ${lib.escapeShellArg cfg.language}
++                -model ${lib.escapeShellArg (toString cfg.model)}
++                -username ${lib.escapeShellArg cfg.username}
++              )
++
++              if [ -n "''${CREDENTIALS_DIRECTORY:-}" ] && [ -f "''${CREDENTIALS_DIRECTORY}/password" ]; then
++                ARGS+=(-password "$(< "''${CREDENTIALS_DIRECTORY}/password")")
++              fi
++
++              exec ${lib.getExe cfg.package} "''${ARGS[@]}" ${lib.escapeShellArgs cfg.extraArgs} ${lib.escapeShellArg cfg.groupUrl}
++            '';
++          in
++          "${startScript}";
++
++        LoadCredential = lib.optional (cfg.passwordFile != null) "password:${cfg.passwordFile}";
++
++        Restart = "always";
++        RestartSec = "5s";
++
++        # Hardening
++        DynamicUser = true;
++        SupplementaryGroups = [
++          "render"
++          "video"
++        ];
++
++        CapabilityBoundingSet = [ "" ];
++        DevicePolicy = "closed";
++        DeviceAllow = [
++          "/dev/dri"
++          "char-drm"
++          "char-kfd"
++          "char-nvidiactl"
++          "char-nvidia-caps"
++          "char-nvidia-frontend"
++          "char-nvidia-uvm"
++        ];
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = false; # Required for GPU acceleration
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_NETLINK"
++          "AF_UNIX"
++        ];
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++        ];
++      };
++    };
 +  };
-+})
-diff --git a/pkgs/by-name/ga/galene-stt/update.sh b/pkgs/by-name/ga/galene-stt/update.sh
-new file mode 100755
-index 000000000000..149ef4d9f756
---- /dev/null
-+++ b/pkgs/by-name/ga/galene-stt/update.sh
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p common-updater-scripts curl jq nix nix-update
 +
-+set -euo pipefail
-+
-+attr="${UPDATE_NIX_ATTR_PATH:-galene-stt}"
-+
-+nix-update "$attr" "$@"
-+
-+old_url="$(nix eval --raw -f . "$attr.passthru.testModel.url")"
-+new_rev="$(curl -sSf https://huggingface.co/api/models/ggerganov/whisper.cpp | jq -r .sha)"
-+new_url="https://huggingface.co/ggerganov/whisper.cpp/resolve/$new_rev/ggml-tiny.en.bin"
-+
-+if [[ "$old_url" == "$new_url" ]]; then
-+    echo "$attr: test model is already up to date ($new_rev)."
-+    exit 0
-+fi
-+
-+echo "$attr: updating test model to $new_rev..."
-+version="$(nix eval --raw -f . "$attr.version")"
-+new_hash="$(nix store prefetch-file --json "$new_url" | jq -r .hash)"
-+
-+update-source-version "$attr" "$version" "$new_hash" "$new_url" \
-+    --source-key=passthru.testModel \
-+    --ignore-same-version
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 626440a38a7e..caa5d8f08f8c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1011,7 +1011,6 @@ mapAliases {
-   fx_cast_bridge = throw "'fx_cast_bridge' has been renamed to/replaced by 'fx-cast-bridge'"; # Converted to throw 2025-10-27
-   fzf-zsh = throw "'fzf-zsh' has been removed because it was superseded by its builtin equivalent and archived upstream."; # Added 2026-01-17
-   g4music = throw "'g4music' has been renamed to/replaced by 'gapless'"; # Converted to throw 2025-10-27
--  galene-stt = throw "'galene-stt' has been removed as it is unmaintained and broken"; # Added 2026-01-27
-   gamecube-tools = throw "gamecube-tools was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
-   gamehub = throw "'gamehub' has been removed as it was archived upstream and depended on webkitgtk 4.0"; # Added 2026-06-07
-   gandi-cli = throw "'gandi-cli' has been removed as it is unmaintained upstream"; # Added 2026-01-11
++  meta = { inherit (pkgs.galene-stt.meta) teams maintainers; };
++}
