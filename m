@@ -1,89 +1,51 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rea: init at 6.8.0
-Date: Thu, 05 Nov 2026 18:20:51 +0000
-Message-ID: <583714.patch.e587a5b100f9@nixpkgs.nixlore.dev>
-In-Reply-To: <583714@nixpkgs.nixlore.dev>
-References: <583714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] patdiff: remove unused ocaml_pcre dependency
+Date: Thu, 05 Nov 2026 18:21:34 +0000
+Message-ID: <583715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583714/commits/e587a5b100f973a109210fb7cfebd3f6055fd8f0
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583715
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-REA: Reverse Engineer Anything: https://github.com/morluto/rea
-One MCP for reverse engineering across binaries, applications, and runtime behavior.
+patdiff 0.17 no longer depends on the ocaml_pcre library
 
-Assisted-by: Antigravity (Gemini 3.8 Flash)
+https://github.com/janestreet/patdiff/blob/e6bd57dc57726de1d932b96736bd57101f956821/CHANGES.md?plain=1#L27
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/rea/package.nix | 60 +++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/re/rea/package.nix
-
-diff --git a/pkgs/by-name/re/rea/package.nix b/pkgs/by-name/re/rea/package.nix
-new file mode 100644
-index 000000000000..f67f251a195a
---- /dev/null
-+++ b/pkgs/by-name/re/rea/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs,
-+  versionCheckHook,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "rea";
-+  version = "6.8.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "morluto";
-+    repo = "rea";
-+    tag = "rea-agents-${finalAttrs.version}";
-+    hash = "sha256-2ADn3U3lvUoB4tCEpzO0rMfYE4sis+5uBiEazcp0gpI=";
-+  };
-+
-+  npmDepsHash = "sha256-3WPXD+qm5WVfrTEvepKwX5RZBfbLBcPB0uDmKIx4MR8=";
-+
-+  npmFlags = [ "--ignore-scripts" ];
-+
-+  postPatch = ''
-+    substituteInPlace package.json \
-+      --replace-fail '"node": "^22.23.4 || ^24.22.1 || >=26.12.1"' '"node": "^22.23.4 || ^24.21.0 || >=26.12.1"' \
-+      --replace-fail '"prepack": "node scripts/prepack.mjs"' '"prepack": "true"' \
-+      --replace-fail '"prepare": "node scripts/prepare.mjs"' '"prepare": "true"'
-+
-+    substituteInPlace src/domain/runtimeVersion.ts \
-+      --replace-fail '"^22.23.4 || ^24.22.1 || >=26.12.1"' '"^22.23.4 || ^24.21.0 || >=26.12.1"'
-+
-+    substituteInPlace scripts/run-typescript.mjs \
-+      --replace-fail '? "tsrs"' '? "typescript"'
-+  '';
-+
-+  npmBuildScript = "compile";
-+
-+  postBuild = ''
-+    npm run artifacts:skills
-+  '';
-+
-+  npmPackFlags = [ "--ignore-scripts" ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Reverse engineer anything from the terminal or agent with one CLI and MCP server";
-+    homepage = "https://github.com/morluto/rea";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ johnrtitor ];
-+    mainProgram = "rea";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/583715
+base-commit: 8157d561f93069371995c1982c5aba9c0f64cc81
