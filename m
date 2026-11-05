@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.segyio: 1.9.14 -> 1.9.15
-Date: Thu, 05 Nov 2026 22:18:56 +0000
-Message-ID: <583713.merged.1793917136@nixpkgs.nixlore.dev>
-In-Reply-To: <583713@nixpkgs.nixlore.dev>
-References: <583713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: remove GO_EXTLINK_ENABLED
+Date: Thu, 05 Nov 2026 23:09:12 +0000
+Message-ID: <583737.c6671916441@nixpkgs.nixlore.dev>
+In-Reply-To: <583737@nixpkgs.nixlore.dev>
+References: <583737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583713
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583737#issuecomment-6671916441
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b977d778a49a019d99b46b2a2c12a3fd725e2757.
+Depending on what upstream says in https://github.com/golang/go/issues/82887, I may end up dropping this environment variable instead and just fix the static case via separate flags.
