@@ -1,47 +1,35 @@
-From: "DeltaCalcium" <DeltaCalcium@users.noreply.github.com>
+From: "DeltaCalcium" <git@deltacalcium.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ghostfolio: init
-Date: Thu, 05 Nov 2026 03:19:55 +0000
-Message-ID: <583440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add DeltaCalcium
+Date: Thu, 05 Nov 2026 03:19:56 +0000
+Message-ID: <583440.patch.b5cb5481beab@nixpkgs.nixlore.dev>
+In-Reply-To: <583440@nixpkgs.nixlore.dev>
+References: <583440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583440/commits/b5cb5481beab2c9e2ff2ca9b9f34bc715fc3400f
 X-GitHub-Login: DeltaCalcium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [X] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583440
-base-commit: 1a3885c8fe2bec933e54f64d017eb440fcc99cd8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 39872f0548fe..2c0184aaca2c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7036,6 +7036,12 @@
+     githubId = 28479139;
+     name = "Swastik Baranwal";
+   };
++  DeltaCalcium = {
++    name = "DeltaCalcium";
++    email = "git@deltacalcium.dev";
++    github = "DeltaCalcium";
++    githubId = 47009341;
++  };
+   deltadelta = {
+     email = "contact@libellules.eu";
+     name = "Dara Ly";
