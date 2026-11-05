@@ -1,25 +1,53 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero: use node 24
-Date: Thu, 05 Nov 2026 00:33:51 +0000
-Message-ID: <582165.rc4475137205@nixpkgs.nixlore.dev>
-In-Reply-To: <582165.patch.63b3f664cfd6@nixpkgs.nixlore.dev>
-References: <582165@nixpkgs.nixlore.dev> <582165.patch.63b3f664cfd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subfont: 7.2.3 -> 7.3.0
+Date: Thu, 05 Nov 2026 00:40:36 +0000
+Message-ID: <582152.c6646324043@nixpkgs.nixlore.dev>
+In-Reply-To: <582152@nixpkgs.nixlore.dev>
+References: <582152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582165#discussion_r4475137205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582152#issuecomment-6646324043
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-> @@ -237,6 +259,10 @@ buildNpmPackage (finalAttrs: {
->      ; do
->        sed -i -E "s|it(\([\"']$test.*[\"'])|it.skip\1|" test/tests/*.js
->      done
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace app/build.sh \
-> +      --replace-fail 'xargs -0 /usr/bin/codesign --force --sign -' 'xargs -0 -I {} true'
+## `nixpkgs-review` result
 
-Is there a reason replacing this with `darwin.sigtool` (instead of `true`) doesn't work?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582152 --tests`
+Commit: `10f0caa74f6d27977635575b5e0a4dca74c62589`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- subfont.tests.version
+
+  ✅ 1 package built:
+
+- subfont
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- subfont.tests.version
+
+  ✅ 1 package built:
+
+- subfont
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 test built:
+
+- subfont.tests.version
+
+  ✅ 1 package built:
+
+- subfont
