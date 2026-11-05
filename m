@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python3Packages.mypy-boto3-elasticbeanstalk: 1.43.96 -> 1.43.124
-Date: Thu, 05 Nov 2026 00:42:13 +0000
-Message-ID: <583400.patch.9b46ac40c2b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python3Packages.mypy-boto3-emr: 1.43.50 -> 1.43.124
+Date: Thu, 05 Nov 2026 00:42:14 +0000
+Message-ID: <583400.patch.382146a32c11@nixpkgs.nixlore.dev>
 In-Reply-To: <583400@nixpkgs.nixlore.dev>
 References: <583400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583400/commits/9b46ac40c2b3de08938599daec75af64d0cfe685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583400/commits/382146a32c11401b5057ac162b1daa29f7fd90e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 1959a30ea81b..b7a32e141fc5 100644
+index b7a32e141fc5..1297e449efa8 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -479,8 +479,8 @@ in
-       "sha256-EDUVLASVPlBJAAvEyw3OAMXfQB421ScG5tSpEC0b3bQ=";
+@@ -495,8 +495,8 @@ in
+       "sha256-gwGI01weMHiIFmvWL7AM4Dva6Qu2k0o1jADy71MvKcQ=";
  
-   mypy-boto3-elasticbeanstalk =
--    buildMypyBoto3Package "elasticbeanstalk" "1.43.96"
--      "sha256-6h02RqoblvGg7wPqSFGYLwhTiA1ZdsRDltuygcbpHKo=";
-+    buildMypyBoto3Package "elasticbeanstalk" "1.43.124"
-+      "sha256-0uuEqTipoV4m8OsGLREenXnVuzYtAXXjHa0yIsyPN1s=";
+   mypy-boto3-emr =
+-    buildMypyBoto3Package "emr" "1.43.50"
+-      "sha256-D66oOKwsYwhgg9w7o4i9H1SIodq10uf+qif9kjKBfi8=";
++    buildMypyBoto3Package "emr" "1.43.124"
++      "sha256-/BHtLG4b1uLSuQkbJleHFof7/nkxvMqgdoR43CT+V8E=";
  
-   mypy-boto3-elastictranscoder =
-     buildMypyBoto3Package "elastictranscoder" "1.42.3"
+   mypy-boto3-emr-containers =
+     buildMypyBoto3Package "emr-containers" "1.43.115"
