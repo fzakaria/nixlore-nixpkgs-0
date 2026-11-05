@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-openapi: 0.9.0 -> 0.10.0
-Date: Thu, 05 Nov 2026 04:44:43 +0000
-Message-ID: <576165.merged.1793853883@nixpkgs.nixlore.dev>
-In-Reply-To: <576165@nixpkgs.nixlore.dev>
-References: <576165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshadinglanguage: 1.15.6.0 -> 1.15.8.0, fix LLVM 23 compatibility
+Date: Thu, 05 Nov 2026 04:54:41 +0000
+Message-ID: <576221.r5780039023@nixpkgs.nixlore.dev>
+In-Reply-To: <576221@nixpkgs.nixlore.dev>
+References: <576221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576165
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576221#pullrequestreview-5780039023
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0600874e4ad3ada61aad5fc1cb17ae712a9c06d8.
+Approved.
+
+Blender build and OSL render re-tested okay
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
