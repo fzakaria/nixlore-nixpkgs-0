@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 26.06.9 -> 26.06.10
-Date: Thu, 05 Nov 2026 00:25:36 +0000
-Message-ID: <583251.c6646079695@nixpkgs.nixlore.dev>
-In-Reply-To: <583251@nixpkgs.nixlore.dev>
-References: <583251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.1.6 -> 0.1.7
+Date: Thu, 05 Nov 2026 00:28:41 +0000
+Message-ID: <583211.r5778002635@nixpkgs.nixlore.dev>
+In-Reply-To: <583211@nixpkgs.nixlore.dev>
+References: <583211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583251#issuecomment-6646079695
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583211#pullrequestreview-5778002635
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @prusnak I attempted to rebuild, test, and approve the PR, but came across the following:
+Approved.
 
-can you please retest (without the postUnpack)? the CI is green now
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
