@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.74.1712 -> 2.74.1719
-Date: Thu, 05 Nov 2026 17:23:43 +0000
-Message-ID: <583665.merged.1793899423@nixpkgs.nixlore.dev>
-In-Reply-To: <583665@nixpkgs.nixlore.dev>
-References: <583665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{unsloth,unsloth-zoo}: 2026.8.* -> 2026.11.2
+Date: Thu, 05 Nov 2026 17:24:08 +0000
+Message-ID: <583639.c6664580672@nixpkgs.nixlore.dev>
+In-Reply-To: <583639@nixpkgs.nixlore.dev>
+References: <583639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583639#issuecomment-6664580672
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59c38df7efb20c84d547d8b65ea2e00e6af035ce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583639`
+Commit: `483b26f458b1e975e15859d59aaaadfd905b89c5`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.unsloth-zoo
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth
+- python314Packages.unsloth
