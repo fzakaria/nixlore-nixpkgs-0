@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-sync-daemon: 6.50 -> 7.04
-Date: Wed, 04 Nov 2026 13:18:28 +0000
-Message-ID: <571950.merged.1793798308@nixpkgs.nixlore.dev>
-In-Reply-To: <571950@nixpkgs.nixlore.dev>
-References: <571950@nixpkgs.nixlore.dev>
+Subject: Re: Issues with wrapped bundle executables in general on macOS 27 Golden Gate
+Date: Thu, 05 Nov 2026 01:46:16 +0000
+Message-ID: <571894.c6647347595@nixpkgs.nixlore.dev>
+In-Reply-To: <571894@nixpkgs.nixlore.dev>
+References: <571894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571950
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571894#issuecomment-6647347595
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3eeecf2e2673fd5c39c98182997a12b16e23ea3.
+I can't reproduce it on 27.2 (I tried with Emacs from the exact hash). Maybe worth trying to upgrade and see if it fixed.
