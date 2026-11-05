@@ -1,47 +1,43 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] framework-tool: add missing system libs
-Date: Thu, 05 Nov 2026 22:45:47 +0000
-Message-ID: <583808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] framework-tool: add missing system libs
+Date: Thu, 05 Nov 2026 22:45:48 +0000
+Message-ID: <583808.patch.d59e71131c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <583808@nixpkgs.nixlore.dev>
+References: <583808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583808/commits/d59e71131c8ecbe58ada514720ebcda30a1b1068
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583808
-base-commit: 1d2dfa19c61041efc6cb3a304fe64b4bed2d09cb
+ pkgs/by-name/fr/framework-tool/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fr/framework-tool/package.nix b/pkgs/by-name/fr/framework-tool/package.nix
+index edd5dc9be5dd..3137fb9d1e2c 100644
+--- a/pkgs/by-name/fr/framework-tool/package.nix
++++ b/pkgs/by-name/fr/framework-tool/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  libgit2,
+   udev,
+ }:
+ 
+@@ -20,7 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-gc/diU6reAaFnar1HZ4tMzYsGo8k3LH35g9Er5T8xas=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ udev ];
++
++  buildInputs = [
++    libgit2
++    udev
++  ];
+ 
+   meta = {
+     description = "Swiss army knife for Framework laptops";
