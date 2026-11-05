@@ -1,48 +1,51 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] lumen: fix build by adding system libs
-Date: Thu, 05 Nov 2026 14:48:02 +0000
-Message-ID: <583644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lumen: fix build by adding system libs
+Date: Thu, 05 Nov 2026 14:48:03 +0000
+Message-ID: <583644.patch.e7e407330158@nixpkgs.nixlore.dev>
+In-Reply-To: <583644@nixpkgs.nixlore.dev>
+References: <583644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583644/commits/e7e40733015806346de6cd8d8567d0718a9a18f1
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583644
-base-commit: b57dca01dbbe0de7b86f0b3d4c4f8dd24ef4c63f
+ pkgs/by-name/lu/lumen/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lumen/package.nix b/pkgs/by-name/lu/lumen/package.nix
+index 331ab3633049..c437cf7ec357 100644
+--- a/pkgs/by-name/lu/lumen/package.nix
++++ b/pkgs/by-name/lu/lumen/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   makeWrapper,
+   pkg-config,
++  libgit2,
+   openssl,
+   fzf,
+   mdcat,
+@@ -25,15 +26,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-ZXw7KEvf1sUHWIM5R4Th2SmekTX6rGXznAq3mtcf3Zo=";
+ 
+-  # use the non-vendored openssl
+-  env.OPENSSL_NO_VENDOR = 1;
+-
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+   ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    libgit2
++    openssl
++  ];
+ 
+   postFixup = ''
+     wrapProgram $out/bin/lumen --prefix PATH : ${
