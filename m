@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sofar-modbus: 0.18.0 -> 0.25.3
-Date: Thu, 05 Nov 2026 19:46:06 +0000
-Message-ID: <575550.closed.1793907966@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 19:46:08 +0000
+Message-ID: <575550.reopened.1793907968@nixpkgs.nixlore.dev>
 In-Reply-To: <575550@nixpkgs.nixlore.dev>
 References: <575550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
