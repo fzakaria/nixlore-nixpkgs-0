@@ -1,12 +1,12 @@
 From: "brudel" <brudel13742@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] obliteratus: fix mcp compatibility
-Date: Thu, 05 Nov 2026 03:09:42 +0000
-Message-ID: <583437.patch.0299e3458ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] pdf-mcp: fix mcp compatibility
+Date: Thu, 05 Nov 2026 03:09:43 +0000
+Message-ID: <583437.patch.1a7731090f51@nixpkgs.nixlore.dev>
 In-Reply-To: <583437@nixpkgs.nixlore.dev>
 References: <583437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437/commits/0299e3458ca4448773e94ae1a53666ed7b4374e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437/commits/1a7731090f510d7eaad37a3c013c136addfb67e2
 X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode, claude-opus-5-5
 ---
- pkgs/by-name/ob/obliteratus/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/by-name/pd/pdf-mcp/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ob/obliteratus/package.nix b/pkgs/by-name/ob/obliteratus/package.nix
-index d3417b2f7446..6fd5b4520100 100644
---- a/pkgs/by-name/ob/obliteratus/package.nix
-+++ b/pkgs/by-name/ob/obliteratus/package.nix
+diff --git a/pkgs/by-name/pd/pdf-mcp/package.nix b/pkgs/by-name/pd/pdf-mcp/package.nix
+index 7c65c6f2044c..b2ddcbc8b1e2 100644
+--- a/pkgs/by-name/pd/pdf-mcp/package.nix
++++ b/pkgs/by-name/pd/pdf-mcp/package.nix
 @@ -6,7 +6,15 @@
-   python3Packages,
+   writableTmpDirAsHomeHook,
  }:
  
--python3Packages.buildPythonApplication (finalAttrs: {
+-python3Packages.buildPythonApplication rec {
 +let
 +  pythonPackages = python3Packages.overrideScope (
 +    final: prev: {
-+      # Necessary until gradio works with mcp 2.x
++      # Necessary until fastmcp works with mcp 2.x
 +      mcp = final.mcp_1;
 +    }
 +  );
 +in
-+pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "obliteratus";
-   version = "0.1.3";
++pythonPackages.buildPythonApplication rec {
+   pname = "pdf-mcp";
+   version = "1.21.0";
    pyproject = true;
-@@ -26,9 +34,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       --replace-fail "wheel==0.45.1" "wheel"
-   '';
+@@ -19,7 +27,7 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-/CuVdfkJkc95JkZZZMA5euvdysdPObRcww+zImhCY5M=";
+   };
  
--  build-system = with python3Packages; [ setuptools ];
-+  build-system = with pythonPackages; [ setuptools ];
+-  build-system = [ python3Packages.hatchling ];
++  build-system = [ pythonPackages.hatchling ];
+ 
+   pythonRelaxDeps = [
+     "click"
+@@ -28,7 +36,7 @@ python3Packages.buildPythonApplication rec {
+     "pydantic-settings"
+   ];
  
 -  dependencies = with python3Packages; [
 +  dependencies = with pythonPackages; [
-     accelerate
-     bitsandbytes
-     datasets
-@@ -45,13 +53,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     transformers
-   ];
- 
--  optional-dependencies = with python3Packages; {
-+  optional-dependencies = with pythonPackages; {
-     spaces = [ gradio ];
-   };
- 
-   pythonImportsCheck = [ "obliteratus" ];
- 
--  nativeCheckInputs = with python3Packages; [
-+  nativeCheckInputs = with pythonPackages; [
-     gradio
-     hypothesis
-     pytest-cov-stub
+     click
+     fastmcp
+     httpx
+@@ -55,7 +63,7 @@ python3Packages.buildPythonApplication rec {
+     tesseract
+     writableTmpDirAsHomeHook
+   ]
+-  ++ (with python3Packages; [
++  ++ (with pythonPackages; [
+     pytestCheckHook
+     pytest-asyncio
+     pillow
