@@ -1,73 +1,87 @@
-From: "Mix" <32300164+mnixry@users.noreply.github.com>
+From: "kylemanna" <kylemanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xcp: fix darwin tests
-Date: Thu, 05 Nov 2026 08:39:40 +0000
-Message-ID: <583515.patch.8d77210d03d8@nixpkgs.nixlore.dev>
-In-Reply-To: <583515@nixpkgs.nixlore.dev>
-References: <583515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ouster-sdk: Init at 1.0.1
+Date: Thu, 05 Nov 2026 08:40:12 +0000
+Message-ID: <583516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583515/commits/8d77210d03d83398225938985b3a1e85f5d5b4d9
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583516
+X-GitHub-Login: kylemanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xcp 0.24.9 bumped test-case from 3.3.1 to 3.4.0, which prefixes the
-generated test names with the case number, e.g.
-`test_socket_file::test_case_1_test_with_parallel_file_driver`.
-The existing `--skip` filters no longer matched, so the socket tests
-failed again on darwin.
+Adds [Ouster SDK 1.0.1](https://github.com/ouster-lidar/ouster-sdk/releases/tag/v1.0.1), libraries and tools for configuring Ouster lidar sensors and reading, processing, and visualizing their data.
 
-Use upstream's `test_no_sockets` feature on darwin instead, as their
-macOS CI does, and match the remaining skip on the test function only.
+- `ouster-sdk`: C++ libraries and headers, including PCAP/OSF, mapping, and visualization support.
+- `python3Packages.ouster-sdk`: Python bindings.
+- `ouster-cli`: command-line tools exposed through `toPythonApplication`.
 
-Resolves #583491
+Builds the [public BSD-3-Clause source](https://github.com/ouster-lidar/ouster-sdk/blob/v1.0.1/LICENSE).
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Packaging adjustments:
+
+- Build the SDK and Python bindings together on every platform with declared Nix dependencies; install the standalone C++ libraries and headers in one output.
+- Apply the C++ build fixes as a patch, covering public perception stub linkage, OpenGL discovery, and repeated Static/Shared `CMake` imports.
+- Apply Python build and compatibility fixes as a patch. Adapt `Click` command errors and share `nixpkgs`' `rosbags` for native MCAP reading and ROS2 `.bag` directories; export ROS2 format 8 for older readers.
+- Use `nixpkgs`' `nanobind` without Ouster's custom array-error formatter, retaining standard diagnostics; use `Boost` 1.92 for `libtins`' ICL/libc++ compatibility on Darwin.
+- Use native `flatc` for cross builds, build Python for configuration, and emulated target Python for stub generation, selected through a `CMake` option.
+
+Current validation on `x86_64-linux`:
+
+- All 68 C++ CTests passed.
+- Installed CMake consumers constructed a visualization `Image` with static and shared libraries and passed repeated component discovery in both orders.
+- The Python 3.14 library and CLI builds each passed 1,176 tests, with 29 skipped and 75 deselected by upstream's test configuration. No additional tests are disabled by the package expressions.
+- Python/CLI version checks, `nixfmt --check`, and `git diff --check` passed.
+
+Strict metadata evaluation passes for the SDK, CLI, and Python 3.13/3.14 packages on `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`, plus `x86_64-linux` → `aarch64-linux` cross compilation. A full cross build remains unverified.
+
+Reproduce the current Linux package builds and passthru tests:
+```sh
+nix build --no-link \
+  .#ouster-sdk .#ouster-cli .#python3Packages.ouster-sdk \
+  .#ouster-sdk.tests.consumer \
+  .#ouster-cli.tests.version .#python3Packages.ouster-sdk.tests.version
+```
+`ouster-cli` successfully replayed and visualized the upstream [OSF sample](https://github.com/ouster-lidar/ouster-sdk/blob/v1.0.1/tests/osfs/OS-1-128_v2.3.0_1024x10_lb_n3.osf) on `x86_64-linux` and `aarch64-darwin`:
+```sh
+nix run .#ouster-cli -- source OS-1-128_v2.3.0_1024x10_lb_n3.osf viz
+```
+Also tested on native `aarch64-linux` hardware.
+
+Assisted by Codex (GPT-6) with packaging, validation scripts, and this description.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] `x86_64-linux`
+  - [x] `aarch64-linux`
+  - [x] `aarch64-darwin`
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/xc/xcp/package.nix | 26 ++++++--------------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/by-name/xc/xcp/package.nix b/pkgs/by-name/xc/xcp/package.nix
-index 94d998c6660d..c759811d3f20 100644
---- a/pkgs/by-name/xc/xcp/package.nix
-+++ b/pkgs/by-name/xc/xcp/package.nix
-@@ -34,32 +34,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "test_no_acl"
-     "test_no_xattr"
-     "test_no_perms"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # socket copy is not supported on macOS, upstream CI enables this as well
-+    "test_no_sockets"
-   ];
- 
-   # had concurrency issues on 64 cores, also tests are quite fast compared to build
-   dontUseCargoParallelTests = true;
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    # ---- test_socket_file::test_with_parallel_file_driver stdout ----
--    # STDOUT: 12:20:56 [WARN] Socket copy not supported by this OS: /private/tmp/nix-build-xcp-0.24.1.drv-0/source/targ>
--    #
--    # STDERR:
--    #
--    # thread 'test_socket_file::test_with_parallel_file_driver' panicked at tests/common.rs:1149:5:
--    # assertion failed: to.exists()
--    # note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
--    "--skip=test_socket_file::test_with_parallel_file_driver"
--
--    # ---- test_sockets_dir::test_with_parallel_file_driver stdout ----
--    # STDOUT: 12:20:56 [WARN] Socket copy not supported by this OS: /private/tmp/nix-build-xcp-0.24.1.drv-0/source/targ>
--    #
--    # STDERR:
--    #
--    # thread 'test_sockets_dir::test_with_parallel_file_driver' panicked at tests/common.rs:1178:5:
--    # assertion failed: to.exists()
--    "--skip=test_sockets_dir::test_with_parallel_file_driver"
--
-     # failing in sandbox
--    "--skip=dir_copy_deref_symlinks::test_with_parallel_file_driver"
-+    # match on the test function only, test-case >= 3.4 prefixes generated names with `test_case_<n>_`
-+    "--skip=dir_copy_deref_symlinks::"
-   ];
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/583516
+base-commit: c31d1ef9ee40c3309858ba9b8b01298447612599
