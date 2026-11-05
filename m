@@ -1,17 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.9.0 -> 0.9.1
-Date: Thu, 05 Nov 2026 00:59:49 +0000
-Message-ID: <583377.r5778257455@nixpkgs.nixlore.dev>
-In-Reply-To: <583377@nixpkgs.nixlore.dev>
-References: <583377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers/teams: document evolution and split of cuda team
+Date: Thu, 05 Nov 2026 01:25:01 +0000
+Message-ID: <583373.rc4475478429@nixpkgs.nixlore.dev>
+In-Reply-To: <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
+References: <583373@nixpkgs.nixlore.dev> <583373.patch.e00d0cf73920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583377#pullrequestreview-5778257455
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583373#discussion_r4475478429
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -180,6 +180,23 @@ with lib.maintainers;
+> [...]
+> +
+> +    # github = "cuda-maintainers";
+> +
+> +    members = [
+> +      SomeoneSerge
+> +    ];
+> +    # https://discourse.nixos.org/t/announcing-the-nixos-cuda-maintainers-team-and-a-call-for-maintainers/18074
+> +    scope = "Supporting GPU-Accelerated Scientific Computing";
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+I've been told that Huawei Ascend is a good candidate and is available on eBay.
