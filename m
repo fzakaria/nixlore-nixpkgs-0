@@ -1,27 +1,30 @@
-From: "fdeitylink" <fdeitylink@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: fix update blocking on Darwin
-Date: Thu, 05 Nov 2026 02:58:23 +0000
-Message-ID: <583412.rc4476118919@nixpkgs.nixlore.dev>
-In-Reply-To: <583412.patch.81dc1852b7ef@nixpkgs.nixlore.dev>
-References: <583412@nixpkgs.nixlore.dev> <583412.patch.81dc1852b7ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.14.1 -> 17.15.0
+Date: Thu, 05 Nov 2026 03:00:14 +0000
+Message-ID: <583433.c6648480990@nixpkgs.nixlore.dev>
+In-Reply-To: <583433@nixpkgs.nixlore.dev>
+References: <583433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583412#discussion_r4476118919
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583433#issuecomment-6648480990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discord/package.nix b/pkgs/by-name/di/discord/package.nix
-> @@ -90,17 +92,67 @@ let
-> [...]
-> +        mkdir -p "$out/distributions/app/manifests"
-> +        echo ${
-> +          lib.escapeShellArg (
-> +            builtins.toJSON (
-> +              manifest source.distro
-> +              // {
-> +                modules = builtins.mapAttrs moduleManifest source.modules;
-> +                required_modules = builtins.attrNames source.modules;
+@XYenon wants to merge this PR.
 
-Could also add the actual required modules list to `sources.json` and reuse that. From testing, an empty list will work as well.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
