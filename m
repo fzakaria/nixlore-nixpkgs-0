@@ -1,34 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.posit.air-vscode: 0.30.0 -> 0.32.0
-Date: Thu, 05 Nov 2026 14:43:19 +0000
-Message-ID: <583642.patch.375f96c22465@nixpkgs.nixlore.dev>
-In-Reply-To: <583642@nixpkgs.nixlore.dev>
-References: <583642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.usbrelay-py: use Python subproject version
+Date: Thu, 05 Nov 2026 14:45:19 +0000
+Message-ID: <583631.c6660900069@nixpkgs.nixlore.dev>
+In-Reply-To: <583631@nixpkgs.nixlore.dev>
+References: <583631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583642/commits/375f96c224650d86158147adefa0a66162f0fa7a
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583631#issuecomment-6660900069
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://marketplace.visualstudio.com/items/Posit.air-vscode/changelog#user-content-0.32.0
----
- .../editors/vscode/extensions/posit.air-vscode/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/posit.air-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/posit.air-vscode/default.nix
-index 9f43db72a7ab..e44a030b540b 100644
---- a/pkgs/applications/editors/vscode/extensions/posit.air-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/posit.air-vscode/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "air-vscode";
-     publisher = "posit";
--    version = "0.30.0";
--    hash = "sha256-RAyXl111qODYMN0CiN/F+i6O3W0MvKdoV8Ap4dDzdsA=";
-+    version = "0.32.0";
-+    hash = "sha256-T4EIe4ii/tBwJk84f6SiRVoXae95jlFCm31H3yx/CLM=";
-   };
-   patchPhase = ''
-     runHook prePatch
+Can you extend the commit message by saying that the reason for this change is that Python package is distributed in the same source as the C code (shared library and a CLI tool), but its version number in `setup.py` differs from the version of the C code?
