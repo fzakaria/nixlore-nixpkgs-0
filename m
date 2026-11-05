@@ -1,82 +1,72 @@
-From: "Embers-of-the-Fire" <Embers-of-the-Fire@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: opencode
-Date: Thu, 05 Nov 2026 09:02:27 +0000
-Message-ID: <583530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohue: 4.9.0 -> 4.9.1
+Date: Thu, 05 Nov 2026 09:02:41 +0000
+Message-ID: <583523.c6653982294@nixpkgs.nixlore.dev>
+In-Reply-To: <583523@nixpkgs.nixlore.dev>
+References: <583523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583530
-X-GitHub-Login: Embers-of-the-Fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583523#issuecomment-6653982294
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-Build opencode. There will be a hash mismatch when building the `node_modules` dependencies. 
-https://github.com/NixOS/nixpkgs/blob/4bbbb015bcc369858cec9e63940e892d5ea4b891/pkgs/by-name/op/opencode/package.nix#L81-L82.
-
-### Can Hydra reproduce this build failure?
-
-Hydra is currently rebuilding this package.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/352049201
-
-### Relevant log output
-
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/kfdz406fa44wmh8bgiq2d7nnbxa19f0f-opencode-node_modules-2.2.5.drv':
-         specified: sha256-xfOVcw1+waLVNhFDwzOtzxrUSQEogvn88YomydOlhwc=
-            got:    sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=
-error: Cannot build '/nix/store/3yj9jzx7j7rgphgw3vfgb4llhiv8i5yc-opencode-2.2.5.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/lill1ifri3qm4dr928zw1gc3rwh7v8hz-opencode-2.2.5
-```
-
-### Additional context
-
-Previously it was reported in issue #582673 but it can still be reproduced on `x86_64-linux`. Also see [this comment](https://github.com/NixOS/nixpkgs/issues/582673#issuecomment-6604744824).
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.0, NixOS, 26.11 (Zokor), 26.11.20261023.3ec6363`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/6nwzgfvznah5rg192x0hnl5ykchdgi59-source`
-
-
-
-### Notify maintainers
-
-@delafthi @DuskyElf @graham33 @xiaoxiangmoe 
+Command: `nixpkgs-review pr 583523`
+Commit: `4fbb7193524489786f3c0671e89500eb38911124`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ❌ 35 packages failed to build:
 
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.mitsubishi
+- home-assistant-custom-components.blueprints-updater
+- home-assistant-custom-components.cover_time_based
+- home-assistant-custom-components.nest_protect
+- home-assistant-custom-components.localthings
+- home-assistant-custom-components.openplantbook
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.plant
+- home-assistant-custom-components.powercalc
+- home-assistant-custom-components.gtfs-realtime
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.cable_modem_monitor
+- home-assistant-custom-components.spook
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.thewatchman
+- home-assistant-custom-components.flightradar24
+- home-assistant-custom-components.volkswagencarnet
+- home-assistant-custom-components.simple_pid_controller
+- home-assistant-custom-components.auth_oidc
+- home-assistant-custom-components.llm_intents
+- home-assistant-custom-components.hochwasserportal
+- home-assistant-custom-components.blitzortung
+- home-assistant-custom-components.philips-sonicare-ble
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.opendisplay
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.anker_solix_official
+- home-assistant-custom-components.systemair
+- home-assistant-custom-components.waste_collection_schedule
+- home-assistant-custom-components.solis_modbus
 
-### I assert that this issue is relevant for Nixpkgs
+  ✅ 8 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/583530
+- home-assistant
+- home-assistant-custom-components.elegoo_printer
+- home-assistant-custom-components.versatile_thermostat
+- python314Packages.vtherm-api
+- python314Packages.aiohue
+- tests.home-assistant-components.hue
+- python313Packages.aiohue
+- home-assistant-custom-components.yandex-station
