@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gliner: 0.2.29 -> 0.2.30
-Date: Thu, 05 Nov 2026 19:11:17 +0000
-Message-ID: <583746.patch.e9f3abd651ea@nixpkgs.nixlore.dev>
-In-Reply-To: <583746@nixpkgs.nixlore.dev>
-References: <583746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 3.15.1 -> 3.16.0
+Date: Thu, 05 Nov 2026 19:12:47 +0000
+Message-ID: <583742.c6666886576@nixpkgs.nixlore.dev>
+In-Reply-To: <583742@nixpkgs.nixlore.dev>
+References: <583742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583746/commits/e9f3abd651ea4a37a7b97d43e820ee1f4d328df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583742#issuecomment-6666886576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gliner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jpds wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/gliner/default.nix b/pkgs/development/python-modules/gliner/default.nix
-index a6911bcb66ea..36e1e87e3749 100644
---- a/pkgs/development/python-modules/gliner/default.nix
-+++ b/pkgs/development/python-modules/gliner/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gliner";
--  version = "0.2.29";
-+  version = "0.2.30";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "urchade";
-     repo = "GLiNER";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y/oj8iP9IOyWxDYX61fSVUReiOXL8jDxKrXF9n9700I=";
-+    hash = "sha256-x/1FNJ9r+NhGoR5+CPgQuSCO0W1TkkyZXI+Uj/Jf5Co=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
