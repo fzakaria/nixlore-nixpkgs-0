@@ -1,15 +1,24 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdevelop: 5.6.284 -> 5.6.285
-Date: Thu, 05 Nov 2026 22:20:16 +0000
-Message-ID: <580100.merged.1793917216@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 22:20:40 +0000
+Message-ID: <580100.c6671049457@nixpkgs.nixlore.dev>
 In-Reply-To: <580100@nixpkgs.nixlore.dev>
 References: <580100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580100
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580100#issuecomment-6671049457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5c4451d5cf2f886dd2ef8c92704001a591a454.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-580100-to-release-26.05 origin/release-26.05
+cd .worktree/backport-580100-to-release-26.05
+git switch --create backport-580100-to-release-26.05
+git cherry-pick -x 2b7430b964dee5499bfc896963c863d2f130af90
+```
