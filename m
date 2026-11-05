@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: 2.40.0 -> 2.40.1
-Date: Thu, 05 Nov 2026 17:24:30 +0000
-Message-ID: <583694.patch.58ba699f231f@nixpkgs.nixlore.dev>
-In-Reply-To: <583694@nixpkgs.nixlore.dev>
-References: <583694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 156.0.8078.79-1 -> 157.0.8103.38-1
+Date: Thu, 05 Nov 2026 17:27:27 +0000
+Message-ID: <583692.r5789157815@nixpkgs.nixlore.dev>
+In-Reply-To: <583692@nixpkgs.nixlore.dev>
+References: <583692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583694/commits/58ba699f231fa495ace73f978717511ea0a17a70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583692#pullrequestreview-5789157815
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mozillavpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index 7baa673fa983..4c7f82cd29c0 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.40.0";
-+  version = "2.40.1";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-UjqcunkOS9pTBCRk2R9zzzNwbHZMGfHuzzhwBZYy5c4=";
-+    hash = "sha256-3L892Q4BIicahoAAqyqZD0Y42fwmGrzUjlPlTgKwdQc=";
-   };
-   patches = [
-   ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583692 --tests`
+Commit: `ccbcb3e0fd048811ccc1cbfecd699b2e7c950d39`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- ungoogled-chromium.tests.nixos
+
+  ✅ 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
