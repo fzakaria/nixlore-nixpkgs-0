@@ -1,54 +1,53 @@
-From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpv-unwrapped: add libcurl support
-Date: Thu, 05 Nov 2026 17:17:53 +0000
-Message-ID: <583691.patch.5406d6964efe@nixpkgs.nixlore.dev>
-In-Reply-To: <583691@nixpkgs.nixlore.dev>
-References: <583691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 156.0.8078.79-1 -> 157.0.8103.38-1
+Date: Thu, 05 Nov 2026 17:20:04 +0000
+Message-ID: <583692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691/commits/5406d6964efed6343b220c674296cdc64edaa660
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583692
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Same underlying changes #582857
 
-diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index aa212ef71c9a..be1b21676f77 100644
---- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
-+++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -5,6 +5,7 @@
-   alsa-lib,
-   bash,
-   buildPackages,
-+  curl,
-   docutils,
-   fetchFromGitHub,
-   ffmpeg,
-@@ -67,6 +68,7 @@
-   cacaSupport ? true,
-   cddaSupport ? false,
-   cmsSupport ? true,
-+  curlSupport ? true,
-   drmSupport ? stdenv.hostPlatform.isLinux,
-   dvbinSupport ? stdenv.hostPlatform.isLinux,
-   dvdnavSupport ? true,
-@@ -132,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "default_library" "shared")
-     (lib.mesonOption "sysconfdir" "/etc")
-     (lib.mesonBool "libmpv" true)
-+    (lib.mesonEnable "libcurl" curlSupport)
-     (lib.mesonEnable "manpage-build" true)
-     (lib.mesonEnable "cdda" cddaSupport)
-     (lib.mesonEnable "dvbin" dvbinSupport)
-@@ -178,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libcdio-paranoia
-   ]
-   ++ lib.optionals cmsSupport [ lcms2 ]
-+  ++ lib.optionals curlSupport [ curl ]
-   ++ lib.optionals drmSupport [
-     libdrm
-     libdisplay-info
+https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop.html
+
+This update includes 213 security fixes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583692
+base-commit: 86831c18e73948e0192b39fa37d9bea565a88019
