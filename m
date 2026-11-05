@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueberzugpp: 2.9.10 -> 2.9.11
-Date: Thu, 05 Nov 2026 21:34:41 +0000
-Message-ID: <583444.merged.1793914481@nixpkgs.nixlore.dev>
-In-Reply-To: <583444@nixpkgs.nixlore.dev>
-References: <583444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.mcp: use mcp_1 on incompatible dependents
+Date: Thu, 05 Nov 2026 23:38:51 +0000
+Message-ID: <583437.r5793677779@nixpkgs.nixlore.dev>
+In-Reply-To: <583437@nixpkgs.nixlore.dev>
+References: <583437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583444
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437#pullrequestreview-5793677779
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d28ea60b01aa882c852f951f43350b42353b08c.
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
