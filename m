@@ -1,364 +1,329 @@
 From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/davis: warn about missing WebDAV storage configuration
-Date: Thu, 05 Nov 2026 09:49:15 +0000
-Message-ID: <583543.patch.15082c9919f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/davis: test DAV operations across database backends
+Date: Thu, 05 Nov 2026 09:49:16 +0000
+Message-ID: <583543.patch.87b3a49a3d21@nixpkgs.nixlore.dev>
 In-Reply-To: <583543@nixpkgs.nixlore.dev>
 References: <583543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583543/commits/15082c9919f44aed36b6a656ab1234709d312a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583543/commits/87b3a49a3d21d9f0828a258216a3ba778501b8dd
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #567240
 Assisted-by: Pi (gpt-6-astra)
 ---
- nixos/doc/manual/redirects.json           |   3 +
- nixos/modules/services/web-apps/davis.md  |  32 ++++
- nixos/modules/services/web-apps/davis.nix |  30 +++-
- nixos/tests/davis.nix                     | 198 ++++++++++++++++++----
- 4 files changed, 225 insertions(+), 38 deletions(-)
+ nixos/tests/davis.nix | 247 ++++++++++++++++++++++++++----------------
+ 1 file changed, 151 insertions(+), 96 deletions(-)
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 98828f5ce920..258938e8f94c 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -1170,6 +1170,9 @@
-   "module-services-davis-basic-usage": [
-     "index.html#module-services-davis-basic-usage"
-   ],
-+  "module-services-davis-webdav": [
-+    "index.html#module-services-davis-webdav"
-+  ],
-   "module-services-draupnir": [
-     "index.html#module-services-draupnir"
-   ],
-diff --git a/nixos/modules/services/web-apps/davis.md b/nixos/modules/services/web-apps/davis.md
-index d654f2fd7f43..aa7d293d7851 100644
---- a/nixos/modules/services/web-apps/davis.md
-+++ b/nixos/modules/services/web-apps/davis.md
-@@ -31,3 +31,35 @@ After that, `davis` can be deployed like this:
- This deploys Davis using a sqlite database running out of `/var/lib/davis`.
- 
- Logs can be found in `/var/lib/davis/var/log/`.
-+
-+## Configure WebDAV storage {#module-services-davis-webdav}
-+
-+This module does not create WebDAV storage directories. Set the paths through
-+`services.davis.config`, create the directories, and give the service write
-+access. This example uses `/srv/webdav`, outside `services.davis.dataDir`:
-+
-+```nix
-+{ config, ... }:
-+let
-+  cfg = config.services.davis;
-+in
-+{
-+  services.davis.config = {
-+    WEBDAV_ENABLED = true;
-+    WEBDAV_TMP_DIR = "/srv/webdav/tmp";
-+    WEBDAV_PUBLIC_DIR = "/srv/webdav/public";
-+  };
-+  systemd.tmpfiles.rules = [
-+    "d /srv/webdav        0700 ${cfg.user} ${cfg.group} - -"
-+    "d /srv/webdav/tmp    0700 ${cfg.user} ${cfg.group} - -"
-+    "d /srv/webdav/public 0700 ${cfg.user} ${cfg.group} - -"
-+  ];
-+  systemd.services.phpfpm-davis.serviceConfig.ReadWritePaths = [ "/srv/webdav" ];
-+}
-+```
-+
-+PHP-FPM already has write access to `services.davis.dataDir`. For storage under
-+that directory, the extra `ReadWritePaths` entry is not necessary.
-+
-+See the [Davis documentation](https://github.com/tchapi/davis#configuration)
-+for directory settings and file access rules.
-diff --git a/nixos/modules/services/web-apps/davis.nix b/nixos/modules/services/web-apps/davis.nix
-index 498f5383b3eb..8da8435441bd 100644
---- a/nixos/modules/services/web-apps/davis.nix
-+++ b/nixos/modules/services/web-apps/davis.nix
-@@ -314,6 +314,34 @@ in
-           message = "services.davis.mail.dsn and services.davis.mail.dsnFile cannot both be set.";
-         }
-       ];
-+      warnings =
-+        lib.optional
-+          (
-+            lib.elem cfg.config.WEBDAV_ENABLED [
-+              true
-+              "true"
-+            ]
-+            &&
-+              lib.any
-+                (
-+                  name:
-+                  lib.elem (filteredConfig.${name} or null) [
-+                    null
-+                    ""
-+                  ]
-+                )
-+                [
-+                  "WEBDAV_TMP_DIR"
-+                  "WEBDAV_PUBLIC_DIR"
-+                ]
-+          )
-+          ''
-+            services.davis: WebDAV is enabled without explicit storage paths.
-+            Set services.davis.config.WEBDAV_TMP_DIR and services.davis.config.WEBDAV_PUBLIC_DIR.
-+            Create those directories and give the Davis service user write access.
-+            For paths outside services.davis.dataDir, also set
-+            systemd.services.phpfpm-davis.serviceConfig.ReadWritePaths.
-+          '';
-       services.davis.config = {
-         APP_ENV = "prod";
-         APP_CACHE_DIR = "${cfg.dataDir}/var/cache";
-@@ -325,7 +353,7 @@ in
-         ADMIN_LOGIN = cfg.adminLogin;
-         ADMIN_PASSWORD._secret = cfg.adminPasswordFile;
-         APP_TIMEZONE = config.time.timeZone;
--        WEBDAV_ENABLED = false;
-+        WEBDAV_ENABLED = lib.mkDefault false;
-         CALDAV_ENABLED = true;
-         CARDDAV_ENABLED = true;
-       }
 diff --git a/nixos/tests/davis.nix b/nixos/tests/davis.nix
-index 4aa666dede95..958de6baf56e 100644
+index 958de6baf56e..bf2f0df541f5 100644
 --- a/nixos/tests/davis.nix
 +++ b/nixos/tests/davis.nix
-@@ -1,15 +1,38 @@
- {
-   pkgs,
-   config,
-+  lib,
-   ...
- }:
-+let
-+  warns =
-+    settings:
-+    lib.any (lib.hasInfix "services.davis: WebDAV") (
-+      (import ../lib/eval-config.nix {
-+        inherit pkgs;
-+        system = pkgs.stdenv.hostPlatform.system;
-+        modules = [
-+          {
-+            system.stateVersion = "26.11";
-+            services.davis = {
-+              enable = true;
-+              hostname = "davis.example.com";
-+              appSecretFile = "/test-secret";
-+              adminPasswordFile = "/test-password";
-+              config = settings;
-+            };
-+          }
-+        ];
-+      }).config.warnings
-+    );
-+in
+@@ -25,65 +25,63 @@ let
+         ];
+       }).config.warnings
+     );
++  node = driver: { ... }: {
++    virtualisation.memorySize = 768;
++    services.davis = {
++      enable = true;
++      hostname = "davis.example.com";
++      database.driver = driver;
++      adminLogin = "admin";
++      appSecretFile = "${pkgs.writeText "davisAppSecret" "52882ef142066e09ab99ce816ba72522e789505caba224"}";
++      adminPasswordFile = "${pkgs.writeText "davisAdminPass" "nixos"}";
++    };
++    specialisation.appkeys.configuration.services.davis.config.APP_KEYS_ENABLED = true;
++  };
+ in
  {
    name = "davis";
- 
+-
    meta.maintainers = pkgs.davis.meta.maintainers;
  
-   nodes.machine1 =
--    { config, ... }:
-+    { ... }:
-     {
-       virtualisation = {
-         memorySize = 512;
-@@ -18,6 +41,11 @@
+-  nodes.machine1 =
+-    { ... }:
+-    {
+-      virtualisation = {
+-        memorySize = 512;
+-      };
+-
++  nodes = {
++    sqlite = node "sqlite";
++    mysql = node "mysql";
++    postgres = {
++      imports = [ (node "postgresql") ];
        services.davis = {
-         enable = true;
-         hostname = "davis.example.com";
-+        config = {
-+          WEBDAV_ENABLED = true;
-+          WEBDAV_TMP_DIR = "/var/lib/davis/webdav/tmp";
-+          WEBDAV_PUBLIC_DIR = "/var/lib/davis/webdav/public";
-+        };
-         database = {
-           driver = "postgresql";
+-        enable = true;
+-        hostname = "davis.example.com";
+         config = {
+           WEBDAV_ENABLED = true;
+           WEBDAV_TMP_DIR = "/var/lib/davis/webdav/tmp";
+           WEBDAV_PUBLIC_DIR = "/var/lib/davis/webdav/public";
          };
-@@ -29,6 +57,11 @@
-         appSecretFile = "${pkgs.writeText "davisAppSecret" "52882ef142066e09ab99ce816ba72522e789505caba224"}";
-         adminPasswordFile = "${pkgs.writeText "davisAdminPass" "nixos"}";
+-        database = {
+-          driver = "postgresql";
+-        };
+         mail = {
+-          dsnFile = "${pkgs.writeText "davisMailDns" "smtp://username:password@example.com:25"}";
++          dsnFile = "${pkgs.writeText "davisMailDsn" "smtp://username:password@example.com:25"}";
+           inviteFromAddress = "dav@example.com";
+         };
+-        adminLogin = "admin";
+-        appSecretFile = "${pkgs.writeText "davisAppSecret" "52882ef142066e09ab99ce816ba72522e789505caba224"}";
+-        adminPasswordFile = "${pkgs.writeText "davisAdminPass" "nixos"}";
        };
-+      systemd.tmpfiles.rules = [
-+        "d /var/lib/davis/webdav        0700 davis davis - -"
-+        "d /var/lib/davis/webdav/tmp    0700 davis davis - -"
-+        "d /var/lib/davis/webdav/public 0700 davis davis - -"
-+      ];
-     };
-   nodes.machine2 =
-     { nodes, config, ... }:
-@@ -52,43 +85,134 @@
+       systemd.tmpfiles.rules = [
+         "d /var/lib/davis/webdav        0700 davis davis - -"
+         "d /var/lib/davis/webdav/tmp    0700 davis davis - -"
+         "d /var/lib/davis/webdav/public 0700 davis davis - -"
+       ];
+-    };
+-  nodes.machine2 =
+-    { nodes, config, ... }:
+-    {
+-      virtualisation = {
+-        memorySize = 512;
+-      };
+-      environment.systemPackages = [ pkgs.fcgi ];
+-
+-      # no nginx, and no mail dsn
+-      services.davis = {
+-        enable = true;
+-        hostname = "davis.example.com";
+-        database = {
+-          driver = "postgresql";
++      specialisation.customWebdav.configuration = { lib, ... }: {
++        services.davis.config = {
++          WEBDAV_TMP_DIR = lib.mkForce "/srv/webdav/tmp";
++          WEBDAV_PUBLIC_DIR = lib.mkForce "/srv/webdav/public";
++          WEBDAV_PUBLIC_DIR_WRITABLE = true;
+         };
+-        adminLogin = "admin";
+-        appSecretFile = "${pkgs.writeText "davisAppSecret" "52882ef142066e09ab99ce816ba72522e789505caba224"}";
+-        adminPasswordFile = "${pkgs.writeText "davisAdminPass" "nixos"}";
+-        nginx = null;
++        systemd.tmpfiles.rules = [
++          "d /srv/webdav        0700 davis davis - -"
++          "d /srv/webdav/tmp    0700 davis davis - -"
++          "d /srv/webdav/public 0700 davis davis - -"
++        ];
++        systemd.services.phpfpm-davis.serviceConfig.ReadWritePaths = [ "/srv/webdav" ];
        };
      };
++    standalone = {
++      imports = [ (node "sqlite") ];
++      services.davis.nginx = null;
++    };
++  };
  
--  testScript = ''
--    start_all()
-+  testScript =
-+    assert lib.all
-+      (settings: lib.assertMsg (warns settings) "Missing Davis warning for ${builtins.toJSON settings}")
-+      [
-+        { WEBDAV_ENABLED = true; }
-+        { WEBDAV_ENABLED = "true"; }
-+        {
-+          WEBDAV_ENABLED = true;
-+          WEBDAV_TMP_DIR = "/srv/webdav/tmp";
-+        }
-+        {
-+          WEBDAV_ENABLED = true;
-+          WEBDAV_PUBLIC_DIR = "/srv/webdav/public";
-+        }
-+        {
-+          WEBDAV_ENABLED = true;
-+          WEBDAV_TMP_DIR = null;
-+          WEBDAV_PUBLIC_DIR = "";
-+        }
-+      ];
-+    assert lib.all
-+      (
-+        settings: lib.assertMsg (!warns settings) "Unexpected Davis warning for ${builtins.toJSON settings}"
-+      )
-+      [
-+        { }
-+        { WEBDAV_ENABLED = false; }
-+        { WEBDAV_ENABLED = "false"; }
-+        {
-+          WEBDAV_ENABLED = true;
-+          WEBDAV_TMP_DIR = "/srv/webdav/tmp";
-+          WEBDAV_PUBLIC_DIR = "/srv/webdav/public";
-+        }
-+      ];
-+    ''
-+      import html
-+      import re
-+      import shlex
+   testScript =
+     assert lib.all
+@@ -130,20 +128,31 @@ in
+               + options + " -w '\\n%{http_code}' " + shlex.quote("http://davis.example.com" + path)
+           )
+           body, code = result.rsplit("\n", 1)
+-          assert code.strip() == expected, (path, code, body)
++          assert code.strip() == expected, (machine.name, path, code, body)
+           return body
  
--    machine1.wait_for_unit("postgresql.target")
--    machine1.wait_for_unit("davis-env-setup.service")
--    machine1.wait_for_unit("davis-db-migrate.service")
--    machine1.wait_for_unit("phpfpm-davis.service")
-+      def request(machine, path, options="", expected="200"):
-+          result = machine.succeed(
-+              "curl -sS --resolve davis.example.com:80:127.0.0.1 "
-+              + options + " -w '\\n%{http_code}' " + shlex.quote("http://davis.example.com" + path)
-+          )
-+          body, code = result.rsplit("\n", 1)
-+          assert code.strip() == expected, (path, code, body)
-+          return body
++      def extract(pattern, body):
++          match = re.search(pattern, body)
++          assert match is not None, (pattern, body)
++          return match[1]
++
++      def login(machine):
++          body = request(machine, "/login", "-c /tmp/cookies")
++          token = html.unescape(extract(r'name="_csrf_token"[^>]*value="([^"]+)"', body))
++          request(machine, "/login", "-b /tmp/cookies -c /tmp/cookies -X POST "
++                  "--data-urlencode _username=admin --data-urlencode _password=nixos "
++                  + "--data-urlencode " + shlex.quote("_csrf_token=" + token), "302")
++          request(machine, "/dashboard", "-b /tmp/cookies")
++
+       def create_user(machine, username, admin=False):
+           body = request(machine, "/users/new", "-b /tmp/cookies -c /tmp/cookies")
+-          token = re.search(r'name="user\[_token\]"[^>]*value="([^"]+)"', body)
+-          assert token is not None, body
+           fields = {
+               "user[username]": username,
+               "user[displayName]": username,
+               "user[email]": username + "@example.com",
+               "user[password][first]": "password",
+               "user[password][second]": "password",
+-              "user[_token]": html.unescape(token[1]),
++              "user[_token]": html.unescape(extract(r'name="user\[_token\]"[^>]*value="([^"]+)"', body)),
+               "user[save]": "",
+           }
+           if admin:
+@@ -152,67 +161,113 @@ in
+               "--data-urlencode " + shlex.quote(k + "=" + v) for k, v in fields.items()
+           ), "302")
  
--    with subtest("welcome screen loads"):
--        machine1.succeed(
--            "curl -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/ | grep '<title>Davis</title>'"
--        )
-+      def create_user(machine, username, admin=False):
-+          body = request(machine, "/users/new", "-b /tmp/cookies -c /tmp/cookies")
-+          token = re.search(r'name="user\[_token\]"[^>]*value="([^"]+)"', body)
-+          assert token is not None, body
-+          fields = {
-+              "user[username]": username,
-+              "user[displayName]": username,
-+              "user[email]": username + "@example.com",
-+              "user[password][first]": "password",
-+              "user[password][second]": "password",
-+              "user[_token]": html.unescape(token[1]),
-+              "user[save]": "",
-+          }
-+          if admin:
-+              fields["user[isAdmin]"] = "1"
-+          request(machine, "/users/new", "-b /tmp/cookies -X POST " + " ".join(
-+              "--data-urlencode " + shlex.quote(k + "=" + v) for k, v in fields.items()
-+          ), "302")
++      def console(machine, arguments):
++          command = "ENV_DIR=/var/lib/davis APP_ENV=prod ${pkgs.davis}/bin/console " + arguments
++          return machine.succeed("su -s /bin/sh davis -c " + shlex.quote(command))
++
++      event = "\r\n".join([
++          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Davis NixOS test//EN",
++          "BEGIN:VEVENT", "UID:nixos-test", "DTSTAMP:20260101T100000Z",
++          "DTSTART:20260110T100000Z", "DTEND:20260110T110000Z",
++          "SUMMARY:NixOS event", "END:VEVENT", "END:VCALENDAR", "",
++      ])
++      card = "\r\n".join([
++          "BEGIN:VCARD", "VERSION:3.0", "UID:nixos-contact", "FN:NixOS Contact",
++          "N:Contact;NixOS;;;", "EMAIL:contact@example.com", "END:VCARD", "",
++      ])
++      event_path = "/dav/calendars/alice/default/test.ics"
++      card_path = "/dav/addressbooks/alice/default/test.vcf"
++
+       start_all()
  
--    with subtest("login works"):
--        csrf_token = machine1.succeed(
--            "curl -c /tmp/cookies -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login | grep '_csrf_token' | sed -E 's,.*value=\"(.*)\".*,\\1,g'"
--        )
--        r = machine1.succeed(
--            f"curl -b /tmp/cookies --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login -X POST -F _username=admin -F _password=nixos -F _csrf_token={csrf_token.strip()} -D headers"
--        )
--        print(r)
--        machine1.succeed(
--          "[[ $(grep -i 'location: ' headers | cut -d: -f2- | xargs echo) == /dashboard* ]]"
--        )
--    machine2.wait_for_unit("davis-env-setup.service")
--    machine2.wait_for_unit("davis-db-migrate.service")
--    machine2.wait_for_unit("phpfpm-davis.service")
--    r = machine2.succeed(
--        "find /var/lib/davis/var/log"
--    )
--    print(r)
--    env = (
--      "SCRIPT_NAME=/index.php",
--      "SCRIPT_FILENAME=${config.nodes.machine2.services.davis.package}/public/index.php",
--      "REMOTE_ADDR=127.0.0.1",
--      "REQUEST_METHOD=GET",
--    );
--    page = machine2.succeed(f"{' '.join(env)} ${pkgs.fcgi}/bin/cgi-fcgi -bind -connect ${config.nodes.machine2.services.phpfpm.pools.davis.socket}")
--  '';
-+      start_all()
+-      machine1.wait_for_unit("postgresql.target")
+-      machine1.wait_for_unit("davis-env-setup.service")
+-      machine1.wait_for_unit("davis-db-migrate.service")
+-      machine1.wait_for_unit("phpfpm-davis.service")
++      for machine in [sqlite, postgres, mysql]:
++          with subtest(machine.name + " startup and login"):
++              machine.wait_for_unit("davis-env-setup.service")
++              machine.wait_for_unit("davis-db-migrate.service")
++              machine.wait_for_unit("phpfpm-davis.service")
++              machine.wait_for_unit("nginx.service")
++              assert "<title>Davis</title>" in request(machine, "/")
++              # A bad WebDAV path also breaks CalDAV and CardDAV requests.
++              request(machine, "/dav/", expected="401")
++              login(machine)
++              create_user(machine, "alice")
++              create_user(machine, "bob", admin=True)
++              create_user(machine, "carol")
++              request(machine, "/dashboard/diagnostics", "-b /tmp/cookies")
+ 
+-      with subtest("enabling WebDAV does not break DAV requests"):
+-          status = machine1.succeed(
+-              "curl -sS -o /dev/null -w '%{http_code}' --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/dav/"
+-          )
+-          assert status == "401", status
++          with subtest(machine.name + " CalDAV and CardDAV read/write and authorization"):
++              for path, data, content_type in [
++                  (event_path, event, "text/calendar"), (card_path, card, "text/vcard")
++              ]:
++                  request(machine, path, "-u alice:password -X PUT -H "
++                          + shlex.quote("Content-Type: " + content_type)
++                          + " --data-binary " + shlex.quote(data), "201")
++                  request(machine, path, expected="401")
++                  request(machine, path, "-u carol:password", "403")
++              assert "NixOS event" in request(machine, event_path, "-u alice:password")
++              assert "NixOS Contact" in request(machine, card_path, "-u alice:password")
++              request(machine, "/dav/calendars/alice/", "-u alice:password -X PROPFIND -H 'Depth: 1'", "207")
++              request(machine, "/dav/addressbooks/alice/", "-u alice:password -X PROPFIND -H 'Depth: 1'", "207")
++              request(machine, card_path, "-u alice:password -X PUT -H 'Content-Type: text/vcard' --data-binary "
++                      + shlex.quote(card.replace("NixOS Contact", "Updated Contact")), "204")
+ 
+-      with subtest("welcome screen loads"):
+-          machine1.succeed(
+-              "curl -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/ | grep '<title>Davis</title>'"
+-          )
++          with subtest(machine.name + " repeat migrations preserve data"):
++              machine.succeed("systemctl restart davis-db-migrate.service phpfpm-davis.service")
++              machine.wait_for_unit("phpfpm-davis.service")
++              assert "NixOS event" in request(machine, event_path, "-u alice:password")
++              assert "Updated Contact" in request(machine, card_path, "-u alice:password")
 +
-+      machine1.wait_for_unit("postgresql.target")
-+      machine1.wait_for_unit("davis-env-setup.service")
-+      machine1.wait_for_unit("davis-db-migrate.service")
-+      machine1.wait_for_unit("phpfpm-davis.service")
++          with subtest(machine.name + " app keys are opt-in and scoped"):
++              assert "davis:app-key:create" not in console(machine, "list --raw")
++              machine.succeed("/run/booted-system/specialisation/appkeys/bin/switch-to-configuration test")
++              machine.wait_for_unit("phpfpm-davis.service")
++              output = console(machine, "davis:app-key:create test --user alice --no-ansi")
++              app_id = extract(r"App id\s+(app_[a-f0-9]+)", output)
++              secret = extract(r"Secret\s+(\S+)", output)
++              auth = "-u " + shlex.quote("alice*" + app_id + ":" + secret)
++              assert "NixOS event" in request(machine, event_path, auth)
++              request(machine, "/dav/calendars/bob/default/", "-u "
++                      + shlex.quote("bob*" + app_id + ":" + secret), "401")
++              console(machine, "davis:app-key:revoke " + app_id)
++              request(machine, event_path, auth, "401")
++              request(machine, event_path, "-u alice:password")
+ 
+-      with subtest("login works"):
+-          csrf_token = machine1.succeed(
+-              "curl -c /tmp/cookies -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login | grep '_csrf_token' | sed -E 's,.*value=\"(.*)\".*,\\1,g'"
+-          )
+-          r = machine1.succeed(
+-              f"curl -b /tmp/cookies -c /tmp/cookies --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login -X POST -F _username=admin -F _password=nixos -F _csrf_token={csrf_token.strip()} -D headers"
+-          )
+-          print(r)
+-          machine1.succeed(
+-            "[[ $(grep -i 'location: ' headers | cut -d: -f2- | xargs echo) == /dashboard* ]]"
+-          )
+       with subtest("WebDAV shared storage and access control"):
+-          create_user(machine1, "alice", admin=True)
+-          create_user(machine1, "bob")
+-          request(machine1, "/dav/public/", "-u alice:password -X PROPFIND -H 'Depth: 0'", "207")
+-          request(machine1, "/dav/public/test.txt", "-u alice:password -X PUT --data-binary 'WebDAV content'", "201")
+-          assert request(machine1, "/dav/public/test.txt", "-u bob:password") == "WebDAV content"
+-          request(machine1, "/dav/public/test.txt", expected="401")
+-          request(machine1, "/dav/public/forbidden.txt", "-u bob:password -X PUT --data-binary denied", "403")
+-          request(machine1, "/dav/public/test.txt", "-u bob:password -X DELETE", "403")
+-          request(machine1, "/dav/public/.DS_Store", "-X PUT --data-binary denied", "401")
+-          request(machine1, "/dav/public/.DS_Store", "-u alice:password -X PUT --data-binary temporary", "201")
+-          assert request(machine1, "/dav/public/.DS_Store", "-u alice:password") == "temporary"
+-          request(machine1, "/dav/public/.DS_Store", "-u alice:password -X DELETE", "204")
+-          # Enabling WebDAV must leave the other DAV collections usable.
+-          request(machine1, "/dav/calendars/bob/", "-u bob:password -X PROPFIND -H 'Depth: 1'", "207")
+-          request(machine1, "/dav/addressbooks/bob/", "-u bob:password -X PROPFIND -H 'Depth: 1'", "207")
+-          machine1.succeed("test $(stat -c '%U:%G:%a' /var/lib/davis/webdav/public) = davis:davis:700")
+-          request(machine1, "/dav/public/test.txt", "-u alice:password -X DELETE", "204")
+-
+-      machine2.wait_for_unit("davis-env-setup.service")
+-      machine2.wait_for_unit("davis-db-migrate.service")
+-      machine2.wait_for_unit("phpfpm-davis.service")
+-      r = machine2.succeed(
+-          "find /var/lib/davis/var/log"
+-      )
+-      print(r)
+-      env = (
+-        "SCRIPT_NAME=/index.php",
+-        "SCRIPT_FILENAME=${config.nodes.machine2.services.davis.package}/public/index.php",
+-        "REMOTE_ADDR=127.0.0.1",
+-        "REQUEST_METHOD=GET",
+-      );
+-      page = machine2.succeed(f"{' '.join(env)} ${pkgs.fcgi}/bin/cgi-fcgi -bind -connect ${config.nodes.machine2.services.phpfpm.pools.davis.socket}")
++          request(postgres, "/dav/public/", "-u bob:password -X PROPFIND -H 'Depth: 0'", "207")
++          request(postgres, "/dav/public/test.txt", "-u bob:password -X PUT --data-binary 'WebDAV content'", "201")
++          assert request(postgres, "/dav/public/test.txt", "-u alice:password") == "WebDAV content"
++          request(postgres, "/dav/public/test.txt", expected="401")
++          request(postgres, "/dav/public/forbidden.txt", "-u alice:password -X PUT --data-binary denied", "403")
++          request(postgres, "/dav/public/test.txt", "-u alice:password -X DELETE", "403")
++          request(postgres, "/dav/public/.DS_Store", "-X PUT --data-binary denied", "401")
++          request(postgres, "/dav/public/.DS_Store", "-u bob:password -X PUT --data-binary temporary", "201")
++          assert request(postgres, "/dav/public/.DS_Store", "-u bob:password") == "temporary"
++          request(postgres, "/dav/public/.DS_Store", "-u bob:password -X DELETE", "204")
++          postgres.succeed("test $(stat -c '%U:%G:%a' /var/lib/davis/webdav/public) = davis:davis:700")
++          request(postgres, "/dav/public/test.txt", "-u bob:password -X DELETE", "204")
++          request(sqlite, "/dav/public/", "-u alice:password -X PROPFIND -H 'Depth: 0'", "404")
 +
-+      with subtest("enabling WebDAV does not break DAV requests"):
-+          status = machine1.succeed(
-+              "curl -sS -o /dev/null -w '%{http_code}' --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/dav/"
-+          )
-+          assert status == "401", status
++      with subtest("custom WebDAV directories and opt-in shared writes"):
++          postgres.succeed("/run/booted-system/specialisation/customWebdav/bin/switch-to-configuration test")
++          postgres.wait_for_unit("phpfpm-davis.service")
++          request(postgres, "/dav/public/custom.txt", "-u alice:password -X PUT --data-binary custom", "201")
++          assert request(postgres, "/dav/public/custom.txt", "-u carol:password") == "custom"
++          postgres.succeed("test -f /srv/webdav/public/custom.txt")
++          request(postgres, "/dav/public/custom.txt", "-u alice:password -X DELETE", "204")
 +
-+      with subtest("welcome screen loads"):
-+          machine1.succeed(
-+              "curl -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/ | grep '<title>Davis</title>'"
++      with subtest("FastCGI without nginx or mail settings"):
++          standalone.wait_for_unit("davis-env-setup.service")
++          standalone.wait_for_unit("davis-db-migrate.service")
++          standalone.wait_for_unit("phpfpm-davis.service")
++          env = (
++              "SCRIPT_NAME=/index.php",
++              "SCRIPT_FILENAME=${config.nodes.standalone.services.davis.package}/public/index.php",
++              "REMOTE_ADDR=127.0.0.1",
++              "REQUEST_METHOD=GET",
++              "REQUEST_URI=/",
 +          )
-+
-+      with subtest("login works"):
-+          csrf_token = machine1.succeed(
-+              "curl -c /tmp/cookies -sSfL --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login | grep '_csrf_token' | sed -E 's,.*value=\"(.*)\".*,\\1,g'"
-+          )
-+          r = machine1.succeed(
-+              f"curl -b /tmp/cookies -c /tmp/cookies --resolve davis.example.com:80:127.0.0.1 http://davis.example.com/login -X POST -F _username=admin -F _password=nixos -F _csrf_token={csrf_token.strip()} -D headers"
-+          )
-+          print(r)
-+          machine1.succeed(
-+            "[[ $(grep -i 'location: ' headers | cut -d: -f2- | xargs echo) == /dashboard* ]]"
-+          )
-+      with subtest("WebDAV shared storage and access control"):
-+          create_user(machine1, "alice", admin=True)
-+          create_user(machine1, "bob")
-+          request(machine1, "/dav/public/", "-u alice:password -X PROPFIND -H 'Depth: 0'", "207")
-+          request(machine1, "/dav/public/test.txt", "-u alice:password -X PUT --data-binary 'WebDAV content'", "201")
-+          assert request(machine1, "/dav/public/test.txt", "-u bob:password") == "WebDAV content"
-+          request(machine1, "/dav/public/test.txt", expected="401")
-+          request(machine1, "/dav/public/forbidden.txt", "-u bob:password -X PUT --data-binary denied", "403")
-+          request(machine1, "/dav/public/test.txt", "-u bob:password -X DELETE", "403")
-+          request(machine1, "/dav/public/.DS_Store", "-X PUT --data-binary denied", "401")
-+          request(machine1, "/dav/public/.DS_Store", "-u alice:password -X PUT --data-binary temporary", "201")
-+          assert request(machine1, "/dav/public/.DS_Store", "-u alice:password") == "temporary"
-+          request(machine1, "/dav/public/.DS_Store", "-u alice:password -X DELETE", "204")
-+          # Enabling WebDAV must leave the other DAV collections usable.
-+          request(machine1, "/dav/calendars/bob/", "-u bob:password -X PROPFIND -H 'Depth: 1'", "207")
-+          request(machine1, "/dav/addressbooks/bob/", "-u bob:password -X PROPFIND -H 'Depth: 1'", "207")
-+          machine1.succeed("test $(stat -c '%U:%G:%a' /var/lib/davis/webdav/public) = davis:davis:700")
-+          request(machine1, "/dav/public/test.txt", "-u alice:password -X DELETE", "204")
-+
-+      machine2.wait_for_unit("davis-env-setup.service")
-+      machine2.wait_for_unit("davis-db-migrate.service")
-+      machine2.wait_for_unit("phpfpm-davis.service")
-+      r = machine2.succeed(
-+          "find /var/lib/davis/var/log"
-+      )
-+      print(r)
-+      env = (
-+        "SCRIPT_NAME=/index.php",
-+        "SCRIPT_FILENAME=${config.nodes.machine2.services.davis.package}/public/index.php",
-+        "REMOTE_ADDR=127.0.0.1",
-+        "REQUEST_METHOD=GET",
-+      );
-+      page = machine2.succeed(f"{' '.join(env)} ${pkgs.fcgi}/bin/cgi-fcgi -bind -connect ${config.nodes.machine2.services.phpfpm.pools.davis.socket}")
-+    '';
++          page = standalone.succeed(f"{' '.join(env)} ${pkgs.fcgi}/bin/cgi-fcgi -bind -connect ${config.nodes.standalone.services.phpfpm.pools.davis.socket}")
++          assert "<title>Davis</title>" in page, page
++          assert "Status: 500" not in page, page
+     '';
  }
