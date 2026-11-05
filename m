@@ -1,15 +1,15 @@
-From: "Naved124" <Naved124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] galmuri: init at 2.40.4
-Date: Thu, 05 Nov 2026 12:51:25 +0000
-Message-ID: <583472.c6658441686@nixpkgs.nixlore.dev>
-In-Reply-To: <583472@nixpkgs.nixlore.dev>
-References: <583472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.auto-entities: 2.8.3 -> 2.8.4
+Date: Thu, 05 Nov 2026 13:34:16 +0000
+Message-ID: <583477.merged.1793885656@nixpkgs.nixlore.dev>
+In-Reply-To: <583477@nixpkgs.nixlore.dev>
+References: <583477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583472#issuecomment-6658441686
-X-GitHub-Login: Naved124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Could you squash this into the init commit? For new packages we keep it to `maintainers: add` + `galmuri: init at 2.40.4`.
+Merged into master as 754f8993b31c7b9ac038f96db75a02edb565a56e.
