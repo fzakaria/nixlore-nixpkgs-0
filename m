@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyscf: 2.14.0 -> 2.15.1
-Date: Thu, 05 Nov 2026 21:20:00 +0000
-Message-ID: <583788.patch.f35352d61f89@nixpkgs.nixlore.dev>
-In-Reply-To: <583788@nixpkgs.nixlore.dev>
-References: <583788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] nextcloud-notify_push: add missing system libs
+Date: Thu, 05 Nov 2026 21:24:29 +0000
+Message-ID: <583769.merged.1793913869@nixpkgs.nixlore.dev>
+In-Reply-To: <583769@nixpkgs.nixlore.dev>
+References: <583769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583788/commits/f35352d61f894b11761c22eb00153f3be4945b5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583769
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index c7d6141f311d..8f9a91bf7f67 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyscf";
--  version = "2.14.0";
-+  version = "2.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyscf";
-     repo = "pyscf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9FyiN5VrFpZ6Q4JFvNn1gVQJq4KQysiL5Sz5E+fSC5U=";
-+    hash = "sha256-NWJJepYNDT3NI/CBKVsK28v1MbmeDz4UC/5mac5oU5E=";
-   };
- 
-   postPatch = ''
+Merged into staging-next as 1d2dfa19c61041efc6cb3a304fe64b4bed2d09cb.
