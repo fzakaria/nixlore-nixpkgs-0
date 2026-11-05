@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Discord's move from Electron to Rust
-Date: Thu, 05 Nov 2026 02:53:54 +0000
-Message-ID: <583381.c6648391549@nixpkgs.nixlore.dev>
-In-Reply-To: <583381@nixpkgs.nixlore.dev>
-References: <583381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.689 -> 8.3.693
+Date: Thu, 05 Nov 2026 05:21:35 +0000
+Message-ID: <583363.r5780245443@nixpkgs.nixlore.dev>
+In-Reply-To: <583363@nixpkgs.nixlore.dev>
+References: <583363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-6648391549
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583363#pullrequestreview-5780245443
+X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is this actually tracking? This seems like just an announcement. Packages are released all the time, we don't really need a dedicated issue for a new package. Maintainers will fix or drop their packages when this future client is released.
+Approved.
+
+Reviewed-by: MrAbhi19 <MrAbhi19@users.noreply.github.com>
