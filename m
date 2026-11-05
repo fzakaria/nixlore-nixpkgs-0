@@ -1,16 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron{,-bin,-chromedriver}: 43 -> 45
-Date: Thu, 05 Nov 2026 18:20:34 +0000
-Message-ID: <582633.c6665754710@nixpkgs.nixlore.dev>
-In-Reply-To: <582633@nixpkgs.nixlore.dev>
-References: <582633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.412 -> 0.413
+Date: Thu, 05 Nov 2026 18:34:16 +0000
+Message-ID: <582639.r5790030863@nixpkgs.nixlore.dev>
+In-Reply-To: <582639@nixpkgs.nixlore.dev>
+References: <582639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582633#issuecomment-6665754710
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582639#pullrequestreview-5790030863
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`isabelle` is failing on hydra, too.
-https://hydra.nixos.org/build/351833461
+Approved.
+
+checked the diff
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
