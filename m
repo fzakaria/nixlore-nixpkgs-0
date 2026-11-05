@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hyprland: make module and package withUWSM work
-Date: Thu, 05 Nov 2026 16:48:02 +0000
-Message-ID: <581387.rc4483298649@nixpkgs.nixlore.dev>
-In-Reply-To: <581387@nixpkgs.nixlore.dev>
-References: <581387@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 17:21:24 +0000
+Message-ID: <581387.rc4483672093@nixpkgs.nixlore.dev>
+In-Reply-To: <581387.rc4483298649@nixpkgs.nixlore.dev>
+References: <581387@nixpkgs.nixlore.dev> <581387.rc4483298649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387#discussion_r4483298649
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581387#discussion_r4483672093
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  withUWSM ? withSystemd,
 > +  withUWSM ? false,
 
-The question here becomes is: whether UWSM is important enough to keep it enabled by default?
-It makes a lot of things easier, indeed.
+As @fufexan said, its optional. Not everyone uses it. Its just a nice integration with systemd for sessions.
 
-Setting it to false here, also means it rebuilding for those who keep it enabled.
+As of now, it isn't important enough.
