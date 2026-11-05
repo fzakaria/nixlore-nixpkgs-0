@@ -1,27 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.46.0 -> 0.47.12
-Date: Wed, 04 Nov 2026 23:33:02 +0000
-Message-ID: <567447.rc4474695470@nixpkgs.nixlore.dev>
-In-Reply-To: <567447.patch.9cb1d67afa75@nixpkgs.nixlore.dev>
-References: <567447@nixpkgs.nixlore.dev> <567447.patch.9cb1d67afa75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.82.2 -> 0.83.1
+Date: Thu, 05 Nov 2026 01:26:11 +0000
+Message-ID: <567324.rc4475485174@nixpkgs.nixlore.dev>
+In-Reply-To: <567324.patch.93b753e89d0f@nixpkgs.nixlore.dev>
+References: <567324@nixpkgs.nixlore.dev> <567324.patch.93b753e89d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567447#discussion_r4474695470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567324#discussion_r4475485174
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opendal/default.nix b/pkgs/development/python-modules/opendal/default.nix
-> @@ -11,14 +11,14 @@
-> [...]
->    pyproject = true;
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -31,29 +35,31 @@
 >  
->    src = fetchFromGitHub {
->      owner = "apache";
->      repo = "opendal";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-OQGpz6o4R0Yp+1vAgFtik/l7wvHwJNcB1BhZLk+BFPg=";
-> +    tag = "v0.59.5";
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "dosbox-staging";
+> -  version = "0.82.2";
+> -  shortRev = "f8c24f8";
+> +  version = "0.83.0";
+> +  shortRev = "7b40053";
 
-Please add a comment to explain the reason for this unusual discrepancy.
+```suggestion
+  version = "0.83.1";
+  shortRev = "15cff04";
+```
