@@ -1,64 +1,24 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: build release-checks during ci
-Date: Thu, 05 Nov 2026 18:10:37 +0000
-Message-ID: <583710.patch.9a8e15eea3ab@nixpkgs.nixlore.dev>
-In-Reply-To: <583710@nixpkgs.nixlore.dev>
-References: <583710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] nixosTests.galene: fix stream test
+Date: Thu, 05 Nov 2026 18:11:03 +0000
+Message-ID: <583711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583710/commits/9a8e15eea3ab38599697820659fc971324c09362
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/build.yml |  8 ++++++--
- ci/default.nix              | 10 ++++++++++
- 2 files changed, 16 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #583513.
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 07625428d553..ce15eb39fe8d 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -35,8 +35,8 @@ jobs:
-         include:
-           - runner: ubuntu-24.04
-             system: x86_64-linux
--            builds: [shell, manual-nixos, lib-tests, lib-tests-lix, tarball]
--            desc: shell, docs, lib, lib-lix, tarball
-+            builds: [shell, manual-nixos, lib-tests, lib-tests-lix, tarball, release-checks]
-+            desc: shell, docs, lib, lib-lix, tarball, release-checks
-           - runner: ubuntu-24.04-arm
-             system: aarch64-linux
-             builds: [shell, manual-nixos, manual-nixpkgs]
-@@ -101,6 +101,10 @@ jobs:
-         if: contains(matrix.builds, 'tarball') && !cancelled()
-         run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A tarball
- 
-+      - name: Build release checks
-+        if: contains(matrix.builds, 'release-checks') && !cancelled()
-+        run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A release-checks
-+
-       - name: Upload NixOS manual
-         if: |
-           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-diff --git a/ci/default.nix b/ci/default.nix
-index cb5dee81b465..64c69c0d19bd 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -94,4 +94,14 @@ rec {
-     inherit pkgs lib-tests;
-     nix = pkgs.nixVersions.latest;
-   };
-+  release-checks = import ../pkgs/top-level/nixpkgs-basic-release-checks.nix {
-+    inherit pkgs;
-+    nixpkgs = {
-+      outPath = pkgs.lib.cleanSource ../.;
-+      revCount = 1234;
-+      shortRev = "abcdef";
-+      revision = "0000000000000000000000000000000000000000";
-+    };
-+    supportedSystems = [ system ];
-+  };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583711
+base-commit: d70a468dc082082bedc027275b3b49ac7007c938
