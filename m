@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecm: 0.35.1 -> 0.36.0
-Date: Thu, 05 Nov 2026 21:19:46 +0000
-Message-ID: <583429.r5792292381@nixpkgs.nixlore.dev>
-In-Reply-To: <583429@nixpkgs.nixlore.dev>
-References: <583429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.foam.foam-vscode: 0.46.0 -> 0.47.1
+Date: Thu, 05 Nov 2026 21:20:07 +0000
+Message-ID: <583435.r5792296486@nixpkgs.nixlore.dev>
+In-Reply-To: <583435@nixpkgs.nixlore.dev>
+References: <583435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583429#pullrequestreview-5792292381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583435#pullrequestreview-5792296486
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
