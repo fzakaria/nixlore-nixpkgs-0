@@ -1,35 +1,75 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] opentimelineio: fix not actually building against rapidjson
-Date: Thu, 05 Nov 2026 03:48:42 +0000
-Message-ID: <583448.patch.58903c699450@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] blender: improve handling of overridden inputs
+Date: Thu, 05 Nov 2026 03:48:43 +0000
+Message-ID: <583448.patch.3bb594a2fd60@nixpkgs.nixlore.dev>
 In-Reply-To: <583448@nixpkgs.nixlore.dev>
 References: <583448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448/commits/58903c699450f376b4b5802e83f2af01b1005584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448/commits/3bb594a2fd605432da5a2cb7556a4c967b0e959b
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream will default to using its vendored RapidJSON src, but that is
-in a Git module (so not present in the src here), and upstream has a bug
-(fixed upstream in 3a635fa97a798832a3bcec6963159638106bdd7b) that will
-silently just not build against RapidJSON if vendored src is not
-present. So specify this flag to ensure it looks for system RapidJSON.
+`stdenv` and `libdecor` from the inputs should never be used as-is
+except for their redefinition. Because of how Nix works, cannot do e.g.
+`let stdenv = stdenv;`, so instead chain `let`s to allow shadowing. An
+alternative is doing `{ stdenv, ... }@args: let stdenv = args.stdenv`,
+but that has the downside that some static analysis cannot understand
+that `stdenv` fn param is used.
 ---
- pkgs/by-name/op/opentimelineio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/bl/blender/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/op/opentimelineio/package.nix b/pkgs/by-name/op/opentimelineio/package.nix
-index c74781883825..52738e6fcbe7 100644
---- a/pkgs/by-name/op/opentimelineio/package.nix
-+++ b/pkgs/by-name/op/opentimelineio/package.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-DOTIO_DEPENDENCIES_INSTALL=0"
-     "-DOTIO_FIND_IMATH=1"
-+    "-DOTIO_FIND_RAPIDJSON=1"
-   ];
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 172fd2817a1d..b58895ff4098 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -99,6 +99,16 @@
+ let
+   stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
  
-   meta = {
++  libdecor' = libdecor.overrideAttrs (old: {
++    # Blender uses private APIs, need to patch to expose them
++    patches = (old.patches or [ ]) ++ [ ./libdecor.patch ];
++  });
++in
++
++let
++  stdenv = stdenv';
++  libdecor = libdecor';
++
+   embreeSupport =
+     (!stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) || stdenv.hostPlatform.isDarwin;
+   openImageDenoiseSupport =
+@@ -111,11 +121,6 @@ let
+     opensubdiv = old.opensubdiv.override { inherit cudaSupport; };
+   });
+ 
+-  libdecor' = libdecor.overrideAttrs (old: {
+-    # Blender uses private APIs, need to patch to expose them
+-    patches = (old.patches or [ ]) ++ [ ./libdecor.patch ];
+-  });
+-
+   # See build_files/config/pipeline_config.yaml in upstream source for version
+   optix = fetchFromGitHub {
+     owner = "NVIDIA";
+@@ -125,7 +130,7 @@ let
+   };
+ in
+ 
+-stdenv'.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "blender";
+   version = "5.2.3";
+ 
+@@ -358,7 +363,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   ++ lib.optionals openUsdSupport [ pyPkgsOpenusd ]
+   ++ lib.optionals waylandSupport [
+     dbus
+-    libdecor'
++    libdecor
+     libffi
+     libxkbcommon
+     wayland
