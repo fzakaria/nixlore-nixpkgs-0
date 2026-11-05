@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-tools: 100.19.1 -> 100.20.1
-Date: Thu, 05 Nov 2026 00:55:57 +0000
-Message-ID: <583258.merged.1793840157@nixpkgs.nixlore.dev>
-In-Reply-To: <583258@nixpkgs.nixlore.dev>
-References: <583258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xenstore: 2.3.0 -> 2.4.1
+Date: Thu, 05 Nov 2026 00:57:40 +0000
+Message-ID: <583285.merged.1793840260@nixpkgs.nixlore.dev>
+In-Reply-To: <583285@nixpkgs.nixlore.dev>
+References: <583285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583285
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b4e77fd4f67dab4c01da9635ca5fe4ce8425270.
+Merged into master as 981f2c6894c58d1359dc333fff05fd1a0116d9cc.
