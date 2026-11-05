@@ -1,42 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tes3cmd: modernize
-Date: Thu, 05 Nov 2026 14:57:40 +0000
-Message-ID: <583647.c6661193681@nixpkgs.nixlore.dev>
-In-Reply-To: <583647@nixpkgs.nixlore.dev>
-References: <583647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] openssh: 10.6p1 -> 10.6p2; openssh_hpn: 10.5p1 -> 10.6p2; openssh_gssapi: 10.4p1 -> 10.6p2
+Date: Thu, 05 Nov 2026 14:57:49 +0000
+Message-ID: <583649.r5786986419@nixpkgs.nixlore.dev>
+In-Reply-To: <583649@nixpkgs.nixlore.dev>
+References: <583649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583647#issuecomment-6661193681
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583649#pullrequestreview-5786986419
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
-
-Command: `nixpkgs-review pr 583647`
-Commit: [`6c88ee54a0d7225d33ee2c98be43434536a2dedc`](https://github.com/NixOS/nixpkgs/commit/6c88ee54a0d7225d33ee2c98be43434536a2dedc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c88ee54a0d7225d33ee2c98be43434536a2dedc..pull/583647/head))
-Merge: [`7b1df5377cd9723b96544e5d31f43f8c2b729051`](https://github.com/NixOS/nixpkgs/commit/7b1df5377cd9723b96544e5d31f43f8c2b729051)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/42049005987/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- portmod
-:white_check_mark: 1 package built:
-
-- tes3cmd
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- portmod
-:white_check_mark: 1 package built:
-
-- tes3cmd
+The PR's base branch is set to `release-26.05`, but this PR causes 2724 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
