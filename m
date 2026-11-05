@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] woodpecker-plugin-git: 2.11.0 -> 2.12.0
-Date: Thu, 05 Nov 2026 08:12:45 +0000
-Message-ID: <583510.patch.1adbdabd549a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] link-grammar: 5.13.0 -> 5.13.2
+Date: Thu, 05 Nov 2026 08:12:46 +0000
+Message-ID: <583510.patch.2118e64f87ac@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/1adbdabd549ae38e74deed9bbe7059ee733749fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/2118e64f87ac88591eea854a6f8d224bbd08d1fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wo/woodpecker-plugin-git/package.nix | 4 ++--
+ pkgs/by-name/li/link-grammar/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wo/woodpecker-plugin-git/package.nix b/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-index 209a5ff8a55c..613b1caa15c2 100644
---- a/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-+++ b/pkgs/by-name/wo/woodpecker-plugin-git/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/li/link-grammar/package.nix b/pkgs/by-name/li/link-grammar/package.nix
+index ab5d87c6f85d..d72a3f3f9555 100644
+--- a/pkgs/by-name/li/link-grammar/package.nix
++++ b/pkgs/by-name/li/link-grammar/package.nix
+@@ -16,7 +16,7 @@ let
  
- buildGoModule (finalAttrs: {
-   pname = "woodpecker-plugin-git";
--  version = "2.11.0";
-+  version = "2.12.0";
+   link-grammar = stdenv.mkDerivation (finalAttrs: {
+     pname = "link-grammar";
+-    version = "5.13.0";
++    version = "5.13.2";
  
-   src = fetchFromGitHub {
-     owner = "woodpecker-ci";
-     repo = "plugin-git";
-     tag = finalAttrs.version;
--    hash = "sha256-5LcIs+EFKfS5vutRsT+X34XawX+AHdkEych6Sn4hJaM=";
-+    hash = "sha256-mLGGMt8XGbc235oLl/gcRLLIEioQEfzUgq6ofx4L7Tw=";
-   };
+     outputs = [
+       "bin"
+@@ -27,7 +27,7 @@ let
  
-   vendorHash = "sha256-d9FbboPtqh856zcsDOvm3uzLUsU7PuvaUiO1/U1kooM=";
+     src = fetchurl {
+       url = "https://www.gnucash.org/link-grammar/downloads/${finalAttrs.version}/link-grammar-${finalAttrs.version}.tar.gz";
+-      hash = "sha256-5qDJBd+xdfNZefA1CgzzxnyzimgZ2fK3PGhN/nKpQd8=";
++      hash = "sha256-NvbIC25fJCDjiYgT8e/bxxHOruyapYRlKevLDGdHsl4=";
+     };
+ 
+     nativeBuildInputs = [
