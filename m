@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlyre: 0.13.0 -> 0.14.0
-Date: Thu, 05 Nov 2026 11:49:17 +0000
-Message-ID: <583303.c6657227893@nixpkgs.nixlore.dev>
-In-Reply-To: <583303@nixpkgs.nixlore.dev>
-References: <583303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.52.0 -> 5.53.0
+Date: Thu, 05 Nov 2026 12:01:50 +0000
+Message-ID: <583297.c6657465222@nixpkgs.nixlore.dev>
+In-Reply-To: <583297@nixpkgs.nixlore.dev>
+References: <583297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583303#issuecomment-6657227893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583297#issuecomment-6657465222
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583587
+@NixOS/nixpkgs-merge-bot merge
