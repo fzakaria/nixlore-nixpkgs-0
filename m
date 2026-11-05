@@ -1,27 +1,27 @@
 From: "mosra" <mosra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
-Date: Thu, 05 Nov 2026 21:22:51 +0000
-Message-ID: <583190.rc4486231608@nixpkgs.nixlore.dev>
-In-Reply-To: <583190.patch.15095cc184f3@nixpkgs.nixlore.dev>
-References: <583190@nixpkgs.nixlore.dev> <583190.patch.15095cc184f3@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 21:26:50 +0000
+Message-ID: <583190.rc4486270390@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.patch.8f92a5b17173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4486231608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4486270390
 X-GitHub-Login: mosra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
-> @@ -0,0 +1,179 @@
+> diff --git a/pkgs/by-name/ma/magnum-plugins/package.nix b/pkgs/by-name/ma/magnum-plugins/package.nix
+> @@ -0,0 +1,187 @@
 > [...]
-> +  withSDL2Application ? true,
-> +  withStbImageImporter ? false,
-> +  withWindowlessGlxApplication ? true,
-> +  # keep-sorted end
+> +  preCheck = ''
+> +    # Point Corrade to the built plugins in the build directory
+> +    export CORRADE_PLUGIN_PATH="$buildDir/lib/magnum"
+> +  '';
 > +
-> +  # failing
-> +  #  Starting Magnum::Vk::Test::ShaderTest with 12 test cases...
-> +  # magnum> Utility::Path::read(): can't open ShaderTestFiles/vert-frag.spv: error 2 (No such file or directory)
+> +  # FIXME:
+> +  # Failing tests are :
+> +  # - AssimpImporter -> probably due to ASSIMP 6 not being fully supported upstream
 
-The file is here: https://github.com/mosra/magnum/tree/master/src/Magnum/Vk/Test/ShaderTestFiles and CMake should propagate its location to the test file correctly, same as in any other tests that load files. Frankly not sure what could be different here :)
+Yeah, sorry, I'm aware of two failing tests for it right now, didn't get the courage to investigate those yet. It's either a known bug no longer being a bug, or a known-to-work-before code path being now broken in Assimp 6.
