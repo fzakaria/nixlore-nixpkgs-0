@@ -1,205 +1,114 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixosTests.filesender: simplify and move to directory
-Date: Thu, 05 Nov 2026 15:30:42 +0000
-Message-ID: <583660.patch.255dd4bd9bf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixosTests.filesender: add oidc test
+Date: Thu, 05 Nov 2026 15:30:43 +0000
+Message-ID: <583660.patch.405105e2758b@nixpkgs.nixlore.dev>
 In-Reply-To: <583660@nixpkgs.nixlore.dev>
 References: <583660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583660/commits/255dd4bd9bf28096abc88abd4da76a856474acf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583660/commits/405105e2758bd23da5eba1fbd4ce9a90bac004c7
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-By: `DeepSeek V4.1 Flash Free` wrote a draft for auth checking
+and `Claude Sonnet 5.5` improved it. The result is clear and it makes
+sense to me.
 ---
- nixos/tests/all-tests.nix            |   2 +-
- nixos/tests/filesender.nix           | 130 ---------------------------
- nixos/tests/filesender/auth-fake.nix |  48 ++++++++++
- nixos/tests/filesender/default.nix   |   7 ++
- 4 files changed, 56 insertions(+), 131 deletions(-)
- delete mode 100644 nixos/tests/filesender.nix
- create mode 100644 nixos/tests/filesender/auth-fake.nix
- create mode 100644 nixos/tests/filesender/default.nix
+ nixos/tests/filesender/auth-oidc.nix | 155 +++++++++++++++++++++++++++
+ nixos/tests/filesender/default.nix   |   1 +
+ 2 files changed, 156 insertions(+)
+ create mode 100644 nixos/tests/filesender/auth-oidc.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a948e2e04eab..5e563208970d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -644,7 +644,7 @@ in
-   ferretdb = import ./ferretdb.nix { inherit pkgs runTest; };
-   fider = runTest ./fider.nix;
-   filebrowser = runTest ./filebrowser.nix;
--  filesender = runTest ./filesender.nix;
-+  filesender = import ./filesender { inherit runTest; };
-   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
-   firefly-iii = runTest ./firefly-iii.nix;
-   firefly-iii-data-importer = runTest ./firefly-iii-data-importer.nix;
-diff --git a/nixos/tests/filesender.nix b/nixos/tests/filesender.nix
-deleted file mode 100644
-index 17ded4827bda..000000000000
---- a/nixos/tests/filesender.nix
-+++ /dev/null
-@@ -1,130 +0,0 @@
--{ pkgs, lib, ... }:
--{
--  name = "filesender";
--  meta = {
--    maintainers = with lib.maintainers; [ nhnn ];
--    broken = pkgs.stdenv.hostPlatform.isAarch64; # selenium.common.exceptions.WebDriverException: Message: Unsupported platform/architecture combination: linux/aarch64
--  };
--
--  nodes.filesender =
--    { ... }:
--    let
--      format = pkgs.formats.php { };
--    in
--    {
--      networking.firewall.allowedTCPPorts = [ 80 ];
--
--      services.filesender.enable = true;
--      services.filesender.localDomain = "filesender";
--      services.filesender.settings = {
--        auth_sp_saml_authentication_source = "default";
--        auth_sp_saml_uid_attribute = "uid";
--        storage_filesystem_path = "/tmp";
--        site_url = "http://filesender";
--        force_ssl = false;
--        admin = "";
--        admin_email = "admin@localhost";
--        email_reply_to = "noreply@localhost";
--      };
--    };
--
--  nodes.client =
--    {
--      pkgs,
--      nodes,
--      ...
--    }:
--    let
--      filesenderIP = (builtins.head (nodes.filesender.networking.interfaces.eth1.ipv4.addresses)).address;
--    in
--    {
--      networking.hosts.${filesenderIP} = [ "filesender" ];
--
--      environment.systemPackages =
--        let
--          username = "user";
--          password = "password";
--          browser-test =
--            pkgs.writers.writePython3Bin "browser-test"
--              {
--                libraries = [ pkgs.python3Packages.selenium ];
--                flakeIgnore = [
--                  "E124"
--                  "E501"
--                ];
--              }
--              ''
--                from selenium.webdriver.common.by import By
--                from selenium.webdriver import Firefox
--                from selenium.webdriver.firefox.options import Options
--                from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
--                from selenium.webdriver.firefox.service import Service
--                from selenium.webdriver.support.ui import WebDriverWait
--                from selenium.webdriver.support import expected_conditions as EC
--                from subprocess import STDOUT
--                import string
--                import random
--                import logging
--                import time
--                selenium_logger = logging.getLogger("selenium")
--                selenium_logger.setLevel(logging.DEBUG)
--                selenium_logger.addHandler(logging.StreamHandler())
--                profile = FirefoxProfile()
--                profile.set_preference("browser.download.folderList", 2)
--                profile.set_preference("browser.download.manager.showWhenStarting", False)
--                profile.set_preference("browser.download.dir", "/tmp/firefox")
--                profile.set_preference("browser.helperApps.neverAsk.saveToDisk", "text/plain;text/txt")
--                options = Options()
--                options.profile = profile
--                options.add_argument('--headless')
--                service = Service(log_output=STDOUT)
--                driver = Firefox(options=options)
--                driver.set_window_size(1024, 768)
--                driver.implicitly_wait(30)
--                driver.get('http://filesender/')
--                wait = WebDriverWait(driver, 20)
--                wait.until(EC.title_contains("FileSender"))
--                driver.find_element(By.ID, "btn_logon").click()
--                wait.until(EC.title_contains("Enter your username and password"))
--                driver.find_element(By.ID, 'username').send_keys(
--                    '${username}'
--                )
--                driver.find_element(By.ID, 'password').send_keys(
--                    '${password}'
--                )
--                driver.find_element(By.ID, "submit_button").click()
--                wait.until(EC.title_contains("FileSender"))
--                wait.until(EC.presence_of_element_located((By.ID, "topmenu_logoff")))
--                test_string = "".join(random.choices(string.ascii_uppercase + string.digits, k=20))
--                with open("/tmp/test_file.txt", "w") as file:
--                    file.write(test_string)
--                driver.find_element(By.ID, "files").send_keys("/tmp/test_file.txt")
--                time.sleep(2)
--                driver.find_element(By.CSS_SELECTOR, '.start').click()
--                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".download_link")))
--                download_link = driver.find_element(By.CSS_SELECTOR, '.download_link > textarea').get_attribute('value').strip()
--                driver.get(download_link)
--                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".download")))
--                driver.find_element(By.CSS_SELECTOR, '.download').click()
--                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".ui-dialog-buttonset > button:nth-child(2)")))
--                driver.find_element(By.CSS_SELECTOR, ".ui-dialog-buttonset > button:nth-child(2)").click()
--                driver.close()
--                driver.quit()
--              '';
--        in
--        [
--          pkgs.firefox-unwrapped
--          pkgs.geckodriver
--          browser-test
--        ];
--    };
--
--  testScript = ''
--    start_all()
--    filesender.wait_for_file("/run/phpfpm/filesender.sock")
--    filesender.wait_for_open_port(80)
--    if "If you have received an invitation to access this site as a guest" not in client.wait_until_succeeds("curl -sS -f http://filesender"):
--      raise Exception("filesender returned invalid html")
--    client.succeed("browser-test")
--  '';
--}
-diff --git a/nixos/tests/filesender/auth-fake.nix b/nixos/tests/filesender/auth-fake.nix
+diff --git a/nixos/tests/filesender/auth-oidc.nix b/nixos/tests/filesender/auth-oidc.nix
 new file mode 100644
-index 000000000000..280ef51751a1
+index 000000000000..4349fa2f5044
 --- /dev/null
-+++ b/nixos/tests/filesender/auth-fake.nix
-@@ -0,0 +1,48 @@
++++ b/nixos/tests/filesender/auth-oidc.nix
+@@ -0,0 +1,155 @@
 +{
-+  pkgs,
 +  lib,
 +  ...
 +}:
++
++let
++  oidcPort = 5556;
++  oidcIssuer = "http://127.0.0.1:${toString oidcPort}/dex";
++
++  siteUrl = "http://localhost";
++
++  user = {
++    username = "user";
++    password = "password";
++  };
++in
++
 +{
-+  name = "FileSender";
++  name = "FileSender with OIDC";
 +  meta.teams = with lib.teams; [ ngi ];
 +
 +  nodes.filesender =
-+    { pkgs, lib, ... }:
++    { ... }:
 +    {
 +      services.filesender = {
 +        enable = true;
 +        localDomain = "localhost";
-+        auth.backend = "fake";
 +
 +        settings = {
++          site_url = siteUrl;
 +          force_ssl = false;
-+          admin = "user";
++          admin = user.username;
 +          admin_email = "admin@localhost";
 +          email_reply_to = "noreply@localhost";
 +        };
++
++        auth = {
++          oidc = {
++            issuer = oidcIssuer;
++            clientID = "filesender";
++            clientSecretFile = "/etc/dex/filesender-secret";
++            uidAttribute = "email";
++          };
++          backend = "oidc";
++        };
++      };
++
++      services.dex = {
++        enable = true;
++
++        settings = {
++          issuer = oidcIssuer;
++          storage.type = "memory";
++          web.http = "127.0.0.1:${toString oidcPort}";
++          oauth2.skipApprovalScreen = true;
++
++          staticClients = [
++            {
++              id = "filesender";
++              name = "FileSender";
++              redirectURIs = [ "${siteUrl}/oidc.php" ];
++              secretFile = "/etc/dex/filesender-secret";
++            }
++          ];
++
++          connectors = [
++            {
++              type = "mockPassword";
++              id = "mock";
++              name = "Test";
++              config = {
++                inherit (user) username password;
++              };
++            }
++          ];
++        };
++      };
++
++      # WARN: This is world-readable. Don't do this in production !!!
++      environment.etc."dex/filesender-secret" = {
++        mode = "0444";
++        text = "filesender-secret";
 +      };
 +
 +      networking.firewall.allowedTCPPorts = [
@@ -210,31 +119,76 @@ index 000000000000..280ef51751a1
 +  testScript =
 +    # python
 +    ''
++      import re
++      from shlex import quote
++
++      SITE_URL = "${siteUrl}"
++      ISSUER = "${oidcIssuer}"
++      USERNAME = "${user.username}"
++      PASSWORD = "${user.password}"
++      COOKIE_JAR = "/tmp/cookies"
++
++
++      def curl(url, *flags):
++          """GET/POST `url` like a browser (persistent cookie jar) and return the body."""
++          cmd = ["curl", "-fsS", "-b", COOKIE_JAR, "-c", COOKIE_JAR, *flags, url]
++          return filesender.succeed(" ".join(quote(arg) for arg in cmd))
++
++
++      def redirect_target(url, *flags):
++          """Request `url` without following redirects and return where it points to."""
++          target = curl(url, "-o", "/dev/null", "-w", "%{redirect_url}", *flags)
++          assert target, f"expected {url} to redirect"
++          return target
++
++
 +      start_all()
 +
-+      filesender.wait_for_unit("phpfpm-filesender.service")
-+      filesender.wait_for_open_port(80)
++      with subtest("FileSender and Dex are up"):
++          filesender.wait_for_unit("phpfpm-filesender.service")
++          filesender.wait_for_open_port(80)
 +
-+      filesender.succeed("curl -sS -f http://localhost/ -o /tmp/filesender.html")
-+      filesender.succeed("grep -q 'FileSender' /tmp/filesender.html")
++          filesender.wait_for_unit("dex.service")
++          filesender.wait_for_open_port(${toString oidcPort})
 +
-+      filesender.succeed(
-+        "sudo -u postgres psql -d filesender -tAc 'select count(*) from transfers'"
-+      )
++          filesender.wait_until_succeeds(
++              f"curl -fsS -o /dev/null {ISSUER}/.well-known/openid-configuration"
++          )
++
++      with subtest("FileSender redirects an anonymous visitor to Dex"):
++          dex_auth_url = redirect_target(f"{SITE_URL}/oidc.php?action=login&target=%2F")
++
++      with subtest("Dex serves the login form"):
++          login_form = curl(dex_auth_url, "-L")
++          match = re.search(r'state=([^"]+)">', login_form)
++          assert match, "no state found in Dex login form"
++          state = match.group(1)
++
++      with subtest("Submitting valid credentials redirects back to FileSender"):
++          callback_url = redirect_target(
++              f"{ISSUER}/auth/mock/login?back=&state={state}",
++              "-d", f"login={USERNAME}",
++              "-d", f"password={PASSWORD}",
++          )
++
++      with subtest("FileSender exchanges the code and starts a session"):
++          page = curl(callback_url, "-L")
++          assert "topmenu_user" in page, "login did not produce an authenticated page"
++
++      with subtest("The session gives access to the user page"):
++          user_page = curl(f"{SITE_URL}/?s=user", "-L")
++          assert USERNAME in user_page, "user page does not mention the logged-in user"
 +    '';
 +
 +  interactive.sshBackdoor.enable = true;
 +}
 diff --git a/nixos/tests/filesender/default.nix b/nixos/tests/filesender/default.nix
-new file mode 100644
-index 000000000000..c823bcc7249e
---- /dev/null
+index c823bcc7249e..0383a9604471 100644
+--- a/nixos/tests/filesender/default.nix
 +++ b/nixos/tests/filesender/default.nix
-@@ -0,0 +1,7 @@
-+{
-+  runTest,
-+  ...
-+}:
-+{
-+  auth-fake = runTest ./auth-fake.nix;
-+}
+@@ -4,4 +4,5 @@
+ }:
+ {
+   auth-fake = runTest ./auth-fake.nix;
++  auth-oidc = runTest ./auth-oidc.nix;
+ }
