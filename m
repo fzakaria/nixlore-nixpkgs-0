@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 3.11.27 -> 3.11.29
-Date: Thu, 05 Nov 2026 09:21:38 +0000
-Message-ID: <583534.patch.12591781dd3c@nixpkgs.nixlore.dev>
-In-Reply-To: <583534@nixpkgs.nixlore.dev>
-References: <583534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zizmor: 1.31.1 -> 1.32.0
+Date: Thu, 05 Nov 2026 09:22:39 +0000
+Message-ID: <583535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583534/commits/12591781dd3cf7551def4f461bae689ff5d6a74b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqldef/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #582925.
 
-diff --git a/pkgs/by-name/sq/sqldef/package.nix b/pkgs/by-name/sq/sqldef/package.nix
-index 9adf91eb0302..20de510ca5c7 100644
---- a/pkgs/by-name/sq/sqldef/package.nix
-+++ b/pkgs/by-name/sq/sqldef/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sqldef";
--  version = "3.11.27";
-+  version = "3.11.29";
- 
-   src = fetchFromGitHub {
-     owner = "sqldef";
-     repo = "sqldef";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VZtmbtrLzsH1mSNSoscQpwqRR1E3Aqa5nZW9nExtD8Y=";
-+    hash = "sha256-vgAVU0wKhkSsvoS+E+HFi7lE4B98u7gcQbeHl8TMTFY=";
-   };
- 
-   proxyVendor = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583535
+base-commit: c56a87d8e41ce69bd2af57eb35dcc117a9dfca33
