@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuban: 0.9.1 -> 0.10.2
-Date: Thu, 05 Nov 2026 08:38:08 +0000
-Message-ID: <558219.merged.1793867888@nixpkgs.nixlore.dev>
-In-Reply-To: <558219@nixpkgs.nixlore.dev>
-References: <558219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndi: replace/rename from ndi-6
+Date: Thu, 05 Nov 2026 13:32:23 +0000
+Message-ID: <558084.merged.1793885543@nixpkgs.nixlore.dev>
+In-Reply-To: <558084@nixpkgs.nixlore.dev>
+References: <558084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558084
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bbbb015bcc369858cec9e63940e892d5ea4b891.
+Merged into master as 52f035e0ff07ed1c6cc87ea16b77f233d2e1adb8.
