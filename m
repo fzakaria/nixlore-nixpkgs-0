@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.9.0 -> 1.10.0
-Date: Thu, 05 Nov 2026 12:02:33 +0000
-Message-ID: <583551.merged.1793880153@nixpkgs.nixlore.dev>
-In-Reply-To: <583551@nixpkgs.nixlore.dev>
-References: <583551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: use system aws-lc
+Date: Thu, 05 Nov 2026 13:40:50 +0000
+Message-ID: <583550.r5785826052@nixpkgs.nixlore.dev>
+In-Reply-To: <583550@nixpkgs.nixlore.dev>
+References: <583550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583551
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583550#pullrequestreview-5785826052
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13cfef8b9cb25a7bf134c212fc4d317f40619a6.
+Approved.
+
+built on top of staging-next, where this appears to link correctly and the binary seems to run.
+
+i have not done any extensive testing of this program, since im unfamiliar with it. i'll leave that to you as the maintainer; once you do some testing, feel free to merge with `@NixOS/nixpkgs-merge-bot merge`, which this approval should let you do.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
