@@ -1,52 +1,37 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ark-pixel-font: fix license
-Date: Thu, 05 Nov 2026 10:38:24 +0000
-Message-ID: <583567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ark-pixel-font: fix license
+Date: Thu, 05 Nov 2026 10:38:25 +0000
+Message-ID: <583567.patch.40b9f964068a@nixpkgs.nixlore.dev>
+In-Reply-To: <583567@nixpkgs.nixlore.dev>
+References: <583567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583567/commits/40b9f964068a2da560c688a70251a35af8de8eed
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TakWolf/ark-pixel-font/tree/2025.08.24#%E8%AE%B8%E5%8F%AF%E8%AF%81
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-meta.license doc - https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#license-var-meta-license
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583567
-base-commit: b991528708734c99032606f915c273560b60794c
+ pkgs/by-name/ar/ark-pixel-font/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
+index e458a9c6ca95..bd5557749694 100644
+--- a/pkgs/by-name/ar/ark-pixel-font/package.nix
++++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
+@@ -57,7 +57,12 @@ python3Packages.buildPythonApplication rec {
+   meta = {
+     description = "Open source pan-CJK pixel font";
+     homepage = "https://ark-pixel-font.takwolf.com/";
+-    license = lib.licenses.ofl;
++    license =
++      with lib.licenses;
++      AND [
++        ofl
++        mit
++      ];
+     maintainers = with lib.maintainers; [ h7x4 ];
+     platforms = lib.platforms.all;
+   };
