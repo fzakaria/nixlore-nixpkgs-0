@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] gnome: 50.5 -> 50.6
-Date: Thu, 05 Nov 2026 22:18:00 +0000
-Message-ID: <575751.merged.1793917080@nixpkgs.nixlore.dev>
-In-Reply-To: <575751@nixpkgs.nixlore.dev>
-References: <575751@nixpkgs.nixlore.dev>
+Subject: Re: libsidplayfp through 3.1.1 Heap Out-of-Bounds Read via SidTuneBase::acceptSidTune
+Date: Thu, 05 Nov 2026 22:31:15 +0000
+Message-ID: <575910.c6671248271@nixpkgs.nixlore.dev>
+In-Reply-To: <575910@nixpkgs.nixlore.dev>
+References: <575910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575751
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575910#issuecomment-6671248271
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7bad46719cfe15961742a3d771052dc34e3f5a6b.
+My understanding is that this can be closed, as the CVE should be patched on all *currently supported* branches of NixOS. I'm unsure why 25.11 is being mentioned in the report, as that release is EOL…
