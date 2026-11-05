@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-cudnn-frontend: 1.32.1 -> 1.32.2
-Date: Thu, 05 Nov 2026 19:13:49 +0000
-Message-ID: <583735.closed.1793906029@nixpkgs.nixlore.dev>
-In-Reply-To: <583735@nixpkgs.nixlore.dev>
-References: <583735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.97 -> 0.0.98
+Date: Thu, 05 Nov 2026 19:14:50 +0000
+Message-ID: <583704.merged.1793906090@nixpkgs.nixlore.dev>
+In-Reply-To: <583704@nixpkgs.nixlore.dev>
+References: <583704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583704
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-nixos as f1541b071feaff0b21937d07e989ddd207f4fcf9.
