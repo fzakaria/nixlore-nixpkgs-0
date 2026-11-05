@@ -1,49 +1,52 @@
-From: "m15a" <m15a@users.noreply.github.com>
+From: "NACAMURA Mitsuhiro" <m15@m15a.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibiman: enable Darwin
-Date: Thu, 05 Nov 2026 06:59:43 +0000
-Message-ID: <583490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibiman: enable Darwin
+Date: Thu, 05 Nov 2026 06:59:44 +0000
+Message-ID: <583490.patch.f409b494dcec@nixpkgs.nixlore.dev>
+In-Reply-To: <583490@nixpkgs.nixlore.dev>
+References: <583490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583490/commits/f409b494dcec9c4103913cc12d2d983c78d446fc
 X-GitHub-Login: m15a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to use bibiman on Darwin.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583490
-base-commit: 02f90a87cdef44d47d40505c11002a62b22b960e
+ pkgs/by-name/bi/bibiman/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
+index 4b45604bc155..acbfab2f616d 100644
+--- a/pkgs/by-name/bi/bibiman/package.nix
++++ b/pkgs/by-name/bi/bibiman/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   nix-update-script,
+   rustPlatform,
++  stdenv,
+   versionCheckHook,
+ }:
+ 
+@@ -19,9 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-AvbJmo9S0rKZPDzbTsUxEpB7eQPTpl/ShYEu/ANA94I=";
+ 
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
++  nativeInstallCheckInputs = lib.optionals (
++    # Error: Operation not permitted (os error 1)
++    !stdenv.hostPlatform.isDarwin
++  ) [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -32,6 +34,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ clementpoiret ];
+     mainProgram = "bibiman";
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; linux ++ darwin;
+   };
+ })
