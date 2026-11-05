@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wowup-cf: 2.24.1 -> 2.25.4
-Date: Thu, 05 Nov 2026 16:13:49 +0000
-Message-ID: <583672.patch.ac0ce2ce3182@nixpkgs.nixlore.dev>
-In-Reply-To: <583672@nixpkgs.nixlore.dev>
-References: <583672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] copilot-language-server: prune non-target platform SDK packages
+Date: Thu, 05 Nov 2026 16:14:09 +0000
+Message-ID: <583673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583672/commits/ac0ce2ce3182d8884a1901001cdf4435a0fc0421
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583673
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wowup-cf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`before: "/nix/store/<hash>-copilot-language-server-1.565.3        1.0 GiB"`
+`after:  "/nix/store/<hash>-copilot-language-server-1.565.3      392.3 MiB"`
 
-diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
-index 05c1e4667f07..01ad848cca9d 100644
---- a/pkgs/by-name/wo/wowup-cf/package.nix
-+++ b/pkgs/by-name/wo/wowup-cf/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "2.24.1";
-+  version = "2.25.4";
-   pname = "wowup-cf";
- 
-   src = fetchurl {
-     url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
--    hash = "sha256-dK3fKTnS2jFAa3P0gI4WNjz8vbHaM7lOy+fBaD9vqxs=";
-+    hash = "sha256-tKOFboaUo1wgLJ2xjLPOyqHrf8Do+oS0ZzL2fcs8Jc4=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583673
+base-commit: eb9add997a73a343fa763d1c54c25adb3333f17b
