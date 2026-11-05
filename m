@@ -1,27 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentofu, terraform: refactor, use finalAttrs pattern
-Date: Thu, 05 Nov 2026 04:55:02 +0000
-Message-ID: <582657.rc4476743698@nixpkgs.nixlore.dev>
-In-Reply-To: <582657.rc4465382564@nixpkgs.nixlore.dev>
-References: <582657@nixpkgs.nixlore.dev> <582657.rc4465382564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liana: 15.0 -> 16.0
+Date: Thu, 05 Nov 2026 05:11:40 +0000
+Message-ID: <582650.r5780160841@nixpkgs.nixlore.dev>
+In-Reply-To: <582650@nixpkgs.nixlore.dev>
+References: <582650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582657#discussion_r4476743698
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582650#pullrequestreview-5780160841
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
-> @@ -5,203 +5,170 @@
-> [...]
-> +buildGo127Module (finalAttrs: {
-> +  pname = "terraform";
-> +  version = "1.17.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hashicorp";
-> +    repo = "terraform";
-> +    rev = "v${finalAttrs.version}";
+Approved.
 
-Opened another PR for these changes: https://github.com/NixOS/nixpkgs/pull/583467
+Reviewed-by: dunxen <dunxen@users.noreply.github.com>
