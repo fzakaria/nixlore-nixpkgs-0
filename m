@@ -1,49 +1,59 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gickup: drop
-Date: Thu, 05 Nov 2026 19:22:32 +0000
-Message-ID: <583752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gickup: drop
+Date: Thu, 05 Nov 2026 19:22:33 +0000
+Message-ID: <583752.patch.c9ac27bfb5a6@nixpkgs.nixlore.dev>
+In-Reply-To: <583752@nixpkgs.nixlore.dev>
+References: <583752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583752/commits/c9ac27bfb5a6ddcb36d7cb6b6f8072a3bfe3e137
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Removing package as I will no longer maintain and it would become unmaintained
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583752
-base-commit: 25e2e47820acbc56e353767588b429d3ac17c6d9
+ pkgs/by-name/gi/gickup/package.nix | 33 ------------------------------
+ 1 file changed, 33 deletions(-)
+ delete mode 100644 pkgs/by-name/gi/gickup/package.nix
+
+diff --git a/pkgs/by-name/gi/gickup/package.nix b/pkgs/by-name/gi/gickup/package.nix
+deleted file mode 100644
+index f68b4695e941..000000000000
+--- a/pkgs/by-name/gi/gickup/package.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  nix-update-script,
+-}:
+-
+-buildGoModule (finalAttrs: {
+-  pname = "gickup";
+-  version = "0.10.45";
+-
+-  src = fetchFromGitHub {
+-    owner = "cooperspencer";
+-    repo = "gickup";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-oVvL5BZYZZCfkGK9ABcppbddKuzykZv1OtBvKElaStI=";
+-  };
+-
+-  vendorHash = "sha256-2SwjvITyo6z34MZ7gSbSQ1PeW0aO4MRi2DzYgqGcOvk=";
+-
+-  ldflags = [ "-X main.version=${finalAttrs.version}" ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Tool to backup repositories";
+-    homepage = "https://github.com/cooperspencer/gickup";
+-    changelog = "https://github.com/cooperspencer/gickup/releases/tag/v${finalAttrs.version}";
+-    maintainers = with lib.maintainers; [ adamcstephens ];
+-    mainProgram = "gickup";
+-    license = lib.licenses.asl20;
+-  };
+-})
