@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird-153-unwrapped: 153.5.1esr -> 153.6.0esr
-Date: Thu, 05 Nov 2026 06:13:16 +0000
-Message-ID: <583460.closed.1793859196@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 06:13:17 +0000
+Message-ID: <583460.reopened.1793859197@nixpkgs.nixlore.dev>
 In-Reply-To: <583460@nixpkgs.nixlore.dev>
 References: <583460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
