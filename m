@@ -1,77 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ironcalc: 0.7.1-unstable-2026-04-29 -> 0.9.1
-Date: Thu, 05 Nov 2026 07:41:29 +0000
-Message-ID: <583298.c6652551568@nixpkgs.nixlore.dev>
-In-Reply-To: <583298@nixpkgs.nixlore.dev>
-References: <583298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlyre: 0.13.0 -> 0.14.0
+Date: Thu, 05 Nov 2026 08:57:12 +0000
+Message-ID: <583303.c6653882017@nixpkgs.nixlore.dev>
+In-Reply-To: <583303@nixpkgs.nixlore.dev>
+References: <583303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583298#issuecomment-6652551568
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583303#issuecomment-6653882017
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#583303](https://github.com/NixOS/nixpkgs/pull/583303)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 583298 -a ironcalc.passthru`
-Commit: [`2ac579bbd90db45109dda7df2fc6a407aaf5221c`](https://github.com/NixOS/nixpkgs/commit/2ac579bbd90db45109dda7df2fc6a407aaf5221c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ac579bbd90db45109dda7df2fc6a407aaf5221c..pull/583298/head))
-Merge: [`6d2e20f54d8cd683cd8fdaef63c991a1f5f550aa`](https://github.com/NixOS/nixpkgs/commit/6d2e20f54d8cd683cd8fdaef63c991a1f5f550aa)
+Command: `nixpkgs-review pr 583303`
+Commit: [`17913f81717d807861046399f6ac4bfd8fab2de2`](https://github.com/NixOS/nixpkgs/commit/17913f81717d807861046399f6ac4bfd8fab2de2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17913f81717d807861046399f6ac4bfd8fab2de2..pull/583303/head))
+Merge: [`6731f31ec71835fb2ac27737db9fd703689e6b72`](https://github.com/NixOS/nixpkgs/commit/6731f31ec71835fb2ac27737db9fd703689e6b72)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/41983889898/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- ironcalc
-- ironcalc.passthru.frontend (ironcalc.passthru.tests.frontend)
-- ironcalc.passthru.nodejs (ironcalc.passthru.tests.nodejs)
-- ironcalc.passthru.python (ironcalc.passthru.tests.python, python314Packages.ironcalc)
-- ironcalc.passthru.server (ironcalc.passthru.tests.server)
-- ironcalc.passthru.src
-- ironcalc.passthru.tools (ironcalc.passthru.tests.tools)
-- ironcalc.passthru.wasm (ironcalc.passthru.tests.wasm)
-- ironcalc.passthru.widget (ironcalc.passthru.tests.widget, ironcalc.passthru.workbook)
-- ironcalc.passthru.wrapper (ironcalc.passthru.tests.wrapper)
-- python313Packages.ironcalc
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/41997411492
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 1 package built:
 
-- ironcalc
-- ironcalc.passthru.frontend (ironcalc.passthru.tests.frontend)
-- ironcalc.passthru.nodejs (ironcalc.passthru.tests.nodejs)
-- ironcalc.passthru.python (ironcalc.passthru.tests.python, python314Packages.ironcalc)
-- ironcalc.passthru.server (ironcalc.passthru.tests.server)
-- ironcalc.passthru.src
-- ironcalc.passthru.tools (ironcalc.passthru.tests.tools)
-- ironcalc.passthru.wasm (ironcalc.passthru.tests.wasm)
-- ironcalc.passthru.widget (ironcalc.passthru.tests.widget, ironcalc.passthru.workbook)
-- ironcalc.passthru.wrapper (ironcalc.passthru.tests.wrapper)
-- python313Packages.ironcalc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ironcalc.passthru.nodejs (ironcalc.passthru.tests.nodejs)
-
-  :white_check_mark: 10 packages built:
-
-- ironcalc
-- ironcalc.passthru.frontend (ironcalc.passthru.tests.frontend)
-- ironcalc.passthru.python (ironcalc.passthru.tests.python, python314Packages.ironcalc)
-- ironcalc.passthru.server (ironcalc.passthru.tests.server)
-- ironcalc.passthru.src
-- ironcalc.passthru.tools (ironcalc.passthru.tests.tools)
-- ironcalc.passthru.wasm (ironcalc.passthru.tests.wasm)
-- ironcalc.passthru.widget (ironcalc.passthru.tests.widget, ironcalc.passthru.workbook)
-- ironcalc.passthru.wrapper (ironcalc.passthru.tests.wrapper)
-- python313Packages.ironcalc
+- texlyre
