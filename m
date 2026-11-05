@@ -1,15 +1,15 @@
-From: "stevelr" <stevelr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 0.17 -> 1.0.1
-Date: Thu, 05 Nov 2026 06:42:37 +0000
-Message-ID: <583029.c6651607851@nixpkgs.nixlore.dev>
-In-Reply-To: <583029@nixpkgs.nixlore.dev>
-References: <583029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.moreheaders: 0.40 -> 0.41
+Date: Thu, 05 Nov 2026 11:05:16 +0000
+Message-ID: <583039.merged.1793876716@nixpkgs.nixlore.dev>
+In-Reply-To: <583039@nixpkgs.nixlore.dev>
+References: <583039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583029#issuecomment-6651607851
-X-GitHub-Login: stevelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was automatically generated and should not be merged yet.
+Merged into master as f9a75f41be3a74eab55d3a7679d34ad6cc0da977.
