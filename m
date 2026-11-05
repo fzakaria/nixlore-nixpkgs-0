@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.6.4 -> 2.6.5
+Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.75.0 -> 2.76.0
 Date: Thu, 05 Nov 2026 16:20:01 +0000
-Message-ID: <583604.merged.1793895601@nixpkgs.nixlore.dev>
-In-Reply-To: <583604@nixpkgs.nixlore.dev>
-References: <583604@nixpkgs.nixlore.dev>
+Message-ID: <583615.merged.1793895601@nixpkgs.nixlore.dev>
+In-Reply-To: <583615@nixpkgs.nixlore.dev>
+References: <583615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583615
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e8694e9d01e456c12e6af65dbbce3daa79ddadb.
+Merged into master as fc15a328dce793e524f3add482ae0c0502f1a35f.
