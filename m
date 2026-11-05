@@ -1,61 +1,53 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] lib/modules: destructure modules when collecting declarations
-Date: Thu, 05 Nov 2026 00:39:17 +0000
-Message-ID: <583396.patch.a82b702ec698@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] lib/modules: destructure configs when collecting definitions
+Date: Thu, 05 Nov 2026 00:39:18 +0000
+Message-ID: <583396.patch.ec9ed03f3c2d@nixpkgs.nixlore.dev>
 In-Reply-To: <583396@nixpkgs.nixlore.dev>
 References: <583396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583396/commits/a82b702ec6986d9d06730bf5f8cbabc9564c1f1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583396/commits/ec9ed03f3c2da571271a0df33837c68d985a8330
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every declaration copied `module._file` with a select, which costs a
-thunk per declared option. If instead we destructure the module,
-we bind `_file` and `options` once, and the declarations can refer
-to them directly.
-
 Wins vs. parent:
 
-- 35k fewer envs
-- 91k fewer thunks
-- 35k fewer lookups
+- 138k fewer thunks
+- 96k fewer lookups
 ---
- lib/modules.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ lib/modules.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index a801d4c6cf68..081f325d4c29 100644
+index 081f325d4c29..4773db81ac13 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -826,22 +826,19 @@ let
-       # an attrset 'name' => list of submodules that declare ‘name’.
-       declsByName = zipAttrs (
+@@ -845,18 +845,17 @@ let
+       # extract the definitions for each loc
+       rawDefinitionsByName = zipAttrs (
          map (
--          module:
--          let
--            subtree = module.options;
--          in
--          if !(isAttrs subtree) then
-+          { _file, options, ... }:
-+          if !(isAttrs options) then
-             throw ''
-               An option declaration for `${concatStringsSep "." prefix}' has type
--              `${typeOf subtree}' rather than an attribute set.
-+              `${typeOf options}' rather than an attribute set.
-               Did you mean to define this outside of `options'?
-             ''
+-          c:
+-          if isAttrs c.value then
+-            mapAttrs (n: value: {
+-              file = c.file;
+-              inherit value;
+-            }) c.value
++          { file, value }:
++          if isAttrs value then
++            mapAttrs (n: v: {
++              inherit file;
++              value = v;
++            }) value
            else
-             mapAttrs (n: option: {
--              _file = module._file;
--              pos = unsafeGetAttrPos n subtree;
-+              inherit _file;
-+              pos = unsafeGetAttrPos n options;
-               options = option;
--            }) subtree
-+            }) options
-         ) modules
-       );
- 
+             throw (
+               messages.non_attrs_config {
+-                inherit (c) file;
+-                config = c.value;
+-                inherit prefix;
++                inherit file prefix;
++                config = value;
+               }
+             )
+         ) configs
