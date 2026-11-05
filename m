@@ -1,143 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.12.8 -> 0.12.9
-Date: Thu, 05 Nov 2026 00:26:07 +0000
-Message-ID: <583338.c6646088564@nixpkgs.nixlore.dev>
-In-Reply-To: <583338@nixpkgs.nixlore.dev>
-References: <583338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-10-24 -> 0-unstable-2026-11-01
+Date: Thu, 05 Nov 2026 00:32:11 +0000
+Message-ID: <583335.c6646188770@nixpkgs.nixlore.dev>
+In-Reply-To: <583335@nixpkgs.nixlore.dev>
+References: <583335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583338#issuecomment-6646088564
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583335#issuecomment-6646188770
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583338`
-Commit: `6d55ca28c83c1d270e1c62c8ae6a58ae0cdd9ee0`
-
----
-### `x86_64-linux`
-
-  ✅ 52 packages built:
-
-- frigate
-- minari
-- python313Packages.bambi
-- python313Packages.brax
-- python313Packages.cleanlab
-- python313Packages.ale-py
-- python313Packages.deepface
-- python313Packages.ax-platform
-- python313Packages.distrax
-- python313Packages.edward
-- python313Packages.evosax
-- python313Packages.flax
-- python313Packages.clu
-- python313Packages.gymnasium
-- python313Packages.keras
-- python313Packages.lerobot
-- python313Packages.minari
-- python313Packages.mtcnn
-- python313Packages.numpyro
-- python313Packages.nutpie
-- python313Packages.optuna-dashboard
-- python313Packages.orbax-checkpoint
-- python313Packages.flowjax
-- python313Packages.orbax-export
-- python313Packages.retina-face
-- python313Packages.pettingzoo
-- python313Packages.dm-sonnet
-- python313Packages.shimmy
-- python313Packages.stable-baselines3
-- python313Packages.syne-tune
-- python313Packages.tensorflow-probability
-- python313Packages.tianshou
-- python313Packages.skrl
-- python313Packages.botorch
-- python313Packages.waymax
-- python314Packages.ale-py
-- python313Packages.vmas
-- python313Packages.torchrl
-- python314Packages.brax
-- python314Packages.gymnasium
-- python314Packages.lerobot
-- python314Packages.minari
-- python314Packages.orbax-checkpoint
-- python314Packages.pettingzoo
-- python314Packages.shimmy
-- python314Packages.skrl
-- python314Packages.stable-baselines3
-- python314Packages.tianshou
-- python313Packages.rlax
-- python314Packages.vmas
-- python314Packages.flax
-- python314Packages.evosax
-
----
-### `aarch64-linux`
-
-  ✅ 49 packages built:
-
-- minari
-- frigate
-- python313Packages.botorch
-- python313Packages.bambi
-- python313Packages.cleanlab
-- python313Packages.deepface
-- python313Packages.distrax
-- python313Packages.edward
-- python313Packages.brax
-- python313Packages.flax
-- python313Packages.flowjax
-- python313Packages.gymnasium
-- python313Packages.keras
-- python313Packages.evosax
-- python313Packages.minari
-- python313Packages.mtcnn
-- python313Packages.lerobot
-- python313Packages.numpyro
-- python313Packages.nutpie
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-export
-- python313Packages.optuna-dashboard
-- python313Packages.retina-face
-- python313Packages.rlax
-- python313Packages.pettingzoo
-- python313Packages.shimmy
-- python313Packages.stable-baselines3
-- python313Packages.syne-tune
-- python313Packages.tensorflow-probability
-- python313Packages.skrl
-- python313Packages.tianshou
-- python313Packages.waymax
-- python314Packages.ale-py
-- python314Packages.brax
-- python314Packages.evosax
-- python314Packages.flax
-- python314Packages.gymnasium
-- python314Packages.lerobot
-- python314Packages.minari
-- python314Packages.orbax-checkpoint
-- python314Packages.pettingzoo
-- python313Packages.vmas
-- python314Packages.shimmy
-- python314Packages.stable-baselines3
-- python314Packages.tianshou
-- python314Packages.vmas
-- python314Packages.skrl
-- python313Packages.ale-py
-- python313Packages.ax-platform
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-export
-- python314Packages.flax
-- python314Packages.orbax-checkpoint
+@NixOS/nixpkgs-merge-bot merge
