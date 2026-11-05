@@ -1,44 +1,58 @@
 From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] anytype-heart: 0.51.5 -> 0.51.7
-Date: Thu, 05 Nov 2026 11:32:24 +0000
-Message-ID: <583584.patch.fa2eba201a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] anytype: 0.57.4 -> 0.57.7
+Date: Thu, 05 Nov 2026 11:32:25 +0000
+Message-ID: <583584.patch.36a4a2f9018b@nixpkgs.nixlore.dev>
 In-Reply-To: <583584@nixpkgs.nixlore.dev>
 References: <583584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584/commits/fa2eba201a73f7ba13be483150ac0411ed29f518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584/commits/36a4a2f9018b3f68d99fedbb43328858fe1423d6
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anytype-heart/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/anytype/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index ea39f057579c..619397594874 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index 87d0898373fe..92b9475d95ba 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -24,7 +24,7 @@
  
-   # Use only versions specified in anytype-ts middleware.version file:
-   #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
--  version = "0.51.5";
-+  version = "0.51.7";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "anytype";
+-  version = "0.57.4";
++  version = "0.57.7";
  
-   # Update only together with 'anytype' package.
-   # nixpkgs-update: no auto update
-@@ -33,10 +33,10 @@ buildGoModule (finalAttrs: {
+   strictDeps = true;
+ 
+@@ -32,14 +32,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
      owner = "anyproto";
-     repo = "anytype-heart";
+     repo = "anytype-ts";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RVtUquNuNm4tPoOEMagBSFN+kF6RNkBraVkjujdGfsE=";
-+    hash = "sha256-r/V5L1RswCq/llka8u08ciqENasI08dWfnX8j4PeV3c=";
+-    hash = "sha256-dEDHydI+KeCV5oYKYddlOYcs4z62zWkGw37S8MNwASI=";
++    hash = "sha256-0sxk2N1Tn944Tsw3b9d9P8tK3Tr+ZNNCLcTYI+uOAHg=";
    };
  
--  vendorHash = "sha256-I9F1PKjVYcAqTw+g1X9ff3EzG/79j93m7JktqUJutXU=";
-+  vendorHash = "sha256-57Mz/NZQPX70KxmEnV0xiAhldOxf9AjFbGYSVZAdGvs=";
+   locales = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "l10n-anytype-ts";
+-    rev = "611852b1a883f0b980efc674dc0df5fdfb2dbb7d";
+-    hash = "sha256-kxRkwrGUdv97XOo1XvDITaQOqYKV1ZkHsJRt3/VXJ4A=";
++    rev = "76ca893d472dae5cc4e30d3dd8d9306a775900ce";
++    hash = "sha256-BLYH+FBgPGA5AwiX2cQ1pDb79JG814Asu6s1U3qW6Ig=";
+   };
  
-   subPackages = [ "cmd/grpcserver" ];
-   tags = [
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -87,7 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     dontFixup = true;
+ 
+-    outputHash = "sha256-ryGxMV8Rr1EbLJuIJf9ZXYj5jsIXueF53DS315DY/yQ=";
++    outputHash = "sha256-Uj5BgYEJ/NTkbc18BlG4SzX11B4zbktm+MP4h6oNTUQ=";
+     outputHashMode = "recursive";
+   };
+ 
