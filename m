@@ -1,52 +1,50 @@
-From: "Mikael Siidorow" <mikael@siidorow.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: pin azure-mgmt-resource-deployments to 1.0.0b1
-Date: Thu, 05 Nov 2026 10:40:27 +0000
-Message-ID: <583568.patch.3731d8211488@nixpkgs.nixlore.dev>
-In-Reply-To: <583568@nixpkgs.nixlore.dev>
-References: <583568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams-for-linux: use electron 44
+Date: Thu, 05 Nov 2026 10:41:04 +0000
+Message-ID: <583569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583568/commits/3731d821148847cf9e5db2181988b28f68700c2b
-X-GitHub-Login: MikaelSiidorow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583569
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-azure-cli 2.91.0 requires azure-mgmt-resource-deployments==1.0.0b1, but
-the merged azure-mgmt-resource-all picks up 2.0.0 from the shared package
-set. With 2.0.0, `az deployment sub create` and `az deployment sub
-validate` fail with:
+2.27.0 changed the electron version to 44 (see
+https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v2.27.0), but it was not changed in the bump.
 
-  InvalidRequestContent: After parsing a value an unexpected character
-  was encountered: $. Path 'location'
+## Things done
 
-`az deployment sub what-if` is unaffected.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/az/azure-cli/python-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/by-name/az/azure-cli/python-packages.nix b/pkgs/by-name/az/azure-cli/python-packages.nix
-index 5b13d293a9fa..d87f738d2cbf 100644
---- a/pkgs/by-name/az/azure-cli/python-packages.nix
-+++ b/pkgs/by-name/az/azure-cli/python-packages.nix
-@@ -187,6 +187,18 @@ let
-         overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
-           "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ=";
- 
-+      # InvalidRequestContent: After parsing a value an unexpected character was encountered: $. Path 'location'
-+      azure-mgmt-resource-deployments =
-+        super.azure-mgmt-resource-deployments.overridePythonAttrs
-+          (attrs: rec {
-+            version = "1.0.0b1";
-+            src = fetchPypi {
-+              pname = "azure_mgmt_resource_deployments"; # Different from src.pname in the original package.
-+              inherit version;
-+              hash = "sha256-c1m0JliCbn5/8T5tuwxJDpX8yV28oiTSuFz3GtdTXx0=";
-+            };
-+          });
-+
-       # azure.mgmt.resource will shadow the other azure.mgmt.resource.* packages unless we merge them together
-       azure-mgmt-resource-all = py.pkgs.buildPythonPackage {
-         pname = "azure-mgmt-resource-all";
+GitHub: https://github.com/NixOS/nixpkgs/pull/583569
+base-commit: 18883d4c3f048554a36edb25c948316969707e8d
