@@ -1,53 +1,44 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anytype: 0.57.4 -> 0.57.7, anytype-heart: 0.51.5 -> 0.51.7
-Date: Thu, 05 Nov 2026 11:32:23 +0000
-Message-ID: <583584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anytype-heart: 0.51.5 -> 0.51.7
+Date: Thu, 05 Nov 2026 11:32:24 +0000
+Message-ID: <583584.patch.fa2eba201a73@nixpkgs.nixlore.dev>
+In-Reply-To: <583584@nixpkgs.nixlore.dev>
+References: <583584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584/commits/fa2eba201a73f7ba13be483150ac0411ed29f518
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-	- https://github.com/anyproto/anytype-ts/releases/tag/v0.57.7
-	- https://github.com/anyproto/anytype-heart/releases/tag/v0.51.7
-
-Fixes https://github.com/NixOS/nixpkgs/issues/583383.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583584
-base-commit: 937d95945601ae690355b058de40ec6ba15e75d4
+ pkgs/by-name/an/anytype-heart/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
+index ea39f057579c..619397594874 100644
+--- a/pkgs/by-name/an/anytype-heart/package.nix
++++ b/pkgs/by-name/an/anytype-heart/package.nix
+@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
+ 
+   # Use only versions specified in anytype-ts middleware.version file:
+   #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
+-  version = "0.51.5";
++  version = "0.51.7";
+ 
+   # Update only together with 'anytype' package.
+   # nixpkgs-update: no auto update
+@@ -33,10 +33,10 @@ buildGoModule (finalAttrs: {
+     owner = "anyproto";
+     repo = "anytype-heart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RVtUquNuNm4tPoOEMagBSFN+kF6RNkBraVkjujdGfsE=";
++    hash = "sha256-r/V5L1RswCq/llka8u08ciqENasI08dWfnX8j4PeV3c=";
+   };
+ 
+-  vendorHash = "sha256-I9F1PKjVYcAqTw+g1X9ff3EzG/79j93m7JktqUJutXU=";
++  vendorHash = "sha256-57Mz/NZQPX70KxmEnV0xiAhldOxf9AjFbGYSVZAdGvs=";
+ 
+   subPackages = [ "cmd/grpcserver" ];
+   tags = [
