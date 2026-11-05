@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat-jakartaee-migration: init at 1.0.13
-Date: Thu, 05 Nov 2026 07:31:44 +0000
-Message-ID: <583495.c6652389958@nixpkgs.nixlore.dev>
-In-Reply-To: <583495@nixpkgs.nixlore.dev>
-References: <583495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] keepassxc: `__structuredAttrs` and split outputs
+Date: Thu, 05 Nov 2026 07:37:02 +0000
+Message-ID: <583498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583495#issuecomment-6652389958
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #581116.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 583495`
-Commit: [`e1d6b5aa0930ce8376a36908a3253a95539ad723`](https://github.com/NixOS/nixpkgs/commit/e1d6b5aa0930ce8376a36908a3253a95539ad723) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1d6b5aa0930ce8376a36908a3253a95539ad723..pull/583495/head))
-Merge: [`cf9e78e074030a0664128194725a65dfebf20e21`](https://github.com/NixOS/nixpkgs/commit/cf9e78e074030a0664128194725a65dfebf20e21)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/41987013418/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- tomcat-jakartaee-migration
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- tomcat-jakartaee-migration
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- tomcat-jakartaee-migration
+GitHub: https://github.com/NixOS/nixpkgs/pull/583498
+base-commit: 16c1a073635a93c15a9ad2d7c3efd6263b318e02
