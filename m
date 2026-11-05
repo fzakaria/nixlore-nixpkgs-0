@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.23.10 -> 4.25.1
-Date: Thu, 05 Nov 2026 01:39:01 +0000
-Message-ID: <582658.c6647240749@nixpkgs.nixlore.dev>
-In-Reply-To: <582658@nixpkgs.nixlore.dev>
-References: <582658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentofu, terraform: refactor, use finalAttrs pattern
+Date: Thu, 05 Nov 2026 04:55:02 +0000
+Message-ID: <582657.rc4476743698@nixpkgs.nixlore.dev>
+In-Reply-To: <582657.rc4465382564@nixpkgs.nixlore.dev>
+References: <582657@nixpkgs.nixlore.dev> <582657.rc4465382564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582658#issuecomment-6647240749
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582657#discussion_r4476743698
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583420
+> diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
+> @@ -5,203 +5,170 @@
+> [...]
+> +buildGo127Module (finalAttrs: {
+> +  pname = "terraform";
+> +  version = "1.17.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hashicorp";
+> +    repo = "terraform";
+> +    rev = "v${finalAttrs.version}";
+
+Opened another PR for these changes: https://github.com/NixOS/nixpkgs/pull/583467
