@@ -1,47 +1,48 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] nextcloud-notify_push: add missing system libs
-Date: Thu, 05 Nov 2026 20:14:49 +0000
-Message-ID: <583769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-notify_push: add missing system libs
+Date: Thu, 05 Nov 2026 20:14:50 +0000
+Message-ID: <583769.patch.4643f1fcece9@nixpkgs.nixlore.dev>
+In-Reply-To: <583769@nixpkgs.nixlore.dev>
+References: <583769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583769/commits/4643f1fcece993cc6b63666ffd9a69b214df0f56
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583769
-base-commit: aa1836ee1b172dc2be1dd3962587dd5e692e3998
+ pkgs/by-name/ne/nextcloud-notify_push/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/ne/nextcloud-notify_push/package.nix b/pkgs/by-name/ne/nextcloud-notify_push/package.nix
+index 87fa00f63d4d..48ce67865531 100644
+--- a/pkgs/by-name/ne/nextcloud-notify_push/package.nix
++++ b/pkgs/by-name/ne/nextcloud-notify_push/package.nix
+@@ -3,6 +3,9 @@
+   fetchFromGitHub,
+   nixosTests,
+   rustPlatform,
++  pkg-config,
++  aws-lc,
++  sqlite,
+   fetchNextcloudApp,
+ }:
+ 
+@@ -24,6 +27,15 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-skKOCJBtpvtdc594eOxbvSIl+SucaH0jl1gFv9kfvNA=";
+ 
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++    sqlite
++  ];
++
+   passthru = rec {
+     app = fetchNextcloudApp {
+       appName = "notify_push";
