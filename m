@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 3.11.0 -> 3.12.1
-Date: Wed, 04 Nov 2026 06:38:43 +0000
-Message-ID: <582233.merged.1793774323@nixpkgs.nixlore.dev>
-In-Reply-To: <582233@nixpkgs.nixlore.dev>
-References: <582233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktn-cli: 0.24.0 -> 0.25.0
+Date: Thu, 05 Nov 2026 08:36:02 +0000
+Message-ID: <582213.c6653501119@nixpkgs.nixlore.dev>
+In-Reply-To: <582213@nixpkgs.nixlore.dev>
+References: <582213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582233
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582213#issuecomment-6653501119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c71344decbf3caf14de7caa4d15c81ae03a76c87.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7913
