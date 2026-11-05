@@ -1,12 +1,12 @@
 From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/davis: run database migrations explicitly unattended
-Date: Thu, 05 Nov 2026 09:49:17 +0000
-Message-ID: <583543.patch.00ff2fde5075@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/davis: use application redirects for DAV discovery
+Date: Thu, 05 Nov 2026 09:49:18 +0000
+Message-ID: <583543.patch.95be76d0cef2@nixpkgs.nixlore.dev>
 In-Reply-To: <583543@nixpkgs.nixlore.dev>
 References: <583543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583543/commits/00ff2fde50753314087d4897244f4e19dc768c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583543/commits/95be76d0cef281a7327e4eef29c0a9a1b5277997
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Pi (gpt-6-astra)
 ---
- nixos/modules/services/web-apps/davis.nix |  2 +-
- nixos/tests/davis.nix                     | 13 +++++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/davis.nix |  5 -----
+ nixos/tests/davis.nix                     | 27 +++++++++++++++++++++--
+ 2 files changed, 25 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/davis.nix b/nixos/modules/services/web-apps/davis.nix
-index 8da8435441bd..22218e1ed46b 100644
+index 22218e1ed46b..a461172c7a7a 100644
 --- a/nixos/modules/services/web-apps/davis.nix
 +++ b/nixos/modules/services/web-apps/davis.nix
-@@ -483,7 +483,7 @@ in
-           ExecStart = [
-             "${cfg.package}/bin/console cache:clear --no-debug"
-             "${cfg.package}/bin/console cache:warmup --no-debug"
--            "${cfg.package}/bin/console doctrine:migrations:migrate"
-+            "${cfg.package}/bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"
-           ];
-         };
-         restartTriggers = [
+@@ -521,11 +521,6 @@ in
+                     try_files $uri $uri/ /index.php$is_args$args;
+                   '';
+                 };
+-                "~* ^/.well-known/(caldav|carddav)$" = {
+-                  extraConfig = ''
+-                    return 302 https://$host/dav/;
+-                  '';
+-                };
+                 "~ ^(.+\\.php)(.*)$" = {
+                   extraConfig = ''
+                     try_files                $fastcgi_script_name =404;
 diff --git a/nixos/tests/davis.nix b/nixos/tests/davis.nix
-index bf2f0df541f5..8ee1c8d7db55 100644
+index 8ee1c8d7db55..b8c522018d6b 100644
 --- a/nixos/tests/davis.nix
 +++ b/nixos/tests/davis.nix
-@@ -269,5 +269,18 @@ in
-           page = standalone.succeed(f"{' '.join(env)} ${pkgs.fcgi}/bin/cgi-fcgi -bind -connect ${config.nodes.standalone.services.phpfpm.pools.davis.socket}")
+@@ -77,9 +77,23 @@ in
+         systemd.services.phpfpm-davis.serviceConfig.ReadWritePaths = [ "/srv/webdav" ];
+       };
+     };
+-    standalone = {
++    standalone = { config, ... }: {
+       imports = [ (node "sqlite") ];
+-      services.davis.nginx = null;
++      services.davis = {
++        nginx = null;
++        poolConfig = {
++          "listen.owner" = "caddy";
++          "listen.group" = "caddy";
++        };
++      };
++      services.caddy = {
++        enable = true;
++        virtualHosts."http://davis.example.com".extraConfig = ''
++          root * ${config.services.davis.package}/public
++          php_fastcgi unix/${config.services.phpfpm.pools.davis.socket}
++          file_server
++        '';
++      };
+     };
+   };
+ 
+@@ -270,6 +284,15 @@ in
            assert "<title>Davis</title>" in page, page
            assert "Status: 500" not in page, page
+ 
++      with subtest("Davis handles CalDAV and CardDAV discovery behind nginx and Caddy"):
++          standalone.wait_for_unit("caddy.service")
++          for machine in [sqlite, standalone]:
++              for protocol in ["caldav", "carddav"]:
++                  response = request(machine, "/.well-known/" + protocol, "-D -", "301")
++                  # Relative redirects keep the client's scheme and host.
++                  assert re.search(r"(?im)^location: /dav/\r?$", response), response
++                  request(machine, "/.well-known/" + protocol, "-L", "401")
 +
-+      with subtest("migration failure prevents PHP-FPM startup"):
-+          standalone.succeed("systemctl stop phpfpm-davis.service davis-db-migrate.service")
-+          standalone.succeed("cp -p /var/lib/davis/davis.db /var/lib/davis/davis.db.backup")
-+          standalone.succeed("printf 'not an SQLite database' > /var/lib/davis/davis.db")
-+          standalone.fail("systemctl start phpfpm-davis.service")
-+          standalone.succeed("systemctl is-failed davis-db-migrate.service")
-+          standalone.fail("systemctl is-active phpfpm-davis.service")
-+          standalone.succeed("mv /var/lib/davis/davis.db.backup /var/lib/davis/davis.db")
-+          standalone.succeed("systemctl reset-failed davis-db-migrate.service phpfpm-davis.service")
-+          standalone.succeed("systemctl start phpfpm-davis.service")
-+          standalone.wait_for_unit("davis-db-migrate.service")
-+          standalone.wait_for_unit("phpfpm-davis.service")
-     '';
- }
+       with subtest("migration failure prevents PHP-FPM startup"):
+           standalone.succeed("systemctl stop phpfpm-davis.service davis-db-migrate.service")
+           standalone.succeed("cp -p /var/lib/davis/davis.db /var/lib/davis/davis.db.backup")
