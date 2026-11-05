@@ -1,53 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomi: 1.7.0 -> 1.10.1
-Date: Thu, 05 Nov 2026 09:54:00 +0000
-Message-ID: <583547.patch.be8bbe4aa424@nixpkgs.nixlore.dev>
-In-Reply-To: <583547@nixpkgs.nixlore.dev>
-References: <583547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update rtl8188eus aircrack
+Date: Thu, 05 Nov 2026 09:56:26 +0000
+Message-ID: <583548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583547/commits/be8bbe4aa424c980f84c1c51ed058ffbf906385d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583548
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Assisted-by: duck.ai/gpt-6-luna
+## Things done
 
-diff --git a/pkgs/by-name/go/gomi/package.nix b/pkgs/by-name/go/gomi/package.nix
-index 5084956b8b5c..fbfb1af1cc28 100644
---- a/pkgs/by-name/go/gomi/package.nix
-+++ b/pkgs/by-name/go/gomi/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomi";
--  version = "1.7.0";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "babarot";
-     repo = "gomi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A+87VtBeBjDkBIiIEaw5p72UsvlI4PMInBoWLOZYy8E=";
-+    hash = "sha256-0ihj3HDMNGi/4w3fwQbIzc4b41SUyZI/Qvnp5z8RqLY=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -24,12 +24,12 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-IqK9xLBQsDGgAoYPMNeaeWT2Cstk7bFud76jJATFssU=";
-+  vendorHash = "sha256-H0OTcWW7xn5QU6dYXT3XpZMJelSAcSqMT/msRiwm2Us=";
- 
-   subPackages = [ "." ];
- 
-   # Add version information fetched from the repository to ldflags.
--  # https://github.com/babarot/gomi/blob/v1.7.0/.goreleaser.yaml#L20-L22
-+  # https://github.com/babarot/gomi/blob/v1.10.1/.goreleaser.yaml#L20-L22
-   ldflags = [
-     "-X main.version=v${finalAttrs.version}"
-   ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583548
+base-commit: 2633de7e5477e7aa99930fe9e8b0438b16133939
