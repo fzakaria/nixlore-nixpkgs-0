@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fdeitylink" <fdeitylink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: don't promise that CGO_ENABLED=0 results in a static output
-Date: Thu, 05 Nov 2026 01:07:30 +0000
-Message-ID: <583416.r5778329354@nixpkgs.nixlore.dev>
-In-Reply-To: <583416@nixpkgs.nixlore.dev>
-References: <583416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: fix update blocking on Darwin
+Date: Thu, 05 Nov 2026 01:12:30 +0000
+Message-ID: <583412.c6646835542@nixpkgs.nixlore.dev>
+In-Reply-To: <583412@nixpkgs.nixlore.dev>
+References: <583412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583416#pullrequestreview-5778329354
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583412#issuecomment-6646835542
+X-GitHub-Login: fdeitylink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 583412`
+Commit: `81dc1852b7efe84a17344c5ac85cf947cd915032`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
