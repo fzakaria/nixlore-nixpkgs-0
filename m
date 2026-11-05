@@ -1,49 +1,62 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goupile: switch to reproducible 'Fast' profile
-Date: Thu, 05 Nov 2026 10:22:02 +0000
-Message-ID: <583555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goupile: switch to reproducible 'Fast' profile
+Date: Thu, 05 Nov 2026 10:22:03 +0000
+Message-ID: <583555.patch.6a7055420b5f@nixpkgs.nixlore.dev>
+In-Reply-To: <583555@nixpkgs.nixlore.dev>
+References: <583555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583555/commits/6a7055420b5f2fe50afe19c02b0a4e7a4426ed3f
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For NGI Forge we need goupile to be bit-for-bit reproducible.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583555
-base-commit: 84baeceedfa9fa83cf8158501d7fc20989f21372
+ pkgs/by-name/go/goupile/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/go/goupile/package.nix b/pkgs/by-name/go/goupile/package.nix
+index 5480a23d18ba..aae48b60c452 100644
+--- a/pkgs/by-name/go/goupile/package.nix
++++ b/pkgs/by-name/go/goupile/package.nix
+@@ -4,14 +4,14 @@
+   versionCheckHook,
+   installShellFiles,
+ 
+-  stdenv,
+   clangStdenv,
+   llvmPackages,
+   nixosTests,
+ 
+   # https://goupile.org/en/build recommends a Paranoid build
+-  # which is not bit by bit reproducible, whereas others are
+-  profile ? "Paranoid",
++  # which is not bit by bit reproducible, whereas others are.
++  # In nixpkgs we decide to chose reproducibility.
++  profile ? "Fast",
+ 
+   nix-update-script,
+ }:
+@@ -22,10 +22,7 @@ assert lib.assertOneOf "profile" profile [
+   "Paranoid"
+ ];
+ 
+-let
+-  stdenv' = if (profile == "Paranoid") then clangStdenv else stdenv;
+-in
+-stdenv'.mkDerivation (finalAttrs: {
++clangStdenv.mkDerivation (finalAttrs: {
+   pname = "goupile";
+   version = "3.12.10";
+ 
+@@ -39,8 +36,6 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-  ]
+-  ++ lib.optionals (profile == "Paranoid") [
+     llvmPackages.bintools
+   ];
+ 
