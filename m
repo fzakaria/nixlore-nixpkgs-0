@@ -1,15 +1,16 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
-Date: Thu, 05 Nov 2026 19:39:03 +0000
-Message-ID: <583646.c6667464734@nixpkgs.nixlore.dev>
-In-Reply-To: <583646@nixpkgs.nixlore.dev>
-References: <583646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.39.6 -> 2.46.6
+Date: Thu, 05 Nov 2026 19:45:28 +0000
+Message-ID: <583675.c6667611662@nixpkgs.nixlore.dev>
+In-Reply-To: <583675@nixpkgs.nixlore.dev>
+References: <583675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646#issuecomment-6667464734
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583675#issuecomment-6667611662
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thelolcoder2007 Go ahead, it will be blocked by a spam filter but I'll follow up.
+So, during the run of `NIXPKGS_ALLOW_UNFREE=1 nix build .#n8n.tests --impure` the tests timed out due to the startup error of n8n: `Cannot find module 'zod',`
+With updated pnpm up to 12.18.0 - everything is fine. I suppose, we have to wait for the #583739 to be merged, after that, update of n8n with updated pnpm should be fine
