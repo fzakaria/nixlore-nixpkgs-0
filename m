@@ -1,19 +1,17 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7kaa: 2.15.6 -> 2.15.7
-Date: Thu, 05 Nov 2026 20:29:22 +0000
-Message-ID: <582977.c6668514926@nixpkgs.nixlore.dev>
-In-Reply-To: <582977@nixpkgs.nixlore.dev>
-References: <582977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.10.22-8467.7aaf947 -> 2026.11.03-8565.53c4e54
+Date: Thu, 05 Nov 2026 22:21:28 +0000
+Message-ID: <582992.r5792982894@nixpkgs.nixlore.dev>
+In-Reply-To: <582992@nixpkgs.nixlore.dev>
+References: <582992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582977#issuecomment-6668514926
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582992#pullrequestreview-5792982894
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Would you mind cherry-picking [this](https://github.com/NixOS/nixpkgs/pull/529404/changes/d7519af7524a9fc99f99f916a31b1dd74c0404bf) commit from [this PR](https://github.com/NixOS/nixpkgs/pull/529404)?
-> 
-> Done.
+Approved.
 
-Cheers! Oh, btw, don't you want to be the maintainer? I hardly touched the package since the addition ...
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
