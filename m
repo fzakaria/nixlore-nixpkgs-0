@@ -1,13 +1,13 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ffmpeg: fix patch hash
-Date: Thu, 05 Nov 2026 06:18:49 +0000
-Message-ID: <583143.rc4477242944@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 10:57:04 +0000
+Message-ID: <583143.rc4479575482@nixpkgs.nixlore.dev>
 In-Reply-To: <583143.rc4475914198@nixpkgs.nixlore.dev>
 References: <583143@nixpkgs.nixlore.dev> <583143.rc4475914198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143#discussion_r4477242944
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143#discussion_r4479575482
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >            name = "openapv-1.1-compat.patch";
 >            url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/c54710db21c1827dbc3e47658a562525af0fe528.patch";
 
-Would that work, given it's protected by Anubis? How is that generally handled?
+anubis does not trigger for curl user agents by default, afaik.
