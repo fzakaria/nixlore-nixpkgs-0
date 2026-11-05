@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mscerts: 2026.8.28 -> 2026.10.27
-Date: Thu, 05 Nov 2026 22:06:35 +0000
-Message-ID: <583798.patch.38f4dddd0b8f@nixpkgs.nixlore.dev>
-In-Reply-To: <583798@nixpkgs.nixlore.dev>
-References: <583798@nixpkgs.nixlore.dev>
+Subject: Re: opencode: 2.2.5 fails to build
+Date: Thu, 05 Nov 2026 22:07:34 +0000
+Message-ID: <583797.c6670797764@nixpkgs.nixlore.dev>
+In-Reply-To: <583797@nixpkgs.nixlore.dev>
+References: <583797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583798/commits/38f4dddd0b8f3a9cecc167b9e60594534c34c741
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583797#issuecomment-6670797764
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mscerts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was fixed in #582675 (c399e1b7fb90). The `opencode-node_modules` FOD had a single `outputHash` for every platform, but the output actually differs between Linux and Darwin. So it now gets a hash per platform:
 
-diff --git a/pkgs/development/python-modules/mscerts/default.nix b/pkgs/development/python-modules/mscerts/default.nix
-index ff8062a4db2d..559dc719bfe9 100644
---- a/pkgs/development/python-modules/mscerts/default.nix
-+++ b/pkgs/development/python-modules/mscerts/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mscerts";
--  version = "2026.8.28";
-+  version = "2026.10.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ralphje";
-     repo = "mscerts";
-     tag = finalAttrs.version;
--    hash = "sha256-1ibwzs44ps0bTylG+32W1+3hx121oGpdsZnv8OV6bZs=";
-+    hash = "sha256-XK81okmD7ZYNvwVu20kii6zQFLCcMNJ80Lxpm/hjVIs=";
-   };
- 
-   build-system = [ setuptools ];
+- Linux: `sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=`
+- Darwin: `sha256-dIveiaiPFGSItwLyeMuPDxTE9gpvvnlTCB/+nG24qCc=`
+
+Those are exactly the `got:` hashes from your logs.
+
+Your NixOS system is on 13e53762c5af, which is a few hours older than the merge, and the fix hasn't reached `nixos-unstable` or `nixpkgs-unstable` yet. It should sort itself out on the next channel bump. If you need it sooner, `nix build github:NixOS/nixpkgs/master#opencode` should work.
