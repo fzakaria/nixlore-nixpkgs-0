@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arity: 0.26.0 -> 0.29.0
-Date: Thu, 05 Nov 2026 11:55:11 +0000
-Message-ID: <583591.patch.f8b775976f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <583591@nixpkgs.nixlore.dev>
-References: <583591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nono: 0.80.0 -> 0.81.0
+Date: Thu, 05 Nov 2026 11:55:48 +0000
+Message-ID: <583592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583591/commits/f8b775976f9c80d454829c440b19139b2f6b9a2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583592
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+maybe we should consider just disabling the tests? Updating the list on every release feels like a waste of time.
 
-diff --git a/pkgs/by-name/ar/arity/package.nix b/pkgs/by-name/ar/arity/package.nix
-index 55b4ba9fcf31..365592cc002e 100644
---- a/pkgs/by-name/ar/arity/package.nix
-+++ b/pkgs/by-name/ar/arity/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arity";
--  version = "0.26.0";
-+  version = "0.29.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jolars";
-     repo = "arity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0hyt5/qvrqm8D+h5DfK4v98xYm9Ks47xd7AJHu/Jlrg=";
-+    hash = "sha256-RqjrMHNRyeE7OYCi4Yrbg6yUXse7/O3hrfF8ssoB1V4=";
-   };
- 
--  cargoHash = "sha256-CDU+2phtEKI098YfKVxUPAvN1/FxcW64ORlKbIEqSEo=";
-+  cargoHash = "sha256-ob6LcatC8xLUX+eQO1lqRTCBssQlEJrxGS1cqTB5j6A=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583592
+base-commit: 380ee229902cc45967b7267d48c19f24875305dd
