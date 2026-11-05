@@ -1,17 +1,15 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clightning: 26.06.9 -> 26.06.10
-Date: Thu, 05 Nov 2026 09:49:04 +0000
-Message-ID: <583251.r5782907122@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 11:15:31 +0000
+Message-ID: <583251.merged.1793877331@nixpkgs.nixlore.dev>
 In-Reply-To: <583251@nixpkgs.nixlore.dev>
 References: <583251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583251#pullrequestreview-5782907122
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583251
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: seberm <seberm@users.noreply.github.com>
+Merged into master as 459445a25da915d7a756dea6bb7bb030620fd719.
