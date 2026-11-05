@@ -1,54 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] home-assistant-custom-components.mqtt-vacuum-camera: init at 2026.10.0
-Date: Thu, 05 Nov 2026 08:12:56 +0000
-Message-ID: <583510.patch.dde4c5f3f9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] fsrx: 1.0.3 -> 1.1.2
+Date: Thu, 05 Nov 2026 08:12:57 +0000
+Message-ID: <583510.patch.0cb411d5dce9@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/dde4c5f3f9a688ca5c4aafea28dff2bb271fb30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/0cb411d5dce92abdf9ad3ab0d7b804e6b6f2cf57
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mqtt-vacuum-camera/package.nix            | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/mqtt-vacuum-camera/package.nix
+ pkgs/by-name/fs/fsrx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/mqtt-vacuum-camera/package.nix b/pkgs/servers/home-assistant/custom-components/mqtt-vacuum-camera/package.nix
-new file mode 100644
-index 000000000000..a3fe906d3ec4
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/mqtt-vacuum-camera/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  valetudo-map-parser,
-+}:
-+
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "sca075";
-+  domain = "mqtt_vacuum_camera";
-+  version = "2026.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sca075";
-+    repo = "mqtt_vacuum_camera";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/xTjgIG6UOqbHNE7A2VYIeZcHVSG1vJdJiZWMjIj7d0=";
-+  };
-+
-+  dependencies = [ valetudo-map-parser ];
-+
-+  meta = {
-+    description = "Render MQTT-connected vacuum maps in Home Assistant";
-+    homepage = "https://github.com/sca075/mqtt_vacuum_camera";
-+    changelog = "https://github.com/sca075/mqtt_vacuum_camera/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+  };
-+})
+diff --git a/pkgs/by-name/fs/fsrx/package.nix b/pkgs/by-name/fs/fsrx/package.nix
+index e752757531eb..d97dd50f75d9 100644
+--- a/pkgs/by-name/fs/fsrx/package.nix
++++ b/pkgs/by-name/fs/fsrx/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fsrx";
+-  version = "1.0.3";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jrnxf";
+     repo = "fsrx";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-4tepUeNAMeIArxXt5BEJbOivwXA5B53QheWP93yxW0A=";
++    sha256 = "sha256-iiVY1p0Yn9+JHUoUvPVKJmh+6JhSUvbcvWlRYWNRsCU=";
+   };
+ 
+-  cargoHash = "sha256-AnpMpfPLeL3ztSkfPqYvERyh4D397gcvlk45A+fE0aU=";
++  cargoHash = "sha256-Fr/HIaHmmKW9y+NAsGM+VHcnfoLi6t4GZblmW5OunOY=";
+ 
+   passthru = {
+     tests.version = testers.testVersion {
