@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgConfFixupHook: init
-Date: Thu, 05 Nov 2026 20:00:33 +0000
-Message-ID: <583760.closed.1793908833@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 20:00:35 +0000
+Message-ID: <583760.reopened.1793908835@nixpkgs.nixlore.dev>
 In-Reply-To: <583760@nixpkgs.nixlore.dev>
 References: <583760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
