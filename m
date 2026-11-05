@@ -1,61 +1,19 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixi: use the system CA store by default
-Date: Thu, 05 Nov 2026 12:23:40 +0000
-Message-ID: <583601.patch.8374d1e58ab3@nixpkgs.nixlore.dev>
-In-Reply-To: <583601@nixpkgs.nixlore.dev>
-References: <583601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isa-l: 2.32.1 -> 2.32.1-post.1; python3Packages.isal: 1.8.0 -> 1.9.1
+Date: Thu, 05 Nov 2026 12:24:04 +0000
+Message-ID: <583598.r5784854400@nixpkgs.nixlore.dev>
+In-Reply-To: <583598@nixpkgs.nixlore.dev>
+References: <583598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583601/commits/8374d1e58ab3681de694202d0c7858b5b5984c76
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583598#pullrequestreview-5784854400
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pixi uses rustls with the bundled webpki root certificates by default.
-That copy does not get cacert updates, for example the removal of
-emSign ECC Root CA - G3 after the eMudhra intermediate revocations.
+Changes requested.
 
-pixi has a PIXI_TLS_ROOT_CERTS setting. Set it to "system" with
---set-default, so that pixi uses the system store. Users can still
-override it with the env var or the --tls-root-certs flag.
-
-Ref: #576544
-
-Assisted-by: Claude Code (claude-opus-5)
-(cherry picked from commit 8e1cee272c81ae66a1a6a46ef7733ef101a42e51)
----
- pkgs/by-name/pi/pixi/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
-index b20f4faf9517..53a14d37ce23 100644
---- a/pkgs/by-name/pi/pixi/package.nix
-+++ b/pkgs/by-name/pi/pixi/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   installShellFiles,
-+  makeBinaryWrapper,
-   libgit2,
-   openssl,
-   buildPackages,
-@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     pkg-config
-     installShellFiles
-+    makeBinaryWrapper
-   ];
- 
-   buildInputs = [
-@@ -55,6 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ''
-   );
- 
-+  postFixup = ''
-+    wrapProgram $out/bin/pixi --set-default PIXI_TLS_ROOT_CERTS system
-+  '';
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+The PR's base branch is set to `master`, but this PR causes 9653 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
