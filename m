@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.9 -> 0.3.10
-Date: Thu, 05 Nov 2026 22:06:33 +0000
-Message-ID: <583629.merged.1793916393@nixpkgs.nixlore.dev>
-In-Reply-To: <583629@nixpkgs.nixlore.dev>
-References: <583629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.3.2 -> 1.4
+Date: Thu, 05 Nov 2026 22:59:58 +0000
+Message-ID: <583641.r5793358492@nixpkgs.nixlore.dev>
+In-Reply-To: <583641@nixpkgs.nixlore.dev>
+References: <583641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583629
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583641#pullrequestreview-5793358492
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9493ed0c2c3512cf721af08bf07e8c576a8addc0.
+I reviewed specifically the source code changes here against the upstream release notes; the support that indeed the patches removed here are in upstream.
