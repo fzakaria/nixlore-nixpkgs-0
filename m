@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.krohnkite: 0.9.9.2 -> 0.9.11.0
-Date: Thu, 05 Nov 2026 10:37:11 +0000
-Message-ID: <583564.patch.3e63f18cf05a@nixpkgs.nixlore.dev>
-In-Reply-To: <583564@nixpkgs.nixlore.dev>
-References: <583564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mesh-llmPlugins.openai-endpoint, mesh-llmPlugins.capsules: init; nixos/mesh-llm: add plugins option
+Date: Thu, 05 Nov 2026 10:37:18 +0000
+Message-ID: <583565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583564/commits/3e63f18cf05a5f310f0325fa84bb91de71b764f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583565
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/third-party/krohnkite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add `mesh-llmPlugins.openai-endpoint` (0.2.0) and `mesh-llmPlugins.capsules` (0.1.23), plus `services.mesh-llm.plugins` on NixOS. Upstream downloads prebuilt archives from the [plugin catalog](https://huggingface.co/datasets/meshllm/plugin-catalog) into `~/.mesh-llm` at runtime, which does not work with `DynamicUser` and a read-only system. Building from source lets the module emit `[[plugin]]` entries in `config.toml` and merge matching `settings.plugin` entries by name.
 
-diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-index 9bb6802654d7..88a332ec77ce 100644
---- a/pkgs/kde/third-party/krohnkite/default.nix
-+++ b/pkgs/kde/third-party/krohnkite/default.nix
-@@ -9,16 +9,16 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "krohnkite";
--  version = "0.9.9.2";
-+  version = "0.9.11.0";
- 
-   src = fetchFromCodeberg {
-     owner = "anametologin";
-     repo = "Krohnkite";
-     rev = finalAttrs.version;
--    hash = "sha256-gulKg23BeWL270B2omRYJIuAHIsKu1cBVpimgButM9I=";
-+    hash = "sha256-n3TQFLf4FeJjJ5on8U+VPFqZE553x+uKktsuRtWQZR4=";
-   };
- 
--  npmDepsHash = "sha256-6+meI602VKIzqunTOwNRLZOO7/LscjNm545icc2WN0c=";
-+  npmDepsHash = "sha256-oyXwDSR6e0dKtvHTm2Y+/2Ad33UeqHWyEe/e1OAwTqo=";
- 
-   dontWrapQtApps = true;
- 
+- `openai-endpoint`: connects an OpenAI-compatible server (such as vLLM) to the mesh.
+- `capsules`: signed, hash-chained exchange log and an "Evidence" console page.
+- Both patch `PROTOC` because their pinned `mesh-llm-plugin` uses a prebuilt `protoc` (upstream: Mesh-LLM/capsules-plugin#310, Mesh-LLM/openai-endpoint-plugin#6).
+- Darwin: one `capsules` test is skipped because it needs Apple's `codesign` (not available in the Nix sandbox).
+- Both include `updateScript` (`nix-update`) and `meta.changelog`; `mesh-llm` does not rebuild.
+
+Verification:
+- `nixpkgs-review` (2 packages, `x86_64-linux` / `aarch64-linux` / `aarch64-darwin`): https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44912026109
+- `mesh-llm.tests.plugins` (3 platforms): offline start test requiring all packaged plugins to reach running: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44909203534
+- `nixosTests.mesh-llm` VM test with an invite token and `openai-endpoint`: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44909206588
+
+Coding was assisted by Antigravity (gemini-2.5-pro) and Claude Code (claude-opus-5-5), with `Assisted-by:` trailers on commits; reviewed, understood, and tested. The PR description is from me.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583565
+base-commit: 1ce7af9ec3bd602ea2aaf8c25ad2349d1e991585
