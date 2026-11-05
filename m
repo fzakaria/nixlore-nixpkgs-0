@@ -1,13 +1,13 @@
-From: "linusemr618" <linusemr618@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Thu, 05 Nov 2026 19:37:43 +0000
-Message-ID: <537215.rc4485138605@nixpkgs.nixlore.dev>
-In-Reply-To: <537215.patch.91ae3c7a1f3b@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev> <537215.patch.91ae3c7a1f3b@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 20:32:26 +0000
+Message-ID: <537215.rc4485712096@nixpkgs.nixlore.dev>
+In-Reply-To: <537215.rc4485138605@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev> <537215.rc4485138605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#discussion_r4485138605
-X-GitHub-Login: linusemr618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#discussion_r4485712096
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +        --replace-fail "${unwrapped}/bin/claude-desktop" "$out/bin/claude-desktop"
 > +      ln -sf com.anthropic.Claude.desktop "$out/share/applications/claude-desktop.desktop"
 
-I get two desktop entries because of the symlink. Can this line be removed?
+Agreed, the deb's `com.anthropic.Claude.desktop` already covers everything, so the symlink only duplicates it. Built without it: one entry.
+
+@minegameYTB I can't push to your branch, here's the suggestion:
+
+```suggestion
+```
