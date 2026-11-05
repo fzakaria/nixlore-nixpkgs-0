@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-openapi: fix changelog URL
-Date: Thu, 05 Nov 2026 08:25:21 +0000
-Message-ID: <583464.merged.1793867121@nixpkgs.nixlore.dev>
-In-Reply-To: <583464@nixpkgs.nixlore.dev>
-References: <583464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gefyra: 2.5.6 -> 2.5.7
+Date: Thu, 05 Nov 2026 08:28:16 +0000
+Message-ID: <583507.merged.1793867296@nixpkgs.nixlore.dev>
+In-Reply-To: <583507@nixpkgs.nixlore.dev>
+References: <583507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583464
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f09ffd45a8eb4db8ffe14d5a6c905b86fec6b7e.
+Merged into master as 99a0a33eeeba09fbba99e1fbb8c7d56dc8073d22.
