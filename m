@@ -1,83 +1,74 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] lib/modules: push down definitions without a lambda per definition
-Date: Thu, 05 Nov 2026 00:39:10 +0000
-Message-ID: <583396.patch.7bf82709af0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] lib/modules: recurse with genList in collectStructuredModules
+Date: Thu, 05 Nov 2026 00:39:11 +0000
+Message-ID: <583396.patch.f6dc1cff0eed@nixpkgs.nixlore.dev>
 In-Reply-To: <583396@nixpkgs.nixlore.dev>
 References: <583396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583396/commits/7bf82709af0bbcd3f25f772e51b538465c4454a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583396/commits/f6dc1cff0eedd0918578e0eb5c2439cb408bf5f5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most definitions carry no property to push down, so check for `_type`
-first and only map over pushDownProperties when there is one.
-
-Modules (`_file`, `config`) and definitions (`file`, `value`) spell
-their attributes differently, so each call site destructures its own.
+Since imap1 is itself implemented with genList, calling genList directly
+saves a function call per module.
 
 Wins vs. parent:
 
 - 59k fewer envs
-- 122k fewer thunks
+- 12k fewer thunks
 - 59k fewer function calls
-- 29k fewer primops
+
+And no regressions. A win.
 ---
- lib/modules.nix | 35 +++++++++++++++++++++++++----------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ lib/modules.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index d9fc9da63ab5..6bd0cb11be31 100644
+index 6bd0cb11be31..4737002fdc88 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -796,11 +796,20 @@ let
-     prefix: modules:
-     mergeModules' prefix modules (
-       concatMap (
--        m:
--        map (config: {
--          file = m._file;
--          inherit config;
--        }) (pushDownProperties m.config)
-+        { _file, config, ... }:
-+        # Fast path for the common case of no property to push down.
-+        if config ? _type then
-+          map (c: {
-+            file = _file;
-+            config = c;
-+          }) (pushDownProperties config)
-+        else
-+          [
-+            {
-+              file = _file;
-+              inherit config;
-+            }
-+          ]
-       ) modules
-     );
+@@ -13,14 +13,15 @@ let
+     concatMap
+     concatStringsSep
+     elem
++    elemAt
+     filter
+     foldl'
+     functionArgs
+     getAttrFromPath
+     genericClosure
++    genList
+     head
+     id
+-    imap1
+     init
+     isAttrs
+     isBool
+@@ -535,10 +536,12 @@ let
+         in
+         parentFile: parentKey: initialModules:
+         collectResults (
+-          imap1 (
+-            n: x:
++          genList (
++            i:
+             let
+-              module = checkModule (loadModule parentFile "${parentKey}:anon-${toString n}" x);
++              module = checkModule (
++                loadModule parentFile "${parentKey}:anon-${toString (i + 1)}" (elemAt initialModules i)
++              );
+               collectedImports =
+                 if module.imports != [ ] then
+                   collectStructuredModules module._file module.key module.imports
+@@ -561,7 +564,7 @@ let
+                 else
+                   (collectedImports.disabled or [ ]);
+             }
+-          ) initialModules
++          ) (length initialModules)
+         );
  
-@@ -943,11 +952,17 @@ let
-             nested = mergeModules' loc decls (
-               if rawDefinitionsByName ? ${name} then
-                 concatMap (
--                  def:
--                  map (config: {
--                    file = def.file;
--                    inherit config;
--                  }) (pushDownProperties def.value)
-+                  { file, value }:
-+                  # Fast path for the common case of no property to push down.
-+                  if value ? _type then
-+                    map (config: { inherit file config; }) (pushDownProperties value)
-+                  else
-+                    [
-+                      {
-+                        inherit file;
-+                        config = value;
-+                      }
-+                    ]
-                 ) defns'
-               else
-                 [ ]
+       # filterModules :: String -> { disabled, modules } -> [ Module ]
