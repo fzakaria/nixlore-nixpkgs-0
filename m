@@ -1,275 +1,197 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/galene-stt: init module
-Date: Thu, 05 Nov 2026 12:05:40 +0000
-Message-ID: <583596.patch.f34028df4b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/galene: add stt test
+Date: Thu, 05 Nov 2026 12:05:41 +0000
+Message-ID: <583596.patch.2503e4efff96@nixpkgs.nixlore.dev>
 In-Reply-To: <583596@nixpkgs.nixlore.dev>
 References: <583596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596/commits/f34028df4b301bc6eac67c37ad8678c4e9e307c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596/commits/2503e4efff9602bfefc1354b30a858c6b63ba759
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-apps/galene-stt.nix  | 223 ++++++++++++++++++
- 3 files changed, 226 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/galene-stt.nix
+ nixos/tests/galene.nix | 170 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 170 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index d7c53bbdd4f9..19d5652ce3a9 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -177,6 +177,8 @@
- 
- - [gophernicus](https://github.com/gophernicus/gophernicus), a modern gopher daemon. Available at [services.gophernicus](#opt-services.gophernicus.enable).
- 
-+- [Galene STT](https://github.com/jech/galene-stt), a real-time speech-to-text (subtitling) bot for the Galene videoconferencing server powered by whisper.cpp. Available as [services.galene-stt](#opt-services.galene-stt.enable).
+diff --git a/nixos/tests/galene.nix b/nixos/tests/galene.nix
+index 7ebe0278e91d..59415e02d9e4 100644
+--- a/nixos/tests/galene.nix
++++ b/nixos/tests/galene.nix
+@@ -346,4 +346,174 @@ in
+       '';
+     }
+   );
 +
- - [GARM](https://github.com/cloudbase/garm), a self-hosted, multi-provider runner manager for GitHub Actions and Gitea Actions. Available as [services.garm](#opt-services.garm.enable).
- 
- - [Loops](https://joinloops.org), web application for federated short video sharing. Available at [services.loops-server](#opt-services.loops-server.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bfdd876c5c07..a0ebbeb5707c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1742,6 +1742,7 @@
-   ./services/web-apps/freescout.nix
-   ./services/web-apps/freshrss.nix
-   ./services/web-apps/froide-govplan.nix
-+  ./services/web-apps/galene-stt.nix
-   ./services/web-apps/galene.nix
-   ./services/web-apps/gancio.nix
-   ./services/web-apps/geoserver.nix
-diff --git a/nixos/modules/services/web-apps/galene-stt.nix b/nixos/modules/services/web-apps/galene-stt.nix
-new file mode 100644
-index 000000000000..608f59ae9634
---- /dev/null
-+++ b/nixos/modules/services/web-apps/galene-stt.nix
-@@ -0,0 +1,223 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++  stt = runTest (
++    { pkgs, lib, ... }:
++    let
++      whisperModel = pkgs.galene-stt.passthru.testModel;
++      audioSample =
++        pkgs.runCommand "test-speech.wav"
++          {
++            nativeBuildInputs = [ pkgs.flite ];
++          }
++          ''
++            flite -t "Hello world, this is a test." -o "$out"
++          '';
++      galeneTestGroupBotName = "speech-to-text";
++      galeneTestGroupBotPassword = "1234";
++      galeneStreamerName = "streamer";
++      galeneStreamerPassword = "1234";
++      galeneStreamSrtPort = 9710;
 +
-+let
-+  cfg = config.services.galene-stt;
-+in
-+{
-+  options = {
-+    services.galene-stt = {
-+      enable = lib.mkEnableOption "Galene Speech-to-Text bot";
-+
-+      package = lib.mkPackageOption pkgs "galene-stt" { };
-+
-+      groupUrl = lib.mkOption {
-+        type = lib.types.str;
-+        example = "https://galene.example.org:8443/group/public/";
-+        description = "URL of the Galene group to connect to.";
-+      };
-+
-+      model = lib.mkOption {
-+        type = lib.types.path;
-+        example = "/var/lib/whisper/ggml-medium.bin";
-+        description = ''
-+          Path to the whisper.cpp model file (GGML format). Upstream recommends at least
-+          the 'medium' model for useful real-time transcription.
++      firefoxWithWebrtc = pkgs.firefox.override {
++        extraPrefs = ''
++          defaultPref("media.peerconnection.ice.obfuscate_host_addresses", false);
 +        '';
 +      };
-+
-+      username = lib.mkOption {
-+        type = lib.types.str;
-+        default = "speech-to-text";
-+        description = ''
-+          Username to use for login. The user must exist in the Galene group with
-+          the 'caption' permission (or 'message' permission if `chat` is enabled).
-+        '';
++    in
++    {
++      name = "galene-stt-works";
++      meta = {
++        inherit (pkgs.galene-stt.meta) teams maintainers;
++        platforms = lib.platforms.linux;
 +      };
 +
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.externalPath;
-+        default = null;
-+        example = "/run/keys/stt-password";
-+        description = "File containing the password for login.";
-+      };
++      nodes.machine =
++        { config, pkgs, ... }:
++        {
++          imports = [ ./common/x11.nix ];
 +
-+      caption = lib.mkOption {
-+        type = lib.types.bool;
-+        default = !cfg.chat;
-+        defaultText = lib.literalExpression "!config.services.galene-stt.chat";
-+        description = ''
-+          Whether to display inferred text as captions in the Galene room.
-+          Requires the user in Galene to have the 'caption' permission.
-+          Note that if both `caption` and `chat` are true, `caption` takes precedence upstream.
-+        '';
-+      };
++          services.xserver.enable = true;
 +
-+      chat = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to display inferred text as chat messages in the Galene room.
-+          Requires the user in Galene to have the 'message' permission.
-+        '';
-+      };
++          services.galene = {
++            enable = true;
++            insecure = true;
++            httpPort = galenePort;
++            groupsDir = galeneTestGroupsDir;
++          };
 +
-+      language = lib.mkOption {
-+        type = lib.types.str;
-+        default = "en";
-+        description = "Language of input, or 'auto' for autodetection.";
-+      };
++          services.galene-stt = {
++            enable = true;
++            insecure = true;
++            debug = true;
++            caption = true;
++            chat = true;
++            model = whisperModel;
++            username = galeneTestGroupBotName;
++            passwordFile = "/etc/stt-password";
++            groupUrl = "http://localhost:${toString galenePort}/group/test/";
++          };
 +
-+      translate = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to translate foreign languages into English.";
-+      };
++          environment = {
++            # https://galene.org/INSTALL.html
++            etc."stt-password".text = galeneTestGroupBotPassword;
++            etc.${galeneTestGroupFile}.source = (pkgs.formats.json { }).generate galeneTestGroupFile {
++              op = [
++                {
++                  username = galeneTestGroupAdminName;
++                  password = galeneTestGroupAdminPassword;
++                }
++                {
++                  username = galeneTestGroupBotName;
++                  password = galeneTestGroupBotPassword;
++                }
++              ];
++              presenter = [
++                {
++                  username = galeneStreamerName;
++                  password = galeneStreamerPassword;
++                }
++              ];
++              other = [ { } ];
++            };
 +
-+      gpu = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = "Whether to run inference on GPU if possible.";
-+      };
++            systemPackages = with pkgs; [
++              ffmpeg
++              firefoxWithWebrtc
++              galene-stream
++            ];
++          };
++        };
 +
-+      insecure = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to skip server certificate verification.";
-+      };
++      enableOCR = true;
 +
-+      silence = lib.mkOption {
-+        type = lib.types.nullOr lib.types.float;
-+        default = null;
-+        example = 0.07;
-+        description = "Maximum volume required to start a new phrase (default: 0.07).";
-+      };
++      testScript = ''
++        machine.wait_for_x()
 +
-+      silenceTime = lib.mkOption {
-+        type = lib.types.nullOr lib.types.float;
-+        default = null;
-+        example = 0.3;
-+        description = "Seconds of silence required to start a new phrase (default: 0.3).";
-+      };
++        with subtest("galene starts"):
++            # Starts?
++            machine.wait_for_unit("galene")
++            machine.wait_for_open_port(${toString galenePort})
 +
-+      keepSilence = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to pass silence segments to the engine instead of discarding them.";
-+      };
++            # Reponds fine?
++            machine.succeed("curl -s -D - -o /dev/null 'http://localhost:${toString galenePort}' >&2")
 +
-+      debug = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to enable protocol debug logging.";
-+      };
++        machine.succeed("cp -v /etc/${galeneTestGroupFile} ${galeneTestGroupsDir}/test.json >&2")
++        machine.wait_until_succeeds("curl -s -D - -o /dev/null 'http://localhost:${toString galenePort}/group/test/' >&2")
 +
-+      extraArgs = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [ ];
-+        description = "Extra command-line arguments passed to galene-stt.";
-+      };
-+    };
-+  };
++        with subtest("galene can join group"):
++            # Open site
++            machine.succeed("firefox --new-window 'http://localhost:${toString galenePort}/group/test/' >&2 &")
++            # Note: Firefox doesn't use a regular "-" in the window title, but "—" (Hex: 0xe2 0x80 0x94)
++            machine.wait_for_window("Test — Mozilla Firefox")
++            machine.send_key("ctrl-minus")
++            machine.send_key("ctrl-minus")
++            machine.send_key("alt-f10")
++            machine.wait_for_text(r"(Galène|Username|Password|Connect)")
++            machine.screenshot("galene-group-test-join")
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.galene-stt = {
-+      description = "Galene Speech-to-Text bot";
-+      after = [
-+        "network-online.target"
-+      ]
-+      ++ lib.optional (config.services.galene.enable or false) "galene.service";
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
++            # Log in as admin
++            machine.send_chars("${galeneTestGroupAdminName}")
++            machine.send_key("tab")
++            machine.send_chars("${galeneTestGroupAdminPassword}")
++            machine.send_key("ret")
++            machine.sleep(5)
++            # Close "Remember credentials?" FF prompt
++            machine.send_key("esc")
++            machine.sleep(5)
++            machine.wait_for_text(r"(Enable|Share|Screen)")
++            machine.screenshot("galene-group-test-logged-in")
 +
-+      serviceConfig = {
-+        ExecStart =
-+          let
-+            startScript = pkgs.writeShellScript "galene-stt-start" ''
-+              ARGS=(
-+                ${lib.optionalString cfg.caption "-caption"}
-+                ${lib.optionalString cfg.chat "-chat"}
-+                ${lib.optionalString cfg.debug "-debug"}
-+                ${lib.optionalString cfg.insecure "-insecure"}
-+                ${lib.optionalString (!cfg.gpu) "-gpu=false"}
-+                ${lib.optionalString cfg.translate "-translate"}
-+                ${lib.optionalString cfg.keepSilence "-keep-silence"}
-+                ${lib.optionalString (cfg.silence != null) "-silence ${toString cfg.silence}"}
-+                ${lib.optionalString (cfg.silenceTime != null) "-silence-time ${toString cfg.silenceTime}"}
-+                -lang ${lib.escapeShellArg cfg.language}
-+                -model ${lib.escapeShellArg (toString cfg.model)}
-+                -username ${lib.escapeShellArg cfg.username}
-+              )
++        with subtest("galene-stream publishes speech audio"):
++            machine.succeed(
++                "galene-stream "
++                + "--input 'srt://localhost:${toString galeneStreamSrtPort}?mode=listener' "
++                + "--insecure --output 'http://localhost:${toString galenePort}/group/test/' "
++                + "--username '${galeneStreamerName}' --password '${galeneStreamerPassword}' "
++                + " > /tmp/galene-stream.log 2>&1 &"
++            )
++            machine.wait_until_succeeds("grep -q 'Waiting for incoming stream' /tmp/galene-stream.log", timeout=30)
 +
-+              if [ -n "''${CREDENTIALS_DIRECTORY:-}" ] && [ -f "''${CREDENTIALS_DIRECTORY}/password" ]; then
-+                ARGS+=(-password "$(< "''${CREDENTIALS_DIRECTORY}/password")")
-+              fi
++            # Stream speech audio loop
++            machine.succeed(
++                "ffmpeg "
++                + "-re -stream_loop -1 -i '${audioSample}' "
++                + "-f lavfi -i testsrc=size=160x120:rate=10 "
++                + "-map 0:a -map 1:v "
++                + "-c:a mp2 "
++                + "-c:v libx264 -pix_fmt yuv420p "
++                + "-f mpegts "
++                + "'srt://localhost:${toString galeneStreamSrtPort}' "
++                + " > /tmp/ffmpeg.log 2>&1 &"
++            )
 +
-+              exec ${lib.getExe cfg.package} "''${ARGS[@]}" ${lib.escapeShellArgs cfg.extraArgs} ${lib.escapeShellArg cfg.groupUrl}
-+            '';
-+          in
-+          "${startScript}";
++        with subtest("galene-stt starts and connects"):
++            # Restart service to ensure clean connection now that group and stream are publishing
++            machine.systemctl("restart galene-stt")
++            machine.wait_for_unit("galene-stt.service")
 +
-+        LoadCredential = lib.optional (cfg.passwordFile != null) "password:${cfg.passwordFile}";
++            # Wait for galene-stt to connect, load the whisper model, and initialize backends without aborting
++            machine.wait_until_succeeds("journalctl -u galene-stt | grep -q 'whisper_backend_init:'", timeout=60)
++            machine.succeed("systemctl is-active galene-stt")
 +
-+        Restart = "always";
-+        RestartSec = "5s";
++        with subtest("galene-stt transcribes and displays captions in web UI"):
++            # Wait for galene-stt to process audio
++            machine.wait_until_succeeds("journalctl -u galene-stt | grep -q 'Processed '", timeout=60)
 +
-+        # Hardening
-+        DynamicUser = true;
-+        SupplementaryGroups = [
-+          "render"
-+          "video"
-+        ];
-+
-+        CapabilityBoundingSet = [ "" ];
-+        DevicePolicy = "closed";
-+        DeviceAllow = [
-+          "/dev/dri"
-+          "char-drm"
-+          "char-kfd"
-+          "char-nvidiactl"
-+          "char-nvidia-caps"
-+          "char-nvidia-frontend"
-+          "char-nvidia-uvm"
-+        ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = false; # Required for GPU acceleration
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_NETLINK"
-+          "AF_UNIX"
-+        ];
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+      };
-+    };
-+  };
-+
-+  meta = { inherit (pkgs.galene-stt.meta) teams maintainers; };
-+}
++            # Wait for caption or chat text to appear on screen in Firefox Web UI
++            machine.wait_for_text(r"(this is a test|world|test)")
++            machine.screenshot("galene-stt-web-ui")
++      '';
++    }
++  );
+ }
