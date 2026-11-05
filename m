@@ -1,15 +1,15 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
-Date: Wed, 04 Nov 2026 03:55:26 +0000
-Message-ID: <556272.c6622107471@nixpkgs.nixlore.dev>
-In-Reply-To: <556272@nixpkgs.nixlore.dev>
-References: <556272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 4.0.12 -> 4.0.15
+Date: Thu, 05 Nov 2026 02:40:05 +0000
+Message-ID: <556062.merged.1793846405@nixpkgs.nixlore.dev>
+In-Reply-To: <556062@nixpkgs.nixlore.dev>
+References: <556062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#issuecomment-6622107471
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556062
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus Thanks for the review. Pushed, and yes, feel free to push to the branch directly.
+Merged into master as 2e516e5bb43e5b380901a4df7fffbf7221d5bd40.
