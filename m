@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixosTests.chromium: migrate to runTest, simplify, nspawn
-Date: Tue, 03 Nov 2026 19:29:17 +0000
-Message-ID: <580634.c6613469363@nixpkgs.nixlore.dev>
-In-Reply-To: <580634@nixpkgs.nixlore.dev>
-References: <580634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] romm: fix import error
+Date: Thu, 05 Nov 2026 19:18:56 +0000
+Message-ID: <580640.c6667030804@nixpkgs.nixlore.dev>
+In-Reply-To: <580640@nixpkgs.nixlore.dev>
+References: <580640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580634#issuecomment-6613469363
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580640#issuecomment-6667030804
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. 
-
-I wonder why OCR is slow in this test. Shameless plug (+ cross-linking): I do have a draft patch that is supposed to address one source of the OCR slowness that I need to revive: https://github.com/NixOS/nixpkgs/pull/543115
+It may be on your end. `defusedxml` and `colorama` are already a part of the deps in the package. (see line 104 and 106)
