@@ -1,15 +1,15 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.mcp: 1.29.0 -> 2.2.0
-Date: Thu, 05 Nov 2026 07:20:57 +0000
-Message-ID: <575004.c6652214388@nixpkgs.nixlore.dev>
-In-Reply-To: <575004@nixpkgs.nixlore.dev>
-References: <575004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airgradient: 0.10.0 -> 0.11.0
+Date: Thu, 05 Nov 2026 17:44:09 +0000
+Message-ID: <574952.closed.1793900649@nixpkgs.nixlore.dev>
+In-Reply-To: <574952@nixpkgs.nixlore.dev>
+References: <574952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575004#issuecomment-6652214388
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR created. I found 12 dependents that fail to build, and other 10 that supposedly break at runtime
+Closed without merging.
