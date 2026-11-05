@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portprotonqt: init at 1.5.0
-Date: Thu, 05 Nov 2026 02:50:25 +0000
-Message-ID: <575244.r5779212711@nixpkgs.nixlore.dev>
-In-Reply-To: <575244@nixpkgs.nixlore.dev>
-References: <575244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
+Date: Thu, 05 Nov 2026 08:22:03 +0000
+Message-ID: <575458.r5781797019@nixpkgs.nixlore.dev>
+In-Reply-To: <575458@nixpkgs.nixlore.dev>
+References: <575458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244#pullrequestreview-5779212711
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575458#pullrequestreview-5781797019
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [AUR package](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=portprotonqt) has stuff like curl, cabextract, etc. We should probably put those here as runtimeInputs.
+Changes requested.
 
-Otherwise, been testing the package and it's working well. Thanks for packaging it!
+While I agree that this is a nice feature, i'm also more of a fan of having people override and patch this themselves.
