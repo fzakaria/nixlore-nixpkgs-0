@@ -1,42 +1,58 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knossosnet: modernize, cleanup
-Date: Thu, 05 Nov 2026 04:07:04 +0000
-Message-ID: <583452.c6649399761@nixpkgs.nixlore.dev>
-In-Reply-To: <583452@nixpkgs.nixlore.dev>
-References: <583452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snouty: 0.8.0 -> 0.9.1
+Date: Thu, 05 Nov 2026 04:16:29 +0000
+Message-ID: <583454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583452#issuecomment-6649399761
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583454
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This PR updates snouty from 0.8.0 to 0.9.1. The 0.9.0 release has breaking changes, for example the trust check for project settings files. The changelogs list them:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+- https://github.com/antithesishq/snouty/releases/tag/v0.9.0
+- https://github.com/antithesishq/snouty/releases/tag/v0.9.1
 
-Command: `nixpkgs-review pr 583452`
-Commit: [`9ff52ea29bdc89a34685b5f2ffaea724755ca272`](https://github.com/NixOS/nixpkgs/commit/9ff52ea29bdc89a34685b5f2ffaea724755ca272) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ff52ea29bdc89a34685b5f2ffaea724755ca272..pull/583452/head))
-Merge: [`488919229b356e67de23b35fea3fa7510f10ae05`](https://github.com/NixOS/nixpkgs/commit/488919229b356e67de23b35fea3fa7510f10ae05)
+Since 0.9.0, the API client loads the system CA certificates when it starts. The build sandbox has none, so `cacert` is in `nativeCheckInputs`. snouty 0.9.1 passes `SSL_CERT_FILE` and `SSL_CERT_DIR` through to the tests that clear their environment (antithesishq/snouty#670).
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/41965061596/attempts/1
+In the sandbox, all 1036 tests pass, and `versionCheckHook` finds 0.9.1.
+
+I used Claude Code (Claude Opus 5.5) to write this change and this description.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- knossosnet
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- knossosnet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- knossosnet
+GitHub: https://github.com/NixOS/nixpkgs/pull/583454
+base-commit: 0ca11b3ebf02528163cf94f4a092609b7378c434
