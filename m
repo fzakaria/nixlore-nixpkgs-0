@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baresip: 4.12.0 -> 4.13.0
-Date: Thu, 05 Nov 2026 01:29:49 +0000
-Message-ID: <583419.patch.b1310e35f423@nixpkgs.nixlore.dev>
-In-Reply-To: <583419@nixpkgs.nixlore.dev>
-References: <583419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-handlers: 0.0.31 -> 0.0.34
+Date: Thu, 05 Nov 2026 01:32:44 +0000
+Message-ID: <583415.c6647138480@nixpkgs.nixlore.dev>
+In-Reply-To: <583415@nixpkgs.nixlore.dev>
+References: <583415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583419/commits/b1310e35f42369b1a313132ebcac579dd9d309ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583415#issuecomment-6647138480
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baresip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/baresip/package.nix b/pkgs/by-name/ba/baresip/package.nix
-index 5404fa586a43..c481fce435c5 100644
---- a/pkgs/by-name/ba/baresip/package.nix
-+++ b/pkgs/by-name/ba/baresip/package.nix
-@@ -31,14 +31,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "4.12.0";
-+  version = "4.13.0";
-   pname = "baresip";
- 
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YwbUFAN3Vt9FsjYX8G91O8GgE6+Eh+CUMTSeV/sWHWE=";
-+    hash = "sha256-cwNlErJjG0XlvRHQ6v14/tttjBfsbS+iR0NxFKIlQhc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583415`
+Commit: `dbc3b745baea93f7f566b4507f0d3c1698ead26e`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.tuya-device-handlers
+- python313Packages.tuya-device-handlers
+- tests.home-assistant-components.tuya
