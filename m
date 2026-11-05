@@ -1,43 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plotnine: 0.15.8 -> 0.15.9
-Date: Thu, 05 Nov 2026 00:09:34 +0000
-Message-ID: <583389.patch.a28531f40c98@nixpkgs.nixlore.dev>
-In-Reply-To: <583389@nixpkgs.nixlore.dev>
-References: <583389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpu-viewer: 4.04 -> 4.05
+Date: Thu, 05 Nov 2026 00:14:27 +0000
+Message-ID: <583390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583389/commits/a28531f40c9857363416dca4ce37a319d45e129c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583390
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/has2k1/plotnine/compare/v0.15.8...v0.15.9
 
-Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.15.9
+Diff: https://github.com/arunsivaramanneo/gpu-viewer/compare/v4.04...v4.05
+Changelog: https://github.com/arunsivaramanneo/GPU-Viewer/releases/tag/v4.05
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/plotnine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
-index cca26afb0d66..4232e2137827 100644
---- a/pkgs/development/python-modules/plotnine/default.nix
-+++ b/pkgs/development/python-modules/plotnine/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "plotnine";
--  version = "0.15.8";
-+  version = "0.15.9";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "has2k1";
-     repo = "plotnine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-maPKbS8+RPuZFMi1vgiQNWOB0VbHoCviOx5NtmM6VVQ=";
-+    hash = "sha256-aVumAwsa10ttSa9FduujvPXDlaPH19JxT2EYHdIFYTU=";
-   };
- 
-   build-system = [ setuptools-scm ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/583390
+base-commit: f302ca427f06601dacfaef254928ca1365b259b3
