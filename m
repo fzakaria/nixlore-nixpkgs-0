@@ -1,50 +1,22 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.shapely: fix python version reporting
-Date: Thu, 05 Nov 2026 11:30:49 +0000
-Message-ID: <583583.patch.30ce5506898f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shapely: fix python version reporting
+Date: Thu, 05 Nov 2026 11:31:34 +0000
+Message-ID: <583583.r5784175806@nixpkgs.nixlore.dev>
 In-Reply-To: <583583@nixpkgs.nixlore.dev>
 References: <583583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583583/commits/30ce5506898f3e66358a6b8fda9c71bc05a05784
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583583#pullrequestreview-5784175806
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/shapely/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-index f25b55a6fdd0..260de87960b7 100644
---- a/pkgs/development/python-modules/shapely/default.nix
-+++ b/pkgs/development/python-modules/shapely/default.nix
-@@ -4,7 +4,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  pyprojectVersionPatchHook,
- 
-   # build deps
-   cython,
-@@ -29,10 +28,15 @@ buildPythonPackage rec {
-     hash = "sha256-ddBbNAahYK1/+VtCYVqjrhOfRAtZERv7axTHrYlYBfA=";
-   };
- 
--  nativeBuildInputs = [
--    pyprojectVersionPatchHook
--    pkg-config
--  ];
-+  # Add missing version file; shapely reports unknown version otherwise
-+  postPatch = ''
-+    cat > _version.py <<EOF
-+    __version__ = "${version}"
-+    __git_version__ = "${src.tag}"
-+    EOF
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config ];
- 
-   build-system = [
-     meson-python
+The PR's base branch is set to `master`, but 3061 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 5b71a87bb7c7f5129b95486b650d0bddb0d8a487 9a71950d292fa218382c99f77634c42846503723
+  git push --force-with-lease
+  ```
