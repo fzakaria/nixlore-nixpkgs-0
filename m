@@ -1,44 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-modelopt: 0.47.0 -> 0.48.0
-Date: Thu, 05 Nov 2026 13:35:04 +0000
-Message-ID: <583597.c6659346213@nixpkgs.nixlore.dev>
-In-Reply-To: <583597@nixpkgs.nixlore.dev>
-References: <583597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arity: 0.26.0 -> 0.29.0
+Date: Thu, 05 Nov 2026 13:36:40 +0000
+Message-ID: <583591.c6659380028@nixpkgs.nixlore.dev>
+In-Reply-To: <583591@nixpkgs.nixlore.dev>
+References: <583591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583597#issuecomment-6659346213
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583591#issuecomment-6659380028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jolars wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 583597`
-Commit: `a6449bf685a371ceb74a2ad723c7f5e4aabdce60`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.nvidia-modelopt
-- python314Packages.nvidia-modelopt
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.nvidia-modelopt
-- python313Packages.nvidia-modelopt
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.nvidia-modelopt
-- python313Packages.nvidia-modelopt
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
