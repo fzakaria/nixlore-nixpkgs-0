@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.318.1 -> 0.318.2
-Date: Thu, 05 Nov 2026 11:44:00 +0000
-Message-ID: <583237.merged.1793879040@nixpkgs.nixlore.dev>
-In-Reply-To: <583237@nixpkgs.nixlore.dev>
-References: <583237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crypto{datahub,lyzer,parser}: 1.5.0 -> 1.6.1
+Date: Thu, 05 Nov 2026 12:07:11 +0000
+Message-ID: <583218.r5784652993@nixpkgs.nixlore.dev>
+In-Reply-To: <583218@nixpkgs.nixlore.dev>
+References: <583218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583237
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583218#pullrequestreview-5784652993
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6e433ab8ae1694f91eb5a3db354d1a88fb0326f.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
