@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dosbox-staging: 0.82.2 -> 0.83.1
-Date: Thu, 05 Nov 2026 01:27:40 +0000
-Message-ID: <567324.r5778487844@nixpkgs.nixlore.dev>
-In-Reply-To: <567324@nixpkgs.nixlore.dev>
-References: <567324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opendal: 0.46.0 -> 0.47.12
+Date: Thu, 05 Nov 2026 07:56:40 +0000
+Message-ID: <567447.rc4477920796@nixpkgs.nixlore.dev>
+In-Reply-To: <567447.rc4474695470@nixpkgs.nixlore.dev>
+References: <567447@nixpkgs.nixlore.dev> <567447.rc4474695470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567324#pullrequestreview-5778487844
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567447#discussion_r4477920796
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/opendal/default.nix b/pkgs/development/python-modules/opendal/default.nix
+> @@ -11,14 +11,14 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "apache";
+>      repo = "opendal";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-OQGpz6o4R0Yp+1vAgFtik/l7wvHwJNcB1BhZLk+BFPg=";
+> +    tag = "v0.59.5";
 
-I'll see about getting the CLAP plugin packaged.
+Added a short comment and a link to https://github.com/NixOS/nixpkgs/issues/567427 which has some more details.
