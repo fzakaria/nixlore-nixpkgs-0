@@ -1,55 +1,49 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] forgejo{,-lts}: fix tests with Go 1.27
-Date: Thu, 05 Nov 2026 21:48:08 +0000
-Message-ID: <583796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo{,-lts}: fix tests with Go 1.27
+Date: Thu, 05 Nov 2026 21:48:09 +0000
+Message-ID: <583796.patch.be76fcb823f4@nixpkgs.nixlore.dev>
+In-Reply-To: <583796@nixpkgs.nixlore.dev>
+References: <583796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583796/commits/be76fcb823f481dd3512bcf3b54456494f8c8bde
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure on Hydra: https://hydra.nixos.org/build/351613602/step/3/log
-
-~I find it a bit mysterious.~ Likely caused by https://go.dev/doc/go1.27#compressflatepkgcompressflate (thanks @whispersofthedawn!)
-
-Fix is from https://codeberg.org/forgejo/forgejo/pulls/14457.
-
-Not sure if this approach is preferred over using `buildGo126Module` or just skipping the problematic tests.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583796
-base-commit: 1d2dfa19c61041efc6cb3a304fe64b4bed2d09cb
+ pkgs/by-name/fo/forgejo/generic.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index d78e9a63d383..a18a36eb63b8 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -26,6 +26,7 @@
+   runCommand,
+   stdenv,
+   fetchFromCodeberg,
++  fetchpatch,
+   buildNpmPackage,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -83,7 +84,18 @@ buildGoModule rec {
+ 
+   patches = [
+     ./static-root-path.patch
++
++    (fetchpatch {
++      name = "go_1_27.patch";
++      url = "https://codeberg.org/forgejo/forgejo/commit/cb7b3bacd473302856f44db440f334e5bc4ff3c2.patch";
++      includes = [
++        "modules/avatar/hash_test.go"
++        "modules/packages/alpine/metadata_test.go"
++      ];
++      hash = "sha256-orSzsV7ophjmTC8EHjRgGanXNnGt07YazofLnIuqmcc=";
++    })
+   ];
++
+   postPatch = ''
+     substituteInPlace modules/setting/server.go --subst-var data
+   '';
