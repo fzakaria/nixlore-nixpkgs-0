@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mesh-llmPlugins.openai-endpoint, mesh-llmPlugins.capsules: init; nixos/mesh-llm: add plugins option
-Date: Thu, 05 Nov 2026 10:38:05 +0000
-Message-ID: <583565.r5783540576@nixpkgs.nixlore.dev>
-In-Reply-To: <583565@nixpkgs.nixlore.dev>
-References: <583565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mesh-llmPlugins.{metrics,flash-moe,blackboard,agents}: init
+Date: Thu, 05 Nov 2026 10:38:10 +0000
+Message-ID: <583566.r5783541369@nixpkgs.nixlore.dev>
+In-Reply-To: <583566@nixpkgs.nixlore.dev>
+References: <583566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583565#pullrequestreview-5783540576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583566#pullrequestreview-5783541369
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
