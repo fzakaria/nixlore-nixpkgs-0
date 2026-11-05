@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimosa: init at v1.0.0
-Date: Tue, 27 Oct 2026 20:18:40 +0000
-Message-ID: <490853.closed.1793132320@nixpkgs.nixlore.dev>
-In-Reply-To: <490853@nixpkgs.nixlore.dev>
-References: <490853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfait: init at 0.4.9
+Date: Thu, 05 Nov 2026 13:47:50 +0000
+Message-ID: <490556.c6659616469@nixpkgs.nixlore.dev>
+In-Reply-To: <490556@nixpkgs.nixlore.dev>
+References: <490556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490853
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490556#issuecomment-6659616469
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3484
