@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superlight: 1.0.1 -> 1.0.2
-Date: Thu, 05 Nov 2026 17:32:15 +0000
-Message-ID: <583608.c6664756056@nixpkgs.nixlore.dev>
-In-Reply-To: <583608@nixpkgs.nixlore.dev>
-References: <583608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: 3.7.0 -> 3.8.0
+Date: Thu, 05 Nov 2026 18:37:42 +0000
+Message-ID: <583581.c6666119134@nixpkgs.nixlore.dev>
+In-Reply-To: <583581@nixpkgs.nixlore.dev>
+References: <583581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583608#issuecomment-6664756056
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583581#issuecomment-6666119134
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583608`
-Commit: `f0a2459216741c12062936d91573eb0e0f39769f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- superlight
+@NixOS/nixpkgs-merge-bot merge
