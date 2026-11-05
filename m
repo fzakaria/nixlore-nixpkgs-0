@@ -1,30 +1,51 @@
-From: "fdeitylink" <fdeitylink@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: fix update blocking on Darwin
-Date: Thu, 05 Nov 2026 01:12:30 +0000
-Message-ID: <583412.c6646835542@nixpkgs.nixlore.dev>
-In-Reply-To: <583412@nixpkgs.nixlore.dev>
-References: <583412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: 7.3.3 -> 7.3.5
+Date: Thu, 05 Nov 2026 01:28:07 +0000
+Message-ID: <583417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583412#issuecomment-6646835542
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583417
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.3.3...v7.3.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.3.5
 
-Command: `nixpkgs-review pr 583412`
-Commit: `81dc1852b7efe84a17344c5ac85cf947cd915032`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+GitHub: https://github.com/NixOS/nixpkgs/pull/583417
+base-commit: 9066588580414f4abc8f5177f53cdf67b67e759c
