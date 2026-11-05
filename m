@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-bsblan: 6.1.9 -> 6.2.1
-Date: Thu, 05 Nov 2026 20:07:03 +0000
-Message-ID: <583343.merged.1793909223@nixpkgs.nixlore.dev>
-In-Reply-To: <583343@nixpkgs.nixlore.dev>
-References: <583343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.19.0 -> 2.20.0
+Date: Thu, 05 Nov 2026 21:24:29 +0000
+Message-ID: <583370.r5792347249@nixpkgs.nixlore.dev>
+In-Reply-To: <583370@nixpkgs.nixlore.dev>
+References: <583370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583370#pullrequestreview-5792347249
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as b0a03543a88b27b56eebf2260350562ebb5b99a1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
