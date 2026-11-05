@@ -1,103 +1,51 @@
-From: "r-skinner" <r-skinner@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/clevisLuksAskpass: doesnt auto-unlock via tang without rd.neednet=1 kernel param
-Date: Thu, 05 Nov 2026 01:04:33 +0000
-Message-ID: <583414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tuya-device-handlers: 0.0.31 -> 0.0.34
+Date: Thu, 05 Nov 2026 01:05:30 +0000
+Message-ID: <583415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583414
-X-GitHub-Login: r-skinner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583415
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/home-assistant-libs/tuya-device-handlers/compare/v0.0.31...v0.0.34
 
-- Stable (26.05)
+Changelog: https://github.com/home-assistant-libs/tuya-device-handlers/releases/tag/v0.0.34
 
-### Describe the bug
+## Things done
 
-rd.neednet=1 kernel param is needed to auto-unlock via tang, however manually unlocking without the flag works. 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Steps to reproduce
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-set up drive with `clevis luks bind ...`
-
-use the config similar to:
-```
-  boot.initrd.systemd = {
-    enable = true;
-    network = {
-      enable = true;
-      networks."10-wired" = {
-        matchConfig.Type = "ether";
-        networkConfig.DHCP = "ipv4";
-        linkConfig.RequiredForOnline = "routable";
-      };
-    };
-  };
-
-  boot.initrd.clevisLuksAskpass = {
-    enable = true;
-    useTang = true;
-  };
-
-  boot.initrd.network = {
-    enable = true;
-    ssh = {
-      enable = true;
-      hostKeys = [ ... ];
-      authorizedKeys = [... ];
-    };
-  };
-```
-rebuild, reboot, no auto-unlock. `clevis luks unlock -d ...` will unlock the drive and boot will continue as expect
-
-adding `boot.kernelParams =  [ "rd.neednet=1" ]; ` fixes the issue
-
-### Expected behaviour
-
-Additional kernal params should not be required, especially since manually running the unlock command works without the param
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-ill add this if requested, im having trouble running this in the rd env
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/583414
+GitHub: https://github.com/NixOS/nixpkgs/pull/583415
+base-commit: ae2b13d55ef7c751d16ebc990d2338c8044003e5
