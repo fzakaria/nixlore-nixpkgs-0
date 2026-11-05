@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Guest access to Firecracker process memory after a failed memory discard
-Date: Thu, 05 Nov 2026 18:38:30 +0000
-Message-ID: <583727@nixpkgs.nixlore.dev>
+Subject: nipy nibabel Header volumeutils.py array_from_file memory allocation
+Date: Thu, 05 Nov 2026 18:38:35 +0000
+Message-ID: <583728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583728
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3352)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3353)
 
-## [CVE-2026-122192](https://tracker.security.nixos.org/suggestions/by-id/66289) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122192))
+## [CVE-2026-118590](https://tracker.security.nixos.org/suggestions/by-id/66297) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118590))
 
-**7.1 HIGH** | CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,29 +48,32 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Guest access to Firecracker process memory after a failed memory discard**
-Improper handling of a failed memory remap in Firecracker versions 0.23.0 through 1.16.1 might allow a guest user with root privileges to read or modify Firecracker VMM process memory via balloon or virtio-mem discard requests on microVMs restored from a snapshot with the File memory backend, if the host fails to create the replacement mapping.
-
-To remediate this issue, users should upgrade to Firecracker 1.16.2 or 1.17.0 and later.
+**nipy nibabel Header volumeutils.py array_from_file memory allocation**
+A security vulnerability has been detected in nipy nibabel up to 5.4.2. The affected element is the function array_from_file of the file nibabel/volumeutils.py of the component Header Handler. The manipulation leads to uncontrolled memory allocation. The attack is possible to be carried out remotely. The pull request to fix this issue awaits acceptance.
 
 ### References
 
-- https://github.com/firecracker-microvm/firecracker/releases/tag/v1.16.2 (`patch`, `release-notes`)
-- https://github.com/firecracker-microvm/firecracker/releases/tag/v1.17.0 (`patch`, `release-notes`)
-- https://aws.amazon.com/security/security-bulletins/2026-169-aws/ (`vendor-advisory`)
-- https://github.com/firecracker-microvm/firecracker/security/advisories/GHSA-48ww-rqpp-2mgm (`third-party-advisory`)
+- [VDB-428028 | nipy nibabel Header volumeutils.py array_from_file memory allocation](https://vuldb.com/vuln/428028) (`vdb-entry`, `technical-description`)
+- [VDB-428028 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/428028/cti) (`signature`, `permissions-required`)
+- [CVE-2026-118590 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-118590) (`third-party-advisory`)
+- [Submit #1026208 | nipy nibabel 5.4.2 Uncontrolled Memory Allocation](https://vuldb.com/submit/1026208) (`third-party-advisory`)
+- https://github.com/nipy/nibabel/issues/1566 (`issue-tracking`)
+- https://github.com/nipy/nibabel/pull/1587 (`patch`, `issue-tracking`)
+- https://github.com/nipy/nibabel/ (`product`)
 
 ## Affected packages
 
-- `firecracker` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+firecracker+in%3Atitle))
-  - 1.16.1@master
-  - 1.15.1@release-26.05
+- `python313Packages.nibabel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.nibabel+in%3Atitle))
+  - 5.4.2@master
+  - 5.3.3@release-26.05
+- `python314Packages.nibabel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.nibabel+in%3Atitle))
+  - 5.4.2@master
+  - 5.3.3@release-26.05
 
 ## Affected package maintainers
 
-@thoughtpolice, @techknowlogick, @qjoly, @usertam
+@ashgillman
 
 # Next steps
 
@@ -77,4 +81,4 @@ To remediate this issue, users should upgrade to Firecracker 1.16.2 or 1.17.0 an
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583727
+GitHub: https://github.com/NixOS/nixpkgs/issues/583728
