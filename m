@@ -1,37 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tevent: 0.17.1 -> 0.17.2
-Date: Thu, 05 Nov 2026 01:38:59 +0000
-Message-ID: <583420.patch.6abbaa79e24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] samba: 4.23.10 -> 4.25.1
+Date: Thu, 05 Nov 2026 01:39:00 +0000
+Message-ID: <583420.patch.33a7d9ade746@nixpkgs.nixlore.dev>
 In-Reply-To: <583420@nixpkgs.nixlore.dev>
 References: <583420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583420/commits/6abbaa79e24dc78d8ed1cf03f5914166f6344cc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583420/commits/33a7d9ade746f3635d31257d67a6436d814c2d92
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a16af55820430458d87591c4e176de52abb8962e)
+Changelog: https://www.samba.org/samba/history/samba-4.25.1.html
+(cherry picked from commit 3ee24e707f1133d46752491fd361f2b09eacde4e)
 ---
- pkgs/by-name/te/tevent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/samba/4.x-no-persistent-install.patch | 6 ++++--
+ pkgs/servers/samba/4.x.nix                         | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/te/tevent/package.nix b/pkgs/by-name/te/tevent/package.nix
-index 0a72e5133d26..b0a064d39480 100644
---- a/pkgs/by-name/te/tevent/package.nix
-+++ b/pkgs/by-name/te/tevent/package.nix
-@@ -18,11 +18,11 @@
- 
+diff --git a/pkgs/servers/samba/4.x-no-persistent-install.patch b/pkgs/servers/samba/4.x-no-persistent-install.patch
+index abd13c3a2f9b..f9f8f32075f3 100644
+--- a/pkgs/servers/samba/4.x-no-persistent-install.patch
++++ b/pkgs/servers/samba/4.x-no-persistent-install.patch
+@@ -11,7 +11,7 @@ index e9cd89436a3..893b9a4c59e 100644
+                                destname=fmode[0], chmod=fmode[1])
+  
+      # If this is a direct install and there are no event scripts
+-@@ -901,17 +901,13 @@ def build(bld):
++@@ -901,19 +901,13 @@ def build(bld):
+      ]
+  
+      for t in etc_scripts:
+@@ -24,8 +24,10 @@ index e9cd89436a3..893b9a4c59e 100644
+                        'config/notification.README',
+                        destname='README')
+  
++-    bld.INSTALL_DIR(bld.env.CTDB_LOCKDIR)
+ -    bld.INSTALL_DIR(bld.env.CTDB_LOGDIR)
+--    bld.INSTALL_DIR(bld.env.CTDB_RUNDIR)
++-    bld.INSTALL_DIR(bld.env.CTDB_PIDDIR)
++-    bld.INSTALL_DIR(bld.env.CTDB_SOCKETDIR)
+ -    bld.INSTALL_DIR(bld.env.CTDB_VARDIR)
+ -
+      for d in ['volatile', 'persistent', 'state']:
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 0501e150e708..1ca007c9b90b 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -81,11 +81,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tevent";
--  version = "0.17.1";
-+  version = "0.17.2";
+   pname = "samba";
+-  version = "4.23.10";
++  version = "4.25.1";
  
    src = fetchurl {
-     url = "mirror://samba/tevent/tevent-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-G+LepzfN4l/gZiH4SUXmPrcSWeDEPp+PXaSC2rGnvpI=";
-+    sha256 = "sha256-5TsawojQF9Zt3gRxzUKagGFo7PBxedfwGVcten4F8NY=";
+     url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-50s/SV1+SOZxC1Aas4HIDd88uZxmBHMtNgQCZdnK9FI=";
++    hash = "sha256-fzZ1Rbymmqlol2KPgvDwTUtms7yzbLl4ubuVLEtMQo0=";
    };
  
-   nativeBuildInputs = [
+   outputs = [
