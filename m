@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl8Packages.tclcurl: 7.22.1 -> 7.23.0
-Date: Thu, 05 Nov 2026 19:24:42 +0000
-Message-ID: <583753.patch.6b1f27fc8aba@nixpkgs.nixlore.dev>
-In-Reply-To: <583753@nixpkgs.nixlore.dev>
-References: <583753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waybar: 0.15.0 -> 0.16.0
+Date: Thu, 05 Nov 2026 19:27:18 +0000
+Message-ID: <583754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583753/commits/6b1f27fc8aba30e1f1c79777b626baf66e88e3ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583754
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/Alexays/Waybar/releases/tag/0.16.0
 
-diff --git a/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix b/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
-index fb5fd29e6d0b..4268fd138e23 100644
---- a/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
-@@ -8,13 +8,13 @@
- 
- mkTclDerivation (finalAttrs: {
-   pname = "tclcurl";
--  version = "7.22.1";
-+  version = "7.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "flightaware";
-     repo = "tclcurl-fa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XQuP+SiqvGX3ckBShUxsGBADjV3QdvYpU4hW6LMbMMQ=";
-+    hash = "sha256-vODXYDLFf/rNq6yWmEa/JFRVrYOGZxTw+IjzILzQpTY=";
-   };
- 
-   nativeBuildInputs = [
+The libcava referenced in the project is a specific git commit, so I had to switch from `tag` to `rev`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583754
+base-commit: 223e30badc4d20bda408b084e00d90c89cf015eb
