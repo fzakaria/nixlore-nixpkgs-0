@@ -1,23 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-10-17 -> 1.2.12-unstable-2026-10-28
-Date: Thu, 05 Nov 2026 15:09:56 +0000
-Message-ID: <583652.r5787180986@nixpkgs.nixlore.dev>
-In-Reply-To: <583652@nixpkgs.nixlore.dev>
-References: <583652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.05] openssh: 10.6p1 -> 10.6p2; openssh_hpn: 10.5p1 -> 10.6p2; openssh_gssapi: 10.4p1 -> 10.6p2
+Date: Thu, 05 Nov 2026 15:13:16 +0000
+Message-ID: <583650.merged.1793891596@nixpkgs.nixlore.dev>
+In-Reply-To: <583650@nixpkgs.nixlore.dev>
+References: <583650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583652#pullrequestreview-5787180986
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583650
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://sourceforge.net/p/mikmod/mikmod/ci/8f814ebfc0ca66f6471b1f448ff8b904e7d56a53/
-https://sourceforge.net/p/mikmod/mikmod/ci/b5f742e4e995d7503efee695ef26f275bba4c938/
-updates their external libmikmod to fix CVE-2026-111166 and CVE-2026-111165
-
-We don't use the vendored mikmod, we can just send this.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into staging-26.05 as 8f127b837f71f452c5bd52addb6f2e71343e9eaf.
