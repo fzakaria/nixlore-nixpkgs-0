@@ -1,27 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.8.0 -> 0.9.0
-Date: Thu, 05 Nov 2026 16:39:55 +0000
-Message-ID: <583290.rc4483208023@nixpkgs.nixlore.dev>
-In-Reply-To: <583290.rc4474660611@nixpkgs.nixlore.dev>
-References: <583290@nixpkgs.nixlore.dev> <583290.rc4474660611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.57.0 -> 0.58.0
+Date: Thu, 05 Nov 2026 17:14:10 +0000
+Message-ID: <583261.r5788983338@nixpkgs.nixlore.dev>
+In-Reply-To: <583261@nixpkgs.nixlore.dev>
+References: <583261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583290#discussion_r4483208023
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583261#pullrequestreview-5788983338
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -240,7 +240,16 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        jinja2
-> +        numpy
-> +        pyyaml
-> +        safetensors
-> +        torch
-> +        transformers
-> +      ]
-> +    ))
+Approved.
 
-Thanks, I applied this verbatim.
+Reviewed-by: devusb <devusb@users.noreply.github.com>
