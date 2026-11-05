@@ -1,15 +1,17 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: add updateScript
-Date: Thu, 05 Nov 2026 20:13:51 +0000
-Message-ID: <583413.c6668199252@nixpkgs.nixlore.dev>
-In-Reply-To: <583413@nixpkgs.nixlore.dev>
-References: <583413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubergrunt: 0.19.0 -> 0.19.1
+Date: Thu, 05 Nov 2026 21:19:21 +0000
+Message-ID: <583428.r5792287494@nixpkgs.nixlore.dev>
+In-Reply-To: <583428@nixpkgs.nixlore.dev>
+References: <583428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583413#issuecomment-6668199252
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583428#pullrequestreview-5792287494
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera do you mind taking a look at this?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
