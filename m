@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mistral-vibe: security issues < 3.0.3
-Date: Thu, 05 Nov 2026 18:39:58 +0000
-Message-ID: <583733@nixpkgs.nixlore.dev>
+Subject: sngrep: security issues <= 1.9.0
+Date: Thu, 05 Nov 2026 18:40:25 +0000
+Message-ID: <583734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583734
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3358)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3359)
 
-## [CVE-2026-122134](https://tracker.security.nixos.org/suggestions/by-id/66391) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122134))
+## [CVE-2026-121944](https://tracker.security.nixos.org/suggestions/by-id/66406) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121944))
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,45 +49,40 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Mistral Vibe before 2.25.7 Code Execution via Git Filter Drivers**
-Mistral Vibe before 2.25.7 contains a remote code execution vulnerability that allows attackers to run commands by configuring malicious Git clean or process filter drivers in a repository. When a user opens a crafted repository, ProjectContextProvider._fetch_git_status runs git status at startup, invoking the filters and executing commands with user privileges before any trust prompt.
+**sngrep through 1.9.0 Infinite Loop DoS via Crafted NFLOG TLV**
+sngrep through 1.9.0 contains an infinite loop vulnerability in capture_packet_reasm_ip() in src/capture.c that allows attackers to cause denial of service via crafted NFLOG TLVs. Attackers can supply a pcap file with link type NFLOG containing a non-payload TLV with length under 4, making the capture thread spin at full CPU and stop processing packets.
 
 ### References
 
-- [Patch Commit](https://github.com/mistralai/mistral-vibe/commit/4a96003186b166d55b9f06895c45bb136eef61cd) (`patch`)
-- https://github.com/mistralai/mistral-vibe (`product`)
-- https://github.com/mistralai/mistral-vibe/blob/v2.25.7/CHANGELOG.md?plain=1#L17 (`release-notes`)
-- [mistral-vibe v2.25.7 Release Notes](https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.7) (`release-notes`)
-- https://github.com/mistralai/mistral-vibe/blob/v2.25.5/vibe/core/system_prompt.py#L108-L120 (`technical-description`)
-- [VulnCheck Advisory: Mistral Vibe before 2.25.7 Code Execution via Git Filter Drivers](https://www.vulncheck.com/advisories/mistral-vibe-before-2.25.7-code-execution-via-git-filter-drivers) (`third-party-advisory`)
+- https://github.com/irontec/sngrep/issues/589 (`issue-tracking`)
+- https://hackmd.io/@haindpwn/sngrep-sip-payload-missing-nul-oob-read (`third-party-advisory`)
+- https://github.com/irontec/sngrep/blob/v1.9.0/src/capture.c#L581-L598 (`technical-description`)
+- [VulnCheck Advisory: sngrep through 1.9.0 Infinite Loop DoS via Crafted NFLOG TLV](https://www.vulncheck.com/advisories/sngrep-through-1.9.0-infinite-loop-dos-via-crafted-nflog-tlv) (`third-party-advisory`)
+- https://hackmd.io/@haindpwn/cve-2026-121943-121944-sngrep-sip-payload-missing-nul-oob-read (`exploit`)
 
-### Additional comment
-```
-Needs something for stable
-```
-## [CVE-2026-122135](https://tracker.security.nixos.org/suggestions/by-id/66332) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122135))
+## [CVE-2026-121943](https://tracker.security.nixos.org/suggestions/by-id/66436) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121943))
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -102,31 +97,26 @@ Needs something for stable
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Mistral Vibe before 3.0.3 RCE via Repository-Configured gpg.program**
-Mistral Vibe before 3.0.3 contains a remote code execution vulnerability that allows attackers to run commands by abusing repository-configured gpg.program during project context collection. A crafted repository setting gpg.program and log.showSignature with a signed commit makes git log execute the attacker's program at session start, before any trust prompt.
+**Irontec sngrep through 1.9.0 Out-of-Bounds Stack Read via sip_check_packet**
+Irontec sngrep through 1.9.0 contains an out-of-bounds stack read vulnerability in sip_check_packet and sip_validate_packet caused by an off-by-one length check on 10240-byte SIP payloads. Remote attackers can send a crafted UDP or TCP SIP packet or supply a pcap file to crash sngrep or leak adjacent stack bytes into displayed SIP fields.
 
 ### References
 
-- [Patch Commit](https://github.com/mistralai/mistral-vibe/commit/7bb48f213ac677f943d5c791199ed3dddf302f00) (`patch`)
-- https://github.com/mistralai/mistral-vibe (`product`)
-- https://github.com/mistralai/mistral-vibe/blob/v3.0.3/CHANGELOG.md?plain=1#L113 (`release-notes`)
-- [mistral-vibe v3.0.3 Release Notes](https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.3) (`release-notes`)
-- https://github.com/mistralai/mistral-vibe/blob/v3.0.2/vibe/core/system_prompt.py#L52-L67 (`technical-description`)
-- [VulnCheck Advisory: Mistral Vibe before 3.0.3 RCE via Repository-Configured gpg.program](https://www.vulncheck.com/advisories/mistral-vibe-before-3.0.3-rce-via-repository-configured-gpg-program) (`third-party-advisory`)
+- https://github.com/irontec/sngrep/issues/589 (`issue-tracking`)
+- https://hackmd.io/@haindpwn/sngrep-sip-payload-missing-nul-oob-read (`third-party-advisory`)
+- https://github.com/irontec/sngrep/blob/v1.9.0/src/sip.c#L396-L410 (`technical-description`)
+- [VulnCheck Advisory: Irontec sngrep through 1.9.0 Out-of-Bounds Stack Read via sip_check_packet](https://www.vulncheck.com/advisories/irontec-sngrep-through-1.9.0-out-of-bounds-stack-read-via-sip-check-packet) (`third-party-advisory`)
+- https://hackmd.io/@haindpwn/cve-2026-121943-121944-sngrep-sip-payload-missing-nul-oob-read (`exploit`)
 
-### Additional comment
-```
-Needs something for stable
-```
 ## Affected packages
 
-- `mistral-vibe` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mistral-vibe+in%3Atitle))
-  - 3.0.4@master
-  - 2.10.1@release-26.05
+- `sngrep` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sngrep+in%3Atitle))
+  - 1.8.4@master
+  - 1.8.4@release-26.05
 
 ## Affected package maintainers
 
-@shikanime, @mana-byte, @GaetanLepage
+@JorisE
 
 # Next steps
 
@@ -134,4 +124,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583733
+GitHub: https://github.com/NixOS/nixpkgs/issues/583734
