@@ -1,34 +1,26 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] forgejo{,-lts}: fix tests with Go 1.27
-Date: Thu, 05 Nov 2026 22:40:24 +0000
-Message-ID: <583796.c6671415027@nixpkgs.nixlore.dev>
-In-Reply-To: <583796@nixpkgs.nixlore.dev>
-References: <583796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dawarich: use systemd socket activation for the web service
+Date: Thu, 05 Nov 2026 22:40:55 +0000
+Message-ID: <583807.r5793181960@nixpkgs.nixlore.dev>
+In-Reply-To: <583807@nixpkgs.nixlore.dev>
+References: <583807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583796#issuecomment-6671415027
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583807#pullrequestreview-5793181960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 583796 --additional-package forgejo.passthru.tests --additional-package forgejo-lts.passthru.tests`
-Commit: `be76fcb823f481dd3512bcf3b54456494f8c8bde`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- forgejo
-- forgejo-lts
-- forgejo-lts.passthru.tests.mysql
-- forgejo-lts.passthru.tests.postgres
-- forgejo-lts.passthru.tests.sqlite3
-- forgejo.passthru.tests.mysql
-- forgejo.passthru.tests.postgres
-- forgejo.passthru.tests.sqlite3
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
