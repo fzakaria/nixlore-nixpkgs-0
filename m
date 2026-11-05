@@ -1,89 +1,90 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.mvcrender: init at 0.2.5
-Date: Thu, 05 Nov 2026 08:12:54 +0000
-Message-ID: <583510.patch.86a75ae91ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.valetudo-map-parser: 0.3.5
+Date: Thu, 05 Nov 2026 08:12:55 +0000
+Message-ID: <583510.patch.a9c5e13db9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <583510@nixpkgs.nixlore.dev>
 References: <583510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/86a75ae91ae82a13d4f978ddedb7f50abbbd850f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583510/commits/a9c5e13db9b828c9e1c351bb114cb8e5a80c7a36
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mvcrender/default.nix      | 50 +++++++++++++++++++
+ .../valetudo-map-parser/default.nix           | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/mvcrender/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/valetudo-map-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/mvcrender/default.nix b/pkgs/development/python-modules/mvcrender/default.nix
+diff --git a/pkgs/development/python-modules/valetudo-map-parser/default.nix b/pkgs/development/python-modules/valetudo-map-parser/default.nix
 new file mode 100644
-index 000000000000..e9847cdacc47
+index 000000000000..8bf90819db6a
 --- /dev/null
-+++ b/pkgs/development/python-modules/mvcrender/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/valetudo-map-parser/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  mvcrender,
 +  numpy,
-+  pyprojectVersionPatchHook,
-+  setuptools,
++  pillow,
++  poetry-core,
++  scipy,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mvcrender";
-+  version = "0.2.5";
++  pname = "valetudo-map-parser";
++  version = "0.3.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "sca075";
-+    repo = "mvcrender";
++    repo = "Python-package-valetudo-map-parser";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7DFPZPzGR21yFpwTKcBhO9F+Lpc9pqJmAioawQLDdPM=";
++    hash = "sha256-9u7LnACkj6LiIFQ+JktqCTbiB4yw7Y31NwuEJlZ1FNE=";
 +  };
 +
-+  build-system = [
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    mvcrender
 +    numpy
-+    setuptools
++    pillow
++    scipy
 +  ];
 +
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-+  dependencies = [ numpy ];
-+
-+  # The repository only contains manual tests
++  # The upstream's test suite is not well maintained
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "mvcrender"
-+    "mvcrender.autocrop"
-+    "mvcrender.blend"
-+    "mvcrender.draw"
-+    "mvcrender.material"
-+    "mvcrender.rooms"
++    "valetudo_map_parser"
++    "valetudo_map_parser.conga_handler"
++    "valetudo_map_parser.hypfer_handler"
++    "valetudo_map_parser.rand256_handler"
++    "valetudo_map_parser.rooms_handler"
 +  ];
 +
 +  meta = {
-+    description = "High-performance C extensions for image processing";
-+    homepage = "https://github.com/sca075/mvcrender";
-+    changelog = "https://github.com/sca075/mvcrender/releases/tag/${finalAttrs.src.tag}";
++    description = "Parse Valetudo vacuum map data into images";
++    homepage = "https://github.com/sca075/Python-package-valetudo-map-parser";
++    changelog = "https://github.com/sca075/Python-package-valetudo-map-parser/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa03991a627b..675f27765e59 100644
+index 675f27765e59..d0e5240cf171 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11515,6 +11515,8 @@ self: super: with self; {
+@@ -22394,6 +22394,8 @@ self: super: with self; {
  
-   mutf8 = callPackage ../development/python-modules/mutf8 { };
+   vacuum-map-parser-xiaomi = callPackage ../development/python-modules/vacuum-map-parser-xiaomi { };
  
-+  mvcrender = callPackage ../development/python-modules/mvcrender { };
++  valetudo-map-parser = callPackage ../development/python-modules/valetudo-map-parser { };
 +
-   mvg = callPackage ../development/python-modules/mvg { };
+   valhallaapi = callPackage ../development/python-modules/valhallaapi { };
  
-   mwcli = callPackage ../development/python-modules/mwcli { };
+   validate-email = callPackage ../development/python-modules/validate-email { };
