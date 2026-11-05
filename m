@@ -1,19 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.evtx: 0.14.0 -> 0.15.0
-Date: Thu, 05 Nov 2026 00:58:41 +0000
-Message-ID: <583391.r5778247999@nixpkgs.nixlore.dev>
-In-Reply-To: <583391@nixpkgs.nixlore.dev>
-References: <583391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: add anthr76
+Date: Thu, 05 Nov 2026 01:03:34 +0000
+Message-ID: <583397.c6646691819@nixpkgs.nixlore.dev>
+In-Reply-To: <583397@nixpkgs.nixlore.dev>
+References: <583397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583391#pullrequestreview-5778247999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583397#issuecomment-6646691819
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Related:
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/583410
+https://github.com/NixOS/nixpkgs/pull/583413
