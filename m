@@ -1,62 +1,114 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mesh-llmPlugins.openai-endpoint, mesh-llmPlugins.capsules: init; nixos/mesh-llm: add plugins option
-Date: Thu, 05 Nov 2026 10:37:18 +0000
-Message-ID: <583565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mesh-llmPlugins.openai-endpoint: init at 0.2.0
+Date: Thu, 05 Nov 2026 10:37:19 +0000
+Message-ID: <583565.patch.474e935229ba@nixpkgs.nixlore.dev>
+In-Reply-To: <583565@nixpkgs.nixlore.dev>
+References: <583565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583565/commits/474e935229ba7706140984bd023c73b779ca4ebb
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `mesh-llmPlugins.openai-endpoint` (0.2.0) and `mesh-llmPlugins.capsules` (0.1.23), plus `services.mesh-llm.plugins` on NixOS. Upstream downloads prebuilt archives from the [plugin catalog](https://huggingface.co/datasets/meshllm/plugin-catalog) into `~/.mesh-llm` at runtime, which does not work with `DynamicUser` and a read-only system. Building from source lets the module emit `[[plugin]]` entries in `config.toml` and merge matching `settings.plugin` entries by name.
-
-- `openai-endpoint`: connects an OpenAI-compatible server (such as vLLM) to the mesh.
-- `capsules`: signed, hash-chained exchange log and an "Evidence" console page.
-- Both patch `PROTOC` because their pinned `mesh-llm-plugin` uses a prebuilt `protoc` (upstream: Mesh-LLM/capsules-plugin#310, Mesh-LLM/openai-endpoint-plugin#6).
-- Darwin: one `capsules` test is skipped because it needs Apple's `codesign` (not available in the Nix sandbox).
-- Both include `updateScript` (`nix-update`) and `meta.changelog`; `mesh-llm` does not rebuild.
-
-Verification:
-- `nixpkgs-review` (2 packages, `x86_64-linux` / `aarch64-linux` / `aarch64-darwin`): https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44912026109
-- `mesh-llm.tests.plugins` (3 platforms): offline start test requiring all packaged plugins to reach running: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44909203534
-- `nixosTests.mesh-llm` VM test with an invite token and `openai-endpoint`: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44909206588
-
-Coding was assisted by Antigravity (gemini-2.5-pro) and Claude Code (claude-opus-5-5), with `Assisted-by:` trailers on commits; reviewed, understood, and tested. The PR description is from me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (gemini-2.5-pro)
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583565
-base-commit: 1ce7af9ec3bd602ea2aaf8c25ad2349d1e991585
+ pkgs/by-name/me/mesh-llm/plugins/default.nix  |  8 +++
+ .../plugins/openai-endpoint/package.nix       | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/me/mesh-llm/plugins/default.nix
+ create mode 100644 pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
+
+diff --git a/pkgs/by-name/me/mesh-llm/plugins/default.nix b/pkgs/by-name/me/mesh-llm/plugins/default.nix
+new file mode 100644
+index 000000000000..5f7db0f32779
+--- /dev/null
++++ b/pkgs/by-name/me/mesh-llm/plugins/default.nix
+@@ -0,0 +1,8 @@
++{
++  lib,
++  newScope,
++}:
++
++lib.makeScope newScope (self: {
++  openai-endpoint = self.callPackage ./openai-endpoint/package.nix { };
++})
+diff --git a/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix b/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
+new file mode 100644
+index 000000000000..1c6109d3712b
+--- /dev/null
++++ b/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  buildPackages,
++  pkg-config,
++  openssl,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mesh-llm-openai-endpoint-plugin";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "Mesh-LLM";
++    repo = "openai-endpoint-plugin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Dkxckn9l4JkAGATVRAHVZVB52icYXkRtQCvtncTh7QU=";
++  };
++
++  cargoHash = "sha256-BJ7g4i5L6wTyvKg+M+W60Br72+VFDK++YE3ITPa9q6U=";
++
++  __structuredAttrs = true;
++
++  # The mesh-llm-plugin this release pins runs a prebuilt protoc even when
++  # PROTOC is set (mesh-llm-plugin uses PROTOC since Mesh-LLM/mesh-llm#2448).
++  # Drop with the openai-endpoint release that has https://github.com/Mesh-LLM/openai-endpoint-plugin/pull/6.
++  postPatch = ''
++    substituteInPlace "$cargoDepsCopy"/*/mesh-llm-plugin-*/build.rs \
++      --replace-fail 'unsafe { std::env::set_var("PROTOC", protoc) };' \
++                     'if std::env::var_os("PROTOC").is_none() { unsafe { std::env::set_var("PROTOC", protoc) }; }'
++  '';
++
++  env.PROTOC = lib.getExe' buildPackages.protobuf "protoc";
++
++  # Only the tests' HTTP client (reqwest) needs OpenSSL; macOS uses its own TLS.
++  nativeCheckInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
++  checkInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ openssl ];
++
++  passthru = {
++    # The name the plugin reports to the host, which must match its [[plugin]] entry.
++    pluginName = "openai-endpoint";
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Attach an OpenAI-compatible server to a MeshLLM mesh";
++    homepage = "https://github.com/Mesh-LLM/openai-endpoint-plugin";
++    changelog = "https://github.com/Mesh-LLM/openai-endpoint-plugin/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ kleinbem ];
++    mainProgram = "openai-endpoint";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 594e6b708486..fc7f3bd216e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7197,6 +7197,8 @@ with pkgs;
+       inherit modules;
+     };
+ 
++  mesh-llmPlugins = recurseIntoAttrs (callPackage ../by-name/me/mesh-llm/plugins { });
++
+   nushellPlugins = recurseIntoAttrs (callPackage ../by-name/nu/nushell/plugins { });
+ 
+   net-tools =
