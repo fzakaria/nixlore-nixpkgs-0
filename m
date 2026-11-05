@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "zeha" <zeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: fix build number and commit
-Date: Thu, 05 Nov 2026 22:49:50 +0000
-Message-ID: <583790.c6671586721@nixpkgs.nixlore.dev>
-In-Reply-To: <583790@nixpkgs.nixlore.dev>
-References: <583790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: skip failing elf-related test
+Date: Thu, 05 Nov 2026 22:49:51 +0000
+Message-ID: <583783.c6671586950@nixpkgs.nixlore.dev>
+In-Reply-To: <583783@nixpkgs.nixlore.dev>
+References: <583783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583790#issuecomment-6671586721
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583783#issuecomment-6671586950
+X-GitHub-Login: zeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@attilaolah the change looks good but I want to understand this: how was the previous bump executed? Did you use the update script included in-tree or some other means? (I'm trying to understand if there's some bug in the update script that we should fix)
+Debian's diffoscope 337 build here failed in the same test, but the log shows more details. Maybe the nixos build can be made to also show more details?
+
+https://buildd.debian.org/status/fetch.php?pkg=diffoscope&arch=all&ver=337&stamp=1793914873&raw=0
