@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] althttpd: 0-unstable-2026-10-22 -> 0-unstable-2026-10-29
-Date: Thu, 05 Nov 2026 12:45:01 +0000
-Message-ID: <583234.merged.1793882701@nixpkgs.nixlore.dev>
-In-Reply-To: <583234@nixpkgs.nixlore.dev>
-References: <583234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.ppx_windtrap: init at 0.1.0; ocamlPackages.{matrix,mosaic,toffee}: init at 0.1.0; ocamlPackages.k7: init at 0.9.0; ocamlPackages.{console,console-eio}: init at 0.9.0
+Date: Thu, 05 Nov 2026 15:55:26 +0000
+Message-ID: <583240.r5787888866@nixpkgs.nixlore.dev>
+In-Reply-To: <583240@nixpkgs.nixlore.dev>
+References: <583240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583234
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#pullrequestreview-5787888866
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff592cee68084c8a07cfbecbe08939a580ab2054.
+Approved.
+
+I have one nit. Other than that it looks good.
+
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>
