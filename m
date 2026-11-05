@@ -1,21 +1,27 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udp2raw: fix runtime error
-Date: Thu, 05 Nov 2026 14:37:53 +0000
-Message-ID: <583005.r5786665821@nixpkgs.nixlore.dev>
-In-Reply-To: <583005@nixpkgs.nixlore.dev>
-References: <583005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7kaa: 2.15.6 -> 2.15.7
+Date: Thu, 05 Nov 2026 18:11:22 +0000
+Message-ID: <582977.rc4484196263@nixpkgs.nixlore.dev>
+In-Reply-To: <582977.patch.34e02bed43a6@nixpkgs.nixlore.dev>
+References: <582977@nixpkgs.nixlore.dev> <582977.patch.34e02bed43a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583005#pullrequestreview-5786665821
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582977#discussion_r4484196263
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/_7/_7kaa/package.nix b/pkgs/by-name/_7/_7kaa/package.nix
+> @@ -40,23 +40,26 @@ gccStdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchgit {
+> +    url = "https://git.code.sf.net/p/skfans/7kaa";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-kkM+kFQ+tGHS5NrVPeDMRWFQb7waESt8xOLfFGaGdgo=";
+> +    hash = "sha256-XnRBZjdioZIBbmhh/IK2NpqhB/yno08hkV05XBt+1b0=";
+>    };
 
-If you used an LLM to create this PR, you should properly follow the AI policy, not just tick the box:
-
-> In the case of LLM‐based AI tooling used for commits, this must be in the form of an `Assisted-by:` Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A `Co-authored-by:` trailer does not satisfy this policy.
-
-I personally refuse to review LLM-assisted PRs, sorry.
+how can i verify this upstream?
