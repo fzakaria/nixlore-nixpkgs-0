@@ -1,53 +1,67 @@
-From: "NorseManGef" <NorseManGef@users.noreply.github.com>
+From: "Garrett R." <norsemangef@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update basalt-monado
-Date: Thu, 05 Nov 2026 23:38:22 +0000
-Message-ID: <583820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basalt-monado: updated to latest revision
+Date: Thu, 05 Nov 2026 23:38:23 +0000
+Message-ID: <583820.patch.b14a41316d48@nixpkgs.nixlore.dev>
+In-Reply-To: <583820@nixpkgs.nixlore.dev>
+References: <583820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583820/commits/b14a41316d4859aeb91e37607d19cb7d6759bf95
 X-GitHub-Login: NorseManGef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated basalt-monado to a more recent version revision. This is necessary because multiple basalt has implemented multiple bug fixes since the last time basalt was updated.
-
-## Things done
-swapped eigen to eigen_5 in build dependencies.
-updated the revision and hash of basalt-monado to the latest basalt version.
-
-Even though basalt only lists eigen 3+ in its' dependencies, the basalt build system depends on Eigen's current semantic versioning system which does not exist in eigen 3.4.1, causing the build to fail. Basalt builds and runs with this change on my system. No AI was used in the making of this PR.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583820
-base-commit: 0542eb8949fc712af895506066a9952ffdc3fbfb
+ pkgs/by-name/ba/basalt-monado/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ba/basalt-monado/package.nix b/pkgs/by-name/ba/basalt-monado/package.nix
+index 28092a12c1c7..a6ca5464539a 100644
+--- a/pkgs/by-name/ba/basalt-monado/package.nix
++++ b/pkgs/by-name/ba/basalt-monado/package.nix
+@@ -5,7 +5,7 @@
+   bzip2,
+   cereal,
+   cmake,
+-  eigen,
++  eigen_5,
+   kdePackages,
+   fetchFromGitLab,
+   fmt,
+@@ -31,14 +31,14 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "basalt-monado";
+-  version = "0-unstable-2025-09-25";
++  version = "0-unstable-2026-07-24";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mateosss";
+     repo = "basalt";
+-    rev = "5337898271f5c2ce523258e93e80fd870130be31";
+-    hash = "sha256-IoXZlXyOc5y9aSHBU3WCNhHi4L9xzHmbv6VMEvX2ZeE=";
++    rev = "df6e970c8da7636eb401a09e3317fbeaaf829b9a";
++    hash = "sha256-3GS9LV0p3auXc/mELpUpm8J6UbiJLbF3rvlO+GHb29M=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -53,7 +53,7 @@ stdenv.mkDerivation {
+     boost
+     bzip2
+     cereal
+-    eigen
++    eigen_5
+     fmt
+     freeglut
+     glew
+@@ -72,7 +72,7 @@ stdenv.mkDerivation {
+   cmakeFlags = [
+     (lib.cmakeBool "BASALT_INSTANTIATIONS_DOUBLE" false)
+     (lib.cmakeBool "BUILD_TESTS" false)
+-    (lib.cmakeFeature "EIGEN_ROOT" "${eigen}/include/eigen3")
++    (lib.cmakeFeature "EIGEN_ROOT" "${eigen_5}/include/eigen3")
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
