@@ -1,17 +1,19 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7kaa: 2.15.6 -> 2.15.7
-Date: Thu, 05 Nov 2026 13:08:44 +0000
-Message-ID: <582977.r5785412724@nixpkgs.nixlore.dev>
-In-Reply-To: <582977@nixpkgs.nixlore.dev>
-References: <582977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic: update source repo
+Date: Thu, 05 Nov 2026 13:56:24 +0000
+Message-ID: <582984.r5786036311@nixpkgs.nixlore.dev>
+In-Reply-To: <582984@nixpkgs.nixlore.dev>
+References: <582984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582977#pullrequestreview-5785412724
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582984#pullrequestreview-5786036311
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Thank you!
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>
