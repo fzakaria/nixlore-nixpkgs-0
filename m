@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Coder before 2.29.22, 2.34.13, 2.35.10, 2.36.8, 2.37.5, and 2.38.1 AI Gateway Path Traversal
-Date: Thu, 05 Nov 2026 18:34:47 +0000
-Message-ID: <583718@nixpkgs.nixlore.dev>
+Subject: FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode
+Date: Thu, 05 Nov 2026 18:34:53 +0000
+Message-ID: <583719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583719
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3344)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3345)
 
-## [CVE-2026-121967](https://tracker.security.nixos.org/suggestions/by-id/66090) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121967))
+## [CVE-2026-122233](https://tracker.security.nixos.org/suggestions/by-id/66105) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122233))
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,24 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Coder before 2.29.22, 2.34.13, 2.35.10, 2.36.8, 2.37.5, and 2.38.1 AI Gateway Path Traversal**
-Coder 2.28.0 before 2.29.22, 2.30.0 before 2.34.13, 2.35.0 before 2.35.10, 2.36.0 before 2.36.8, 2.37.0 before 2.37.5, and 2.38.0 before 2.38.1 contains a path traversal vulnerability in the AI Gateway passthrough router, which forwards percent-encoded dot segments upstream without rejecting them. Authenticated users can send paths such as %2e%2e or ..%2F under allowlisted prefixes to reach unintended provider endpoints using the deployment's centrally managed provider key.
+**FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode**
+FrankenPHP before 1.13.4 contains an information disclosure vulnerability in worker mode that fails to clear last HTTP stream response headers between requests, because the reset only happens in RSHUTDOWN, which worker requests skip. Later requests calling http_get_last_response_headers() can read headers fetched by earlier requests on the same worker thread, exposing other users' Set-Cookie or token headers from backend APIs.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-373r-678h-hjc6)](https://github.com/coder/coder/security/advisories/GHSA-373r-678h-hjc6) (`vendor-advisory`)
-- [GitHub Pull Request #30178](https://github.com/coder/coder/pull/30178) (`patch`, `issue-tracking`)
-- [VulnCheck Advisory: Coder before 2.29.22, 2.34.13, 2.35.10, 2.36.8, 2.37.5, and 2.38.1 AI Gateway Path Traversal](https://www.vulncheck.com/advisories/coder-before-2.29.22-2.34.13-2.35.10-2.36.8-2.37.5-and-2.38.1-ai-gateway-path-traversal) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-pmvg-8483-mw84)](https://github.com/php/frankenphp/security/advisories/GHSA-pmvg-8483-mw84) (`vendor-advisory`)
+- https://github.com/php/frankenphp/commit/3fade63bb1c1d246926ed8a00520015f94cdc819 (`patch`)
+- [frankenphp v1.13.4 Release Notes](https://github.com/php/frankenphp/releases/tag/v1.13.4) (`release-notes`)
+- [VulnCheck Advisory: FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode](https://www.vulncheck.com/advisories/frankenphp-before-1.13.4-cross-request-response-header-leak-in-worker-mode) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `coder` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+coder+in%3Atitle))
-  - 2.36.7@master
-  - 2.28.6@release-26.05
+- `frankenphp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+frankenphp+in%3Atitle))
+  - 1.13.4@master
+  - 1.12.7@release-26.05
 
 ## Affected package maintainers
 
-@DevelopmentCats, @phorcys420, @faukah, @kylecarbs, @bpmct
+@piotrkwiecinski
 
 # Next steps
 
@@ -74,4 +79,4 @@ Coder 2.28.0 before 2.29.22, 2.30.0 before 2.34.13, 2.35.0 before 2.35.10, 2.36.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583718
+GitHub: https://github.com/NixOS/nixpkgs/issues/583719
