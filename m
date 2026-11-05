@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/56] nixos/fluxer: init module
-Date: Thu, 05 Nov 2026 22:42:41 +0000
-Message-ID: <574069.closed.1793918561@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 22:42:43 +0000
+Message-ID: <574069.reopened.1793918563@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
