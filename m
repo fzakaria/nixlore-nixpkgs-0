@@ -1,49 +1,54 @@
 From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpv-unwrapped: 0.41.0 -> 0.42.0
-Date: Thu, 05 Nov 2026 17:17:52 +0000
-Message-ID: <583691.patch.605a0471b008@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpv-unwrapped: add libcurl support
+Date: Thu, 05 Nov 2026 17:17:53 +0000
+Message-ID: <583691.patch.5406d6964efe@nixpkgs.nixlore.dev>
 In-Reply-To: <583691@nixpkgs.nixlore.dev>
 References: <583691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691/commits/605a0471b0083d9f914fc2869fea6588ac98198d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691/commits/5406d6964efed6343b220c674296cdc64edaa660
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mp/mpv-unwrapped/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index 08d2c7e05857..aa212ef71c9a 100644
+index aa212ef71c9a..be1b21676f77 100644
 --- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
 +++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -94,7 +94,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpv";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   outputs = [
-     "out"
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "mpv-player";
-     repo = "mpv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gJWqfvPE6xOKlgj2MzZgXiyOKxksJlY/tL6T/BeG19c=";
-+    hash = "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ=";
-   };
- 
-   postPatch = lib.concatStringsSep "\n" [
-@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # between out and dev
-     ''
-       substituteInPlace meson.build \
--        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options())" \
-+        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options().strip().replace('\\\\', '\\\\\\\\'))" \
-                        "conf_data.set_quoted('CONFIGURATION', '<omitted>')"
-     ''
-     # A trick to patchShebang everything except mpv_identify.sh
+@@ -5,6 +5,7 @@
+   alsa-lib,
+   bash,
+   buildPackages,
++  curl,
+   docutils,
+   fetchFromGitHub,
+   ffmpeg,
+@@ -67,6 +68,7 @@
+   cacaSupport ? true,
+   cddaSupport ? false,
+   cmsSupport ? true,
++  curlSupport ? true,
+   drmSupport ? stdenv.hostPlatform.isLinux,
+   dvbinSupport ? stdenv.hostPlatform.isLinux,
+   dvdnavSupport ? true,
+@@ -132,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "default_library" "shared")
+     (lib.mesonOption "sysconfdir" "/etc")
+     (lib.mesonBool "libmpv" true)
++    (lib.mesonEnable "libcurl" curlSupport)
+     (lib.mesonEnable "manpage-build" true)
+     (lib.mesonEnable "cdda" cddaSupport)
+     (lib.mesonEnable "dvbin" dvbinSupport)
+@@ -178,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libcdio-paranoia
+   ]
+   ++ lib.optionals cmsSupport [ lcms2 ]
++  ++ lib.optionals curlSupport [ curl ]
+   ++ lib.optionals drmSupport [
+     libdrm
+     libdisplay-info
