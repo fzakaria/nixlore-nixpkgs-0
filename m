@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] quarkdown: 1.6.1 -> 2.7.0
-Date: Thu, 05 Nov 2026 14:39:25 +0000
-Message-ID: <583640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quarkdown: add updateScript
+Date: Thu, 05 Nov 2026 14:39:26 +0000
+Message-ID: <583640.patch.48a743c5c297@nixpkgs.nixlore.dev>
+In-Reply-To: <583640@nixpkgs.nixlore.dev>
+References: <583640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583640/commits/48a743c5c297db8a97f64a42dd6038c84836a18b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #581092.
+nix-update detects the gradle mitmCache and regenerates deps.json itself.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Sonnet 5.5
+(cherry picked from commit cfd94e839e658ef984c20d5b5bffd0d2e23934c6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583640
-base-commit: 2380c413e4e9d628c90f74cd4e7f5bd5950f3ea2
+ pkgs/by-name/qu/quarkdown/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/qu/quarkdown/package.nix b/pkgs/by-name/qu/quarkdown/package.nix
+index ff2f9310b93a..416827c757ca 100644
+--- a/pkgs/by-name/qu/quarkdown/package.nix
++++ b/pkgs/by-name/qu/quarkdown/package.nix
+@@ -7,6 +7,7 @@
+   dart-sass,
+   libarchive,
+   makeWrapper,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -101,6 +102,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Modern Markdown-based typesetting system";
+     homepage = "https://github.com/iamgio/quarkdown";
