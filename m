@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] portable `argv` construction
-Date: Thu, 05 Nov 2026 10:39:16 +0000
-Message-ID: <583340.r5783554065@nixpkgs.nixlore.dev>
-In-Reply-To: <583340@nixpkgs.nixlore.dev>
-References: <583340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioesphomeapi: 46.23.0 -> 46.27.0
+Date: Thu, 05 Nov 2026 16:24:18 +0000
+Message-ID: <583353.c6663213600@nixpkgs.nixlore.dev>
+In-Reply-To: <583353@nixpkgs.nixlore.dev>
+References: <583353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#pullrequestreview-5783554065
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583353#issuecomment-6663213600
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@SuperSandro2000 Please merge or cherry-pick.
