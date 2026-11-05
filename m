@@ -1,51 +1,42 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mesh-llm: leave skippy-package-builder's tests to skippy-tools
+Subject: [PATCH 1/1] kdePackages.krohnkite: 0.9.9.2 -> 0.9.11.0
 Date: Thu, 05 Nov 2026 10:37:11 +0000
-Message-ID: <583562.patch.bc185a30bbc3@nixpkgs.nixlore.dev>
-In-Reply-To: <583562@nixpkgs.nixlore.dev>
-References: <583562@nixpkgs.nixlore.dev>
+Message-ID: <583564.patch.3e63f18cf05a@nixpkgs.nixlore.dev>
+In-Reply-To: <583564@nixpkgs.nixlore.dev>
+References: <583564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583562/commits/bc185a30bbc372c93ed4ae01d6da5a1646353ece
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583564/commits/3e63f18cf05a5f310f0325fa84bb91de71b764f5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/me/mesh-llm/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/kde/third-party/krohnkite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/me/mesh-llm/package.nix b/pkgs/by-name/me/mesh-llm/package.nix
-index cc1015f4cf75..4bfafeee73bd 100644
---- a/pkgs/by-name/me/mesh-llm/package.nix
-+++ b/pkgs/by-name/me/mesh-llm/package.nix
-@@ -106,14 +106,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-     "--exclude"
-     "xtask"
-+    # Never loads the runtime, so it only works linked against llama.cpp. As in
-+    # upstream's just/ci.just, it's tested on its own build: skippy-tools.
-+    "--exclude"
-+    "skippy-package-builder"
-   ];
-   checkFlags = [
--    # Runs the skippy-package-builder binary, which never loads the runtime:
--    # upstream builds and tests it statically, but the workspace-wide test run
--    # gives it the dynamic one
--    # (https://github.com/Mesh-LLM/mesh-llm/issues/2740). This package doesn't
--    # install it.
--    "--skip=inspect_local_gguf_does_not_prepare_download_caches"
-     # Expects a cancellation after 50 ms to land before a 200 ms deadline,
-     # which a loaded builder misses.
-     "--skip=deadline_cancellation_and_normal_exit_clean_only_owned_tree"
-@@ -176,7 +174,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # curl and python3 run the QA harnesses in scripts/, and runner-cleanup's
-   # tests create git worktrees. The analytics tests need a CA bundle: their
-   # HTTP client can't be built without roots
--  # (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-+  # (https://github.com/Mesh-LLM/mesh-llm/pull/3138).
-   nativeCheckInputs = [
-     cacert
-     curl
+diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
+index 9bb6802654d7..88a332ec77ce 100644
+--- a/pkgs/kde/third-party/krohnkite/default.nix
++++ b/pkgs/kde/third-party/krohnkite/default.nix
+@@ -9,16 +9,16 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "krohnkite";
+-  version = "0.9.9.2";
++  version = "0.9.11.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "anametologin";
+     repo = "Krohnkite";
+     rev = finalAttrs.version;
+-    hash = "sha256-gulKg23BeWL270B2omRYJIuAHIsKu1cBVpimgButM9I=";
++    hash = "sha256-n3TQFLf4FeJjJ5on8U+VPFqZE553x+uKktsuRtWQZR4=";
+   };
+ 
+-  npmDepsHash = "sha256-6+meI602VKIzqunTOwNRLZOO7/LscjNm545icc2WN0c=";
++  npmDepsHash = "sha256-oyXwDSR6e0dKtvHTm2Y+/2Ad33UeqHWyEe/e1OAwTqo=";
+ 
+   dontWrapQtApps = true;
+ 
