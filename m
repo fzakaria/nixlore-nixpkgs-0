@@ -1,12 +1,12 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] authelia: switch pnpmDeps to fetcherVersion 5, update hash for pnpm 12.18
-Date: Thu, 05 Nov 2026 18:53:15 +0000
-Message-ID: <583739.patch.e5c1a618e946@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] bash-language-server: switch pnpmDeps to fetcherVersion 5, update hash for pnpm 12.18
+Date: Thu, 05 Nov 2026 18:53:16 +0000
+Message-ID: <583739.patch.af5f482d54e8@nixpkgs.nixlore.dev>
 In-Reply-To: <583739@nixpkgs.nixlore.dev>
 References: <583739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583739/commits/e5c1a618e9464912cd8dba47a28960bdf791374d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583739/commits/af5f482d54e8d450d7e080cc9bc3eba2a33d3426
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,31 +23,21 @@ Verified on x86_64-linux and aarch64-darwin.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/au/authelia/sources.nix | 2 +-
- pkgs/by-name/au/authelia/web.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bash-language-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
-index d90371dca779..3e72839cc28b 100644
---- a/pkgs/by-name/au/authelia/sources.nix
-+++ b/pkgs/by-name/au/authelia/sources.nix
-@@ -10,5 +10,5 @@ rec {
-     hash = "sha256-PeXpxj9xD8KYa2W9C1qLmzm1HR7TWseX/33GSRezseM=";
-   };
-   vendorHash = "sha256-Bi3cAkcVP1ZWFBuy0RfpqW7yqyV5DxSsa6gmtfLgxEA=";
--  pnpmDepsHash = "sha256-B/Au9YICuRM6+J4DojFbXf2IEWC+j1jRsU68nn08Puk=";
-+  pnpmDepsHash = "sha256-R4+MkQEIa/yxLJLymzB2tjr9GKYe2qFEo6IKx+S2pag=";
- }
-diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
-index f09aba596180..3151cf0e36d7 100644
---- a/pkgs/by-name/au/authelia/web.nix
-+++ b/pkgs/by-name/au/authelia/web.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-       sourceRoot
+diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
+index dd20b316c122..e2410b9a7481 100644
+--- a/pkgs/by-name/ba/bash-language-server/package.nix
++++ b/pkgs/by-name/ba/bash-language-server/package.nix
+@@ -30,8 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       pnpmWorkspaces
        ;
-     inherit pnpm; # This may be different than pkgs.pnpm
+     pnpm = pnpm_12;
 -    fetcherVersion = 4;
+-    hash = "sha256-F5QfvN21SU4mJPZdc+Squ15yqdhvf6bvNueA4aZe06A=";
 +    fetcherVersion = 5;
-     hash = pnpmDepsHash;
++    hash = "sha256-eJI8CjhFwHkrRZJ1xU9r+BmQFPs73QjbQUKrEbqp4So=";
    };
  
+   nativeBuildInputs = [
