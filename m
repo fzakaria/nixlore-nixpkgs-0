@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearboy: 3.8.18 -> 3.8.20
-Date: Thu, 05 Nov 2026 16:29:31 +0000
-Message-ID: <583457.merged.1793896171@nixpkgs.nixlore.dev>
-In-Reply-To: <583457@nixpkgs.nixlore.dev>
-References: <583457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.mcp: use mcp_1 on incompatible dependents
+Date: Thu, 05 Nov 2026 17:04:06 +0000
+Message-ID: <583437.c6664126386@nixpkgs.nixlore.dev>
+In-Reply-To: <583437@nixpkgs.nixlore.dev>
+References: <583437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583437#issuecomment-6664126386
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa97421de3d65ef925d13a8730c50a7943574a83.
+> One commit per package.
+
+How about one per dependency? So it's easier to revert the dependent tree when fastmcp or posthog is updated
