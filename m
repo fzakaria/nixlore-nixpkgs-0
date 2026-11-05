@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.36.6 -> 0.37.1
-Date: Thu, 05 Nov 2026 02:41:58 +0000
-Message-ID: <583355.r5779134481@nixpkgs.nixlore.dev>
-In-Reply-To: <583355@nixpkgs.nixlore.dev>
-References: <583355@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Discord's move from Electron to Rust
+Date: Thu, 05 Nov 2026 02:53:54 +0000
+Message-ID: <583381.c6648391549@nixpkgs.nixlore.dev>
+In-Reply-To: <583381@nixpkgs.nixlore.dev>
+References: <583381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583355#pullrequestreview-5779134481
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-6648391549
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+What is this actually tracking? This seems like just an announcement. Packages are released all the time, we don't really need a dedicated issue for a new package. Maintainers will fix or drop their packages when this future client is released.
