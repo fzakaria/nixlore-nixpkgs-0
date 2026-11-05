@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anyzig: 2026_10_23 -> 2026_11_03
-Date: Thu, 05 Nov 2026 14:34:17 +0000
-Message-ID: <583612.merged.1793889257@nixpkgs.nixlore.dev>
-In-Reply-To: <583612@nixpkgs.nixlore.dev>
-References: <583612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype: 0.57.4 -> 0.57.7, anytype-heart: 0.51.5 -> 0.51.7
+Date: Thu, 05 Nov 2026 14:50:22 +0000
+Message-ID: <583584.r5786855518@nixpkgs.nixlore.dev>
+In-Reply-To: <583584@nixpkgs.nixlore.dev>
+References: <583584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583612
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583584#pullrequestreview-5786855518
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f3f202ffe463d3fa2a3e4e5c816d2f2bec052be.
+Approved.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
