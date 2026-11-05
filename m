@@ -1,17 +1,29 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "mosra" <mosra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: iwd with eduroam using EAP-TLS - tracking
-Date: Thu, 05 Nov 2026 20:45:28 +0000
-Message-ID: <583203.c6668924500@nixpkgs.nixlore.dev>
-In-Reply-To: <583203@nixpkgs.nixlore.dev>
-References: <583203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Date: Thu, 05 Nov 2026 20:57:31 +0000
+Message-ID: <583190.rc4485979149@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.patch.dfcd43e0b01b@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.patch.dfcd43e0b01b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583203#issuecomment-6668924500
-X-GitHub-Login: waltmck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4485979149
+X-GitHub-Login: mosra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a clear-cut kernel bug. The default value of `crypto.af_alg_restrict = 1` was explicitly [meant to not break IWD](https://github.com/torvalds/linux/commit/2f204fe718f5bf519013cc2536ad7bb2cbb51661), but their hardcoded allowlist for CAP_NET_ADMIN processes excludes IWD's required algorithm `gcm(aes)`.
+> diff --git a/pkgs/by-name/ma/magnum-examples/package.nix b/pkgs/by-name/ma/magnum-examples/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +  withTriangleSokolExample ? false,
+> +}:
+> +
+> +let
+> +  magnumPlugins = magnum-plugins.override (
+> +    lib.optionalAttrs withAnimatedGifExample { withStbImageImporter = true; }
+> +    # FIXME: Text::FreeTypeFont::fillGlyphCache(): cannot fit 96 glyphs with a total area of 330719 pixels into a cache of size Vector(1024, 512, 1) and Vector(1024, 174, 1) filled so far
+> +    // lib.optionalAttrs withArealightsExample { withDdsImporter = true; }
 
-For now, I think that we need to patch the kernel so that we don't force users to choose between breaking their IWD and the security implications of setting `crypto.af_alg_restrict = 0`. I will open a PR shortly.
+@arntanguy I saw your fork of `magnum-extras` trying to fix this, this is a known issue where the text rendering glyph cache doesn't take high DPI (desktop scaling 2x and higher) into account properly and is too small. The multidraw example and the `magnum-ui-gallery` both likely fail with the same issue, a shitty workaround is to run them with `--magnum-dpi-scaling 1`, it'll cause the window to be too small but it won't crash.
+
+I'll try to solve this properly in the next few days.
