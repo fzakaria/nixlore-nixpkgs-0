@@ -1,64 +1,35 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] joltphysics: init at 5.6.0
-Date: Thu, 05 Nov 2026 03:48:41 +0000
-Message-ID: <583448.patch.30fe892424b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] opentimelineio: fix not actually building against rapidjson
+Date: Thu, 05 Nov 2026 03:48:42 +0000
+Message-ID: <583448.patch.58903c699450@nixpkgs.nixlore.dev>
 In-Reply-To: <583448@nixpkgs.nixlore.dev>
 References: <583448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448/commits/30fe892424b3cb7625d9dfefdb4107ca30df2dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448/commits/58903c699450f376b4b5802e83f2af01b1005584
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream will default to using its vendored RapidJSON src, but that is
+in a Git module (so not present in the src here), and upstream has a bug
+(fixed upstream in 3a635fa97a798832a3bcec6963159638106bdd7b) that will
+silently just not build against RapidJSON if vendored src is not
+present. So specify this flag to ensure it looks for system RapidJSON.
 ---
- pkgs/by-name/jo/jolt-physics/package.nix | 39 ++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/jo/jolt-physics/package.nix
+ pkgs/by-name/op/opentimelineio/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/jo/jolt-physics/package.nix b/pkgs/by-name/jo/jolt-physics/package.nix
-new file mode 100644
-index 000000000000..ccaa6e420a84
---- /dev/null
-+++ b/pkgs/by-name/jo/jolt-physics/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jolt-physics";
-+  version = "5.6.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jrouwe";
-+    repo = "JoltPhysics";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-igPNGwYtXjR2BXKD20/uzfn7x7JwBdbVjMQIk957+TU=";
-+  };
-+
-+  cmakeDir = "../Build";
-+  cmakeBuildDir = "builddir"; # avoid case-insensitive conflict with ./Build
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A multi core friendly rigid body physics and collision detection library.";
-+    homepage = "https://github.com/jrouwe/JoltPhysics";
-+    changelog = "https://github.com/jrouwe/JoltPhysics/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ amarshall ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+diff --git a/pkgs/by-name/op/opentimelineio/package.nix b/pkgs/by-name/op/opentimelineio/package.nix
+index c74781883825..52738e6fcbe7 100644
+--- a/pkgs/by-name/op/opentimelineio/package.nix
++++ b/pkgs/by-name/op/opentimelineio/package.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     "-DOTIO_DEPENDENCIES_INSTALL=0"
+     "-DOTIO_FIND_IMATH=1"
++    "-DOTIO_FIND_RAPIDJSON=1"
+   ];
+ 
+   meta = {
