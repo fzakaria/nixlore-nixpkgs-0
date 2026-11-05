@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jmpTeixeira02" <jmpTeixeira02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.vdom: 0.3 -> 0.4
-Date: Tue, 03 Nov 2026 21:05:02 +0000
-Message-ID: <579581.merged.1793739902@nixpkgs.nixlore.dev>
-In-Reply-To: <579581@nixpkgs.nixlore.dev>
-References: <579581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: 0.19.0 -> 0.21.1
+Date: Thu, 05 Nov 2026 23:48:06 +0000
+Message-ID: <579595.r5793753652@nixpkgs.nixlore.dev>
+In-Reply-To: <579595@nixpkgs.nixlore.dev>
+References: <579595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579581
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579595#pullrequestreview-5793753652
+X-GitHub-Login: jmpTeixeira02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a49db5196c80a588ee8a851e3f7e00739ced9557.
+Approved.
+
+Reviewed-by: jmpTeixeira02 <jmpTeixeira02@users.noreply.github.com>
