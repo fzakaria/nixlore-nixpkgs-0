@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stackit-ske: 1.13.0 -> 1.14.0
-Date: Fri, 06 Nov 2026 07:21:30 +0000
-Message-ID: <583897.patch.a65cd4d4955c@nixpkgs.nixlore.dev>
-In-Reply-To: <583897@nixpkgs.nixlore.dev>
-References: <583897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libplacebo: fix replace deprecation warning
+Date: Fri, 06 Nov 2026 07:25:07 +0000
+Message-ID: <583898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583897/commits/a65cd4d4955c7682341c1f12c48b4f83b10f84cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583898
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stackit-ske/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/stackit-ske/default.nix b/pkgs/development/python-modules/stackit-ske/default.nix
-index 559590f0ea86..3e4cf6d287f7 100644
---- a/pkgs/development/python-modules/stackit-ske/default.nix
-+++ b/pkgs/development/python-modules/stackit-ske/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "stackit-ske";
--  version = "1.13.0";
-+  version = "1.14.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "stackit_ske";
-     inherit (finalAttrs) version;
--    hash = "sha256-Bo/i/BVkEDSJWi3VVZY6hDiQ1sygFgywQ0NQ8gX28Eg=";
-+    hash = "sha256-3Vol2OoFPeV0hYd8NjMmwuHUlA1/uh6miavqD7AbJ44=";
-   };
- 
-   build-system = [ hatchling ];
+Just a small update for the deprecation warnings I saw when building mpv.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583898
+base-commit: 8020472764b9529c2aab5df9cee8471ba4c46931
