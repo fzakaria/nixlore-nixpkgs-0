@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottles-unwrapped: 67.5 -> 67.6
-Date: Fri, 06 Nov 2026 15:30:14 +0000
-Message-ID: <584054.patch.7004019998ff@nixpkgs.nixlore.dev>
-In-Reply-To: <584054@nixpkgs.nixlore.dev>
-References: <584054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vaultwarden: fix build with `dbBackend = "sqlite"`
+Date: Fri, 06 Nov 2026 15:30:50 +0000
+Message-ID: <584055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584054/commits/7004019998ff79f1b507a33b6b72606a2fe9fa30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584055
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottles-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fallout from https://github.com/NixOS/nixpkgs/pull/537108
 
-diff --git a/pkgs/by-name/bo/bottles-unwrapped/package.nix b/pkgs/by-name/bo/bottles-unwrapped/package.nix
-index cdf01c20fd94..14aae79d9f3d 100644
---- a/pkgs/by-name/bo/bottles-unwrapped/package.nix
-+++ b/pkgs/by-name/bo/bottles-unwrapped/package.nix
-@@ -39,13 +39,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "bottles-unwrapped";
--  version = "67.5";
-+  version = "67.6";
- 
-   src = fetchFromGitHub {
-     owner = "bottlesdevs";
-     repo = "bottles";
-     tag = finalAttrs.version;
--    hash = "sha256-GKKSUwAZoe/4j4KmoT6TKasASZ/ahwfZLMTwK9eVLdM=";
-+    hash = "sha256-omRbaEiaLiLzpL8XHCUWn+ST0HVXyHt70cD2PS4k77k=";
-   };
- 
-   patches = [
+For some reason, the NixOS module defaults to `dbBackend = "sqlite"` while the package defaults to `dbBackend = "sqlite_system"`.
+In fact, the module doesn't even offer the latter:
+https://github.com/NixOS/nixpkgs/blob/2844ad872941f1cb902ba56cee7afe90e1a57b93/nixos/modules/services/security/vaultwarden/default.nix#L79-L85
+@mweinelt changed the package's default in https://github.com/NixOS/nixpkgs/pull/516109
+Note that according to https://github.com/dani-garcia/vaultwarden/blob/1.37.5/Cargo.toml#L34-L35, the difference is that sqlite_system dynamically links the library, which should probably also be the default for the NixOS module.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584055
+base-commit: 6170e98b1a80255e5156f86e574ca05d7b8ff26c
