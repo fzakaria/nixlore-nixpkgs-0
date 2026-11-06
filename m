@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud35Packages.apps.recognize: init at 13.2.0, nextcloud34.packages.apps.recognize: 12.0.0 -> 12.0.3
-Date: Fri, 06 Nov 2026 16:43:50 +0000
-Message-ID: <581547.c6690167882@nixpkgs.nixlore.dev>
-In-Reply-To: <581547@nixpkgs.nixlore.dev>
-References: <581547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monolith: 2.10.1 -> 2.12.0
+Date: Fri, 06 Nov 2026 17:36:18 +0000
+Message-ID: <581538.r5804392739@nixpkgs.nixlore.dev>
+In-Reply-To: <581538@nixpkgs.nixlore.dev>
+References: <581538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581547#issuecomment-6690167882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581538#pullrequestreview-5804392739
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584086
+Changes requested.
+
+2.12.0 has been released upstream.
+This now also vendors a copy of aws-lc, which will break once staging-next is merged.
+Please add pkg-config back and aws-lc as a build input and either wait for staging-next to get merged or retarget to staging-next.
