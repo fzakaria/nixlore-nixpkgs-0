@@ -1,17 +1,27 @@
 From: "aidandenlinger" <aidandenlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] tealdeer: use system CA certificates
-Date: Fri, 06 Nov 2026 18:17:55 +0000
-Message-ID: <584108.c6692114256@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 18:19:04 +0000
+Message-ID: <584108.c6692136661@nixpkgs.nixlore.dev>
 In-Reply-To: <584108@nixpkgs.nixlore.dev>
 References: <584108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584108#issuecomment-6692114256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584108#issuecomment-6692136661
 X-GitHub-Login: aidandenlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #576544
+## `nixpkgs-review` result
 
-Labeling this backport as security since `release-26.05` has `tealdeer` version 1.8.1, which still has the compromised eMudhra certificates. (`tealdeer`'s bundled webpki roots [were updated in 1.9.1](https://github.com/tealdeer-rs/tealdeer/blob/main/CHANGELOG.md#v191-2026-10-24).) Merging this backport will have 1.8.1 use the system certificates. I'm the author of the PR, but not a maintainer of tealdeer so I can't merge-bot it in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev 67af31f1 --branch release-26.05 --print-result`
+Commit: `67af31f1c871a1e78f56752b3960b1cb652e0e86`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tealdeer
