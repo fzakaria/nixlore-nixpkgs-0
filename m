@@ -1,26 +1,26 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] opentofu.tests.eval: check .unwrapped
-Date: Fri, 06 Nov 2026 09:48:52 +0000
-Message-ID: <583948.patch.e099fbf40945@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] terraform.tests.eval: check .unwrapped
+Date: Fri, 06 Nov 2026 09:48:53 +0000
+Message-ID: <583948.patch.066c32f9cd52@nixpkgs.nixlore.dev>
 In-Reply-To: <583948@nixpkgs.nixlore.dev>
 References: <583948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/e099fbf409452d838a4d8a64722cdd88dc9f01df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/066c32f9cd52451798c2b4fbd477a358e6883da7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opentofu/package.nix | 15 ++++++++++++++-
+ pkgs/by-name/te/terraform/package.nix | 15 ++++++++++++++-
  1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index aa7a983da752..3ea8d1b66a82 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -124,12 +124,25 @@ let
+diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
+index 8eae1214a1ad..1a12449c52fc 100644
+--- a/pkgs/by-name/te/terraform/package.nix
++++ b/pkgs/by-name/te/terraform/package.nix
+@@ -139,12 +139,25 @@ let
  
    evalTests =
      ok:
@@ -46,4 +46,4 @@ index aa7a983da752..3ea8d1b66a82 100644
 +      ])).unwrapped.drvPath;
      ok;
  
-   plugins = removeAttrs terraform-providers [
+   pluggable =
