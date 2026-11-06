@@ -1,32 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime-legacy1: fix dynamic loading for IGC
-Date: Fri, 06 Nov 2026 04:37:12 +0000
-Message-ID: <576944.c6677020957@nixpkgs.nixlore.dev>
-In-Reply-To: <576944@nixpkgs.nixlore.dev>
-References: <576944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
+Date: Fri, 06 Nov 2026 05:32:57 +0000
+Message-ID: <576986.c6677784813@nixpkgs.nixlore.dev>
+In-Reply-To: <576986@nixpkgs.nixlore.dev>
+References: <576986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576944#issuecomment-6677020957
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6677784813
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ocloc` in this package has the same problem. `libocloc.so` is not in this `patchelf` list, so `ocloc` cannot find IGC and exits with code 250:
-
-```
-Error! Loading of FCL library has failed! Filename: libigdfcl.so.2
-```
-
-The main `intel-compute-runtime` package already includes `$out/lib/libocloc.so` in its list. Adding it here would fix this too:
-
-```diff
-       $out/lib/intel-opencl/libigdrcl.so \
--      $drivers/lib/libze_intel_gpu.so.1
-+      $drivers/lib/libze_intel_gpu.so.1 \
-+      $out/lib/libocloc.so
-```
-
-I built this PR at 286581d with that line added. `ocloc-24.35.1 compile -file t.cl -device cfl` then exited 0 with no `LD_LIBRARY_PATH` and loaded `libigdfcl.so.2` and `libigc.so.2` from the package's IGC.
-
-This comment was drafted with Claude Code (Claude Opus 5.5).
+The combined size of geoip-full.dat and geosite-expand.dat is about 171 MB. Xray-rules-dat publishes a new release every day: https://github.com/XTLS/Xray-rules-dat/releases
+We could work around the update churn by updating the files manually once a month, but that wouldn’t solve the issue that releases are only kept for seven days.
+With Xray’s geodata config, users can also customize the files and choose how often they’re updated: https://github.com/XTLS/Xray-docs-next/blob/main/docs/en/config/geodata.md
