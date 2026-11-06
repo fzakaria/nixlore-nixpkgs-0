@@ -1,17 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_remove_withVendoredCACert;_2.3.0-rolling-2?= =?utf-8?q?026-11-05_=E2=86=92_2.3.0-rolling-2026-11-06?=
-Date: Fri, 06 Nov 2026 15:26:59 +0000
-Message-ID: <583917.c6688467048@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 15:34:45 +0000
+Message-ID: <583917.c6688643252@nixpkgs.nixlore.dev>
 In-Reply-To: <583917@nixpkgs.nixlore.dev>
 References: <583917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583917#issuecomment-6688467048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583917#issuecomment-6688643252
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤦
-
-of course… I’m doing like 10 things at once right now
+@RossSmyth fixed… is this the most accurate comment too?
