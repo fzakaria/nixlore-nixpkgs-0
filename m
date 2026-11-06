@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] karrot: init at 17.4.2
-Date: Fri, 06 Nov 2026 12:36:06 +0000
-Message-ID: <583995.patch.ba846ba2adac@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nixos/karrot: init module and test
+Date: Fri, 06 Nov 2026 12:36:07 +0000
+Message-ID: <583995.patch.4449cff0313b@nixpkgs.nixlore.dev>
 In-Reply-To: <583995@nixpkgs.nixlore.dev>
 References: <583995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583995/commits/ba846ba2adac723b9a4a1b1675af9186c9142fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583995/commits/4449cff0313b6f6b0458dcea38697f7a4d0efdef
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,345 +14,685 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/ka/karrot/email-templates.nix |  64 +++++++
- pkgs/by-name/ka/karrot/frontend.nix        |  58 ++++++
- pkgs/by-name/ka/karrot/package.nix         | 194 +++++++++++++++++++++
- 3 files changed, 316 insertions(+)
- create mode 100644 pkgs/by-name/ka/karrot/email-templates.nix
- create mode 100644 pkgs/by-name/ka/karrot/frontend.nix
- create mode 100644 pkgs/by-name/ka/karrot/package.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/web-apps/karrot.nix | 583 +++++++++++++++++++++
+ nixos/tests/all-tests.nix                  |   1 +
+ nixos/tests/web-apps/karrot.nix            |  55 ++
+ 4 files changed, 640 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/karrot.nix
+ create mode 100644 nixos/tests/web-apps/karrot.nix
 
-diff --git a/pkgs/by-name/ka/karrot/email-templates.nix b/pkgs/by-name/ka/karrot/email-templates.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b87750c762d9..37abd95127b6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1788,6 +1788,7 @@
+   ./services/web-apps/jitsi-meet.nix
+   ./services/web-apps/kanboard.nix
+   ./services/web-apps/karakeep.nix
++  ./services/web-apps/karrot.nix
+   ./services/web-apps/kasmweb/default.nix
+   ./services/web-apps/kavita.nix
+   ./services/web-apps/keycloak.nix
+diff --git a/nixos/modules/services/web-apps/karrot.nix b/nixos/modules/services/web-apps/karrot.nix
 new file mode 100644
-index 000000000000..cbb57fd23038
+index 000000000000..eb0badbb0759
 --- /dev/null
-+++ b/pkgs/by-name/ka/karrot/email-templates.nix
-@@ -0,0 +1,64 @@
++++ b/nixos/modules/services/web-apps/karrot.nix
+@@ -0,0 +1,583 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  fetchYarnDeps,
-+  nodejs,
-+  yarnConfigHook,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.karrot;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "karrot-email-templates";
-+  version = "17.4.2";
++  databaseHost =
++    if cfg.database.host != "" then
++      cfg.database.host
++    else if cfg.database.createLocally then
++      "/run/postgresql"
++    else
++      "";
 +
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "karrot";
-+    repo = "karrot-backend";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aCfbFBN89ToYASmxpeaKzi7+BXtyfqlPr4EmXmTYRHA=";
-+  };
++  redisSocket =
++    if cfg.redis.socket != null then
++      cfg.redis.socket
++    else if cfg.redis.createLocally then
++      config.services.redis.servers.karrot.unixSocket
++    else
++      null;
 +
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/mjml/yarn.lock";
-+    hash = "sha256-4bgN0Wm0jueYnc81Seq5sNP0vZE32JobQZnV7ffyXxw=";
-+  };
++  envVars = {
++    HOME = cfg.dataDir;
++    MODE = cfg.settings.mode;
++    BASE_URL = cfg.settings.baseUrl;
++    LISTEN_HOST = cfg.settings.listen.host;
++    LISTEN_PORT = toString cfg.settings.listen.port;
++    LISTEN_CONCURRENCY = toString cfg.settings.listen.concurrency;
++    FILE_UPLOAD_DIR = "${cfg.dataDir}/uploads/";
++    FILE_UPLOAD_MAX_SIZE = cfg.settings.uploads.maxSize;
++    FILE_UPLOAD_USE_ACCEL_REDIRECT = lib.boolToString cfg.settings.uploads.useAccelRedirect;
++    BACKGROUND_WORKER_COUNT = toString cfg.worker.count;
++    BACKGROUND_WORKER_TYPE = cfg.worker.type;
++    PLUGIN_DIR = "${cfg.dataDir}/plugins/";
++    DATABASE_NAME = cfg.database.name;
++    DATABASE_USER = cfg.database.user;
++    DATABASE_PORT = toString cfg.database.port;
++    SECRET_KEY_FILE =
++      if cfg.secretKeyFile != null then cfg.secretKeyFile else "${cfg.dataDir}/secret.key";
++  }
++  // (
++    if cfg.database.passwordFile != null then
++      { DATABASE_PASSWORD_FILE = cfg.database.passwordFile; }
++    else
++      { DATABASE_PASSWORD = ""; }
++  )
++  // lib.optionalAttrs (databaseHost != "") {
++    DATABASE_HOST = databaseHost;
++  }
++  // lib.optionalAttrs (redisSocket != null) {
++    REDIS_SOCKET = redisSocket;
++  }
++  // lib.optionalAttrs (redisSocket == null) {
++    REDIS_HOST = cfg.redis.host;
++    REDIS_PORT = toString cfg.redis.port;
++    REDIS_DB = toString cfg.redis.db;
++  }
++  // lib.optionalAttrs (cfg.settings.listen.socket != null) {
++    LISTEN_SOCKET = cfg.settings.listen.socket;
++  }
++  // lib.optionalAttrs (cfg.settings.allowedHosts != [ ]) {
++    ALLOWED_HOSTS = lib.concatStringsSep "," cfg.settings.allowedHosts;
++  }
++  // lib.optionalAttrs (cfg.settings.csrfTrustedOrigins != [ ]) {
++    CSRF_TRUSTED_ORIGINS = lib.concatStringsSep "," cfg.settings.csrfTrustedOrigins;
++  }
++  // lib.optionalAttrs (cfg.settings.adminEmails != [ ]) {
++    ADMIN_EMAILS = lib.concatStringsSep "," cfg.settings.adminEmails;
++  }
++  // lib.optionalAttrs (cfg.settings.geoipPath != null) {
++    GEOIP_PATH = cfg.settings.geoipPath;
++  }
++  // cfg.extraEnvironment;
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    yarnConfigHook
-+  ];
-+
-+  postPatch = ''
-+    cp mjml/yarn.lock yarn.lock
-+    cp mjml/package.json package.json
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline --frozen-lockfile
-+    node mjml/convert
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r karrot $out/
-+    find $out -type f -not -name "*.html.jinja2" -delete
-+    find $out -empty -type d -delete
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Compiled email templates for Karrot";
-+    homepage = "https://codeberg.org/karrot/karrot-backend";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ka/karrot/frontend.nix b/pkgs/by-name/ka/karrot/frontend.nix
-new file mode 100644
-index 000000000000..e5f4ddbcc7a6
---- /dev/null
-+++ b/pkgs/by-name/ka/karrot/frontend.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  fetchYarnDeps,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  nodejs,
-+  dart-sass,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "karrot-frontend";
-+  version = "17.4.2";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "karrot";
-+    repo = "karrot-frontend";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-p44rZOTRji1OPZwwpgo47OYYBLW4etxM/rnx1PPkxjA=";
-+  };
-+
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-aQAeHK8vw2wJr1+qUzv1cWdm0ghzf0hHURVYepF2kpo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    nodejs
-+    dart-sass
-+  ];
-+
-+  preBuild = ''
-+    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-+      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r dist/pwa/* $out/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Frontend for Karrot";
-+    homepage = "https://codeberg.org/karrot/karrot-frontend";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-+    # dependency for Karrot https://nlnet.nl/project/Karrot-UX/
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ka/karrot/package.nix b/pkgs/by-name/ka/karrot/package.nix
-new file mode 100644
-index 000000000000..5d7fc0447c0f
---- /dev/null
-+++ b/pkgs/by-name/ka/karrot/package.nix
-@@ -0,0 +1,194 @@
-+{
-+  lib,
-+  callPackage,
-+  python3Packages,
-+  fetchFromGitea,
-+  nixosTests,
-+  nix-update-script,
-+
-+  emailTemplates ? callPackage ./email-templates.nix { },
-+  frontend ? callPackage ./frontend.nix { },
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "karrot";
-+  version = "17.4.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "karrot";
-+    repo = "karrot-backend";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aCfbFBN89ToYASmxpeaKzi7+BXtyfqlPr4EmXmTYRHA=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace karrot/cli.py \
-+      --replace-fail 'core_settings.listen.port,' 'str(core_settings.listen.port),' \
-+      --replace-fail 'os.execv(' 'os.environ["PYTHONPATH"] = os.pathsep.join(sys.path); os.execv('
-+
-+    substituteInPlace karrot/utils/email_trimming.py \
-+      --replace-fail \
-+        'return html_to_markdown.convert(html, html_to_markdown.ConversionOptions(extract_metadata=False))' \
-+        'res = html_to_markdown.convert(html, html_to_markdown.ConversionOptions(extract_metadata=False)); return getattr(res, "content", res)'
-+
-+    cp -r ${finalAttrs.passthru.emailTemplates}/karrot/* karrot/
-+
-+    cat >> MANIFEST.in << 'EOF'
-+    graft karrot
-+    graft config
-+    EOF
-+
-+    cat >> pyproject.toml << 'EOF'
-+
-+    [build-system]
-+    requires = ["setuptools>=61.0"]
-+    build-backend = "setuptools.build_meta"
-+
-+    [project]
-+    name = "karrot"
-+    version = "${finalAttrs.version}"
-+
-+    [project.scripts]
-+    karrot = "karrot.cli:cli"
-+
-+    [tool.setuptools]
-+    include-package-data = true
-+
-+    [tool.setuptools.packages.find]
-+    include = ["karrot*", "config*"]
-+    EOF
-+  '';
-+
-+  preBuild = ''
-+    export PYTHONPATH=".:$PYTHONPATH"
-+    export MODE=dev
-+    export SECRET_KEY=dummy
-+    ${python3Packages.python.pythonOnBuildForHost.interpreter} manage.py collectstatic --no-input --clear
-+    find . -type d -name __pycache__ -prune -exec rm -rf {} +
-+  '';
-+
-+  makeWrapperArgs = [
-+    "--set-default"
-+    "FRONTEND_DIR"
-+    "${finalAttrs.passthru.frontend}"
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      aiofiles
-+      argon2-cffi
-+      asgiref
-+      babel
-+      bleach
-+      bleach-allowlist
-+      channels
-+      channels-redis
-+      click
-+      cryptography
-+      daphne
-+      deepmerge
-+      django
-+      django-anymail
-+      django-cors-headers
-+      django-crispy-forms
-+      django-dirtyfields
-+      django-enumfield
-+      django-extensions
-+      django-filter
-+      django-jinja
-+      django-redis
-+      django-silk
-+      django-timezone-field
-+      django-versatileimagefield
-+      django-watchfiles
-+      djangorestframework
-+      djangorestframework-csv
-+      drf-orjson-renderer
-+      drf-pydantic
-+      drf-spectacular
-+      drf-spectacular-sidecar
-+      email-validator
-+      factory-boy
-+      faker
-+      fractional-indexing
-+      freezegun
-+      furl
-+      geoip2
-+      gevent
-+      glom
-+      gunicorn
-+      hiredis
-+      html-to-markdown
-+      html2text
-+      httpx
-+      huey
-+      icalendar
-+      influxdb
-+      livekit-api
-+      logging-tree
-+      markdown
-+      more-itertools
-+      pillow
-+      psutil
-+      psycopg
-+      py-vapid
-+      pycrdt
-+      pydantic
-+      pymdown-extensions
-+      python-dateutil
-+      python-dotenv
-+      python-gnupg
-+      pytz
-+      pywebpush
-+      redis
-+      requests
-+      rich
-+      sentry-sdk
-+      sqlparse
-+      starlette
-+      talon-core
-+      traitlets
-+      typing-extensions
-+      tzdata
-+      unidecode
-+      urllib3
-+      uvicorn
++  envFile = pkgs.writeText "karrot.env" (
++    lib.pipe envVars [
++      (lib.mapAttrsToList (name: value: "${name}=\"${toString value}\""))
++      (lib.concatStringsSep "\n")
 +    ]
-+    ++ uvicorn.optional-dependencies.standard;
++  );
 +
-+  pythonImportsCheck = [
-+    "karrot"
-+  ];
++  commonEnvironment = {
++    PYTHONUNBUFFERED = "1";
++  }
++  // lib.optionalAttrs (cfg.secretKeyFile != null) {
++    SECRET_KEY_FILE = "%d/secret-key";
++  }
++  // lib.optionalAttrs (cfg.database.passwordFile != null) {
++    DATABASE_PASSWORD_FILE = "%d/db-password";
++  };
 +
-+  passthru = {
-+    inherit emailTemplates frontend;
-+    tests = {
-+      inherit (nixosTests) karrot;
++  karrotManageScript = pkgs.writeShellScriptBin "karrot-manage" ''
++    set -a
++    . ${envFile}
++    ${lib.concatMapStringsSep "\n" (f: ''. "${f}"'') cfg.environmentFiles}
++    set +a
++
++    if [ "$(id -un)" = "${cfg.user}" ]; then
++      exec ${lib.getExe cfg.package} "$@"
++    else
++      exec ${config.security.wrapperDir}/sudo -E -u ${cfg.user} ${lib.getExe cfg.package} "$@"
++    fi
++  '';
++in
++{
++  options.services.karrot = {
++    enable = lib.mkEnableOption "Karrot grassroots initiative coordination platform";
++
++    package = lib.mkPackageOption pkgs "karrot" { };
++
++    dataDir = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/karrot";
++      description = "Directory where Karrot stores state such as uploaded files and plugins.";
 +    };
 +
-+    # We follow version from https://codeberg.org/karrot/karrot repo not karrot-backend latest tag
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--url=https://codeberg.org/karrot/karrot"
-+        "--subpackage=emailTemplates"
-+        "--subpackage=frontend"
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "karrot";
++      description = "User account under which Karrot runs.";
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "karrot";
++      description = "Group account under which Karrot runs.";
++    };
++
++    secretKeyFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        File containing the Django secret key.
++        If null, a key will automatically be generated in {file}`''${dataDir}/secret.key` on first start.
++      '';
++    };
++
++    settings = {
++      mode = lib.mkOption {
++        type = lib.types.enum [
++          "dev"
++          "prod"
++        ];
++        default = "prod";
++        description = "Running mode for Karrot.";
++      };
++
++      baseUrl = lib.mkOption {
++        type = lib.types.str;
++        default = "http://localhost:${toString cfg.settings.listen.port}";
++        defaultText = lib.literalExpression ''"http://localhost:''${toString config.services.karrot.settings.listen.port}"'';
++        example = "https://karrot.example.org";
++        description = "Public base URL where Karrot is reachable.";
++      };
++
++      allowedHosts = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [
++          "localhost"
++          "127.0.0.1"
++        ];
++        description = "List of host/domain names that this Karrot site can serve.";
++      };
++
++      csrfTrustedOrigins = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "List of trusted origins for CSRF protection.";
++      };
++
++      adminEmails = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "Email addresses of initial instance administrators.";
++      };
++
++      listen = {
++        host = lib.mkOption {
++          type = lib.types.str;
++          default = "127.0.0.1";
++          description = "Address on which the Karrot web server will listen.";
++        };
++
++        port = lib.mkOption {
++          type = lib.types.port;
++          default = 8000;
++          description = "Port on which the Karrot web server will listen.";
++        };
++
++        socket = lib.mkOption {
++          type = lib.types.nullOr lib.types.path;
++          default = null;
++          description = "Path to a Unix domain socket for Karrot to bind to instead of TCP.";
++        };
++
++        concurrency = lib.mkOption {
++          type = lib.types.int;
++          default = 2;
++          description = "Number of worker processes for gunicorn/uvicorn.";
++        };
++      };
++
++      uploads = {
++        maxSize = lib.mkOption {
++          type = lib.types.str;
++          default = "25m";
++          example = "50m";
++          description = "Maximum size allowed for image and file attachment uploads.";
++        };
++
++        useAccelRedirect = lib.mkOption {
++          type = lib.types.bool;
++          default = cfg.nginx.enable;
++          defaultText = lib.literalExpression "config.services.karrot.nginx.enable";
++          description = "Whether to use Nginx X-Accel-Redirect for serving uploaded files.";
++        };
++      };
++
++      geoipPath = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default =
++          if config.services.geoipupdate.enable then
++            config.services.geoipupdate.settings.DatabaseDirectory
++          else
++            null;
++        defaultText = lib.literalExpression ''
++          if config.services.geoipupdate.enable then
++            config.services.geoipupdate.settings.DatabaseDirectory
++          else
++            null
++        '';
++        example = "/var/lib/GeoIP";
++        description = ''
++          Path to directory containing MaxMind GeoIP database files (such as {file}`GeoLite2-City.mmdb`).
++          When {option}`services.geoipupdate.enable` is true, this defaults automatically to
++          {option}`services.geoipupdate.settings.DatabaseDirectory`.
++        '';
++      };
++    };
++
++    worker = {
++      count = lib.mkOption {
++        type = lib.types.int;
++        default = 1;
++        description = "Number of background Huey worker threads or processes.";
++      };
++
++      type = lib.mkOption {
++        type = lib.types.enum [
++          "thread"
++          "process"
++        ];
++        default = "thread";
++        description = "Which type of background worker to run (thread or process).";
++      };
++    };
++
++    database = {
++      createLocally = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to create a local PostgreSQL database automatically.";
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "karrot";
++        description = "PostgreSQL database name.";
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "karrot";
++        description = "PostgreSQL database user.";
++      };
++
++      host = lib.mkOption {
++        type = lib.types.str;
++        default = "";
++        description = "PostgreSQL database host. If empty, connects via Unix domain socket.";
++      };
++
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 5432;
++        description = "PostgreSQL database port.";
++      };
++
++      passwordFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = "File containing the password for PostgreSQL connection.";
++      };
++    };
++
++    redis = {
++      createLocally = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to configure and start a local Redis server instance automatically.";
++      };
++
++      socket = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = "Path to Redis Unix domain socket.";
++      };
++
++      host = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = "Redis server host.";
++      };
++
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 6379;
++        description = "Redis server port.";
++      };
++
++      db = lib.mkOption {
++        type = lib.types.int;
++        default = 0;
++        description = "Redis database index.";
++      };
++    };
++
++    extraEnvironment = lib.mkOption {
++      type = lib.types.attrsOf lib.types.str;
++      default = { };
++      description = "Extra environment variables passed to Karrot.";
++    };
++
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      description = "Environment files containing additional configuration and secrets.";
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Whether to open the firewall port for Karrot.";
++    };
++
++    nginx = {
++      enable = lib.mkEnableOption "Nginx virtual host reverse proxy for Karrot";
++
++      hostName = lib.mkOption {
++        type = lib.types.str;
++        default = config.networking.fqdnOrHostName;
++        defaultText = lib.literalExpression "config.networking.fqdnOrHostName";
++        description = "Host name for the Nginx virtual host.";
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.database.createLocally -> cfg.database.user == cfg.user;
++        message = "services.karrot.database.user must be \"${cfg.user}\" when database.createLocally is true, as peer authentication requires the database user to match the system user name.";
++      }
++    ];
++
++    users.users.${cfg.user} = lib.mkIf (cfg.user == "karrot") {
++      isSystemUser = true;
++      group = cfg.group;
++      extraGroups = lib.optional cfg.redis.createLocally config.services.redis.servers.karrot.group;
++      home = cfg.dataDir;
++    };
++
++    users.groups.${cfg.group} = lib.mkIf (cfg.group == "karrot") { };
++
++    users.users.nginx.extraGroups = lib.mkIf (cfg.nginx.enable && config.services.nginx.enable) [
++      cfg.group
++    ];
++
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.listen.port ];
++
++    services.postgresql = lib.mkIf cfg.database.createLocally {
++      enable = true;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        {
++          name = cfg.database.user;
++          ensureDBOwnership = true;
++        }
 +      ];
 +    };
++
++    services.redis.servers.karrot = lib.mkIf cfg.redis.createLocally {
++      enable = true;
++    };
++
++    environment.systemPackages = [ karrotManageScript ];
++
++    services.nginx = lib.mkIf cfg.nginx.enable {
++      enable = true;
++      virtualHosts.${cfg.nginx.hostName} = {
++        root = "${cfg.package.frontend}";
++        extraConfig = ''
++          client_max_body_size ${cfg.settings.uploads.maxSize};
++        '';
++        locations."/assets".extraConfig = "expires max;";
++        locations."/css".extraConfig = "expires max;";
++        locations."/js".extraConfig = "expires max;";
++        locations."/img".extraConfig = "expires max;";
++        locations."/fonts".extraConfig = "expires max;";
++        locations."/" = {
++          tryFiles = "$uri /index.html";
++          extraConfig = ''
++            add_header X-Content-Type-Options nosniff;
++            add_header Cache-Control 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';
++            expires off;
++            etag off;
++          '';
++        };
++        locations."~ ^/(api(-auth)?|docs|silk|static)(/|$)" = {
++          proxyPass =
++            if cfg.settings.listen.socket != null then
++              "http://unix:${cfg.settings.listen.socket}"
++            else
++              "http://${cfg.settings.listen.host}:${toString cfg.settings.listen.port}";
++          proxyWebsockets = true;
++          extraConfig = ''
++            proxy_redirect off;
++          '';
++        };
++        locations."/uploads/" = {
++          alias = "${cfg.dataDir}/uploads/";
++          extraConfig = ''
++            internal;
++            etag on;
++          '';
++        };
++        locations."/media/" = {
++          alias = "${cfg.dataDir}/uploads/";
++          extraConfig = "expires max;";
++        };
++        locations."/media/tmp/".extraConfig = ''
++          deny all;
++          return 404;
++        '';
++        locations."~ /media/conversation_message_attachment_(files|previews|thumbnails)/".extraConfig = ''
++          deny all;
++          return 404;
++        '';
++      };
++    };
++
++    systemd.targets.karrot = {
++      description = "Target for all Karrot services";
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
++      after = [
++        "network-online.target"
++      ]
++      ++ lib.optional cfg.database.createLocally "postgresql.target"
++      ++ lib.optional cfg.redis.createLocally "redis-karrot.service";
++    };
++
++    systemd.services.karrot = {
++      description = "Karrot Web Server";
++      after = [
++        "network.target"
++      ]
++      ++ lib.optional cfg.database.createLocally "postgresql.target"
++      ++ lib.optional cfg.redis.createLocally "redis-karrot.service";
++      requires =
++        lib.optional cfg.database.createLocally "postgresql.target"
++        ++ lib.optional cfg.redis.createLocally "redis-karrot.service";
++      partOf = [ "karrot.target" ];
++      wantedBy = [ "karrot.target" ];
++
++      unitConfig = {
++        StartLimitIntervalSec = 30;
++        StartLimitBurst = 3;
++      };
++
++      environment = commonEnvironment;
++
++      preStart = ''
++        export PATH="${pkgs.coreutils}/bin:$PATH"
++
++        ${lib.optionalString (cfg.secretKeyFile == null) ''
++          if [ ! -f "${cfg.dataDir}/secret.key" ]; then
++            (umask 077; tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 50 > "${cfg.dataDir}/secret.key")
++            chmod 600 "${cfg.dataDir}/secret.key"
++          fi
++        ''}
++        mkdir -p "${cfg.dataDir}/uploads" "${cfg.dataDir}/plugins"
++        chmod 750 "${cfg.dataDir}/uploads"
++        ${lib.getExe cfg.package} migrate
++      '';
++
++      script = ''
++        exec ${lib.getExe cfg.package} server
++      '';
++
++      serviceConfig = {
++        Type = "exec";
++        User = cfg.user;
++        Group = cfg.group;
++        SupplementaryGroups = lib.optional cfg.redis.createLocally config.services.redis.servers.karrot.group;
++        LoadCredential =
++          lib.optional (cfg.secretKeyFile != null) "secret-key:${cfg.secretKeyFile}"
++          ++ lib.optional (cfg.database.passwordFile != null) "db-password:${cfg.database.passwordFile}";
++        EnvironmentFile = [ envFile ] ++ cfg.environmentFiles;
++        WorkingDirectory = cfg.dataDir;
++        StateDirectory = "karrot";
++        StateDirectoryMode = "0750";
++        Restart = "on-failure";
++        RestartSec = 2;
++
++        # Hardening
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        PrivateTmp = true;
++        ReadWritePaths = [ cfg.dataDir ];
++      };
++    };
++
++    systemd.services.karrot-worker = {
++      description = "Karrot Huey Background Worker";
++      after = [
++        "network.target"
++        "karrot.service"
++      ];
++      requires = [ "karrot.service" ];
++      bindsTo = [ "karrot.service" ];
++      partOf = [ "karrot.target" ];
++      wantedBy = [ "karrot.target" ];
++
++      unitConfig = {
++        StartLimitIntervalSec = 30;
++        StartLimitBurst = 3;
++      };
++
++      environment = commonEnvironment;
++
++      script = ''
++        exec ${lib.getExe cfg.package} worker
++      '';
++
++      serviceConfig = {
++        Type = "exec";
++        User = cfg.user;
++        Group = cfg.group;
++        SupplementaryGroups = lib.optional cfg.redis.createLocally config.services.redis.servers.karrot.group;
++        LoadCredential =
++          lib.optional (cfg.secretKeyFile != null) "secret-key:${cfg.secretKeyFile}"
++          ++ lib.optional (cfg.database.passwordFile != null) "db-password:${cfg.database.passwordFile}";
++        EnvironmentFile = [ envFile ] ++ cfg.environmentFiles;
++        WorkingDirectory = cfg.dataDir;
++        StateDirectory = "karrot";
++        StateDirectoryMode = "0750";
++        Restart = "on-failure";
++        RestartSec = 2;
++
++        # Hardening
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        PrivateTmp = true;
++        ReadWritePaths = [ cfg.dataDir ];
++      };
++    };
 +  };
 +
-+  meta = {
-+    description = "Tool for grassroots initiatives and groups to coordinate face-to-face activities";
-+    homepage = "https://karrot.world/";
-+    changelog = "https://codeberg.org/karrot/karrot/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "karrot";
-+  };
-+})
++  meta.teams = with lib.teams; [ ngi ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index eeddbcde3b2a..05be9cfe882d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -958,6 +958,7 @@ in
+   kapla = runTest ./kapla.nix;
+   karakeep = runTest ./web-apps/karakeep.nix;
+   karma = runTest ./karma.nix;
++  karrot = runTest ./web-apps/karrot.nix;
+   kavita = runTest ./kavita.nix;
+   kbd-setfont-decompress = runTest ./kbd-setfont-decompress.nix;
+   kbd-update-search-paths-patch = runTest ./kbd-update-search-paths-patch.nix;
+diff --git a/nixos/tests/web-apps/karrot.nix b/nixos/tests/web-apps/karrot.nix
+new file mode 100644
+index 000000000000..2c0c3ad170d3
+--- /dev/null
++++ b/nixos/tests/web-apps/karrot.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++{
++  name = "karrot";
++  nodes.machine =
++    { ... }:
++    {
++      services.karrot = {
++        enable = true;
++        nginx.enable = true;
++        settings = {
++          allowedHosts = [
++            "localhost"
++            "127.0.0.1"
++          ];
++        };
++      };
++
++      environment.systemPackages = with pkgs; [
++        curl
++        jq
++      ];
++    };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("postgresql.target")
++    machine.wait_for_unit("karrot.target", timeout=60)
++    machine.wait_for_unit("nginx.service", timeout=60)
++    machine.wait_for_open_port(8000, timeout=60)
++    machine.wait_for_open_port(80, timeout=60)
++
++    with subtest("Healthcheck endpoint directly on backend"):
++        health = machine.succeed("curl -sSf http://127.0.0.1:8000/api/healthcheck/ | jq .")
++        print("Healthcheck response:", health)
++        machine.succeed("curl -sSf http://127.0.0.1:8000/api/healthcheck/ | jq -e '.status == \"ok\"'")
++
++    with subtest("Nginx serves frontend HTML directly"):
++        machine.succeed("curl -sSf http://127.0.0.1/ | grep -i '<!DOCTYPE html>'")
++
++    with subtest("Nginx proxies API endpoints"):
++        machine.succeed("curl -sSf http://127.0.0.1/api/healthcheck/ | jq -e '.status == \"ok\"'")
++        bootstrap = machine.succeed("curl -sSf http://127.0.0.1/api/bootstrap/ | jq .")
++        print("Bootstrap response:", bootstrap)
++
++    with subtest("Karrot CLI manage tool"):
++        machine.succeed("karrot-manage check")
++  '';
++
++  meta.teams = with lib.teams; [ ngi ];
++}
