@@ -1,41 +1,49 @@
-From: "L.Kamadadze" <lasha@kamadadze.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atinout: fix build with C23 strchr
-Date: Fri, 06 Nov 2026 11:41:56 +0000
-Message-ID: <583981.patch.6de5715793fe@nixpkgs.nixlore.dev>
-In-Reply-To: <583981@nixpkgs.nixlore.dev>
-References: <583981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handy: 0.9.8 -> 0.10.0
+Date: Fri, 06 Nov 2026 11:45:38 +0000
+Message-ID: <583982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583981/commits/6de5715793fea935b1db81436627793ba70ecd13
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583982
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tr_lf_cr() takes a const char * but writes through the pointer that strchr
-returns. glibc's strchr preserves const in C23, the default in current gcc,
-so this is now an error under the Makefile's -Werror. Its only caller passes
-a writable buffer, so drop the const.
+This supersedes #582354 to add hashes for all platforms.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/at/atinout/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/at/atinout/package.nix b/pkgs/by-name/at/atinout/package.nix
-index e349edaf2658..2fd070a723f5 100644
---- a/pkgs/by-name/at/atinout/package.nix
-+++ b/pkgs/by-name/at/atinout/package.nix
-@@ -28,6 +28,12 @@ stdenv.mkDerivation {
-     sha256 = "0bninv2bklz7ly140cxx8iyaqjlq809jjx6xqpimn34ghwsaxbpv";
-   };
- 
-+  postPatch = ''
-+    # it writes through the pointer, and glibc's C23 strchr keeps the const
-+    substituteInPlace atinout.c \
-+      --replace-fail "tr_lf_cr(const char *s)" "tr_lf_cr(char *s)"
-+  '';
-+
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
-   installPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/583982
+base-commit: 3dbfe6d644e30c15bb7129d7669bd08ae99591ef
