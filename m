@@ -1,17 +1,26 @@
-From: "rachitvrma" <rachitvrma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eilmeldung: removed external dependencies
-Date: Fri, 06 Nov 2026 09:40:21 +0000
-Message-ID: <583944.r5798335702@nixpkgs.nixlore.dev>
-In-Reply-To: <583944@nixpkgs.nixlore.dev>
-References: <583944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/azure-image: copy the channel only when nix.channel.enable
+Date: Fri, 06 Nov 2026 09:40:34 +0000
+Message-ID: <583947.r5798338130@nixpkgs.nixlore.dev>
+In-Reply-To: <583947@nixpkgs.nixlore.dev>
+References: <583947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583944#pullrequestreview-5798335702
-X-GitHub-Login: rachitvrma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583947#pullrequestreview-5798338130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Reviewed-by: rachitvrma <rachitvrma@users.noreply.github.com>
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
