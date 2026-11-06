@@ -1,50 +1,79 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpv-unwrapped: add support for subrandr
-Date: Fri, 06 Nov 2026 18:14:28 +0000
-Message-ID: <584113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] subrandr: init at 1.4.0
+Date: Fri, 06 Nov 2026 18:14:29 +0000
+Message-ID: <584113.patch.1cc71a459a13@nixpkgs.nixlore.dev>
+In-Reply-To: <584113@nixpkgs.nixlore.dev>
+References: <584113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584113/commits/1cc71a459a13ed1a7977ae622943f0e722a1c2c7
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Add a new `subrandr` package for SRV3 and WebVTT rendering, then include it as an optional dependency for `mpv-unwrapped`.
-
-Tested against a youtube video with SRV3
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584113
-base-commit: 5ee8932f5bf32261ba378cb67e84f693e189571a
+ pkgs/by-name/su/subrandr/package.nix | 54 ++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/su/subrandr/package.nix
+
+diff --git a/pkgs/by-name/su/subrandr/package.nix b/pkgs/by-name/su/subrandr/package.nix
+new file mode 100644
+index 000000000000..31ab00990b10
+--- /dev/null
++++ b/pkgs/by-name/su/subrandr/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  fontconfig,
++  freetype,
++  harfbuzz,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "subrandr";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "afishhh";
++    repo = "subrandr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ji1QQT+z9uuhOddNwwZV/mEx93NcWWw+dmIrWYp8+7s=";
++  };
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-NTVgwPaK5URaG6rDWBnb9f06gHJeoq+d/k7k3Kae3o4=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    harfbuzz
++  ];
++
++  # xtask required to generate headers and pkgconfig file
++  buildPhase = ''
++    cargo xtask build --target "${stdenv.targetPlatform.rust.rustcTarget}"
++  '';
++
++  installPhase = ''
++    cargo xtask install --prefix "$out" --target "${stdenv.targetPlatform.rust.rustcTarget}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/afishhh/subrandr";
++    description = "Library for rendering SRV3 and WebVTT captions";
++    platforms = lib.platforms.all;
++    license = lib.licenses.mpl20;
++    maintainers = [ lib.maintainers.artemist ];
++  };
++})
