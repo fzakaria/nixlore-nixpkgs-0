@@ -1,56 +1,40 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Dux suite: 2.1.0 -> 2.1.1
-Date: Fri, 06 Nov 2026 17:22:01 +0000
-Message-ID: <584096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dux-calendar: 2.1.0 -> 2.1.1
+Date: Fri, 06 Nov 2026 17:22:02 +0000
+Message-ID: <584096.patch.23a11ba1ad98@nixpkgs.nixlore.dev>
+In-Reply-To: <584096@nixpkgs.nixlore.dev>
+References: <584096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584096/commits/23a11ba1ad981f8105bc904612ca353a33498b4a
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-- https://github.com/duxlabs-dev/dux-calendar/releases/tag/v2.1.1
-- https://github.com/duxlabs-dev/dux-files/releases/tag/v2.1.1
-- https://github.com/duxlabs-dev/dux-gop/releases/tag/v2.1.1
-- https://github.com/duxlabs-dev/dux-greeter/releases/tag/v2.1.1
-- https://github.com/duxlabs-dev/dux-search/releases/tag/v2.1.1
-- https://github.com/duxlabs-dev/dux-shell/releases/tag/v2.1.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584096
-base-commit: 1a04a224938e97a7a4d4d5bfb36a4099f9c6ab21
+ pkgs/by-name/du/dux-calendar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
+index 2b51a26dda85..6ad7f2aba1bf 100644
+--- a/pkgs/by-name/du/dux-calendar/package.nix
++++ b/pkgs/by-name/du/dux-calendar/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoLatestModule (finalAttrs: {
+   pname = "dux-calendar";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,7 +18,7 @@ buildGoLatestModule (finalAttrs: {
+     repo = "dux-calendar";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-g7Nb3Gtz0BW3ZtACd3Y7DAC6wKF3nKaQk1raCDs+EAE=";
++    hash = "sha256-tRNu6U4Qlmm/sw0dvERTlGo634ALP2hbVww+Aiv9bl0=";
+   };
+ 
+   modRoot = "core";
