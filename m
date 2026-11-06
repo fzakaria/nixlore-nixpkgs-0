@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "kugland" <kugland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trailbase: 0.32.2 -> 0.33.22
-Date: Fri, 06 Nov 2026 00:37:46 +0000
-Message-ID: <567264.closed.1793925466@nixpkgs.nixlore.dev>
-In-Reply-To: <567264@nixpkgs.nixlore.dev>
-References: <567264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] puredata: 0.55-2 -> 0.56-5
+Date: Fri, 06 Nov 2026 02:53:16 +0000
+Message-ID: <567538.c6675570380@nixpkgs.nixlore.dev>
+In-Reply-To: <567538@nixpkgs.nixlore.dev>
+References: <567538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567264
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567538#issuecomment-6675570380
+X-GitHub-Login: kugland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@magnetophon
