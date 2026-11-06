@@ -1,49 +1,45 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go_1_{26,27}: add extra details for no_vendor_checks patch
-Date: Fri, 06 Nov 2026 01:26:04 +0000
-Message-ID: <583841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_{26,27}: add extra details for no_vendor_checks patch
+Date: Fri, 06 Nov 2026 01:26:05 +0000
+Message-ID: <583841.patch.efe077687c17@nixpkgs.nixlore.dev>
+In-Reply-To: <583841@nixpkgs.nixlore.dev>
+References: <583841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583841/commits/efe077687c175525463dd35a295cdb1c46f9cf3d
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was so excited to drop this patch, but alas. Document so that it's easier for others to see in the future. I'm still not convinced it doesn't warrant removal, but I'd have to talk to gomod2nix maintainers first.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583841
-base-commit: 93cdf2419ff36df3163d111fc65ff04fa5ccc67c
+ pkgs/development/compilers/go/1.26.nix | 2 ++
+ pkgs/development/compilers/go/1.27.nix | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index 74efd4d9e954..7293bae37fa6 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit tzdata;
+     })
+     ./remove-tools-1.11.patch
++    # This patch is never used in tree, and very rarely out-of-tree. The one exception is in
++    # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
+     ./go_no_vendor_checks-1.26.patch
+     ./go-env-go_ldso.patch
+   ];
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 05d99837fecd..8d3749e80741 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit tzdata;
+     })
+     ./remove-tools-1.11.patch
++    # This patch is never used in tree, and very rarely out-of-tree. The one exception is in
++    # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
+     ./go_no_vendor_checks-1.27.patch
+     ./go-env-go_ldso.patch
+   ];
