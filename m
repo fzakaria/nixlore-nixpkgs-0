@@ -1,41 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] mutter: 51.0 -> 51.1
-Date: Fri, 06 Nov 2026 18:25:21 +0000
-Message-ID: <584116.patch.ac7c1684532c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] nautilus: 51.0.1 -> 51.1
+Date: Fri, 06 Nov 2026 18:25:22 +0000
+Message-ID: <584116.patch.8f1012274156@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/ac7c1684532c49f0c21723ed26dcd3d2969adc18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/8f10122741566510a95962536b2c6392a3c3ad80
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/51.0...51.1
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/51.0.1...51.1
 ---
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
+ pkgs/by-name/na/nautilus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 7db9deb7c479..5eb40334fa31 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -71,7 +71,7 @@
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 1c30f66248f2..2198d6da4f53 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -45,7 +45,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "51.0";
+   pname = "nautilus";
+-  version = "51.0.1";
 +  version = "51.1";
  
    outputs = [
      "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XSjzriJWkkKPyvuWUA1nPzQyi2mLhpYMnBRg0LHZg7M=";
-+    hash = "sha256-DTEdh5AdvLlFGPuJME/r4whSzl2KS++p+H6Fxo7O794=";
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-oA25CP1lAmy9XcY04S0YnejrorA/EF0kJTQXaKXukvs=";
++    hash = "sha256-pwO8FS0Y0WHZ2rlX4jkKNuYka7XCTeexXJYk/PovKBY=";
    };
  
-   mesonFlags = [
+   patches = [
