@@ -1,15 +1,17 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 6.6.2.0 -> 6.7.0.3
-Date: Fri, 06 Nov 2026 13:12:42 +0000
-Message-ID: <583699.closed.1793970762@nixpkgs.nixlore.dev>
-In-Reply-To: <583699@nixpkgs.nixlore.dev>
-References: <583699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.41.0 -> 0.42.0
+Date: Fri, 06 Nov 2026 14:01:30 +0000
+Message-ID: <583691.r5801117531@nixpkgs.nixlore.dev>
+In-Reply-To: <583691@nixpkgs.nixlore.dev>
+References: <583691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583699
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691#pullrequestreview-5801117531
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
