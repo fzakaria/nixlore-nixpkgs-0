@@ -1,22 +1,17 @@
 From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rio: add ethancedwards8 as darwin maintainer
-Date: Fri, 06 Nov 2026 16:33:54 +0000
-Message-ID: <584050.rc4494945327@nixpkgs.nixlore.dev>
-In-Reply-To: <584050.rc4494224760@nixpkgs.nixlore.dev>
-References: <584050@nixpkgs.nixlore.dev> <584050.rc4494224760@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 16:34:12 +0000
+Message-ID: <584050.r5803522568@nixpkgs.nixlore.dev>
+In-Reply-To: <584050@nixpkgs.nixlore.dev>
+References: <584050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584050#discussion_r4494945327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584050#pullrequestreview-5803522568
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-> @@ -159,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        tornax
->        otavio
->        oluceps
-> +      ethancedwards8 # darwin
+Approved.
 
-alright, then let's keep it :+1:
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
