@@ -1,51 +1,55 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: fix withKeePassDocs
-Date: Fri, 06 Nov 2026 13:46:06 +0000
-Message-ID: <584023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: fix withKeePassDocs = false
+Date: Fri, 06 Nov 2026 13:46:07 +0000
+Message-ID: <584023.patch.38f74c6acc85@nixpkgs.nixlore.dev>
+In-Reply-To: <584023@nixpkgs.nixlore.dev>
+References: <584023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584023/commits/38f74c6acc853a6cbaa662d53345ea682455ea29
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/584008
+If withKeePassDocs is set to false, the derivation would still split the doc and man outputs and would try to copy non-existent files there, failing the build. Additionally, the split outputs need not exist on Darwin, as the documentation is built into the app bundle.
 
-Build failure only occurs when the package is overridden to set `withKeePassDocs` to `false`.
+This patch fixes both issues.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584023
-base-commit: ff81aaad67fdc2f2fb674a781777d6947220a91b
+ pkgs/by-name/ke/keepassxc/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
+index 119ea01d9c8d..06daaf5544bb 100644
+--- a/pkgs/by-name/ke/keepassxc/package.nix
++++ b/pkgs/by-name/ke/keepassxc/package.nix
+@@ -48,10 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   __structuredAttrs = true;
++
+   outputs = [
+     "out"
+-    "doc"
++  ]
++  ++ lib.optionals (withKeePassDocs && stdenv.hostPlatform.isLinux) [
+     "man"
++    "doc"
+   ];
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+@@ -135,10 +138,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postInstall = lib.concatLines [
+-    ''
++    (lib.optionalString (withKeePassDocs && stdenv.hostPlatform.isLinux) ''
+       mkdir -p $doc/share/doc
+       mv $out/share/keepassxc/docs/ $doc/share/doc/keepassxc
+-    ''
++    '')
+ 
+     (lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p "$out/bin"
