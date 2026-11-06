@@ -1,49 +1,47 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "Anas Elgarhy" <anas.elgarhy.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lrcget: 2.2.1 -> 2.2.2
-Date: Fri, 06 Nov 2026 17:19:13 +0000
-Message-ID: <584094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lrcget: 2.2.1 -> 2.2.2
+Date: Fri, 06 Nov 2026 17:19:14 +0000
+Message-ID: <584094.patch.1c59a95df62a@nixpkgs.nixlore.dev>
+In-Reply-To: <584094@nixpkgs.nixlore.dev>
+References: <584094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584094/commits/1c59a95df62ab51b193be213d4f9913d1dcb69f4
 X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated the `lrcget` package from 2.2.1 to 2.2.2
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584094
-base-commit: 1a04a224938e97a7a4d4d5bfb36a4099f9c6ab21
+ pkgs/by-name/lr/lrcget/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+index 6562ff8b8aa8..990cf6456fa4 100644
+--- a/pkgs/by-name/lr/lrcget/package.nix
++++ b/pkgs/by-name/lr/lrcget/package.nix
+@@ -23,13 +23,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lrcget";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tranxuanthang";
+     repo = "lrcget";
+     tag = version;
+-    hash = "sha256-PI5yKVFGm4kdefLXltEq/WupJ5HKe3tqSm0O0DJOa/Q=";
++    hash = "sha256-JYWeV0iXpoYu5yUIjLA6nNBvzTS6YDieXWE689+ZVXs=";
+   };
+ 
+   patches = [
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = "src-tauri";
+ 
+-  cargoHash = "sha256-qrJnEqmqCC6iDMbDY3W8/E5+J3qjLdLRLza3lgi954w=";
++  cargoHash = "sha256-n+yuDE5HNXiup2X8dyM7qEJudhe4kj/e7gY7BGsNTxI=";
+ 
+   # FIXME: This is a workaround, because we have a git dependency node_modules/lrc-kit contains install scripts
+   # but has no lockfile, which is something that will probably break.
