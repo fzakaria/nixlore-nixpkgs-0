@@ -1,27 +1,25 @@
-From: "arntanguy" <arntanguy@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
-Date: Fri, 06 Nov 2026 10:25:30 +0000
-Message-ID: <583190.rc4491420424@nixpkgs.nixlore.dev>
-In-Reply-To: <583190.rc4486300473@nixpkgs.nixlore.dev>
-References: <583190@nixpkgs.nixlore.dev> <583190.rc4486300473@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: iwd with eduroam using EAP-TLS - tracking
+Date: Fri, 06 Nov 2026 11:24:44 +0000
+Message-ID: <583203.c6683706758@nixpkgs.nixlore.dev>
+In-Reply-To: <583203@nixpkgs.nixlore.dev>
+References: <583203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4491420424
-X-GitHub-Login: arntanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583203#issuecomment-6683706758
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magnum-extras/package.nix b/pkgs/by-name/ma/magnum-extras/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  # Needed for unit tests trying to use Alsa, which is not available in the sandbox
-> +  preCheck = ''
-> +    export ALSOFT_DRIVERS=null
-> +  '';
+> Here's a example of my temporary fix until perhaps the restriction allow-list is expanded to cover
+> 
+> boot = {
+>     kernelModules = [ "af_alg" ];                # AF_ALG needs to be loaded before systemd-sysctl.service
+>     kernel.sysctl."crypto.af_alg_restrict" = 0;  # AF_ALG deprecation causes some EAP-TLS handshakes to fail with iwd
+> };
 
-Probably a copy-paste mistake, thanks for the catch!
+@nacno-toporiame does this diff(-ish) work for you? I still get bad cert'd with this patch and using systctl disable workaround - but the cert is definitely fine as i can authenticate when using wpa_supplicant
+https://github.com/jadewilk/nixos/pull/2/changes
+
+will trace iwd later to get some better logs - there has got to be some other scheme missing for me :|
