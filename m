@@ -1,19 +1,17 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "legacynode" <legacynode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cliamp: align package with upstream Nix definition
-Date: Fri, 06 Nov 2026 18:11:02 +0000
-Message-ID: <575852.r5804455498@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 21:43:53 +0000
+Message-ID: <575852.c6696497614@nixpkgs.nixlore.dev>
 In-Reply-To: <575852@nixpkgs.nixlore.dev>
 References: <575852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575852#pullrequestreview-5804455498
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575852#issuecomment-6696497614
+X-GitHub-Login: legacynode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the review! I restored the original `platforms` declaration and updated cliamp to 2.4.0. The package now uses `buildGoLatestModule`, matching upstream and satisfying the release’s Go version requirement.
 
-https://github.com/bjarneo/cliamp/commit/2385d92c7c07a5dc78a350a82eb3f44f7f194b23
-
-looks like upstream is also using go-latest. their flake is diverging quite a lot from this one.
+The x86_64-linux build, Go tests and install check passed locally. I also verified the version output, wrapper, desktop file and icon. `nixpkgs-review` did not complete because fetching nixpkgs stalled.
