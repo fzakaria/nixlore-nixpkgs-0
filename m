@@ -1,16 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.7.4 -> 3.7.7
-Date: Fri, 06 Nov 2026 13:27:39 +0000
-Message-ID: <583810.c6685935032@nixpkgs.nixlore.dev>
-In-Reply-To: <583810@nixpkgs.nixlore.dev>
-References: <583810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: skip failing elf-related test
+Date: Fri, 06 Nov 2026 13:35:59 +0000
+Message-ID: <583783.rc4492967918@nixpkgs.nixlore.dev>
+In-Reply-To: <583783.patch.e346d25ad5bd@nixpkgs.nixlore.dev>
+References: <583783@nixpkgs.nixlore.dev> <583783.patch.e346d25ad5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583810#issuecomment-6685935032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583783#discussion_r4492967918
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/999389fb-af34-46cd-a728-f1789bc4c801
-the irony 😂
+> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+> @@ -320,7 +320,10 @@ python.pkgs.buildPythonApplication rec {
+>      "test_libmix_differences"
+>    ];
+>  
+> -  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+> +  disabledTestPaths = [
+> +    "tests/comparators/test_elf.py::test_lib_differences"
+
+```suggestion
+    # slight difference how files are listed
+    "tests/comparators/test_elf.py::test_lib_differences"
+```
