@@ -1,27 +1,49 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.15.13 -> 1.15.16
-Date: Fri, 06 Nov 2026 21:49:29 +0000
-Message-ID: <584169.rc4497988170@nixpkgs.nixlore.dev>
-In-Reply-To: <584169.patch.19375cd0259c@nixpkgs.nixlore.dev>
-References: <584169@nixpkgs.nixlore.dev> <584169.patch.19375cd0259c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.3-rc7 -> 7.4-rc1
+Date: Fri, 06 Nov 2026 21:50:12 +0000
+Message-ID: <584171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584169#discussion_r4497988170
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584171
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-> @@ -22,32 +22,23 @@ let
-> [...]
-> -      --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.1.0"'
-> -  '';
-> -
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs)
->        pname
->        src
-> -      patches
+(cherry picked from commit 2524586a6a020ea39333779a078fc51aec8a8347)
 
-not 100% sure here vs. keeping the inherit and just setting `patches = []; postPatch = '';` so it's not forgotten when either is reintroduced in the future
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584171
+base-commit: a4d3801d83a3fbc97e363734ecc80ecb00aa0b87
