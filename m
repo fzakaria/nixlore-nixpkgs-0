@@ -1,49 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 1.9.5 -> 1.10.0
-Date: Fri, 06 Nov 2026 23:53:57 +0000
-Message-ID: <584208.patch.5d09e2fdca3e@nixpkgs.nixlore.dev>
-In-Reply-To: <584208@nixpkgs.nixlore.dev>
-References: <584208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.triton: 3.8.0 -> 3.9.0; python3Packages.torch: 2.14.1 -> 2.15.0
+Date: Fri, 06 Nov 2026 23:58:09 +0000
+Message-ID: <584207.r5808636700@nixpkgs.nixlore.dev>
+In-Reply-To: <584207@nixpkgs.nixlore.dev>
+References: <584207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584208/commits/5d09e2fdca3ed375d54c2de736d6f89308052b60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584207#pullrequestreview-5808636700
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index 23684920c844..c75b56fea9e6 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "1.9.5";
-+  version = "1.10.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DaoQP+H/35KDCKTqGZHrb7ci2C6rKASuOenmqi2oxJg=";
-+    hash = "sha256-qGa/TP6jq562gny7qq9pLDfwdGdZW1g6of/SPy2t3Lc=";
-   };
- 
-   # Tests relies on the presence of network
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--package"
-     "tombi-cli"
-   ];
--  cargoHash = "sha256-Rh8m/iUx9487Fc6uBp0DFuSBWjHXgXHztRszAxXiRi8=";
-+  cargoHash = "sha256-KB+Gr7uG+Zq9Uo/ETfVeBg/hLWNC6mY+ugzA4Dx9Biw=";
- 
-   postPatch = ''
-     substituteInPlace Cargo.toml \
+The PR's base branch is set to `master`, and this PR causes 698 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
