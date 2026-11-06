@@ -1,132 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.15.0 -> 0.16.0
-Date: Fri, 06 Nov 2026 14:12:44 +0000
-Message-ID: <584030.patch.72234195dfaa@nixpkgs.nixlore.dev>
-In-Reply-To: <584030@nixpkgs.nixlore.dev>
-References: <584030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.25.1 -> 11.25.2
+Date: Fri, 06 Nov 2026 14:15:14 +0000
+Message-ID: <584025.c6686909342@nixpkgs.nixlore.dev>
+In-Reply-To: <584025@nixpkgs.nixlore.dev>
+References: <584025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584030/commits/72234195dfaadb2e3fc3024c2df7aa2f2580bf07
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584025#issuecomment-6686909342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Alexays/Waybar/compare/0.15.0...0.16.0
+@cdombroski wants to merge this PR.
 
-Changelog: https://github.com/alexays/waybar/releases/tag/0.16.0
----
- pkgs/by-name/wa/waybar/package.nix | 43 +++++++++++++++++++-----------
- 1 file changed, 27 insertions(+), 16 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
-index e1a58ed3d510..c60a60ec0fc6 100644
---- a/pkgs/by-name/wa/waybar/package.nix
-+++ b/pkgs/by-name/wa/waybar/package.nix
-@@ -25,6 +25,7 @@
-   libsigcxx_2_0,
-   libxkbcommon,
-   meson,
-+  modemmanager,
-   ncurses,
-   ninja,
-   pipewire,
-@@ -51,6 +52,7 @@
-   gpsSupport ? true,
-   inputSupport ? true,
-   jackSupport ? true,
-+  mangoSupport ? true,
-   mpdSupport ? true,
-   mprisSupport ? stdenv.hostPlatform.isLinux,
-   niriSupport ? true,
-@@ -62,47 +64,52 @@
-   sndioSupport ? true,
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
-   traySupport ? true,
-+  umbrielSupport ? true,
-   udevSupport ? true,
-   upowerSupport ? true,
-   wireplumberSupport ? true,
-+  wwanSupport ? true,
-   withMediaPlayer ? mprisSupport && false,
-   nix-update-script,
- }:
- 
- let
--  libcava =
--    let
--      version = "0.10.7-beta";
--    in
--    {
--      inherit version;
--
--      src = fetchFromGitHub {
--        owner = "LukashonakV";
--        repo = "cava";
--        tag = "v${version}";
--        hash = "sha256-IX1B375gTwVDRjpRfwKGuzTAZOV2pgDWzUd4bW2cTDU=";
--      };
-+  # Must match subprojects/libcava.wrap, which expects the source in subprojects/cava-<rev>
-+  libcava = rec {
-+    rev = "8d6e963db9cd29c2b3b5a5df1e46bb65c410f9cc";
-+    src = fetchFromGitHub {
-+      owner = "LukashonakV";
-+      repo = "cava";
-+      inherit rev;
-+      hash = "sha256-tWY3D3sEVFDHJjO/enCu0lEobM1CF4vupavOHgIslnA=";
-     };
-+  };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waybar";
--  version = "0.15.0";
-+  version = "0.16.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     tag = finalAttrs.version;
--    hash = "sha256-49ZKgK96a9uFip+svOdnw397xcEjiftXzd9gyv1H3sU=";
-+    hash = "sha256-mHBaRnquV9tSt8FuaAU9/HG7B8gditQX6p3NgwiLmMY=";
-   };
- 
-   postUnpack = lib.optionalString cavaSupport ''
-     pushd "$sourceRoot"
--    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-${libcava.version}
-+    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-${libcava.rev}
-     patchShebangs .
-     popd
-   '';
- 
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -150,6 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional udevSupport udev
-   ++ lib.optional upowerSupport upower
-   ++ lib.optional wireplumberSupport wireplumber
-+  ++ lib.optional wwanSupport modemmanager
-   ++ lib.optional (cavaSupport || pipewireSupport) pipewire
-   ++ lib.optional (!stdenv.hostPlatform.isLinux) libinotify-kqueue;
- 
-@@ -177,10 +185,13 @@ stdenv.mkDerivation (finalAttrs: {
-       "tests" = runTests;
-       "upower_glib" = upowerSupport;
-       "wireplumber" = wireplumberSupport;
-+      "wwan" = wwanSupport;
-     })
-     ++ (lib.mapAttrsToList lib.mesonBool {
-       "experimental" = experimentalPatches;
-+      "mango" = mangoSupport;
-       "niri" = niriSupport;
-+      "umbriel" = umbrielSupport;
-     });
- 
-   env = lib.optionalAttrs systemdSupport {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
