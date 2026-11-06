@@ -1,51 +1,27 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: 26.10.0 -> 26.11.0
-Date: Fri, 06 Nov 2026 21:47:40 +0000
-Message-ID: <584170.patch.0fd8173b0230@nixpkgs.nixlore.dev>
-In-Reply-To: <584170@nixpkgs.nixlore.dev>
-References: <584170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.13 -> 1.15.16
+Date: Fri, 06 Nov 2026 21:49:29 +0000
+Message-ID: <584169.rc4497988170@nixpkgs.nixlore.dev>
+In-Reply-To: <584169.patch.19375cd0259c@nixpkgs.nixlore.dev>
+References: <584169@nixpkgs.nixlore.dev> <584169.patch.19375cd0259c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584170/commits/0fd8173b0230bf7e6b3be5b828ca9c626d38f9de
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584169#discussion_r4497988170
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.freedesktop.org/poppler/poppler/-/raw/master/NEWS
+> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+> @@ -22,32 +22,23 @@ let
+> [...]
+> -      --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.1.0"'
+> -  '';
+> -
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs)
+>        pname
+>        src
+> -      patches
 
-diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.10.0...poppler-26.11.0
----
- pkgs/development/libraries/poppler/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 1e8ce6555e00..8a9f9c7ac88b 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -59,13 +59,13 @@ let
-     domain = "gitlab.freedesktop.org";
-     owner = "poppler";
-     repo = "test";
--    rev = "48b6219b84fc0a708040cb279d51095cc4e1c603";
--    hash = "sha256-2eH4dZs2J0CeTWrXOYEHb0Xnpfa7tX8mi7AX2E9D41U=";
-+    rev = "0ef006dca68d2206387eca1d36ae06733812e387";
-+    hash = "sha256-Ws6WTEa7fU9a5SO+f1yIKvOi4VHrRDP4CD1X8xafK+c=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poppler-${suffix}";
--  version = "26.10.0";
-+  version = "26.11.0";
- 
-   outputs = [
-     "out"
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://poppler.freedesktop.org/poppler-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Z5LLfGkgUAeth9LpNs7MWzox+sKatU/8MXX9trKmzjU=";
-+    hash = "sha256-QcMmgBYK3fWo3XqDDkhpwB6fa+4au5HkT6vRup14KPs=";
-   };
- 
-   nativeBuildInputs = [
+not 100% sure here vs. keeping the inherit and just setting `patches = []; postPatch = '';` so it's not forgotten when either is reintroduced in the future
