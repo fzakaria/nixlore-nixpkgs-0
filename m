@@ -1,76 +1,24 @@
-From: "Daniel Woffinden" <daw@hey.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-drive-cli: relax bun version check
-Date: Fri, 06 Nov 2026 21:40:38 +0000
-Message-ID: <584165.patch.d518be4b7077@nixpkgs.nixlore.dev>
-In-Reply-To: <584165@nixpkgs.nixlore.dev>
-References: <584165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] deezer-enhanced, keybase-gui: mark as vulnerable due to EOL vendored Electron
+Date: Fri, 06 Nov 2026 21:41:44 +0000
+Message-ID: <584166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584165/commits/d518be4b707756e649340fd0f58fa900432fab54
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently fails with:
+Bot-based backport to `release-26.05`, triggered by a label in #584083.
 
-```
-building /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli-0.9.0.drv...
-structuredAttrs is enabled
-Using versionCheckHook
-Running phase: unpackPhase
-unpacking source archive /nix/store/ikdr2cvcx0a7zdrfxlaf9ks70lhgm0fc-source
-source root is source/cli
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Running phase: buildPhase
-$ bun ./scripts/build-cli.mjs
-Bun 1.4.2 is required, but 1.4.4 is running (/nix/store/7py3q3rn0qbcyzwqk6mdbyd8r1m9x54r-bun-1.4.4/bin/bun).
-Install Bun 1.4.2 (https://bun.com/docs/installation) and retry.
-error: script "build" exited with code 1
-error: Cannot build /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli-0.9.0.drv.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/km0ff0j5fbc6bzsl9fp8jkwi08ik4xjf-proton-drive-cli-0.9.0
-       Last 13 log lines:
-       > structuredAttrs is enabled
-       > Using versionCheckHook
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/ikdr2cvcx0a7zdrfxlaf9ks70lhgm0fc-source
-       > source root is source/cli
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > $ bun ./scripts/build-cli.mjs
-       > Bun 1.4.2 is required, but 1.4.4 is running (/nix/store/7py3q3rn0qbcyzwqk6mdbyd8r1m9x54r-bun-1.4.4/bin/bun).
-       > Install Bun 1.4.2 (https://bun.com/docs/installation) and retry.
-       > error: script "build" exited with code 1
-       For full logs, run:
-         nix log /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli-0.9.0.drv
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Assisted-by: Antigravity (Gemini 4 Argon)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/pr/proton-drive-cli/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
-index 11f1da221f22..75db975ec50c 100644
---- a/pkgs/by-name/pr/proton-drive-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-drive-cli/package.nix
-@@ -39,10 +39,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   # cli/tsconfig.json compiles the SDK packages from client/js and
-   # incubating/account/js, which cannot see their dependencies in the isolated
-   # node_modules. Use the copies in node_modules instead, like for crypto.
-+  # Also relax the exact bun version check in package.json.
-   postPatch = ''
-     substituteInPlace tsconfig.json \
-       --replace-fail '"../client/js/src' '"./node_modules/@protontech/drive-sdk/src' \
-       --replace-fail '"../incubating/account/js/src' '"./node_modules/proton-drive-sdk-account/src'
-+    substituteInPlace package.json \
-+      --replace-fail '"bun": "' '"bun": ">='
-   '';
- 
-   configurePhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/584166
+base-commit: a4d3801d83a3fbc97e363734ecc80ecb00aa0b87
