@@ -1,15 +1,15 @@
 From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark-plugins.smime: 1.0.2 -> 1.4.3
-Date: Fri, 06 Nov 2026 07:26:51 +0000
-Message-ID: <583896.closed.1793950011@nixpkgs.nixlore.dev>
-In-Reply-To: <583896@nixpkgs.nixlore.dev>
-References: <583896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulwark-plugins.jitsi-meet: 1.0.1 -> 1.3.1
+Date: Fri, 06 Nov 2026 07:27:18 +0000
+Message-ID: <583895.c6679628033@nixpkgs.nixlore.dev>
+In-Reply-To: <583895@nixpkgs.nixlore.dev>
+References: <583895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583895#issuecomment-6679628033
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will do it in #574920
