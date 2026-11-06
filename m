@@ -1,16 +1,18 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] go: remove GO_EXTLINK_ENABLED
-Date: Thu, 05 Nov 2026 23:09:12 +0000
-Message-ID: <583737.c6671916441@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 21:15:06 +0000
+Message-ID: <583737.r5807075972@nixpkgs.nixlore.dev>
 In-Reply-To: <583737@nixpkgs.nixlore.dev>
 References: <583737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583737#issuecomment-6671916441
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583737#pullrequestreview-5807075972
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261105230912.drcPuxqCvpzOi-Dc6gBHdAGI3Rhy6eQ6xii05CslKkw@z>
+Message-ID: <20261106211506.taXHQjCRq4aijG7faU9Nwmm0Q564HlW_c7oWkLnWIxY@z>
 
-Depending on what upstream says in https://github.com/golang/go/issues/82887, I may end up dropping this environment variable instead and just fix the static case via separate flags.
+The PR's base branch is set to `master`, but this PR causes 4048 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
