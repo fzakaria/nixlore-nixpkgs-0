@@ -1,82 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype-cli: 0.4.0 -> 0.5.0
-Date: Fri, 06 Nov 2026 13:36:34 +0000
-Message-ID: <584013.patch.e160d99ff9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] .github: Bump cachix/cachix-action from 5f2d7c5294214f71b873db4b969586b980625e71 to 0203c83b2290520cb3784590a1283885371d5907
+Date: Fri, 06 Nov 2026 13:38:29 +0000
+Message-ID: <584011.merged.1793972309@nixpkgs.nixlore.dev>
+In-Reply-To: <584011@nixpkgs.nixlore.dev>
+References: <584011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013/commits/e160d99ff9cec379b4b28edfd03da8b28eada606
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584011
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anytype-cli: 0.4.0 -> 0.5.0
----
- pkgs/by-name/an/anytype-cli/package.nix | 19 ++++++++++++++++---
- pkgs/by-name/ta/tantivy-go/package.nix  |  2 ++
- 2 files changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/an/anytype-cli/package.nix b/pkgs/by-name/an/anytype-cli/package.nix
-index f1b8e770e8e2..b0a5a492375d 100644
---- a/pkgs/by-name/an/anytype-cli/package.nix
-+++ b/pkgs/by-name/an/anytype-cli/package.nix
-@@ -6,21 +6,23 @@
-   zstd,
-   versionCheckHook,
-   nix-update-script,
-+  stdenv,
-+  darwin,
- }:
- buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "anytype-cli";
--  version = "0.4.0";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RDWCFPvQISjpjLnmwJMvzfDODGQEEJW/Mt2cpDnx1ns=";
-+    hash = "sha256-Qob8abtP9TSbRSi1WZtKx8uLJCyo+PmQXdjvI6FzOo8=";
-   };
- 
--  vendorHash = "sha256-nEJ/EwagspWVCr13oTwOSdxdeb0Or+tcwNs2bJV/OjM=";
-+  vendorHash = "sha256-4MkXsSCa4c6aXLJ/tZ5w0tE3BnGkTak4lprrozs61oI=";
-   proxyVendor = true;
- 
-   env.CGO_ENABLED = 1;
-@@ -29,6 +31,17 @@ buildGoModule (finalAttrs: {
-   buildInputs = [ zstd ];
-   env.NIX_LDFLAGS = "-lzstd";
- 
-+  preCheck = "export ${
-+    if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH"
-+  }=${lib.makeLibraryPath [ zstd ]}";
-+
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.file_cmds ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace cmd/machine/machine_darwin_test.go core/localstate/acl_darwin_test.go \
-+      --replace-fail '"/bin/chmod"' '"${lib.getExe' darwin.file_cmds "chmod"}"'
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-X github.com/anyproto/anytype-cli/core.Version=v${finalAttrs.version}"
-diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
-index 0f98b279bac5..e72955427748 100644
---- a/pkgs/by-name/ta/tantivy-go/package.nix
-+++ b/pkgs/by-name/ta/tantivy-go/package.nix
-@@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [ zstd ];
- 
-+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
-+
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
+Merged into release-26.05 as 296dcd4cb87425b1f5d7b585b27a5a902da62d17.
