@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jackrhoa" <jackrhoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.8.5 -> 1.8.6
-Date: Fri, 06 Nov 2026 18:13:28 +0000
-Message-ID: <584093.c6692023992@nixpkgs.nixlore.dev>
-In-Reply-To: <584093@nixpkgs.nixlore.dev>
-References: <584093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maccy: 2.7.1 -> 2.8.0
+Date: Fri, 06 Nov 2026 18:28:19 +0000
+Message-ID: <584099.c6692318242@nixpkgs.nixlore.dev>
+In-Reply-To: <584099@nixpkgs.nixlore.dev>
+References: <584099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584093#issuecomment-6692023992
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584099#issuecomment-6692318242
+X-GitHub-Login: jackrhoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,69 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584093`
-Commit: `aaba8992543ad4023e153210cc2df09fe6188511`
+Command: `nixpkgs-review pr 584099`
+Commit: `825aad19004e4327963626f6f371f8dd5f543b20`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ✅ 26 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.cuda-pathfinder
-- python313Packages.cuda-bindings
-- python313Packages.nvidia-cutlass-dsl
-- python313Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.cuda-pathfinder
-- python313Packages.nvidia-cudnn-frontend
-- python313Packages.cupti-python
-- python313Packages.cupy
-- python314Packages.cuda-bindings
-- python314Packages.cupti-python
-- python314Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.cupy
-- python313Packages.quack-kernels
-- python314Packages.nvidia-cutlass
-- python313Packages.nvidia-cutlass
-- python313Packages.flash-attn-4
-- python313Packages.nvidia-cutlass-operators
-- python313Packages.torchvision-bin
-- python314Packages.torchvision-bin
-- python313Packages.torchaudio-bin
-- python314Packages.nvidia-cutlass-dsl
-- python314Packages.nvidia-cudnn-frontend
-- python314Packages.nvidia-cutlass-operators
-- python314Packages.quack-kernels
-- python314Packages.flash-attn-4
-- python314Packages.torchaudio-bin
-
----
-### `aarch64-linux`
-
-  ✅ 26 packages built:
-
-- python313Packages.cuda-pathfinder
-- python314Packages.cuda-pathfinder
-- python313Packages.cupti-python
-- python314Packages.nvidia-cutlass-dsl
-- python314Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.cuda-bindings
-- python313Packages.cupy
-- python313Packages.cuda-bindings
-- python314Packages.cupti-python
-- python313Packages.nvidia-cutlass-dsl
-- python313Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.nvidia-cutlass
-- python314Packages.nvidia-cudnn-frontend
-- python313Packages.quack-kernels
-- python314Packages.quack-kernels
-- python313Packages.nvidia-cutlass
-- python314Packages.flash-attn-4
-- python313Packages.nvidia-cudnn-frontend
-- python313Packages.flash-attn-4
-- python314Packages.cupy
-- python314Packages.nvidia-cutlass-operators
-- python313Packages.nvidia-cutlass-operators
-- python314Packages.torchaudio-bin
-- python314Packages.torchvision-bin
-- python313Packages.torchaudio-bin
-- python313Packages.torchvision-bin
+- maccy
