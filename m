@@ -1,31 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rio: add ethancedwards8 as darwin maintainer
-Date: Fri, 06 Nov 2026 15:26:16 +0000
-Message-ID: <584050.patch.2d4a703eea73@nixpkgs.nixlore.dev>
-In-Reply-To: <584050@nixpkgs.nixlore.dev>
-References: <584050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] prismlauncher: add sdl3 to wrapper
+Date: Fri, 06 Nov 2026 15:26:23 +0000
+Message-ID: <584051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584050/commits/2d4a703eea736a55b0c0d70b63bfa660ee7a98da
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ri/rio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #568055.
 
-diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index e657b3338116..6e73190b3e71 100644
---- a/pkgs/by-name/ri/rio/package.nix
-+++ b/pkgs/by-name/ri/rio/package.nix
-@@ -159,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       tornax
-       otavio
-       oluceps
-+      ethancedwards8 # darwin
-     ];
-     platforms = lib.platforms.unix;
-     changelog = "https://github.com/raphamorim/rio/releases/tag/v${finalAttrs.version}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584051
+base-commit: 57f1c8965649ce5bcac5118a0d2e41f1fbdc56e5
