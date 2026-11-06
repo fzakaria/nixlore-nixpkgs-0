@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.11.7 -> 2.11.8
-Date: Fri, 06 Nov 2026 13:43:20 +0000
-Message-ID: <583140.closed.1793972600@nixpkgs.nixlore.dev>
-In-Reply-To: <583140@nixpkgs.nixlore.dev>
-References: <583140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fan2go: enable structuredAttrs
+Date: Fri, 06 Nov 2026 15:18:43 +0000
+Message-ID: <583167.merged.1793978323@nixpkgs.nixlore.dev>
+In-Reply-To: <583167@nixpkgs.nixlore.dev>
+References: <583167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583140
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583167
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4fe25e12eb9f4c744966dd3de5a05246cf098601.
