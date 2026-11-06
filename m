@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.hex: 2.6.0 -> 2.7.0
-Date: Fri, 06 Nov 2026 18:55:09 +0000
-Message-ID: <584118.c6692853022@nixpkgs.nixlore.dev>
-In-Reply-To: <584118@nixpkgs.nixlore.dev>
-References: <584118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tinygrad: disable tests that fail on all platforms, adopt
+Date: Fri, 06 Nov 2026 18:56:16 +0000
+Message-ID: <584110.c6692877435@nixpkgs.nixlore.dev>
+In-Reply-To: <584110@nixpkgs.nixlore.dev>
+References: <584110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584118#issuecomment-6692853022
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110#issuecomment-6692877435
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,90 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584118`
-Commit: `a39ae5aca1d8a3406e4446f93f61c96642e2b547`
+Command: `nixpkgs-review pr 584110`
+Commit: `60a5e65bb5ab8b0197abbe6746145cd76052e5c9`
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 1 package marked as broken and skipped:
+  ✅ 2 packages built:
 
-- pinchflat
-
-  ✅ 34 packages built:
-
-- akkoma
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beam27Packages.hex
-- firezone-server-api
-- beam27Packages.expert
-- beam27Packages.ex_doc
-- firezone-server-web
-- firezone-server (firezone-server-domain)
-- plausible
-- beam27Packages.livebook
-- protoc-gen-elixir
-- paseo-relay
-- pleroma
-- mobilizon
-- pinchflat-ngx
-
----
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- pinchflat
-
-  ✅ 31 packages built:
-
-- beam27Packages.hex
-- akkoma
-- beam27Packages.expert
-- beam27Packages.livebook
-- beam28Packages.hex
-- beam28Packages.expert
-- beam27Packages.ex_doc
-- beam28Packages.livebook
-- beam29Packages.hex
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beam28Packages.ex_doc
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- paseo-relay
-- beam29Packages.livebook
-- protoc-gen-elixir
-- plausible
-- mobilizon
-- pinchflat-ngx
-- pleroma
+- python313Packages.tinygrad
+- python314Packages.tinygrad
