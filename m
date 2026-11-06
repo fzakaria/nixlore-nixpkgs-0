@@ -1,27 +1,34 @@
-From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Thu, 05 Nov 2026 23:51:17 +0000
-Message-ID: <481455.rc4487439215@nixpkgs.nixlore.dev>
-In-Reply-To: <481455.rc4482266464@nixpkgs.nixlore.dev>
-References: <481455@nixpkgs.nixlore.dev> <481455.rc4482266464@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 10:38:49 +0000
+Message-ID: <481455.rc4491529714@nixpkgs.nixlore.dev>
+In-Reply-To: <481455.patch.6ba2f8642bfd@nixpkgs.nixlore.dev>
+References: <481455@nixpkgs.nixlore.dev> <481455.patch.6ba2f8642bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#discussion_r4487439215
-X-GitHub-Login: GeoffreyFrogeye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#discussion_r4491529714
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
-> @@ -0,0 +1,79 @@
+> @@ -0,0 +1,76 @@
 > [...]
-> +}:
+> +  src = fetchFromCodeberg {
+> +    owner = "trougnouf";
+> +    repo = "cfait";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Y5O6+bsfoNC52+YTgptfH8Rv7IORN/m2MwzXh39ofXk=";
+> +  };
 > +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "cfait";
-> +  version = "1.2.1";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitea {
+> +  nativeCheckInputs = [
 
-Oh, I missed that in the release notes. Neat, updated.
+```suggestion
+  };
+
+  nativeBuildInputs = [
+    makeWrapper
+  ];
+  nativeCheckInputs = [
+```
