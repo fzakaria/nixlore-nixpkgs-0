@@ -1,54 +1,51 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] nautilus: fix CVE-2026-111802
-Date: Fri, 06 Nov 2026 18:25:28 +0000
-Message-ID: <584116.patch.a640c216bcdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] epiphany: 51.1 -> 51.2
+Date: Fri, 06 Nov 2026 18:25:29 +0000
+Message-ID: <584116.patch.7afa36d1542c@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/a640c216bcdf21ecd23327856b517ff42e5e808f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/7afa36d1542cb8abf777456373e9267ecffbbcc4
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-111802
-https://github.com/NixOS/nixpkgs/issues/575925
-https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/2179
----
- pkgs/by-name/na/nautilus/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/51.1...51.2
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index 2198d6da4f53..820b8510fed7 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   meson,
-   ninja,
-   pkg-config,
-@@ -61,6 +62,20 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Allow changing extension directory using environment variable.
-     ./extension_dir.patch
-+
-+    # Required for the next patch to apply
-+    (fetchpatch {
-+      name = "remove-unused-headers-in-nautilus-file-operations.patch";
-+      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/d50d83122c512a5b2bbe31f1ca23e1ef2d777182.patch";
-+      includes = [ "src/nautilus-file-operations.c" ];
-+      hash = "sha256-JFBAg3TQlt048GxatCYJGtd/AXKQBSOBswFW0aPZm+I=";
-+    })
-+    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/2179
-+    (fetchpatch {
-+      name = "CVE-2026-111802.patch";
-+      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/0aa4ddabb73287612c3effa3b84955e0afca2e14.patch";
-+      hash = "sha256-mWRAtldofAzIm/OVocFUC2VnlO3k19xhZeHKN/1pEZ4=";
-+    })
-   ];
+This fixes the following security issues:
+
+CVE-2026-115683
+https://github.com/NixOS/nixpkgs/issues/581364
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2978
+
+CVE-2026-118598
+https://github.com/NixOS/nixpkgs/issues/581716
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2976
+
+CVE-2026-118599
+https://github.com/NixOS/nixpkgs/issues/581717
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2988
+---
+ pkgs/by-name/ep/epiphany/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 1f37f98848bf..6c49764883ec 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -40,11 +40,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "epiphany";
+-  version = "51.1";
++  version = "51.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/epiphany/${lib.versions.major finalAttrs.version}/epiphany-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-vrk7O4a3YwkqEXW25QV4m3YTBxwNwa1WysGXn+h56d0=";
++    hash = "sha256-5F2TSD1ivusms2s5/i+MtVEf/m3czH/t/1Wx48wKXDA=";
+   };
  
    nativeBuildInputs = [
