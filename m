@@ -1,55 +1,79 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: start nspawn in the supervisor subgroup
-Date: Fri, 06 Nov 2026 12:26:45 +0000
-Message-ID: <583993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: start nspawn in the supervisor subgroup
+Date: Fri, 06 Nov 2026 12:26:46 +0000
+Message-ID: <583993.patch.13554e828c10@nixpkgs.nixlore.dev>
+In-Reply-To: <583993@nixpkgs.nixlore.dev>
+References: <583993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583993/commits/13554e828c109937b7041da262bbc31c6c515c86
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`container@` now sets `DelegateSubgroup=supervisor`, as systemd's own `systemd-nspawn@.service` does.
+Set DelegateSubgroup=supervisor on container@, as systemd's own
+systemd-nspawn@.service does. With --forward-journal, nspawn forks
+systemd-journal-remote before it moves itself into supervisor/, so the
+helper stays in the unit's top cgroup, nspawn can't enable controllers for
+payload/, and the container gets none. Podman inside then fails with
+"controller `pids` is not available".
 
-Without it, a container started with `--forward-journal` (via `extraFlags`) gets no cgroup controllers. nspawn forks `systemd-journal-remote` before it moves itself into `supervisor/`, so the helper stays in the unit's top cgroup. cgroup v2's no-internal-processes rule then makes nspawn's `cg_enable()` fail, and the error is ignored. Podman inside such a container fails with ``controller `pids` is not available``. I hit this on a Raspberry Pi running podman-in-nspawn containers. With `DelegateSubgroup`, systemd starts nspawn in `supervisor/`, the helper is forked there too, and nspawn already handles that case. ExecStartPre/Post are unaffected, since control processes already run in `.control` under `Delegate=`.
+Extend containers-unified-hierarchy with a container using
+--forward-journal and check both containers get pids delegated and leave
+the top cgroup empty.
 
-The `containers-unified-hierarchy` test gets a second container with `--forward-journal`, and checks that both leave the unit's top cgroup empty and get `pids` delegated. On master the forwarded container's `payload/` has no `pids` controller and the test fails there; with the change it passes. `containers-imperative`, `containers-ephemeral` and `containers-nested` pass too.
-
-I used Claude Code to find the cause, write the change and draft this text; I reviewed all of it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583993
-base-commit: 969a1d6dd33dd4f7ad90aa3a3488417aae52822b
+ .../modules/virtualisation/nixos-containers.nix  |  4 ++++
+ nixos/tests/containers-unified-hierarchy.nix     | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index a4e14288fbde..e25fff1a1f11 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -336,6 +336,10 @@ let
+ 
+     Slice = "machine.slice";
+     Delegate = true;
++    # As in systemd-nspawn@.service: nspawn starts in supervisor/, so helpers it
++    # forks (journal-remote for --forward-journal) can't block delegating
++    # controllers to payload/.
++    DelegateSubgroup = "supervisor";
+ 
+     # We rely on systemd-nspawn turning a SIGTERM to itself into a shutdown
+     # signal (SIGRTMIN+3) for the inner container.
+diff --git a/nixos/tests/containers-unified-hierarchy.nix b/nixos/tests/containers-unified-hierarchy.nix
+index ecd1ee54cd4a..dfef74386894 100644
+--- a/nixos/tests/containers-unified-hierarchy.nix
++++ b/nixos/tests/containers-unified-hierarchy.nix
+@@ -15,6 +15,14 @@
+             nix.enable = false; # disabled by default on the test's host. See all-tests.nix / tag(no-nix-by-default)
+           };
+         };
++        # nspawn forks journal-remote for this one before it sets up the cgroups.
++        forward-journal = {
++          autoStart = true;
++          extraFlags = [ "--forward-journal=/var/log/containers/forward-journal/" ];
++          config = {
++            nix.enable = false;
++          };
++        };
+       };
+     };
+ 
+@@ -22,5 +30,13 @@
+     machine.wait_for_unit("default.target")
+ 
+     machine.succeed("echo 'stat -fc %T /sys/fs/cgroup/ | grep cgroup2fs' | nixos-container root-login test-container")
++
++    # Both containers get controllers delegated (e.g. pids, which podman needs),
++    # and nothing stays in the unit's top cgroup.
++    for name in ["test-container", "forward-journal"]:
++        machine.wait_for_unit(f"container@{name}.service")
++        cg = f"/sys/fs/cgroup/machine.slice/container@{name}.service"
++        machine.succeed(f"grep -qw pids {cg}/payload/cgroup.controllers")
++        machine.succeed(f"test -z \"$(cat {cg}/cgroup.procs)\"")
+   '';
+ }
