@@ -1,61 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.triton: 3.8.0 -> 3.9.0; python3Packages.torch: 2.14.1 -> 2.15.0
-Date: Fri, 06 Nov 2026 23:52:17 +0000
-Message-ID: <584207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] triton-llvm: 23.0.0-unstable-2026-08-17 -> 24.0.0-unstable-2026-08-03
+Date: Fri, 06 Nov 2026 23:52:18 +0000
+Message-ID: <584207.patch.dede734b55b6@nixpkgs.nixlore.dev>
+In-Reply-To: <584207@nixpkgs.nixlore.dev>
+References: <584207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584207/commits/dede734b55b62d0da74b802f1e540930f26a3ddf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **triton-llvm: 23.0.0-unstable-2026-08-17 -> 24.0.0-unstable-2026-08-03**
-- **python3Packages.triton: 3.8.0 -> 3.9.0** ([Changelog](https://github.com/triton-lang/triton/releases/tag/v3.9.0), [Diff](https://github.com/triton-lang/triton/compare/v3.8.0...v3.9.0))
-- **python3Packages.torch: 2.14.1 -> 2.15.0** ([Changelog](https://github.com/pytorch/pytorch/releases/tag/v2.15.0), [Diff](https://github.com/pytorch/pytorch/compare/v2.14.1...v2.15.0))
-- **python3Packages.torchvision: 0.29.1 -> 0.29.2** ([Changelog](https://github.com/pytorch/vision/releases/tag/v0.29.2), [Diff](https://github.com/pytorch/vision/compare/v0.29.1...v0.29.2))
-- **python3Packages.torchaudio: 2.11.0 -> 2.11.1** ([Changelog](https://github.com/pytorch/audio/releases/tag/v2.11.1), [Diff](https://github.com/pytorch/audio/compare/v2.11.0...v2.11.1))
-
-Binary update: #584198
-
-cc @nixos/cuda-maintainers
-
-AI disclosure: these changes were prepared with Claude Code (claude-opus-5-5). Each commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584207
-base-commit: 50a9e526bfd49cf967fad8049c6d0cecd61a91af
+ pkgs/by-name/tr/triton-llvm/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
+index 4fdad06ae334..49dd7cf4480b 100644
+--- a/pkgs/by-name/tr/triton-llvm/package.nix
++++ b/pkgs/by-name/tr/triton-llvm/package.nix
+@@ -73,7 +73,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "triton-llvm";
+-  version = "23.0.0-unstable-2026-08-17"; # See https://github.com/llvm/llvm-project/blob/main/cmake/Modules/LLVMVersion.cmake
++  version = "24.0.0-unstable-2026-08-03"; # See https://github.com/llvm/llvm-project/blob/main/cmake/Modules/LLVMVersion.cmake
+ 
+   __structuredAttrs = true;
+ 
+@@ -87,14 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
+-  # Triton pins its LLVM in `cmake/llvm-info.json`. For the 3.8 release, this is not an upstream
+-  # commit but a `triton-lang/llvm-project` branch carrying SLP vectorizer and AMDGPU backports:
+-  # https://github.com/triton-lang/triton/blob/release/3.8.x/cmake/llvm-info.json
++  # See https://github.com/triton-lang/triton/blob/v3.9.0/cmake/llvm-info.json
+   src = fetchFromGitHub {
+-    owner = "triton-lang";
++    owner = "llvm";
+     repo = "llvm-project";
+-    rev = "5f07f818b51b786b0a87b4e514882600ecba112f";
+-    hash = "sha256-1sWaezAmvrPbrYVh2CLgtPEjkDiZBQkNymp18Eosbd0=";
++    rev = "b010a18d2b648cab83c83967ff26b8fde11acdc6";
++    hash = "sha256-stgOKrTcZo6eq/oOkIRo89t/lIJ2ADFzh7XHuNdxeJs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -108,6 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
+     sphinx
+     python3Packages.recommonmark
+     python3Packages.myst-parser
++    # https://github.com/llvm/llvm-project/pull/211993
++    python3Packages.furo
+   ];
+ 
+   buildInputs = [
