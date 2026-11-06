@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] keepassxc: 2.7.12 -> 2.8.0, add chromium native messaging, add donation link
-Date: Thu, 05 Nov 2026 07:27:37 +0000
-Message-ID: <581250.merged.1793863657@nixpkgs.nixlore.dev>
-In-Reply-To: <581250@nixpkgs.nixlore.dev>
-References: <581250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonds: 1.1-unstable-2026-08-24 -> 1.1-unstable-2026-10-27
+Date: Fri, 06 Nov 2026 18:23:34 +0000
+Message-ID: <581255.merged.1793989414@nixpkgs.nixlore.dev>
+In-Reply-To: <581255@nixpkgs.nixlore.dev>
+References: <581255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581250
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581255
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 16c1a073635a93c15a9ad2d7c3efd6263b318e02.
+Merged into master as 32cfc943fe34fdec30ccd670443929c1fadb3ade.
