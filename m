@@ -1,53 +1,68 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veracrypt: 1.26.30 -> 1.26.31
-Date: Fri, 06 Nov 2026 02:04:22 +0000
-Message-ID: <583846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veracrypt: 1.26.30 -> 1.26.31
+Date: Fri, 06 Nov 2026 02:04:23 +0000
+Message-ID: <583846.patch.ff8816af0ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <583846@nixpkgs.nixlore.dev>
+References: <583846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583846/commits/ff8816af0ed982e8b6dbd243d8e73a1186139597
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #574140
-Closes #576550
-
 https://github.com/veracrypt/VeraCrypt/releases/tag/VeraCrypt_1.26.31
 Diff: https://github.com/veracrypt/VeraCrypt/compare/VeraCrypt_1.26.30...VeraCrypt_1.26.31
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583846
-base-commit: c824302f95819273ea1ea500d348229bf575a744
+ pkgs/by-name/ve/veracrypt/package.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
+index a9b4a113c318..6ebcbbbef941 100644
+--- a/pkgs/by-name/ve/veracrypt/package.nix
++++ b/pkgs/by-name/ve/veracrypt/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "veracrypt";
+-  version = "1.26.30";
++  version = "1.26.31";
+ 
+   src = fetchFromGitHub {
+     owner = "veracrypt";
+     repo = "VeraCrypt";
+     tag = "VeraCrypt_${finalAttrs.version}";
+-    hash = "sha256-sjccuVsHU9C76tgRRw8Ew8scaDOT900+/7SnpqRjPRQ=";
++    hash = "sha256-9lmaXQA2RPXlbOSTfkE5c0UN4FkA05WF2oG2VnvUPyk=";
+   };
+ 
+   patches = [
+@@ -62,13 +62,22 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+ 
+   installPhase = ''
+-    install -Dm 755 Main/veracrypt "$out/bin/veracrypt"
+-    install -Dm 444 Resources/Icons/VeraCrypt-256x256.xpm "$out/share/pixmaps/veracrypt.xpm"
+-    install -Dm 444 License.txt -t "$out/share/doc/veracrypt/"
++    install -Dm755 Main/veracrypt "$out/bin/veracrypt"
++    install -Dm444 License.txt -t "$out/share/doc/veracrypt/"
+     install -d $out/share/applications
++
++    for size in 16 22 24 32 48 64 128 256 512; do
++      install -Dm444 "Resources/Icons/VeraCrypt-''${size}x''${size}.png" \
++        "$out/share/icons/hicolor/''${size}x''${size}/apps/veracrypt.png"
++    done
++
++    install -Dm444 "Resources/Icons/VeraCrypt.svg" \
++      "$out/share/icons/hicolor/scalable/apps/veracrypt.svg"
++    install -Dm444 "Resources/Icons/VeraCrypt-symbolic.svg" \
++      "$out/share/icons/hicolor/symbolic/apps/veracrypt-symbolic.svg"
++
+     substitute Setup/Linux/veracrypt.desktop $out/share/applications/veracrypt.desktop \
+-      --replace-fail "Exec=/usr/bin/veracrypt" "Exec=$out/bin/veracrypt" \
+-      --replace-fail "Icon=veracrypt" "Icon=veracrypt.xpm"
++      --replace-fail "Exec=/usr/bin/veracrypt" "Exec=$out/bin/veracrypt"
+   '';
+ 
+   meta = {
