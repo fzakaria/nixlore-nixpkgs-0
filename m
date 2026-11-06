@@ -1,15 +1,15 @@
-From: "kolmodin" <kolmodin@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: fix gdk-pixbuf SVG loader on Darwin (fixes inkscape)
-Date: Wed, 04 Nov 2026 22:28:15 +0000
-Message-ID: <520909.closed.1793831295@nixpkgs.nixlore.dev>
-In-Reply-To: <520909@nixpkgs.nixlore.dev>
-References: <520909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wargus: mark Warcess.zip as broken
+Date: Fri, 06 Nov 2026 00:07:47 +0000
+Message-ID: <521042.c6672895207@nixpkgs.nixlore.dev>
+In-Reply-To: <521042@nixpkgs.nixlore.dev>
+References: <521042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520909
-X-GitHub-Login: kolmodin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521042#issuecomment-6672895207
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No longer needed.
