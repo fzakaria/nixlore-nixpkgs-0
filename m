@@ -1,53 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.3.24 -> 2.3.25
-Date: Fri, 06 Nov 2026 17:08:51 +0000
-Message-ID: <584090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mhcflurry: 2.3.24 -> 2.3.25
+Date: Fri, 06 Nov 2026 17:08:52 +0000
+Message-ID: <584090.patch.bc2d880be505@nixpkgs.nixlore.dev>
+In-Reply-To: <584090@nixpkgs.nixlore.dev>
+References: <584090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584090/commits/bc2d880be5054595c5f4c491856cd41ee90e20d9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/openvax/mhcflurry/compare/2.3.24...2.3.25
+
 Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.3.25
-
-cc @samuela
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584090
-base-commit: 3c7fa76e7261ee7241a26d2a99151aa95d4cd3e5
+ pkgs/development/python-modules/mhcflurry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
+index f75fe77d754f..f5b90c07343b 100644
+--- a/pkgs/development/python-modules/mhcflurry/default.nix
++++ b/pkgs/development/python-modules/mhcflurry/default.nix
+@@ -30,7 +30,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mhcflurry";
+-  version = "2.3.24";
++  version = "2.3.25";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "openvax";
+     repo = "mhcflurry";
+     tag = finalAttrs.version;
+-    hash = "sha256-hnkb3xMbhf1RSKJMuCrQdJvYGTjb+uJsl3xtcsBc/9A=";
++    hash = "sha256-513yiFwGPzpE/b58A03+6OZW9TwiFIEKGCyw+1sH8wA=";
+   };
+ 
+   build-system = [
