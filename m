@@ -1,42 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.sofar-modbus: 0.18.0 -> 0.25.3
-Date: Fri, 06 Nov 2026 01:24:08 +0000
-Message-ID: <583840.patch.d10546c3ae17@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.sense-energy: 0.14.3 -> 0.15.0
+Date: Fri, 06 Nov 2026 01:24:09 +0000
+Message-ID: <583840.patch.f01bdabfd7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/d10546c3ae177be901422c9e427aeccf3534e8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/f01bdabfd7ceec33367d10648f28f5acb525965c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/darkrain-nl/sofar-modbus/compare/0.18.0...0.25.3
+Diff: https://github.com/scottbonline/sense/compare/0.14.3...0.15.0
 
-Changelog: https://github.com/darkrain-nl/sofar-modbus/releases/tag/0.25.3
+Changelog: https://github.com/scottbonline/sense/releases/tag/0.15.0
 ---
- pkgs/development/python-modules/sofar-modbus/default.nix | 4 ++--
+ pkgs/development/python-modules/sense-energy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sofar-modbus/default.nix b/pkgs/development/python-modules/sofar-modbus/default.nix
-index 954a7080ea9f..980d707f0836 100644
---- a/pkgs/development/python-modules/sofar-modbus/default.nix
-+++ b/pkgs/development/python-modules/sofar-modbus/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
+index d878e8b22431..5c264641ba83 100644
+--- a/pkgs/development/python-modules/sense-energy/default.nix
++++ b/pkgs/development/python-modules/sense-energy/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "sofar-modbus";
--  version = "0.18.0";
-+  version = "0.25.3";
+   pname = "sense-energy";
+-  version = "0.14.3";
++  version = "0.15.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "darkrain-nl";
-     repo = "sofar-modbus";
+     owner = "scottbonline";
+     repo = "sense";
      tag = finalAttrs.version;
--    hash = "sha256-Ks8NhghqiXsHwKB+DxZMMFe2ZomVZwpDGX/Avlnf3KE=";
-+    hash = "sha256-yd2ZHxVfxbtduMdgIHaj39juA9nA87G4pdRlLTojev8=";
+-    hash = "sha256-Ug58qKlFBe4DpAKMWNup7A2QTslGaaY2OMPyJtnfWfM=";
++    hash = "sha256-XzOOD40HK/K7H/DvPhCdpLeDv0lDrmLnTiTf+rK4H7Y=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
