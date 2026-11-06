@@ -1,42 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.chefiq-ble: 1.0.1 -> 1.1.1
-Date: Fri, 06 Nov 2026 01:24:39 +0000
-Message-ID: <583840.patch.da084ff83c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.demetriek: 1.4.1 -> 2.1.0
+Date: Fri, 06 Nov 2026 01:24:40 +0000
+Message-ID: <583840.patch.9e3a133ec004@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/da084ff83c193986a39b8579524aa789f68985ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/9e3a133ec00430b2388a129a4fc7007d5f79a417
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Invader444/chefiq-ble/compare/v1.0.1...v1.1.1
-
-Changelog: https://github.com/Invader444/chefiq-ble/releases/tag/v1.1.1
+Changelog: https://github.com/frenck/python-demetriek/releases/tag/v2.1.0
 ---
- pkgs/development/python-modules/chefiq-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/demetriek/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chefiq-ble/default.nix b/pkgs/development/python-modules/chefiq-ble/default.nix
-index cd4b44ff58a6..cef5b54bb54d 100644
---- a/pkgs/development/python-modules/chefiq-ble/default.nix
-+++ b/pkgs/development/python-modules/chefiq-ble/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
+index 655ab8144fbf..0cdbb950164c 100644
+--- a/pkgs/development/python-modules/demetriek/default.nix
++++ b/pkgs/development/python-modules/demetriek/default.nix
+@@ -1,9 +1,8 @@
+ {
+   lib,
+   aiohttp,
+-  aresponses,
++  aioresponses,
+   awesomeversion,
+-  backoff,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+@@ -13,19 +12,20 @@
+   pytest-cov-stub,
+   pytestCheckHook,
+   syrupy,
++  tenacity,
+   yarl,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "chefiq-ble";
--  version = "1.0.1";
-+  version = "1.1.1";
+ buildPythonPackage rec {
+   pname = "demetriek";
+-  version = "1.4.1";
++  version = "2.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Invader444";
-     repo = "chefiq-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aC0v3KtZEnEz90kJPxx0euUM/h6NzLnvI9WggImYQ5c=";
-+    hash = "sha256-4zxEUtcsi91lgRU6WFnPMaGR5hjUWHXZyInP3MIoqEo=";
+     owner = "frenck";
+     repo = "python-demetriek";
+     tag = "v${version}";
+-    hash = "sha256-dd6BoaUUz84nf3g3v4E78t0mDC+ZhXKe0ld2gCNurZs=";
++    hash = "sha256-35hMOrpyINXOsPA09XnCNOwURLD5dIdhiYSJZDYCWJE=";
    };
  
-   build-system = [ hatchling ];
+   postPatch = ''
+@@ -39,14 +39,14 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     awesomeversion
+-    backoff
+     mashumaro
+     orjson
++    tenacity
+     yarl
+   ];
+ 
+   nativeCheckInputs = [
+-    aresponses
++    aioresponses
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
