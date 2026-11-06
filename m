@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-apiserver: 3.32.4 -> 3.33.1
-Date: Fri, 06 Nov 2026 01:39:47 +0000
-Message-ID: <583254.c6674500509@nixpkgs.nixlore.dev>
-In-Reply-To: <583254@nixpkgs.nixlore.dev>
-References: <583254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confd-calico: 3.32.4 -> 3.33.1
+Date: Fri, 06 Nov 2026 01:41:38 +0000
+Message-ID: <583253.c6674546102@nixpkgs.nixlore.dev>
+In-Reply-To: <583253@nixpkgs.nixlore.dev>
+References: <583253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583254#issuecomment-6674500509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583253#issuecomment-6674546102
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583254`
-Commit: [`f66a4c635c6b77c61a585ea21b47a8be9079c027`](https://github.com/NixOS/nixpkgs/commit/f66a4c635c6b77c61a585ea21b47a8be9079c027) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f66a4c635c6b77c61a585ea21b47a8be9079c027..pull/583254/head))
-Merge: [`3d2ec15da2a17dab3e53e5452e369e2bf6104be3`](https://github.com/NixOS/nixpkgs/commit/3d2ec15da2a17dab3e53e5452e369e2bf6104be3)
+Command: `nixpkgs-review pr 583253`
+Commit: [`e8b081e958233aca5a429d7f71c84f7088334aeb`](https://github.com/NixOS/nixpkgs/commit/e8b081e958233aca5a429d7f71c84f7088334aeb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8b081e958233aca5a429d7f71c84f7088334aeb..pull/583253/head))
+Merge: [`e17ff598b9c91414f124fe86f851b138189ccf58`](https://github.com/NixOS/nixpkgs/commit/e17ff598b9c91414f124fe86f851b138189ccf58)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42143266027/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42143336015/attempts/1
 
 Download packages from cache:
 
@@ -63,14 +63,14 @@ nix-store -r \
 
   :white_check_mark: 8 packages built:
 
-- calico-app-policy
+- calico-apiserver
 - calico-kube-controllers
 - calico-pod2daemon
 - calico-typha
 - calicoctl
 - confd-calico
 - calico-cni-plugin
-- calico-apiserver
+- calico-app-policy
 
 ---
 ### `aarch64-linux`
@@ -83,5 +83,5 @@ nix-store -r \
 - calico-typha
 - calicoctl
 - confd-calico
-- calico-cni-plugin
 - calico-app-policy
+- calico-cni-plugin
