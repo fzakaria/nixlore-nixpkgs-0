@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.237.3.0 -> 1.238.0.0
-Date: Fri, 06 Nov 2026 21:13:23 +0000
-Message-ID: <584156.merged.1793999603@nixpkgs.nixlore.dev>
-In-Reply-To: <584156@nixpkgs.nixlore.dev>
-References: <584156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.joserfc: 1.7.4 -> 1.7.7
+Date: Fri, 06 Nov 2026 21:13:31 +0000
+Message-ID: <584157.r5807055783@nixpkgs.nixlore.dev>
+In-Reply-To: <584157@nixpkgs.nixlore.dev>
+References: <584157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584156
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584157#pullrequestreview-5807055783
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db2ccfe93510e698c5e0a40455849e4ec47a02f.
+The PR's base branch is set to `master`, but this PR causes 2539 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
