@@ -1,42 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.airgradient: 0.10.0 -> 0.11.0
-Date: Fri, 06 Nov 2026 01:23:52 +0000
-Message-ID: <583840.patch.c44bf0856b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.govee-local-api: 3.1.0 -> 3.3.1
+Date: Fri, 06 Nov 2026 01:23:53 +0000
+Message-ID: <583840.patch.b4bb1268838b@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/c44bf0856b1909aff4896313445192c4f4980ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/b4bb1268838ba3523cd6839ab4937b4015769192
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/airgradienthq/python-airgradient/compare/v0.10.0...v0.11.0
+Diff: https://github.com/Galorhallen/govee-local-api/compare/v3.1.0...v3.3.1
 
-Changelog: https://github.com/airgradienthq/python-airgradient/releases/tag/v0.11.0
+Changelog: https://github.com/Galorhallen/govee-local-api/releases/tag/v3.3.1
 ---
- pkgs/development/python-modules/airgradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/govee-local-api/default.nix      | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
-index d89ba84820a0..5ab85e06cdb3 100644
---- a/pkgs/development/python-modules/airgradient/default.nix
-+++ b/pkgs/development/python-modules/airgradient/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
+index 5b8788ff3541..ade27e6afd4a 100644
+--- a/pkgs/development/python-modules/govee-local-api/default.nix
++++ b/pkgs/development/python-modules/govee-local-api/default.nix
+@@ -3,29 +3,28 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
+   pytestCheckHook,
++  uv-build,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "airgradient";
--  version = "0.10.0";
-+  version = "0.11.0";
+ buildPythonPackage rec {
+   pname = "govee-local-api";
+-  version = "3.1.0";
++  version = "3.3.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Open-Air-Foundation";
-     repo = "integration-home-assistant-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OlCCImVvoDqOA/LiSShCXwQACHw5Hmwc10BXaMz1DD8=";
-+    hash = "sha256-3W4Uf/PXB6Lk3lOFKB/sU4vDC7OPxU0SbWkFIIEMCYg=";
+     owner = "Galorhallen";
+     repo = "govee-local-api";
+     tag = "v${version}";
+-    hash = "sha256-0MrT99GbtBrYkKxathl51YvaKnyflNQgwnp8JP1zrRc=";
++    hash = "sha256-JjrO9lOIrkp595+O6usa8wVrKmWyoywHEeIOP5HxL0Q=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+   postPatch = ''
+-    # dont depend on poetry at runtime
+-    # https://github.com/Galorhallen/govee-local-api/pull/75/files#r1943826599
+-    sed -i '/poetry = "^1.8.5"/d' pyproject.toml
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.11.30,<0.12" "uv_build"
+   '';
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ uv-build ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
