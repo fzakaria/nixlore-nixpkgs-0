@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flashinfer: add missing cuda_nvrtc to cudaHome
-Date: Fri, 06 Nov 2026 10:37:55 +0000
-Message-ID: <583827.merged.1793961475@nixpkgs.nixlore.dev>
-In-Reply-To: <583827@nixpkgs.nixlore.dev>
-References: <583827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: 2026.3 -> 2026.4
+Date: Fri, 06 Nov 2026 13:57:38 +0000
+Message-ID: <583844.merged.1793973458@nixpkgs.nixlore.dev>
+In-Reply-To: <583844@nixpkgs.nixlore.dev>
+References: <583844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583827
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583844
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71cb316bb337c922bfc59aaf2de773b391741ecd.
+Merged into master as 6ac1ae7cac67f23cae28d2e805f87fd72f2b4e6f.
