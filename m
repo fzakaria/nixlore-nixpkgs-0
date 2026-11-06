@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.findpython: 0.8.0 -> 0.9.0
-Date: Fri, 06 Nov 2026 03:32:44 +0000
-Message-ID: <582946.c6676135962@nixpkgs.nixlore.dev>
-In-Reply-To: <582946@nixpkgs.nixlore.dev>
-References: <582946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libastyle: 3.6.20 -> 3.6.21
+Date: Fri, 06 Nov 2026 04:17:21 +0000
+Message-ID: <582943.c6676744815@nixpkgs.nixlore.dev>
+In-Reply-To: <582943@nixpkgs.nixlore.dev>
+References: <582943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582946#issuecomment-6676135962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582943#issuecomment-6676744815
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 582946`
-Commit: [`3c8ff299167207bada5e58b96846ded962d9e81a`](https://github.com/NixOS/nixpkgs/commit/3c8ff299167207bada5e58b96846ded962d9e81a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c8ff299167207bada5e58b96846ded962d9e81a..pull/582946/head))
-Merge: [`9bb0a6d660621d7f5b5844937f0a202f629388f7`](https://github.com/NixOS/nixpkgs/commit/9bb0a6d660621d7f5b5844937f0a202f629388f7)
+Command: `nixpkgs-review pr 582943`
+Commit: [`edde72ef93f21fcd9193509b1e045c06d55552c3`](https://github.com/NixOS/nixpkgs/commit/edde72ef93f21fcd9193509b1e045c06d55552c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edde72ef93f21fcd9193509b1e045c06d55552c3..pull/582943/head))
+Merge: [`914cb682528f15f7321ed62b453096d60a516a3b`](https://github.com/NixOS/nixpkgs/commit/914cb682528f15f7321ed62b453096d60a516a3b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42156670939/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42157269808/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zsjj18cn8lzhsaw01swhqcslfr81m2rf-python3.14-findpython-0.9.0 \
-  /nix/store/msxhz1x0cvmbx5d114fd9frjjzq7c35y-python3.14-findpython-0.9.0-dist \
-  /nix/store/561l1zpr2myiarw7d37xnv3ndbp48q6m-python3.13-findpython-0.9.0 \
-  /nix/store/ikcq3nfyy23wvpv63816vwwzz3xirrsy-pdm-2.27.0-dist \
-  /nix/store/b808khcy450g8m3lr38f4nk2g44232b7-python3.13-findpython-0.9.0-dist \
-  /nix/store/fpcsfv0g3d9z4appgypbj8vzz36j09jz-pdm-2.27.0
+  /nix/store/zbkm3ivs87c66wrrkl8qpmyrm9c66f7p-kdevelop-26.08.3-debug \
+  /nix/store/6cshv72lnjqpjifs5ayl7jhn6p6sjdm4-kdev-php-26.08.3-debug \
+  /nix/store/c5jbgvvsbff4mm12j17nfgln92zyydrn-kdev-python-26.08.3-devtools \
+  /nix/store/3kkhhagf5882cjczlkq8q7913sgipn1i-astyle-3.6.21 \
+  /nix/store/a7wgs5hxq04yzmcrrj922fjb2qlby3l9-kdev-python-26.08.3-dev \
+  /nix/store/dakwvf09rwj4vnji09qh60ggymkkynpp-kdevelop-26.08.3-devtools \
+  /nix/store/hymsxf30f30ji63ikbg3lm8ihjxzq49g-kdevelop-26.08.3 \
+  /nix/store/04v01hraklhdk0f2axl1g2cxl63xpiyf-kdev-python-26.08.3 \
+  /nix/store/di8dpvgcgyp97yqcxzpc4wgr2vk885pk-astyle-3.6.21 \
+  /nix/store/v7c99xk0biiydwqx8h5z5rpj5kwfjngc-kdev-python-26.08.3-debug \
+  /nix/store/vzpb5xhixz5sksah1dfzij51d9i9zazg-kdev-php-26.08.3 \
+  /nix/store/ccwnd75lpmqpj1qh4aq21icmjgfmibgm-kdev-php-26.08.3-devtools \
+  /nix/store/yzp7gyj64lvq3vwvx05h4snjifxfph4m-kdevelop-26.08.3-dev \
+  /nix/store/w5wxslwz7b607k1cn7nl69wrwa6vyxb3-kdev-php-26.08.3-dev
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +55,20 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/is11gq97lvjr21r38axdscm2j8qnmpjp-python3.13-findpython-0.9.0-dist \
-  /nix/store/116y5m5hij3kj69my04xmr38gd29ah3n-python3.13-findpython-0.9.0 \
-  /nix/store/cgc2kpj9g8fafyqvkkm7v55z95xlw8m6-pdm-2.27.0-dist \
-  /nix/store/ddw3w5kfifh2l901krkmsxvs3mmlqzdf-pdm-2.27.0 \
-  /nix/store/bfavqack4a49rj1h1drxipxm90d5fdjn-python3.14-findpython-0.9.0 \
-  /nix/store/ks1dgn835kfcrsryc017qgcnxn3am6gc-python3.14-findpython-0.9.0-dist
+  /nix/store/8dpladx6nikw0jwmv6nf6g5qafzwd2h0-kdev-python-26.08.3 \
+  /nix/store/qk6li8f0dhnw2513z731jcmnm96gm8br-kdev-php-26.08.3-debug \
+  /nix/store/7fhignajn1v1f4fswkm4d3r3c67yddcl-kdev-python-26.08.3-devtools \
+  /nix/store/gpn4x2x13pqh3ajbjclf3svx0vd4xhpx-kdev-php-26.08.3 \
+  /nix/store/s2xmfy7c137s21xl8ma9bmigbnc7jv6f-astyle-3.6.21 \
+  /nix/store/ns7ap344z2242x1zhn66bwid9x59sf14-kdevelop-26.08.3-devtools \
+  /nix/store/sj21kclr7xaw3a1pw0pd6ngiycakm52x-kdev-php-26.08.3-devtools \
+  /nix/store/0kgm948pxxh4g4zbqidmzm9lqi3kgy3z-kdev-python-26.08.3-dev \
+  /nix/store/0c0bzwpzffjglrqmj3lw04p6dxy0x61b-astyle-3.6.21 \
+  /nix/store/g04349g9620rmvcd1i25nngjsbh569ik-kdev-python-26.08.3-debug \
+  /nix/store/1miqw5c1c6qhlhbifk4wyfnfy7m6hxwd-kdev-php-26.08.3-dev \
+  /nix/store/2b6z9hmmxjlwl6s863v1wp6plnphfvhz-kdevelop-26.08.3-debug \
+  /nix/store/bh7jnj68hwbcmsxqdk4j93pxw87q6qx4-kdevelop-26.08.3-dev \
+  /nix/store/hrqs0dk3bgf19q84rnyv52miw8zl99rm-kdevelop-26.08.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,63 +78,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ax7582k5ikhbnsa4fq08bda2l77s4kbp-pdm-2.27.0-dist \
-  /nix/store/5q8lgfvz1vi48rjlbf23q8xlby2finkh-python3.14-findpython-0.9.0 \
-  /nix/store/6f4gid4ss7d0massz300qrw7a7j5nd0m-python3.13-findpython-0.9.0-dist \
-  /nix/store/gh1f967rsbmvvwfrcf076zv4zq0bwq5x-python3.13-findpython-0.9.0 \
-  /nix/store/907jy7i68sssqgrn1sbi05wrj8wysvd9-python3.14-findpython-0.9.0-dist \
-  /nix/store/km04l3smc2byipgsnjshh6pfpmxkj055-pdm-2.27.0
+  /nix/store/s81c6m7x6icy9gpzc56m1h69k2drmnri-astyle-3.6.21 \
+  /nix/store/14qa0cchq7pldqga8wqz44vf0r5jsjig-astyle-3.6.21
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- poetry
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-migrate
-- poetryPlugins.poeblix
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-shell
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.findpython
-- pdm
-- python313Packages.findpython
+- astyle
+- kdePackages.kdevelop
+- libastyle
+- kdePackages.kdev-php
+- kdePackages.kdev-python
 
 ---
 ### `aarch64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- poetryPlugins.poeblix
-- poetryPlugins.poetry-plugin-export
-- poetry
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-migrate
-- poetryPlugins.poetry-plugin-up
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.findpython
-- python313Packages.findpython
-- pdm
+- astyle
+- kdePackages.kdevelop
+- libastyle
+- kdePackages.kdev-python
+- kdePackages.kdev-php
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- poetry
-- poetryPlugins.poeblix
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-migrate
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-up
-
-  :white_check_mark: 3 packages built:
-
-- pdm
-- python313Packages.findpython
-- python314Packages.findpython
+- astyle
+- libastyle
