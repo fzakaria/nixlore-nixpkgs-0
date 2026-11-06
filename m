@@ -1,46 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vaultwarden: 1.37.4 -> 1.37.5
-Date: Fri, 06 Nov 2026 07:48:54 +0000
-Message-ID: <583905.patch.b59c6b933f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vaultwarden-webvault: 2026.7.0+0 -> 2026.10.1+0
+Date: Fri, 06 Nov 2026 07:48:55 +0000
+Message-ID: <583905.patch.584044126cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <583905@nixpkgs.nixlore.dev>
 References: <583905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583905/commits/b59c6b933f2e6c92cea27826a4f14a7cfbcf83cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583905/commits/584044126cc400fc1417fb74e9452db93e0ee63b
 X-GitHub-Login: paolobarbolini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.37.4...1.37.5
-
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5
-(cherry picked from commit 224e5a3d70c79442a94d16352f55fb28f0025744)
+Diff: https://github.com/vaultwarden/vw_web_builds/compare/v2026.7.0+0...v2026.10.1+0
+(cherry picked from commit f46314fc5d79090b449713f707de3583f5e9efde)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/vaultwarden.nix              |  2 +-
+ pkgs/by-name/va/vaultwarden/webvault.nix | 11 +++--------
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index f97999f2623d..a0f9fde792ff 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -20,16 +20,16 @@ in
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 1304f2fa9b78..4a2e33c4d0b9 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -94,7 +94,7 @@ let
+               # Skip the tour on first login
+               click_when_unobstructed((By.XPATH, "//button[contains(., 'Skip')]"))
  
- rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vaultwarden";
--  version = "1.37.4";
-+  version = "1.37.5";
+-              click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
++              click_when_unobstructed((By.XPATH, "//button[contains(., 'Add item')]"))
+ 
+               driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
+                   'secrets'
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index c3048a6941e0..6e4bf17502e4 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -10,17 +10,17 @@
+ 
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  version = "2026.7.0+0";
++  version = "2026.10.1+0";
  
    src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     tag = finalAttrs.version;
--    hash = "sha256-zwcFtx08e5zl9TtHSPf5yyF83rRTbLF9TPfH+LU4+Ck=";
-+    hash = "sha256-7r4vTThc98coMIOxPA61X/A8pLiAfPVJxJlWQY8yELw=";
+     owner = "vaultwarden";
+     repo = "vw_web_builds";
+     tag = "v${version}";
+-    hash = "sha256-yX6Lf+7q9ptVAlx0q0Z55GnKhvAIjYvvvKR1ZZroWeo=";
++    hash = "sha256-xsWCHYCfzpSXs0QyiUl3BDoKXE/Wy1X+ed5jtmuVWlU=";
    };
  
--  cargoHash = "sha256-xnqJwz0n/Ru+/lisbeUTeVXXT63E6c+91qSkAtl9tMw=";
-+  cargoHash = "sha256-onyxPAt3bVsF9Zj0Z+rnXoUA0NQLabYxxGqzhnVHz/E=";
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-WRxlvkgWboO0ukUHgjC5CrfgfwnmUfDXI4r5dx9CKww=";
++  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = finalAttrs.version;
+   nativeBuildInputs = [
+     python3
+@@ -38,11 +38,6 @@ buildNpmPackage rec {
+     echo "export const compilerCommand = ['dart-sass'];" > node_modules/sass-embedded/dist/lib/src/compiler-path.js
+   '';
+ 
+-  npmRebuildFlags = [
+-    # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
+-    "--ignore-scripts"
+-  ];
+-
+   npmBuildScript = "dist:oss:selfhost";
+ 
+   npmBuildFlags = [
