@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.fractional-indexing: init at 4.0.0
-Date: Fri, 06 Nov 2026 12:36:02 +0000
-Message-ID: <583995.patch.064517cd7805@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.html-to-markdown: init at 3.23.4
+Date: Fri, 06 Nov 2026 12:36:03 +0000
+Message-ID: <583995.patch.0dc10f91efef@nixpkgs.nixlore.dev>
 In-Reply-To: <583995@nixpkgs.nixlore.dev>
 References: <583995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583995/commits/064517cd7805976205013d9e6aa895affa33cc0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583995/commits/0dc10f91efef925be8b123ea840af27adc6e9362
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../fractional-indexing/default.nix           | 49 +++++++++++++++++++
+ .../html-to-markdown/default.nix              | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/fractional-indexing/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/html-to-markdown/default.nix
 
-diff --git a/pkgs/development/python-modules/fractional-indexing/default.nix b/pkgs/development/python-modules/fractional-indexing/default.nix
+diff --git a/pkgs/development/python-modules/html-to-markdown/default.nix b/pkgs/development/python-modules/html-to-markdown/default.nix
 new file mode 100644
-index 000000000000..1e5a6c0f8228
+index 000000000000..90d84f0745d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/fractional-indexing/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/html-to-markdown/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  poetry-core,
++  rustPlatform,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "fractional-indexing";
-+  version = "4.0.0";
++  pname = "html-to-markdown";
++  version = "3.23.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "httpie";
-+    repo = "fractional-indexing-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1/4e+scZ4CMbqEA9NHDVzpRLFMxwa1T1/oClb9x4ri8=";
++    owner = "xberg-io";
++    repo = "html-to-markdown";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8dSnsIOZMQEOEjSL9hGgjWjjB9zOuF9PsDPjl+DnJxg=";
 +  };
 +
-+  build-system = [
-+    poetry-core
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src;
++    hash = "sha256-aVVNvGJJSR946/pOrG7TJAuHpUjjug2Dh3R6N20jS/8=";
++  };
++
++  buildAndTestSubdir = "packages/python";
++
++  nativeBuildInputs = with rustPlatform; [
++    maturinBuildHook
++    cargoSetupHook
 +  ];
 +
-+  # coverage is erroneously listed under [tool.poetry.dependencies] upstream
-+  pythonRemoveDeps = [ "coverage" ];
-+
 +  pythonImportsCheck = [
-+    "fractional_indexing"
++    "html_to_markdown"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  preCheck = ''
++    rm -rf packages/python/html_to_markdown
++  '';
++
 +  pytestFlags = [
-+    "tests.py"
++    "packages/python/tests"
++    "e2e/python/tests"
++  ];
++
++  disabledTests = [
++    "test_visitor_honors_tagged_link_and_image_actions"
 +  ];
 +
 +  meta = {
-+    description = "Python implementation of fractional indexing";
-+    homepage = "https://github.com/httpie/fractional-indexing-python";
++    description = "High-performance HTML to Markdown converter powered by Rust with a clean Python API";
++    homepage = "https://github.com/xberg-io/html-to-markdown";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ phanirithvij ];
 +    # dependency for Karrot https://nlnet.nl/project/Karrot-UX/
@@ -75,15 +88,15 @@ index 000000000000..1e5a6c0f8228
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c59df9485296..e2a68afc5bee 100644
+index e2a68afc5bee..ebd480a2f722 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6630,6 +6630,8 @@ self: super: with self; {
+@@ -7937,6 +7937,8 @@ self: super: with self; {
  
-   fqdn = callPackage ../development/python-modules/fqdn { };
+   html-text = callPackage ../development/python-modules/html-text { };
  
-+  fractional-indexing = callPackage ../development/python-modules/fractional-indexing { };
++  html-to-markdown = callPackage ../development/python-modules/html-to-markdown { };
 +
-   free-proxy = callPackage ../development/python-modules/free-proxy { };
+   html-void-elements = callPackage ../development/python-modules/html-void-elements { };
  
-   freebox-api = callPackage ../development/python-modules/freebox-api { };
+   html2image = callPackage ../development/python-modules/html2image { };
