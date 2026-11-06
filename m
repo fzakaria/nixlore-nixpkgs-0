@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] electron_{43,44,45}: updates
-Date: Thu, 05 Nov 2026 16:48:04 +0000
-Message-ID: <581928.c6663759588@nixpkgs.nixlore.dev>
-In-Reply-To: <581928@nixpkgs.nixlore.dev>
-References: <581928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 13.35.0 -> 14.0.1
+Date: Fri, 06 Nov 2026 00:59:20 +0000
+Message-ID: <581929.closed.1793926760@nixpkgs.nixlore.dev>
+In-Reply-To: <581929@nixpkgs.nixlore.dev>
+References: <581929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581928#issuecomment-6663759588
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there's a new round of updates...
+Closed without merging.
