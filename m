@@ -1,28 +1,22 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codechecker-unwrapped: 6.29.1 -> 6.29.3
-Date: Fri, 06 Nov 2026 12:03:40 +0000
-Message-ID: <583968.c6684376996@nixpkgs.nixlore.dev>
-In-Reply-To: <583968@nixpkgs.nixlore.dev>
-References: <583968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add port closing option
+Date: Fri, 06 Nov 2026 12:05:31 +0000
+Message-ID: <583983.rc4492212059@nixpkgs.nixlore.dev>
+In-Reply-To: <583983.patch.a0448d9afbfc@nixpkgs.nixlore.dev>
+References: <583983@nixpkgs.nixlore.dev> <583983.patch.a0448d9afbfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583968#issuecomment-6684376996
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983#discussion_r4492212059
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
+> @@ -89,3 +113,4 @@ case $1 in
+>      exit 1
+>    ;;
+>  esac
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583968 --package codechecker --package codechecker-unwrapped`
-Commit: `6299a46053c4b750677f0715d542d5a7de99fa0d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- codechecker
-- codechecker-unwrapped
+Remove this line (a trailing new line is already present, this is double trailing new line)
