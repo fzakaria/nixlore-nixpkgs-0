@@ -1,30 +1,50 @@
-From: "David Dymko" <dymkod@gmail.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kubebuilder: add ddymko as maintainer
-Date: Fri, 06 Nov 2026 00:03:05 +0000
-Message-ID: <583824.patch.597f39aa8aef@nixpkgs.nixlore.dev>
-In-Reply-To: <583824@nixpkgs.nixlore.dev>
-References: <583824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/crowdsec: allow and default to "log_media=syslog"
+Date: Fri, 06 Nov 2026 00:03:24 +0000
+Message-ID: <583825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583824/commits/597f39aa8aefc3bc29dcf2ef49154dfa05c55b3f
-X-GitHub-Login: ddymko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583825
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubebuilder/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+crowdsec supports logging using the syslog format which is then properly passing on log levels to the journal.
 
-diff --git a/pkgs/by-name/ku/kubebuilder/package.nix b/pkgs/by-name/ku/kubebuilder/package.nix
-index 5f644575aa21..7ae352dc7087 100644
---- a/pkgs/by-name/ku/kubebuilder/package.nix
-+++ b/pkgs/by-name/ku/kubebuilder/package.nix
-@@ -72,6 +72,7 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       hythera
-       anthr76
-+      ddymko
-     ];
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Module changes have been tested.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583825
+base-commit: a6adde9f45e0ed3717c9c3cc1d1c0a257aee262e
