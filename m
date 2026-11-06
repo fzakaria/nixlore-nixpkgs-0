@@ -1,42 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.aiomealie: 2.1.2 -> 2.1.3
-Date: Fri, 06 Nov 2026 01:23:58 +0000
-Message-ID: <583840.patch.9439fed059d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.tesla-protocol: 3.0.2 -> 4.0.1
+Date: Fri, 06 Nov 2026 01:23:59 +0000
+Message-ID: <583840.patch.ea4196fd778f@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/9439fed059d79d7bc1d974f31c86aa6bba4ef0b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/ea4196fd778f6046468c9dd4c073988ac61c2036
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-mealie/compare/v2.1.2...v2.1.3
+Diff: https://github.com/Teslemetry/tesla-protocol/compare/@teslemetry/tesla-protocol@3.0.2...@teslemetry/tesla-protocol@4.0.1
 
-Changelog: https://github.com/joostlek/python-mealie/releases/tag/v2.1.3
+Changelog: https://github.com/Teslemetry/tesla-protocol/releases/tag/@teslemetry/tesla-protocol@4.0.1
 ---
- pkgs/development/python-modules/aiomealie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tesla-protocol/default.nix            | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
-index 9d8881904d7e..cafc681c0ede 100644
---- a/pkgs/development/python-modules/aiomealie/default.nix
-+++ b/pkgs/development/python-modules/aiomealie/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/tesla-protocol/default.nix b/pkgs/development/python-modules/tesla-protocol/default.nix
+index 700ab8ee7258..a2e9c1ebcb9c 100644
+--- a/pkgs/development/python-modules/tesla-protocol/default.nix
++++ b/pkgs/development/python-modules/tesla-protocol/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiomealie";
--  version = "2.1.2";
-+  version = "2.1.3";
+   pname = "tesla-protocol";
+-  version = "3.0.2";
++  version = "4.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-mealie";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F9gl+OdTQe6VxZPvFyo8r5GRxO3Ug4juvqje86djFNw=";
-+    hash = "sha256-yf/16+Yi7Wvafl9mH5ah6SYbMtrhIXsn/4ajyjidR+M=";
+     owner = "Teslemetry";
+     repo = "tesla-protocol";
+     tag = "@teslemetry/tesla-protocol@${finalAttrs.version}";
+-    hash = "sha256-kYLSBSxqAd0Gj9ZzYgCZkfN0LGdde/zLqX+3nbHV9+8=";
++    hash = "sha256-bW3AHgs/Eacml1FBBWUpTkwxFJqvF352o0O4nxxItLc=";
    };
  
-   build-system = [ hatchling ];
+   sourceRoot = "${finalAttrs.src.name}/packages/python";
+@@ -35,6 +35,11 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  disabledTestPaths = [
++    # testing dependencies isolated is useless and fails
++    "tests/test_descriptor_namespace.py::DescriptorNamespaceTests"
++  ];
++
+   meta = {
+     changelog = "https://github.com/Teslemetry/tesla-protocol/releases/tag/${finalAttrs.src.tag}";
+     description = "Tesla vehicle-command, fleet-telemetry and energy protobuf bindings for Python";
