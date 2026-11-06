@@ -1,31 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ncompress: enable strictDeps
-Date: Fri, 06 Nov 2026 16:26:59 +0000
-Message-ID: <584080.patch.4a8c4d260c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ncompress: enable structuredAttrs, use tag/hash
+Date: Fri, 06 Nov 2026 16:27:00 +0000
+Message-ID: <584080.patch.c7b5e970271d@nixpkgs.nixlore.dev>
 In-Reply-To: <584080@nixpkgs.nixlore.dev>
 References: <584080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584080/commits/4a8c4d260c9f8afa3657ffa4531ebe4a5f9f7f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584080/commits/c7b5e970271d2219607d0449324794d2a50c47e6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/ncompress/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/nc/ncompress/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/nc/ncompress/package.nix b/pkgs/by-name/nc/ncompress/package.nix
-index 3004eccac908..4e60bbee8921 100644
+index 4e60bbee8921..df7fa289ff7c 100644
 --- a/pkgs/by-name/nc/ncompress/package.nix
 +++ b/pkgs/by-name/nc/ncompress/package.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
+@@ -12,8 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "vapier";
+     repo = "ncompress";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-Yhs3C5/kR7Ve56E84usYJprxIMAIwXVahLi1N9TIfj0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Yhs3C5/kR7Ve56E84usYJprxIMAIwXVahLi1N9TIfj0=";
+   };
  
-+  strictDeps = true;
+   patches = [
+@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $out/bin/uncompress $out/bin/uncompress-ncompress
+   '';
+ 
++  __structuredAttrs = true;
 +
-   makeFlags = [ "PREFIX=$(out)" ];
-   installTargets = "install_core";
- 
+   meta = {
+     homepage = "https://vapier.github.io/ncompress/";
+     license = lib.licenses.publicDomain;
