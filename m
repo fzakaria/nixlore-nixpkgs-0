@@ -1,22 +1,47 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: fix unable to reconnect to audio devices
-Date: Fri, 06 Nov 2026 13:56:08 +0000
-Message-ID: <584022.r5801038820@nixpkgs.nixlore.dev>
-In-Reply-To: <584022@nixpkgs.nixlore.dev>
-References: <584022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sub-store: 2.42.5 -> 2.44.5; sub-store-frontend: 2.34.1 -> 2.34.2
+Date: Fri, 06 Nov 2026 13:56:41 +0000
+Message-ID: <584021.c6686501398@nixpkgs.nixlore.dev>
+In-Reply-To: <584021@nixpkgs.nixlore.dev>
+References: <584021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584022#pullrequestreview-5801038820
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584021#issuecomment-6686501398
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 40 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto edcdc920da4ffab5cb32456566d7aea655f6c3e4 78ff400295bfdddb87b1e974099d6849bb0574f9
-  git push --force-with-lease
-  ```
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584021`
+Commit: [`769c8843329e14bd73bc06fedda37dd5981891f7`](https://github.com/NixOS/nixpkgs/commit/769c8843329e14bd73bc06fedda37dd5981891f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/769c8843329e14bd73bc06fedda37dd5981891f7..pull/584021/head))
+Merge: [`6f94d735fbf8a5398c212244c6f19b269e1aa5b0`](https://github.com/NixOS/nixpkgs/commit/6f94d735fbf8a5398c212244c6f19b269e1aa5b0)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/42228223500/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- sub-store
+- sub-store-frontend
+- sparkle
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- sub-store-frontend
+- sub-store
+- sparkle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- sparkle
+- sub-store
+- sub-store-frontend
