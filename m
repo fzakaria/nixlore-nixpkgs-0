@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recordly: build with default Node.js
-Date: Fri, 06 Nov 2026 21:51:56 +0000
-Message-ID: <583571.merged.1794001916@nixpkgs.nixlore.dev>
-In-Reply-To: <583571@nixpkgs.nixlore.dev>
-References: <583571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skippy-tools: init at 0.80.0
+Date: Fri, 06 Nov 2026 23:19:55 +0000
+Message-ID: <583562.c6698303704@nixpkgs.nixlore.dev>
+In-Reply-To: <583562@nixpkgs.nixlore.dev>
+References: <583562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583571
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583562#issuecomment-6698303704
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35a3b00e263b19f32e38c64307c1eb7ba6d36d37.
+Updated: every source edit now fails loudly and says why. skippy-quantize builds without its dynamic loader as upstream's own standalone build does, the ggml link edit links Mesh-LLM/mesh-llm#2885, and the test edit is gone: the tests read llama.cpp from `.deps/llama.cpp`, as in mesh-llm. Removed the duplicate `NIX_LDFLAGS`, unused inputs and the help test that repeated the install check. `cacert` stays: skippy-correctness's tests build an HTTP client. `metrics-server` is left out: it's upstream's benchmark OTLP receiver and its name collides with kubernetes-metrics-server. No `mainProgram`, as there are four tools.
+
+*Prepared with Claude Code (claude-opus-5-5).*
