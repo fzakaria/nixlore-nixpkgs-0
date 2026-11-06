@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "farbzen" <farbzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimagereader: 3.4.4 -> 3.4.5
+Subject: [PATCH 0/1] vimPlugins.pentatonic-nvim: 0-unstable-2026-10-31 -> 0.2.0
 Date: Fri, 06 Nov 2026 15:57:23 +0000
-Message-ID: <584066.patch.ec9cbe75860b@nixpkgs.nixlore.dev>
-In-Reply-To: <584066@nixpkgs.nixlore.dev>
-References: <584066@nixpkgs.nixlore.dev>
+Message-ID: <584067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584066/commits/ec9cbe75860b286a87a19630c8e2ec3766ebddc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584067
+X-GitHub-Login: farbzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gimagereader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated Neovim plugins "farbzen/pentatonic.nvim" from 0-unstable-2026-10-31 to 0.2.0.
 
-diff --git a/pkgs/by-name/gi/gimagereader/package.nix b/pkgs/by-name/gi/gimagereader/package.nix
-index ec3e460a515b..80ab289fc5f7 100644
---- a/pkgs/by-name/gi/gimagereader/package.nix
-+++ b/pkgs/by-name/gi/gimagereader/package.nix
-@@ -41,13 +41,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gimagereader";
--  version = "3.4.4";
-+  version = "3.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "manisandro";
-     repo = "gImageReader";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-wSw7Y+JVFmDfqqUYO+gR76958Ij5BpKJxToVhCbJkME=";
-+    sha256 = "sha256-WAJATP7pmOfChizSZNVbiX7vW/mfWg/mf2KWlFu85PY=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/farbzen/pentatonic.nvim/tree/v0.2.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584067
+base-commit: 99e8eaca7e20ce1ce227c60d5dd25e52082f9746
