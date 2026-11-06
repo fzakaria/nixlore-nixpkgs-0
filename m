@@ -1,16 +1,19 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-drive-cli: relax bun version check
-Date: Fri, 06 Nov 2026 21:40:37 +0000
-Message-ID: <584165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-drive-cli: relax bun version check
+Date: Fri, 06 Nov 2026 21:40:38 +0000
+Message-ID: <584165.patch.d518be4b7077@nixpkgs.nixlore.dev>
+In-Reply-To: <584165@nixpkgs.nixlore.dev>
+References: <584165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584165/commits/d518be4b707756e649340fd0f58fa900432fab54
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Currently fails with:
+
 ```
 building /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli-0.9.0.drv...
 structuredAttrs is enabled
@@ -47,38 +50,27 @@ error: Cannot build /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli
        For full logs, run:
          nix log /nix/store/qd7lcin8i05bhj6a2pzchxl8qfmqqij2-proton-drive-cli-0.9.0.drv
 ```
-## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 4 Argon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584165
-base-commit: a414bf1c2dab1a02ea63945a234ae5bdfda0ac98
+ pkgs/by-name/pr/proton-drive-cli/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
+index 11f1da221f22..75db975ec50c 100644
+--- a/pkgs/by-name/pr/proton-drive-cli/package.nix
++++ b/pkgs/by-name/pr/proton-drive-cli/package.nix
+@@ -39,10 +39,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   # cli/tsconfig.json compiles the SDK packages from client/js and
+   # incubating/account/js, which cannot see their dependencies in the isolated
+   # node_modules. Use the copies in node_modules instead, like for crypto.
++  # Also relax the exact bun version check in package.json.
+   postPatch = ''
+     substituteInPlace tsconfig.json \
+       --replace-fail '"../client/js/src' '"./node_modules/@protontech/drive-sdk/src' \
+       --replace-fail '"../incubating/account/js/src' '"./node_modules/proton-drive-sdk-account/src'
++    substituteInPlace package.json \
++      --replace-fail '"bun": "' '"bun": ">='
+   '';
+ 
+   configurePhase = ''
