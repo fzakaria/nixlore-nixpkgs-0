@@ -1,42 +1,41 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] telegram-desktop: 7.3.5 -> 7.4.1
-Date: Fri, 06 Nov 2026 20:52:09 +0000
-Message-ID: <584153.patch.3150a3366263@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _64gram: 1.2.10 -> 1.2.11
+Date: Fri, 06 Nov 2026 20:52:10 +0000
+Message-ID: <584153.patch.d1b89d2ea41b@nixpkgs.nixlore.dev>
 In-Reply-To: <584153@nixpkgs.nixlore.dev>
 References: <584153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153/commits/3150a33662636c3e4b4b3e23a270b076c5d98869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153/commits/d1b89d2ea41b5d3cfea890dc18879d3eefb9b2e8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.3.5...v7.4.1
+Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.10...v1.2.11
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.1
+Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.11
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ pkgs/by-name/_6/_64gram/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index dc7598faf74a..fa0716b7ab87 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -50,14 +50,14 @@
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index 3d66027ce19c..b1cc8a757cb5 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -11,13 +11,13 @@ telegram-desktop.override {
+   inherit withWebkit;
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
+     pname = "64gram-unwrapped";
+-    version = "1.2.10";
++    version = "1.2.11";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "7.3.5";
-+  version = "7.4.1";
+     src = fetchFromGitHub {
+       owner = "TDesktop-x64";
+       repo = "tdesktop";
+       tag = "v${version}";
+-      hash = "sha256-EOXEkXuLJ2p9Y4BBekK7sz5/zkXS570r1npIX6o+o4E=";
++      hash = "sha256-8Q6OtgIoSHSRC8MN6row/rx4lQVgQ3eQZmijskPsTBg=";
+       fetchSubmodules = true;
+     };
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-pe/zoG4/wv5080O6z0pKphkbYoBYTKFTN+5U+AQ8g14=";
-+    hash = "sha256-s4+nS5baMv2QvVrp9d+bRLWB8ihufLLin2e40BcRAzM=";
-   };
- 
-   nativeBuildInputs = [
