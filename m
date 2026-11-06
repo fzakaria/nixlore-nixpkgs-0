@@ -1,17 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codechecker-unwrapped: 6.29.1 -> 6.29.3
-Date: Fri, 06 Nov 2026 17:23:46 +0000
-Message-ID: <583968.c6691015183@nixpkgs.nixlore.dev>
-In-Reply-To: <583968@nixpkgs.nixlore.dev>
-References: <583968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add port closing option
+Date: Fri, 06 Nov 2026 17:36:38 +0000
+Message-ID: <583983.c6691286807@nixpkgs.nixlore.dev>
+In-Reply-To: <583983@nixpkgs.nixlore.dev>
+References: <583983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583968#issuecomment-6691015183
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983#issuecomment-6691286807
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Backport should not happen, since 6.29 was breaking from 6.28.
-
-Whoops. Right.. Just habits
+This looks good, could you please add a test in `nixos/tests/firewall.nix` please? Just to make sure it isn't broken by accident in the future.
