@@ -1,48 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.aiohasupervisor: 0.6.0 -> 0.8.1
-Date: Fri, 06 Nov 2026 01:23:42 +0000
-Message-ID: <583840.patch.946754cb111d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.soco: 0.31.4 -> 0.32.1
+Date: Fri, 06 Nov 2026 01:23:43 +0000
+Message-ID: <583840.patch.52aabe9dc2fe@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/946754cb111dad9ab8fd5fd6ad45a94c0e8a525e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/52aabe9dc2fe2f097cb905755a34207a11b44f7b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-supervisor-client/compare/0.6.0...0.8.1
+Diff: https://github.com/SoCo/SoCo/compare/v0.31.4...v0.32.1
 
-Changelog: https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/0.8.1
+Changelog: https://github.com/SoCo/SoCo/releases/tag/v0.32.1
 ---
- pkgs/development/python-modules/aiohasupervisor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/soco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
-index f6b5ada629a7..8ef98119b056 100644
---- a/pkgs/development/python-modules/aiohasupervisor/default.nix
-+++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
-@@ -17,19 +17,19 @@
+diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+index 3c40957c9795..7a055b073fe2 100644
+--- a/pkgs/development/python-modules/soco/default.nix
++++ b/pkgs/development/python-modules/soco/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "aiohasupervisor";
--  version = "0.6.0";
-+  version = "0.8.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "soco";
+-  version = "0.31.4";
++  version = "0.32.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "python-supervisor-client";
-     tag = version;
--    hash = "sha256-OAuLee6hbShgEDN/3oD7O6KzxylnfrJoCgMPjluYcG8=";
-+    hash = "sha256-i6OyDuC+463DbMmTskrXp24ecftRwrQycsQEh9nRmpo=";
+     owner = "SoCo";
+     repo = "SoCo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-v24UzJ+/TlEBmNYP51UTI96bvi10E5orNFKS5q1bSyE=";
++    hash = "sha256-lGHhhZ7zRM06Fnm7yb5gQSWOQUbsBYW3T1/WfQX2PdA=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools>=68.0,<83.1" "setuptools"
-+      --replace-fail "setuptools>=68.0,<84.1" "setuptools"
-   '';
- 
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
