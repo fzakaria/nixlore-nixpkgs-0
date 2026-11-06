@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matter-python-client: 1.4.0 -> 1.5.0
-Date: Thu, 05 Nov 2026 22:06:20 +0000
-Message-ID: <576473.closed.1793916380@nixpkgs.nixlore.dev>
-In-Reply-To: <576473@nixpkgs.nixlore.dev>
-References: <576473@nixpkgs.nixlore.dev>
+Subject: Re: golang: request to join team
+Date: Fri, 06 Nov 2026 07:57:40 +0000
+Message-ID: <576224.c6680112361@nixpkgs.nixlore.dev>
+In-Reply-To: <576224@nixpkgs.nixlore.dev>
+References: <576224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576224#issuecomment-6680112361
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am fine with having you onboard.
