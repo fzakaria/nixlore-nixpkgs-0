@@ -1,33 +1,79 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] linux_6_1: 6.1.191 -> 6.1.192
-Date: Fri, 06 Nov 2026 21:16:40 +0000
-Message-ID: <584159.patch.8fd1ec5c2656@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] linux_7_2: remove
+Date: Fri, 06 Nov 2026 21:16:41 +0000
+Message-ID: <584159.patch.ed2b227b5c77@nixpkgs.nixlore.dev>
 In-Reply-To: <584159@nixpkgs.nixlore.dev>
 References: <584159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584159/commits/8fd1ec5c2656654bcb19b1e3c1eb6541b19182c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584159/commits/ed2b227b5c774253b551a80d2d8cce30997ef1c5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+EOL
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
+ pkgs/top-level/linux-kernels.nix               | 11 ++---------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index af052340d6b2..721fc0a428b4 100644
+index 721fc0a428b4..1f3fbda1ddd5 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.191",
--        "hash": "sha256:0pf38nb163libbqhgh7n1nllwhg2ha9yyciqj83mdq8ks9vmpw82",
-+        "version": "6.1.192",
-+        "hash": "sha256:1jkzp074diclv3p6dsvn5v8n5ch8x5krcgcyrfi7kg0dw8by720y",
+@@ -24,11 +24,6 @@
+         "hash": "sha256:0lfnsycp12j4j2sldjjf0s1dmdfcrhrm7h56sdjwamdky7npl2j9",
          "lts": true
      },
-     "6.6": {
+-    "7.2": {
+-        "version": "7.2.15",
+-        "hash": "sha256:1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh",
+-        "lts": false
+-    },
+     "7.3": {
+         "version": "7.3.3",
+         "hash": "sha256:1lgkck3pa6vmn6kvb5rb7m11yswlximd7xz8rmzqg5ndcvg6vikr",
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index b875144364c1..f1aa9ecc8d12 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -76,14 +76,6 @@ in
+           ];
+         };
+ 
+-        linux_7_2 = callPackage ../os-specific/linux/kernel/mainline.nix {
+-          branch = "7.2";
+-          kernelPatches = [
+-            kernelPatches.bridge_stp_helper
+-            kernelPatches.request_key_helper
+-          ];
+-        };
+-
+         linux_7_3 = callPackage ../os-specific/linux/kernel/mainline.nix {
+           branch = "7.3";
+           kernelPatches = [
+@@ -163,6 +155,7 @@ in
+         linux_6_19 = throw "linux 6.19 was removed because it has reached its end of life upstream";
+         linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream";
+         linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream";
++        linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
+ 
+         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+@@ -626,7 +619,6 @@ in
+     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
+     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
+-    linux_7_2 = recurseIntoAttrs (packagesFor kernels.linux_7_2);
+     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
+   }
+   // lib.optionalAttrs config.allowAliases {
+@@ -645,6 +637,7 @@ in
+     linux_6_19 = throw "linux 6.19 was removed because it reached its end of life upstream"; # Added 2026-04-23
+     linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream"; # Added 2026-06-27
+     linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream"; # Added 2026-09-02
++    linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
+   };
+ 
+   packages = recurseIntoAttrs (
