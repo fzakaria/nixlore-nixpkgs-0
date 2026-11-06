@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokieli: 0-unstable-2026-08-10 -> 0-unstable-2026-11-03
-Date: Fri, 06 Nov 2026 22:26:57 +0000
-Message-ID: <584185.patch.79048e8795f1@nixpkgs.nixlore.dev>
-In-Reply-To: <584185@nixpkgs.nixlore.dev>
-References: <584185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] lockbook-desktop: 26.10.30 -> 26.11.5, open lb:// links
+Date: Fri, 06 Nov 2026 22:38:33 +0000
+Message-ID: <584187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584185/commits/79048e8795f1c6d7029dd8dd1ed20c77b8e1459f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dokieli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #583838.
 
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index a119ad4be854..18ef235e15d8 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokieli";
--  version = "0-unstable-2026-08-10";
-+  version = "0-unstable-2026-11-03";
- 
-   src = fetchFromGitHub {
-     owner = "dokieli";
-     repo = "dokieli";
--    rev = "c23e80e4fe54a2ad20f36a9f21a0987f5e3e4505";
--    hash = "sha256-ZwK+MxrTodDvvJuQCIhcDkluor4ri856m/WhcVRwfzo=";
-+    rev = "e1de48743ace45cdbf4cc23caa902710d4a739bc";
-+    hash = "sha256-86MIQkXGbYGSjlgOQHxZpi35QNS5iHbYKL+3HPwdw64=";
-   };
- 
-   # fails in `preInstall` without doing this
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-AqmUWgVDksQeBKcC8mpq1xgQ5NcHTjX/YSgm9J+feBs=";
-+    hash = "sha256-snXQpcdHv/jkcFmTbjt+HrdE7gkrQqLbVv3nHDOYGW8=";
-   };
- 
-   buildPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584187
+base-commit: 18f81cade872b5fe7f3abc40433c49d4e9237f09
