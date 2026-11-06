@@ -1,50 +1,53 @@
-From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprmod: deselect two tests broken by hyprland-schema 0.8
-Date: Fri, 06 Nov 2026 20:47:24 +0000
-Message-ID: <584150.patch.5110ff354f60@nixpkgs.nixlore.dev>
-In-Reply-To: <584150@nixpkgs.nixlore.dev>
-References: <584150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] awscli2: make the vendored botocore prefer the system CA bundle
+Date: Fri, 06 Nov 2026 20:51:53 +0000
+Message-ID: <584152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584150/commits/5110ff354f60f17d705c7d37e807e9851f06dc88
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584152
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hyprland-schema 0.8 ships the hyprland 0.57 catalog, where
-scrolling:follow_focus is an int without bounds instead of a bool. two tests in
-tests/test_schema.py still expect bounds on every int and a bool for every
-depends_on parent, so bumping the schema breaks the hyprmod build.
+Clean backport of the changes in https://github.com/NixOS/nixpkgs/pull/576582. By cherry-picking all relevant patches, all patches applied cleanly.
 
-the app itself copes: missing bounds fall back to defaults and dependent rows
-check the parent for truthiness. the tests are relaxed upstream in
-https://github.com/BlueManCZ/hyprmod/pull/106, which is not merged yet.
+This supersedes https://github.com/NixOS/nixpkgs/pull/580303.
 
-pytest runs directly under xvfb-run here, so disabledTests would not apply.
+Relates to https://github.com/NixOS/nixpkgs/issues/576541.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/hy/hyprmod/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/hy/hyprmod/package.nix b/pkgs/by-name/hy/hyprmod/package.nix
-index 8c5d67350faf..306ee76ca0a0 100644
---- a/pkgs/by-name/hy/hyprmod/package.nix
-+++ b/pkgs/by-name/hy/hyprmod/package.nix
-@@ -79,9 +79,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     export XDG_DATA_DIRS="$GSETTINGS_SCHEMAS_PATH''${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
-   '';
- 
-+  # hyprland-schema 0.8 makes scrolling:follow_focus an unbounded int. these two
-+  # tests still expect bounds on every int and a bool for every depends_on parent.
-+  # upstream relaxes them in https://github.com/BlueManCZ/hyprmod/pull/106
-   checkPhase = ''
-     runHook preCheck
--    xvfb-run -s '-screen 0 1024x768x24' pytest
-+    xvfb-run -s '-screen 0 1024x768x24' pytest \
-+      --deselect tests/test_schema.py::TestNumericConstraints::test_int_has_min_max \
-+      --deselect tests/test_schema.py::TestDependencies::test_depends_on_references_bool_option
-     runHook postCheck
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/584152
+base-commit: a4d3801d83a3fbc97e363734ecc80ecb00aa0b87
