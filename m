@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-rig: init at 0-unstable-2025-10-12
-Date: Fri, 06 Nov 2026 15:23:10 +0000
-Message-ID: <579858.c6688383146@nixpkgs.nixlore.dev>
-In-Reply-To: <579858@nixpkgs.nixlore.dev>
-References: <579858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: enable strictDeps, __structuredAttrs
+Date: Fri, 06 Nov 2026 22:26:20 +0000
+Message-ID: <579842.r5807854295@nixpkgs.nixlore.dev>
+In-Reply-To: <579842@nixpkgs.nixlore.dev>
+References: <579842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579858#issuecomment-6688383146
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579842#pullrequestreview-5807854295
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584046
+Approved.
+
+no CA changes
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
