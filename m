@@ -1,49 +1,41 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk4: 4.24.0 -> 4.24.1
-Date: Fri, 06 Nov 2026 16:04:47 +0000
-Message-ID: <584074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: 4.24.0 -> 4.24.1
+Date: Fri, 06 Nov 2026 16:04:48 +0000
+Message-ID: <584074.patch.ae5b66371f13@nixpkgs.nixlore.dev>
+In-Reply-To: <584074@nixpkgs.nixlore.dev>
+References: <584074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584074/commits/ae5b66371f137a3a901c35b8565f615a9df1ec08
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gtk/-/compare/4.24.0...4.24.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux — `gtk4`, `libadwaita`
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — Only `gtk4-demo`, `adwaita-1-demo`
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584074
-base-commit: dce2f3a0fbf7e185a9768a214e209e3b53b862cd
+ pkgs/by-name/gt/gtk4/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk4/package.nix b/pkgs/by-name/gt/gtk4/package.nix
+index 57032714ce70..0b4f83ffaad9 100644
+--- a/pkgs/by-name/gt/gtk4/package.nix
++++ b/pkgs/by-name/gt/gtk4/package.nix
+@@ -75,7 +75,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.24.0";
++  version = "4.24.1";
+ 
+   outputs = [
+     "out"
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KLpKwcBPhurAm3mhY8sWOkwrVEQtn37MwEZ5BipYEEQ=";
++    hash = "sha256-6Yq+cg4WEpyMD1B2He4KLpriR4BV4xAY9s+Xf89lE+k=";
+   };
+ 
+   depsBuildBuild = [
