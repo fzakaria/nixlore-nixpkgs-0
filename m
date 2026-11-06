@@ -1,55 +1,58 @@
-From: "tiagoflopes" <tiagoflopes@users.noreply.github.com>
+From: "tiagoflopes" <tiagoflopes@ua.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] learnharness: init at 5.0.5
-Date: Fri, 06 Nov 2026 19:56:27 +0000
-Message-ID: <584139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] learnharness: init at 5.0.5
+Date: Fri, 06 Nov 2026 19:56:28 +0000
+Message-ID: <584139.patch.5e593c93a712@nixpkgs.nixlore.dev>
+In-Reply-To: <584139@nixpkgs.nixlore.dev>
+References: <584139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584139/commits/5e593c93a7128a9ede404a98a44efd2df8f0c2fb
 X-GitHub-Login: tiagoflopes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces a new package: `learnharness`.
-It packages the official upstream `.AppImage` using `appimageTools.wrapType2`.
-
-**Homepage:** https://github.com/amosblomqvist/learnharness
-**Version:** 0.5.0
-
-Local build and basic execution test (`./result/bin/learnharness`) have been verified on `x86_64-linux`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584139
-base-commit: 73a193c91ac0721ac8be029ca8745b20f7a30b06
+ .../misc/learnharness/default.nix             | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/misc/learnharness/default.nix
+
+diff --git a/pkgs/applications/misc/learnharness/default.nix b/pkgs/applications/misc/learnharness/default.nix
+new file mode 100644
+index 000000000000..d72a5c427e17
+--- /dev/null
++++ b/pkgs/applications/misc/learnharness/default.nix
+@@ -0,0 +1,19 @@
++{ lib, fetchurl, appimageTools }:
++
++appimageTools.wrapType2 rec {
++  pname = "learnharness";
++  version = "0.5.0";
++
++  src = fetchurl {
++    url = "https://github.com/amosblomqvist/learnharness/releases/download/v${version}/LearnHarness-${version}-x86_64.AppImage";
++    hash = "sha256-tb2EmK1TyiqOtwgHNK8OxaquwbtqxV8kboUCnMumncM=";
++  };
++
++  meta = with lib; {
++    description = "LearnHarness uses AI agents to plan and teach lessons from your current understanding to your goal.";
++    homepage = "https://github.com/amosblomqvist/learnharness";
++    license = licenses.agpl3Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ "tiagoflopes" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a37f59f0636f..714fca8a17e0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8431,6 +8431,8 @@ with pkgs;
+ 
+   kubectl-convert = kubectl.convert;
+ 
++  learnharness = callPackage ../applications/misc/learnharness { };
++
+   linkerd = callPackage ../applications/networking/cluster/linkerd { };
+   linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
+   linkerd_stable = linkerd;
