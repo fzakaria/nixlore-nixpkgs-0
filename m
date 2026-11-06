@@ -1,36 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: fix build with `dbBackend = "sqlite"`
-Date: Fri, 06 Nov 2026 17:17:42 +0000
-Message-ID: <584055.c6690884416@nixpkgs.nixlore.dev>
-In-Reply-To: <584055@nixpkgs.nixlore.dev>
-References: <584055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.18.0 -> 0.9.20.0
+Date: Fri, 06 Nov 2026 17:22:55 +0000
+Message-ID: <584026.c6690995931@nixpkgs.nixlore.dev>
+In-Reply-To: <584026@nixpkgs.nixlore.dev>
+References: <584026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584055#issuecomment-6690884416
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584026#issuecomment-6690995931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ymstnt wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ymstnt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ymstnt is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 584055 --additional-package vaultwarden.tests`
-Commit: `4578487868ada441bec185ee47bb999bb98f8072`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 5 tests built:
-
-- vaultwarden.tests.sqlite-backup
-- vaultwarden.tests.postgresql
-- vaultwarden.tests.sqlite_system
-- vaultwarden.tests.sqlite
-- vaultwarden.tests.mysql
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
