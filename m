@@ -1,165 +1,69 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxsuite: 0.7.3 -> 0.8.2
-Date: Thu, 05 Nov 2026 18:01:02 +0000
-Message-ID: <582768.c6665364091@nixpkgs.nixlore.dev>
-In-Reply-To: <582768@nixpkgs.nixlore.dev>
-References: <582768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpicker: 0.4.7 -> 0.4.8
+Date: Fri, 06 Nov 2026 01:47:49 +0000
+Message-ID: <582769.c6674642854@nixpkgs.nixlore.dev>
+In-Reply-To: <582769@nixpkgs.nixlore.dev>
+References: <582769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582768#issuecomment-6665364091
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582769#issuecomment-6674642854
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 582768`
-Commit: `1c4acff9a5e30299828c24efcbfb6356e54929b8`
+Command: `nixpkgs-review pr 582769`
+Commit: [`f1ca31b4f5930dd1a31dc8e37f51882ed84f5aa3`](https://github.com/NixOS/nixpkgs/commit/f1ca31b4f5930dd1a31dc8e37f51882ed84f5aa3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1ca31b4f5930dd1a31dc8e37f51882ed84f5aa3..pull/582769/head))
+Merge: [`7bbcd06fd102ab5628e4ea5ec9a8668dc20b4663`](https://github.com/NixOS/nixpkgs/commit/7bbcd06fd102ab5628e4ea5ec9a8668dc20b4663)
 
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42145874030/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/4hcw3wns5wxm6wmslnkp1gbv6zrlixgh-grimblast-0.1-unstable-2026-10-22 \
+  /nix/store/zdrxg7id7879i1ikn6s67xhp6fb283jf-hyprshot-1.3.0 \
+  /nix/store/sxfr3m41fd2kqhp5bmbl3phzs9br7gmn-hyprpicker-0.4.8 \
+  /nix/store/nw6zs8g0yh61wqnw7lzi3g3n9h479f6y-hyprpicker-0.4.8-debug
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7wlk2jpyss9br742y40m27h6jcx1c1k2-grimblast-0.1-unstable-2026-10-22 \
+  /nix/store/za7z3a26ykp67mrjdpiwdf6dy1acxfzi-hyprshot-1.3.0 \
+  /nix/store/d02xcb821ap7hgbd92fmp4g78mvgh2ga-hyprpicker-0.4.8 \
+  /nix/store/1cmxfh1c1d3c25lasj3lp04sfafss0wc-hyprpicker-0.4.8-debug
+```
 ---
 ### `x86_64-linux`
 
-  ❌ 4 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- python314Packages.aerosandbox
-- python314Packages.neuralfoil
-- python313Packages.aerosandbox
-- python313Packages.neuralfoil
-
-  ✅ 30 packages built:
-
-- proxsuite
-- pinocchio
-- casadi
-- ndcurves
-- haskellPackages.casadi-bindings-internal
-- aligator
-- python313Packages.example-robot-data
-- python313Packages.pinocchio
-- python313Packages.casadi
-- python313Packages.ndcurves
-- python313Packages.proxsuite
-- crocoddyl
-- python314Packages.casadi
-- python313Packages.tsid
-- python314Packages.example-robot-data
-- mim-solvers
-- python314Packages.ndcurves
-- python314Packages.crocoddyl
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.tsid
-- toppra
-- tsid
-- python313Packages.crocoddyl
-- python314Packages.aligator
-- python313Packages.mim-solvers
-- python313Packages.qpsolvers
-- python314Packages.mim-solvers
-- python313Packages.aligator
-- python314Packages.qpsolvers
-
----
-
-## :x: `nixpkgs-review` result for [#582768](https://github.com/NixOS/nixpkgs/pull/582768)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 582768 --build-args='-j 1 --cores 2'`
-Commit: [`1c4acff9a5e30299828c24efcbfb6356e54929b8`](https://github.com/NixOS/nixpkgs/commit/1c4acff9a5e30299828c24efcbfb6356e54929b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c4acff9a5e30299828c24efcbfb6356e54929b8..pull/582768/head))
-Merge: [`07c3a27d993062a17e5d256113b63cfc584232d3`](https://github.com/NixOS/nixpkgs/commit/07c3a27d993062a17e5d256113b63cfc584232d3)
-
-Logs: https://github.com/nim65s/nixpkgs-review-gha/actions/runs/41927251236/attempts/2
+- hyprpicker
+- hyprshot
+- grimblast
 
 ---
 ### `aarch64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.aerosandbox
-- python313Packages.neuralfoil
-- python314Packages.aerosandbox
-- python314Packages.neuralfoil
-
-  :white_check_mark: 30 packages built:
-
-- casadi
-- haskellPackages.casadi-bindings-internal
-- aligator
-- crocoddyl
-- pinocchio
-- proxsuite
-- ndcurves
-- mim-solvers
-- python313Packages.casadi
-- python313Packages.crocoddyl
-- python313Packages.example-robot-data
-- python313Packages.aligator
-- python313Packages.ndcurves
-- python313Packages.mim-solvers
-- python313Packages.pinocchio
-- python313Packages.proxsuite
-- python313Packages.qpsolvers
-- python313Packages.tsid
-- python314Packages.casadi
-- python314Packages.example-robot-data
-- python314Packages.crocoddyl
-- python314Packages.ndcurves
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.aligator
-- python314Packages.tsid
-- toppra
-- tsid
-- python314Packages.mim-solvers
-- python314Packages.qpsolvers
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.aerosandbox
-- python313Packages.neuralfoil
-- python314Packages.aerosandbox
-- python314Packages.neuralfoil
-
-  :white_check_mark: 30 packages built:
-
-- aligator
-- casadi
-- crocoddyl
-- haskellPackages.casadi-bindings-internal
-- mim-solvers
-- ndcurves
-- pinocchio
-- proxsuite
-- python313Packages.aligator
-- python313Packages.casadi
-- python313Packages.crocoddyl
-- python313Packages.example-robot-data
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.pinocchio
-- python313Packages.proxsuite
-- python313Packages.qpsolvers
-- python313Packages.tsid
-- python314Packages.aligator
-- python314Packages.casadi
-- python314Packages.crocoddyl
-- python314Packages.example-robot-data
-- python314Packages.mim-solvers
-- python314Packages.ndcurves
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.qpsolvers
-- python314Packages.tsid
-- toppra
-- tsid
-
----
-
-neuralfoil & aerosandbox should be fixed by #581453
+- hyprpicker
+- hyprshot
+- grimblast
