@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-08-25 -> 0-unstable-2026-11-04
-Date: Fri, 06 Nov 2026 02:36:43 +0000
-Message-ID: <583506.c6675337412@nixpkgs.nixlore.dev>
-In-Reply-To: <583506@nixpkgs.nixlore.dev>
-References: <583506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aperture: 0.5.0 -> 0.6.4
+Date: Fri, 06 Nov 2026 02:38:23 +0000
+Message-ID: <583462.c6675360133@nixpkgs.nixlore.dev>
+In-Reply-To: <583462@nixpkgs.nixlore.dev>
+References: <583462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583506#issuecomment-6675337412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583462#issuecomment-6675360133
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583506`
-Commit: [`a5e42723a4b808b9ab8403445fe0794ce5179d9d`](https://github.com/NixOS/nixpkgs/commit/a5e42723a4b808b9ab8403445fe0794ce5179d9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5e42723a4b808b9ab8403445fe0794ce5179d9d..pull/583506/head))
-Merge: [`ccc611428ab736f805d95c7e20611f0f9ee8427a`](https://github.com/NixOS/nixpkgs/commit/ccc611428ab736f805d95c7e20611f0f9ee8427a)
+Command: `nixpkgs-review pr 583462`
+Commit: [`4c5c7eb783d0db3a201d6425c624ec7208952019`](https://github.com/NixOS/nixpkgs/commit/4c5c7eb783d0db3a201d6425c624ec7208952019) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c5c7eb783d0db3a201d6425c624ec7208952019..pull/583462/head))
+Merge: [`2b95c3e9344d9e48759386ab4f6d40d33f99fb9d`](https://github.com/NixOS/nixpkgs/commit/2b95c3e9344d9e48759386ab4f6d40d33f99fb9d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42149702975/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42150812958/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d3x0wf8gi4rh228j73nk6dq16i1zfvsv-ares-148 \
-  /nix/store/v3r055vfpgxxfx374fn0ygwa2jivgxj6-libretro-shaders-slang-0-unstable-2026-11-04
+  /nix/store/ppk0kxc9i8vp298qs56xi4z12qz4j104-aperture-0.6.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5iyh9w1i5jixjm7rzq3fp4d3cpkmdfhc-ares-148 \
-  /nix/store/hldsdzj6mf13c6ix741l50cbfj5ln6qv-libretro-shaders-slang-0-unstable-2026-11-04
+  /nix/store/5vj3w3yqbvsz1jvr7vgqz58hakfr6q0c-aperture-0.6.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,29 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nli603gz3xi768bgxasvqiprl06ayf5c-ares-148 \
-  /nix/store/zv3z208fwlcfa59i4360pdfaamiy0kn4-libretro-shaders-slang-0-unstable-2026-11-04
+  /nix/store/4lpz39k7d5rxjvdh6qrxqv6cm5qaz0a1-aperture-0.6.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- libretro-shaders-slang
-- ares
+- aperture
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- libretro-shaders-slang
-- ares
+- aperture
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- ares
-- libretro-shaders-slang
+- aperture
