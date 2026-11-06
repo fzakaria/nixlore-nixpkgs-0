@@ -1,54 +1,59 @@
-From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
+From: "Reylak" <elreylak@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linaudit: init at 0.0.0-unstable-2026-11-6
-Date: Fri, 06 Nov 2026 15:30:00 +0000
-Message-ID: <584053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linaudit: init at 0.0.0-unstable-2026-11-6
+Date: Fri, 06 Nov 2026 15:30:01 +0000
+Message-ID: <584053.patch.797324138085@nixpkgs.nixlore.dev>
+In-Reply-To: <584053@nixpkgs.nixlore.dev>
+References: <584053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584053/commits/79732413808569d5873d323b0ec823ad4063e5de
 X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have packaged this tool that is usefult to audit a linux system in servers, desktop and containers:
-- used rustPlatform.buildRustPackage for the derivation itself
-- fetched the source code with fetchFromGitHub
-- patched the "fn barrido_completo" that gives an error on the nix sandbox adding #[ignore] because it has the "#[test]" flag that indicates it's only for tests
-- added __structuredAttrs = true
-- added myself as maintainer
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584053
-base-commit: 18890228197dacaf317c7180be94aa005e9f7afe
+ pkgs/by-name/li/linaudit/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/li/linaudit/package.nix
+
+diff --git a/pkgs/by-name/li/linaudit/package.nix b/pkgs/by-name/li/linaudit/package.nix
+new file mode 100644
+index 000000000000..5a3d63e88011
+--- /dev/null
++++ b/pkgs/by-name/li/linaudit/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "linaudit";
++  version = "0.0.0-unstable-2026-11-5";
++  src = fetchFromGitHub {
++    owner = "alexiarstein";
++    repo = "linaudit";
++    rev = "067fa394eb0361ee798948e50653f1d7eee85456";
++    hash = "sha256-fYF/xi16k97DqrAvcdrzHCNCHE3HJ69qdlpbivlJyLo=";
++  };
++
++  cargoHash = "sha256-ifzRi+qi6c1GeOK4R4yelW6HED8Ox8jHI6MOx1y4aYY=";
++
++  postPatch = ''
++    substituteInPlace crates/linaudit-core/src/checks/filesystem.rs \
++      --replace-fail "fn barrido_completo" "#[ignore]
++      fn barrido_completo"
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Audit tool for Linux Systems";
++    mainProgram = "linaudit";
++    homepage = "https://github.com/alexiarstein/linaudit";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ reylak ];
++  };
++}
