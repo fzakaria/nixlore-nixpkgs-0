@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozillavpn: 2.40.0 -> 2.40.1
-Date: Fri, 06 Nov 2026 10:30:53 +0000
-Message-ID: <583694.c6682760308@nixpkgs.nixlore.dev>
-In-Reply-To: <583694@nixpkgs.nixlore.dev>
-References: <583694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patdiff: remove unused ocaml_pcre dependency
+Date: Fri, 06 Nov 2026 12:24:15 +0000
+Message-ID: <583715.c6684751892@nixpkgs.nixlore.dev>
+In-Reply-To: <583715@nixpkgs.nixlore.dev>
+References: <583715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583694#issuecomment-6682760308
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583715#issuecomment-6684751892
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583965
+Thanks. I’ve just added a commit that updates version 0.16 to 0.16.1,  dropping the dependency on `pcre`.
