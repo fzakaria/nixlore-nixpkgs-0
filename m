@@ -1,61 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.librehardwaremonitor-api: 1.11.1 -> 1.12.0
-Date: Fri, 06 Nov 2026 01:24:48 +0000
-Message-ID: <583840.patch.0cd60cfbb9d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.pychromecast: 14.0.10 -> 14.1.1
+Date: Fri, 06 Nov 2026 01:24:49 +0000
+Message-ID: <583840.patch.761c88f11c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/0cd60cfbb9d9aa7e46ff3fef45f10aad76b17ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/761c88f11c5d3dfe733b5e8f5529aae2862739e1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.1.1
 ---
- .../librehardwaremonitor-api/default.nix             | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/pychromecast/default.nix        | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-index c28de0228210..1c9bd59f6f5b 100644
---- a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-+++ b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-@@ -1,22 +1,24 @@
- {
-+  lib,
-   aiohttp,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index 13876af9da69..237a224c47ac 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
+@@ -4,26 +4,27 @@
+   casttube,
    fetchFromGitHub,
--  lib,
--  pytestCheckHook,
-   hatchling,
-+  pytest-asyncio,
+   protobuf,
 +  pytestCheckHook,
-+  syrupy,
+   setuptools,
+   zeroconf,
  }:
  
  buildPythonPackage rec {
-   pname = "librehardwaremonitor-api";
--  version = "1.11.1";
-+  version = "1.12.0";
+   pname = "pychromecast";
+-  version = "14.0.10";
++  version = "14.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Sab44";
-     repo = "librehardwaremonitor-api";
-     tag = "v${version}";
--    hash = "sha256-GAJgLrfYhkdafk0DSgcNgXQ2vjtBf/kOEkkRw7i9rlE=";
-+    hash = "sha256-KwQjE+B7RJxk7AR2NmOic2qvQjrHHzUmNNRh72HS1VY=";
+     owner = "home-assistant-libs";
+     repo = "pychromecast";
+     tag = version;
+-    hash = "sha256-m9rucHSiApT0Xqkf4sjVRehcGGgvbaoGgbT/s3SLxKI=";
++    hash = "sha256-XoJUo/tTicv3jIzhgXovu+EBPVftRutkha4ZfdUWLvw=";
    };
  
-   build-system = [ hatchling ];
-@@ -28,7 +30,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "librehardwaremonitor_api" ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-       --replace-fail "setuptools>=65.6,<83.0" setuptools \
+-       --replace-fail "wheel>=0.37.1,<0.47.0" wheel
++       --replace-fail "setuptools>=65.6,<85.0" setuptools \
++       --replace-fail "wheel>=0.37.1,<0.49.0" wheel
+   '';
  
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytestCheckHook
-+    syrupy
+   build-system = [ setuptools ];
+@@ -34,8 +35,9 @@ buildPythonPackage rec {
+     zeroconf
    ];
  
-   meta = {
+-  # no tests available
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "pychromecast" ];
+ 
