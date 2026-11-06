@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Brian-ED" <Brian-ED@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
-Date: Thu, 05 Nov 2026 05:45:11 +0000
-Message-ID: <573733.c6650757282@nixpkgs.nixlore.dev>
-In-Reply-To: <573733@nixpkgs.nixlore.dev>
-References: <573733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja_1_11: drop
+Date: Fri, 06 Nov 2026 08:37:40 +0000
+Message-ID: <573853.c6680776531@nixpkgs.nixlore.dev>
+In-Reply-To: <573853@nixpkgs.nixlore.dev>
+References: <573853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733#issuecomment-6650757282
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573853#issuecomment-6680776531
+X-GitHub-Login: Brian-ED
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced by #583471
+Swift update for 6.4.0 was merged https://github.com/NixOS/nixpkgs/pull/574002.
+Actually 6.4.2 was also merged https://github.com/NixOS/nixpkgs/pull/577150.
+So this PR can be re-opened/undrafted.
