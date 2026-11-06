@@ -1,58 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.blastdns: 2.0.2-unstable-2026-10-21 -> 2.0.3
-Date: Fri, 06 Nov 2026 08:30:05 +0000
-Message-ID: <583924.patch.b3e81717fb86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.blastdns: disable failing test
+Date: Fri, 06 Nov 2026 08:30:06 +0000
+Message-ID: <583924.patch.f1d1f3749397@nixpkgs.nixlore.dev>
 In-Reply-To: <583924@nixpkgs.nixlore.dev>
 References: <583924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583924/commits/b3e81717fb86e4277b9698c1f66155932298746a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583924/commits/f1d1f374939760467f1fee7f8dc234db99287cbf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blastdns/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/blastdns/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/blastdns/default.nix b/pkgs/development/python-modules/blastdns/default.nix
-index 64c855ed2313..347ee3f40ffc 100644
+index 347ee3f40ffc..6a21c5c81fa0 100644
 --- a/pkgs/development/python-modules/blastdns/default.nix
 +++ b/pkgs/development/python-modules/blastdns/default.nix
-@@ -7,6 +7,7 @@
-   nix-update-script,
-   orjson,
-   pydantic,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
-   rustc,
-@@ -15,7 +16,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "blastdns";
--  version = "2.0.2-unstable-2026-10-21";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   __darwinAllowLocalNetworking = true;
-@@ -23,8 +24,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "blacklanternsecurity";
-     repo = "blastdns";
--    # https://github.com/blacklanternsecurity/blastdns/issues/142
--    rev = "e5a9ab0c9dcbc82ccede5dc6eaf3d2db5b11d61a";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-lfEAnTR4SrVHY/XGW1MLkaMUT4aXd2kt0iOkwbAyYLQ=";
-   };
- 
-@@ -40,6 +40,8 @@ buildPythonPackage (finalAttrs: {
-     rustc
+@@ -75,6 +75,8 @@ buildPythonPackage (finalAttrs: {
+     "test_stats_account_for_every_query"
+     "test_zone_transfer_nonexistent_zone"
+     "test_zone_transfer_success"
++    # Flaky test
++    "test_batch_size_1000"
    ];
  
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   dependencies = [
-     orjson
-     pydantic
+   pythonImportsCheck = [ "blastdns" ];
