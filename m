@@ -1,42 +1,42 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prismlauncher: 11.1.0 -> 11.1.1
-Date: Fri, 06 Nov 2026 15:26:24 +0000
-Message-ID: <584051.patch.36d0a1721e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prismlauncher: add sdl3 to wrapper
+Date: Fri, 06 Nov 2026 15:26:25 +0000
+Message-ID: <584051.patch.8c224326c00d@nixpkgs.nixlore.dev>
 In-Reply-To: <584051@nixpkgs.nixlore.dev>
 References: <584051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584051/commits/36d0a1721e0e6bdbc3ba6616cd5c6cf6921eb532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584051/commits/8c224326c00d16b8d9e1d92c119430d8de0844e3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PrismLauncher/PrismLauncher/compare/11.1.0...11.1.1
+SDL3 is now used in game versions >= 26.3, and can be substituted with a
+native replacement
 
-Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.1
-(cherry picked from commit fee466ab9928d722e49ef0720f233babfabe90ea)
+(cherry picked from commit 235b4b3670c58c1cc06d3d7d5f3aedf0ce3daa26)
 ---
- pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/pr/prismlauncher/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-index f70fa7b52735..963ea5b02f00 100644
---- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-@@ -14,7 +14,6 @@
-   qrencode,
-   stripJavaArchivesHook,
-   tomlplusplus,
--  vulkan-headers,
-   zlib,
-   msaClientID ? null,
- }:
-@@ -64,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libarchive
-     qrencode
-     tomlplusplus
--    vulkan-headers
-     zlib
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux gamemode;
+diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+index ec5a189be201..466a4360aeef 100644
+--- a/pkgs/by-name/pr/prismlauncher/package.nix
++++ b/pkgs/by-name/pr/prismlauncher/package.nix
+@@ -23,6 +23,7 @@
+   pciutils,
+   pipewire,
+   prismlauncher-unwrapped,
++  sdl3,
+   stdenv,
+   symlinkJoin,
+   udev,
+@@ -90,6 +91,7 @@ symlinkJoin {
+         ## native versions
+         glfw3-minecraft
+         openal
++        sdl3
+ 
+         ## openal
+         alsa-lib
