@@ -1,49 +1,56 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.python-openevse-http: 1.5.0 -> 1.8.0
-Date: Fri, 06 Nov 2026 01:24:11 +0000
-Message-ID: <583840.patch.537e69a12232@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.python-qube-heatpump: 1.15.0 -> 1.17.0
+Date: Fri, 06 Nov 2026 01:24:12 +0000
+Message-ID: <583840.patch.df637d92efe3@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/537e69a12232ee087ac7b64dc7f86190be5a1311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/df637d92efe34313f5bd32fa77fcc683840d2b5f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firstof9/python-openevse-http/compare/1.5.0...1.8.0
+Diff: https://github.com/MattieGit/python-qube-heatpump/compare/v1.15.0...v1.17.0
 
-Changelog: https://github.com/firstof9/python-openevse-http/releases/tag/1.8.0
+Changelog: https://github.com/MattieGit/python-qube-heatpump/releases/tag/v1.17.0
 ---
- .../python-modules/python-openevse-http/default.nix        | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/python-qube-heatpump/default.nix    | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openevse-http/default.nix b/pkgs/development/python-modules/python-openevse-http/default.nix
-index 58be6d2b0996..dabe9bec3e3c 100644
---- a/pkgs/development/python-modules/python-openevse-http/default.nix
-+++ b/pkgs/development/python-modules/python-openevse-http/default.nix
-@@ -14,19 +14,20 @@
+diff --git a/pkgs/development/python-modules/python-qube-heatpump/default.nix b/pkgs/development/python-modules/python-qube-heatpump/default.nix
+index 59adfbccd7bd..25b719a809ef 100644
+--- a/pkgs/development/python-modules/python-qube-heatpump/default.nix
++++ b/pkgs/development/python-modules/python-qube-heatpump/default.nix
+@@ -7,23 +7,27 @@
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
++  zeroconf,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-openevse-http";
--  version = "1.5.0";
-+  version = "1.8.0";
+   pname = "python-qube-heatpump";
+-  version = "1.15.0";
++  version = "1.17.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "firstof9";
-     repo = "python-openevse-http";
-     tag = finalAttrs.version;
--    hash = "sha256-l4/ZeIi6em5Dmp7O15Wg4brd4J2kTsIxSqLSGFS/Ihs=";
-+    hash = "sha256-5PGRmUP6f7/dis4H1Am//LvIO8OpDCGx773i4H+B3Ls=";
+     owner = "MattieGit";
+     repo = "python-qube-heatpump";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CKILZdoFMIEkRT7KIa8AQaBJXzis/h8Yaf78OF4zjgc=";
++    hash = "sha256-83eYbL2mS+821f9hDQe/ladPK+ThFawp+Ij7eI8mtng=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools-scm>=10.1.1" setuptools_scm
-+      --replace-fail "setuptools>=84.0.0" setuptools \
-+      --replace-fail "setuptools-scm>=10.3.4" setuptools_scm
-   '';
+   build-system = [ hatchling ];
  
-   build-system = [
+-  dependencies = [ pymodbus ];
++  dependencies = [
++    pymodbus
++    zeroconf
++  ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
