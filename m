@@ -1,32 +1,27 @@
-From: "parth" <parth@mehrotra.me>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lockbook-desktop: open lb:// links
-Date: Fri, 06 Nov 2026 01:19:45 +0000
-Message-ID: <583838.patch.8ef91935e958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lockbook-desktop: 26.10.30 -> 26.11.5, open lb:// links
+Date: Fri, 06 Nov 2026 01:21:46 +0000
+Message-ID: <583838.c6674081842@nixpkgs.nixlore.dev>
 In-Reply-To: <583838@nixpkgs.nixlore.dev>
 References: <583838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583838/commits/8ef91935e95897105da52f21e893a199f6dc2a5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583838#issuecomment-6674081842
 X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index a1f7a71d87e3..0f9fdce642e4 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -60,7 +60,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     name = "lockbook-desktop";
-     comment = desc;
-     icon = "lockbook";
--    exec = "lockbook-desktop";
-+    exec = "lockbook-desktop %u";
-+    mimeTypes = [ "x-scheme-handler/lb" ];
-     categories = [
-       "Office"
-       "Documentation"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `9d04b0cf3c03a0b5af76723e7a131355b29f3185`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lockbook-desktop
