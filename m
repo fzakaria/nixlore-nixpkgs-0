@@ -1,32 +1,30 @@
 From: "lillecarl" <carl.andersson@dynamist.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nanobind: fix build on free-threaded Python
-Date: Fri, 06 Nov 2026 12:08:49 +0000
-Message-ID: <583989.patch.468819b81c81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nanobind_3: fix build on free-threaded Python
+Date: Fri, 06 Nov 2026 12:08:50 +0000
+Message-ID: <583989.patch.a91f89afaf68@nixpkgs.nixlore.dev>
 In-Reply-To: <583989@nixpkgs.nixlore.dev>
 References: <583989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583989/commits/468819b81c815125002125035f8ad540d576b362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583989/commits/a91f89afaf68e6c11253ab69494bd87a679df493
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cmake hook configures nanobind as the top-level project, so
-find_package(Python) runs. CMake's FindPython defaults the gil_disabled
-field of Python_FIND_ABI to OFF and refuses a free-threaded interpreter
-with "Wrong ABI". Allow it when python.isFreeThreaded is true. The
-flag is absent otherwise, so GIL builds do not change.
+Same failure and fix as python3Packages.nanobind: FindPython refuses a
+free-threaded interpreter with "Wrong ABI" unless the gil_disabled field
+of Python_FIND_ABI allows it. GIL builds do not change.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/python-modules/nanobind/default.nix | 8 ++++++++
+ pkgs/development/python-modules/nanobind_3/default.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index d584c34bd957..0c14a0d15033 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
+diff --git a/pkgs/development/python-modules/nanobind_3/default.nix b/pkgs/development/python-modules/nanobind_3/default.nix
+index d6c80c88ca3f..ef71a9598466 100644
+--- a/pkgs/development/python-modules/nanobind_3/default.nix
++++ b/pkgs/development/python-modules/nanobind_3/default.nix
 @@ -3,6 +3,7 @@
    stdenv,
    buildPythonPackage,
