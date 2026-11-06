@@ -1,17 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: enable structuredAttrs for libptrscan
-Date: Thu, 05 Nov 2026 23:31:25 +0000
-Message-ID: <582483.r5793606845@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 00:20:59 +0000
+Message-ID: <582483.c6673112407@nixpkgs.nixlore.dev>
 In-Reply-To: <582483@nixpkgs.nixlore.dev>
 References: <582483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582483#pullrequestreview-5793606845
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582483#issuecomment-6673112407
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yuannan <yuannan@users.noreply.github.com>
+Conflicts with the (already merged) #535812
