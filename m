@@ -1,82 +1,46 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-json: 1.9.3 -> 1.9.19
-Date: Fri, 06 Nov 2026 09:11:58 +0000
-Message-ID: <552088.c6681370973@nixpkgs.nixlore.dev>
-In-Reply-To: <552088@nixpkgs.nixlore.dev>
-References: <552088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambuddy: 1.2.5.1 -> 1.3.1
+Date: Fri, 06 Nov 2026 12:24:15 +0000
+Message-ID: <552387.c6684751828@nixpkgs.nixlore.dev>
+In-Reply-To: <552387@nixpkgs.nixlore.dev>
+References: <552387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552088#issuecomment-6681370973
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552387#issuecomment-6684751828
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Command: `nixpkgs-review pr 552088`
-Commit: [`054012f636c3c79d7f63618d66a5b88f059da144`](https://github.com/NixOS/nixpkgs/commit/054012f636c3c79d7f63618d66a5b88f059da144) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/054012f636c3c79d7f63618d66a5b88f059da144..pull/552088/head))
-Merge: [`64143f50479e1ab1336e906a54c6673cc36c694d`](https://github.com/NixOS/nixpkgs/commit/64143f50479e1ab1336e906a54c6673cc36c694d)
+Command: `nixpkgs-review pr 552387`
+Commit: [`e9bf0bda56471cc342cab8d9cebf7ee3b3feba8d`](https://github.com/NixOS/nixpkgs/commit/e9bf0bda56471cc342cab8d9cebf7ee3b3feba8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9bf0bda56471cc342cab8d9cebf7ee3b3feba8d..pull/552387/head))
+Merge: [`8e6d88391e0ae73e9c155ffae45106b1f3b34158`](https://github.com/NixOS/nixpkgs/commit/8e6d88391e0ae73e9c155ffae45106b1f3b34158)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42181053465/attempts/1
+Triggered by @onatustun (41642110)
+Logs: https://github.com/onatustun/nixpkgs-review-gha/actions/runs/42216642737/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/z8agh8biqj08qwxk131yjgbkkr9q7lyi-coc-json-1.9.19 \
-  /nix/store/68w254jf23jvi3wpymc4lifq02s5lwk0-vimplugin-coc-json-1.9.19
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/r7fczczvd97s9qf2qhfzb76yfs11mm8l-coc-json-1.9.19 \
-  /nix/store/w6nigscnkqfgymdf7awbzgl521w04rag-vimplugin-coc-json-1.9.19
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/c8hhl3g792mfd5g7qzq09lrvhb2d4ffm-coc-json-1.9.19 \
-  /nix/store/dk4bpgr5achgh79mppy0a15mk0f5ga7g-vimplugin-coc-json-1.9.19
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- coc-json
-- vimPlugins.coc-json
+- bambuddy
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- coc-json
-- vimPlugins.coc-json
+- bambuddy
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 2 packages built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-- coc-json
-- vimPlugins.coc-json
+- bambuddy
