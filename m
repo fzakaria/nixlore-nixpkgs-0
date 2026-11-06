@@ -1,19 +1,65 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Fri, 06 Nov 2026 14:02:30 +0000
-Message-ID: <550095.c6686641326@nixpkgs.nixlore.dev>
-In-Reply-To: <550095@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Fri, 06 Nov 2026 17:30:00 +0000
+Message-ID: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#issuecomment-6686641326
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Didn't ollama move away from `acceleration`?
-> 
-> https://github.com/NixOS/nixpkgs/blob/1d060086d60cb76a40cf37109f979d88a5bd6396/nixos/modules/services/misc/ollama.nix#L35-L39
+Supersedes: #511639, #517910, #580591, #582981
 
-While this PR was in draft, I've actually already completed the models and extraPackages options separately. So I plan to repurpose this PR as the implementation for declarative ComfyUI custom nodes. Given the situation described in https://github.com/NixOS/nixpkgs/issues/553299#issuecomment-5307498028, I don't currently plan to work on acceleration in the near future.
+updates:
+ - devpi-common: 4.1.1 -> 4.1.2
+ - devpi-client: 7.2.1 -> 7.3.0
+ - devpi-ldap: 2.1.1-unstable-2026-01-22 -> 2.1.1-unstable-2026-05-08
+ - devpi-server: 6.20.3 -> 6.21.0
+ - devpi-web: 5.1.1 -> 5.2.0
+
+the individual pull requests #511639, #517910, #580591 and #582981 partly fail in CI, because they interdepend on the updates of the others
+
+removes no longer used `tomli` dependency
+
+disables `test_markdown_description_with_content_type` test, because it's broken upstream and `test_doczip_uploaded_hook` because it is
+[unreliable](https://github.com/NixOS/nixpkgs/pull/582981#issuecomment-6703499877)
+
+AI-usage: This is my own manual work, I did not use any type of AI for it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584100
+base-commit: 085d07251c0daac354e197f2221dda43cab1996c
