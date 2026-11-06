@@ -1,56 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 4.0.17 -> 4.0.19
-Date: Fri, 06 Nov 2026 08:13:04 +0000
-Message-ID: <583912.patch.06a840f04a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <583912@nixpkgs.nixlore.dev>
-References: <583912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldeep: 2.0.3 -> 2.0.4
+Date: Fri, 06 Nov 2026 08:13:16 +0000
+Message-ID: <583913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583912/commits/06a840f04a7a592790608e9a7e00fe76256f55cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583913
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kubescape/kubescape/releases/tag/v4.0.19
----
- pkgs/by-name/ku/kubescape/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Diff: https://github.com/franc-pentest/ldeep/compare/2.0.3...2.0.4
 
-diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index 2c469ae11774..f71102e2b3bb 100644
---- a/pkgs/by-name/ku/kubescape/package.nix
-+++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -1,26 +1,27 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   git,
-   installShellFiles,
-   versionCheckHook,
- }:
--buildGoModule (finalAttrs: {
-+
-+buildGo127Module (finalAttrs: {
-   pname = "kubescape";
--  version = "4.0.17";
-+  version = "4.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yEcj1F7xuwkVUNvYzMaBQpsrOYd5CvBbMyUqgxTJ+kg=";
-+    hash = "sha256-/g+Wof8KHc9l9enBpZCfrX6cgQzaFXIenbcZLTEeW28=";
-     fetchSubmodules = true;
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-3KtguFYcLXPQAP1B1TooONFLaxcItTLtp/RZ7vjUAfg=";
-+  vendorHash = "sha256-/+p/qo2f3t+VMZEjhg3b1iFLRJRE4iSilUgpn5jGSeY=";
- 
-   subPackages = [ "." ];
- 
+Changelog: https://github.com/franc-pentest/ldeep/releases/tag/2.0.4
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583913
+base-commit: 36193f5045f242f24af65fc229346de5dfccf95e
