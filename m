@@ -1,50 +1,111 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.tmodbus: 0.6.2 -> 1.1.0
-Date: Fri, 06 Nov 2026 01:24:54 +0000
-Message-ID: <583840.patch.72077b1a7412@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.uiprotect: 23.0.1 -> 25.0.0
+Date: Fri, 06 Nov 2026 01:24:55 +0000
+Message-ID: <583840.patch.ff393b387a19@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/72077b1a7412e57e53e748ce1012197e593f244e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/ff393b387a19698ccc5a24845a95c49f75005f54
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wlcrs/tmodbus/compare/v0.6.2...v1.1.0
+Diff: https://github.com/uilibs/uiprotect/compare/v23.0.1...v25.0.0
 
-Changelog: https://github.com/wlcrs/tmodbus/releases/tag/v1.1.0
+Changelog: https://github.com/uilibs/uiprotect/blob/v25.0.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/tmodbus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/uiprotect/default.nix      | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tmodbus/default.nix b/pkgs/development/python-modules/tmodbus/default.nix
-index af374b7a8148..1de1f9767d15 100644
---- a/pkgs/development/python-modules/tmodbus/default.nix
-+++ b/pkgs/development/python-modules/tmodbus/default.nix
-@@ -15,13 +15,13 @@
- }:
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index dc28f55f7160..413a2f5a4db8 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -9,26 +9,21 @@
+   # dependencies
+   aiofiles,
+   aiohttp,
+-  aiozoneinfo,
+   av,
+   convertertools,
+-  dateparser,
+   orjson,
+   packaging,
+   pillow,
+   platformdirs,
+   propcache,
+   pydantic,
+-  pydantic-extra-types,
+-  pyjwt,
+   rich,
+   typer,
+   yarl,
  
- let
--  version = "0.6.2";
-+  version = "1.1.0";
+   # tests
+-  aiosqlite,
+-  asttokens,
+   ffmpeg,
++  jsonschema,
+   pytest-asyncio,
+   pytest-benchmark,
+   pytest-cov-stub,
+@@ -39,14 +34,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "uiprotect";
+-  version = "23.0.1";
++  version = "25.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "wlcrs";
-     repo = "tmodbus";
-     tag = "v${version}";
--    hash = "sha256-VqIke5S7x5Qm9dsk7/e8jqNYA1PQ7akdJVbXt0lcIC8=";
-+    hash = "sha256-2UzEd6pyq77vEn/HRMX+SlCATVUGcrZu0aijZOY86mQ=";
+     owner = "uilibs";
+     repo = "uiprotect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xpp55ROfErXDk/+rbowGTEHvl6DTbTToC0b0GwNyGvg=";
++    hash = "sha256-2WRAVqhkAw5uX+icjT9fOD0hFe/zEjomk7qZmdXiKDY=";
    };
  
-   rmodbus-server = rustPlatform.buildRustPackage (finalAttrs: {
-@@ -32,7 +32,7 @@ let
+   build-system = [ poetry-core ];
+@@ -65,27 +60,22 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiofiles
+     aiohttp
+-    aiozoneinfo
+     av
+     convertertools
+-    dateparser
+     orjson
+     packaging
+     pillow
+     platformdirs
+     propcache
+     pydantic
+-    pydantic-extra-types
+-    pyjwt
+     rich
+     typer
+     yarl
+   ];
  
-     sourceRoot = "${src.name}/integration_tests/rmodbus";
+   nativeCheckInputs = [
+-    aiosqlite
+-    asttokens
+     ffmpeg # Required for command ffprobe
++    jsonschema
+     pytest-asyncio
+     pytest-benchmark
+     pytest-cov-stub
+@@ -96,6 +86,11 @@ buildPythonPackage (finalAttrs: {
  
--    cargoHash = "sha256-wJ6HVtl7X+1M3By06q02K2naBFEvZNWh42StOhJbYt0=";
-+    cargoHash = "sha256-vZgLhVsdH8M42YyuJO0mBq/a1oAGmlqic3S72QcVjyA=";
+   pytestFlags = [ "--benchmark-disable" ];
  
-     meta = {
-       description = "Rust Modbus server";
++  disabledTests = [
++    # not useful in nix packaging
++    "test_import_skips_optional_test_util_dependencies"
++  ];
++
+   pythonImportsCheck = [ "uiprotect" ];
+ 
+   meta = {
