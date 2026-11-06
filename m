@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp: master-982-0518b34 -> master-1043-3be2378
-Date: Fri, 06 Nov 2026 07:27:36 +0000
-Message-ID: <582567.c6679632660@nixpkgs.nixlore.dev>
-In-Reply-To: <582567@nixpkgs.nixlore.dev>
-References: <582567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-cuda: master-982-0518b34 -> master-1043-3be2378
+Date: Fri, 06 Nov 2026 07:28:18 +0000
+Message-ID: <582569.c6679643580@nixpkgs.nixlore.dev>
+In-Reply-To: <582569@nixpkgs.nixlore.dev>
+References: <582569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582567#issuecomment-6679632660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582569#issuecomment-6679643580
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 582567`
-Commit: [`6ed0ba784987c405636eae01f0029f5cbd92a3ed`](https://github.com/NixOS/nixpkgs/commit/6ed0ba784987c405636eae01f0029f5cbd92a3ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ed0ba784987c405636eae01f0029f5cbd92a3ed..pull/582567/head))
-Merge: [`61ff242982cde52a044a5abb7cce4e9ef3c40965`](https://github.com/NixOS/nixpkgs/commit/61ff242982cde52a044a5abb7cce4e9ef3c40965)
+Command: `nixpkgs-review pr 582569`
+Commit: [`ed27923e08e95bc1ccaaa67a0a1aaeeff5de6227`](https://github.com/NixOS/nixpkgs/commit/ed27923e08e95bc1ccaaa67a0a1aaeeff5de6227) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed27923e08e95bc1ccaaa67a0a1aaeeff5de6227..pull/582569/head))
+Merge: [`3e3d633c9f15a1cc7b5b21a4090cdbf33855df16`](https://github.com/NixOS/nixpkgs/commit/3e3d633c9f15a1cc7b5b21a4090cdbf33855df16)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42161620987/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42161269615/attempts/1
 
 Download packages from cache:
 
