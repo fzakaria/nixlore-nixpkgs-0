@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.calendar-agenda: 1.2.1 -> 1.4.5
-Date: Fri, 06 Nov 2026 07:27:25 +0000
-Message-ID: <583900.patch.b90f84ce284d@nixpkgs.nixlore.dev>
-In-Reply-To: <583900@nixpkgs.nixlore.dev>
-References: <583900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulwark-plugins.external-mail-warning: 1.3.1 -> 1.6.2
+Date: Fri, 06 Nov 2026 07:27:39 +0000
+Message-ID: <583894.c6679633463@nixpkgs.nixlore.dev>
+In-Reply-To: <583894@nixpkgs.nixlore.dev>
+References: <583894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583900/commits/b90f84ce284d01c60ec34566252ab5735fde6a3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583894#issuecomment-6679633463
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..472a8067fc3d 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -64,10 +64,10 @@ in
- 
-   calendar-agenda = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-calendar-agenda";
--    version = "1.2.1";
-+    version = "1.4.5";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/calendar-agenda/${finalAttrs.version}";
--      hash = "sha256-p6RIndNGifU70JadAbWmTT5RE2kOgEVmXKCaa6CkFp0=";
-+      hash = "sha256-noCpoXPEfwNbX6dkSFIrlGbF75CbDeRwo727sRu+87k=";
-       extension = "zip";
-       stripRoot = false;
-     };
+Will do it in #574920
