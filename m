@@ -1,26 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure-image: copy the channel only when nix.channel.enable
-Date: Fri, 06 Nov 2026 09:40:34 +0000
-Message-ID: <583947.r5798338130@nixpkgs.nixlore.dev>
-In-Reply-To: <583947@nixpkgs.nixlore.dev>
-References: <583947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niks3: 1.16.0 -> 1.16.1
+Date: Fri, 06 Nov 2026 09:41:48 +0000
+Message-ID: <583937.c6681893185@nixpkgs.nixlore.dev>
+In-Reply-To: <583937@nixpkgs.nixlore.dev>
+References: <583937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583947#pullrequestreview-5798338130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583937#issuecomment-6681893185
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 583937`
+Commit: `1f755ffef0d31fb8b070401bc5951179ac5b7914`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- niks3
