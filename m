@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paolobarbolini" <paolobarbolini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umr: 1.0.10 -> 1.0.8
-Date: Fri, 06 Nov 2026 07:44:59 +0000
-Message-ID: <583904.patch.d3cefb6eb860@nixpkgs.nixlore.dev>
-In-Reply-To: <583904@nixpkgs.nixlore.dev>
-References: <583904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] vaultwarden: 1.37.4 -> 1.37.5
+Date: Fri, 06 Nov 2026 07:48:52 +0000
+Message-ID: <583905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583904/commits/d3cefb6eb86018a5c048afe4ab1910cac26aaa78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583905
+X-GitHub-Login: paolobarbolini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #581979.
 
-diff --git a/pkgs/by-name/um/umr/package.nix b/pkgs/by-name/um/umr/package.nix
-index 22ecfd07f1b6..8545233c3d9e 100644
---- a/pkgs/by-name/um/umr/package.nix
-+++ b/pkgs/by-name/um/umr/package.nix
-@@ -21,14 +21,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umr";
--  version = "1.0.10";
-+  version = "1.0.8";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "tomstdenis";
-     repo = "umr";
-     rev = finalAttrs.version;
--    hash = "sha256-i0pTcg1Y+G/nGZSbMtlg37z12gF4heitEl5L4gfVO9c=";
-+    hash = "sha256-ODkTYHDrKWNvjiEeIyfsCByf7hyr5Ps9ytbKb3253bU=";
-   };
- 
-   nativeBuildInputs = [
+Includes the vaultwarden commit in #548225, which was never backported, causing conflicts with the automatic backport.
+
+vaultwarden 1.37.5 contains security fixes for GHSA-x9cq-f669-vrr4 and GHSA-9pjj-f9g5-3x4c.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583905
+base-commit: daeef707f1d32744253b7878d2dde9abec45eab3
