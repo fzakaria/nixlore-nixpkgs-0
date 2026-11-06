@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.linux-builder: keep private key out of store
-Date: Fri, 06 Nov 2026 17:31:17 +0000
-Message-ID: <582262.c6691176892@nixpkgs.nixlore.dev>
-In-Reply-To: <582262@nixpkgs.nixlore.dev>
-References: <582262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] darwin.linux-builder: keep private key out of store
+Date: Fri, 06 Nov 2026 17:31:19 +0000
+Message-ID: <582270.c6691177504@nixpkgs.nixlore.dev>
+In-Reply-To: <582270@nixpkgs.nixlore.dev>
+References: <582270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582262#issuecomment-6691176892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582270#issuecomment-6691177504
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
