@@ -1,42 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.mcstatus: 14.1.0 -> 14.2.0
-Date: Fri, 06 Nov 2026 01:24:32 +0000
-Message-ID: <583840.patch.d465ab0153c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.spotifyaio: 2.0.2 -> 2.1.0
+Date: Fri, 06 Nov 2026 01:24:33 +0000
+Message-ID: <583840.patch.440f8fc491f9@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/d465ab0153c0620572a9276895bb87ba8d2356e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/440f8fc491f93cb42e0c70483103ab5172a8d7d8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-mine/mcstatus/compare/v14.1.0...v14.2.0
-
-Changelog: https://github.com/py-mine/mcstatus/releases/tag/v14.2.0
+Changelog: https://github.com/joostlek/python-spotify/releases/tag/v2.1.0
 ---
- pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/spotifyaio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index 7adaf2298462..d148bc6b6f13 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/spotifyaio/default.nix b/pkgs/development/python-modules/spotifyaio/default.nix
+index 78dbe0aa0f17..2b9c93c3df3f 100644
+--- a/pkgs/development/python-modules/spotifyaio/default.nix
++++ b/pkgs/development/python-modules/spotifyaio/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aioresponses,
++  aiointercept,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+@@ -16,14 +16,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "mcstatus";
--  version = "14.1.0";
-+  version = "14.2.0";
+ buildPythonPackage rec {
+   pname = "spotifyaio";
+-  version = "2.0.2";
++  version = "2.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = "mcstatus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dcN9Uj/f482ui90RDcWgjdEawkfLWpxR2O69ZxPEq40=";
-+    hash = "sha256-9bblcg/uMqx0Qd1mIV9+Fb+xt0st7v4KrEquGNvRnfc=";
+     owner = "joostlek";
+     repo = "python-spotify";
+     tag = "v${version}";
+-    hash = "sha256-Bob6JpbUaQkeH2c5YKVSUkY/FNyVTf+qtB2Rm1xCRX0=";
++    hash = "sha256-bBEhElQO36jDsEt12MI7hfhSV5zCuavkPwB3TcTTqfI=";
    };
  
-   build-system = [
+   postPatch = ''
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    aioresponses
++    aiointercept
+     syrupy
+     pytest-asyncio
+     pytest-cov-stub
