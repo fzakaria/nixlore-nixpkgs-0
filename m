@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.gtfs-realtime: 0.4.10 -> 0.4.11
-Date: Fri, 06 Nov 2026 00:15:03 +0000
-Message-ID: <583828.patch.f153059090b0@nixpkgs.nixlore.dev>
-In-Reply-To: <583828@nixpkgs.nixlore.dev>
-References: <583828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] mistral-vibe: 3.0.2 -> 3.0.4; python3Packages.mistralai: 2.10.1 -> 3.6.0; python3Packages.opentelemetry-exporter-http-transport: init at 0.64b0
+Date: Fri, 06 Nov 2026 00:27:37 +0000
+Message-ID: <583829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583828/commits/f153059090b0298d2bfcedce416e43be7c8a4882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583829
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/gtfs-realtime/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #581376
 
-diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-index 4686707f8227..a8efb06d1059 100644
---- a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-@@ -12,13 +12,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bcpearce";
-   domain = "gtfs_realtime";
--  version = "0.4.10";
-+  version = "0.4.11";
- 
-   src = fetchFromGitHub {
-     owner = "bcpearce";
-     repo = "homeassistant-gtfs-realtime";
-     tag = version;
--    hash = "sha256-XKQsHN9gnVrRT+SFJMPU+qO2KCApgmkDB1PKW2PJeNg=";
-+    hash = "sha256-MQ7mHYsNkYARIpBSeqnBRh/fT3huvj7nCtCmPY5Kh2A=";
-   };
- 
-   dependencies = [ gtfs-station-stop ];
+mistral-vibe: 3.0.2 -> 3.0.4
+* Diff: https://github.com/mistralai/mistral-vibe/compare/v3.0.2...v3.0.4
+* Changelog: https://github.com/mistralai/mistral-vibe/blob/v3.0.4/CHANGELOG.md
+
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 2bf90ea569f6ea36545365dabaa3fd5add6137b9)
+
+---
+
+python3Packages.mistralai: 2.10.1 -> 3.6.0
+* Changelog: https://github.com/mistralai/client-python/blob/main/RELEASES.md
+* Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 681bbb99b7c616186473670d33e3e388de775644)
+
+Resolves: #583733
+
+---
+python3Packages.opentelemetry-exporter-http-transport: init at 0.64b0
+
+(cherry picked from commit 77571904ad99d7f4738cd4deb3c48cb71e0f7a86)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583829
+base-commit: efd34f68129f00394df741c0184bf18fa42f9a23
