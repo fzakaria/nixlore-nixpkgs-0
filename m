@@ -1,15 +1,15 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snowflake*: adopt
-Date: Fri, 06 Nov 2026 16:30:45 +0000
-Message-ID: <584076.c6689895669@nixpkgs.nixlore.dev>
-In-Reply-To: <584076@nixpkgs.nixlore.dev>
-References: <584076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cupti-python: 13.4.0 -> 13.5.0
+Date: Fri, 06 Nov 2026 16:32:15 +0000
+Message-ID: <584068.merged.1793982735@nixpkgs.nixlore.dev>
+In-Reply-To: <584068@nixpkgs.nixlore.dev>
+References: <584068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584076#issuecomment-6689895669
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM for `snowflake-cli` which I maintain, happy to co-maintain. Do note htat `pkgs/by-name/sn/snowflake` is the Tor pluggable transport, not sure if it was intended. Also `prometheus-snowflake-exporter` is in the PR body but not in the changes
+Merged into master as ff81aaad67fdc2f2fb674a781777d6947220a91b.
