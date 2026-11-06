@@ -1,15 +1,15 @@
-From: "youvegotmoxie" <youvegotmoxie@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: atuin
-Date: Thu, 05 Nov 2026 23:42:29 +0000
-Message-ID: <582453.closed.1793922149@nixpkgs.nixlore.dev>
-In-Reply-To: <582453@nixpkgs.nixlore.dev>
-References: <582453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{type-infer,dataprep-ml,mindsdb-evaluator}: drop
+Date: Fri, 06 Nov 2026 21:31:45 +0000
+Message-ID: <582452.merged.1794000705@nixpkgs.nixlore.dev>
+In-Reply-To: <582452@nixpkgs.nixlore.dev>
+References: <582452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582453
-X-GitHub-Login: youvegotmoxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582452
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e97f524b3d40741d1dad141536e6a31e62665598.
