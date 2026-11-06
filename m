@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envfs: 1.2.0 -> 1.3.0
-Date: Fri, 06 Nov 2026 09:24:08 +0000
-Message-ID: <583653.merged.1793957048@nixpkgs.nixlore.dev>
-In-Reply-To: <583653@nixpkgs.nixlore.dev>
-References: <583653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
+Date: Fri, 06 Nov 2026 10:02:06 +0000
+Message-ID: <583646.rc4491224299@nixpkgs.nixlore.dev>
+In-Reply-To: <583646.patch.9957c8a90ba0@nixpkgs.nixlore.dev>
+References: <583646@nixpkgs.nixlore.dev> <583646.patch.9957c8a90ba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583653
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646#discussion_r4491224299
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12853530a8ec6103793901c40c835610231690df.
+> diff --git a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix
+
+```suggestion
+```
