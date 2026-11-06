@@ -1,47 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 14.9.1 -> 14.10.0
-Date: Fri, 06 Nov 2026 08:13:38 +0000
-Message-ID: <583915.patch.e53f767b5984@nixpkgs.nixlore.dev>
-In-Reply-To: <583915@nixpkgs.nixlore.dev>
-References: <583915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611051 -> 0.1.202611061
+Date: Fri, 06 Nov 2026 08:13:53 +0000
+Message-ID: <583908.c6680379693@nixpkgs.nixlore.dev>
+In-Reply-To: <583908@nixpkgs.nixlore.dev>
+References: <583908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583915/commits/e53f767b59849d451654e9b514265325d9e799ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583908#issuecomment-6680379693
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/v14.9.1...v14.10.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v14.10.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583908`
+Commit: `4754df1163225e7d152519afa2efa18955f36272`
+
 ---
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 9606c9b1658f..f290f3cc372d 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "cnspec";
--  version = "14.9.1";
-+  version = "14.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JOuJA2j4PfxlrrggFzrswODNasUQD2n7nZbow58phso=";
-+    hash = "sha256-K7UaECF+8Z/n0P0jvVsOCfK9w7YvaNWTv/z5xGPuLW0=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-703pP0Gl2m0ozNuc8/Nax7H1B0O59JW1B63wiPxGJo8=";
-+  vendorHash = "sha256-WfEX1oFQ53cdYaGcGUMLJAQepxM9dM5rptaFrU+WthY=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+  ✅ 5 packages built:
+
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- prowler
