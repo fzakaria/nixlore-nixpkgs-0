@@ -1,41 +1,54 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "silenium-dev" <silenium-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _64gram: 1.2.10 -> 1.2.11
-Date: Fri, 06 Nov 2026 20:52:10 +0000
-Message-ID: <584153.patch.d1b89d2ea41b@nixpkgs.nixlore.dev>
-In-Reply-To: <584153@nixpkgs.nixlore.dev>
-References: <584153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidsdk: add google_atd and aosp_atd system-image types
+Date: Fri, 06 Nov 2026 20:52:50 +0000
+Message-ID: <584154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153/commits/d1b89d2ea41b5d3cfea890dc18879d3eefb9b2e8
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584154
+X-GitHub-Login: silenium-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.10...v1.2.11
+ATD system images are stripped down versions for automated testing.
+They are only available for major versions >= 11.0, but not for all minor versions.
+I'd like to use them in my CI to run tests with, so I can bundle the smaller images in the runner image instead of the larger regular ones.
+Until now, I just built the android-sdk derivation with custom repo xmls, but adding them upstream would simplify using it and maybe benefit others.
 
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.11
+I just added the image repo xmls for the two available ATD image types (`aosp_atd` and `google_atd`) to both `update.rb` and `fetchrepo.sh` and ran the `update.rb` script to update the `repo.json`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 3d66027ce19c..b1cc8a757cb5 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -11,13 +11,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.2.10";
-+    version = "1.2.11";
- 
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-EOXEkXuLJ2p9Y4BBekK7sz5/zkXS570r1npIX6o+o4E=";
-+      hash = "sha256-8Q6OtgIoSHSRC8MN6row/rx4lQVgQ3eQZmijskPsTBg=";
-       fetchSubmodules = true;
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/584154
+base-commit: 1cc5ac9c4413bf656df12bcd8890b646d88f0579
