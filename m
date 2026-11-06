@@ -1,68 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pyrail: 0.4.1 -> 0.6.1
-Date: Fri, 06 Nov 2026 01:24:31 +0000
-Message-ID: <583840.patch.179e1d96bf8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.mcstatus: 14.1.0 -> 14.2.0
+Date: Fri, 06 Nov 2026 01:24:32 +0000
+Message-ID: <583840.patch.d465ab0153c0@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/179e1d96bf8cb2dcc3f681622cd16ec077f5d42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/d465ab0153c0620572a9276895bb87ba8d2356e6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tjorim/pyrail/releases/tag/v0.6.1
----
- .../python-modules/pyrail/default.nix         | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Diff: https://github.com/py-mine/mcstatus/compare/v14.1.0...v14.2.0
 
-diff --git a/pkgs/development/python-modules/pyrail/default.nix b/pkgs/development/python-modules/pyrail/default.nix
-index ce1f523c733d..360e8cd43004 100644
---- a/pkgs/development/python-modules/pyrail/default.nix
-+++ b/pkgs/development/python-modules/pyrail/default.nix
-@@ -1,10 +1,11 @@
- {
-+  lib,
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
-+  hatch-vcs,
-+  hatchling,
-   mashumaro,
--  poetry-core,
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -12,19 +13,27 @@
+Changelog: https://github.com/py-mine/mcstatus/releases/tag/v14.2.0
+---
+ pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index 7adaf2298462..d148bc6b6f13 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -15,14 +15,14 @@
  
- buildPythonPackage rec {
-   pname = "pyrail";
--  version = "0.4.1";
-+  version = "0.6.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "mcstatus";
+-  version = "14.1.0";
++  version = "14.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tjorim";
-     repo = "pyrail";
-     tag = "v${version}";
--    hash = "sha256-MFsFtspL9cmhwu2oo8wx0Sjx2VpQe92JP9e0M7U8CL8=";
-+    hash = "sha256-nQmlZn+F4JzZZf3xmdlwh5vDvhbnw9iTa5BGAJyl7t4=";
+     owner = "py-mine";
+     repo = "mcstatus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dcN9Uj/f482ui90RDcWgjdEawkfLWpxR2O69ZxPEq40=";
++    hash = "sha256-9bblcg/uMqx0Qd1mIV9+Fb+xt0st7v4KrEquGNvRnfc=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
- 
--  build-system = [ poetry-core ];
-+  pythonRelaxDeps = [
-+    "aiohttp"
-+    "mashumaro"
-+  ];
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
- 
-   dependencies = [
-     aiohttp
+   build-system = [
