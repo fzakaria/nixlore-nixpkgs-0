@@ -1,77 +1,49 @@
-From: "betaigeuze" <betaigeuze@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/crowdsec: no automatic reload of crowdsec service after changing configuration
-Date: Fri, 06 Nov 2026 15:23:43 +0000
-Message-ID: <584047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: fix build
+Date: Fri, 06 Nov 2026 15:24:55 +0000
+Message-ID: <584048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584047
-X-GitHub-Login: betaigeuze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+fallout from https://github.com/NixOS/nixpkgs/pull/537108
 
-- Unstable (26.11)
+## Things done
 
-### Describe the bug
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-When changing configuration options in `services.crowdsec.settings.acquisitions` (and likely other parts under `settings` option) the relevant configuration files are adjusted correctly, but the service never reloads/restarts and thus does not apply these new options.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-Change configuration under `services.crowdsec.settings.acquisitions` and `nixos-rebuild switch`
-
-### Expected behaviour
-
-Service should restart or at least reload
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.58, NixOS, 26.11 (Zokor), 26.11.20261030.1c89083`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/5g4bbask5q5z4kr3k81s1nd3740mb8a9-source`
-```
-
-### Notify maintainers
-
-FYI @TornaxO7 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584047
+GitHub: https://github.com/NixOS/nixpkgs/pull/584048
+base-commit: bcbd074bbd655fe37a7769f41c13e6c488db26c8
