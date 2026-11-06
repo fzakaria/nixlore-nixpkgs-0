@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-ui: 11.25.1 -> 11.25.2
-Date: Fri, 06 Nov 2026 13:52:26 +0000
-Message-ID: <584025.patch.643bbb06dd88@nixpkgs.nixlore.dev>
-In-Reply-To: <584025@nixpkgs.nixlore.dev>
-References: <584025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: fix unable to reconnect to audio devices
+Date: Fri, 06 Nov 2026 13:52:29 +0000
+Message-ID: <584022.r5800987456@nixpkgs.nixlore.dev>
+In-Reply-To: <584022@nixpkgs.nixlore.dev>
+References: <584022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584025/commits/643bbb06dd885adc3b38de62be7de0693568dbed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584022#pullrequestreview-5800987456
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index 1e1a2cf8a420..254752c88221 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "11.25.1";
-+  version = "11.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-E+EqbaznNUxmntrbdLNfZZUbunyCP/XA/T8Rpz1hg78=";
-+    hash = "sha256-MXRNNYWWZ5Ei1dnwJcbmj1VPYXQFMqSm96sMOOWdWDs=";
-   };
--  npmDepsHash = "sha256-QErifbWxobLCVyAr9PbOkGXCJD7NC8etnOmjji+L2Mg=";
-+  npmDepsHash = "sha256-CubUTGebW/7raIUrITO1UlsusnxCZGf6WbCYwH/E1g0=";
- 
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+The PR's base branch is set to `master`, but this PR causes 6853 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
