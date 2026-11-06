@@ -1,15 +1,36 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.18.0 -> 0.9.20.0
-Date: Fri, 06 Nov 2026 17:17:34 +0000
-Message-ID: <584026.c6690881797@nixpkgs.nixlore.dev>
-In-Reply-To: <584026@nixpkgs.nixlore.dev>
-References: <584026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: fix build with `dbBackend = "sqlite"`
+Date: Fri, 06 Nov 2026 17:17:42 +0000
+Message-ID: <584055.c6690884416@nixpkgs.nixlore.dev>
+In-Reply-To: <584055@nixpkgs.nixlore.dev>
+References: <584055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584026#issuecomment-6690881797
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584055#issuecomment-6690884416
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584055 --additional-package vaultwarden.tests`
+Commit: `4578487868ada441bec185ee47bb999bb98f8072`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 5 tests built:
+
+- vaultwarden.tests.sqlite-backup
+- vaultwarden.tests.postgresql
+- vaultwarden.tests.sqlite_system
+- vaultwarden.tests.sqlite
+- vaultwarden.tests.mysql
