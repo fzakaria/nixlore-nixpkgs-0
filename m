@@ -1,39 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] orca: 51.0 -> 51.1
-Date: Fri, 06 Nov 2026 18:25:23 +0000
-Message-ID: <584116.patch.cd756c13fa27@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] papers: 51.0 -> 51.1
+Date: Fri, 06 Nov 2026 18:25:24 +0000
+Message-ID: <584116.patch.ade0be11b47e@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/cd756c13fa27265eed0a501ad849f4dc6333cc55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/ade0be11b47e47470cdef7b10bf234eacf68957f
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/orca/-/compare/51.0...51.1
+https://gitlab.gnome.org/GNOME/papers/-/compare/51.0...51.1
 ---
- pkgs/by-name/or/orca/package.nix | 4 ++--
+ pkgs/by-name/pa/papers/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
-index 013d1003e8d8..007a9676d271 100644
---- a/pkgs/by-name/or/orca/package.nix
-+++ b/pkgs/by-name/or/orca/package.nix
-@@ -34,13 +34,13 @@
+diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+index 02d180f5e43d..77570ce478a1 100644
+--- a/pkgs/by-name/pa/papers/package.nix
++++ b/pkgs/by-name/pa/papers/package.nix
+@@ -41,7 +41,7 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "orca";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "papers";
 -  version = "51.0";
 +  version = "51.1";
  
-   pyproject = false;
+   outputs = [
+     "out"
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
--    hash = "sha256-i8PkS8W3tm7H4MxcgmlcAHVmGSJ0XSVyT1/ISiVgIQg=";
-+    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
+     url = "mirror://gnome/sources/papers/${lib.versions.major finalAttrs.version}/papers-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-S4yvUn2F9+q8Y+vp0jIOBJBlPC4Ti4j79C5vQd0+RRw=";
++    hash = "sha256-rA2yKYg7PSqsu9oXANwSqmlxZmTfIBEgkmCW8GbkeWs=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
