@@ -1,47 +1,44 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] okteto: 3.24.1 -> 3.25.0
-Date: Fri, 06 Nov 2026 03:18:59 +0000
-Message-ID: <583851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] okteto: 3.24.1 -> 3.25.0
+Date: Fri, 06 Nov 2026 03:19:00 +0000
+Message-ID: <583851.patch.77883e2dd753@nixpkgs.nixlore.dev>
+In-Reply-To: <583851@nixpkgs.nixlore.dev>
+References: <583851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583851/commits/77883e2dd753b650f8aa665d6c9e3654b19dc38e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583851
-base-commit: 7dd597af6a9776394693e4d0fed85dd5ea8d56da
+ pkgs/by-name/ok/okteto/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
+index 0e81dc625372..1f1778bdc0ea 100644
+--- a/pkgs/by-name/ok/okteto/package.nix
++++ b/pkgs/by-name/ok/okteto/package.nix
+@@ -10,16 +10,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "okteto";
+-  version = "3.24.1";
++  version = "3.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "okteto";
+     repo = "okteto";
+     tag = finalAttrs.version;
+-    hash = "sha256-X8l6t5gJ5iKMXJv3Ve6fz2oRxZ+gHMH1rTyfAGqvjH4=";
++    hash = "sha256-zXjaYUevyzwkQI1Xd4j6dZJigg+D+KuMExrmxS15a5w=";
+   };
+ 
+-  vendorHash = "sha256-2OlA6KGLsWGpaSkCUjrdyo67sGGAoIF3aLcSjkZvXdU=";
++  vendorHash = "sha256-CroivLnXbHU1oqytgpKsuOHG0mbGn0DUSXslUpmndiA=";
++
++  __darwinAllowLocalNetworking = true;
+ 
+   postPatch = ''
+     # Disable some tests that need file system & network access.
