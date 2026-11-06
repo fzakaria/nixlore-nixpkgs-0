@@ -1,62 +1,64 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "zainvegeta" <zainvegeta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vpp: fix build with GCC 16 and dpdk 26.07
-Date: Fri, 06 Nov 2026 22:23:02 +0000
-Message-ID: <584183.patch.7305036e5d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <584183@nixpkgs.nixlore.dev>
-References: <584183@nixpkgs.nixlore.dev>
+Subject: vscode 1.144.0: extension signature verification fails with EACCES (vsce-sign lacks executable permission)
+Date: Fri, 06 Nov 2026 22:23:47 +0000
+Message-ID: <584184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584183/commits/7305036e5d2de6d5e7cdcc5f8c750b5e779c9995
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584184
+X-GitHub-Login: zainvegeta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d9ef79394cb20125c4f58ea7711d73d6e804486f)
----
- pkgs/by-name/vp/vpp/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Environment
 
-diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
-index 4ce186d8d3ed..aeadd72b0226 100644
---- a/pkgs/by-name/vp/vpp/package.nix
-+++ b/pkgs/by-name/vp/vpp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   nix-update-script,
-   writeText,
- 
-@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs scripts/
-     substituteInPlace pkg/CMakeLists.txt \
-       --replace-fail "/etc/os-release" "${osRelease}"
-+    substituteInPlace plugins/dpdk/device/common.c \
-+      --replace-fail "RTE_DEV_TO_PCI (info->device)" "RTE_BUS_DEVICE (info->device, struct rte_pci_device)"
-   '';
- 
-   preConfigure = ''
-@@ -78,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
-   enableParallelBuilding = true;
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=maybe-uninitialized";
-+
-   cmakeFlags = [
-     "-DVPP_PLATFORM=default"
-     "-DVPP_LIBRARY_DIR=lib"
-@@ -121,6 +126,12 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # VPP links to static RDMA/XDP by default
-     ./use-dynamic-libs.patch
-+    (fetchpatch2 {
-+      name = "tap-include-limits.h.patch";
-+      url = "https://github.com/FDio/vpp/commit/70a225d6b28222b03b8d46cf3f52512516ae6786.patch?full_index=1";
-+      relative = "src";
-+      hash = "sha256-KQDhvuJxGuovn9kgjOOR3wLmntOqkVkRjAejSBF5gGE=";
-+    })
-   ]
-   ++ lib.optional enableAfXdpSkbMode ./xdp-skb-mode.patch;
- 
+- NixOS 26.05, x86_64-linux
+- Channel: https://channels.nixos.org/nixos-26.05
+- Affected configuration version: 26.05.13627.c56a87d8e41c
+- VS Code 1.144.0
+
+## Reproduction
+
+1. Install `pkgs.vscode` with unfree packages allowed.
+2. This channel first encounters the ripgrep path build failure also reported for VSCodium in #565909. Work around that build failure by replacing `resources/app/node_modules/@vscode/ripgrep/bin/rg` in `postPatch` with `resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg`.
+3. Launch VS Code and install Microsoft's C# Dev Kit from the Marketplace, with signature verification enabled.
+
+## Actual behavior
+
+Installation fails with:
+
+```text
+SignatureVerificationInternal: Signature verification failed with 'EACCES' error.
+```
+
+Inspection of the built package shows two copies of the verifier with different permissions (paths relative to `lib/vscode/resources/app`):
+
+```text
+-r-xr-xr-x 11855016 node_modules.asar.unpacked/@vscode/vsce-sign/bin/vsce-sign
+-r--r--r-- 17069296 node_modules/@vscode/vsce-sign/bin/vsce-sign
+```
+
+The verifier in the extracted `node_modules` tree is not executable.
+
+## Expected behavior
+
+Marketplace extensions install successfully with signature verification enabled.
+
+## Tested workaround
+
+Appending the following to the package's `postPatch`, in addition to the ripgrep path workaround above, allowed C# Dev Kit to install successfully after rebuilding and restarting VS Code:
+
+```sh
+chmod +x resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign
+```
+
+Signature verification was kept enabled. No files were modified directly in the Nix store.
+
+Please investigate executable permissions on the extracted verifier. This report was reproduced on the stable channel above; current master has not been tested.
+
+## Automation disclosure
+
+OpenAI Codex assisted with diagnosis and drafting this report. The installation failure, file permissions, and successful workaround were observed on the reporting user's machine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/584184
