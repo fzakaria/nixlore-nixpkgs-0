@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tiagoflopes" <tiagoflopes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nvtx: 3.6.0 -> 3.7.0
-Date: Fri, 06 Nov 2026 19:49:32 +0000
-Message-ID: <584138.patch.df8cfcdecc0f@nixpkgs.nixlore.dev>
-In-Reply-To: <584138@nixpkgs.nixlore.dev>
-References: <584138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] learnharness: init at 5.0.5
+Date: Fri, 06 Nov 2026 19:56:27 +0000
+Message-ID: <584139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584138/commits/df8cfcdecc0faefa9e1fe771902f579752a28f25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584139
+X-GitHub-Login: tiagoflopes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/nvtx/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR introduces a new package: `learnharness`.
+It packages the official upstream `.AppImage` using `appimageTools.wrapType2`.
 
-diff --git a/pkgs/development/cuda-modules/packages/nvtx/source.nix b/pkgs/development/cuda-modules/packages/nvtx/source.nix
-index 544b2be3beaa..6d5cf7d32c4a 100644
---- a/pkgs/development/cuda-modules/packages/nvtx/source.nix
-+++ b/pkgs/development/cuda-modules/packages/nvtx/source.nix
-@@ -22,13 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "nvtx";
--  version = "3.6.0";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "NVTX";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YyGZlP5rhU6bfViv3tSyXfak6fuE7zEzxVimzwS3IoI=";
-+    hash = "sha256-v6if5LMGYNTGHgCx0n3atNV5HNTtIZiFTbgykVlOaas=";
-   };
- 
-   # NOTE: The include output matches the layout of the redistributable.
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     # The Python package (python3Packages.nvtx) is built from python/ in the same source. It is versioned independently
-     # of the C/C++ API; its version is in python/pyproject.toml.
--    pythonVersion = "0.2.16";
-+    pythonVersion = "0.2.17";
- 
-     tests = {
-       upstream = callPackage ./tests/upstream.nix { nvtx = finalAttrs.finalPackage; };
+**Homepage:** https://github.com/amosblomqvist/learnharness
+**Version:** 0.5.0
+
+Local build and basic execution test (`./result/bin/learnharness`) have been verified on `x86_64-linux`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584139
+base-commit: 73a193c91ac0721ac8be029ca8745b20f7a30b06
