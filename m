@@ -1,92 +1,93 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.pyfronius: drop
-Date: Fri, 06 Nov 2026 01:25:00 +0000
-Message-ID: <583840.patch.b0024f727631@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.pyialarm: drop
+Date: Fri, 06 Nov 2026 01:25:01 +0000
+Message-ID: <583840.patch.02b355fb1506@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/b0024f72763131196b2c67adb6de149683b3cb9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/02b355fb1506e88b7ad0980638bb10dc68d9fb4b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfronius/default.nix      | 40 -------------------
+ .../python-modules/pyialarm/default.nix       | 41 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyfronius/default.nix
+ 3 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyialarm/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
+diff --git a/pkgs/development/python-modules/pyialarm/default.nix b/pkgs/development/python-modules/pyialarm/default.nix
 deleted file mode 100644
-index e33be3477cad..000000000000
---- a/pkgs/development/python-modules/pyfronius/default.nix
+index c728b3635279..000000000000
+--- a/pkgs/development/python-modules/pyialarm/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
--  aiohttp,
--  aiounittest,
 -  buildPythonPackage,
+-  dicttoxml2,
 -  fetchFromGitHub,
--  pytestCheckHook,
+-  xmltodict,
 -  setuptools,
 -}:
 -
--buildPythonPackage rec {
--  pname = "pyfronius";
--  version = "0.8.2";
+-buildPythonPackage (finalAttrs: {
+-  pname = "pyialarm";
+-  version = "2.2.0";
+-
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "nielstron";
--    repo = "pyfronius";
--    tag = version;
--    hash = "sha256-KUO5e3UYIm49kgBxidizt77AplojOv4UsnIoDa0Gtv4=";
+-    owner = "RyuzakiKK";
+-    repo = "pyialarm";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-rOdeYewjoFVbHdNPHN6ZC2g6X5yr84/JFE6tGSDIoRU=";
 -  };
 -
 -  build-system = [ setuptools ];
 -
--  dependencies = [ aiohttp ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
+-  dependencies = [
+-    dicttoxml2
+-    xmltodict
 -  ];
 -
--  pythonImportsCheck = [ "pyfronius" ];
+-  # Project has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pyialarm" ];
 -
 -  meta = {
--    description = "Python module to communicate with Fronius Symo";
--    homepage = "https://github.com/nielstron/pyfronius";
--    changelog = "https://github.com/nielstron/pyfronius/releases/tag/${src.tag}";
--    license = lib.licenses.mit;
+-    description = "Python library to interface with Antifurto365 iAlarm systems";
+-    homepage = "https://github.com/RyuzakiKK/pyialarm";
+-    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 82285d0af375..ba7d143fe431 100644
+index ba7d143fe431..d66471f6a7fa 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -575,6 +575,7 @@ mapAliases {
-   pyflick = throw "pyflick was removed because Flick Electric no longer exists"; # added 2025-12-03
-   pyflunearyou = throw "'pyflunearyou' has been renamed to/replaced by 'pyoutbreaksnearme'"; # Converted to throw 2025-10-29
-   pyfribidi = throw "'pyfribidi' has been removed because it is unmaintained upstream"; # added 2026-09-27
-+  pyfronius = throw "pyfronius has been removed because Home-Assistant switched to fronius-solarapi"; # Added 2026-11-06
-   pygame_sdl2 = throw "'pygame_sdl2' has been renamed to/replaced by 'pygame-sdl2'"; # Converted to throw 2025-10-29
-   PyGithub = throw "'PyGithub' has been renamed to/replaced by 'pygithub'"; # Converted to throw 2025-10-29
-   pygls_2 = pygls; # added 2026-01-05
+@@ -584,6 +584,7 @@ mapAliases {
+   pyheif = throw "pyheif has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
+   pyhidra = throw "'pyhidra' has been removed as it was incorporated into upstream and renamed 'pyghidra'"; # Added 2026-04-21
+   pyhiveapi = throw "'pyhiveapi' has been renamed to/replaced by 'pyhive-integration'"; # Converted to throw 2025-10-29
++  pyialarm = throw "'pyialarm' has been removed because it was unmaintained and Home Assistant switched to pyasyncialarm"; # Added 2026-11-06
+   pyialarmxr = throw "'pyialarmxr' has been renamed to/replaced by 'pyialarmxr-homeassistant'"; # Converted to throw 2025-10-29
+   PyICU = throw "'PyICU' has been renamed to/replaced by 'pyicu'"; # Converted to throw 2025-10-29
+   pyitachip2ir = throw "'pyitachip2ir' has been removed in favor of 'pyitachip2ir2'"; # Added 2026-10-31
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 455df3e901bb..2c93412a49f4 100644
+index 2c93412a49f4..1c94b4a661ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15193,8 +15193,6 @@ self: super: with self; {
+@@ -15359,8 +15359,6 @@ self: super: with self; {
  
-   pyfritzhome = callPackage ../development/python-modules/pyfritzhome { };
+   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };
  
--  pyfronius = callPackage ../development/python-modules/pyfronius { };
+-  pyialarm = callPackage ../development/python-modules/pyialarm { };
 -
-   pyftdi = callPackage ../development/python-modules/pyftdi { };
+   pyiceberg = callPackage ../development/python-modules/pyiceberg { };
  
-   pyftgl = callPackage ../development/python-modules/pyftgl { };
+   pyiceberg-core = callPackage ../development/python-modules/pyiceberg-core {
