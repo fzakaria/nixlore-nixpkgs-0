@@ -1,25 +1,37 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "arntanguy" <arntanguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: iwd with eduroam using EAP-TLS - tracking
-Date: Fri, 06 Nov 2026 11:24:44 +0000
-Message-ID: <583203.c6683706758@nixpkgs.nixlore.dev>
-In-Reply-To: <583203@nixpkgs.nixlore.dev>
-References: <583203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Date: Fri, 06 Nov 2026 13:44:50 +0000
+Message-ID: <583190.rc4493046045@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.rc4486231608@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.rc4486231608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583203#issuecomment-6683706758
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4493046045
+X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's a example of my temporary fix until perhaps the restriction allow-list is expanded to cover
-> 
-> boot = {
->     kernelModules = [ "af_alg" ];                # AF_ALG needs to be loaded before systemd-sysctl.service
->     kernel.sysctl."crypto.af_alg_restrict" = 0;  # AF_ALG deprecation causes some EAP-TLS handshakes to fail with iwd
-> };
+> diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
+> @@ -0,0 +1,179 @@
+> [...]
+> +  withSDL2Application ? true,
+> +  withStbImageImporter ? false,
+> +  withWindowlessGlxApplication ? true,
+> +  # keep-sorted end
+> +
+> +  # failing
+> +  #  Starting Magnum::Vk::Test::ShaderTest with 12 test cases...
+> +  # magnum> Utility::Path::read(): can't open ShaderTestFiles/vert-frag.spv: error 2 (No such file or directory)
 
-@nacno-toporiame does this diff(-ish) work for you? I still get bad cert'd with this patch and using systctl disable workaround - but the cert is definitely fine as i can authenticate when using wpa_supplicant
-https://github.com/jadewilk/nixos/pull/2/changes
+Mmm no idea. The only thing I can think of is that it's pretty much the only test passing a single file
 
-will trace iwd later to get some better logs - there has got to be some other scheme missing for me :|
+```cmake
+corrade_add_test(VkShaderTest ShaderTest.cpp
+    LIBRARIES MagnumVk
+    FILES
+        ShaderTestFiles/vert-frag.spv
+)
+```
+
+So maybe something related to cmake's LIST handling?
