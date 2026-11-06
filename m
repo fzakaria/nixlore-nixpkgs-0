@@ -1,15 +1,26 @@
-From: "rhousand" <rhousand@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snowflake-exporter: 0-unstable-2026-10-07 -> 0-unstable-2026-11-03
-Date: Fri, 06 Nov 2026 23:20:31 +0000
-Message-ID: <584164.c6698316738@nixpkgs.nixlore.dev>
-In-Reply-To: <584164@nixpkgs.nixlore.dev>
-References: <584164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.0
+Date: Fri, 06 Nov 2026 23:36:10 +0000
+Message-ID: <584181.r5808478053@nixpkgs.nixlore.dev>
+In-Reply-To: <584181@nixpkgs.nixlore.dev>
+References: <584181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584164#issuecomment-6698316738
-X-GitHub-Login: rhousand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181#pullrequestreview-5808478053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
