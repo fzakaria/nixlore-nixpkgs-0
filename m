@@ -1,41 +1,50 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] rygel: 46.0 -> 46.1
-Date: Fri, 06 Nov 2026 18:25:26 +0000
-Message-ID: <584116.patch.2c98df5ded3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] sushi: 51.0 -> 51.2
+Date: Fri, 06 Nov 2026 18:25:27 +0000
+Message-ID: <584116.patch.0773e87c1083@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/2c98df5ded3a4db04d5e4292fd7de14ff6aeda51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/0773e87c1083e6e944b1159a4ecbf724c6fc5c83
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/rygel/-/compare/46.0...46.1
+https://gitlab.gnome.org/GNOME/sushi/-/compare/51.0...51.2
 ---
- pkgs/by-name/ry/rygel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/sushi/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
-index 86c861a1b0b7..a766c008134b 100644
---- a/pkgs/by-name/ry/rygel/package.nix
-+++ b/pkgs/by-name/ry/rygel/package.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/by-name/su/sushi/package.nix b/pkgs/by-name/su/sushi/package.nix
+index 49b90349e7da..c189ce5c256f 100644
+--- a/pkgs/by-name/su/sushi/package.nix
++++ b/pkgs/by-name/su/sushi/package.nix
+@@ -24,15 +24,16 @@
+   libglycin,
+   libglycin-gtk4,
+   glycin-loaders,
++  python3,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rygel";
--  version = "46.0";
-+  version = "46.1";
- 
-   # TODO: split out lib
-   outputs = [
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sushi";
+-  version = "51.0";
++  version = "51.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/rygel/${lib.versions.major finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-thUSyZMH4t5wgflrACQnu/I7JdWww/aujXeYyuvOSoY=";
-+    hash = "sha256-bivY1Oi9BH+e62kJFx3j5sIWHw1uKXWlddCf0UZl3oY=";
+     url = "mirror://gnome/sources/sushi/${lib.versions.major finalAttrs.version}/sushi-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-1BsbnmQP2UmJW/DocRQySet7qjjtS6Zm27JCf7vJ6aU=";
++    hash = "sha256-kowBVb1WZAmL201ZGAbnDoIZpLZr9GyVOC9yWJ5Omm4=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+     gobject-introspection
+     blueprint-compiler
++    python3
+     wrapGAppsHook4
+   ];
+ 
