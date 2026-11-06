@@ -1,72 +1,51 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: 26.10.0 -> 26.11.0
-Date: Fri, 06 Nov 2026 21:47:39 +0000
-Message-ID: <584170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler: 26.10.0 -> 26.11.0
+Date: Fri, 06 Nov 2026 21:47:40 +0000
+Message-ID: <584170.patch.0fd8173b0230@nixpkgs.nixlore.dev>
+In-Reply-To: <584170@nixpkgs.nixlore.dev>
+References: <584170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584170/commits/0fd8173b0230bf7e6b3be5b828ca9c626d38f9de
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://gitlab.freedesktop.org/poppler/poppler/-/raw/master/NEWS
+
 diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.10.0...poppler-26.11.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-    - [x] `cups-filters`
-    - [x] `gdal`
-    - [x] `gegl`
-    - [x] `inkscape`
-    - [x] `pkg-config`
-    - [x] `python-poppler-qt5`
-    - [x] `scribus`
-    - [x] `vips`
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Successfully built the following dependencies:
-  - [x] `atril`
-  - [x] `diffpdf`
-  - [x] `enlightenment.efl`
-  - [x] `gimp`
-  - [x] `kdePackages.calligra`
-  - [x] `kdePackages.poppler`
-  - [x] `libreoffice-collabora`
-  - [x] `libreoffice-stable`
-  - [x] `miktex`
-  - [x] `qpdfview`
-  - [x] `python3Packages.python-poppler`
-  - [x] `tumbler`
-  - [x] `zathuraPkgs.zathura_pdf_poppler`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584170
-base-commit: d2247579af85b3e909dc66c8ca0d50203bd14dff
+ pkgs/development/libraries/poppler/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 1e8ce6555e00..8a9f9c7ac88b 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -59,13 +59,13 @@ let
+     domain = "gitlab.freedesktop.org";
+     owner = "poppler";
+     repo = "test";
+-    rev = "48b6219b84fc0a708040cb279d51095cc4e1c603";
+-    hash = "sha256-2eH4dZs2J0CeTWrXOYEHb0Xnpfa7tX8mi7AX2E9D41U=";
++    rev = "0ef006dca68d2206387eca1d36ae06733812e387";
++    hash = "sha256-Ws6WTEa7fU9a5SO+f1yIKvOi4VHrRDP4CD1X8xafK+c=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "poppler-${suffix}";
+-  version = "26.10.0";
++  version = "26.11.0";
+ 
+   outputs = [
+     "out"
+@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://poppler.freedesktop.org/poppler-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Z5LLfGkgUAeth9LpNs7MWzox+sKatU/8MXX9trKmzjU=";
++    hash = "sha256-QcMmgBYK3fWo3XqDDkhpwB6fa+4au5HkT6vRup14KPs=";
+   };
+ 
+   nativeBuildInputs = [
