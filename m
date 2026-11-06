@@ -1,41 +1,44 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gjs: 1.90.0 -> 1.90.1
-Date: Fri, 06 Nov 2026 15:38:49 +0000
-Message-ID: <584057.patch.ae9e7654db45@nixpkgs.nixlore.dev>
-In-Reply-To: <584057@nixpkgs.nixlore.dev>
-References: <584057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.24.23 -> 2.24.25
+Date: Fri, 06 Nov 2026 16:01:31 +0000
+Message-ID: <584056.c6689265793@nixpkgs.nixlore.dev>
+In-Reply-To: <584056@nixpkgs.nixlore.dev>
+References: <584056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584057/commits/ae9e7654db45a9782d0006cda9c32a9033c2dc82
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584056#issuecomment-6689265793
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gjs/-/compare/1.90.0...1.90.1
----
- pkgs/by-name/gj/gjs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
-index b1fc5931fbb8..66df42e871ca 100644
---- a/pkgs/by-name/gj/gjs/package.nix
-+++ b/pkgs/by-name/gj/gjs/package.nix
-@@ -42,7 +42,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
--  version = "1.90.0";
-+  version = "1.90.1";
- 
-   outputs = [
-     "out"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-R+nyKx1KyoQcbEkrRJtt4y/2gJchg+Jv57mKRcXD/uE=";
-+    hash = "sha256-Bc6qgPSON4LlxEk4Vy+thj4CuMSmxVZXqZqoHbjOnvo=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584056`
+Commit: [`4eac9f55831f55438006a6ca8914eb9a62093a11`](https://github.com/NixOS/nixpkgs/commit/4eac9f55831f55438006a6ca8914eb9a62093a11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4eac9f55831f55438006a6ca8914eb9a62093a11..pull/584056/head))
+Merge: [`612685ca37b4eb7d1b6c33b7c7b1194f3632be54`](https://github.com/NixOS/nixpkgs/commit/612685ca37b4eb7d1b6c33b7c7b1194f3632be54)
+
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/42247778383/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minify
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minify
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- minify
