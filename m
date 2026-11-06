@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] psqlodbc: 18.00.0005 -> 18.00.0006
-Date: Fri, 06 Nov 2026 13:43:57 +0000
-Message-ID: <584018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psqlodbc: 18.00.0005 -> 18.00.0006
+Date: Fri, 06 Nov 2026 13:43:58 +0000
+Message-ID: <584018.patch.e79f5408ee92@nixpkgs.nixlore.dev>
+In-Reply-To: <584018@nixpkgs.nixlore.dev>
+References: <584018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584018/commits/e79f5408ee92794cceef63dfeb8b6774f939f527
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #583090.
+Release Notes:
+https://github.com/postgresql-interfaces/psqlodbc/blob/c2f7bbcd983e9b32345a0eed8be82901e182d875/docs/release.html#L13-L62
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Resolves #583043
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5fe2e3c12d3ec03d6007e43468224c40b970fff8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584018
-base-commit: a2149bfa316e49b67cf04c80f87634d42a057cbc
+ pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+index 0321375dfd98..bcd526fe9c1f 100644
+--- a/pkgs/by-name/ps/psqlodbc/package.nix
++++ b/pkgs/by-name/ps/psqlodbc/package.nix
+@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "psqlodbc";
+-  version = "18.00.0005";
++  version = "18.00.0006";
+ 
+   src = fetchFromGitHub {
+     owner = "postgresql-interfaces";
+     repo = "psqlodbc";
+     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
+-    hash = "sha256-eTTSMmV4HdhfvcswWhzXP5ZqsUD/TPpdYwjhAxtQsrs=";
++    hash = "sha256-gQQzusGCodqyCXbBqSxIpbtNqd9YSjbETOdf6o+NPe4=";
+   };
+ 
+   buildInputs = [
