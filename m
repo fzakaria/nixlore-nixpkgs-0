@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Fri, 06 Nov 2026 15:00:14 +0000
-Message-ID: <584016.merged.1793977214@nixpkgs.nixlore.dev>
-In-Reply-To: <584016@nixpkgs.nixlore.dev>
-References: <584016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppl: use canonical homepage
+Date: Fri, 06 Nov 2026 15:01:03 +0000
+Message-ID: <584037.r5802042301@nixpkgs.nixlore.dev>
+In-Reply-To: <584037@nixpkgs.nixlore.dev>
+References: <584037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584016
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584037#pullrequestreview-5802042301
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 57f1c8965649ce5bcac5118a0d2e41f1fbdc56e5.
+Approved.
+
+Thanks!
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
