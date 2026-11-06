@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-ppx_deriving_json: 6.4.1 -> 6.5.0
-Date: Fri, 06 Nov 2026 00:35:33 +0000
-Message-ID: <577458.closed.1793925333@nixpkgs.nixlore.dev>
-In-Reply-To: <577458@nixpkgs.nixlore.dev>
-References: <577458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: fix cross compilation
+Date: Fri, 06 Nov 2026 05:24:54 +0000
+Message-ID: <577514.merged.1793942694@nixpkgs.nixlore.dev>
+In-Reply-To: <577514@nixpkgs.nixlore.dev>
+References: <577514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577458
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577514
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bb5db84e22612f8bdc2a63ea0acafb77dc5793f7.
