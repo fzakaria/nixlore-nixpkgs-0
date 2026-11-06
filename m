@@ -1,49 +1,51 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@ruuda.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport release-26.05] libressl_4_3: 4.3.1 -> 4.3.4
-Date: Fri, 06 Nov 2026 21:17:13 +0000
-Message-ID: <584160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libressl_4_3: 4.3.1 -> 4.3.2
+Date: Fri, 06 Nov 2026 21:17:14 +0000
+Message-ID: <584160.patch.26a3b812d802@nixpkgs.nixlore.dev>
+In-Reply-To: <584160@nixpkgs.nixlore.dev>
+References: <584160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584160/commits/26a3b812d80222084050d7a2d5a9003829f96939
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manual backport of https://github.com/NixOS/nixpkgs/pull/533441 and part of https://github.com/NixOS/nixpkgs/pull/583345, since the patch situation is different.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d0c0d01afc8ea5d0f189fd4f4805e98b136a7299)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584160
-base-commit: a4d3801d83a3fbc97e363734ecc80ecb00aa0b87
+ pkgs/by-name/li/libressl/default.nix | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+index 4bf139efc381..6f0faa1a563d 100644
+--- a/pkgs/by-name/li/libressl/default.nix
++++ b/pkgs/by-name/li/libressl/default.nix
+@@ -151,23 +151,10 @@ in
+     ];
+   };
+ 
+-  # 4.3 was released April 2026 and will become unsupported one year after the
+-  # release of OpenBSD 7.9.
++  # 4.3 was released April 2026 and will become unsupported on May 19, 2027,
++  # one year after the release of OpenBSD 7.9.
+   libressl_4_3 = generic {
+-    version = "4.3.1";
+-    hash = "sha256-wttCrOFOfVQZgm+rNadC7G5NEnJaBRpR0M6jwQug+lA=";
+-    patches = [
+-      # Fix for https://github.com/libressl/portable/issues/1278, where LibreSSL
+-      # 4.3 started requiring executable stack because some objects were missing
+-      # a .note.GNU-stack section; will probably be included in the next release.
+-      (fetchpatch {
+-        url = "https://raw.githubusercontent.com/libressl/portable/4dae91d056c6c75ba5cf2bc5e6148b8e02239119/patches/gnu-stack.patch";
+-        hash = "sha256-Q1oWL4N8w5Zmjfq5QkTJR53NgZ4GqChSDaBicli5G2I=";
+-        # This patch is written to be applied with -p0, with no leading path
+-        # component, but Nix applies with -p1 by default, so we add it to not
+-        # break compatibility with how other patches must be applied.
+-        decode = "sed 's|^--- |--- a/|; s|^+++ |+++ b/|'";
+-      })
+-    ];
++    version = "4.3.2";
++    hash = "sha256-7fAa7iTGXWnmqe/LnUS82mgv+dTzu72V55Th36kIR7U=";
+   };
+ }
