@@ -1,54 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdatrie: enable structuredAttrs, use finalAttrs
-Date: Fri, 06 Nov 2026 17:41:19 +0000
-Message-ID: <584105.patch.48359f1757cc@nixpkgs.nixlore.dev>
-In-Reply-To: <584105@nixpkgs.nixlore.dev>
-References: <584105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-jose: mark insecure
+Date: Fri, 06 Nov 2026 17:42:18 +0000
+Message-ID: <584106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584105/commits/48359f1757cc6b98691c4f782c45721de1ceb041
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584106
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdatrie/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+closes https://github.com/NixOS/nixpkgs/issues/583046
 
-diff --git a/pkgs/by-name/li/libdatrie/package.nix b/pkgs/by-name/li/libdatrie/package.nix
-index 485b8f39c490..e24c52e0a33f 100644
---- a/pkgs/by-name/li/libdatrie/package.nix
-+++ b/pkgs/by-name/li/libdatrie/package.nix
-@@ -8,7 +8,7 @@
-   libiconv,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "libdatrie";
-   version = "2019-12-20";
-@@ -43,13 +43,15 @@ stdenv.mkDerivation rec {
-     in
-     ''
-       sed -i -e "/AC_INIT/,+3d" configure.ac
--      sed -i "5iAC_INIT(${pname},${version},[${reports}])" configure.ac
-+      sed -i "5iAC_INIT(libdatrie,${finalAttrs.version},[${reports}])" configure.ac
-     '';
- 
-   postInstall = ''
-     installManPage man/trietool.1
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://linux.thai.net/~thep/datrie/datrie.html";
-     description = "This is an implementation of double-array structure for representing trie";
-@@ -58,4 +60,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     pkgConfigModules = [ "datrie-0.2" ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584106
+base-commit: c77b467ec6b221825d05b6ccfd6acf5086848fdf
