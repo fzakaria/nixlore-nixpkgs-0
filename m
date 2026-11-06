@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: 0.3.0 -> 0.4.1
-Date: Fri, 06 Nov 2026 00:34:24 +0000
-Message-ID: <577597.closed.1793925264@nixpkgs.nixlore.dev>
-In-Reply-To: <577597@nixpkgs.nixlore.dev>
-References: <577597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: use cacert bundle instead of vendored CA bundle
+Date: Fri, 06 Nov 2026 22:39:51 +0000
+Message-ID: <577802.merged.1794004791@nixpkgs.nixlore.dev>
+In-Reply-To: <577802@nixpkgs.nixlore.dev>
+References: <577802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577597
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577802
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3533e446d971191ffd16de40e00050e3ba157767.
