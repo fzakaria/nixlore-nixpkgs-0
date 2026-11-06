@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html5-parser: 0.4.12 -> 0.5.0
-Date: Fri, 06 Nov 2026 00:37:20 +0000
-Message-ID: <567701.closed.1793925440@nixpkgs.nixlore.dev>
-In-Reply-To: <567701@nixpkgs.nixlore.dev>
-References: <567701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: 11.1.0 -> 11.1.1; add sdl3 to wrapper
+Date: Fri, 06 Nov 2026 15:25:46 +0000
+Message-ID: <568055.merged.1793978746@nixpkgs.nixlore.dev>
+In-Reply-To: <568055@nixpkgs.nixlore.dev>
+References: <568055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567701
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568055
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d7520345fcddcdd0d9ad90df01ae0647e86324ca.
