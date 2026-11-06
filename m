@@ -1,34 +1,51 @@
-From: "Fabian Haas" <29468630+hfxbse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez: fix unable to reconnect to audio devices
+Subject: [PATCH 0/1] keepassxc: fix withKeePassDocs
 Date: Fri, 06 Nov 2026 13:46:06 +0000
-Message-ID: <584022.patch.a94ca65bafc6@nixpkgs.nixlore.dev>
-In-Reply-To: <584022@nixpkgs.nixlore.dev>
-References: <584022@nixpkgs.nixlore.dev>
+Message-ID: <584023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584022/commits/a94ca65bafc60a973af36a916672d26aad6a4565
-X-GitHub-Login: hfxbse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584023
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluez/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Closes https://github.com/NixOS/nixpkgs/issues/584008
 
-diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index 72605eee52f6..abfcad463a95 100644
---- a/pkgs/by-name/bl/bluez/package.nix
-+++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -39,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=82af2beafc39510e2c4a439bf44faea711d6503f";
-       hash = "sha256-Zf5J4USdfwKe7DVfivyj2q15LPy2GkUqVUq2tE1bG6M=";
-     })
-+    # https://github.com/bluez/bluez/issues/2285
-+    (fetchpatch2 {
-+      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=b7d71e5067856b0daf2f1f73b3fc95483236610e";
-+      hash = "sha256-0+YmgVASf+aExTZ/AAvJOEUXNx03ks6n9qRiHX3CCXE=";
-+    })
-   ];
- 
-   buildInputs = [
+Build failure only occurs when the package is overridden to set `withKeePassDocs` to `false`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584023
+base-commit: ff81aaad67fdc2f2fb674a781777d6947220a91b
