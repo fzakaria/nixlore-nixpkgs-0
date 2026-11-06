@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: 1.89.0 -> 1.91.0
-Date: Fri, 06 Nov 2026 01:24:49 +0000
-Message-ID: <583794.c6674136120@nixpkgs.nixlore.dev>
-In-Reply-To: <583794@nixpkgs.nixlore.dev>
-References: <583794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.24.1 -> 3.25.0
+Date: Fri, 06 Nov 2026 01:27:44 +0000
+Message-ID: <583772.c6674202261@nixpkgs.nixlore.dev>
+In-Reply-To: <583772@nixpkgs.nixlore.dev>
+References: <583772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583794#issuecomment-6674136120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583772#issuecomment-6674202261
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583794`
-Commit: [`106b83162c884a80f53bc55a542c7bb3cfc54485`](https://github.com/NixOS/nixpkgs/commit/106b83162c884a80f53bc55a542c7bb3cfc54485) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/106b83162c884a80f53bc55a542c7bb3cfc54485..pull/583794/head))
-Merge: [`4d3684a8506f9f524d216548836775b6c1749b17`](https://github.com/NixOS/nixpkgs/commit/4d3684a8506f9f524d216548836775b6c1749b17)
+Command: `nixpkgs-review pr 583772`
+Commit: [`e836411708b0b384828c79c4343cee8b555dcf2e`](https://github.com/NixOS/nixpkgs/commit/e836411708b0b384828c79c4343cee8b555dcf2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e836411708b0b384828c79c4343cee8b555dcf2e..pull/583772/head))
+Merge: [`b36434c31347ca66e8ac7386fbf3ffdbbc5b8318`](https://github.com/NixOS/nixpkgs/commit/b36434c31347ca66e8ac7386fbf3ffdbbc5b8318)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42140437283/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42141373479/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xank3rnxyig7avp0p3bdj5dh21awi3h4-oxlint-1.91.0 \
-  /nix/store/wdv6crk0vnz4ns223njh9bpgbzh3y5lw-vscode-extension-oxc-oxc-vscode-1.64.1
+  /nix/store/4lsndwqm7r3nl8lja0z9v62wnklkc4gb-okteto-3.25.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,29 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/68kvi3zss3yll5g3wygknk11ssbfqjmv-oxlint-1.91.0 \
-  /nix/store/d47k4l5s648v90gsiwmk3rbk0mbw16bp-vscode-extension-oxc-oxc-vscode-1.64.1
+  /nix/store/d9l8sqkxm8z1gdvpcnpn6cjl26fqxbqa-okteto-3.25.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- oxlint
-- vscode-extensions.oxc.oxc-vscode
+- okteto
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- oxlint
-- vscode-extensions.oxc.oxc-vscode
+- okteto
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- oxlint
-- vscode-extensions.oxc.oxc-vscode
+- okteto
