@@ -1,30 +1,70 @@
 From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] devpi-client: add confus as maintainer
-Date: Fri, 06 Nov 2026 17:30:01 +0000
-Message-ID: <584100.patch.21c44adc3f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.devpi-common: 4.1.1 -> 4.1.2
+Date: Fri, 06 Nov 2026 17:30:02 +0000
+Message-ID: <584100.patch.6c089ceff08e@nixpkgs.nixlore.dev>
 In-Reply-To: <584100@nixpkgs.nixlore.dev>
 References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/21c44adc3f0af3b907bbb323ce816f3729d64f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/6c089ceff08ec78ed6cede4b73219c07ac8e077b
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devpi-client/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Removes no longer used `tomli` dependency.
 
-diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
-index 2b4b2e052dbd..53a5aa3efc43 100644
---- a/pkgs/by-name/de/devpi-client/package.nix
-+++ b/pkgs/by-name/de/devpi-client/package.nix
-@@ -77,6 +77,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     changelog = "https://github.com/devpi/devpi/blob/client-${finalAttrs.version}/client/CHANGELOG";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      confus
-       lewo
-       makefu
-     ];
+Move `packaging-legacy` from testing inputs to `dependencies`. It is
+a runtime dependency upstream (found by and with with [friendly consent
+from @srhb](
+https://github.com/NixOS/nixpkgs/pull/600325#issuecomment-7590600607)).
+---
+ .../python-modules/devpi-common/default.nix            | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
+index 25777bb64fe6..3dd31ec5bde5 100644
+--- a/pkgs/development/python-modules/devpi-common/default.nix
++++ b/pkgs/development/python-modules/devpi-common/default.nix
+@@ -8,24 +8,23 @@
+ 
+   # dependencies
+   lazy,
++  packaging-legacy,
+   requests,
+-  tomli,
+ 
+   # tests
+-  packaging-legacy,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "devpi-common";
+-  version = "4.1.1";
++  version = "4.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "devpi";
+     repo = "devpi";
+     tag = "common-${finalAttrs.version}";
+-    hash = "sha256-YFY2iLnORzFxnfGYU2kCpJL8CZi+lALIkL1bRpfd4NE=";
++    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
+   };
+ 
+   postPatch = ''
+@@ -42,12 +41,11 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     lazy
+     requests
+-    tomli
++    packaging-legacy
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    packaging-legacy
+   ];
+ 
+   pythonImportsCheck = [ "devpi_common" ];
