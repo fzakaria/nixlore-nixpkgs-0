@@ -1,42 +1,68 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.teslemetry-stream: 1.2.0 -> 1.3.0
-Date: Fri, 06 Nov 2026 01:24:30 +0000
-Message-ID: <583840.patch.cd43cd7a8ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.pyrail: 0.4.1 -> 0.6.1
+Date: Fri, 06 Nov 2026 01:24:31 +0000
+Message-ID: <583840.patch.179e1d96bf8c@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/cd43cd7a8ffdcd2bbb5dc15170ea6f683c0127d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/179e1d96bf8cb2dcc3f681622cd16ec077f5d42a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teslemetry/python-teslemetry-stream/compare/v1.2.0...v1.3.0
-
-Changelog: https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v1.3.0
+Changelog: https://github.com/tjorim/pyrail/releases/tag/v0.6.1
 ---
- pkgs/development/python-modules/teslemetry-stream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyrail/default.nix         | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
-index 8f307988a2cd..43b1704ed141 100644
---- a/pkgs/development/python-modules/teslemetry-stream/default.nix
-+++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/pyrail/default.nix b/pkgs/development/python-modules/pyrail/default.nix
+index ce1f523c733d..360e8cd43004 100644
+--- a/pkgs/development/python-modules/pyrail/default.nix
++++ b/pkgs/development/python-modules/pyrail/default.nix
+@@ -1,10 +1,11 @@
+ {
++  lib,
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  lib,
++  hatch-vcs,
++  hatchling,
+   mashumaro,
+-  poetry-core,
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -12,19 +13,27 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "teslemetry-stream";
--  version = "1.2.0";
-+  version = "1.3.0";
+ buildPythonPackage rec {
+   pname = "pyrail";
+-  version = "0.4.1";
++  version = "0.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Teslemetry";
-     repo = "python-teslemetry-stream";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6Dv00IXc92DRs7llGi9G+aRNnKCvGlbisuqVa5F7TD4=";
-+    hash = "sha256-nznyXrWtP5OPW9JgpznIku5FxPw6IvJOOGPjDMyNzsM=";
+     owner = "tjorim";
+     repo = "pyrail";
+     tag = "v${version}";
+-    hash = "sha256-MFsFtspL9cmhwu2oo8wx0Sjx2VpQe92JP9e0M7U8CL8=";
++    hash = "sha256-nQmlZn+F4JzZZf3xmdlwh5vDvhbnw9iTa5BGAJyl7t4=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+ 
+-  build-system = [ poetry-core ];
++  pythonRelaxDeps = [
++    "aiohttp"
++    "mashumaro"
++  ];
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
+ 
+   dependencies = [
+     aiohttp
