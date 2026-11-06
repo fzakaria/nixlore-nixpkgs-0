@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tinygrad: disable tests that fail on all platforms, adopt
-Date: Fri, 06 Nov 2026 21:09:59 +0000
-Message-ID: <584110.merged.1793999399@nixpkgs.nixlore.dev>
-In-Reply-To: <584110@nixpkgs.nixlore.dev>
-References: <584110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.30 -> 1.4.31
+Date: Fri, 06 Nov 2026 21:10:09 +0000
+Message-ID: <584143.r5807017969@nixpkgs.nixlore.dev>
+In-Reply-To: <584143@nixpkgs.nixlore.dev>
+References: <584143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584143#pullrequestreview-5807017969
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea09bcd9c879ee563c44134f4c26a4a045874946.
+Approved.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
