@@ -1,58 +1,49 @@
-From: "nix-julia" <nix-julia2@proton.me>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterbridge-org: init at 1.26.1-unstable-2026-10-24
-Date: Fri, 06 Nov 2026 19:15:43 +0000
-Message-ID: <584132.patch.2c2b48f8e0b8@nixpkgs.nixlore.dev>
-In-Reply-To: <584132@nixpkgs.nixlore.dev>
-References: <584132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libinput: move to by-name, modernize
+Date: Fri, 06 Nov 2026 19:16:39 +0000
+Message-ID: <584133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584132/commits/2c2b48f8e0b88a9704c73c54997448a5138b9b9c
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584133
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matterbridge-org/package.nix | 33 ++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ma/matterbridge-org/package.nix
+Noticed in #564171 that the package wasn't in by-name yet.
 
-diff --git a/pkgs/by-name/ma/matterbridge-org/package.nix b/pkgs/by-name/ma/matterbridge-org/package.nix
-new file mode 100644
-index 000000000000..25ad91902012
---- /dev/null
-+++ b/pkgs/by-name/ma/matterbridge-org/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule {
-+  pname = "matterbridge-org";
-+  version = "1.26.1-unstable-2026-10-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "matterbridge-org";
-+    repo = "matterbridge";
-+    rev = "ef72d19f9d88e00032dfa8062d7920a67466491f";
-+    hash = "sha256-GjXoRgQt0AOeVVazAPT4APqfLmgr6vtmdWEJ+OUL5Ls=";
-+  };
-+
-+  vendorHash = "sha256-8p3r3PfqdY2y/FPgmq6SCG1wZhgZ3soCfjKRyvXdGq0=";
-+
-+  __structuredAttrs = true;
-+
-+  subPackages = [ "." ];
-+
-+  tags = [ "goolm" ];
-+
-+  meta = {
-+    description = "matterbridge community-maintained fork";
-+    homepage = "https://github.com/matterbridge-org/matterbridge";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ tobiasBora ];
-+    mainProgram = "matterbridge";
-+  };
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584133
+base-commit: 690bb3c69cd45e98978c628876c425347c5f74b8
