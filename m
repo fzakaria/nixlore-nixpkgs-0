@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.3.2 -> 1.4
-Date: Fri, 06 Nov 2026 13:24:05 +0000
-Message-ID: <583641.r5800664050@nixpkgs.nixlore.dev>
-In-Reply-To: <583641@nixpkgs.nixlore.dev>
-References: <583641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/filesender: re-introduce
+Date: Fri, 06 Nov 2026 13:47:48 +0000
+Message-ID: <583660.r5800930926@nixpkgs.nixlore.dev>
+In-Reply-To: <583660@nixpkgs.nixlore.dev>
+References: <583660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583641#pullrequestreview-5800664050
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583660#pullrequestreview-5800930926
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may be merged for 26.11
+Approved.
+
+Thank you very much Fedi. Nice work.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
