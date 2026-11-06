@@ -1,66 +1,80 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.greeclimate: 3.2.0 -> 3.5.2
-Date: Fri, 06 Nov 2026 01:24:36 +0000
-Message-ID: <583840.patch.0e056f91da01@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.evohome-async: 2.1.0 -> 3.1.0
+Date: Fri, 06 Nov 2026 01:24:37 +0000
+Message-ID: <583840.patch.3ad65acfdd96@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/0e056f91da014d3b3b8d6171cc1ff9f25eafacc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/3ad65acfdd9633f90f26ac018e98eb4fe3b1567a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cmroche/greeclimate/blob/refs/tags/v3.5.2/CHANGELOG.md
+Changelog: https://github.com/zxdavb/evohome-async/releases/tag/v3.1.0
 ---
- .../python-modules/greeclimate/default.nix         | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/evohome-async/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
-index d1843a11a767..7b39b778ff80 100644
---- a/pkgs/development/python-modules/greeclimate/default.nix
-+++ b/pkgs/development/python-modules/greeclimate/default.nix
-@@ -2,33 +2,37 @@
+diff --git a/pkgs/development/python-modules/evohome-async/default.nix b/pkgs/development/python-modules/evohome-async/default.nix
+index f6f8daa0df96..69b30b725633 100644
+--- a/pkgs/development/python-modules/evohome-async/default.nix
++++ b/pkgs/development/python-modules/evohome-async/default.nix
+@@ -2,7 +2,6 @@
    lib,
+   aiofiles,
+   aiohttp,
+-  aioresponses,
+   aiozoneinfo,
+   asyncclick,
    buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
--  netifaces,
-+  gitMinimal,
-+  ifaddr,
-   pycryptodome,
+@@ -11,26 +10,28 @@
+   hatchling,
+   hatch-vcs,
+   keyring,
++  probatio,
    pytest-asyncio,
+   pytest-freezer,
    pytestCheckHook,
-+  setuptools,
+   pyyaml,
+   syrupy,
+-  voluptuous,
  }:
  
- buildPythonPackage rec {
-   pname = "greeclimate";
--  version = "3.2.0";
-+  version = "3.5.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "evohome-async";
+-  version = "2.1.0";
++  version = "3.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cmroche";
-     repo = "greeclimate";
-     tag = "v${version}";
--    hash = "sha256-lDsMx08BDaUZwmT9afwj9SOMovOftNOlfNV5btSAW8E=";
-+    hash = "sha256-qtdMEN4zMAA28/Co+T9HDu7OuRjTMdTRXJnWPiwuTSY=";
+     owner = "zxdavb";
+     repo = "evohome-async";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1wWUYhDj8lO8q8YF251z9uQDQTozTf5kIUjrNLrNdQA=";
++    hash = "sha256-NoaW5wSOdYcWXPuK/mqSwaVoeh8N0uyNw08ih/729WM=";
    };
  
-+  pythonRelaxDeps = [ "pycryptodome" ];
++  pythonRelaxDeps = [ "aiohttp" ];
 +
-   build-system = [ setuptools ];
- 
+   build-system = [
+     hatchling
+     hatch-vcs
+@@ -39,7 +40,7 @@ buildPythonPackage (finalAttrs: {
    dependencies = [
--    netifaces
-+    ifaddr
-     pycryptodome
+     aiohttp
+     aiozoneinfo
+-    voluptuous
++    probatio
    ];
+ 
+   optional-dependencies = {
+@@ -52,7 +53,6 @@ buildPythonPackage (finalAttrs: {
+   };
  
    nativeCheckInputs = [
-+    gitMinimal
+-    aioresponses
      pytest-asyncio
+     pytest-freezer
      pytestCheckHook
-   ];
