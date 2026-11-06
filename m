@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino7: 2.5.6 -> 7.5.5
-Date: Wed, 04 Nov 2026 19:22:39 +0000
-Message-ID: <579936.closed.1793820159@nixpkgs.nixlore.dev>
-In-Reply-To: <579936@nixpkgs.nixlore.dev>
-References: <579936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: fix github account renames and deletions
+Date: Fri, 06 Nov 2026 07:56:00 +0000
+Message-ID: <579984.c6680087579@nixpkgs.nixlore.dev>
+In-Reply-To: <579984@nixpkgs.nixlore.dev>
+References: <579984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579936
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984#issuecomment-6680087579
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@notaclementine will fix his Part in #583870
