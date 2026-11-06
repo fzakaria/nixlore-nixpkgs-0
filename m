@@ -1,23 +1,22 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: fix withKeePassDocs
-Date: Fri, 06 Nov 2026 15:58:07 +0000
-Message-ID: <584023.c6689189288@nixpkgs.nixlore.dev>
-In-Reply-To: <584023@nixpkgs.nixlore.dev>
-References: <584023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: add ethancedwards8 as darwin maintainer
+Date: Fri, 06 Nov 2026 16:21:17 +0000
+Message-ID: <584050.rc4494790983@nixpkgs.nixlore.dev>
+In-Reply-To: <584050.rc4494224760@nixpkgs.nixlore.dev>
+References: <584050@nixpkgs.nixlore.dev> <584050.rc4494224760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584023#issuecomment-6689189288
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584050#discussion_r4494790983
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron ... 
+> diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+> @@ -159,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        tornax
+>        otavio
+>        oluceps
+> +      ethancedwards8 # darwin
 
-(real human typing here)
-
-Thanks for your work to fix this. I riffed with Claude to get my (nix-darwin and home-manager) setup working after this morning's rebuild. Out of that, I had Claude post the above as additional information for you.
-
-Let me know if it makes sense.
-
-Thank you for your work on nix!
+FWIW I have this same comment in firefox for myself.
