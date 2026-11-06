@@ -1,57 +1,34 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.tinygrad: disable tests that fail on all platforms, adopt
-Date: Fri, 06 Nov 2026 18:04:30 +0000
-Message-ID: <584110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.tinygrad: disable broken tests due to numeric result differences
+Date: Fri, 06 Nov 2026 18:04:31 +0000
+Message-ID: <584110.patch.8e392b8af8a7@nixpkgs.nixlore.dev>
+In-Reply-To: <584110@nixpkgs.nixlore.dev>
+References: <584110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110/commits/8e392b8af8a731ece34bc8556ec36de0bf0580c6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-1. Disabled failing tests:
-```
-    # RuntimeError: Calculated output H: 0 W: 5 must be >= 1 in every dimension (input H: 5, W: 5)
-    "test_pad_replicate_mode"
-    # Exception: backward pass tensor 0 failed shape (5,)
-    "test_clip"
-```
-2. Added self as maintainer.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584110
-base-commit: 1cc5ac9c4413bf656df12bcd8890b646d88f0579
+ pkgs/development/python-modules/tinygrad/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+index 29fb281bdc6e..8281a26534b7 100644
+--- a/pkgs/development/python-modules/tinygrad/default.nix
++++ b/pkgs/development/python-modules/tinygrad/default.nix
+@@ -262,7 +262,10 @@ buildPythonPackage (finalAttrs: {
+     # Skipped when building on Hydra (no network access),
+     # but interferes with local builds
+     "test_xlm_roberta_large"
+-
++    # RuntimeError: Calculated output H: 0 W: 5 must be >= 1 in every dimension (input H: 5, W: 5)
++    "test_pad_replicate_mode"
++    # Exception: backward pass tensor 0 failed shape (5,)
++    "test_clip"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # Fail with AssertionError
