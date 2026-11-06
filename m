@@ -1,27 +1,17 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordcraft: add macOS bundle and disable failing tests
-Date: Fri, 06 Nov 2026 12:39:09 +0000
-Message-ID: <582006.c6685014974@nixpkgs.nixlore.dev>
-In-Reply-To: <582006@nixpkgs.nixlore.dev>
-References: <582006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add mykiwi
+Date: Fri, 06 Nov 2026 14:15:28 +0000
+Message-ID: <581970.r5801328264@nixpkgs.nixlore.dev>
+In-Reply-To: <581970@nixpkgs.nixlore.dev>
+References: <581970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582006#issuecomment-6685014974
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581970#pullrequestreview-5801328264
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582006`
-Commit: `94ffc9258602644390c8b405aa6b61897a23acd3`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- wordcraft
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
