@@ -1,16 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
-Date: Thu, 05 Nov 2026 13:23:17 +0000
-Message-ID: <525946.c6659101355@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goarista: 0-unstable-2025-12-01 -> untagged-ac532b8620c4bd49962c-unstable-2026-09-27
+Date: Fri, 06 Nov 2026 00:42:27 +0000
+Message-ID: <525612.c6673471069@nixpkgs.nixlore.dev>
+In-Reply-To: <525612@nixpkgs.nixlore.dev>
+References: <525612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-6659101355
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525612#issuecomment-6673471069
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the zammad + elasticsearch upgrade from 26.05 to this again and it worked fine.
-I personally don't use and don't know much about the ELK stack stuff, so I would prefer if other people could test that as well.
+#581549
