@@ -1,15 +1,24 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.vcfloat: support Rocq 9.0 to 9.2, add missing releases
-Date: Fri, 06 Nov 2026 12:18:12 +0000
-Message-ID: <583210.c6684636384@nixpkgs.nixlore.dev>
-In-Reply-To: <583210@nixpkgs.nixlore.dev>
-References: <583210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.ppx_windtrap: init at 0.1.0; ocamlPackages.{matrix,mosaic,toffee}: init at 0.1.0; ocamlPackages.k7: init at 0.9.0; ocamlPackages.{console,console-eio}: init at 0.9.0
+Date: Fri, 06 Nov 2026 12:48:34 +0000
+Message-ID: <583240.c6685183194@nixpkgs.nixlore.dev>
+In-Reply-To: <583240@nixpkgs.nixlore.dev>
+References: <583240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583210#issuecomment-6684636384
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#issuecomment-6685183194
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case you want to use an older version, for completes. Now, I have everything on 9.x but just 2 weeks ago I had one project I had to use 8.x. Easy to overwrite this way.
+```console
+$ nix-build --no-out-link -A ocamlPackages.ppx_windtrap -A ocamlPackages.matrix -A ocamlPackages.mosaic -A ocamlPackages.toffee -A ocamlPackages.k7 -A ocamlPackages.console -A ocamlPackages.console-eio
+/nix/store/phmrbgdsnv5bg1bhs12snk0ci12lbnnl-ocaml5.5.1-ppx_windtrap-0.1.0
+/nix/store/cp9b3xjx4gg6w0qk1rqhv204fd7m1nhf-ocaml5.5.1-matrix-0.1.0
+/nix/store/anr8sdscbsw0p68whpkvcmzpcqwlh4fl-ocaml5.5.1-mosaic-0.1.0
+/nix/store/zirz4fxjh1s1pbhjr95a7jqmav7sk6jc-ocaml5.5.1-toffee-0.1.0
+/nix/store/ziq942p0idaqnar8w0jvkymcpzag5p9z-ocaml5.5.1-k7-0.9.0
+/nix/store/dpkyvgpk0jaa0f91piivkinbm22vlvzn-ocaml5.5.1-console-0.9.0
+/nix/store/bjsqckvb06w8dkmwx2x4ymn91l996nq0-ocaml5.5.1-console-eio-0.9.0
+```
