@@ -1,42 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.matter-python-client: 1.4.0 -> 1.5.5
-Date: Fri, 06 Nov 2026 01:24:29 +0000
-Message-ID: <583840.patch.c30ad26ad60f@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.teslemetry-stream: 1.2.0 -> 1.3.0
+Date: Fri, 06 Nov 2026 01:24:30 +0000
+Message-ID: <583840.patch.cd43cd7a8ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/c30ad26ad60ff58c657dd7ee698ca891582afe2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/cd43cd7a8ffdcd2bbb5dc15170ea6f683c0127d7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matter-js/matterjs-server/compare/v1.4.0...v1.5.5
+Diff: https://github.com/Teslemetry/python-teslemetry-stream/compare/v1.2.0...v1.3.0
 
-Changelog: https://github.com/matter-js/matterjs-server/blob/v1.5.5/CHANGELOG.md
+Changelog: https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v1.3.0
 ---
- .../python-modules/matter-python-client/default.nix           | 4 ++--
+ pkgs/development/python-modules/teslemetry-stream/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matter-python-client/default.nix b/pkgs/development/python-modules/matter-python-client/default.nix
-index 040b2e2de3b6..71c60e5a7206 100644
---- a/pkgs/development/python-modules/matter-python-client/default.nix
-+++ b/pkgs/development/python-modules/matter-python-client/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
+index 8f307988a2cd..43b1704ed141 100644
+--- a/pkgs/development/python-modules/teslemetry-stream/default.nix
++++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "matter-python-client";
--  version = "1.4.0";
-+  version = "1.5.5";
+   pname = "teslemetry-stream";
+-  version = "1.2.0";
++  version = "1.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "matter-js";
-     repo = "matterjs-server";
+     owner = "Teslemetry";
+     repo = "python-teslemetry-stream";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-eJSDTg00H/G2pPdVC23HiLLjPA8n1vCpqpAZgtUXl78=";
-+    hash = "sha256-A5TjsRVtIXzaFOYzy1kR0Rbdh41HqXmayM17Dg1c8eA=";
+-    hash = "sha256-6Dv00IXc92DRs7llGi9G+aRNnKCvGlbisuqVa5F7TD4=";
++    hash = "sha256-nznyXrWtP5OPW9JgpznIku5FxPw6IvJOOGPjDMyNzsM=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python_client";
+   build-system = [ setuptools ];
