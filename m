@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-10-24 -> 0-unstable-2026-11-04
-Date: Fri, 06 Nov 2026 01:45:22 +0000
-Message-ID: <583623.c6674607107@nixpkgs.nixlore.dev>
-In-Reply-To: <583623@nixpkgs.nixlore.dev>
-References: <583623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.51.1 -> 1.52.0
+Date: Fri, 06 Nov 2026 01:51:53 +0000
+Message-ID: <583617.c6674701020@nixpkgs.nixlore.dev>
+In-Reply-To: <583617@nixpkgs.nixlore.dev>
+References: <583617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583623#issuecomment-6674607107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583617#issuecomment-6674701020
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583623`
-Commit: [`34b44887b2196b483bd5ad089433a16761bf5f51`](https://github.com/NixOS/nixpkgs/commit/34b44887b2196b483bd5ad089433a16761bf5f51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34b44887b2196b483bd5ad089433a16761bf5f51..pull/583623/head))
-Merge: [`312504292df65099a01fec2141586d1ee4dd0cd6`](https://github.com/NixOS/nixpkgs/commit/312504292df65099a01fec2141586d1ee4dd0cd6)
+Command: `nixpkgs-review pr 583617`
+Commit: [`c2dcc9e72527362a1df6f07b95d361a7098ae6f8`](https://github.com/NixOS/nixpkgs/commit/c2dcc9e72527362a1df6f07b95d361a7098ae6f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2dcc9e72527362a1df6f07b95d361a7098ae6f8..pull/583617/head))
+Merge: [`23adb8a1bf385bfd6c2b52f6130ecbeedda8d126`](https://github.com/NixOS/nixpkgs/commit/23adb8a1bf385bfd6c2b52f6130ecbeedda8d126)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42141460192/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42145112899/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0np671ik8vija9ma5ii24vm866wm74k2-libretro-stella-0-unstable-2026-11-04 \
-  /nix/store/kx5a4fac2nb9dg56l1xaiqw39pc1iq42-retroarch-with-cores-1.22.2 \
-  /nix/store/5541n7nlx0hnm10jsznddkdlrbkb1hhs-retroarch-with-cores-1.22.2
+  /nix/store/2qnry1r8lqbqrmhpxjgs0nj83sa5viia-typos-1.52.0
 ```
 - `aarch64-linux`
 ```shell
@@ -44,24 +42,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lrxjq93jgv1kwz5ls7f1jsnp9dvmnyai-retroarch-with-cores-1.22.2 \
-  /nix/store/9kqm4jyh4b7r70fxxiyjrlc18f382n80-libretro-stella-0-unstable-2026-11-04 \
-  /nix/store/q2hbxlcy1f1s5h993gifk20smyk0ppqs-retroarch-with-cores-1.22.2
+  /nix/store/45ynzrl9mgyn2r9fchf9jr9jr24qyjgh-typos-1.52.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/4dc4h984zv9dha8z0rzchpamkkfw9xv1-typos-1.52.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- libretro.stella
-- retroarch-free
-- retroarch-full
+- typos
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- libretro.stella
-- retroarch-free
-- retroarch-full
+- typos
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typos
