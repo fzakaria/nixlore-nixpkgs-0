@@ -1,67 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.pychromecast: 14.0.10 -> 14.1.1
-Date: Fri, 06 Nov 2026 01:24:49 +0000
-Message-ID: <583840.patch.761c88f11c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.lifx-emulator-core: 3.12.7 -> 3.15.0
+Date: Fri, 06 Nov 2026 01:24:50 +0000
+Message-ID: <583840.patch.97e75270a421@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/761c88f11c5d3dfe733b5e8f5529aae2862739e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/97e75270a421c1509d0119619257da9cef3c3578
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.1.1
 ---
- .../python-modules/pychromecast/default.nix        | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../development/python-modules/lifx-emulator-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 13876af9da69..237a224c47ac 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -4,26 +4,27 @@
-   casttube,
-   fetchFromGitHub,
-   protobuf,
-+  pytestCheckHook,
-   setuptools,
-   zeroconf,
- }:
+diff --git a/pkgs/development/python-modules/lifx-emulator-core/default.nix b/pkgs/development/python-modules/lifx-emulator-core/default.nix
+index c5ce936ecea1..a9964779c6a5 100644
+--- a/pkgs/development/python-modules/lifx-emulator-core/default.nix
++++ b/pkgs/development/python-modules/lifx-emulator-core/default.nix
+@@ -14,14 +14,14 @@
  
- buildPythonPackage rec {
-   pname = "pychromecast";
--  version = "14.0.10";
-+  version = "14.1.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "lifx-emulator-core";
+-  version = "3.12.7";
++  version = "3.15.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "pychromecast";
-     tag = version;
--    hash = "sha256-m9rucHSiApT0Xqkf4sjVRehcGGgvbaoGgbT/s3SLxKI=";
-+    hash = "sha256-XoJUo/tTicv3jIzhgXovu+EBPVftRutkha4ZfdUWLvw=";
+     owner = "Djelibeybi";
+     repo = "lifx-emulator";
+     tag = "core-v${finalAttrs.version}";
+-    hash = "sha256-Asb/n37gU1RqinqtVvbOAu4GHZmEbkkdzg2DmyFuHLo=";
++    hash = "sha256-hAVFssX6rTTW99C0v/C3WBOZq5xkhAq0MEGIZwwH4bk=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--       --replace-fail "setuptools>=65.6,<83.0" setuptools \
--       --replace-fail "wheel>=0.37.1,<0.47.0" wheel
-+       --replace-fail "setuptools>=65.6,<85.0" setuptools \
-+       --replace-fail "wheel>=0.37.1,<0.49.0" wheel
-   '';
- 
-   build-system = [ setuptools ];
-@@ -34,8 +35,9 @@ buildPythonPackage rec {
-     zeroconf
-   ];
- 
--  # no tests available
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "pychromecast" ];
- 
+   sourceRoot = "${finalAttrs.src.name}/packages/lifx-emulator-core";
