@@ -1,8 +1,8 @@
 From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.defeatbeta-api: init at 0.0.63
-Date: Fri, 06 Nov 2026 11:29:58 +0000
-Message-ID: <582902.closed.1793964598@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 11:30:03 +0000
+Message-ID: <582902.reopened.1793964603@nixpkgs.nixlore.dev>
 In-Reply-To: <582902@nixpkgs.nixlore.dev>
 References: <582902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
