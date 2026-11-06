@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flashinfer-jit-cache: replace FP4 dequantization patch with substituteInPlace
-Date: Fri, 06 Nov 2026 12:58:55 +0000
-Message-ID: <583971.r5800387346@nixpkgs.nixlore.dev>
-In-Reply-To: <583971@nixpkgs.nixlore.dev>
-References: <583971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python316FreeThreading: build from python316
+Date: Fri, 06 Nov 2026 13:03:53 +0000
+Message-ID: <583990.merged.1793970233@nixpkgs.nixlore.dev>
+In-Reply-To: <583990@nixpkgs.nixlore.dev>
+References: <583990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583971#pullrequestreview-5800387346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583990
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as d30f96fe7773375827243294ffc252d9c31caaee.
