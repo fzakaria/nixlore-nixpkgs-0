@@ -1,79 +1,42 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.broadlink-async: init at 1.2.0
-Date: Fri, 06 Nov 2026 01:23:30 +0000
-Message-ID: <583840.patch.10c2a97ef244@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.nextdns: 5.1.0 -> 5.2.0
+Date: Fri, 06 Nov 2026 01:23:31 +0000
+Message-ID: <583840.patch.cc6634b97795@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/10c2a97ef244feee923e2ada6d56e99ce1fb1323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/cc6634b977951fa5646770c670887d114f81b878
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../broadlink-async/default.nix               | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/broadlink-async/default.nix
+Diff: https://github.com/bieniu/nextdns/compare/5.1.0...5.2.0
 
-diff --git a/pkgs/development/python-modules/broadlink-async/default.nix b/pkgs/development/python-modules/broadlink-async/default.nix
-new file mode 100644
-index 000000000000..4db2a5313295
---- /dev/null
-+++ b/pkgs/development/python-modules/broadlink-async/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "broadlink-async";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "DAB-LABS";
-+    repo = "broadlink-async";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AyiyiYUUl1n0rs9CpeeigXo8ArpFDJwoSVmJt8zk484=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ cryptography ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "broadlink_async" ];
-+
-+  meta = {
-+    description = "Python API for controlling Broadlink devices";
-+    homepage = "https://github.com/DAB-LABS/broadlink-async";
-+    changelog = "https://github.com/DAB-LABS/broadlink-async/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae49a1dcc139..13c9287f5137 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2722,6 +2722,8 @@ self: super: with self; {
+Changelog: https://github.com/bieniu/nextdns/releases/tag/5.2.0
+---
+ pkgs/development/python-modules/nextdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
+index 025270c3f62e..8e43f9f3312b 100644
+--- a/pkgs/development/python-modules/nextdns/default.nix
++++ b/pkgs/development/python-modules/nextdns/default.nix
+@@ -16,14 +16,14 @@
  
-   broadlink = callPackage ../development/python-modules/broadlink { };
+ buildPythonPackage (finalAttrs: {
+   pname = "nextdns";
+-  version = "5.1.0";
++  version = "5.2.0";
+   pyproject = true;
  
-+  broadlink-async = callPackage ../development/python-modules/broadlink-async { };
-+
-   brother = callPackage ../development/python-modules/brother { };
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = "nextdns";
+     tag = finalAttrs.version;
+-    hash = "sha256-+ih7QHmtQmWsi6HZZ3xepYBDYlCOyMKo0pQtr6oXpFs=";
++    hash = "sha256-Z/t2bqiDOfl6QbKAUPUEawNDB9de9hbkzWbDvhTL1T4=";
+   };
  
-   brother-ql-next = callPackage ../development/python-modules/brother-ql-next { };
+   build-system = [ setuptools ];
