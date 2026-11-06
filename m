@@ -1,15 +1,700 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FrankenPHP before 1.13.4 Cross-Request Response Header Leak in Worker Mode
-Date: Fri, 06 Nov 2026 18:17:12 +0000
-Message-ID: <583719.closed.1793989032@nixpkgs.nixlore.dev>
-In-Reply-To: <583719@nixpkgs.nixlore.dev>
-References: <583719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.41.0 -> 0.42.0
+Date: Fri, 06 Nov 2026 18:39:38 +0000
+Message-ID: <583691.c6692545803@nixpkgs.nixlore.dev>
+In-Reply-To: <583691@nixpkgs.nixlore.dev>
+References: <583691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583719
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691#issuecomment-6692545803
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 583691`
+Commit: [`5406d6964efed6343b220c674296cdc64edaa660`](https://github.com/NixOS/nixpkgs/commit/5406d6964efed6343b220c674296cdc64edaa660) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5406d6964efed6343b220c674296cdc64edaa660..pull/583691/head))
+Merge: [`8a7350478e32186cd82c8819571d3a66e5abdbe5`](https://github.com/NixOS/nixpkgs/commit/8a7350478e32186cd82c8819571d3a66e5abdbe5)
+
+Triggered by @SamLukeYes (12882091)
+Logs: https://github.com/SamLukeYes/nixpkgs-review-gha/actions/runs/42220267776/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://samlukeyes123.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    samlukeyes123.cachix.org-1:AsNJmUZGo73EYpBhz2w/XuysdNXxvf6WcZO7qWVh2TQ=
+  ' \
+  /nix/store/am9wg2dqpg4jz80gwc5kj7ckv5dsgr9m-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/i8nx7gm3wm6iaarbf7dljph00vzmbkqq-hydrus-692 \
+  /nix/store/4hgxmdg8xwfqkjaznm8niyfwybgndspz-musicpod-2.16.0-pubcache \
+  /nix/store/3y6cbnj00rm0wfxnxinq8c88d9v9ynyd-vidcutter-6.0.5.3 \
+  /nix/store/s61cjq2fgk3as31kgic3j2lsdf74ig89-flet-client-flutter-0.80.0-debug \
+  /nix/store/gndhby1hnrb86fsdv8k04s7a5cd5ww8j-fladder-0.11.1 \
+  /nix/store/p6ncrk3mcjbizna07qs4q1dzxi9l6x02-mpvqt-1.2.1 \
+  /nix/store/jgfv77zzzmf3dc6wsqx08vzwq7zqj4p4-mpv-0.42.0 \
+  /nix/store/8qzrr0fk6k682jdnfx9r31rqfklqd4s1-jellyfin-mpv-shim-3.3.0 \
+  /nix/store/mwxpg42s32jl9887pd3gm8pr2zazvd77-haruna-1.9.0 \
+  /nix/store/f7zk0fc3dbm5w13jrm41sc87vw913xvp-plezy-2.25.0-debug \
+  /nix/store/l7gmcay8c2lwcszgp3qinj9habng2czh-stremio-linux-shell-1.2.2 \
+  /nix/store/89hrlzx58080jm37r036m7hw8wqj10aq-jellyfin-tui-1.6.0 \
+  /nix/store/h4vsjy78w26602dgwr2l3z6wcyvwznrr-musicpod-2.16.0 \
+  /nix/store/y4f0l7acf7gpx3mp0vy6xfydc01bsnji-mpv-inhibit-gnome-0.1.3 \
+  /nix/store/g305r2ypjcm864iq18l87q1f5cscqd5y-anki-26.09.3-doc \
+  /nix/store/qwv84l5d4i0zli06s4pwq4ryw8cx773i-python3.14-mov-cli-4.4.19 \
+  /nix/store/an4mqlbxf0ndc9db8bld6rqn8alicaa6-ente-auth-4.4.25 \
+  /nix/store/dp535xwzv5n0m1awiamq7avy34ygakir-kalarm-26.08.3-devtools \
+  /nix/store/3zssayd0m7193bg5m7bykfh41yjhfzcx-bluebubbles-2.1.1-debug \
+  /nix/store/c04bkxaw4ah8z0r7xnglbi8ihb0dr2sd-piliplus-2.1.6.2 \
+  /nix/store/1i9s0s0bpwxlag1ww7f8y9bfsg4cbz66-anki-26.09.3-lib \
+  /nix/store/2qc2ar3fmln7b2vk19rv660r0lkzsn2d-mpv-0.42.0-dev \
+  /nix/store/lwy5i1d7wdm4g6xn29nx11zvzm92zn40-oneanime-1.4.7-debug \
+  /nix/store/b9f8hq6a3fgh012czbjvpkv28lnlmhq0-commet-chat-0.4.2+hotfix.2-pubcache \
+  /nix/store/cdgxxj9h81ds9vzfykz76fyx43zl00iz-tplay-0.10.0 \
+  /nix/store/8vm7g3iph8zwnm7y14zxs2bc4kmk4gmz-musicpod-2.16.0-debug \
+  /nix/store/bdpjdscfra0njqz06zw1bhcw3701pgl4-jellyflix-1.4.886-debug \
+  /nix/store/dbn1sxh848xdrnga44i8zsbvij92d4p7-somafm-cli-0.3.1 \
+  /nix/store/0cbjp2hnp7liyrxpsnliwyj8b1yhkzmr-plex-mpv-shim-1.11.0-unstable-2025-03-17 \
+  /nix/store/yhw8mnxdg4dbyg368fcddvkislg8y08j-kalarm-26.08.3-debug \
+  /nix/store/kj2gjrnghzswvnq0wcrgqh93dj15z3rf-python3.13-mpv-1.0.8 \
+  /nix/store/34kxc4gj33mha1vidqyr5bcpb0nzzhaj-mpvqt-1.2.1-debug \
+  /nix/store/18l5yxjhik8cjjcpl19k6g0d7snlg3pb-ytfzf-2.6.2 \
+  /nix/store/lixiv4ik77fd4r9f32i1ljdzimi06k9b-simple-live-app-1.8.6 \
+  /nix/store/8jw1aspyrhsf45yma030vsaisq10as7v-supersonic-0.22.1 \
+  /nix/store/ps8bnxxkh3sjcx5rq3g7mfr1c1x3vc7x-oneanime-1.4.7-pubcache \
+  /nix/store/sfm6b7c1v4bgjl3a25ddk51wg0di0284-kikoplay-2.0.0 \
+  /nix/store/290fqb99rgiprnfzs705njz42lmmpfri-ki-ng-0.0.20a \
+  /nix/store/8r31sdq1gw86n8y4bp6m6b7dabxqj7kg-fluffychat-linux-2.11.3 \
+  /nix/store/jkkidqwr24mlbzrjzpv08vasfsbg7xr4-interstellar-0.11.4-debug \
+  /nix/store/insj4gfx7m4ml7l2dlwnwiwqlpy6521l-mpv-autocrop-0.42.0 \
+  /nix/store/85jwpai3isz5ygpw58x4p93b4bbkdvfc-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/jwbs182c46ahr9psynrsxzhphkyppsnd-youtube-tui-0.9.4 \
+  /nix/store/sfvzg8jx02nhl04ia94rg3rzm599g0x7-spotube-5.1.2 \
+  /nix/store/py9pc6sap498nh7zn7hbwdzf90f1pfb6-radio-cli-2.3.2 \
+  /nix/store/3x1pxswrnpxw5gkwy7n079nw8i1yk90z-flet-client-flutter-0.80.0-pubcache \
+  /nix/store/nakrv5cx81iih99hw8q3hx36x8h729nk-feishin-1.17.0 \
+  /nix/store/62z1vwlnbypjkldxpn1xz4qa5l822g31-plex-mpv-shim-1.11.0-unstable-2025-03-17-dist \
+  /nix/store/cirwc5djj9ayqj9r08lya2ldrydbdxzk-memento-2.0.2 \
+  /nix/store/b22qlaz1d0wa3m0js23sdps8a6cw62gk-curseradio-0.2-dist \
+  /nix/store/963lhpm44snik7br470f1n3998vkalxk-linux-wallpaperengine-0.0.1-unstable-2026-06-09 \
+  /nix/store/nzv2bznrzkxrw79w8x1gz7v01myk3w96-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/w3f4v1469fqcw7jgzffnj0xhd92crpq8-mangayomi-0.9.9-debug \
+  /nix/store/3lw44dh9ab5d8dfgn4am48zcb31v1y70-losange-0.10.2 \
+  /nix/store/pk0zgl09hfgcn1w7qc0b3d0g2b9893cg-mpvqt-1.2.1-dev \
+  /nix/store/lrvsb7jyapk3hyjpy1s10j01qsbrj9vq-kazumi-2.4.2 \
+  /nix/store/j2922rd9v13dpdfb2pyy127aqfxbx75r-finamp-1.0.2 \
+  /nix/store/pcsc46z20lqr1z2z90c305sk1z0zs1x4-mpvqt-1.2.1-devtools \
+  /nix/store/p4h36jybl3v1kx8375fsz4j0yyhbn0h6-fluffychat-web-2.11.3 \
+  /nix/store/h1n42q25hy91vxygy351d9jxg6psvj1w-interstellar-0.11.4 \
+  /nix/store/i54vq0yg6vrvk3qwj000qfg005x639a6-gophertube-2.8.2 \
+  /nix/store/kfv3zf26cki5cqn0313j7ihs0yn77q4n-ki-ng-0.0.20a-dist \
+  /nix/store/nk7naqi35klqp588nwrrvpr2vc98afi9-kalarm-26.08.3-dev \
+  /nix/store/wznm80arfwzdmzxnkz6m11cckfg915hc-photoqt-5.4.1 \
+  /nix/store/h6wpgz8081cc6rxpchicrdxls5vzjc44-fluffychat-web-2.11.3-pubcache \
+  /nix/store/049gkji8bjqa5hsyzzapmvw268xcff3w-finamp-1.0.2-pubcache \
+  /nix/store/8arkii5vq2x939yig46bvfsf99319yi6-gonic-0.23.0 \
+  /nix/store/4yys9h41qs04sa9z1wzhvjcsyjslppnj-harmonoid-0.3.32 \
+  /nix/store/mnizvq5gaw0awv80ahd0xf587xw5nh62-kazumi-2.4.2-debug \
+  /nix/store/j92x6xld8yyd994s75ip60jb3dbf0wlp-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/s7v9175cl8lcnw4yhqaffsr8gqg5yyhp-mpc-qt-26.07 \
+  /nix/store/i2hw1g0rnm32ag3jjrmwcmvwh1v3y609-recon-0.13.1-beta \
+  /nix/store/p897dx4782qn3p9h85dyqx6hnhb684qz-jellyflix-1.4.886 \
+  /nix/store/48jywry3yjjp9l6xnshllpq1h6zq57k8-qtgreet-2.0.4 \
+  /nix/store/lg7rczbi03s37059i6gj2nbxxgv842hs-jellytui-0.1.5 \
+  /nix/store/hfhzf7pyja289i5m3f2x3fkfjbr3gm7b-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29 \
+  /nix/store/gi2pk07ilhfkx1211d9g0fgapkralk8w-mnemosyne-2.10.1 \
+  /nix/store/i7rmsy3qjaia4zh83ga17wnqc4ya3ail-jellyfin-mpv-shim-3.3.0-dist \
+  /nix/store/1dmbskcr1vz1v32msadha20w5wfh7rxa-ostui-1.3.9 \
+  /nix/store/7jpyfx99vz5p40lqvr37dr1kyc7ms887-wtwitch-2.6.3 \
+  /nix/store/z4ww5jmdg4pbpaw6r7iq6cxac8k8k3pp-mpv-mpris-1.3 \
+  /nix/store/5ypvkgjl48ibh6vpxfplnviykb8w74z6-jellyfin-desktop-2.0.0-unstable-2026-08-31 \
+  /nix/store/a5zc75922bggk95jdrxzb3pxgkbdaf9b-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/gr91nlp5ywmb0v7q34cgk2w490vcbq8k-plasmatube-26.08.3-devtools \
+  /nix/store/wi5yhq597i73fj56ry9b8qyhhs1rkzca-python3.13-mpv-1.0.8-dist \
+  /nix/store/9wrs4hg0i1nkywyqcg5z2fsppq8dm0jy-cine-1.8.8 \
+  /nix/store/x2i0dnqvxw9wmqr7myyfgmcp7wvn2a58-jftui-0.7.6 \
+  /nix/store/yx90lvyck02n1ja8pfq5ydj90d48k996-mnemosyne-2.10.1-dist \
+  /nix/store/n7if41marf5yqqkqwix99na5w2ip89zh-python3.14-python-mpv-jsonipc-1.5.0 \
+  /nix/store/9srnl7rslzbdg0aib8fsca23bxlgjy2c-ytui-music-2.0.0-rc1-unstable-2025-03-03 \
+  /nix/store/sp65k2pncl90mzlqy8lwgaf8n0jc3vlk-interstellar-0.11.4-pubcache \
+  /nix/store/53d0pjsskrfbm0nlnfan83xmi9132mxa-radiance-0.7.1 \
+  /nix/store/wgrkb3v34fh0kiq1kiawc7gr6x47i90s-anki-26.09.3 \
+  /nix/store/1gvs8yac5k88wkhgsns9jxw0dysi5csr-mpv-with-scripts-0.42.0 \
+  /nix/store/9fkvpdzf4ynrjml5kld8zwfailwaj497-bilibili-tui-1.0.14 \
+  /nix/store/kbdfm8cc1s4my3fildci9kmfnxjdb87z-mpv-autoload-0.42.0 \
+  /nix/store/xxkdsca26vvsps5rwz36kxsyf9pcqsz4-fluffychat-linux-2.11.3-pubcache \
+  /nix/store/ir01c0w6lhiwcc2vmxd14fj14baja1kr-delfin-0.4.8 \
+  /nix/store/snx41fs8ri7lmnlx3izhdx8g99kqz08l-svp-4.7.305 \
+  /nix/store/4pys6j4flwnk9yw3j5wry1w11gi0xg3l-mpv-0.42.0-doc \
+  /nix/store/bj8jc3ddrlzr5jkrx51a48biysggvd73-tomato-c-0-unstable-2025-11-11 \
+  /nix/store/3wzss12bczs12m0p3dav77p7rg62fxx3-fladder-0.11.1-debug \
+  /nix/store/l90p51sw03a4yx559w5kxh6qhblqqkfl-plasmatube-26.08.3-debug \
+  /nix/store/mb6in6pj2fc0bin7gpcys69x1k2y0jbn-celluloid-0.30 \
+  /nix/store/dr8qm6r4ykidlj2jcs9944chg9fjzmrd-kazumi-2.4.2-pubcache \
+  /nix/store/5nlhxi01cgjanvh2zcj94p0r18cgvgvy-piliplus-2.1.6.2-pubcache \
+  /nix/store/75qjg41jjinfpkwa8gfdbv0czdwfmqb8-ff2mpv-5.1.0 \
+  /nix/store/byx546zlrzhrdp8b3g978cxz5dz3fzk1-bluebubbles-2.1.1-pubcache \
+  /nix/store/pca8ksglqjddc9wkc1amqnbb28k21ycc-recon-0.13.1-beta-pubcache \
+  /nix/store/yf70wwsp2jjsyhr9730wnjm5x8wa5yiz-mpv-acompressor-0.42.0 \
+  /nix/store/wrdarybbra5pjbsjxay8krx8mprz6kw6-anki-26.09.3-man \
+  /nix/store/x862w9binqab3648iyz97w7r49rgyg3k-ani-cli-5.1 \
+  /nix/store/alrwijgnkz7wvnn7pdd44lppbsd7ki2j-ff2mpv-go-1.0.1 \
+  /nix/store/lxkgwwv05sgiykrw8chkbqa8hafqggcb-flet-client-flutter-0.80.0 \
+  /nix/store/ddg6bgd5v5sddrrqg0i7mbxqxh2adrh7-mangayomi-0.9.9 \
+  /nix/store/nz3rs1giz34m64dgwkbl61s6khd7id09-python3.13-python-mpv-jsonipc-1.5.0-dist \
+  /nix/store/q72zj3rgyx9f6knknbaq7cdq7dl69jgd-python3.14-mpv-1.0.8 \
+  /nix/store/cfppzbfkkyfa3fkhi70r0d0irh8kx2mx-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/wrw2q9yvna165svxq7gr6vcg94zybbdp-plezy-2.25.0-pubcache \
+  /nix/store/4ijjbz4aif0v05sc3mcw5aqxn1a7fr5q-ente-auth-4.4.25-pubcache \
+  /nix/store/6imk13x46pmskrry2j704xiz4n3icch7-previewqt-6.0 \
+  /nix/store/sch9s2d3kik78slgfaknfsylrfi2p6p5-mpvpaper-1.9 \
+  /nix/store/x56gxmwgnvgjm2yg6jh2fv0clw2k306n-piliplus-2.1.6.2-debug \
+  /nix/store/2ankm7x6v2qj7qf13lsvhf24m2i342ad-fladder-0.11.1-pubcache \
+  /nix/store/m3xfbly24n3953h715i2hdzlvw3zip38-hydrus-692-doc \
+  /nix/store/1wnis2xv5582j08sadk3cnnhq7cy2ndy-jellyflix-1.4.886-pubcache \
+  /nix/store/srhqabg7li7ax5yzjfgpzvw7sgmknhh6-python3.13-python-mpv-jsonipc-1.5.0 \
+  /nix/store/jmd72pz1kmk0ss8d30h7rx0fv1fw4y4g-castero-0.9.5 \
+  /nix/store/h4pyiihl458psx3q9by2m9kc02isz3pi-invidtui-0.4.6 \
+  /nix/store/ljfd62phrvfba8frdxjvg6v8zyk7q7z5-switchfin-0.9.4 \
+  /nix/store/dgx7vx38973fxivi98ibsp6n43gx9zc6-castero-0.9.5-dist \
+  /nix/store/gbnn5a6wjkdwg2cyr88hl1m6xra345mj-anilibria-winmaclinux-2.2.36 \
+  /nix/store/7ijvmbyy3b4b37r3zm9aksm4mx93k30m-recon-0.13.1-beta-debug \
+  /nix/store/hiixacbxfzb8vyv64hmx50ffs5y63ycl-hypnotix-5.7 \
+  /nix/store/36qbg8r5i5hdhgy66nwd7kvphf5w3f8b-radioboat-0.7.0 \
+  /nix/store/x4mb4awd4zmnlr718bw3ic6vby433pw6-bluebubbles-2.1.1 \
+  /nix/store/b3sirid5qy1gh453p940q7bxmz0hlgb5-vidcutter-6.0.5.3-dist \
+  /nix/store/xic6lpjh7kn9627lswwm5k7z1l1sb7hd-curseradio-0.2 \
+  /nix/store/g4d60dsllwjj515hndwyb12b6alb1sh5-python3.14-python-mpv-jsonipc-1.5.0-dist \
+  /nix/store/kymw0cm6z23jf3qdc9pgddnmwm5m0g4n-commet-chat-0.4.2+hotfix.2-debug \
+  /nix/store/4brbxszcb8wbrxk8ds73dr4bjan6jif0-oneanime-1.4.7 \
+  /nix/store/wpcwnz0yghk9gdxapprbfsjd43hg0w02-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-debug \
+  /nix/store/qvb5gwr3pq89w2ww7yab7nrdiimn5mbm-finamp-1.0.2-debug \
+  /nix/store/14lbdr7lvaslvnm33hy17mcknlyyylvl-KlipperScreen-0.4.5 \
+  /nix/store/5xhlhz7y66l9vxzymmhp81b7a9dpyfp8-mpv-0.42.0-man \
+  /nix/store/7k5f6dl3jar0w9q9279skwjhlqarfhv3-commet-chat-0.4.2+hotfix.2 \
+  /nix/store/nfl9wl6s8l1i1cs0jjn2b918kag9n5y4-dra-cla-3.0.5 \
+  /nix/store/303ccnvmxh79lggv5f1wzfzd9c8nx3f7-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-dev \
+  /nix/store/554zm26gl08aa5fqj3z8zm39czjyy5l3-mangayomi-0.9.9-pubcache \
+  /nix/store/3ngxp5r587m6vlqcgglvzcixs6582bah-cplay-ng-5.5.0 \
+  /nix/store/d114q681l0k3pffz9rk80fg5a8q5hsvy-mpv-handler-0.4.2 \
+  /nix/store/ldwd55d7vgin8mik8cxar78larbnjxq5-termusic-0.13.2 \
+  /nix/store/77lvs6gkz7va59j7f9mqqfg1plq6alyb-kalarm-26.08.3 \
+  /nix/store/w7rrxa9ykv26i52nkqwxgk01ss2ks401-plezy-2.25.0 \
+  /nix/store/vwdrbgnqpqfg4dj81vw16ifsx5f7jbvq-qimgv-1.0.3-unstable-2026-01-19 \
+  /nix/store/7h3jc3h7xwr67jvrzq27r0jy2is22snf-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-devtools \
+  /nix/store/n8hmqxf4sn6j8n3k7m2adygzssk78gcb-tsukimi-26.10.1 \
+  /nix/store/awrki6fjyqyfz65gz2ifyd56m34i6bpg-cplay-ng-5.5.0-dist \
+  /nix/store/8hmn90g44qsvs434824p8a2xxbfwgfcr-fluffychat-linux-2.11.3-debug \
+  /nix/store/kx9v4sjw9vvw1333686jg918nxr045d3-plasmatube-26.08.3 \
+  /nix/store/w8z645d1cgnazy2xg284kw4p80by521d-simple-live-app-1.8.6-pubcache \
+  /nix/store/8k9vqjl2mg1n2l5qzvvkl3a7bkw1qr71-rssguard-5.2.5 \
+  /nix/store/890nrq13kh1xa7yxbbkfc35w85c7iw8m-simple-live-app-1.8.6-debug \
+  /nix/store/i0hq4qz08rwi3145r9j4lmaknlhhxd57-wiliwili-1.6.0 \
+  /nix/store/zxa6x6bbq41gh2jlbssrriw87hfzcpgr-python3.14-mpv-1.0.8-dist \
+  /nix/store/865c2h8028ddnlf24mghm65igwphnsy5-ente-auth-4.4.25-debug \
+  /nix/store/wlhpjlnzj2bw8yksh10wb928qniany8f-plasmatube-26.08.3-dev \
+  /nix/store/2sbcvcl04840l5704dpqy43k5hqwjvvh-mpv-autodeint-0.42.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://samlukeyes123.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    samlukeyes123.cachix.org-1:AsNJmUZGo73EYpBhz2w/XuysdNXxvf6WcZO7qWVh2TQ=
+  ' \
+  /nix/store/pq1k5lmw1p6x10m0f1qmv5r1g9f6wnqv-castero-0.9.5 \
+  /nix/store/6xwihapdxb9g02z0csk317kk4mjh1246-anilibria-winmaclinux-2.2.36 \
+  /nix/store/7yq8c0snfh7yazzrigzm7mb78y0x90vv-radio-cli-2.3.2 \
+  /nix/store/bzav8zxqbpmpj6yjc72q0b5iv13lwlwv-fluffychat-linux-2.11.3-pubcache \
+  /nix/store/c0gkjnnn3j40cl77yhn2lr1jaf1d9p2d-oneanime-1.4.7-debug \
+  /nix/store/qi3z77lfvzvvwcv6dbsb52gmx7iqg4i7-plezy-2.25.0-pubcache \
+  /nix/store/nn5v4790xk53k8y1b7k37yw8v7sfn1fl-piliplus-2.1.6.2-pubcache \
+  /nix/store/isbdfw04isdrg5i6xfk01v5q54ydfzcg-kalarm-26.08.3-devtools \
+  /nix/store/y04p960lsvx8y0wx6ha48gs88awdwbzs-wtwitch-2.6.3 \
+  /nix/store/c0shzcvc5ddk0ifaf61ksyhydbrslcj2-bluebubbles-2.1.1-debug \
+  /nix/store/lip41fi5mn9sy582g5wrsx772x8ig2nd-recon-0.13.1-beta-debug \
+  /nix/store/nhmhcvc43580li965gvh24iy6lzg377h-ff2mpv-go-1.0.1 \
+  /nix/store/c208sjkq1w2dksjf0bib43iv6r0qhi8l-mpvqt-1.2.1-dev \
+  /nix/store/nlz5mqysnphr1jbd1875nbn4bj52dvgf-mpv-0.42.0-man \
+  /nix/store/fnhg4ikz1c1k14mfmsivp7l1v93f3lhp-commet-chat-0.4.2+hotfix.2-debug \
+  /nix/store/b7gs9r6j9xkdsdxjbnhr1qckfzdsfr22-feishin-1.17.0 \
+  /nix/store/bgb0h6fdqcdh65vjs1pggbayh3api97c-radiance-0.7.1 \
+  /nix/store/lgsjmh04054pij73ls2fdqca6j68mynq-python3.14-mov-cli-4.4.19 \
+  /nix/store/8giz52cy8nwq02qg0a1rvxdi48y4szbq-cplay-ng-5.5.0 \
+  /nix/store/wz2pwa7z4b7x3h34mb36agqxqkv60bm8-vidcutter-6.0.5.3 \
+  /nix/store/2y81xzzwcalws86sz123i1swf3jwwl08-fladder-0.11.1-debug \
+  /nix/store/qx1zgkpg26lq9bh8pqaanvr2j1rqs9x8-kalarm-26.08.3 \
+  /nix/store/l55wb9wllzzqw34l1ggi5xsz57jkl606-fladder-0.11.1-pubcache \
+  /nix/store/zdm0x0491wwl2zx38y1dwdxw8br58kpp-tsukimi-26.10.1 \
+  /nix/store/bki9nb959rl520kp7rbay0r19306aqjr-jellyfin-desktop-2.0.0-unstable-2026-08-31 \
+  /nix/store/6y86223bd8vri0qa4v0b51pjg8nadngl-musicpod-2.16.0 \
+  /nix/store/k8fnz3df50zfrlq6nkxkv9fgzrylb055-interstellar-0.11.4-debug \
+  /nix/store/3y4xzp20imnk7axjvhvmzljn1vsn45l8-plasmatube-26.08.3-debug \
+  /nix/store/p08j8h1jnl21k013nqxqaqpadkd78g5g-qtgreet-2.0.4 \
+  /nix/store/8maiz5sd8s0rbhfkxl98d9d80jb7r18n-jellyflix-1.4.886 \
+  /nix/store/ixwn6nspx1k0zzf695ch4m5bw0lxw74j-mpv-handler-0.4.2 \
+  /nix/store/53i3qg5v3gqps5bi8zbd4s27ia04wayp-ente-auth-4.4.25-debug \
+  /nix/store/6jkyz2bv0w6qfvgf8p0wmd61qc26vhn0-rssguard-5.2.5 \
+  /nix/store/brkynr5wx9li4234q2bfn9k4cf8zxg42-mnemosyne-2.10.1-dist \
+  /nix/store/8qhvw0w9m1fi4p2nas1gx9jgx8r74lv0-mpv-autodeint-0.42.0 \
+  /nix/store/rnkg072qbv95xdh6kbpnk939gqhp9imy-mpvqt-1.2.1-debug \
+  /nix/store/xcngy5f7ih6hygx3w9sp1phhqrs4v3zl-python3.13-mpv-1.0.8-dist \
+  /nix/store/ygpqbz8z1fa72jp98k35184azpxwgbr8-jellyflix-1.4.886-debug \
+  /nix/store/3lhg3649ycgscr7q4zx5i8rzvr50r8c9-plasmatube-26.08.3-devtools \
+  /nix/store/2rw31fkl8nbbvc4n6r58r71ybmdi6nqi-mpc-qt-26.07 \
+  /nix/store/jp47sxiprjygyq162dyv6nrw91h5a0j4-switchfin-0.9.4 \
+  /nix/store/k984f9d0bq4wa1zr184aiz1alca675fa-supersonic-0.22.1 \
+  /nix/store/a24pa7a7mc98bnw21wdz3smzkw7j1nqd-anki-26.09.3 \
+  /nix/store/i65w1jklj70s9axj692qn3qj3q7hpjn9-fluffychat-web-2.11.3 \
+  /nix/store/6ihixw2fl4m1378aahv506ga61djm49c-mpvqt-1.2.1 \
+  /nix/store/5i6c6d8iikclysfnn3s87f22kskvjqxc-ytfzf-2.6.2 \
+  /nix/store/8yc5s4d220alvlxlyyajp1s8b7wh4dbr-python3.14-mpv-1.0.8 \
+  /nix/store/zcn50cv1h2dk3xs1pvffdvf3wk41hpq1-bilibili-tui-1.0.14 \
+  /nix/store/hslhafsl87mfr3bm7s9a0l54ms0v6d0q-wiliwili-1.6.0 \
+  /nix/store/x7ciy4n75kz9p4qf0jm9w9y1djsc3c3s-mpv-0.42.0 \
+  /nix/store/pyxlc8wzw5xwnk4y0hf50mcdn4j19mdd-ff2mpv-5.1.0 \
+  /nix/store/lk2laz0m32qxxdcv5y78kqpjmlxyfgds-cplay-ng-5.5.0-dist \
+  /nix/store/zlg41l9m6mmj6ml9sfm35zq99a5lg25y-mpv-mpris-1.3 \
+  /nix/store/pr5mdacv3kc27iva4p1vizwnv77bglwm-jellyfin-tui-1.6.0 \
+  /nix/store/i10cfr6m7ivsx53r6dnmj6p4c8zlqqhh-python3.14-python-mpv-jsonipc-1.5.0-dist \
+  /nix/store/4d0ql0sshajf1dbidmhpijxqafmlpnkx-recon-0.13.1-beta \
+  /nix/store/rjj3kz34xlpj1b8ihrd5vddn0s82f7ls-kazumi-2.4.2-pubcache \
+  /nix/store/6igl42fyglbwkq0n3ycvlk9iczf2qs97-cine-1.8.8 \
+  /nix/store/rqmw48rx4njccgbqc0h6v6w6nwisklsw-tomato-c-0-unstable-2025-11-11 \
+  /nix/store/g8jbdqcaz9mq55wnqw6rl87ydhjjqf70-python3.14-python-mpv-jsonipc-1.5.0 \
+  /nix/store/yxv216p61b370rpjasxchianvg1dn096-mangayomi-0.9.9-debug \
+  /nix/store/amlr7v9fn3qnxslll1j6h6gvlqh194lp-fluffychat-linux-2.11.3 \
+  /nix/store/2gg770plxmfk0inq795m6wmp8zsnfbj8-dra-cla-3.0.5 \
+  /nix/store/5n9y382d275ih098a4595vszj24qmhia-ente-auth-4.4.25 \
+  /nix/store/r5ljssximgywiq5brhicdxl14dglk54v-mpv-autoload-0.42.0 \
+  /nix/store/kwxjxqrcrrgy546cxkc2r5bi34ijamrf-python3.13-python-mpv-jsonipc-1.5.0 \
+  /nix/store/qrhjij2nz00z3bhlfbn4xdiwh69rnm41-plasmatube-26.08.3-dev \
+  /nix/store/r2n0mzc3sadf6vk7f5108wdfk1m36blw-python3.14-mpv-1.0.8-dist \
+  /nix/store/v87781vhi045hp0pd8l5pc6jdn9sizgc-hypnotix-5.7 \
+  /nix/store/caaf1fl90js4vymg4n3l05c636jw5x3n-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-dev \
+  /nix/store/7vfqpqgahl8lrh6v1vrfsp9ajvd1gqnl-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/dac4qnlibvdnky12f85q6niygzxqscy3-mpv-acompressor-0.42.0 \
+  /nix/store/3klq2rzj3gc5270q5yflpniz8rpz17wa-celluloid-0.30 \
+  /nix/store/l9w1ygrrxnvjhf525v0n5ph1wsya3j4v-simple-live-app-1.8.6-pubcache \
+  /nix/store/4lxi61nkgpk8kmypwy5gbfn2h3iznxql-jellyflix-1.4.886-pubcache \
+  /nix/store/8ykp395s07fz3m6z0068r3vq0k2f6q0w-curseradio-0.2 \
+  /nix/store/pbajlq3k0jzcxxm3h9k93qb0xljycsh4-simple-live-app-1.8.6 \
+  /nix/store/yq821n6warxz7c1kqkms71ik7da9hmmh-oneanime-1.4.7 \
+  /nix/store/3z9zhz1vh3x2kl9lrprg9dmi8jmdgjbh-jellytui-0.1.5 \
+  /nix/store/y775x646v3050rswhnb51q7hyxday0xr-anki-26.09.3-lib \
+  /nix/store/3a7iixigf8h705vsjsj504lp0zpg6znq-previewqt-6.0 \
+  /nix/store/fyxzkvssh2h9g82fqz9xr39wy9d58lim-KlipperScreen-0.4.5 \
+  /nix/store/ay64wrd5gslrrfaidx56iar7qrbiqpvj-ente-auth-4.4.25-pubcache \
+  /nix/store/whgc7xfww89cmh15i3xgq0xx2ix1rjsn-invidtui-0.4.6 \
+  /nix/store/z98hks13g6sr6rb2f41a9w34iwkp2asw-photoqt-5.4.1 \
+  /nix/store/3yzd8ray666qsc8wk02id63yf4pg5wr0-memento-2.0.2 \
+  /nix/store/l8f1js4vp62f3mv99pbmpnir2835qvq5-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/2arkbqnp1rwamvgzpana9364f3c8ibvx-kikoplay-2.0.0 \
+  /nix/store/vvx9jbp3k00f3107n1mjfixh4iw2aj9z-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/zbnqv465jis8vnbj7w8biv2r2iyyms3k-ostui-1.3.9 \
+  /nix/store/d5pl1pdkz60qzbdr2n1sl1w090g3w73d-kazumi-2.4.2-debug \
+  /nix/store/kyji1i25r8is707q7mq6gl1jx8f87h9j-python3.13-mpv-1.0.8 \
+  /nix/store/8rvgbmnff06l5jagizcmyl2871abh642-python3.13-python-mpv-jsonipc-1.5.0-dist \
+  /nix/store/sp3f43wchbqm8x5h5pymxnral9zq1jq1-plex-mpv-shim-1.11.0-unstable-2025-03-17 \
+  /nix/store/427x1xf18hzl1w1l9alsw30ngh7s70n6-mpvqt-1.2.1-devtools \
+  /nix/store/mnf9ing47s9rld9cyq8r2i3wq0bph6hf-termusic-0.13.2 \
+  /nix/store/i4dqwznp7qrccy204xhc50igp9nrwslq-plezy-2.25.0-debug \
+  /nix/store/wb3fxzc2vvcbbj2a86k2ahgf5milzpck-mpv-0.42.0-doc \
+  /nix/store/5ij46jdj0vkmb74mzc25cj0f4sg4ac0z-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-devtools \
+  /nix/store/y3s04w0q71b8qh3q4866fc0xdn2i1jg9-jellyfin-mpv-shim-3.3.0 \
+  /nix/store/acqhlwl4ck73hfixjvbvxphrryvdkk8g-plex-mpv-shim-1.11.0-unstable-2025-03-17-dist \
+  /nix/store/r8v373npx3mq8lfrxdx5r613cvd6l5gd-kazumi-2.4.2 \
+  /nix/store/21bskdzhqks7pl2ys7kf7nn9lz8njxcd-losange-0.10.2 \
+  /nix/store/z9x82npkv2rhcpj42n063h2lniyckcgz-delfin-0.4.8 \
+  /nix/store/6dmwmkv4vhmq2zi6rvigh0j31f4gs204-mpv-inhibit-gnome-0.1.3 \
+  /nix/store/4r66awi9nc7zvzd4bdhcck6sbn0db84k-tplay-0.10.0 \
+  /nix/store/ajqdw9dhrrgdyfrg081w0mr8hb46gqxx-commet-chat-0.4.2+hotfix.2 \
+  /nix/store/i6l1g0xdv4a6x3w332y7s6vrm7wglarj-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/m7qk2wzmi6p3hm37wh3a65wac0d22msf-mnemosyne-2.10.1 \
+  /nix/store/famp52zdrz41fbwz49yn2s4mm054hwmx-commet-chat-0.4.2+hotfix.2-pubcache \
+  /nix/store/ax3hh691jpf63xwryvxss63ag3i33ndm-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29 \
+  /nix/store/y7f9jvlw4wzxqswpn5aapgs5gb0frnck-interstellar-0.11.4 \
+  /nix/store/n17n4rn04q0dq6ph0sqj5867d71dny87-fluffychat-linux-2.11.3-debug \
+  /nix/store/p34smwwzfkxc4pr6921wbs75s30r6yh0-gonic-0.23.0 \
+  /nix/store/s3lzy9pb5x610vmxysii6dglmas17rps-flet-client-flutter-0.80.0-pubcache \
+  /nix/store/mx23g35blqwibb97i6j6m8clixqq6q48-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/crixnyjgjya2wx1ycfybn1ny9yx0vx6m-mpv-autocrop-0.42.0 \
+  /nix/store/sx9anl9skhkd0i3l8kqf9qyfwf2qj3bg-spotube-5.1.2 \
+  /nix/store/lclc25msknx3x63fb8pn7l8dca8hj8v1-wallpaper-engine-kde-plugin-0.5.4-unstable-2025-06-29-debug \
+  /nix/store/3pxf052mqizxsrj067z575gsxapfcvgm-plasmatube-26.08.3 \
+  /nix/store/62ypp8acvv0j0bpxq6w0ahj4qrfjypqq-hydrus-692 \
+  /nix/store/b0jrv2q6c23j8v9k9wsd674sbisfa7hr-piliplus-2.1.6.2-debug \
+  /nix/store/qir46sdr03h3fhvzapgdg192w6rr68hm-haruna-1.9.0 \
+  /nix/store/gkbx0s6bvwsq2pac37mnmbh5zxrxax5r-harmonoid-0.3.32 \
+  /nix/store/8d9aq3m3kgfgyl0l2j2sva9qjcqwfcww-mangayomi-0.9.9 \
+  /nix/store/lqf4bh4w7sj8fv028cjmxpllyr6rzs4l-musicpod-2.16.0-pubcache \
+  /nix/store/z38nfjd99z5pziqnsfpw3c9y2yqwa57n-plezy-2.25.0 \
+  /nix/store/4806jqsfmn4g9r0ksqyxwv2na74dca26-flet-client-flutter-0.80.0-debug \
+  /nix/store/jz7y1bnr0acnj02ri9f15syk68x131i7-bluebubbles-2.1.1-pubcache \
+  /nix/store/w3l9w5mqzq9pzaz0drsxy1qy0x6wg8ly-mangayomi-0.9.9-pubcache \
+  /nix/store/3imm58i0rpvkwj61cd1rvrb1p76safva-anki-26.09.3-man \
+  /nix/store/z5msajs466rq9qrpib4mzg9z9zm03a5h-bluebubbles-2.1.1 \
+  /nix/store/d5xl6j7r143a489amq5qnzxjvrkjmbh8-jellyfin-mpv-shim-3.3.0-dist \
+  /nix/store/20l15dv9n0jcd7kkfpg18r76lh3srr97-somafm-cli-0.3.1 \
+  /nix/store/4xslh48fqk2rsrb6ynxrdg0m1v4m6pjg-radioboat-0.7.0 \
+  /nix/store/58j48qjd91mvp3riqfdndki7ij8pv391-oneanime-1.4.7-pubcache \
+  /nix/store/ldskgjv1x49s190x1wzj4ki7940422h2-fladder-0.11.1 \
+  /nix/store/9mn0cb4hsyrjdzq5vmm6xrvms1hc5icq-vidcutter-6.0.5.3-dist \
+  /nix/store/4jrwnp5k858y79z8hc2mrnq1i2f9q4lv-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/8lznhwlr4sdcsn0cah0mh74076dnl846-ytui-music-2.0.0-rc1-unstable-2025-03-03 \
+  /nix/store/i9yqandpkzr73789sng4cqx8gkv5ir9k-flet-client-flutter-0.80.0 \
+  /nix/store/c043lsj0lqyzalv65643dfassn4kyb0d-anki-26.09.3-doc \
+  /nix/store/2kb5420093vb4dyp4ncg80q4fly0jfj5-gophertube-2.8.2 \
+  /nix/store/b0ar49592m5qkdyjc5714bq8q2a3fhsk-jftui-0.7.6 \
+  /nix/store/7x62vgqhdi5z7zsimdj5acf16z4bld7l-simple-live-app-1.8.6-debug \
+  /nix/store/ndgnjh2n4q0hjbivvmnyf1rrddb48v3c-mpvpaper-1.9 \
+  /nix/store/c11pgfz71w1b7ixyibsly03wdsxh1mwd-qimgv-1.0.3-unstable-2026-01-19 \
+  /nix/store/b34d8qfi2b1w2zm79683ic29blqjyi6x-hydrus-692-doc \
+  /nix/store/9bmlzpyrg4n721y2f3bz8f4llxgcc2i7-piliplus-2.1.6.2 \
+  /nix/store/w7w4z8n8n9sy69fysswwgyr20g14jaam-kalarm-26.08.3-dev \
+  /nix/store/1z9wzsn16zb8p5yzkj6pcqgkzmz78g85-curseradio-0.2-dist \
+  /nix/store/q3x3k8fsj488mzx0xdfc9dhbd94a0154-mpv-with-scripts-0.42.0 \
+  /nix/store/hciph9fa7p0s5v7xwlm3v1k408f4fgy4-youtube-tui-0.9.4 \
+  /nix/store/rx2flz6j65sn9viiwqcci3qalxfrbdy0-ani-cli-5.1 \
+  /nix/store/ylrwimi37ck7wk7x3mmqybjf6fnwkgz8-musicpod-2.16.0-debug \
+  /nix/store/adha2bnh9hg7khbqwi79zacnk9qmdhpn-interstellar-0.11.4-pubcache \
+  /nix/store/zzpdfyj4g91jfvjrcs8hs131ajbzmwkq-recon-0.13.1-beta-pubcache \
+  /nix/store/iq2nxl31j3xm826vl99dkx1270rb3anc-fluffychat-web-2.11.3-pubcache \
+  /nix/store/7fs73a2518q8z7qafr9c2f7sylc14nyx-kalarm-26.08.3-debug \
+  /nix/store/zkfg480s3r110bsym348g93y024i6qcb-mpv-0.42.0-dev \
+  /nix/store/awqzgy2svx45yn8g88bv19wbm7kixghn-castero-0.9.5-dist \
+  /nix/store/m136wyc5gkq2j0x6j7dy0is5bp3g79pr-stremio-linux-shell-1.2.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://samlukeyes123.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    samlukeyes123.cachix.org-1:AsNJmUZGo73EYpBhz2w/XuysdNXxvf6WcZO7qWVh2TQ=
+  ' \
+  /nix/store/jl9prv4k5dwqfg5rdfjf2sflbrhm6fzm-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/g4qmyh3wj06szbi3q8xlilzwlbqw0iz1-supersonic-0.22.1 \
+  /nix/store/6mph45rsp19f1zgfw50vlm6k580265hd-bilibili-tui-1.0.14 \
+  /nix/store/q0ss0qjv3dc08k1bqpn9wc8y646x7f1h-somafm-cli-0.3.1 \
+  /nix/store/gca7pr131wvrnaqxa0xzx6s4bdqqjn5v-jellyfin-desktop-2.0.0-unstable-2026-08-31 \
+  /nix/store/2i5fz6jl8h42yz80sggyinxqf9n40hqv-mpv-0.42.0-man \
+  /nix/store/dw1cvh1qakh8kl3i0xpfvn6nm9ms895h-termusic-0.13.2 \
+  /nix/store/dmpbw2lz8lca1i2m1fdxbpv58k4japvd-python3.14-mov-cli-4.4.19 \
+  /nix/store/02z851agnbzn3z2vv8ld971clks56vbz-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/a13lf3vxlvj7ii968bvq3p49accpgv67-gonic-0.23.0 \
+  /nix/store/dc7ig5h01450p239i5xmss3f919ab3ws-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/s88fix5mpbdkwy6c8pimrlbi9g7pxjlq-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/xscq48dxq91qc32pi1gx99a02nci2q1y-jellytui-0.1.5 \
+  /nix/store/iih0v7j44vaja0fhn5p5blqjw29009n5-ytfzf-2.6.2 \
+  /nix/store/vxb9pm6s1qirc0h1rv8jvhmp4nna46xf-radioboat-0.7.0 \
+  /nix/store/lqrdhhxj6f6h18zfhhrpgs74jabzci49-python3.14-anki-audio-0.1.0-dist \
+  /nix/store/9knj75vdar97y2dsfmz7lrsvhcmizic3-wtwitch-2.6.3 \
+  /nix/store/53s24rxam30c7fzw64nbb4l231566plx-python3.13-anki-audio-0.1.0 \
+  /nix/store/yi9ycmrbf36krjrlq207wc60yagyqf2z-mpv-autocrop-0.42.0 \
+  /nix/store/30jbq80v0dxaxnln38cv0wk3qn1z8fh8-curseradio-0.2 \
+  /nix/store/z03v6sc5hqkwfs6qpim7vhysmhcv1dlk-radio-cli-2.3.2 \
+  /nix/store/wfrn9j2sh7p4lz9b6p37p9hjvv4pjg1h-ytui-music-2.0.0-rc1-unstable-2025-03-03 \
+  /nix/store/jdqg3gr4jxnk52ahy4qgq325kf0yl68j-ostui-1.3.9 \
+  /nix/store/bh9ivc8cjbhxnw8asdi6ah4kp1wi7ay0-mpv-autodeint-0.42.0 \
+  /nix/store/1qaybna0ydy1b3w9pimriy4vphgg64sc-mpv-0.42.0 \
+  /nix/store/q56206lri27qg4s8ji8jb4axl8qm4mzj-ff2mpv-go-1.0.1 \
+  /nix/store/vbnbk8n1czmzlhapvhxia3pg4d5pcbqh-dra-cla-3.0.5 \
+  /nix/store/3v6x83xmyrg0im8s8f7yyrg25n4dsgzv-curseradio-0.2-dist \
+  /nix/store/yfnxxsjcw9csdix7j6qs213pvfc2rm1q-jftui-0.7.6 \
+  /nix/store/lfbs5ys7x6jsbjfihfhgda16gghhvc19-mpv-0.42.0-doc \
+  /nix/store/r17q4gr5qqpx4603xmmdkcyx5sjimxd5-mpv-acompressor-0.42.0 \
+  /nix/store/70vg09gq3yr5hnfyryl405l1h6akw6jr-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/srkxkflbhsrfjwah5s0b64fmnc3pv4qm-python3.13-anki-audio-0.1.0-dist \
+  /nix/store/f7viaq0cwd596g52jplylih8dp55280v-ff2mpv-5.1.0 \
+  /nix/store/xafm4vki9p9b2gscvc0dc7h4vyhp3jj0-mpv-0.42.0-dev \
+  /nix/store/jmic60vm7p01r7559ym306sq6bdsmyrp-ani-cli-5.1 \
+  /nix/store/r3xzgnxv0xnkn3g0z3z6afj7w97fyy4z-python3.14-anki-audio-0.1.0 \
+  /nix/store/h0xzp7r7c59ngvk595j398l12ynpf4xy-invidtui-0.4.6 \
+  /nix/store/6a120aqdy51925wbyc29iins81d1dxgm-tomato-c-0-unstable-2025-11-11 \
+  /nix/store/c3926vw69kp6v8d1i27ri6jwa5wvinfi-youtube-tui-0.9.4 \
+  /nix/store/f5fcilg83h23wn3698wydhwh33nixx10-cplay-ng-5.5.0 \
+  /nix/store/m9bia4ghk5lh8s2hplwr9wvk87i41w3l-jellyfin-tui-1.6.0 \
+  /nix/store/i5jmynp6glqv52qwzr1iq26n07rpq88z-mpv-with-scripts-0.42.0 \
+  /nix/store/5x4yf4g0c2v1n4774svywyqwl6qm1ihb-feishin-1.17.0 \
+  /nix/store/kkwgrw19n44vmba0qym6rgad9cps0sk3-gophertube-2.8.2 \
+  /nix/store/v60335yag8i1zrb3yzjsb970f0p07mvp-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/lcj3inva20g22y9m5zz7kcxjmv1gq9ay-cplay-ng-5.5.0-dist \
+  /nix/store/r9ka8vrj03maj9ic5y5r59mzj25fv8d0-mpv-autoload-0.42.0 \
+  /nix/store/d1j3xq4bs3ckf82lapv3rcmfalarap8g-anilibria-winmaclinux-2.2.36
+```
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- minitube
+:white_check_mark: 100 packages built:
+
+- anilibria-winmaclinux
+- anki
+- bilibili-tui
+- ani-cli
+- celluloid
+- cine
+- castero
+- cplay-ng
+- curseradio
+- delfin
+- dmlive
+- dra-cla
+- commet-chat
+- ente-auth
+- ff2mpv
+- ff2mpv-go
+- bluebubbles
+- feishin
+- finamp
+- fladder
+- flet-client-flutter
+- gonic
+- gophertube
+- fluffychat
+- harmonoid
+- gtk-pipe-viewer
+- fluffychat-web
+- hypnotix
+- hydrus
+- invidtui
+- jellyfin-desktop
+- jellyfin-mpv-shim
+- jellyfin-tui
+- haruna
+- interstellar
+- jftui
+- kazumi
+- jellyflix
+- kdePackages.mpvqt
+- kdePackages.plasmatube
+- kdePackages.wallpaper-engine-plugin
+- jellytui
+- kikoplay
+- klipperscreen
+- linux-wallpaperengine
+- losange
+- kdePackages.kalarm
+- memento
+- mnemosyne
+- mov-cli
+- mpc-qt
+- mpv
+- mpv-handler
+- mpv-unwrapped
+- mpvScripts.builtins.acompressor
+- mpvScripts.builtins.autocrop
+- mpvScripts.builtins.autodeint
+- mpvScripts.builtins.autoload
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- mangayomi
+- ki-ng
+- ostui
+- photoqt
+- musicpod
+- pipe-viewer
+- plex-mpv-shim
+- oneanime
+- previewqt
+- plezy
+- python313Packages.python-mpv-jsonipc
+- python314Packages.mpv
+- python314Packages.python-mpv-jsonipc
+- qimgv
+- piliplus
+- radiance-vj
+- qtgreet
+- radioboat
+- radio-cli
+- rssguard
+- recon
+- somafm-cli
+- spotube
+- simple-live-app
+- supersonic
+- stremio-linux-shell
+- python313Packages.mpv
+- termusic
+- tomato-c
+- tplay
+- switchfin
+- tsukimi
+- wiliwili
+- wtwitch
+- youtube-tui
+- ytfzf
+- ytui-music
+- vidcutter
+- svp
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- ki-ng
+- minitube
+:white_check_mark: 96 packages built:
+
+- anilibria-winmaclinux
+- anki
+- bilibili-tui
+- ani-cli
+- celluloid
+- cine
+- castero
+- cplay-ng
+- curseradio
+- delfin
+- dmlive
+- dra-cla
+- commet-chat
+- bluebubbles
+- ff2mpv
+- ff2mpv-go
+- ente-auth
+- feishin
+- flet-client-flutter
+- fladder
+- gonic
+- fluffychat
+- gophertube
+- harmonoid
+- fluffychat-web
+- haruna
+- gtk-pipe-viewer
+- hypnotix
+- invidtui
+- hydrus
+- jellyfin-mpv-shim
+- jellyfin-tui
+- jellyfin-desktop
+- interstellar
+- jftui
+- jellyflix
+- kazumi
+- kdePackages.mpvqt
+- jellytui
+- kdePackages.wallpaper-engine-plugin
+- kdePackages.plasmatube
+- kikoplay
+- klipperscreen
+- losange
+- memento
+- kdePackages.kalarm
+- mov-cli
+- mpc-qt
+- mpv
+- mpv-handler
+- mpv-unwrapped
+- mpvScripts.builtins.acompressor
+- mpvScripts.builtins.autocrop
+- mpvScripts.builtins.autodeint
+- mpvScripts.builtins.autoload
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- mnemosyne
+- mangayomi
+- ostui
+- photoqt
+- oneanime
+- pipe-viewer
+- plex-mpv-shim
+- musicpod
+- previewqt
+- plezy
+- python313Packages.python-mpv-jsonipc
+- python314Packages.mpv
+- python314Packages.python-mpv-jsonipc
+- qimgv
+- qtgreet
+- radiance-vj
+- radio-cli
+- radioboat
+- piliplus
+- rssguard
+- python313Packages.mpv
+- somafm-cli
+- spotube
+- stremio-linux-shell
+- supersonic
+- switchfin
+- termusic
+- tomato-c
+- tplay
+- tsukimi
+- recon
+- wiliwili
+- wtwitch
+- youtube-tui
+- ytfzf
+- ytui-music
+- vidcutter
+- simple-live-app
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 8 packages failed to build:
+
+- anki
+- flet-client-flutter
+- hydrus
+- ki-ng
+- mnemosyne
+- python313Packages.mpv
+- python314Packages.mpv
+- switchfin
+:white_check_mark: 39 packages built:
+
+- ani-cli
+- anilibria-winmaclinux
+- bilibili-tui
+- cplay-ng
+- curseradio
+- dmlive
+- dra-cla
+- feishin
+- ff2mpv
+- ff2mpv-go
+- gonic
+- gophertube
+- gtk-pipe-viewer
+- invidtui
+- jellyfin-desktop
+- jellyfin-tui
+- jellytui
+- jftui
+- mov-cli
+- mpv
+- mpv-unwrapped
+- mpvScripts.builtins.acompressor
+- mpvScripts.builtins.autocrop
+- mpvScripts.builtins.autodeint
+- mpvScripts.builtins.autoload
+- ostui
+- pipe-viewer
+- python313Packages.anki-audio
+- python314Packages.anki-audio
+- radio-cli
+- radioboat
+- somafm-cli
+- supersonic
+- termusic
+- tomato-c
+- wtwitch
+- youtube-tui
+- ytfzf
+- ytui-music
