@@ -1,42 +1,61 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] opentofu.withPlugins: clear errors for bad overrides
-Date: Fri, 06 Nov 2026 09:48:47 +0000
-Message-ID: <583948.patch.ff49deef1a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] terraform.tests.terraform_plugins_test: test chaining
+Date: Fri, 06 Nov 2026 09:48:48 +0000
+Message-ID: <583948.patch.8e27d908f5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <583948@nixpkgs.nixlore.dev>
 References: <583948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/ff49deef1a50f95a10df9fabcba0bc0b430deb3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/8e27d908f5fae6622ef771151e5dbc5882b6202f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Fable 5.1)
 ---
- pkgs/by-name/op/opentofu/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/terraform/package.nix | 29 ++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index 1b19df982ba4..aa7a983da752 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -175,9 +175,17 @@ let
-             # 3. Specifying overrides on the wrapper is unsupported.
-             #
-             # See nixpkgs#158620 for details.
--            overrideDerivation = f: (pluggable (opentofu.overrideDerivation f)).withPlugins plugins;
-             overrideAttrs = f: (pluggable (opentofu.overrideAttrs f)).withPlugins plugins;
--            override = x: (pluggable (opentofu.override x)).withPlugins plugins;
+diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
+index f2f2006eea5c..f0a039f910f8 100644
+--- a/pkgs/by-name/te/terraform/package.nix
++++ b/pkgs/by-name/te/terraform/package.nix
+@@ -92,9 +92,36 @@ let
+   terraform_plugins_test =
+     let
+       mainTf = writeText "main.tf" ''
++        terraform {
++          required_providers {
++            random = {
++              source  = "hashicorp/random"
++            }
++            local = {
++              source  = "hashicorp/local"
++            }
++          }
++        }
 +
-+            # It could be supported by getting the opentofu attribute through
-+            # callPackage instead, but that wouldn't solve the undoing of
-+            # overrideAttrs anyway.
-+            # Until we have https://github.com/NixOS/nixpkgs/issues/273815, we're
-+            # better off requiring override to go first and save the user
-+            # potential headaches.
-+            override = abort "(opentofu.withPlugins ...).override is not supported. Call .override before calling any other attributes.";
-+            # Similarly, except overrideDerivation is on the way out.
-+            overrideDerivation = abort "(opentofu.withPlugins ...).overrideDerivation is not supported. Use overrideAttrs instead.";
- 
-             /**
-               The opentofu package before pinning the plugins with `withPlugins`
+         resource "random_id" "test" {}
++        resource "local_file" "test2" {}
+       '';
+-      terraform = (pluggable package).withPlugins (p: [ p.hashicorp_random ]);
++      terraform =
++        ((pluggable package).withPlugins (
++          p:
++          # If hashicorp_random were to be bundled by default and then
++          # null-ed out in the package set, this test would need to switch
++          # to a different provider.
++          assert lib.isDerivation p.hashicorp_random;
++          [ p.hashicorp_random ]
++        )).withPlugins
++          (
++            p:
++            assert lib.isDerivation p.hashicorp_local;
++            [
++              p.hashicorp_local
++            ]
++          );
+       test = runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
+         set -e
+         # make it fail outside of sandbox
