@@ -1,79 +1,49 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_7_2: remove
-Date: Fri, 06 Nov 2026 21:16:41 +0000
-Message-ID: <584159.patch.ed2b227b5c77@nixpkgs.nixlore.dev>
-In-Reply-To: <584159@nixpkgs.nixlore.dev>
-References: <584159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [backport release-26.05] libressl_4_3: 4.3.1 -> 4.3.4
+Date: Fri, 06 Nov 2026 21:17:13 +0000
+Message-ID: <584160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584159/commits/ed2b227b5c774253b551a80d2d8cce30997ef1c5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584160
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EOL
----
- pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
- pkgs/top-level/linux-kernels.nix               | 11 ++---------
- 2 files changed, 2 insertions(+), 14 deletions(-)
+manual backport of https://github.com/NixOS/nixpkgs/pull/533441 and part of https://github.com/NixOS/nixpkgs/pull/583345, since the patch situation is different.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 721fc0a428b4..1f3fbda1ddd5 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,11 +24,6 @@
-         "hash": "sha256:0lfnsycp12j4j2sldjjf0s1dmdfcrhrm7h56sdjwamdky7npl2j9",
-         "lts": true
-     },
--    "7.2": {
--        "version": "7.2.15",
--        "hash": "sha256:1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh",
--        "lts": false
--    },
-     "7.3": {
-         "version": "7.3.3",
-         "hash": "sha256:1lgkck3pa6vmn6kvb5rb7m11yswlximd7xz8rmzqg5ndcvg6vikr",
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index b875144364c1..f1aa9ecc8d12 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -76,14 +76,6 @@ in
-           ];
-         };
- 
--        linux_7_2 = callPackage ../os-specific/linux/kernel/mainline.nix {
--          branch = "7.2";
--          kernelPatches = [
--            kernelPatches.bridge_stp_helper
--            kernelPatches.request_key_helper
--          ];
--        };
--
-         linux_7_3 = callPackage ../os-specific/linux/kernel/mainline.nix {
-           branch = "7.3";
-           kernelPatches = [
-@@ -163,6 +155,7 @@ in
-         linux_6_19 = throw "linux 6.19 was removed because it has reached its end of life upstream";
-         linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream";
-         linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream";
-+        linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
- 
-         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
-         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
-@@ -626,7 +619,6 @@ in
-     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
-     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
-     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
--    linux_7_2 = recurseIntoAttrs (packagesFor kernels.linux_7_2);
-     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
-   }
-   // lib.optionalAttrs config.allowAliases {
-@@ -645,6 +637,7 @@ in
-     linux_6_19 = throw "linux 6.19 was removed because it reached its end of life upstream"; # Added 2026-04-23
-     linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream"; # Added 2026-06-27
-     linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream"; # Added 2026-09-02
-+    linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
-   };
- 
-   packages = recurseIntoAttrs (
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584160
+base-commit: a4d3801d83a3fbc97e363734ecc80ecb00aa0b87
