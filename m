@@ -1,50 +1,44 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: 1.56.0 -> 1.56.1
-Date: Fri, 06 Nov 2026 06:14:44 +0000
-Message-ID: <583882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: 1.56.0 -> 1.56.1 https://github.com/meilisearch/meilisearch/releases/tag/v1.56.1
+Date: Fri, 06 Nov 2026 06:14:45 +0000
+Message-ID: <583882.patch.1cd3dd22fb7f@nixpkgs.nixlore.dev>
+In-Reply-To: <583882@nixpkgs.nixlore.dev>
+References: <583882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583882/commits/1cd3dd22fb7f4a8b9fbfdfdd1bf2f55f4cd9cd16
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated to latest version
-Changelog: https://github.com/meilisearch/meilisearch/releases/tag/v1.56.1
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583882
-base-commit: 8aefd64d8b10f80003ce08e64452acad8cecc1fe
+ pkgs/by-name/me/meilisearch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index db83e2ddc9fb..09d7ada43d21 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "meilisearch";
+-  version = "1.56.0";
++  version = "1.56.1";
+ 
+   src = fetchFromGitHub {
+     owner = "meilisearch";
+     repo = "meilisearch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+F5OqB6JGsGx6TMTPfgssF4C4BIzX+EziPCwPi10l+s=";
++    hash = "sha256-KQhD2YadHhf+qS+SiMgvFjsHu3h755K1FHUwT2uqMQ8=";
+   };
+ 
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+-  cargoHash = "sha256-IbfFde3iNUIlMTmRw4V5noyXrjG+L1p7yCLgCUok5d4=";
++  cargoHash = "sha256-4mrWhoQ0zvb5kThveP34vcDRNiLRRE8Nq4KbLwu9K4M=";
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
