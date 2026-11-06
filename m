@@ -1,37 +1,23 @@
-From: "oxidase" <oxidase@users.noreply.github.com>
+From: "MiggL" <MiggL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_9: 9.2.0 -> 9.3.3
-Date: Fri, 06 Nov 2026 06:04:45 +0000
-Message-ID: <576696.rc4489542065@nixpkgs.nixlore.dev>
-In-Reply-To: <576696.rc4488849242@nixpkgs.nixlore.dev>
-References: <576696@nixpkgs.nixlore.dev> <576696.rc4488849242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lessc: prune deps before installing
+Date: Fri, 06 Nov 2026 10:07:04 +0000
+Message-ID: <576676.c6682340388@nixpkgs.nixlore.dev>
+In-Reply-To: <576676@nixpkgs.nixlore.dev>
+References: <576676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576696#discussion_r4489542065
-X-GitHub-Login: oxidase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576676#issuecomment-6682340388
+X-GitHub-Login: MiggL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bazel_9/package.nix b/pkgs/by-name/ba/bazel_9/package.nix
-> @@ -89,7 +89,7 @@ let
->  
->    src = fetchzip {
->      url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
-> -    hash = "sha256-sL6fIV2K/00nx1+SrQTWnsPqfg6amHx4053UZNwgg0o=";
-> +    hash = "sha256-U6HMAhrFFbZnq4vyEUtQGE+/xJLNNf9FhLQGF6ZMdBM=";
+This removed the less plugin(s). Specifically `less-plugin-clean-css`.
 
-it was `echo "sha256-$(openssl dgst -sha256 -binary bazel-9.3.2-dist.zip | openssl base64 -A)"` or
+Using the commit before this one (28cd181ee3d6edec20c6ed23c9d52782062b7637), I can just do `lessc main.less --clean-css main.min.css`, but setting my nix rev to this commit (c6d7799f1829b61e7ab08e13a0741c33d2cb2aa8) or later, I get
 
 ```
-nix hash file --type sha256 --sri bazel-9.3.2-dist.zip
-sha256-U6HMAhrFFbZnq4vyEUtQGE+/xJLNNf9FhLQGF6ZMdBM=
+Unable to load plugin clean-css please make sure that it is installed under or at the same level as less
 ```
 
-but has to be `nix hash convert --hash-algo sha256 --to sri 010ghv9sjwlpl0bmkp5yxfxik3476cnh7v1f561rn7zszcyg5yid`
-
-with argument from 
-```
-nix-prefetch-url --unpack https://github.com/bazelbuild/bazel/releases/download/9.3.2/bazel-9.3.2-dist.zip
-path is '/nix/store/199ys0zblv4lm38s9h0bqnz2gmfk6ydy-bazel-9.3.2-dist.zip'
-010ghv9sjwlpl0bmkp5yxfxik3476cnh7v1f561rn7zszcyg5yid
-```
+How can I use `less-plugin-clean-css` within a Nix derivation now?
