@@ -1,12 +1,12 @@
 From: "Maximilien Naveau" <maximilien.naveau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add maximiliennaveau
-Date: Fri, 06 Nov 2026 11:57:46 +0000
-Message-ID: <583984.patch.3c8611416069@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trampoline: init at 4.1.1
+Date: Fri, 06 Nov 2026 11:57:47 +0000
+Message-ID: <583984.patch.a9f37a98080f@nixpkgs.nixlore.dev>
 In-Reply-To: <583984@nixpkgs.nixlore.dev>
 References: <583984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583984/commits/3c8611416069c2fe47cdc88cd6c265135c56e974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583984/commits/a9f37a98080f6ade0e6211265c39bce4760a7210
 X-GitHub-Login: MaximilienNaveau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,125 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/tr/trampoline/package.nix | 112 +++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trampoline/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 91a0da755b91..590cdd3a9c84 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18653,6 +18653,13 @@
-     githubId = 92341177;
-     name = "Maximilian Canez Fernandes";
-   };
-+  maximiliennaveau = {
-+    email = "maximilien.naveau@gmail.com";
-+    github = "MaximilienNaveau";
-+    githubId = 5736679;
-+    keys = [ { fingerprint = "D50C 6E06 0C44 5F2D D551  3CB0 B083 5727 0308 E49F"; } ];
-+    name = "Maximilien Naveau";
+diff --git a/pkgs/by-name/tr/trampoline/package.nix b/pkgs/by-name/tr/trampoline/package.nix
+new file mode 100644
+index 000000000000..5319cc668dd0
+--- /dev/null
++++ b/pkgs/by-name/tr/trampoline/package.nix
+@@ -0,0 +1,112 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  godot_4_7,
++  imagemagick,
++  makeDesktopItem,
++  copyDesktopItems,
++  nix-update-script,
++}:
++
++let
++  godot = godot_4_7;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "trampoline";
++  version = "4.1.1";
++
++  src = fetchFromGitHub {
++    owner = "MaximilienNaveau";
++    repo = "trampoline";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-D+mbnOE5l5h0tBQiN8Ek53Xx2xCztAEurIxAgXCoOxc=";
 +  };
-   maximsmol = {
-     email = "maximsmol@gmail.com";
-     github = "maximsmol";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    godot
++    imagemagick
++    copyDesktopItems
++  ];
++
++  # Godot does not follow semver: build with the version the game is made for.
++  preConfigure = ''
++    godot_ver="${lib.versions.majorMinor godot.version}"
++    godot_expected=$(sed -n -E 's@config/features=PackedStringArray\("([0-9]+\.[0-9]+)".*@\1@p' project.godot)
++    [ "$godot_ver" == "$godot_expected" ] || {
++      echo "Expected Godot version: $godot_expected; found: $godot_ver" >&2
++      exit 1
++    }
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME=$(mktemp -d)
++
++    mkdir -p $HOME/.local/share/godot/
++    ln -s "${godot.export-template}"/share/godot/export_templates "$HOME"/.local/share/godot/
++    godot4 --headless --import --path .
++    mkdir -p build
++    godot4 --headless --export-release Linux ./build/trampoline
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 755 -t $out/libexec ./build/trampoline
++    install -D -m 644 -t $out/libexec ./build/trampoline.pck
++    # The icon at each size, so desktops pick one instead of shrinking the
++    # 512 px one on the fly (blurry in GNOME's dock).
++    for size in 16 24 32 48 64 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
++      magick ./assets/icon/desktop_icon.png -filter Lanczos -resize ''${size}x''${size} \
++        -unsharp 0x0.6+0.5+0 $out/share/icons/hicolor/''${size}x''${size}/apps/trampoline.png
++    done
++    install -d -m 755 $out/bin
++    ln -s $out/libexec/trampoline $out/bin/trampoline
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "trampoline";
++      exec = "trampoline";
++      icon = "trampoline";
++      desktopName = "Trampoline";
++      # The game window's WM_CLASS, so desktops match it to this entry.
++      startupWMClass = "trampoline";
++      comment = "Un jeu pour faire rebondir les mots";
++      categories = [
++        "Game"
++        "BoardGame"
++      ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "French word game: build 13 nine-letter words with two-faced letter tiles";
++    homepage = "https://github.com/MaximilienNaveau/trampoline";
++    changelog = "https://github.com/MaximilienNaveau/trampoline/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      gpl3Only # the game
++      ofl # the fonts
++      mpl20 # the French dictionary
++      # the music, rendered from sampled instruments:
++      cc0 # bass, clarinet, flute, accordion
++      cc-by-30 # piano
++      cc-by-40 # concert hall impulse response
++    ];
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ maximiliennaveau ];
++    mainProgram = "trampoline";
++  };
++})
