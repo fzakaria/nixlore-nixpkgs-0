@@ -1,41 +1,80 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uriparser: 1.0.2 -> 1.0.3
-Date: Fri, 06 Nov 2026 12:06:57 +0000
-Message-ID: <583988.patch.dca0508b1078@nixpkgs.nixlore.dev>
-In-Reply-To: <583988@nixpkgs.nixlore.dev>
-References: <583988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nanobind{,_3}: fix build on free-threaded Python
+Date: Fri, 06 Nov 2026 12:08:48 +0000
+Message-ID: <583989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583988/commits/dca0508b10780e2b0156c02ce1a0c5a4761a2956
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583989
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uriparser/uriparser/compare/uriparser-1.0.2...uriparser-1.0.3
+Builds on #583986 (merged), which adds `isFreeThreaded`.
 
-Changelog: https://github.com/uriparser/uriparser/blob/uriparser-1.0.3/ChangeLog
+`python314FreeThreading.pkgs.nanobind` and `nanobind_3` fail to configure:
+
+```
+Could NOT find Python (missing: Python_EXECUTABLE Python_INCLUDE_DIRS Interpreter Development.Module)
+    Reason given by package:
+        Interpreter: Wrong ABI for the interpreter "/nix/store/…-python3-3.14.8/bin/python"
+```
+
+The cmake hook configures nanobind as the top-level project, so `NB_TEST` is on and `find_package(Python)` runs (the test build in `preCheck` uses this configure). CMake's FindPython defaults the `gil_disabled` field of `Python_FIND_ABI` to `OFF` and refuses a free-threaded interpreter. This PR passes `-DPython_FIND_ABI=ANY;ANY;ANY;ON` when the package-set argument `isFreeThreaded` is true. The flag is absent otherwise. The GIL derivations of both packages are unchanged on python313 and python314, so nothing rebuilds.
+
+To test: a plain `nix build -f . python314FreeThreading.pkgs.nanobind` on master fails earlier, on unrelated dependency tests (defusedxml, meson-python, execnet, …). I built with every package's tests turned off:
+
+```nix
+let
+  pkgs = import ./. { };
+  python = pkgs.python314FreeThreading.override {
+    self = python;
+    packageOverrides = _: super: pkgs.lib.mapAttrs (_: p:
+      if pkgs.lib.isDerivation p && p ? overridePythonAttrs then p.overridePythonAttrs { doCheck = false; } else p) super;
+  };
+in { inherit (python.pkgs) nanobind nanobind_3; }
+```
+
+Out of scope: a consumer that calls FindPython in its own CMake can hit the same error on free-threaded Python.
+
+`nixpkgs-review rev` on x86_64-linux, over this PR with #583986: 1 package built, `nixpkgs-manual`. It does not evaluate the free-threaded package sets, so the nanobind builds above are the test of the fix.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ur/uriparser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ur/uriparser/package.nix b/pkgs/by-name/ur/uriparser/package.nix
-index 54ed6ee67c37..5cb5e3ebb36f 100644
---- a/pkgs/by-name/ur/uriparser/package.nix
-+++ b/pkgs/by-name/ur/uriparser/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uriparser";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "uriparser";
-     repo = "uriparser";
-     tag = "uriparser-${finalAttrs.version}";
--    hash = "sha256-BM2Nf7iKlS336RG7f+ZKBm/+yru5wB9p2TVdY7kYgKg=";
-+    hash = "sha256-F+ensWocQruYExIgygWsZyJoiyehpxicMpZTn1naKqU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Written with Claude Code (Claude Opus 5.5): the diagnosis, the patch and this description. The commits carry `Assisted-by:` trailers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583989
+base-commit: 09fb8cfb621a4bacdd0342738bed60349bf26b42
