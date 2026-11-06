@@ -1,42 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.soco: 0.31.4 -> 0.32.1
-Date: Fri, 06 Nov 2026 01:23:43 +0000
-Message-ID: <583840.patch.52aabe9dc2fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.hass-nabucasa: 2.7.0 -> 2.8.1
+Date: Fri, 06 Nov 2026 01:23:44 +0000
+Message-ID: <583840.patch.da803084399a@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/52aabe9dc2fe2f097cb905755a34207a11b44f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/da803084399aab85c19d3d9048c1b6c8ddca15e8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SoCo/SoCo/compare/v0.31.4...v0.32.1
+Diff: https://github.com/nabucasa/hass-nabucasa/compare/2.7.0...2.8.1
 
-Changelog: https://github.com/SoCo/SoCo/releases/tag/v0.32.1
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/2.8.1
 ---
- pkgs/development/python-modules/soco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix         | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-index 3c40957c9795..7a055b073fe2 100644
---- a/pkgs/development/python-modules/soco/default.nix
-+++ b/pkgs/development/python-modules/soco/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 9cdb5a41c542..1a0a4862ede4 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -31,7 +31,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "soco";
--  version = "0.31.4";
-+  version = "0.32.1";
+   pname = "hass-nabucasa";
+-  version = "2.7.0";
++  version = "2.8.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "SoCo";
-     repo = "SoCo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v24UzJ+/TlEBmNYP51UTI96bvi10E5orNFKS5q1bSyE=";
-+    hash = "sha256-lGHhhZ7zRM06Fnm7yb5gQSWOQUbsBYW3T1/WfQX2PdA=";
+   disabled = pythonOlder "3.14";
+@@ -40,12 +40,13 @@ buildPythonPackage (finalAttrs: {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = finalAttrs.version;
+-    hash = "sha256-neW9v4o0Au9+AYmfzDoGXHOLMvHzQcloinmaZ7O98HY=";
++    hash = "sha256-awOFbUu2Rh/Fy6BPvUGAt2/+7UodPp0mPwNozWjw9cA=";
    };
  
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "0.0.0" "${finalAttrs.version}"
++      --replace-fail "0.0.0" "${finalAttrs.version}" \
++      --replace-fail "timeout = 5" "timeout = 30"
+   '';
+ 
    build-system = [ setuptools ];
+@@ -83,11 +84,6 @@ buildPythonPackage (finalAttrs: {
+     xmltodict
+   ];
+ 
+-  disabledTests = [
+-    # snapshot formatting changed
+-    "test_subscribe_and_publish"
+-  ];
+-
+   pythonImportsCheck = [ "hass_nabucasa" ];
+ 
+   meta = {
