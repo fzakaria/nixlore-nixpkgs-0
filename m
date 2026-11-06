@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-matter-server: only skip metadata check when built without dashboard
-Date: Fri, 06 Nov 2026 16:59:47 +0000
-Message-ID: <581599.closed.1793984387@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 16:59:49 +0000
+Message-ID: <581599.reopened.1793984389@nixpkgs.nixlore.dev>
 In-Reply-To: <581599@nixpkgs.nixlore.dev>
 References: <581599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
