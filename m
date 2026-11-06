@@ -1,141 +1,78 @@
-From: "Mix" <32300164+mnixry@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] powertop-macos: build from source
-Date: Fri, 06 Nov 2026 04:09:57 +0000
-Message-ID: <583860.patch.0978963f6144@nixpkgs.nixlore.dev>
-In-Reply-To: <583860@nixpkgs.nixlore.dev>
-References: <583860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-compute-runtime-legacy1: fix use-after-free in IGC SPIR-V translator
+Date: Fri, 06 Nov 2026 04:23:54 +0000
+Message-ID: <583861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583860/commits/0978963f6144fc31242d874b56c646a1ec02046d
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583861
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's build.sh is a single swiftc invocation, which the Swift 6.3
-toolchain in Nixpkgs can handle; the only macro used is @Observable,
-whose plugin ships with the toolchain. Replace the prebuilt release zip
-with the tagged source, compile the asset catalog with actool, and drop
-the binaryNativeCode provenance.
+The SPIR-V translator in the IGC used by this package reads freed memory in `OCLToSPIRVBase::runOCLToSPIRV`. Depending on what the allocator leaves in that memory, kernel compilation can crash. On a Coffee Lake host, this killed the Frigate detector during OpenVINO GPU model compilation.
 
-swiftc defaults to the build host's macOS version, so pass the target
-triple explicitly to keep the deployment target at 14.0, matching
-upstream's LSMinimumSystemVersion.
+This applies upstream commit [aea1ac7](https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/aea1ac74ed4301df12adbffff535f72f37d0bb13). The fix is not on the translator's `llvm_release_160` branch, and no bump is available: the 16 and 17 branches are unfixed, 18 and later need a newer LLVM, and IGC 2.36 and later drop 8th Gen support.
 
-Assisted-by: Claude Code:claude-opus-5-5
+Part of #583806. The main `intel-graphics-compiler` package has the same bug and is not changed here.
+
+The upstream backport request is https://github.com/KhronosGroup/SPIRV-LLVM-Translator/issues/4151.
+
+Rebuilds: IGC and `intel-compute-runtime-legacy1`. No other package depends on it.
+
+Testing on x86_64-linux, comparing this change on commit 62b0340ae with that commit unpatched. Each side used its own runtime and IGC, confirmed by the store paths of the loaded libraries.
+
+| Test | Unpatched | Patched |
+|---|---|---|
+| `ocloc` compile with `MALLOC_PERTURB_` 1, 2, 3 | 9 of 9 failed | 0 of 9 failed |
+| Valgrind errors, one `ocloc` compile | 40 | 0 |
+| Kernel replay on the GPU, 12 threads | 26 of 100 failed | 0 of 100 failed |
+| OpenVINO GPU model compile, cold cache | 31 of 50 failed | 0 of 50 failed |
+| Same compile inside Frigate's `FrigateProcess` | 12 of 25 failed | 0 of 25 failed |
+
+Of the 26 replay failures, 13 were segmentation faults, 12 were aborts and one was exit code 3. Replay runs alternated between the two builds. Without `MALLOC_PERTURB_`, and with fill byte 165, both builds passed `ocloc` 3 of 3, so the crash depends on the contents of the freed memory.
+
+The patch does not change compiler output. 21 kernels compiled by `ocloc` for `cfl` gave byte-identical `.spv` and `.bin` output with and without it.
+
+This tree also ran in an unmodified Frigate 0.18.2 service. Ten cold starts had no faults, and each loaded this IGC and compiled all 20 kernels.
+
+`ocloc` needs `LD_LIBRARY_PATH` set to the IGC lib directory because of a separate bug, addressed in https://github.com/NixOS/nixpkgs/pull/576944#issuecomment-6677020957. These `ocloc` tests set it.
+
+This summary was drafted with Claude Code (Claude Opus 5.5).
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/po/powertop-macos/package.nix | 65 +++++++++++++++++-----
- 1 file changed, 50 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/by-name/po/powertop-macos/package.nix b/pkgs/by-name/po/powertop-macos/package.nix
-index 0497926c56ed..8dcbf6c191e8 100644
---- a/pkgs/by-name/po/powertop-macos/package.nix
-+++ b/pkgs/by-name/po/powertop-macos/package.nix
-@@ -1,41 +1,77 @@
- {
--  fetchurl,
-+  actool,
-+  fetchFromGitHub,
-   lib,
-   makeWrapper,
-   nix-update-script,
-   rcodesign,
--  stdenvNoCC,
--  unzip,
-+  stdenv,
-+  swift,
- }:
- 
--stdenvNoCC.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "powertop-macos";
-   version = "1.4.4";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  src = fetchurl {
--    url = "https://github.com/kDolphin/PowerTop/releases/download/v${finalAttrs.version}/PowerTop.zip";
--    hash = "sha256-sRfQzBWx94oFudxXQqzmUIRGLYZTuSLI7sp/NyeBop0=";
-+  src = fetchFromGitHub {
-+    owner = "kDolphin";
-+    repo = "PowerTop";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GZT/FfaDOymdREv6maQ7rBERJl5z20pEGG9xeygBSlw=";
-   };
- 
-   nativeBuildInputs = [
-+    actool
-     makeWrapper
-     rcodesign
--    unzip
-+    swift
-   ];
- 
-   dontConfigure = true;
--  dontBuild = true;
--  sourceRoot = ".";
-+
-+  # Mirrors upstream's build.sh, which hardcodes Xcode paths and an arm64 target.
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    shopt -s globstar
-+
-+    # Without -target, swiftc defaults to the build host's macOS major version.
-+    swiftc \
-+      -target ${stdenv.hostPlatform.swift.triple} \
-+      -O \
-+      -parse-as-library \
-+      -module-name PowerTop \
-+      -framework AppKit \
-+      -framework CoreFoundation \
-+      -framework Foundation \
-+      -framework IOKit \
-+      -framework ServiceManagement \
-+      -framework SwiftUI \
-+      PowerTop/**/*.swift \
-+      -o PowerTop-bin
-+
-+    runHook postBuild
-+  '';
- 
-   installPhase = ''
-     runHook preInstall
- 
-     app="$out/Applications/PowerTop.app"
--    mkdir -p "$out/Applications"
--    cp -R PowerTop.app "$app"
-+    mkdir -p "$app/Contents/"{MacOS,Resources}
-+
-+    install -Dm755 PowerTop-bin "$app/Contents/MacOS/PowerTop"
-+    cp PowerTop/Info.plist "$app/Contents/Info.plist"
-+    cp -R PowerTop/*.lproj "$app/Contents/Resources/"
-+
-+    actool --compile "$app/Contents/Resources" \
-+      --platform macosx \
-+      --minimum-deployment-target ${stdenv.hostPlatform.darwinMinVersion} \
-+      --app-icon AppIcon \
-+      --output-partial-info-plist /dev/null \
-+      PowerTop/Assets.xcassets
- 
-     makeWrapper "$app/Contents/MacOS/PowerTop" "$out/bin/powertop-macos"
- 
-@@ -46,7 +82,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     ${lib.getExe rcodesign} sign "$out/Applications/PowerTop.app"
-   '';
- 
--  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     changelog = "https://github.com/kDolphin/PowerTop/releases/tag/v${finalAttrs.version}";
-@@ -55,7 +91,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mnixry ];
-     mainProgram = "powertop-macos";
--    platforms = [ "aarch64-darwin" ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.platforms.darwin;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/583861
+base-commit: da2ac47ef6079beae58bdbe91a769f9d2178a0cf
