@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3a: 2.4.0 -> 2.4.1
-Date: Fri, 06 Nov 2026 02:54:33 +0000
-Message-ID: <583246.c6675587645@nixpkgs.nixlore.dev>
-In-Reply-To: <583246@nixpkgs.nixlore.dev>
-References: <583246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl9Packages.yajl-tcl: 1.8.1 -> 1.9.0
+Date: Fri, 06 Nov 2026 03:01:34 +0000
+Message-ID: <583228.c6675684067@nixpkgs.nixlore.dev>
+In-Reply-To: <583228@nixpkgs.nixlore.dev>
+References: <583228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583246#issuecomment-6675587645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583228#issuecomment-6675684067
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583246`
-Commit: [`2eb389e0fea895210a936b3b6ef16fbe0b2bdf95`](https://github.com/NixOS/nixpkgs/commit/2eb389e0fea895210a936b3b6ef16fbe0b2bdf95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2eb389e0fea895210a936b3b6ef16fbe0b2bdf95..pull/583246/head))
-Merge: [`09f4c38374b78b7390b4d7820b2e5ebfeceee382`](https://github.com/NixOS/nixpkgs/commit/09f4c38374b78b7390b4d7820b2e5ebfeceee382)
+Command: `nixpkgs-review pr 583228`
+Commit: [`151a01ce5fec3b22c7a8a0818f0c6ef3d04911ad`](https://github.com/NixOS/nixpkgs/commit/151a01ce5fec3b22c7a8a0818f0c6ef3d04911ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/151a01ce5fec3b22c7a8a0818f0c6ef3d04911ad..pull/583228/head))
+Merge: [`5b541c7febbd07766862f3b4d781fe8dae193274`](https://github.com/NixOS/nixpkgs/commit/5b541c7febbd07766862f3b4d781fe8dae193274)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42152798767/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42153296756/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/m8ywnbz9kw8l44y7zzihlg5ldagak5w0-i3a-2.4.1-dist \
-  /nix/store/f4nykv0lq8f99bsr15gaa0zllxg3sqcs-i3a-2.4.1
+  /nix/store/r7s1lsds3w1n3w758dzz99lfw1pxn489-yajl-tcl-1.9.0 \
+  /nix/store/p1any57j525m5920g9s9ks33nagj77fk-yajl-tcl-1.9.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,37 +43,29 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nywkrd7mhlw6f52jwvgw4cgdnk23lflm-i3a-2.4.1-dist \
-  /nix/store/kiz5hdpisx9hzfqcwxik2f50p1ysr0k2-i3a-2.4.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2cblf7sksv4ipmprbys524pyk835wnp7-i3a-2.4.1 \
-  /nix/store/470ilm1205hrr0nsnwpg2xafx0fqvdqd-i3a-2.4.1-dist
+  /nix/store/lx33h30jnyd4f7svsvn9amckr9m1cczf-yajl-tcl-1.9.0 \
+  /nix/store/3bmrr02wgzl0ki13h4s77hp3hk9gpa36-yajl-tcl-1.9.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- i3a
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- i3a
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- i3a
+- tcl8Packages.yajl-tcl
+- tcl9Packages.yajl-tcl
