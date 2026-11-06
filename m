@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: disable more timing sensitive tests
-Date: Fri, 06 Nov 2026 12:55:39 +0000
-Message-ID: <582602.c6685309993@nixpkgs.nixlore.dev>
-In-Reply-To: <582602@nixpkgs.nixlore.dev>
-References: <582602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamal-proxy: 0.9.2 -> 0.10.2
+Date: Fri, 06 Nov 2026 15:30:15 +0000
+Message-ID: <582614.merged.1793979015@nixpkgs.nixlore.dev>
+In-Reply-To: <582614@nixpkgs.nixlore.dev>
+References: <582614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582602#issuecomment-6685309993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582614
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If mdaniels PR fixes the underlying problem I am happy to take that one, I do not really have a strong preference here, I just want to make the test suite more reliable and less often fail 😅
+Merged into master as d43db882fe327684a4610878f95dc52913e3a88a.
