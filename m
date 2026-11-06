@@ -1,16 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "martinholters" <martinholters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] glib: 2.88.3 -> 2.88.4
-Date: Fri, 06 Nov 2026 13:54:33 +0000
-Message-ID: <575749.c6686455943@nixpkgs.nixlore.dev>
-In-Reply-To: <575749@nixpkgs.nixlore.dev>
-References: <575749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: set PYTHONPATH so subprocesses can find dependencies
+Date: Fri, 06 Nov 2026 15:29:09 +0000
+Message-ID: <575605.c6688514247@nixpkgs.nixlore.dev>
+In-Reply-To: <575605@nixpkgs.nixlore.dev>
+References: <575605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575749#issuecomment-6686455943
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575605#issuecomment-6688514247
+X-GitHub-Login: martinholters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://gitlab.gnome.org/GNOME/glib/-/work_items/4110
-Upstream PR: https://gitlab.gnome.org/GNOME/glib/-/merge_requests/5473
+Open-WebUI now builds on latest master (dfb2c009c94ca2b99c1dfa2fb557e2ea662b0f6d), so might be worth rebasing again to verify this works as intended.
