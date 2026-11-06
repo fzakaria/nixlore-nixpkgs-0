@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlyre: 1.14.0 -> 1.14.1
-Date: Fri, 06 Nov 2026 05:40:27 +0000
-Message-ID: <583712.c6677885676@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 05:55:15 +0000
+Message-ID: <583712.c6678080840@nixpkgs.nixlore.dev>
 In-Reply-To: <583712@nixpkgs.nixlore.dev>
 References: <583712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583712#issuecomment-6677885676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583712#issuecomment-6678080840
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 583712`
 Commit: [`3f4a858118cf4534412edae4cdd772eb6ae11337`](https://github.com/NixOS/nixpkgs/commit/3f4a858118cf4534412edae4cdd772eb6ae11337) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f4a858118cf4534412edae4cdd772eb6ae11337..pull/583712/head))
 Merge: [`2fbe4892b03d7bdad651da6928b81d5b59e3c900`](https://github.com/NixOS/nixpkgs/commit/2fbe4892b03d7bdad651da6928b81d5b59e3c900)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42169096478/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42170500075/attempts/1
 
 ---
 ### `x86_64-linux`
