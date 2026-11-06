@@ -1,17 +1,34 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.2.4133.96 -> 8.3.4191.26
-Date: Fri, 06 Nov 2026 07:25:25 +0000
-Message-ID: <583876.r5797021746@nixpkgs.nixlore.dev>
-In-Reply-To: <583876@nixpkgs.nixlore.dev>
-References: <583876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.14.0 -> 0.15.0
+Date: Fri, 06 Nov 2026 07:34:56 +0000
+Message-ID: <583889.c6679747515@nixpkgs.nixlore.dev>
+In-Reply-To: <583889@nixpkgs.nixlore.dev>
+References: <583889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583876#pullrequestreview-5797021746
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583889#issuecomment-6679747515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@yvnth wants to merge this PR.
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yvnth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yvnth is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged: CI has failed (#305350).
+
+> [!TIP]
+> PRs cannot be merged while CI is failing.
+> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
