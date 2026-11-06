@@ -1,49 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pygobject3: 3.58.0 -> 3.58.1
-Date: Fri, 06 Nov 2026 17:10:01 +0000
-Message-ID: <584091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pygobject3: use `python3Packages` as update script attr
+Date: Fri, 06 Nov 2026 17:10:02 +0000
+Message-ID: <584091.patch.7903a73a08e8@nixpkgs.nixlore.dev>
+In-Reply-To: <584091@nixpkgs.nixlore.dev>
+References: <584091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584091/commits/7903a73a08e81fedba17f819f36e3af6a799928f
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.58.0...3.58.1
+More common these days and consistent with the Python contributing
+guidelines [1].
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux — `python3{13,14}Packages.pygobject3`, `orca`
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — `orca`
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584091
-base-commit: 7d84100f471beab08d744a845c9ecd710ea94e05
+ pkgs/development/python-modules/pygobject/3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index 7dfe6fbd6856..9b07757a6da3 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -75,7 +75,7 @@ buildPythonPackage rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "pygobject";
+-      attrPath = "python3.pkgs.pygobject3";
++      attrPath = "python3Packages.pygobject3";
+       versionPolicy = "odd-unstable";
+     };
+   };
