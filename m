@@ -1,10 +1,12 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codechecker-unwrapped: 6.29.1 -> 6.29.3
-Date: Fri, 06 Nov 2026 10:47:17 +0000
-Message-ID: <583968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codechecker-unwrapped: 6.29.1 -> 6.29.3
+Date: Fri, 06 Nov 2026 10:47:18 +0000
+Message-ID: <583968.patch.6299a46053c4@nixpkgs.nixlore.dev>
+In-Reply-To: <583968@nixpkgs.nixlore.dev>
+References: <583968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583968/commits/6299a46053c4b750677f0715d542d5a7de99fa0d
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,30 @@ Content-Transfer-Encoding: 8bit
 https://github.com/Ericsson/codechecker/releases/tag/v6.29.2
 https://github.com/Ericsson/codechecker/releases/tag/v6.29.3
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583968
-base-commit: f197bc36a0dadcfdd7465246c40ced4ca0e51074
+ pkgs/by-name/co/codechecker-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/codechecker-unwrapped/package.nix b/pkgs/by-name/co/codechecker-unwrapped/package.nix
+index c3035619cd26..d6beaad5f1cf 100644
+--- a/pkgs/by-name/co/codechecker-unwrapped/package.nix
++++ b/pkgs/by-name/co/codechecker-unwrapped/package.nix
+@@ -8,7 +8,7 @@
+ # https://github.com/Ericsson/codechecker/issues/4773
+ python313Packages.buildPythonApplication (finalAttrs: {
+   pname = "codechecker-unwrapped";
+-  version = "6.29.1";
++  version = "6.29.3";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -16,7 +16,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+   src = fetchPypi {
+     inherit (finalAttrs) version;
+     pname = "codechecker";
+-    hash = "sha256-0D8eO+UumjZXh/t00IUcBLtUUwXJINbFaUG+svkOScQ=";
++    hash = "sha256-E6Af1yUOvxB6+cPzOHRWVMXv4DIMPbnl+HRNTbBRCwI=";
+   };
+ 
+   build-system = with python313Packages; [
