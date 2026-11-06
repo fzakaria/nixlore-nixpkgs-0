@@ -1,54 +1,54 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixosTests.zammad: simplify, migrate to nspawn container
-Date: Fri, 06 Nov 2026 10:59:30 +0000
-Message-ID: <583972.patch.8ca2a2cece6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] zammad: add missing pre and post hooks
+Date: Fri, 06 Nov 2026 10:59:31 +0000
+Message-ID: <583972.patch.81053b590449@nixpkgs.nixlore.dev>
 In-Reply-To: <583972@nixpkgs.nixlore.dev>
 References: <583972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583972/commits/8ca2a2cece6d47351c698f6d0e0909fa104fded5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583972/commits/81053b590449734ae0fb98cd9ab9a247a4b82cd2
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/zammad.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/by-name/za/zammad/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/tests/zammad.nix b/nixos/tests/zammad.nix
-index 340aaa3f1097..dcf17135663f 100644
---- a/nixos/tests/zammad.nix
-+++ b/nixos/tests/zammad.nix
-@@ -8,24 +8,19 @@
-     netali
-   ];
- 
--  nodes.machine = {
--    virtualisation = {
--      memorySize = 2048;
-+  containers.machine = {
-+    services.zammad = {
-+      enable = true;
-+      secretKeyBaseFile = pkgs.writeText "secret" ''
-+        52882ef142066e09ab99ce816ba72522e789505caba224a52d750ec7dc872c2c371b2fd19f16b25dfbdd435a4dd46cb3df9f82eb63fafad715056bdfe25740d6
-+      '';
-     };
--
--    services.zammad.enable = true;
--    services.zammad.secretKeyBaseFile = pkgs.writeText "secret" ''
--      52882ef142066e09ab99ce816ba72522e789505caba224a52d750ec7dc872c2c371b2fd19f16b25dfbdd435a4dd46cb3df9f82eb63fafad715056bdfe25740d6
--    '';
+diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
+index afe919ab1a8c..ecc839e93b39 100644
+--- a/pkgs/by-name/za/zammad/package.nix
++++ b/pkgs/by-name/za/zammad/package.nix
+@@ -91,6 +91,8 @@ stdenvNoCC.mkDerivation {
    };
  
-   testScript = ''
-     start_all()
--    machine.wait_for_unit("postgresql.target")
--    machine.wait_for_unit("redis-zammad.service")
-     machine.wait_for_unit("zammad-web.service")
--    machine.wait_for_unit("zammad-websocket.service")
--    machine.wait_for_unit("zammad-worker.service")
-+    machine.wait_for_open_port(3000)
+   buildPhase = ''
++    runHook preBuild
++
+     mkdir redis-work
+     pushd redis-work
+     redis-server &
+@@ -108,9 +110,13 @@ stdenvNoCC.mkDerivation {
+     kill $REDIS_PID
+     pg_ctl stop -D postgres-work -m immediate
+     rm -r redis-work postgres-work
++
++    runHook postBuild
+   '';
  
-     # without the grep the command does not produce valid utf-8 for some reason
-     with subtest("welcome screen loads"):
+   installPhase = ''
++    runHook preInstall
++
+     cp -R . $out
+     rm -rf $out/config/database.yml $out/config/secrets.yml $out/tmp $out/log
+     # dataDir will be set in the module, and the package gets overridden there
+@@ -119,6 +125,8 @@ stdenvNoCC.mkDerivation {
+     ln -s ${dataDir}/log $out/log
+     ln -s ${dataDir}/storage $out/storage
+     ln -s ${dataDir}/tmp $out/tmp
++
++    runHook postInstall
+   '';
+ 
+   passthru = {
