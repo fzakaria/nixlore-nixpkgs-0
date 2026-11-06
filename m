@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail: 0.7.2 -> 0.7.3
-Date: Fri, 06 Nov 2026 16:41:53 +0000
-Message-ID: <583854.merged.1793983313@nixpkgs.nixlore.dev>
-In-Reply-To: <583854@nixpkgs.nixlore.dev>
-References: <583854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: explicitly disable telemetry
+Date: Fri, 06 Nov 2026 16:44:42 +0000
+Message-ID: <583875.r5803680055@nixpkgs.nixlore.dev>
+In-Reply-To: <583875@nixpkgs.nixlore.dev>
+References: <583875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583875#pullrequestreview-5803680055
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9e0c34958f3394cc2d23ddcf760ceefc6574b22.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
