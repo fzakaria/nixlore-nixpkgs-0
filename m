@@ -1,8 +1,8 @@
 From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-components.hcl_lighting: init at 0.9.3
-Date: Fri, 06 Nov 2026 11:30:12 +0000
-Message-ID: <582908.closed.1793964612@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 11:30:17 +0000
+Message-ID: <582908.reopened.1793964617@nixpkgs.nixlore.dev>
 In-Reply-To: <582908@nixpkgs.nixlore.dev>
 References: <582908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
