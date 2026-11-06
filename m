@@ -1,15 +1,27 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bentopdf: 2.8.10 -> 2.8.11
-Date: Fri, 06 Nov 2026 08:42:47 +0000
-Message-ID: <583874.c6680861192@nixpkgs.nixlore.dev>
-In-Reply-To: <583874@nixpkgs.nixlore.dev>
-References: <583874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kino-tui: init at 0.7.1
+Date: Fri, 06 Nov 2026 08:46:18 +0000
+Message-ID: <583870.c6680923195@nixpkgs.nixlore.dev>
+In-Reply-To: <583870@nixpkgs.nixlore.dev>
+References: <583870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583874#issuecomment-6680861192
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583870#issuecomment-6680923195
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583870`
+Commit: `adf260f15fd1824a2b965d1a313249d21c471877`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kino-tui
