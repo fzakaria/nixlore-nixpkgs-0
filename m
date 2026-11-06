@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.3.24 -> 2.3.25
-Date: Fri, 06 Nov 2026 17:36:41 +0000
-Message-ID: <584090.c6691287749@nixpkgs.nixlore.dev>
-In-Reply-To: <584090@nixpkgs.nixlore.dev>
-References: <584090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 2.2.1 -> 2.2.2
+Date: Fri, 06 Nov 2026 17:37:36 +0000
+Message-ID: <584094.c6691305845@nixpkgs.nixlore.dev>
+In-Reply-To: <584094@nixpkgs.nixlore.dev>
+References: <584094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584090#issuecomment-6691287749
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584094#issuecomment-6691305845
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584090`
-Commit: `bc2d880be5054595c5f4c491856cd41ee90e20d9`
+Command: `nixpkgs-review pr 584094`
+Commit: `1c59a95df62ab51b193be213d4f9913d1dcb69f4`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- python314Packages.mhcflurry
-- python313Packages.mhcflurry
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.mhcflurry
-- python313Packages.mhcflurry
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python313Packages.mhcflurry
-- python314Packages.mhcflurry
+- lrcget
