@@ -1,51 +1,35 @@
-From: "megapixel-code" <megapixel-code@users.noreply.github.com>
+From: "megapixel-code" <chainemegapixel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init pascal language server
-Date: Fri, 06 Nov 2026 18:17:43 +0000
-Message-ID: <584114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add megapixel-code
+Date: Fri, 06 Nov 2026 18:17:44 +0000
+Message-ID: <584114.patch.9867472b28ba@nixpkgs.nixlore.dev>
+In-Reply-To: <584114@nixpkgs.nixlore.dev>
+References: <584114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584114/commits/9867472b28ba589c099c5a4cbd76dd178fe56aec
 X-GitHub-Login: megapixel-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged a lsp for pascal.
-
-link: https://github.com/genericptr/pascal-language-server
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584114
-base-commit: 0dea955d867a80bdea211f4e5d8db5222d945613
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2a8ef110d13c..6c861a1ab95b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18924,6 +18924,12 @@
+     github = "meenzen";
+     githubId = 22305878;
+   };
++  megapixel-code = {
++    name = "Ivan";
++    email = "chainemegapixel@gmail.com";
++    github = "megapixel-code";
++    githubId = 77630002;
++  };
+   megheaiulian = {
+     email = "iulian.meghea@gmail.com";
+     github = "megheaiulian";
