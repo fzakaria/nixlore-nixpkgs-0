@@ -1,15 +1,15 @@
-From: "PadowYT2" <PadowYT2@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Fri, 16 Oct 2026 15:59:33 +0000
-Message-ID: <456521.closed.1792166373@nixpkgs.nixlore.dev>
-In-Reply-To: <456521@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataprep-ml: 25.2.3.0 -> 0.0.26
+Date: Fri, 06 Nov 2026 21:38:20 +0000
+Message-ID: <456268.c6696342918@nixpkgs.nixlore.dev>
+In-Reply-To: <456268@nixpkgs.nixlore.dev>
+References: <456268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521
-X-GitHub-Login: PadowYT2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456268#issuecomment-6696342918
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#582452
