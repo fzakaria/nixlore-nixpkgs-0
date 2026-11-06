@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "raducu427" <raducu427@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored Chromium/Electron versions
-Date: Fri, 06 Nov 2026 16:40:31 +0000
-Message-ID: <559231.c6690099441@nixpkgs.nixlore.dev>
-In-Reply-To: <559231@nixpkgs.nixlore.dev>
-References: <559231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] sweet-kde: init at 0-unstable-2025-04-25
+Date: Fri, 06 Nov 2026 21:54:41 +0000
+Message-ID: <559318.closed.1794002081@nixpkgs.nixlore.dev>
+In-Reply-To: <559318@nixpkgs.nixlore.dev>
+References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-6690099441
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318
+X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to also get the ones with non-EOL Electron to switch to our Electrons, as they generally are not up to date with security patches. 
-https://github.com/NixOS/nixpkgs/pull/487711
+Closed without merging.
