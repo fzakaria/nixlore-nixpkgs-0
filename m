@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cantools: 41.4.3 -> 45.1.0
-Date: Fri, 06 Nov 2026 00:42:14 +0000
-Message-ID: <526845.c6673467855@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 00:42:15 +0000
+Message-ID: <526845.closed.1793925735@nixpkgs.nixlore.dev>
 In-Reply-To: <526845@nixpkgs.nixlore.dev>
 References: <526845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526845#issuecomment-6673467855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526845
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#581148
+Closed without merging.
