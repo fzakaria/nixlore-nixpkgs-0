@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: 9.6.0 -> 10.1.0
-Date: Fri, 06 Nov 2026 22:18:48 +0000
-Message-ID: <584109.r5807783161@nixpkgs.nixlore.dev>
-In-Reply-To: <584109@nixpkgs.nixlore.dev>
-References: <584109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.hex: 2.6.0 -> 2.7.0
+Date: Fri, 06 Nov 2026 23:06:49 +0000
+Message-ID: <584118.merged.1794006409@nixpkgs.nixlore.dev>
+In-Reply-To: <584118@nixpkgs.nixlore.dev>
+References: <584118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584109#pullrequestreview-5807783161
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584118
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 9bd25cec78094a0d901bb83f04ea51a973a946b5.
