@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 2.6.5.5623 -> 2.7.0.5723
-Date: Fri, 06 Nov 2026 09:11:26 +0000
-Message-ID: <581969.c6681360708@nixpkgs.nixlore.dev>
-In-Reply-To: <581969@nixpkgs.nixlore.dev>
-References: <581969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add mykiwi
+Date: Fri, 06 Nov 2026 11:22:57 +0000
+Message-ID: <581970.c6683676095@nixpkgs.nixlore.dev>
+In-Reply-To: <581970@nixpkgs.nixlore.dev>
+References: <581970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581969#issuecomment-6681360708
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581970#issuecomment-6683676095
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3486
+@mykiwi could you split this into 4 commits. 1 for each package + 1 for adding yourself to maintainers list.
