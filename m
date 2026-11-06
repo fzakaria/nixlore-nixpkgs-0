@@ -1,15 +1,30 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "alsy4" <alsy4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blogr-cli: init at 0.5.1
-Date: Fri, 06 Nov 2026 05:28:19 +0000
-Message-ID: <579017.merged.1793942899@nixpkgs.nixlore.dev>
-In-Reply-To: <579017@nixpkgs.nixlore.dev>
-References: <579017@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Window is empty
+Date: Fri, 06 Nov 2026 06:17:03 +0000
+Message-ID: <578970.c6678508034@nixpkgs.nixlore.dev>
+In-Reply-To: <578970@nixpkgs.nixlore.dev>
+References: <578970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579017
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578970#issuecomment-6678508034
+X-GitHub-Login: alsy4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fbb4b0e9287d77348661fd8c352b435f838480e.
+I am using **Obsidian 1.14.5** on the unstable channel
+
+With curent config: 
+Intel iGPU with Intel Processor and nvidia dGPU.
+Hyprland + GNOME 50
+
+I found these errors are shown when running the app:
+
+`
+MESA-LOADER: failed to open nvidia-drm: /run/opengl-driver/lib/gbm/nvidia-drm_gbm.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/gbm, suffix _gbm)
+MESA-LOADER: failed to open nvidia-drm: /run/opengl-driver/lib/gbm/nvidia-drm_gbm.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/gbm, suffix _gbm)
+`
+
+along with the errors shown in the log output.
+
+And, clearing the cache with `rm -rf "$HOME/.config/obsidian/"{Cache,"Code Cache",GPUCache` also works for me.
