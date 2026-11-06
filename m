@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-check-deps: fix build by adding system libs
-Date: Fri, 06 Nov 2026 08:11:13 +0000
-Message-ID: <583855.merged.1793952673@nixpkgs.nixlore.dev>
-In-Reply-To: <583855@nixpkgs.nixlore.dev>
-References: <583855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bentopdf: 2.8.10 -> 2.8.11
+Date: Fri, 06 Nov 2026 08:42:36 +0000
+Message-ID: <583874.r5797714230@nixpkgs.nixlore.dev>
+In-Reply-To: <583874@nixpkgs.nixlore.dev>
+References: <583874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583855
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583874#pullrequestreview-5797714230
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as dcf04db53334467150946ee32ee480bab2121bfe.
+Approved.
+
+Reviewed-by: charludo <charludo@users.noreply.github.com>
