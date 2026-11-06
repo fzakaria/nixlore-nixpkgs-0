@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-atlas: 0.16.3 -> 0.16.4
-Date: Fri, 06 Nov 2026 01:56:28 +0000
-Message-ID: <583549.c6674767760@nixpkgs.nixlore.dev>
-In-Reply-To: <583549@nixpkgs.nixlore.dev>
-References: <583549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomi: 1.7.0 -> 1.10.1
+Date: Fri, 06 Nov 2026 02:00:44 +0000
+Message-ID: <583547.c6674828179@nixpkgs.nixlore.dev>
+In-Reply-To: <583547@nixpkgs.nixlore.dev>
+References: <583547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583549#issuecomment-6674767760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583547#issuecomment-6674828179
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583549`
-Commit: [`c51afc7e895dbe49cd2081f7fc1d99e1af09397b`](https://github.com/NixOS/nixpkgs/commit/c51afc7e895dbe49cd2081f7fc1d99e1af09397b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c51afc7e895dbe49cd2081f7fc1d99e1af09397b..pull/583549/head))
-Merge: [`05b9e4ea680c7de01ad473a1ed256869a26fdc3a`](https://github.com/NixOS/nixpkgs/commit/05b9e4ea680c7de01ad473a1ed256869a26fdc3a)
+Command: `nixpkgs-review pr 583547`
+Commit: [`be8bbe4aa424c980f84c1c51ed058ffbf906385d`](https://github.com/NixOS/nixpkgs/commit/be8bbe4aa424c980f84c1c51ed058ffbf906385d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be8bbe4aa424c980f84c1c51ed058ffbf906385d..pull/583547/head))
+Merge: [`c9ce48b6b1334dd05316a4a8b19112e3d59d8fbb`](https://github.com/NixOS/nixpkgs/commit/c9ce48b6b1334dd05316a4a8b19112e3d59d8fbb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42146004550/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42146237248/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kskjgfv1pijmf9hywgzv716bhkqyf191-atlas-0.16.4
+  /nix/store/5lkg7cjyx4dcyshhm39vs038fghnamla-gomi-1.10.1
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/l2b4nc1ck7zj6lxy2cbhpr6knrwm9pg6-atlas-0.16.4
+  /nix/store/hs8yxgba2vw8y5frl8c9srdsn768514s-gomi-1.10.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fmhgqvp9sghgaxywb5clfasxpdpb5f0y-atlas-0.16.4
+  /nix/store/mg5l51d15vg7ln4ry1s57p2zg9kd2v7i-gomi-1.10.1
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- nim-atlas
+- gomi
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- nim-atlas
+- gomi
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- nim-atlas
+- gomi
