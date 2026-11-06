@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixi-pack: 0.7.11 -> 0.7.12
-Date: Fri, 06 Nov 2026 08:47:27 +0000
-Message-ID: <583928.patch.add76e519770@nixpkgs.nixlore.dev>
-In-Reply-To: <583928@nixpkgs.nixlore.dev>
-References: <583928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_opencode_1.15.10_=E2=86=92_1.19.5?=
+Date: Fri, 06 Nov 2026 08:48:50 +0000
+Message-ID: <583929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583928/commits/add76e5197703604ddef18ba4f65f29ede2a6cb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583929
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixi-pack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-index 9cdccb849178..4b98c39d31f4 100644
---- a/pkgs/by-name/pi/pixi-pack/package.nix
-+++ b/pkgs/by-name/pi/pixi-pack/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pixi-pack";
--  version = "0.7.11";
-+  version = "0.7.12";
- 
-   src = fetchFromGitHub {
-     owner = "Quantco";
-     repo = "pixi-pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WzfNE6gw58rZ/BS8Nbb6vx83kzOk39Xhf/1GDjN97ac=";
-+    hash = "sha256-ZhODMZGWQkXnWXLN/D9qIPrg2nwglyVEDJn9xTz7oGw=";
-   };
- 
--  cargoHash = "sha256-kiXpwas+UpANDgmh7wdd0v14FX8DhJBr9UipJhVDTsk=";
-+  cargoHash = "sha256-avfTlft8BrFIqzB56Qk9obJRETuIsa6dMZBsyFecQik=";
- 
-   buildInputs = [ openssl ];
- 
+- Stable (26.05)
+
+### Package name
+
+opencode
+
+### Upstream version
+
+1.19.5
+
+### Nixpkgs version
+
+1.15.10
+
+### Changelog
+
+https://github.com/anomalyco/opencode/releases/tag/v1.19.5
+
+### Additional context
+
+It would be nice to stay on opencode v1 as opencode v2 has changed a lot, breaking things like sandboxing with nono due to a server/clients architecture, but v1 stay with standalone tui. Would it be possible to have opencode_1 like for other packages? 
+
+### Notify maintainers
+
+@delafthi @DuskyElf @graham33 @superherointj
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/583929
