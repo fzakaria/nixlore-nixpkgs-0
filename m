@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.17.0 -> 4.0.0
-Date: Fri, 06 Nov 2026 21:52:13 +0000
-Message-ID: <584101.merged.1794001933@nixpkgs.nixlore.dev>
-In-Reply-To: <584101@nixpkgs.nixlore.dev>
-References: <584101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snowflake*: adopt
+Date: Fri, 06 Nov 2026 21:55:22 +0000
+Message-ID: <584076.r5807563059@nixpkgs.nixlore.dev>
+In-Reply-To: <584076@nixpkgs.nixlore.dev>
+References: <584076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584101
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584076#pullrequestreview-5807563059
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ad0349a8dcfaeeffee66f94940cdaabf4aa1b45.
+Approved.
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
