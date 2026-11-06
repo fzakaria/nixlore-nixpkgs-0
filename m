@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quarkdown: 1.6.1 -> 2.7.0
-Date: Thu, 05 Nov 2026 14:39:27 +0000
-Message-ID: <581092.c6660763610@nixpkgs.nixlore.dev>
-In-Reply-To: <581092@nixpkgs.nixlore.dev>
-References: <581092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli2: 2.36.31 -> 2.39.3
+Date: Fri, 06 Nov 2026 13:29:31 +0000
+Message-ID: <581111.rc4492913215@nixpkgs.nixlore.dev>
+In-Reply-To: <581111.patch.55fb5ffc0aa2@nixpkgs.nixlore.dev>
+References: <581111@nixpkgs.nixlore.dev> <581111.patch.55fb5ffc0aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581092#issuecomment-6660763610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111#discussion_r4492913215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583640
+> diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+> @@ -19,6 +19,16 @@ let
+>    py = python3 // {
+>      pkgs = python3.pkgs.overrideScope (
+>        final: prev: {
+> +        # awscli2 requires awscrt>=0.38.0. Updating python3Packages.awscrt
+> +        # rebuilds thousands of packages, so it has to go through staging.
+
+I do not see the issue here 😅
