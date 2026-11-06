@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: add mykiwi
-Date: Fri, 06 Nov 2026 15:13:26 +0000
-Message-ID: <581970.merged.1793978006@nixpkgs.nixlore.dev>
-In-Reply-To: <581970@nixpkgs.nixlore.dev>
-References: <581970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.20.0 -> 0.21.0
+Date: Fri, 06 Nov 2026 17:54:46 +0000
+Message-ID: <581978.r5804619397@nixpkgs.nixlore.dev>
+In-Reply-To: <581978@nixpkgs.nixlore.dev>
+References: <581978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581970
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581978#pullrequestreview-5804619397
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc819cfe55ac6201eea2e52956dca43cb43e7c58.
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
