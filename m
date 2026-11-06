@@ -1,59 +1,72 @@
-From: "Willy" <jemand771@gmx.net>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.15.13 -> 1.15.16
-Date: Fri, 06 Nov 2026 21:45:53 +0000
-Message-ID: <584169.patch.19375cd0259c@nixpkgs.nixlore.dev>
-In-Reply-To: <584169@nixpkgs.nixlore.dev>
-References: <584169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: 26.10.0 -> 26.11.0
+Date: Fri, 06 Nov 2026 21:47:39 +0000
+Message-ID: <584170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584169/commits/19375cd0259c026cbe65f239d885b41babc2e801
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584170
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Vendicated/Vencord/compare/v1.15.13...v1.15.16
----
- pkgs/by-name/ve/vencord/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+changelog: https://gitlab.freedesktop.org/poppler/poppler/-/raw/master/NEWS
+diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.10.0...poppler-26.11.0
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index d686182a7eae..5f1c88080897 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -22,32 +22,23 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.15.13";
-+  version = "1.15.16";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YuzFkZafNJ0brt2S3gg+pm6xYXZEAjBkDH76cb0dmd8=";
-+    hash = "sha256-aUJubLJpyLAZWiOezqFxPY6oVPgWVPQpajFqrJvrO9U=";
-   };
- 
--  patches = [ ./fix-deps.patch ];
--
--  postPatch = ''
--    substituteInPlace packages/vencord-types/package.json \
--      --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.1.0"'
--  '';
--
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-       pname
-       src
--      patches
--      postPatch
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-4dZTLwLoWnz6/svC6HH6SFuroYmPWDEpEAtByGzGHEw=";
-+    hash = "sha256-HS8uZNepvDefjrsG3buVLFCVv7sHvazcwdpcT3EQ/78=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+    - [x] `cups-filters`
+    - [x] `gdal`
+    - [x] `gegl`
+    - [x] `inkscape`
+    - [x] `pkg-config`
+    - [x] `python-poppler-qt5`
+    - [x] `scribus`
+    - [x] `vips`
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Successfully built the following dependencies:
+  - [x] `atril`
+  - [x] `diffpdf`
+  - [x] `enlightenment.efl`
+  - [x] `gimp`
+  - [x] `kdePackages.calligra`
+  - [x] `kdePackages.poppler`
+  - [x] `libreoffice-collabora`
+  - [x] `libreoffice-stable`
+  - [x] `miktex`
+  - [x] `qpdfview`
+  - [x] `python3Packages.python-poppler`
+  - [x] `tumbler`
+  - [x] `zathuraPkgs.zathura_pdf_poppler`
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584170
+base-commit: d2247579af85b3e909dc66c8ca0d50203bd14dff
