@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.facetimehd: 0.7.0.2 -> 0.7.2
-Date: Thu, 05 Nov 2026 19:19:25 +0000
-Message-ID: <554322.merged.1793906365@nixpkgs.nixlore.dev>
-In-Reply-To: <554322@nixpkgs.nixlore.dev>
-References: <554322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: replace systemd dependency with systemdLibs
+Date: Fri, 06 Nov 2026 22:03:38 +0000
+Message-ID: <554458.closed.1794002618@nixpkgs.nixlore.dev>
+In-Reply-To: <554458@nixpkgs.nixlore.dev>
+References: <554458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554322
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554458
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fbc3defeb6e9c37f7d3e91941d023d11ad092a1.
+Closed without merging.
