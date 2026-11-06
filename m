@@ -1,15 +1,17 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.base64: init at 0.1.1
-Date: Fri, 06 Nov 2026 16:13:55 +0000
-Message-ID: <584002.c6689537901@nixpkgs.nixlore.dev>
-In-Reply-To: <584002@nixpkgs.nixlore.dev>
-References: <584002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-reversion: 6.4.0 -> 6.5.1
+Date: Fri, 06 Nov 2026 19:10:19 +0000
+Message-ID: <584006.r5805598814@nixpkgs.nixlore.dev>
+In-Reply-To: <584006@nixpkgs.nixlore.dev>
+References: <584006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584002#issuecomment-6689537901
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584006#pullrequestreview-5805598814
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also: released `metarocq` for 9.2
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
