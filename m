@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "silikeite" <silikeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 35.1.0 -> 35.2.0
-Date: Thu, 05 Nov 2026 18:22:28 +0000
-Message-ID: <579795.merged.1793902948@nixpkgs.nixlore.dev>
-In-Reply-To: <579795@nixpkgs.nixlore.dev>
-References: <579795@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Fri, 06 Nov 2026 00:31:10 +0000
+Message-ID: <579810.c6673275505@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579795
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6673275505
+X-GitHub-Login: silikeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31a259f3f7067b1e1da23bdde6ac5d6e058fff8d.
+Noting that neither the reverted nor the updated patchelf is still in nixos-unstable. Let me know if that's grounds to reopen.
