@@ -1,15 +1,15 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "MysaaJava" <MysaaJava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Thu, 05 Nov 2026 19:29:04 +0000
-Message-ID: <556271.c6667245711@nixpkgs.nixlore.dev>
-In-Reply-To: <556271@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sm64ap: init at 0-unstable-2026-07-27
+Date: Fri, 06 Nov 2026 12:58:03 +0000
+Message-ID: <556081.c6685352836@nixpkgs.nixlore.dev>
+In-Reply-To: <556081@nixpkgs.nixlore.dev>
+References: <556081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#issuecomment-6667245711
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556081#issuecomment-6685352836
+X-GitHub-Login: MysaaJava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, all, for the reviews and guidance!
+@keenanweaver The CI got stuck on darwin, so i rebased and forced push, but you need to review again, sorry for the inconvinience
