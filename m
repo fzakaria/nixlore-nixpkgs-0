@@ -1,55 +1,42 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] opentofu.tests.eval: init
-Date: Fri, 06 Nov 2026 09:48:46 +0000
-Message-ID: <583948.patch.684a1fcc0d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] opentofu.withPlugins: clear errors for bad overrides
+Date: Fri, 06 Nov 2026 09:48:47 +0000
+Message-ID: <583948.patch.ff49deef1a50@nixpkgs.nixlore.dev>
 In-Reply-To: <583948@nixpkgs.nixlore.dev>
 References: <583948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/684a1fcc0d1e6df3617e084ac79a02f3280e21b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583948/commits/ff49deef1a50f95a10df9fabcba0bc0b430deb3e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opentofu/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/op/opentofu/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index 7edce0c9678f..1b19df982ba4 100644
+index 1b19df982ba4..aa7a983da752 100644
 --- a/pkgs/by-name/op/opentofu/package.nix
 +++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -11,6 +11,7 @@
-   writeText,
-   terraform-providers,
-   installShellFiles,
-+  emptyFile,
- }:
- 
- let
-@@ -40,6 +41,7 @@ let
-       inherit plugins;
-       tests = {
-         inherit opentofu_plugins_test;
-+        eval = evalTests emptyFile;
-       };
-     };
- 
-@@ -120,6 +122,16 @@ let
-     in
-     test;
- 
-+  evalTests =
-+    ok:
-+    # overrideAttrs works on withPlugins and modifies the unwrapped derivation inside
-+    # See https://github.com/NixOS/nixpkgs/issues/158620
-+    assert
-+      (((pluggable package).withPlugins (p: [ p.hashicorp_random ])).overrideAttrs { name = "squee"; })
-+      .unwrapped.name == "squee";
+@@ -175,9 +175,17 @@ let
+             # 3. Specifying overrides on the wrapper is unsupported.
+             #
+             # See nixpkgs#158620 for details.
+-            overrideDerivation = f: (pluggable (opentofu.overrideDerivation f)).withPlugins plugins;
+             overrideAttrs = f: (pluggable (opentofu.overrideAttrs f)).withPlugins plugins;
+-            override = x: (pluggable (opentofu.override x)).withPlugins plugins;
 +
-+    ok;
-+
-   plugins = removeAttrs terraform-providers [
-     "override"
-     "overrideDerivation"
++            # It could be supported by getting the opentofu attribute through
++            # callPackage instead, but that wouldn't solve the undoing of
++            # overrideAttrs anyway.
++            # Until we have https://github.com/NixOS/nixpkgs/issues/273815, we're
++            # better off requiring override to go first and save the user
++            # potential headaches.
++            override = abort "(opentofu.withPlugins ...).override is not supported. Call .override before calling any other attributes.";
++            # Similarly, except overrideDerivation is on the way out.
++            overrideDerivation = abort "(opentofu.withPlugins ...).overrideDerivation is not supported. Use overrideAttrs instead.";
+ 
+             /**
+               The opentofu package before pinning the plugins with `withPlugins`
