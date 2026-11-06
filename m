@@ -1,19 +1,44 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludusavi: cleanup system dependencies
-Date: Fri, 06 Nov 2026 20:59:37 +0000
-Message-ID: <584124.r5806901897@nixpkgs.nixlore.dev>
-In-Reply-To: <584124@nixpkgs.nixlore.dev>
-References: <584124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tinygrad: disable tests that fail on all platforms, adopt
+Date: Fri, 06 Nov 2026 21:02:26 +0000
+Message-ID: <584110.c6695482114@nixpkgs.nixlore.dev>
+In-Reply-To: <584110@nixpkgs.nixlore.dev>
+References: <584110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584124#pullrequestreview-5806901897
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110#issuecomment-6695482114
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-runs and stuff now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Command: `nixpkgs-review pr 584110`
+Commit: `9bcbc726f6ad156fd0c0c21bd50489aadaae69fc`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.tinygrad
+- python313Packages.tinygrad
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.tinygrad
+- python314Packages.tinygrad
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.tinygrad
+- python313Packages.tinygrad
