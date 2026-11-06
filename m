@@ -1,58 +1,63 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.bellows: 1.1.0 -> 1.2.1
-Date: Fri, 06 Nov 2026 01:23:36 +0000
-Message-ID: <583840.patch.02e2b86a4d32@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.zigpy-ziggurat: 1.1.1 -> 1.2.0
+Date: Fri, 06 Nov 2026 01:23:37 +0000
+Message-ID: <583840.patch.9d364afbd1e7@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/02e2b86a4d325e65650b2f2d723c77ac2fd4bd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/9d364afbd1e72237bf71b83c8f4826e4d32d9189
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/bellows/compare/1.1.0...1.2.1
+Diff: https://github.com/zigpy/zigpy-ziggurat/compare/v1.1.1...v1.2.0
 
-Changelog: https://github.com/zigpy/bellows/releases/tag/1.2.1
+Changelog: https://github.com/zigpy/zigpy-ziggurat/releases/tag/v1.2.0
 ---
- pkgs/development/python-modules/bellows/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../development/python-modules/zigpy-ziggurat/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 6a6bb4f6925e..23a4ec042795 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -7,6 +7,7 @@
-   pytest-asyncio,
-   pytest-timeout,
-   pytestCheckHook,
-+  serialx,
+diff --git a/pkgs/development/python-modules/zigpy-ziggurat/default.nix b/pkgs/development/python-modules/zigpy-ziggurat/default.nix
+index e66a2938f4e3..d393b9e57ea8 100644
+--- a/pkgs/development/python-modules/zigpy-ziggurat/default.nix
++++ b/pkgs/development/python-modules/zigpy-ziggurat/default.nix
+@@ -5,7 +5,6 @@
    setuptools,
-   voluptuous,
-   zigpy,
-@@ -14,14 +15,14 @@
+   aiohttp,
+   aiospinel,
+-  mashumaro,
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -14,18 +13,18 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "bellows";
--  version = "1.1.0";
-+  version = "1.2.1";
+   pname = "zigpy-ziggurat";
+-  version = "1.1.1";
++  version = "1.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "bellows";
-     tag = finalAttrs.version;
--    hash = "sha256-Qozk8DraiFcKYtI5bh0/6wa+sbAF3dgnGmP1pIE+9H0=";
-+    hash = "sha256-5Ysj5mHoUdlSapYwW07qqsLH7svYCtUb9tNzHzi/KB8=";
+     repo = "zigpy-ziggurat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Xde97LKGs7Z/qWhjZSNfFowSsExrQiHkp73DqDCGvLQ=";
++    hash = "sha256-Tf5nAYK/UpqegRFSDCmr0fX40X5BmsLlc+ftggK0Am0=";
    };
  
    postPatch = ''
-@@ -35,6 +36,7 @@ buildPythonPackage (finalAttrs: {
+-    # finds version 0.0.1 instead of 1.0.1
++    # falls back to wrong version
+     substituteInPlace pyproject.toml \
+       --replace-fail ', "setuptools-git-versioning<3"' ""
+   '';
+@@ -41,7 +40,6 @@ buildPythonPackage (finalAttrs: {
    dependencies = [
-     click
-     click-log
-+    serialx
-     voluptuous
+     aiohttp
+     aiospinel
+-    mashumaro
      zigpy
    ];
+ 
