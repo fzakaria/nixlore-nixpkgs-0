@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlyre: 1.14.0 -> 1.14.1
-Date: Fri, 06 Nov 2026 09:16:19 +0000
-Message-ID: <583712.c6681447449@nixpkgs.nixlore.dev>
-In-Reply-To: <583712@nixpkgs.nixlore.dev>
-References: <583712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] pnpm_12: 12.9.0 -> 12.18.0
+Date: Fri, 06 Nov 2026 09:17:26 +0000
+Message-ID: <583739.c6681467130@nixpkgs.nixlore.dev>
+In-Reply-To: <583739@nixpkgs.nixlore.dev>
+References: <583739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583712#issuecomment-6681447449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583739#issuecomment-6681467130
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #583936
+Closing in favour of #569968, which bumps pnpm_12 as well (findings shared there). The darwin shim fix landed upstream in pnpm/pnpm#17757 and will arrive with the next pnpm release.
