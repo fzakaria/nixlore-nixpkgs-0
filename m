@@ -1,29 +1,30 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ocamlPackages.ppx_windtrap: init at 0.1.0; ocamlPackages.{matrix,mosaic,toffee}: init at 0.1.0; ocamlPackages.k7: init at 0.9.0; ocamlPackages.{console,console-eio}: init at 0.9.0
-Date: Fri, 06 Nov 2026 07:50:48 +0000
-Message-ID: <583240.rc4490199782@nixpkgs.nixlore.dev>
-In-Reply-To: <583240.patch.fc119d6a2669@nixpkgs.nixlore.dev>
-References: <583240@nixpkgs.nixlore.dev> <583240.patch.fc119d6a2669@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 07:54:32 +0000
+Message-ID: <583240.rc4490226869@nixpkgs.nixlore.dev>
+In-Reply-To: <583240.patch.c0211631504d@nixpkgs.nixlore.dev>
+References: <583240@nixpkgs.nixlore.dev> <583240.patch.c0211631504d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#discussion_r4490199782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#discussion_r4490226869
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/windtrap/ppx.nix b/pkgs/development/ocaml-modules/windtrap/ppx.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/ocaml-modules/mosaic/matrix.nix b/pkgs/development/ocaml-modules/mosaic/matrix.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +  ppxlib,
-> +}:
+> +    ppx_windtrap
+> +  ];
 > +
-> +buildDunePackage {
-> +  pname = "ppx_windtrap";
-> +  inherit (windtrap) version src;
+> +  doCheck = true;
 > +
-> +  minimalOCamlVersion = "5.0";
+> +  meta = mosaic.meta // {
+> +    description = "Fast, modern terminal toolkit for OCaml";
+> +    platforms = lib.filter (p: (lib.systems.elaborate p).parsed.cpu.bits >= 64) ocaml.meta.platforms;
 
 ```suggestion
-  minimalOCamlVersion = "5.3";
 ```
+
+This line is redundant (this is already the value of `mosaic.meta.plaftorms`).
