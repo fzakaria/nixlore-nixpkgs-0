@@ -1,49 +1,75 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "Connor Alecks" <git@econnah.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kino-tui: init at 0.7.1
-Date: Fri, 06 Nov 2026 05:13:46 +0000
-Message-ID: <583870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: update eConnah to notaclementine
+Date: Fri, 06 Nov 2026 05:13:47 +0000
+Message-ID: <583870.patch.40c3fe41d061@nixpkgs.nixlore.dev>
+In-Reply-To: <583870@nixpkgs.nixlore.dev>
+References: <583870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583870/commits/40c3fe41d061cd7056edbae3d2a7f54643d3e0a8
 X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init kino - https://github.com/mmcdole/kino at 0.7.1
-> A fast terminal client for browsing and playing media from Plex and Jellyfin servers
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583870
-base-commit: fc2def6df176a293efe6737fd2c67461a125344c
+ maintainers/maintainer-list.nix              | 12 ++++++------
+ pkgs/by-name/la/lazyspotify/go-librespot.nix |  2 +-
+ pkgs/by-name/la/lazyspotify/package.nix      |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f4fd31087afb..218f3bc1e0c6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8214,12 +8214,6 @@
+     github = "eclairevoyant";
+     name = "éclairevoyant";
+   };
+-  eConnah = {
+-    email = "git@econnah.uk";
+-    github = "notaclementine";
+-    githubId = 63052937;
+-    name = "Connor Alecks";
+-  };
+   edanaher = {
+     email = "nixos@edanaher.net";
+     github = "edanaher";
+@@ -21834,6 +21828,12 @@
+     githubId = 30374463;
+     name = "Michal S.";
+   };
++  notaclementine = {
++    email = "git@econnah.uk";
++    github = "notaclementine";
++    githubId = 63052937;
++    name = "Clémentine Alecks";
++  };
+   Notarin = {
+     name = "Notarin Steele";
+     email = "424c414e4b@gmail.com";
+diff --git a/pkgs/by-name/la/lazyspotify/go-librespot.nix b/pkgs/by-name/la/lazyspotify/go-librespot.nix
+index 7eff1d155b35..104a2dfb2d79 100644
+--- a/pkgs/by-name/la/lazyspotify/go-librespot.nix
++++ b/pkgs/by-name/la/lazyspotify/go-librespot.nix
+@@ -55,6 +55,6 @@ buildGoModule (finalAttrs: {
+     description = "Librespot daemon tailored for lazyspotify";
+     mainProgram = "lazyspotify-librespot";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ eConnah ];
++    maintainers = with lib.maintainers; [ notaclementine ];
+   };
+ })
+diff --git a/pkgs/by-name/la/lazyspotify/package.nix b/pkgs/by-name/la/lazyspotify/package.nix
+index 3ef806af08c2..593ca2b6f0e4 100644
+--- a/pkgs/by-name/la/lazyspotify/package.nix
++++ b/pkgs/by-name/la/lazyspotify/package.nix
+@@ -51,7 +51,7 @@ buildGoModule (finalAttrs: {
+     mainProgram = "lazyspotify";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = with lib.maintainers; [
+-      eConnah
++      notaclementine
+     ];
+   };
+ })
