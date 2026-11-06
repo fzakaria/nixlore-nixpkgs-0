@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnspec: 14.9.1 -> 14.10.0
-Date: Fri, 06 Nov 2026 08:13:37 +0000
-Message-ID: <583915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnspec: 14.9.1 -> 14.10.0
+Date: Fri, 06 Nov 2026 08:13:38 +0000
+Message-ID: <583915.patch.e53f767b5984@nixpkgs.nixlore.dev>
+In-Reply-To: <583915@nixpkgs.nixlore.dev>
+References: <583915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583915/commits/e53f767b59849d451654e9b514265325d9e799ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mondoohq/cnspec/compare/v14.9.1...v14.10.0
 
 Changelog: https://github.com/mondoohq/cnspec/releases/tag/v14.10.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583915
-base-commit: 36193f5045f242f24af65fc229346de5dfccf95e
+ pkgs/by-name/cn/cnspec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
+index 9606c9b1658f..f290f3cc372d 100644
+--- a/pkgs/by-name/cn/cnspec/package.nix
++++ b/pkgs/by-name/cn/cnspec/package.nix
+@@ -9,18 +9,18 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "cnspec";
+-  version = "14.9.1";
++  version = "14.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JOuJA2j4PfxlrrggFzrswODNasUQD2n7nZbow58phso=";
++    hash = "sha256-K7UaECF+8Z/n0P0jvVsOCfK9w7YvaNWTv/z5xGPuLW0=";
+   };
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-703pP0Gl2m0ozNuc8/Nax7H1B0O59JW1B63wiPxGJo8=";
++  vendorHash = "sha256-WfEX1oFQ53cdYaGcGUMLJAQepxM9dM5rptaFrU+WthY=";
+ 
+   subPackages = [ "apps/cnspec" ];
+ 
