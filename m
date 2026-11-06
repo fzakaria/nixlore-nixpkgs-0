@@ -1,31 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.blastdns: disable failing test
-Date: Fri, 06 Nov 2026 08:30:06 +0000
-Message-ID: <583924.patch.f1d1f3749397@nixpkgs.nixlore.dev>
-In-Reply-To: <583924@nixpkgs.nixlore.dev>
-References: <583924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 591.0.0 -> 592.0.0
+Date: Fri, 06 Nov 2026 08:31:18 +0000
+Message-ID: <583919.c6680669371@nixpkgs.nixlore.dev>
+In-Reply-To: <583919@nixpkgs.nixlore.dev>
+References: <583919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583924/commits/f1d1f374939760467f1fee7f8dc234db99287cbf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583919#issuecomment-6680669371
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blastdns/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/blastdns/default.nix b/pkgs/development/python-modules/blastdns/default.nix
-index 347ee3f40ffc..6a21c5c81fa0 100644
---- a/pkgs/development/python-modules/blastdns/default.nix
-+++ b/pkgs/development/python-modules/blastdns/default.nix
-@@ -75,6 +75,8 @@ buildPythonPackage (finalAttrs: {
-     "test_stats_account_for_every_query"
-     "test_zone_transfer_nonexistent_zone"
-     "test_zone_transfer_success"
-+    # Flaky test
-+    "test_batch_size_1000"
-   ];
- 
-   pythonImportsCheck = [ "blastdns" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583919`
+Commit: `a6ff340d7a4e4f363cd279488cd54f22b1d4c115`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cve-bin-tool
+- google-cloud-sdk
+- google-cloud-sdk-gce
