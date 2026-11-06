@@ -1,50 +1,23 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriatraces: 0.12.0 -> 0.13.0
-Date: Fri, 06 Nov 2026 16:27:33 +0000
-Message-ID: <584081.patch.d77d2e62e0c8@nixpkgs.nixlore.dev>
-In-Reply-To: <584081@nixpkgs.nixlore.dev>
-References: <584081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snowflake*: adopt
+Date: Fri, 06 Nov 2026 16:27:47 +0000
+Message-ID: <584076.rc4494865051@nixpkgs.nixlore.dev>
+In-Reply-To: <584076.patch.f3084b10ab80@nixpkgs.nixlore.dev>
+References: <584076@nixpkgs.nixlore.dev> <584076.patch.f3084b10ab80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584081/commits/d77d2e62e0c8136c241643e5fed119e297305929
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584076#discussion_r4494865051
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.13.0
----
- pkgs/by-name/vi/victoriatraces/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+> @@ -152,6 +152,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/snowflakedb/snowflake-connector-python";
+>      changelog = "https://github.com/snowflakedb/snowflake-connector-python/blob/${src.tag}/DESCRIPTION.md";
+>      license = lib.licenses.asl20;
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [ sarahec ];
 
-diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
-index 1df8cf2d294b..5575b00afebf 100644
---- a/pkgs/by-name/vi/victoriatraces/package.nix
-+++ b/pkgs/by-name/vi/victoriatraces/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   nix-update-script,
-   nixosTests,
-@@ -11,15 +11,15 @@
-   withVtGen ? false,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "VictoriaTraces";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaTraces";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rl97K4Vy7Xkziopm1HVAPG+L58zsNO4YJN+3yhoSgkg=";
-+    hash = "sha256-pID/hG3EqSkUtcTW4UuA0BeATxOLevsj6IT30Ux8Xx4=";
-   };
- 
-   vendorHash = null;
+I can co-maintain this and sqlalchemy
