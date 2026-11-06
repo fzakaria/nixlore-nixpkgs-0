@@ -1,83 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.universal-silabs-flasher: 1.1.0 -> 1.3.0
-Date: Fri, 06 Nov 2026 01:23:45 +0000
-Message-ID: <583840.patch.ad800502a5c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.pyblu: 2.1.0 -> 2.2.0
+Date: Fri, 06 Nov 2026 01:23:46 +0000
+Message-ID: <583840.patch.f405cbcb42f8@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/ad800502a5c5e07305a8504383f8df9db2049add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/f405cbcb42f8b58ae615e399c8eeee12d8cd0487
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/universal-silabs-flasher/compare/v1.1.0...v1.3.0
+Diff: https://github.com/LouisChrist/pyblu/compare/v2.1.0...v2.2.0
 
-Changelog: https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v1.3.0
+Changelog: https://github.com/LouisChrist/pyblu/releases/tag/v2.2.0
 ---
- .../universal-silabs-flasher/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyblu/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 3dfe5d65a46a..5700d76cbf3e 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -9,30 +9,31 @@
- 
-   # dependencies
+diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
+index df47f3aa584f..31214ee1cec8 100644
+--- a/pkgs/development/python-modules/pyblu/default.nix
++++ b/pkgs/development/python-modules/pyblu/default.nix
+@@ -1,13 +1,14 @@
+ {
++  lib,
    aiohttp,
-+  aiospinel,
-   bellows,
--  coloredlogs,
-+  colorlog,
-   crc,
-   gpiod,
-+  pygbl,
-   tqdm,
-   typing-extensions,
-   zigpy,
- 
-   # tests
--  aioresponses,
-   pytestCheckHook,
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  lib,
+   lxml,
+   mocket,
    pytest-asyncio,
+   pytestCheckHook,
++  yarl,
  }:
  
  buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "1.1.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
-     tag = "v${version}";
--    hash = "sha256-niNjHhOwy+5mgs4UY9bIBykmZ+7TifbYnMuG1LAV7PA=";
-+    hash = "sha256-xpeq9W88jp7RM+rzy8T3d/PpuGAeF5RPMgm6EwWc2wI=";
-   };
- 
-   postPatch = ''
-@@ -45,17 +46,18 @@ buildPythonPackage rec {
- 
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
    dependencies = [
      aiohttp
-+    aiospinel
-     bellows
--    coloredlogs
-+    colorlog
-     crc
-+    pygbl
-     tqdm
-     typing-extensions
-     zigpy
-   ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ gpiod ];
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ gpiod ];
- 
-   nativeCheckInputs = [
--    aioresponses
-     pytestCheckHook
-     pytest-asyncio
+     lxml
++    yarl
    ];
+ 
+   pythonImportsCheck = [ "pyblu" ];
