@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haste-server: drop
-Date: Thu, 05 Nov 2026 16:57:28 +0000
-Message-ID: <559405.r5788752647@nixpkgs.nixlore.dev>
-In-Reply-To: <559405@nixpkgs.nixlore.dev>
-References: <559405@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored Chromium/Electron versions
+Date: Fri, 06 Nov 2026 16:37:49 +0000
+Message-ID: <559231.c6690044048@nixpkgs.nixlore.dev>
+In-Reply-To: <559231@nixpkgs.nixlore.dev>
+References: <559231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559405#pullrequestreview-5788752647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-6690044048
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Updated for branch off.
