@@ -1,13 +1,13 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.62 -> 0.1.64, use system aws-lc
-Date: Thu, 05 Nov 2026 22:11:29 +0000
-Message-ID: <582350.c6670872301@nixpkgs.nixlore.dev>
-In-Reply-To: <582350@nixpkgs.nixlore.dev>
-References: <582350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpclient: 3.0.5 -> 3.2.0
+Date: Fri, 06 Nov 2026 00:24:53 +0000
+Message-ID: <582351.c6673175809@nixpkgs.nixlore.dev>
+In-Reply-To: <582351@nixpkgs.nixlore.dev>
+References: <582351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582350#issuecomment-6670872301
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582351#issuecomment-6673175809
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 582350`
-Commit: `f3218fb6444f7b897af6c40a98ceb5450ee81cf0`
+Command: `nixpkgs-review pr 582351 --tests`
+Commit: `4f2175e961dcf928a57f9f203958f9bea0f46b09`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 test built:
 
-- pgdog
+- gpauth.tests.runtime-tls
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- gpauth
+- gpauth.tests.runtime-tls
+- gpclient
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- gpauth.tests.runtime-tls
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
