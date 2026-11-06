@@ -1,30 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] rygel: fix update script
-Date: Fri, 06 Nov 2026 18:25:25 +0000
-Message-ID: <584116.patch.05dd1146935c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] rygel: 46.0 -> 46.1
+Date: Fri, 06 Nov 2026 18:25:26 +0000
+Message-ID: <584116.patch.2c98df5ded3a@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/05dd1146935c61cb4d70244dc074e25a1b6e9f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/2c98df5ded3a4db04d5e4292fd7de14ff6aeda51
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/rygel/-/compare/46.0...46.1
 ---
- pkgs/by-name/ry/rygel/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ry/rygel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
-index bda2af06c695..86c861a1b0b7 100644
+index 86c861a1b0b7..a766c008134b 100644
 --- a/pkgs/by-name/ry/rygel/package.nix
 +++ b/pkgs/by-name/ry/rygel/package.nix
-@@ -121,7 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = "rygel";
--      versionPolicy = "odd-unstable";
-     };
-     noGtk = rygel.override { withGtk = false; };
+@@ -39,7 +39,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rygel";
+-  version = "46.0";
++  version = "46.1";
+ 
+   # TODO: split out lib
+   outputs = [
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/rygel/${lib.versions.major finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-thUSyZMH4t5wgflrACQnu/I7JdWww/aujXeYyuvOSoY=";
++    hash = "sha256-bivY1Oi9BH+e62kJFx3j5sIWHw1uKXWlddCf0UZl3oY=";
    };
+ 
+   patches = [
