@@ -1,28 +1,28 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.pyrituals: drop
-Date: Fri, 06 Nov 2026 01:25:02 +0000
-Message-ID: <583840.patch.e1b5d5e2ccc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.pysaj: drop
+Date: Fri, 06 Nov 2026 01:25:03 +0000
+Message-ID: <583840.patch.a5ce28d288d5@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/e1b5d5e2ccc3b57d22b7c35a4e75e53cf6f9b2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/a5ce28d288d5143d06da9823b4007015a2006f90
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyrituals/default.nix      | 37 -------------------
+ .../python-modules/pysaj/default.nix          | 37 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyrituals/default.nix
+ delete mode 100644 pkgs/development/python-modules/pysaj/default.nix
 
-diff --git a/pkgs/development/python-modules/pyrituals/default.nix b/pkgs/development/python-modules/pyrituals/default.nix
+diff --git a/pkgs/development/python-modules/pysaj/default.nix b/pkgs/development/python-modules/pysaj/default.nix
 deleted file mode 100644
-index b9e5ed8fa0e1..000000000000
---- a/pkgs/development/python-modules/pyrituals/default.nix
+index b99bcfded4e9..000000000000
+--- a/pkgs/development/python-modules/pysaj/default.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
@@ -30,60 +30,60 @@ index b9e5ed8fa0e1..000000000000
 -  aiohttp,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  setuptools,
+-  lxml,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pyrituals";
--  version = "0.0.7";
--  pyproject = true;
+-  pname = "pysaj";
+-  version = "0.0.16";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "milanmeu";
--    repo = "pyrituals";
--    tag = version;
--    hash = "sha256-nCyfwOONtpwRLFq3crRacmrWef6J3mOfKz4fvkOcb3g=";
+-    owner = "fredericvl";
+-    repo = "pysaj";
+-    rev = "v${version}";
+-    hash = "sha256-7mN6GPRbXfEUfCrCrCs71SSt4x2Ch2y3a5rfXnuwVA0=";
 -  };
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
+-    aiohttp
+-    lxml
+-  ];
 -
--  dependencies = [ aiohttp ];
--
--  # Project has no tests
+-  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "pyrituals" ];
+-  pythonImportsCheck = [ "pysaj" ];
 -
 -  meta = {
--    description = "Python wrapper for the Rituals Perfume Genie API";
--    homepage = "https://github.com/milanmeu/pyrituals";
--    changelog = "https://github.com/milanmeu/pyrituals/releases/tag/${src.tag}";
--    license = lib.licenses.mit;
+-    description = "Library to communicate with SAJ inverters";
+-    homepage = "https://github.com/fredericvl/pysaj";
+-    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d66471f6a7fa..f6d4fac906f1 100644
+index f6d4fac906f1..0d8253b8f6f2 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -624,6 +624,7 @@ mapAliases {
-   pyreadability = throw "'pyreadability' has been renamed to/replaced by 'readability-lxml'"; # Converted to throw 2025-10-29
-   pyreaderwriterlock = throw "'pyreaderwriterlock' has been removed as it was unmaintained upstream"; # Added 2026-03-21
-   pyRFC3339 = throw "'pyRFC3339' has been renamed to/replaced by 'pyrfc3339'"; # Converted to throw 2025-10-29
-+  pyrituals = throw "'pyrituals' was removed because it was unmaintained and Home Assistant switched to ritualsgenie"; # Added 2026-11-06
-   Pyro4 = throw "'Pyro4' has been renamed to/replaced by 'pyro4'"; # Converted to throw 2025-10-29
-   Pyro5 = throw "'Pyro5' has been renamed to/replaced by 'pyro5'"; # Converted to throw 2025-10-29
+@@ -630,6 +630,7 @@ mapAliases {
    pyrogram = throw "'pyrogram' has been removed as it was archived upstream"; # Added 2026-03-21
+   pyrr = throw "pyrr has been removed because it is incompatible with NumPy 2.0+"; # Added 2026-02-18
+   PyRSS2Gen = throw "'PyRSS2Gen' has been renamed to/replaced by 'pyrss2gen'"; # Converted to throw 2025-10-29
++  pysaj = throw "'pysaj' has been removed because it was unmaintained and Home Assistant switched to aiosaj"; # Added 2026-11-06
+   pyside6-fluent-widgets = throw "pyside6-fluent-widgets has been removed, since it is unmaintained"; # added 2025-08-20
+   pysidesix-frameless-window = throw "pysidesix-frameless-window has been removed, since it is unmaintained"; # added 2025-08-20
+   pysigma-pipeline-crowdstrike = pysigma-backend-crowdstrike; # added 2026-08-17
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c94b4a661ad..8d1bfc1eac9e 100644
+index 8d1bfc1eac9e..53bba4e7a7e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16252,8 +16252,6 @@ self: super: with self; {
+@@ -16282,8 +16282,6 @@ self: super: with self; {
+     protoc = pkgs.protobuf;
+   };
  
-   pyrisco = callPackage ../development/python-modules/pyrisco { };
- 
--  pyrituals = callPackage ../development/python-modules/pyrituals { };
+-  pysaj = callPackage ../development/python-modules/pysaj { };
 -
-   pyrmvtransport = callPackage ../development/python-modules/pyrmvtransport { };
+   pysam = callPackage ../development/python-modules/pysam { };
  
-   pyro-api = callPackage ../development/python-modules/pyro-api { };
+   pysaml2 = callPackage ../development/python-modules/pysaml2 { inherit (pkgs) xmlsec; };
