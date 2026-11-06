@@ -1,53 +1,79 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] home-assistant: 2026.10.4 -> 2026.11.1
-Date: Fri, 06 Nov 2026 01:23:29 +0000
-Message-ID: <583840@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.broadlink-async: init at 1.2.0
+Date: Fri, 06 Nov 2026 01:23:30 +0000
+Message-ID: <583840.patch.10c2a97ef244@nixpkgs.nixlore.dev>
+In-Reply-To: <583840@nixpkgs.nixlore.dev>
+References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/10c2a97ef244feee923e2ada6d56e99ce1fb1323
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.10.4...2026.11.0
-
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.11.0
-
-All Home-Assistant tests are building here https://gradient.c3d2.de/project/home-assistant/task/home-assistant-updates
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583840
-base-commit: d6254338c1fec076a6cbdcc0cc8cc800a2baa57c
+ .../broadlink-async/default.nix               | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/broadlink-async/default.nix
+
+diff --git a/pkgs/development/python-modules/broadlink-async/default.nix b/pkgs/development/python-modules/broadlink-async/default.nix
+new file mode 100644
+index 000000000000..4db2a5313295
+--- /dev/null
++++ b/pkgs/development/python-modules/broadlink-async/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "broadlink-async";
++  version = "1.2.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.13";
++
++  src = fetchFromGitHub {
++    owner = "DAB-LABS";
++    repo = "broadlink-async";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AyiyiYUUl1n0rs9CpeeigXo8ArpFDJwoSVmJt8zk484=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ cryptography ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "broadlink_async" ];
++
++  meta = {
++    description = "Python API for controlling Broadlink devices";
++    homepage = "https://github.com/DAB-LABS/broadlink-async";
++    changelog = "https://github.com/DAB-LABS/broadlink-async/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae49a1dcc139..13c9287f5137 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2722,6 +2722,8 @@ self: super: with self; {
+ 
+   broadlink = callPackage ../development/python-modules/broadlink { };
+ 
++  broadlink-async = callPackage ../development/python-modules/broadlink-async { };
++
+   brother = callPackage ../development/python-modules/brother { };
+ 
+   brother-ql-next = callPackage ../development/python-modules/brother-ql-next { };
