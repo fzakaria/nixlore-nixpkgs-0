@@ -1,23 +1,59 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: drop
-Date: Thu, 05 Nov 2026 23:51:14 +0000
-Message-ID: <582838.c6672633992@nixpkgs.nixlore.dev>
-In-Reply-To: <582838@nixpkgs.nixlore.dev>
-References: <582838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.5.0 -> 13.6.0
+Date: Fri, 06 Nov 2026 01:45:27 +0000
+Message-ID: <582832.c6674608477@nixpkgs.nixlore.dev>
+In-Reply-To: <582832@nixpkgs.nixlore.dev>
+References: <582832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6672633992
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582832#issuecomment-6674608477
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was there any attempt to find new maintainers before this decision was made?
+## :white_check_mark: `nixpkgs-review` result
 
-Since the removal was without notice, I felt having an immediate solution was useful. I didn't feel like browser-hopping on a random Tuesday, and I thought other people might be in the same boat. It doesn't have to be a permanent decision.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-> Wouldn't it be easier to just apply for commit rights?
+Command: `nixpkgs-review pr 582832`
+Commit: [`cf77a57238780db2e3160fc50828296208437d88`](https://github.com/NixOS/nixpkgs/commit/cf77a57238780db2e3160fc50828296208437d88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf77a57238780db2e3160fc50828296208437d88..pull/582832/head))
+Merge: [`ffe509f351326d0e459a3f6b47906dc31909f605`](https://github.com/NixOS/nixpkgs/commit/ffe509f351326d0e459a3f6b47906dc31909f605)
 
-The hard part of opensource is coordination. Maintaining a flake is easy.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42145559831/attempts/1
 
-I hadn't looked into applying for committer status before. I am giving that a look, but even if I did that and got accepted, it's not a quick solution. Security updates wait for no one; more security updates came out today, even.
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/838d5bn3z0hs444jpccxwrbbzr2i09rf-google-lighthouse-13.6.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/njgwd78iqpb8dc58bg5x8pd83nk2n0vp-google-lighthouse-13.6.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
