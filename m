@@ -1,74 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.demetriek: 1.4.1 -> 2.1.0
-Date: Fri, 06 Nov 2026 01:24:40 +0000
-Message-ID: <583840.patch.9e3a133ec004@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.besen: 0.4.7 -> 0.6.1
+Date: Fri, 06 Nov 2026 01:24:41 +0000
+Message-ID: <583840.patch.0132161d9086@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/9e3a133ec00430b2388a129a4fc7007d5f79a417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/0132161d90865d31439d9026cf6b5c068fd56f5d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/frenck/python-demetriek/releases/tag/v2.1.0
+Changelog: https://github.com/moryoav/py-besen/releases/tag/v0.6.1
 ---
- .../development/python-modules/demetriek/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/besen/default.nix          | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
-index 655ab8144fbf..0cdbb950164c 100644
---- a/pkgs/development/python-modules/demetriek/default.nix
-+++ b/pkgs/development/python-modules/demetriek/default.nix
-@@ -1,9 +1,8 @@
- {
-   lib,
-   aiohttp,
--  aresponses,
-+  aioresponses,
-   awesomeversion,
--  backoff,
-   buildPythonPackage,
-   fetchFromGitHub,
-   mashumaro,
-@@ -13,19 +12,20 @@
-   pytest-cov-stub,
-   pytestCheckHook,
-   syrupy,
-+  tenacity,
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/besen/default.nix b/pkgs/development/python-modules/besen/default.nix
+index 445cdbc6dc39..8dca4e4e7347 100644
+--- a/pkgs/development/python-modules/besen/default.nix
++++ b/pkgs/development/python-modules/besen/default.nix
+@@ -10,14 +10,14 @@
  
- buildPythonPackage rec {
-   pname = "demetriek";
--  version = "1.4.1";
-+  version = "2.1.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "besen";
+-  version = "0.4.7";
++  version = "0.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-demetriek";
-     tag = "v${version}";
--    hash = "sha256-dd6BoaUUz84nf3g3v4E78t0mDC+ZhXKe0ld2gCNurZs=";
-+    hash = "sha256-35hMOrpyINXOsPA09XnCNOwURLD5dIdhiYSJZDYCWJE=";
+     owner = "moryoav";
+-    repo = "besen";
+-    tag = "library-v${finalAttrs.version}";
+-    hash = "sha256-qXvp0tP+KoSdm+Hbq+TAFodvEJK8M0x1YrZiMYv5CPY=";
++    repo = "py-besen";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wj525BEtN/1nG7hKzGBQB1v+npgPg4FSTPvWNMN5mFw=";
    };
  
-   postPatch = ''
-@@ -39,14 +39,14 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     awesomeversion
--    backoff
-     mashumaro
-     orjson
-+    tenacity
-     yarl
+   build-system = [ setuptools ];
+@@ -29,19 +29,12 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
    ];
  
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
+-  preCheck = ''
+-    # specific to the custom component tests
+-    rm tests/conftest.py
+-  '';
+-
+-  enabledTestPaths = [ "tests/library" ];
+-
+   pythonImportsCheck = [ "besen" ];
+ 
+   meta = {
+     description = "Async Python client for Besen EV chargers over BLE";
+-    homepage = "https://github.com/moryoav/besen";
+-    changelog = "https://github.com/moryoav/besen/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/moryoav/py-besen";
++    changelog = "https://github.com/moryoav/py-besen/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.jamiemagee ];
+   };
