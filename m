@@ -1,80 +1,76 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-rpm-spec: add new python module
-Date: Fri, 06 Nov 2026 17:20:22 +0000
-Message-ID: <584095.patch.37611f09d8f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spec-cleaner: verify and improve spec files for building RPMs
+Date: Fri, 06 Nov 2026 17:20:23 +0000
+Message-ID: <584095.patch.2c19d0beff7a@nixpkgs.nixlore.dev>
 In-Reply-To: <584095@nixpkgs.nixlore.dev>
 References: <584095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584095/commits/37611f09d8f226966cc662fb00821a3dab096b08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584095/commits/2c19d0beff7ab3e51125a32e1ce4fdcc668deb43
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for building spec-cleaner.
-
 Assisted-by: GPT 6.1 Sol
 ---
- .../python-rpm-spec/default.nix               | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-rpm-spec/default.nix
+ pkgs/by-name/sp/spec-cleaner/package.nix | 50 ++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spec-cleaner/package.nix
 
-diff --git a/pkgs/development/python-modules/python-rpm-spec/default.nix b/pkgs/development/python-modules/python-rpm-spec/default.nix
+diff --git a/pkgs/by-name/sp/spec-cleaner/package.nix b/pkgs/by-name/sp/spec-cleaner/package.nix
 new file mode 100644
-index 000000000000..94824525cad7
+index 000000000000..7bfff3d4c12d
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-rpm-spec/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/sp/spec-cleaner/package.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  flit-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
++  python3Packages,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "python-rpm-spec";
-+  version = "0.18.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "spec-cleaner";
++  version = "1.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bkircher";
-+    repo = "python-rpm-spec";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k6hVgSF/07a2WvGN9GOokFSuyx5i+5owx1xQdLSQhwI=";
++    owner = "rpm-software-management";
++    repo = "spec-cleaner";
++    tag = "spec-cleaner-${finalAttrs.version}";
++    hash = "sha256-sCFyK6dyOXs3eZshUglSnjyqiH78Ed3ijAFzthSFZ3E=";
 +  };
 +
-+  build-system = [ flit-core ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
++  postPatch = ''
++    substituteInPlace obs/clean_spec_file obs/format_spec_file \
++      --replace-fail /usr/bin/spec-cleaner "$out/bin/spec-cleaner"
++  '';
++
++  dependencies = [ python3Packages.python-rpm-spec ];
++
++  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
++
++  # Override upstream coverage and parallel execution options.
++  pytestFlags = [ "-o=addopts=" ];
++
++  disabledTestMarks = [ "webtest" ];
++
++  disabledTests = [
++    # Probes remote HTTPS URLs but is not marked as a webtest upstream.
++    "test_normal_outputs[source_https.spec]"
 +  ];
 +
-+  pythonImportsCheck = [ "pyrpm.spec" ];
++  pythonImportsCheck = [ "spec_cleaner" ];
 +
 +  meta = {
-+    description = "Python library for parsing RPM spec files";
-+    homepage = "https://github.com/bkircher/python-rpm-spec";
-+    changelog = "https://github.com/bkircher/python-rpm-spec/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Tool for cleaning RPM spec files according to the openSUSE style guide";
++    homepage = "https://github.com/rpm-software-management/spec-cleaner";
++    changelog = "https://github.com/rpm-software-management/spec-cleaner/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ peti ];
++    mainProgram = "spec-cleaner";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc6e199611de..62c4495455a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17375,6 +17375,8 @@ self: super: with self; {
- 
-   python-roborock = callPackage ../development/python-modules/python-roborock { };
- 
-+  python-rpm-spec = callPackage ../development/python-modules/python-rpm-spec { };
-+
-   python-rtmidi = callPackage ../development/python-modules/python-rtmidi { };
- 
-   python-sat = callPackage ../development/python-modules/python-sat { };
