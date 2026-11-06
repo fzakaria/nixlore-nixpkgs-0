@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matter-python-client: 1.4.0 -> 1.5.5
-Date: Thu, 05 Nov 2026 22:03:38 +0000
-Message-ID: <581797.closed.1793916218@nixpkgs.nixlore.dev>
-In-Reply-To: <581797@nixpkgs.nixlore.dev>
-References: <581797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bitstring: fix license
+Date: Fri, 06 Nov 2026 08:38:33 +0000
+Message-ID: <581775.merged.1793954313@nixpkgs.nixlore.dev>
+In-Reply-To: <581775@nixpkgs.nixlore.dev>
+References: <581775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581797
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581775
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ddef1f6503cc6530a96bae0482d7d2807351b78c.
