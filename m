@@ -1,62 +1,69 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.pystiebeleltron: 0.9.2 -> 0.10.1
-Date: Fri, 06 Nov 2026 01:24:14 +0000
-Message-ID: <583840.patch.ece56c0df0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.pysmhi: 2.0.0 -> 2.1.0
+Date: Fri, 06 Nov 2026 01:24:15 +0000
+Message-ID: <583840.patch.0a5d2eaeefe2@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/ece56c0df0beebccc284dff75687e086e4fd330f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/0a5d2eaeefe25e661b22ce38852f7156fc176246
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ThyMYthOS/python-stiebel-eltron/compare/v0.9.2...v0.10.1
+Diff: https://github.com/gjohansson-ST/pysmhi/compare/v2.0.0...2.1.0
 
-Changelog: https://github.com/ThyMYthOS/python-stiebel-eltron/releases/tag/v0.10.1
+Changelog: https://github.com/gjohansson-ST/pysmhi/releases/tag/2.1.0
 ---
- .../python-modules/pystiebeleltron/default.nix            | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pysmhi/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pystiebeleltron/default.nix b/pkgs/development/python-modules/pystiebeleltron/default.nix
-index b532e0692a60..e2496989c791 100644
---- a/pkgs/development/python-modules/pystiebeleltron/default.nix
-+++ b/pkgs/development/python-modules/pystiebeleltron/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
+index 3b714485dfe8..948d78c8ae02 100644
+--- a/pkgs/development/python-modules/pysmhi/default.nix
++++ b/pkgs/development/python-modules/pysmhi/default.nix
+@@ -1,12 +1,13 @@
+ {
+   aiohttp,
+-  aresponses,
++  aiointercept,
    buildPythonPackage,
    fetchFromGitHub,
-   hatchling,
-+  jinja2,
-   modbus-connection,
+   freezegun,
+   lib,
+   poetry-core,
+   pyprojectVersionPatchHook,
++  pytest-asyncio,
+   pytest-cov-stub,
    pytestCheckHook,
-   pytest-asyncio,
-@@ -11,14 +12,14 @@
+   syrupy,
+@@ -14,14 +15,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pystiebeleltron";
--  version = "0.9.2";
-+  version = "0.10.1";
+ buildPythonPackage rec {
+   pname = "pysmhi";
+-  version = "2.0.0";
++  version = "2.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ThyMYthOS";
-     repo = "python-stiebel-eltron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aSl5JRpp9Mk5bBpXg8SQxDNNTFlkH1HaVT8FLUW8hf8=";
-+    hash = "sha256-9g/ZM3h9ivySAYwDgbswwkIYXeG44IhOvgJyLnwdKps=";
+     owner = "gjohansson-ST";
+     repo = "pysmhi";
+-    tag = "v${version}";
+-    hash = "sha256-9t/mhmQfNwuX2QVS1OOeKZOARXK9otjGtwJEfVeizPU=";
++    tag = version;
++    hash = "sha256-QGpheSXmYWLgrIYg98qBgR2R6pFCH1eB0HQPK1T3/qo=";
    };
  
-   build-system = [ hatchling ];
-@@ -26,9 +27,10 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     modbus-connection
-   ]
--  ++ modbus-connection.optional-dependencies.pymodbus;
-+  ++ modbus-connection.optional-dependencies.tmodbus;
+   nativeBuildInputs = [
+@@ -37,8 +38,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pysmhi" ];
  
    nativeCheckInputs = [
-+    jinja2
+-    aresponses
++    aiointercept
+     freezegun
++    pytest-asyncio
+     pytest-cov-stub
      pytestCheckHook
-     pytest-asyncio
-     pytest-mock
+     syrupy
