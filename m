@@ -1,66 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] gnome: 51.0 -> 51.1
-Date: Fri, 06 Nov 2026 18:25:07 +0000
-Message-ID: <584116@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] calls: 50.0 -> 51.1
+Date: Fri, 06 Nov 2026 18:25:08 +0000
+Message-ID: <584116.patch.e9f55bf6301a@nixpkgs.nixlore.dev>
+In-Reply-To: <584116@nixpkgs.nixlore.dev>
+References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/e9f55bf6301a27e1d0aee7eead6872d0125431b2
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Announcement: https://discourse.gnome.org/t/gnome-51-1-is-released/39501
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.1.news
-
-Some of the necessary updates are already on `staging` and/or `master`.
-
-Package updates that are handled separately as they need to go through staging:
-
-- https://github.com/NixOS/nixpkgs/pull/584044
-- https://github.com/NixOS/nixpkgs/pull/584057
-- https://github.com/NixOS/nixpkgs/pull/584049
-- https://github.com/NixOS/nixpkgs/pull/584074
-- https://github.com/NixOS/nixpkgs/pull/584084
-- https://github.com/NixOS/nixpkgs/pull/584091
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/559510
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Verified basic functionality of GNOME in a VM.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. — For `evolution-data-server`, `glycin-loaders`, `glycin-thumbnailer`, `gtksourceview5`, `mutter`
-  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome{,-extensions}`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.gnome.org/GNOME/calls/-/compare/v50.0...v51.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584116
-base-commit: a34eec6227f7757bcaddd04468abcf6ccf589003
+ pkgs/by-name/ca/calls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
+index 8050230eb33f..0f3fe64f91f7 100644
+--- a/pkgs/by-name/ca/calls/package.nix
++++ b/pkgs/by-name/ca/calls/package.nix
+@@ -39,11 +39,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "calls";
+-  version = "50.0";
++  version = "51.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/calls/${lib.versions.major finalAttrs.version}/calls-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-8ozMjm+8UHnnuLXRGlUZabtw2QXl7ZDRsdho8SBFxy8=";
++    hash = "sha256-uYuNBhJk7o6mURX6z80KP5eaC6zkP8/HH2A8dim5T+s=";
+   };
+ 
+   outputs = [
