@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.local_openai: 1.13.0 -> 1.15.0
-Date: Fri, 06 Nov 2026 13:59:39 +0000
-Message-ID: <583793.merged.1793973579@nixpkgs.nixlore.dev>
-In-Reply-To: <583793@nixpkgs.nixlore.dev>
-References: <583793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.30.12 -> 0.30.13
+Date: Fri, 06 Nov 2026 14:04:11 +0000
+Message-ID: <583767.c6686681883@nixpkgs.nixlore.dev>
+In-Reply-To: <583767@nixpkgs.nixlore.dev>
+References: <583767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583793
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583767#issuecomment-6686681883
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cf26698a734e979746bded9b0f491284e2d0d0d.
+> GUI is running correctly for me with `nix run github:Nixos/nixpkgs/refs/pull/583767/merge#klayout`, thanks !
+
+The GUI is independent of this change.
