@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocamlformat-mlx: 0.28.1.2 -> 0.29.0.2
-Date: Fri, 06 Nov 2026 09:18:49 +0000
-Message-ID: <539367.c6681491475@nixpkgs.nixlore.dev>
-In-Reply-To: <539367@nixpkgs.nixlore.dev>
-References: <539367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocamlformat-mlx-lib: 0.28.1.2 -> 0.29.0.2
+Date: Fri, 06 Nov 2026 09:24:31 +0000
+Message-ID: <539366.c6681594472@nixpkgs.nixlore.dev>
+In-Reply-To: <539366@nixpkgs.nixlore.dev>
+References: <539366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539367#issuecomment-6681491475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539366#issuecomment-6681594472
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
 
-Command: `nixpkgs-review pr 539367`
-Commit: [`b140d2badca436f4aaedb937a6cb49deade03494`](https://github.com/NixOS/nixpkgs/commit/b140d2badca436f4aaedb937a6cb49deade03494) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b140d2badca436f4aaedb937a6cb49deade03494..pull/539367/head))
-Merge: [`ebaf12ee997a691e6364fe563e21721ba36683cc`](https://github.com/NixOS/nixpkgs/commit/ebaf12ee997a691e6364fe563e21721ba36683cc)
+Command: `nixpkgs-review pr 539366`
+Commit: [`178be09bf0072195c433d087b07dff97f40e3c8d`](https://github.com/NixOS/nixpkgs/commit/178be09bf0072195c433d087b07dff97f40e3c8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/178be09bf0072195c433d087b07dff97f40e3c8d..pull/539366/head))
+Merge: [`6afa75fd4f069b14b0654de5446da02e105daa99`](https://github.com/NixOS/nixpkgs/commit/6afa75fd4f069b14b0654de5446da02e105daa99)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42181566318/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42186645596/attempts/1
 
 Download packages from cache:
 
@@ -62,16 +62,16 @@ nix-store -r \
 
   :white_check_mark: 2 packages built:
 
-- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
 - ocamlPackages.ocamlformat-mlx-lib (ocamlPackages_latest.ocamlformat-mlx-lib)
+- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
 - ocamlPackages.ocamlformat-mlx-lib (ocamlPackages_latest.ocamlformat-mlx-lib)
+- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
 
 ---
 ### `aarch64-darwin` (sandbox = true)
