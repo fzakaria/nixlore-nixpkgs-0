@@ -1,25 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.ppx_windtrap: init at 0.1.0; ocamlPackages.{matrix,mosaic,toffee}: init at 0.1.0; ocamlPackages.k7: init at 0.9.0; ocamlPackages.{console,console-eio}: init at 0.9.0
-Date: Fri, 06 Nov 2026 08:31:09 +0000
-Message-ID: <583240.rc4490484533@nixpkgs.nixlore.dev>
-In-Reply-To: <583240.patch.c0211631504d@nixpkgs.nixlore.dev>
-References: <583240@nixpkgs.nixlore.dev> <583240.patch.c0211631504d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.vcfloat: support Rocq 9.0 to 9.2, add missing releases
+Date: Fri, 06 Nov 2026 09:46:59 +0000
+Message-ID: <583210.c6681987098@nixpkgs.nixlore.dev>
+In-Reply-To: <583210@nixpkgs.nixlore.dev>
+References: <583210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#discussion_r4490484533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583210#issuecomment-6681987098
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mosaic/matrix.nix b/pkgs/development/ocaml-modules/mosaic/matrix.nix
-> @@ -0,0 +1,26 @@
-> +{
-> +  lib,
-> +  buildDunePackage,
-> +  ocaml,
-
-```suggestion
-```
-
-This argument is not used.
+I don’t understand the rationale for the second commit.
