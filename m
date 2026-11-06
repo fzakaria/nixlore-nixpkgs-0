@@ -1,197 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moreutils: migrate to by-name
-Date: Fri, 06 Nov 2026 13:05:48 +0000
-Message-ID: <584004.patch.fe18cfec3989@nixpkgs.nixlore.dev>
-In-Reply-To: <584004@nixpkgs.nixlore.dev>
-References: <584004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] promexplorer: 0.0.5 -> 0.1.0
+Date: Fri, 06 Nov 2026 13:06:36 +0000
+Message-ID: <584005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584004/commits/fe18cfec3989ee25ca7272e0d0915f7c512422c6
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584005
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moreutils/package.nix | 74 +++++++++++++++++++++++++++
- pkgs/tools/misc/moreutils/default.nix | 74 ---------------------------
- pkgs/top-level/all-packages.nix       |  4 --
- 3 files changed, 74 insertions(+), 78 deletions(-)
- create mode 100644 pkgs/by-name/mo/moreutils/package.nix
- delete mode 100644 pkgs/tools/misc/moreutils/default.nix
+remove broken, fixes use of pcre
 
-diff --git a/pkgs/by-name/mo/moreutils/package.nix b/pkgs/by-name/mo/moreutils/package.nix
-new file mode 100644
-index 000000000000..9164f648091c
---- /dev/null
-+++ b/pkgs/by-name/mo/moreutils/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  libxml2,
-+  libxslt,
-+  docbook_xsl,
-+  docbook_xml_dtd_44,
-+  makeWrapper,
-+  parallel, # for its priority
-+  perl, # for pod2man
-+  cctools,
-+  gitUpdater,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "moreutils";
-+  version = "0.70";
-+
-+  src = fetchgit {
-+    url = "git://git.joeyh.name/moreutils";
-+    tag = finalAttrs.version;
-+    hash = "sha256-71ACHzzk258U4q2L7GJ59mrMZG99M7nQkcH4gHafGP0=";
-+  };
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    makeWrapper
-+    perl
-+    libxml2
-+    libxslt
-+    docbook_xsl
-+    docbook_xml_dtd_44
-+  ];
-+  buildInputs = [
-+    (perl.withPackages (p: [
-+      p.IPCRun
-+      p.TimeDate
-+      p.TimeDuration
-+    ]))
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    cctools
-+  ];
-+
-+  makeFlags = [
-+    "CC=${lib.getExe stdenv.cc}"
-+    "DOCBOOKXSL=${docbook_xsl}/xml/xsl/docbook"
-+    "INSTALL_BIN=install"
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  passthru.updateScript = gitUpdater {
-+    # No nicer place to find latest release.
-+    url = "git://git.joeyh.name/moreutils";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Growing collection of the unix tools that nobody thought to write long ago when unix was young";
-+    homepage = "https://joeyh.name/code/moreutils/";
-+    maintainers = with lib.maintainers; [
-+      koral
-+      pSub
-+    ];
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.gpl2Plus;
-+
-+    # If somebody explicitly installs GNU parallel, they probably want
-+    # its parallel executable instead of moreutils'.
-+    priority = (parallel.meta.priority or lib.meta.defaultPriority) + 1;
-+  };
-+})
-diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
-deleted file mode 100644
-index 2f5c4d4014bf..000000000000
---- a/pkgs/tools/misc/moreutils/default.nix
-+++ /dev/null
-@@ -1,74 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchgit,
--  libxml2,
--  libxslt,
--  docbook-xsl,
--  docbook_xml_dtd_44,
--  makeWrapper,
--  parallel, # for its priority
--  perl, # for pod2man
--  cctools,
--  gitUpdater,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "moreutils";
--  version = "0.70";
--
--  src = fetchgit {
--    url = "git://git.joeyh.name/moreutils";
--    tag = finalAttrs.version;
--    hash = "sha256-71ACHzzk258U4q2L7GJ59mrMZG99M7nQkcH4gHafGP0=";
--  };
--
--  strictDeps = true;
--  nativeBuildInputs = [
--    makeWrapper
--    perl
--    libxml2
--    libxslt
--    docbook-xsl
--    docbook_xml_dtd_44
--  ];
--  buildInputs = [
--    (perl.withPackages (p: [
--      p.IPCRun
--      p.TimeDate
--      p.TimeDuration
--    ]))
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    cctools
--  ];
--
--  makeFlags = [
--    "CC=${lib.getExe stdenv.cc}"
--    "DOCBOOKXSL=${docbook-xsl}/xml/xsl/docbook"
--    "INSTALL_BIN=install"
--    "PREFIX=${placeholder "out"}"
--  ];
--
--  passthru.updateScript = gitUpdater {
--    # No nicer place to find latest release.
--    url = "git://git.joeyh.name/moreutils";
--  };
--
--  __structuredAttrs = true;
--
--  meta = {
--    description = "Growing collection of the unix tools that nobody thought to write long ago when unix was young";
--    homepage = "https://joeyh.name/code/moreutils/";
--    maintainers = with lib.maintainers; [
--      koral
--      pSub
--    ];
--    platforms = lib.platforms.all;
--    license = lib.licenses.gpl2Plus;
--
--    # If somebody explicitly installs GNU parallel, they probably want
--    # its parallel executable instead of moreutils'.
--    priority = (parallel.meta.priority or lib.meta.defaultPriority) + 1;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fcc237aa078..a37f59f0636f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2362,10 +2362,6 @@ with pkgs;
- 
-   molecule = with python3Packages; toPythonApplication molecule;
- 
--  moreutils = callPackage ../tools/misc/moreutils {
--    docbook-xsl = docbook_xsl;
--  };
--
-   mtr-gui = mtr.override { withGtk = true; };
- 
-   multitran = recurseIntoAttrs (
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584005
+base-commit: b88bbad379524f67d9aa8ef128ee726e286484e9
