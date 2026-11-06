@@ -1,48 +1,67 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runpodctl: modernize
-Date: Fri, 06 Nov 2026 20:53:40 +0000
-Message-ID: <584155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runpodctl: modernize
+Date: Fri, 06 Nov 2026 20:53:41 +0000
+Message-ID: <584155.patch.af3dcb75f86c@nixpkgs.nixlore.dev>
+In-Reply-To: <584155@nixpkgs.nixlore.dev>
+References: <584155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584155/commits/af3dcb75f86c78301683b031da74ef6d7d539e98
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584155
-base-commit: f78d74567f0bf6e1697c68dd44cd79b6c3fbe2f5
+ pkgs/by-name/ru/runpodctl/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
+index c62c2bf237a0..59e43f48e251 100644
+--- a/pkgs/by-name/ru/runpodctl/package.nix
++++ b/pkgs/by-name/ru/runpodctl/package.nix
+@@ -2,30 +2,41 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "runpodctl";
+   version = "3.1.1";
+ 
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
+   src = fetchFromGitHub {
+     owner = "runpod";
+     repo = "runpodctl";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-09EOqntCGEuOKiWceiT1gfAQ4du0zMoFg20KrmQLgZ4=";
+   };
+ 
+   vendorHash = "sha256-M7eyEoE9FAGZvHvIwrvVYyDCcyYxnn7bWBTOBDRl7aU=";
+ 
++  ldflags = [
++    "-s"
++  ];
++
+   postInstall = ''
+     rm $out/bin/docs # remove the docs binary
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     homepage = "https://github.com/runpod/runpodctl";
+     description = "CLI tool to automate / manage GPU pods for runpod.io";
+     changelog = "https://github.com/runpod/runpodctl/raw/v${finalAttrs.version}/CHANGELOG.md";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.georgewhewell ];
+     mainProgram = "runpodctl";
+   };
