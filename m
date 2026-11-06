@@ -1,56 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.python-qube-heatpump: 1.15.0 -> 1.17.0
-Date: Fri, 06 Nov 2026 01:24:12 +0000
-Message-ID: <583840.patch.df637d92efe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.python-kasa: 0.11.0.1 -> 0.12.0
+Date: Fri, 06 Nov 2026 01:24:13 +0000
+Message-ID: <583840.patch.3ece71d838b1@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/df637d92efe34313f5bd32fa77fcc683840d2b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/3ece71d838b1b741768974ae9e4c33a6eea9343d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MattieGit/python-qube-heatpump/compare/v1.15.0...v1.17.0
+Diff: https://github.com/python-kasa/python-kasa/compare/0.11.0.1...0.12.0
 
-Changelog: https://github.com/MattieGit/python-qube-heatpump/releases/tag/v1.17.0
+Changelog: https://github.com/python-kasa/python-kasa/blob/0.12.0/CHANGELOG.md
 ---
- .../python-modules/python-qube-heatpump/default.nix    | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-kasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-qube-heatpump/default.nix b/pkgs/development/python-modules/python-qube-heatpump/default.nix
-index 59adfbccd7bd..25b719a809ef 100644
---- a/pkgs/development/python-modules/python-qube-heatpump/default.nix
-+++ b/pkgs/development/python-modules/python-qube-heatpump/default.nix
-@@ -7,23 +7,27 @@
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
-+  zeroconf,
- }:
+diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
+index 3a84509fa20b..7c68f605b66d 100644
+--- a/pkgs/development/python-modules/python-kasa/default.nix
++++ b/pkgs/development/python-modules/python-kasa/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-qube-heatpump";
--  version = "1.15.0";
-+  version = "1.17.0";
+   pname = "python-kasa";
+-  version = "0.11.0.1";
++  version = "0.12.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "MattieGit";
-     repo = "python-qube-heatpump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CKILZdoFMIEkRT7KIa8AQaBJXzis/h8Yaf78OF4zjgc=";
-+    hash = "sha256-83eYbL2mS+821f9hDQe/ladPK+ThFawp+Ij7eI8mtng=";
+     owner = "python-kasa";
+     repo = "python-kasa";
+     tag = finalAttrs.version;
+-    hash = "sha256-MrAfYXvLenj5ntJro+vEktZbOB2MnwLQyRGyU+RmYXM=";
++    hash = "sha256-z984z3Rqh5wZ+Tbum+vOaJjXOL8ljX1g/HkhdlQi4rI=";
    };
  
    build-system = [ hatchling ];
- 
--  dependencies = [ pymodbus ];
-+  dependencies = [
-+    pymodbus
-+    zeroconf
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
