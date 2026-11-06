@@ -1,49 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: fix build
-Date: Fri, 06 Nov 2026 15:24:55 +0000
-Message-ID: <584048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: fix build
+Date: Fri, 06 Nov 2026 15:24:56 +0000
+Message-ID: <584048.patch.95115ffde35c@nixpkgs.nixlore.dev>
+In-Reply-To: <584048@nixpkgs.nixlore.dev>
+References: <584048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584048/commits/95115ffde35c84542226ba0fd322a89a2cda9b4c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fallout from https://github.com/NixOS/nixpkgs/pull/537108
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584048
-base-commit: bcbd074bbd655fe37a7769f41c13e6c488db26c8
+ pkgs/by-name/me/meilisearch/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index db83e2ddc9fb..c398455643b0 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -4,6 +4,9 @@
+   fetchFromGitHub,
+   nixosTests,
+   nix-update-script,
++  oniguruma,
++  pkg-config,
++  rust-jemalloc-sys-unprefixed,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -24,7 +27,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
+ 
+-  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    oniguruma
++    rust-jemalloc-sys-unprefixed
++  ];
+ 
+   passthru = {
+     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
