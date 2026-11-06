@@ -1,35 +1,30 @@
 From: "Jack Rhoa" <dev@jackrhoa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add jackrhoa
-Date: Fri, 06 Nov 2026 17:27:48 +0000
-Message-ID: <584099.patch.cc01bd3cedd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maccy: add jackrhoa to maintainers
+Date: Fri, 06 Nov 2026 17:27:49 +0000
+Message-ID: <584099.patch.825aad19004e@nixpkgs.nixlore.dev>
 In-Reply-To: <584099@nixpkgs.nixlore.dev>
 References: <584099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584099/commits/cc01bd3cedd38b236c095325e6539857be7e838b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584099/commits/825aad19004e4327963626f6f371f8dd5f543b20
 X-GitHub-Login: jackrhoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ma/maccy/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2a8ef110d13c..fed546ebd0b3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12892,6 +12892,12 @@
-     github = "jackrosenberg";
-     githubId = 56937175;
+diff --git a/pkgs/by-name/ma/maccy/package.nix b/pkgs/by-name/ma/maccy/package.nix
+index 7559dc7688b8..9c42545ea90f 100644
+--- a/pkgs/by-name/ma/maccy/package.nix
++++ b/pkgs/by-name/ma/maccy/package.nix
+@@ -35,6 +35,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       emilytrau
+       baongoc124
++      jackrhoa
+     ];
+     platforms = lib.platforms.darwin;
    };
-+  jackrhoa = {
-+    name = "Jack Rhoa";
-+    email = "dev@jackrhoa.com";
-+    github = "jackrhoa";
-+    githubId = 180098632;
-+  };
-   jacobkoziej = {
-     name = "Jacob Koziej";
-     email = "jacobkoziej@gmail.com";
