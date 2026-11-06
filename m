@@ -1,12 +1,12 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xonotic, xonotic-data: move to by-name
-Date: Fri, 06 Nov 2026 12:47:33 +0000
-Message-ID: <581698.rc4492553978@nixpkgs.nixlore.dev>
-In-Reply-To: <581698@nixpkgs.nixlore.dev>
-References: <581698@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 12:56:01 +0000
+Message-ID: <581698.rc4492625719@nixpkgs.nixlore.dev>
+In-Reply-To: <581698.rc4492553978@nixpkgs.nixlore.dev>
+References: <581698@nixpkgs.nixlore.dev> <581698.rc4492553978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581698#discussion_r4492553978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581698#discussion_r4492625719
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,15 +23,72 @@ Content-Transfer-Encoding: 8bit
 > +  name = "xonotic-data";
 > +  url = "https://dl.xonotic.org/xonotic-${xonotic.version}.zip";
 
-This is might cause some headaches:
-the `xonotic` package is updated, but a whole different derivation's hash depends on its version.
-ATM the `name =` part is ignored, since you're setting both pname and version.
-But luckily the actual name (pname+version) depends on the version, at least the hash mismatch is discovered when trying to build `xonotic`.
+Here's a patch for the non-passthru version:
 
-I recommend either just moving the data part back into the main `package.nix`, and exposing it as an attr.
-
-Now, you could do that by putting it inside `passthru`, but you can't use `finalAttrs` with `runCommand`, so you would probably need to put it inside a the `let in` block first.
-
-Other solution requires a rebuild with you could just put a nonpassthru `data` attrs, which gets converted to a bash variable. And you can use that from inside the `runCommand` command.
-
-And then you could add an alias to `aliases.nix` that points `xonotic-data` to `xonotic.data`, to keep back-compat.
+```patch
+diff --git a/pkgs/by-name/xo/xonotic-data/package.nix b/pkgs/by-name/xo/xonotic-data/package.nix
+deleted file mode 100644
+index ec76012c4fc7..000000000000
+--- a/pkgs/by-name/xo/xonotic-data/package.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{
+-  fetchzip,
+-  xonotic,
+-}:
+-
+-fetchzip {
+-  name = "xonotic-data";
+-  url = "https://dl.xonotic.org/xonotic-${xonotic.version}.zip";
+-  hash = "sha256-Lhjpyk7idmfQAVn4YUb7diGyyKZQBfwNXxk2zMOqiZQ=";
+-  postFetch = ''
+-    cd $out
+-    rm -rf $(ls | grep -v "^data$" | grep -v "^key_0.d0pk$")
+-  '';
+-  meta.hydraPlatforms = [ ];
+-  inherit (xonotic) version;
+-  pname = "xonotic";
+-}
+diff --git a/pkgs/by-name/xo/xonotic/package.nix b/pkgs/by-name/xo/xonotic/package.nix
+index 58921a3e8f96..07329261ebb8 100644
+--- a/pkgs/by-name/xo/xonotic/package.nix
++++ b/pkgs/by-name/xo/xonotic/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchzip,
+   makeWrapper,
+   runCommand,
+   makeDesktopItem,
+-  xonotic-data,
+   copyDesktopItems,
+   # required for both
+   unzip,
+@@ -219,6 +219,16 @@ runCommand "xonotic${variant}-${version}"
+   {
+     inherit xonotic-unwrapped version;
+     pname = "${pname}${variant}";
++
++    data = fetchzip {
++      name = "xonotic-${version}-data";
++      url = "https://dl.xonotic.org/xonotic-${version}.zip";
++      hash = "sha256-Lhjpyk7idmfQAVn4YUb7diGyyKZQBfwNXxk2zMOqiZQ=";
++      postFetch = ''
++        cd $out
++        rm -rf $(ls | grep -v "^data$" | grep -v "^key_0.d0pk$")
++      '';
++    };
+     nativeBuildInputs = [
+       makeWrapper
+       copyDesktopItems
+@@ -251,7 +261,7 @@ runCommand "xonotic${variant}-${version}"
+     ''
+     + ''
+       for binary in $out/bin/xonotic-*; do
+-        wrapProgram $binary --add-flags "-basedir ${xonotic-data}" --prefix LD_LIBRARY_PATH : "${xonotic-unwrapped}/lib"
++        wrapProgram $binary --add-flags "-basedir $data" --prefix LD_LIBRARY_PATH : "${xonotic-unwrapped}/lib"
+       done
+     ''
+   )
+```
