@@ -1,15 +1,17 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-collector: 3.2.3 -> 3.3.5
-Date: Fri, 06 Nov 2026 21:31:33 +0000
-Message-ID: <584144.c6696162123@nixpkgs.nixlore.dev>
-In-Reply-To: <584144@nixpkgs.nixlore.dev>
-References: <584144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusrpc: 1.4.0 -> 1.5.0
+Date: Fri, 06 Nov 2026 21:32:00 +0000
+Message-ID: <584137.r5807303506@nixpkgs.nixlore.dev>
+In-Reply-To: <584137@nixpkgs.nixlore.dev>
+References: <584137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584144#issuecomment-6696162123
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584137#pullrequestreview-5807303506
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
