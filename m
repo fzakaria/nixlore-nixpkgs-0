@@ -1,80 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.evohome-async: 2.1.0 -> 3.1.0
-Date: Fri, 06 Nov 2026 01:24:37 +0000
-Message-ID: <583840.patch.3ad65acfdd96@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.eurotronic-cometblue-ha: 1.4.0 -> 2.0.0
+Date: Fri, 06 Nov 2026 01:24:38 +0000
+Message-ID: <583840.patch.dbbe5636388c@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/3ad65acfdd9633f90f26ac018e98eb4fe3b1567a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/dbbe5636388c6c0f1fd6fc477b746b520dff68f3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zxdavb/evohome-async/releases/tag/v3.1.0
----
- .../python-modules/evohome-async/default.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/rikroe/eurotronic-cometblue/compare/v1.4.0...v2.0.0
 
-diff --git a/pkgs/development/python-modules/evohome-async/default.nix b/pkgs/development/python-modules/evohome-async/default.nix
-index f6f8daa0df96..69b30b725633 100644
---- a/pkgs/development/python-modules/evohome-async/default.nix
-+++ b/pkgs/development/python-modules/evohome-async/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   aiofiles,
-   aiohttp,
--  aioresponses,
-   aiozoneinfo,
-   asyncclick,
-   buildPythonPackage,
-@@ -11,26 +10,28 @@
-   hatchling,
-   hatch-vcs,
-   keyring,
-+  probatio,
-   pytest-asyncio,
-   pytest-freezer,
-   pytestCheckHook,
-   pyyaml,
-   syrupy,
--  voluptuous,
- }:
+Changelog: https://github.com/rikroe/eurotronic-cometblue/releases/tag/v2.0.0
+---
+ .../python-modules/eurotronic-cometblue-ha/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix b/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
+index ad6b99a36788..243c88a5c96f 100644
+--- a/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
++++ b/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "evohome-async";
--  version = "2.1.0";
-+  version = "3.1.0";
+   pname = "eurotronic-cometblue-ha";
+-  version = "1.4.0";
++  version = "2.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zxdavb";
-     repo = "evohome-async";
+     owner = "rikroe";
+     repo = "eurotronic-cometblue";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-1wWUYhDj8lO8q8YF251z9uQDQTozTf5kIUjrNLrNdQA=";
-+    hash = "sha256-NoaW5wSOdYcWXPuK/mqSwaVoeh8N0uyNw08ih/729WM=";
+-    hash = "sha256-j3UuN0Cmb2mOo3QGqy0wu19+vRyMahclXKyka2Vy10w=";
++    hash = "sha256-9tWrogfv6veRRokrOs017yDnmVoAb5mt5M9yY6QJhrc=";
    };
  
-+  pythonRelaxDeps = [ "aiohttp" ];
-+
-   build-system = [
-     hatchling
-     hatch-vcs
-@@ -39,7 +40,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     aiohttp
-     aiozoneinfo
--    voluptuous
-+    probatio
-   ];
- 
-   optional-dependencies = {
-@@ -52,7 +53,6 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   nativeCheckInputs = [
--    aioresponses
-     pytest-asyncio
-     pytest-freezer
-     pytestCheckHook
+   build-system = [ pdm-backend ];
