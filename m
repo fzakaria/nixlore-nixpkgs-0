@@ -1,47 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] telegram-desktop: 7.3.5 -> 7.4.1, _64gram: 1.2.10 -> 1.2.11
-Date: Fri, 06 Nov 2026 20:52:08 +0000
-Message-ID: <584153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegram-desktop: 7.3.5 -> 7.4.1
+Date: Fri, 06 Nov 2026 20:52:09 +0000
+Message-ID: <584153.patch.3150a3366263@nixpkgs.nixlore.dev>
+In-Reply-To: <584153@nixpkgs.nixlore.dev>
+References: <584153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153/commits/3150a33662636c3e4b4b3e23a270b076c5d98869
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.3.5...v7.4.1
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584153
-base-commit: 1cc5ac9c4413bf656df12bcd8890b646d88f0579
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index dc7598faf74a..fa0716b7ab87 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -50,14 +50,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "7.3.5";
++  version = "7.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-pe/zoG4/wv5080O6z0pKphkbYoBYTKFTN+5U+AQ8g14=";
++    hash = "sha256-s4+nS5baMv2QvVrp9d+bRLWB8ihufLLin2e40BcRAzM=";
+   };
+ 
+   nativeBuildInputs = [
