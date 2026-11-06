@@ -1,31 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdvdread: enable structuredAttrs
-Date: Fri, 06 Nov 2026 17:45:22 +0000
-Message-ID: <584107.patch.706c54343732@nixpkgs.nixlore.dev>
-In-Reply-To: <584107@nixpkgs.nixlore.dev>
-References: <584107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tealdeer: use system CA certificates
+Date: Fri, 06 Nov 2026 17:51:57 +0000
+Message-ID: <584108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584107/commits/706c543437322f871c90264380aac8415d37d357
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdvdread/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #582486.
 
-diff --git a/pkgs/by-name/li/libdvdread/package.nix b/pkgs/by-name/li/libdvdread/package.nix
-index cbcade98ee36..24ba9ca9b876 100644
---- a/pkgs/by-name/li/libdvdread/package.nix
-+++ b/pkgs/by-name/li/libdvdread/package.nix
-@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s dvdread $out/include/libdvdread
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://dvdnav.mplayerhq.hu/";
-     description = "Library for reading DVDs";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584108
+base-commit: 5c8fb6b2dfd94b483a509e9e818ad8d573efc868
