@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit-ingress: 1.5.0 -> 1.6.0
-Date: Fri, 06 Nov 2026 07:48:03 +0000
-Message-ID: <583777.merged.1793951283@nixpkgs.nixlore.dev>
-In-Reply-To: <583777@nixpkgs.nixlore.dev>
-References: <583777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openusd: 26.05 -> 26.11.1
+Date: Fri, 06 Nov 2026 08:31:18 +0000
+Message-ID: <583758.c6680669441@nixpkgs.nixlore.dev>
+In-Reply-To: <583758@nixpkgs.nixlore.dev>
+References: <583758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583777
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583758#issuecomment-6680669441
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 635255b75828fcac40ae06d08e0352e8cac97612.
+It looks like this is currently breaking blender, f3d, and vtk. Hopefully I have a fix sometime today.
