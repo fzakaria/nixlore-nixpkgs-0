@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] darwin.linux-builder: keep private key out of store
-Date: Fri, 06 Nov 2026 17:31:19 +0000
-Message-ID: <582270.c6691177504@nixpkgs.nixlore.dev>
-In-Reply-To: <582270@nixpkgs.nixlore.dev>
-References: <582270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.linux-builder: bind QEMU SSH forwarding to loopback
+Date: Fri, 06 Nov 2026 17:31:20 +0000
+Message-ID: <582263.c6691178131@nixpkgs.nixlore.dev>
+In-Reply-To: <582263@nixpkgs.nixlore.dev>
+References: <582263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582270#issuecomment-6691177504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582263#issuecomment-6691178131
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
