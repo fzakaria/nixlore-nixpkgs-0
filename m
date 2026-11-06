@@ -1,41 +1,41 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk4: 4.24.0 -> 4.24.1
-Date: Fri, 06 Nov 2026 16:04:48 +0000
-Message-ID: <584074.patch.ae5b66371f13@nixpkgs.nixlore.dev>
-In-Reply-To: <584074@nixpkgs.nixlore.dev>
-References: <584074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tacho-nvim: 0.1.0 -> 0.2.0
+Date: Fri, 06 Nov 2026 16:11:59 +0000
+Message-ID: <584064.c6689497684@nixpkgs.nixlore.dev>
+In-Reply-To: <584064@nixpkgs.nixlore.dev>
+References: <584064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584074/commits/ae5b66371f137a3a901c35b8565f615a9df1ec08
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584064#issuecomment-6689497684
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/4.24.0...4.24.1
----
- pkgs/by-name/gt/gtk4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtk4/package.nix b/pkgs/by-name/gt/gtk4/package.nix
-index 57032714ce70..0b4f83ffaad9 100644
---- a/pkgs/by-name/gt/gtk4/package.nix
-+++ b/pkgs/by-name/gt/gtk4/package.nix
-@@ -75,7 +75,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk4";
--  version = "4.24.0";
-+  version = "4.24.1";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KLpKwcBPhurAm3mhY8sWOkwrVEQtn37MwEZ5BipYEEQ=";
-+    hash = "sha256-6Yq+cg4WEpyMD1B2He4KLpriR4BV4xAY9s+Xf89lE+k=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584064 --package vimPlugins.tacho-nvim`
+Commit: `b938118670cf9c4dda97d95eaa720316afebef9b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.tacho-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.tacho-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.tacho-nvim
