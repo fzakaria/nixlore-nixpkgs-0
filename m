@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/30] libslirp: 4.9.3 -> 4.9.5
-Date: Fri, 06 Nov 2026 21:58:52 +0000
-Message-ID: <584175.patch.7980b932b92e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/30] Merge release-26.05 into staging-nixos-26.05
+Date: Fri, 06 Nov 2026 21:58:53 +0000
+Message-ID: <584175.patch.d12b3e6637dc@nixpkgs.nixlore.dev>
 In-Reply-To: <584175@nixpkgs.nixlore.dev>
 References: <584175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584175/commits/7980b932b92e9f72d918635196325703f42977c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584175/commits/d12b3e6637dcb17b786fea36ebcebd21844a45ee
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2601e5fc56851fa026929c107d15c417ac1fa25d)
----
- pkgs/by-name/li/libslirp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index a7984b9e5b66..a2931728a350 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libslirp";
--  version = "4.9.3";
-+  version = "4.9.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
-+    hash = "sha256-iWu3/Klsm8e9MH147BJhn9Vqyneq5ROqPvll1cnieL0=";
-   };
- 
-   separateDebugInfo = true;
+[nixlore: commit d12b3e6637dcb17b786fea36ebcebd21844a45ee is a merge and has no patch of its own.]
