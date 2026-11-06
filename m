@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testssl: 3.2.4 -> 3.2.5
-Date: Fri, 06 Nov 2026 12:30:26 +0000
-Message-ID: <583443.merged.1793968226@nixpkgs.nixlore.dev>
-In-Reply-To: <583443@nixpkgs.nixlore.dev>
-References: <583443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openlogi: init module
+Date: Fri, 06 Nov 2026 16:18:37 +0000
+Message-ID: <583451.r5803281561@nixpkgs.nixlore.dev>
+In-Reply-To: <583451@nixpkgs.nixlore.dev>
+References: <583451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583443
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583451#pullrequestreview-5803281561
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 053a4e5726023e1475f9e77bc445d7d706b197ae.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
