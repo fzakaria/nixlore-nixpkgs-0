@@ -1,28 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "megapixel-code" <megapixel-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tinygrad: disable tests that fail on all platforms, adopt
-Date: Fri, 06 Nov 2026 18:15:15 +0000
-Message-ID: <584110.c6692058891@nixpkgs.nixlore.dev>
-In-Reply-To: <584110@nixpkgs.nixlore.dev>
-References: <584110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init pascal language server
+Date: Fri, 06 Nov 2026 18:17:43 +0000
+Message-ID: <584114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584110#issuecomment-6692058891
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584114
+X-GitHub-Login: megapixel-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Packaged a lsp for pascal.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+link: https://github.com/genericptr/pascal-language-server
 
-Command: `nixpkgs-review pr 584110 --checkout commit`
-Commit: `60a5e65bb5ab8b0197abbe6746145cd76052e5c9`
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.tinygrad
-- python313Packages.tinygrad
+GitHub: https://github.com/NixOS/nixpkgs/pull/584114
+base-commit: 0dea955d867a80bdea211f4e5d8db5222d945613
