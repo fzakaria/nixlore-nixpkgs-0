@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] botan3: 3.13.0 -> 3.14.1
-Date: Fri, 06 Nov 2026 07:49:16 +0000
-Message-ID: <583520.c6679978976@nixpkgs.nixlore.dev>
-In-Reply-To: <583520@nixpkgs.nixlore.dev>
-References: <583520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.4.3 -> 4.4.4
+Date: Fri, 06 Nov 2026 08:23:40 +0000
+Message-ID: <583531.r5797537028@nixpkgs.nixlore.dev>
+In-Reply-To: <583531@nixpkgs.nixlore.dev>
+References: <583531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583520#issuecomment-6679978976
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583531#pullrequestreview-5797537028
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But that patch modifies the tests, which is not production code, while the patches in this PR modify the production code. I'm much less worried just patching the tests, especially since it has been accepted in KeePassXC.
+Approved.
+
+Reviewed-by: sephii <sephii@users.noreply.github.com>
