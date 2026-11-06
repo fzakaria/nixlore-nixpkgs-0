@@ -1,15 +1,15 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn-berry_3-fetcher: fails to fetch due to Anubis
-Date: Fri, 06 Nov 2026 15:13:28 +0000
-Message-ID: <584045.c6688167755@nixpkgs.nixlore.dev>
-In-Reply-To: <584045@nixpkgs.nixlore.dev>
-References: <584045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rio: fix darwin build
+Date: Fri, 06 Nov 2026 15:14:52 +0000
+Message-ID: <584042.c6688197733@nixpkgs.nixlore.dev>
+In-Reply-To: <584042@nixpkgs.nixlore.dev>
+References: <584042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584045#issuecomment-6688167755
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584042#issuecomment-6688197733
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `fetchgit` also does not work for the same reason.
+hmmm. these build for me
