@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.17.0 -> 4.0.0
-Date: Fri, 06 Nov 2026 21:45:43 +0000
-Message-ID: <584101.c6696548229@nixpkgs.nixlore.dev>
-In-Reply-To: <584101@nixpkgs.nixlore.dev>
-References: <584101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 262.1 -> 262.2
+Date: Fri, 06 Nov 2026 21:47:03 +0000
+Message-ID: <584077.c6696586529@nixpkgs.nixlore.dev>
+In-Reply-To: <584077@nixpkgs.nixlore.dev>
+References: <584077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584101#issuecomment-6696548229
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584077#issuecomment-6696586529
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The perl part is ugly, but inherited from the original package, otherwise should be good.
-
-Yes, that makes me sad too...
+I just booted my main laptop with 262.2 without issue. Just make sure someone tests networkd stuff before merging but the commit list is pretty tame.
