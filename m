@@ -1,41 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] libgsf: 1.14.58 -> 1.14.60
-Date: Fri, 06 Nov 2026 18:25:20 +0000
-Message-ID: <584116.patch.41a5c70759ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] mutter: 51.0 -> 51.1
+Date: Fri, 06 Nov 2026 18:25:21 +0000
+Message-ID: <584116.patch.ac7c1684532c@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/41a5c70759cefe63fa2682661440487014f57870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/ac7c1684532c49f0c21723ed26dcd3d2969adc18
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_58...LIBGSF_1_14_60
+https://gitlab.gnome.org/GNOME/mutter/-/compare/51.0...51.1
 ---
- pkgs/by-name/li/libgsf/package.nix | 4 ++--
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgsf/package.nix b/pkgs/by-name/li/libgsf/package.nix
-index 39f4f48b38d8..b7c21dfb3c60 100644
---- a/pkgs/by-name/li/libgsf/package.nix
-+++ b/pkgs/by-name/li/libgsf/package.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 7db9deb7c479..5eb40334fa31 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -71,7 +71,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libgsf";
--  version = "1.14.58";
-+  version = "1.14.60";
+   pname = "mutter";
+-  version = "51.0";
++  version = "51.1";
  
    outputs = [
      "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libgsf";
-     tag = "LIBGSF_${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-0QQas3AsH46OOCSuezoBSeIQSilaenl50stpNwNJsKc=";
-+    hash = "sha256-URMXRIcsRn7Hi+ZhCqY+thBdLG6k4wPynuJR325Q0+Q=";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XSjzriJWkkKPyvuWUA1nPzQyi2mLhpYMnBRg0LHZg7M=";
++    hash = "sha256-DTEdh5AdvLlFGPuJME/r4whSzl2KS++p+H6Fxo7O794=";
    };
  
-   postPatch = ''
+   mesonFlags = [
