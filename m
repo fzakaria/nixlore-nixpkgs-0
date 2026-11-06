@@ -1,24 +1,40 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Fri, 06 Nov 2026 13:42:45 +0000
-Message-ID: <584016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Fri, 06 Nov 2026 13:42:46 +0000
+Message-ID: <584016.patch.b0b96c8e95a4@nixpkgs.nixlore.dev>
+In-Reply-To: <584016@nixpkgs.nixlore.dev>
+References: <584016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584016/commits/b0b96c8e95a43a4dad2d43c3087f8e49ded84ed4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584012.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 54c4983fe2ce0f06a04a3c209db44c6f03fda799)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584016
-base-commit: 296dcd4cb87425b1f5d7b585b27a5a902da62d17
+ maintainers/github-teams.json | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 0d2353d3da41..3a8f78fa508c 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -497,6 +497,7 @@
+       "kalbasit": 87115
+     },
+     "members": {
++      "GraysonTinker": 146041509,
+       "mfrw": 4929861
+     },
+     "name": "golang"
+@@ -1064,7 +1065,7 @@
+     "name": "systemd"
+   },
+   "tenstorrent": {
+-    "description": "Maintain Tenstorrent-related packages ",
++    "description": "Maintain Tenstorrent-related packages",
+     "id": 19876744,
+     "maintainers": {
+       "RossComputerGuy": 19699320,
