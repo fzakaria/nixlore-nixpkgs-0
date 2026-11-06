@@ -1,53 +1,37 @@
-From: "paolobarbolini" <paolobarbolini@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.05] vaultwarden: 1.37.4 -> 1.37.5
-Date: Fri, 06 Nov 2026 07:48:52 +0000
-Message-ID: <583905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vaultwarden: use npmDepsFetcherVersion 2
+Date: Fri, 06 Nov 2026 07:48:53 +0000
+Message-ID: <583905.patch.9f82170df43c@nixpkgs.nixlore.dev>
+In-Reply-To: <583905@nixpkgs.nixlore.dev>
+References: <583905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583905/commits/9f82170df43c6e1bebba179e9c80dc83507fbe85
 X-GitHub-Login: paolobarbolini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #581979.
+There is no version 3 yet, hashes will break in the future if we add a
+new version.
 
-Includes the vaultwarden commit in #548225, which was never backported, causing conflicts with the automatic backport.
-
-vaultwarden 1.37.5 contains security fixes for GHSA-x9cq-f669-vrr4 and GHSA-9pjj-f9g5-3x4c.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ac8a2ab1a8fd71babdee1368a82fae59bfc3aacc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583905
-base-commit: daeef707f1d32744253b7878d2dde9abec45eab3
+ pkgs/by-name/va/vaultwarden/webvault.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index 6ddb551c463c..c3048a6941e0 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -19,8 +19,8 @@ buildNpmPackage rec {
+     hash = "sha256-yX6Lf+7q9ptVAlx0q0Z55GnKhvAIjYvvvKR1ZZroWeo=";
+   };
+ 
+-  npmDepsFetcherVersion = 3;
+-  npmDepsHash = "sha256-8wjt5wnJG4S4EeGWGxbo6Bwt76GIqrSiwqwwwQ17Y5Y=";
++  npmDepsFetcherVersion = 2;
++  npmDepsHash = "sha256-WRxlvkgWboO0ukUHgjC5CrfgfwnmUfDXI4r5dx9CKww=";
+ 
+   nativeBuildInputs = [
+     python3
