@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.32.0 -> 1.34.0
-Date: Fri, 06 Nov 2026 00:38:54 +0000
-Message-ID: <560214.closed.1793925534@nixpkgs.nixlore.dev>
-In-Reply-To: <560214@nixpkgs.nixlore.dev>
-References: <560214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
+Date: Fri, 06 Nov 2026 11:10:49 +0000
+Message-ID: <560248.r5799283662@nixpkgs.nixlore.dev>
+In-Reply-To: <560248@nixpkgs.nixlore.dev>
+References: <560248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560214
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248#pullrequestreview-5799283662
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
