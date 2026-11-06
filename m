@@ -1,62 +1,124 @@
-From: "chessai" <chessai1996@gmail.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopanda2: init at 2.8.3
-Date: Fri, 06 Nov 2026 23:38:01 +0000
-Message-ID: <584203.patch.f0bda73ac863@nixpkgs.nixlore.dev>
-In-Reply-To: <584203@nixpkgs.nixlore.dev>
-References: <584203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxisf: 0.2.15 -> 0.2.17
+Date: Fri, 06 Nov 2026 23:41:11 +0000
+Message-ID: <584204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584203/commits/f0bda73ac8632a62c5ea9a845cdbb5c92cdc843a
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584204
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopanda2/package.nix | 37 ++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/go/gopanda2/package.nix
+* https://gitea.nouspiro.space/nou/libXISF/releases/tag/v0.2.16
+* https://gitea.nouspiro.space/nou/libXISF/releases/tag/v0.2.17
+* [Compare 0.2.15..0.2.17](https://gitea.nouspiro.space/nou/libXISF/compare/v0.2.15...v0.2.17)
 
-diff --git a/pkgs/by-name/go/gopanda2/package.nix b/pkgs/by-name/go/gopanda2/package.nix
-new file mode 100644
-index 000000000000..ce99f56ca0b7
---- /dev/null
-+++ b/pkgs/by-name/go/gopanda2/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  appimageTools,
-+  fetchurl,
-+}:
-+
-+let
-+  pname = "gopanda2";
-+  version = "2.8.3";
-+
-+  src = fetchurl {
-+    url = "https://pandanet-igs.com/gopanda2/download/GoPanda2-${version}.AppImage";
-+    hash = "sha256-bnAiQwpruEopYn9JPYxnI/fAGI6xeu7H9ZBbOyMg6ug=";
-+  };
-+
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    install -Dm444 ${appimageContents}/gopanda2.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/gopanda2.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=gopanda2'
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  meta = {
-+    description = "Client for the Pandanet-IGS Go server";
-+    homepage = "https://pandanet-igs.com/communities/gopanda2";
-+    license = lib.licenses.unfreeRedistributable;
-+    mainProgram = "gopanda2";
-+    maintainers = with lib.maintainers; [ chessai ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `00412e378631ee64762809913de477059b33ce0b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 58 packages built:
+
+- indi-3rdparty.indi-aagcloudwatcher-ng
+- indi-3rdparty.indi-aok
+- indi-3rdparty.indi-apogee
+- indi-3rdparty.indi-armadillo-platypus
+- indi-3rdparty.indi-asi
+- indi-3rdparty.indi-astarbox
+- indi-3rdparty.indi-astroasis
+- indi-3rdparty.indi-atik
+- indi-3rdparty.indi-avalon
+- indi-3rdparty.indi-avalonud
+- indi-3rdparty.indi-beefocus
+- indi-3rdparty.indi-bresserexos2
+- indi-3rdparty.indi-celestronaux
+- indi-3rdparty.indi-dsi
+- indi-3rdparty.indi-duino
+- indi-3rdparty.indi-eqmod
+- indi-3rdparty.indi-ffmv
+- indi-3rdparty.indi-fishcamp
+- indi-3rdparty.indi-fli
+- indi-3rdparty.indi-gige
+- indi-3rdparty.indi-gphoto
+- indi-3rdparty.indi-gpio
+- indi-3rdparty.indi-gpsd
+- indi-3rdparty.indi-gpsnmea
+- indi-3rdparty.indi-inovaplx
+- indi-3rdparty.indi-limesdr
+- indi-3rdparty.indi-maxdomeii
+- indi-3rdparty.indi-mgen
+- indi-3rdparty.indi-mi
+- indi-3rdparty.indi-nexdome
+- indi-3rdparty.indi-nightscape
+- indi-3rdparty.indi-nut
+- indi-3rdparty.indi-ocs
+- indi-3rdparty.indi-orion-ssg3
+- indi-3rdparty.indi-pentax
+- indi-3rdparty.indi-playerone
+- indi-3rdparty.indi-qhy
+- indi-3rdparty.indi-qsi
+- indi-3rdparty.indi-rolloffino
+- indi-3rdparty.indi-rtklib
+- indi-3rdparty.indi-sbig
+- indi-3rdparty.indi-shelyak
+- indi-3rdparty.indi-starbook
+- indi-3rdparty.indi-starbook-ten
+- indi-3rdparty.indi-svbony
+- indi-3rdparty.indi-sx
+- indi-3rdparty.indi-talon6
+- indi-3rdparty.indi-toupbase
+- indi-3rdparty.indi-webcam
+- indi-3rdparty.indi-weewx-json
+- indi-full
+- indi-full-nonfree
+- indi-with-drivers
+- indilib
+- kstars
+- libxisf
+- siril
+- stellarium
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584204
+base-commit: 3ce021ace2366a80040847869f38563aa27c25ef
