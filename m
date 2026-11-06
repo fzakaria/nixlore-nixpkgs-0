@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] samba: 4.23.10 -> 4.25.1
-Date: Fri, 06 Nov 2026 23:10:50 +0000
-Message-ID: <583420.merged.1794006650@nixpkgs.nixlore.dev>
-In-Reply-To: <583420@nixpkgs.nixlore.dev>
-References: <583420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.27 -> 2.1.28
+Date: Fri, 06 Nov 2026 23:56:08 +0000
+Message-ID: <583426.merged.1794009368@nixpkgs.nixlore.dev>
+In-Reply-To: <583426@nixpkgs.nixlore.dev>
+References: <583426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583420
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583426
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9a14f641447ac6f444f5df18dfca57cdcb0d5a00.
+Merged into master as 6e80156f14a63697db078e43473999c01cb0ea6a.
