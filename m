@@ -1,76 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.5.2 -> 3.6.1
-Date: Fri, 06 Nov 2026 01:37:12 +0000
-Message-ID: <583708.c6674435628@nixpkgs.nixlore.dev>
-In-Reply-To: <583708@nixpkgs.nixlore.dev>
-References: <583708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.41.0 -> 0.42.0
+Date: Fri, 06 Nov 2026 01:38:02 +0000
+Message-ID: <583691.c6674455955@nixpkgs.nixlore.dev>
+In-Reply-To: <583691@nixpkgs.nixlore.dev>
+References: <583691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583708#issuecomment-6674435628
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583691#issuecomment-6674455955
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> @magicquark 
+> 
+> Does that mean I should add curl to the buildInputs?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+Yes, gate it behind an option though, `curlSupport` that defaults to true.
 
-Command: `nixpkgs-review pr 583708`
-Commit: [`5b9add302f030ededd0a3d7afa4d7b83876bbca8`](https://github.com/NixOS/nixpkgs/commit/5b9add302f030ededd0a3d7afa4d7b83876bbca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b9add302f030ededd0a3d7afa4d7b83876bbca8..pull/583708/head))
-Merge: [`ddc4ce4a7ac3875a4829c5c34c106868fe7bc685`](https://github.com/NixOS/nixpkgs/commit/ddc4ce4a7ac3875a4829c5c34c106868fe7bc685)
+> If so, which version? curl/curlFull/curlMinimal?
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42143990695/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xzi1rwwgaaaixjqvw1x44qf9kdsk827b-aliyun-cli-3.5.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/axvhgb19z69cznv0hhawhxxz2a4k370x-aliyun-cli-3.5.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ihcv38ai73x3938cmaisny6ssy2585mm-aliyun-cli-3.5.3
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aliyun-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aliyun-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aliyun-cli
+It supports HTTP/3 and content compression with `brotli` and `zstd`; so at least `curl` is required (i.e. not `curlMinimal`)
