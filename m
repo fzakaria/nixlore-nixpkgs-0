@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2026.08.26.post1 -> 2026.11.01
-Date: Fri, 06 Nov 2026 11:52:37 +0000
-Message-ID: <583980.merged.1793965957@nixpkgs.nixlore.dev>
-In-Reply-To: <583980@nixpkgs.nixlore.dev>
-References: <583980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add port closing option
+Date: Fri, 06 Nov 2026 11:56:05 +0000
+Message-ID: <583983.r5799727584@nixpkgs.nixlore.dev>
+In-Reply-To: <583983@nixpkgs.nixlore.dev>
+References: <583983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583980
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983#pullrequestreview-5799727584
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edcdc920da4ffab5cb32456566d7aea655f6c3e4.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
