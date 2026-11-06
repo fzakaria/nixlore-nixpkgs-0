@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libansilove: 1.4.3 -> 1.4.7
-Date: Fri, 06 Nov 2026 04:13:37 +0000
-Message-ID: <582578.c6676694008@nixpkgs.nixlore.dev>
-In-Reply-To: <582578@nixpkgs.nixlore.dev>
-References: <582578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.duckdb: 2.0.0.0 -> 2.0.1.0
+Date: Fri, 06 Nov 2026 04:26:29 +0000
+Message-ID: <582574.c6676875278@nixpkgs.nixlore.dev>
+In-Reply-To: <582574@nixpkgs.nixlore.dev>
+References: <582574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582578#issuecomment-6676694008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582574#issuecomment-6676875278
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 582578`
-Commit: [`31716c13af2a4014cb269c30fdd01284357205e3`](https://github.com/NixOS/nixpkgs/commit/31716c13af2a4014cb269c30fdd01284357205e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31716c13af2a4014cb269c30fdd01284357205e3..pull/582578/head))
-Merge: [`53774cf8abb4d0d99e8c9c4ae1ab806f544c6275`](https://github.com/NixOS/nixpkgs/commit/53774cf8abb4d0d99e8c9c4ae1ab806f544c6275)
+Command: `nixpkgs-review pr 582574`
+Commit: [`1ad4289cbd9730cf044e0c0911b29ab8dde4cac5`](https://github.com/NixOS/nixpkgs/commit/1ad4289cbd9730cf044e0c0911b29ab8dde4cac5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ad4289cbd9730cf044e0c0911b29ab8dde4cac5..pull/582574/head))
+Merge: [`ab7b5d30bf7e7484804fc66c7c5c2485738c32eb`](https://github.com/NixOS/nixpkgs/commit/ab7b5d30bf7e7484804fc66c7c5c2485738c32eb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42160742243/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42160807349/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j6d8f1qw67zblla563mipafw6pb6hwq7-durdraw-0.31.1-dist \
-  /nix/store/3r1m3pzdxzl7ar0rmfa4sj7nvhmylf90-libansilove-1.4.4 \
-  /nix/store/yh7w5wzsyi0i38kjjbl855ybp1wz5wb0-durdraw-0.31.1 \
-  /nix/store/6xzpz7pvnwlxvpj4mzgjdf8bbwg5pzcq-ansilove-4.2.3
+  /nix/store/1dd7zlr7q596r9zg90czlh7bq94ph2cz-duckdb-odbc-2.0.0.1
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n979mjwz0a64qrvmhfrmvs7m2kmksgmi-durdraw-0.31.1-dist \
-  /nix/store/nvqwc7s6bv4gfmrjbpz9vfq6dwvdm724-durdraw-0.31.1 \
-  /nix/store/lpzn3xzqwx2zpaqrvcw2ilhsni7k1w6g-libansilove-1.4.4 \
-  /nix/store/lmzrr0dgnbbpnkbwn47lrmrnkcv5lg8n-ansilove-4.2.3
+  /nix/store/bqyp81n64dkfhglgsb1f49c4nfiwcgab-duckdb-odbc-2.0.0.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,34 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kzpc4kyyv1iyryrxcg1p2y14yvdxnx99-durdraw-0.31.1-dist \
-  /nix/store/w3chfigsjcwi0v2zbd57gsn1vhcmd1q4-durdraw-0.31.1 \
-  /nix/store/21fr75fkzpl21v3vw5989sdjc8srcxp3-ansilove-4.2.3 \
-  /nix/store/fg959nnzajbgfp65030h1qg41i7kqqp8-libansilove-1.4.4
+  /nix/store/6kq4r46qpz3hjh5w7zvbz94yc35sxf4a-duckdb-odbc-2.0.0.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- libansilove
-- ansilove
-- durdraw
+- duckdb-odbc (unixodbcDrivers.duckdb)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- libansilove
-- ansilove
-- durdraw
+- duckdb-odbc (unixodbcDrivers.duckdb)
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- ansilove
-- durdraw
-- libansilove
+- duckdb-odbc (unixodbcDrivers.duckdb)
