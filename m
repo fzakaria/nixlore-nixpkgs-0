@@ -1,31 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdatrie: enable strictDeps
-Date: Fri, 06 Nov 2026 17:41:18 +0000
-Message-ID: <584105.patch.e8c2d159996f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libdatrie: enable structuredAttrs, use finalAttrs
+Date: Fri, 06 Nov 2026 17:41:19 +0000
+Message-ID: <584105.patch.48359f1757cc@nixpkgs.nixlore.dev>
 In-Reply-To: <584105@nixpkgs.nixlore.dev>
 References: <584105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584105/commits/e8c2d159996f422f475609cb829ce0a828111d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584105/commits/48359f1757cc6b98691c4f782c45721de1ceb041
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdatrie/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libdatrie/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libdatrie/package.nix b/pkgs/by-name/li/libdatrie/package.nix
-index 4403f1cf1cca..485b8f39c490 100644
+index 485b8f39c490..e24c52e0a33f 100644
 --- a/pkgs/by-name/li/libdatrie/package.nix
 +++ b/pkgs/by-name/li/libdatrie/package.nix
-@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+@@ -8,7 +8,7 @@
+   libiconv,
+ }:
  
-   buildInputs = [ libiconv ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
  
-+  strictDeps = true;
+   pname = "libdatrie";
+   version = "2019-12-20";
+@@ -43,13 +43,15 @@ stdenv.mkDerivation rec {
+     in
+     ''
+       sed -i -e "/AC_INIT/,+3d" configure.ac
+-      sed -i "5iAC_INIT(${pname},${version},[${reports}])" configure.ac
++      sed -i "5iAC_INIT(libdatrie,${finalAttrs.version},[${reports}])" configure.ac
+     '';
+ 
+   postInstall = ''
+     installManPage man/trietool.1
+   '';
+ 
++  __structuredAttrs = true;
 +
-   preAutoreconf =
-     let
-       reports = "https://github.com/tlwg/libdatrie/issues";
+   meta = {
+     homepage = "https://linux.thai.net/~thep/datrie/datrie.html";
+     description = "This is an implementation of double-array structure for representing trie";
+@@ -58,4 +60,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     pkgConfigModules = [ "datrie-0.2" ];
+   };
+-}
++})
