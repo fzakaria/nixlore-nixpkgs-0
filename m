@@ -1,59 +1,53 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lms: 3.81.0 -> 3.82.0
-Date: Fri, 06 Nov 2026 01:02:56 +0000
-Message-ID: <583816.c6673792131@nixpkgs.nixlore.dev>
-In-Reply-To: <583816@nixpkgs.nixlore.dev>
-References: <583816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfrida-core: fix linking on musl
+Date: Fri, 06 Nov 2026 01:03:47 +0000
+Message-ID: <583834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583816#issuecomment-6673792131
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583834
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Currently when building statically on linux or on musl for any other reason, this package will happily build and provide the binary for glibc, which won't work down the line.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+This PR fixes this by detecting whether we are building for musl and downloading the appropriate binary. Inspiration was taken from [GHC's 9.8.4-binary.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/ghc/9.8.4-binary.nix)
 
-Command: `nixpkgs-review pr 583816`
-Commit: [`d1a1bc59b6bddd1015bc13de40d52805c1be05d0`](https://github.com/NixOS/nixpkgs/commit/d1a1bc59b6bddd1015bc13de40d52805c1be05d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1a1bc59b6bddd1015bc13de40d52805c1be05d0..pull/583816/head))
-Merge: [`fece24e803db826fd6194b7eb7ff609f06f69412`](https://github.com/NixOS/nixpkgs/commit/fece24e803db826fd6194b7eb7ff609f06f69412)
+No version change was performed, nothing should have changed for glibc builds.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42139784882/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/iz2yxy9j4aqhsr7mwl0c3cwr8iraj916-lms-3.82.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/9d8vnsvhck0cf219k7wny7hg82ihr1vm-lms-3.82.0
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lms
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lms
+GitHub: https://github.com/NixOS/nixpkgs/pull/583834
+base-commit: 0b5817a3d66cb2f82b2f2d083edc254923fc7999
