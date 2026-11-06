@@ -1,49 +1,59 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.15.5 -> 1.16.0
-Date: Fri, 06 Nov 2026 00:48:52 +0000
-Message-ID: <583833.patch.7f5932112fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <583833@nixpkgs.nixlore.dev>
-References: <583833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.gtfs-realtime: 0.4.10 -> 0.4.11
+Date: Fri, 06 Nov 2026 00:51:35 +0000
+Message-ID: <583828.c6673619188@nixpkgs.nixlore.dev>
+In-Reply-To: <583828@nixpkgs.nixlore.dev>
+References: <583828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583833/commits/7f5932112fe3f349db8ffe98574b1627fef02cdf
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583828#issuecomment-6673619188
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spiffe/spire/compare/v1.15.5...v1.16.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/spiffe/spire/releases/tag/v1.16.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+
+Command: `nixpkgs-review pr 583828`
+Commit: [`f153059090b0298d2bfcedce416e43be7c8a4882`](https://github.com/NixOS/nixpkgs/commit/f153059090b0298d2bfcedce416e43be7c8a4882) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f153059090b0298d2bfcedce416e43be7c8a4882..pull/583828/head))
+Merge: [`3f601bef3b98bf83f44d60be24f984c226665e24`](https://github.com/NixOS/nixpkgs/commit/3f601bef3b98bf83f44d60be24f984c226665e24)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42139576699/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/kzhh88raa3cs8vxcysk3lin8jxbykcp6-python3.14-bcpearce-gtfs_realtime-0.4.11
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/820vjswn2wqalw86x8cwg9h57gpf50r9-python3.14-bcpearce-gtfs_realtime-0.4.11
+```
 ---
- pkgs/by-name/sp/spire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-index dae83a966473..551c4c1bedaa 100644
---- a/pkgs/by-name/sp/spire/package.nix
-+++ b/pkgs/by-name/sp/spire/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spire";
--  version = "1.15.5";
-+  version = "1.16.0";
- 
-   outputs = [
-     "out"
-@@ -21,12 +21,12 @@ buildGoModule (finalAttrs: {
-     owner = "spiffe";
-     repo = "spire";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-PB9YWdJR7Iy5CXh4fPyp6buUQkijT9SW0Dx5dVGD5z0=";
-+    sha256 = "sha256-tZZNekIoik4BXi+xAcsg+Sxuw0QSI1RpmdYWTmUvOlk=";
-   };
- 
-   # Needed for github.co/google/go-tpm-tools/simulator  which contains non-go files that `go mod vendor` strips
-   proxyVendor = true;
--  vendorHash = "sha256-4DLJ66GyhneMNSLMBb6lUUoYo63zoCDeXWxMv22NRfU=";
-+  vendorHash = "sha256-h4NVzDZFypZbBM4WIh6bRTRe0gs0H6FDsGCdgDBlii8=";
- 
-   buildInputs = [ openssl ];
- 
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.gtfs-realtime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.gtfs-realtime
