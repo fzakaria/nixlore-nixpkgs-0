@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "MysaaJava" <MysaaJava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-documents: 0.8.4 -> 0.8.5
-Date: Fri, 06 Nov 2026 00:42:01 +0000
-Message-ID: <538218.closed.1793925721@nixpkgs.nixlore.dev>
-In-Reply-To: <538218@nixpkgs.nixlore.dev>
-References: <538218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_auth_openidc: init at 2.4.20.4
+Date: Fri, 06 Nov 2026 11:40:56 +0000
+Message-ID: <538500.c6683983585@nixpkgs.nixlore.dev>
+In-Reply-To: <538500@nixpkgs.nixlore.dev>
+References: <538500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538218
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538500#issuecomment-6683983585
+X-GitHub-Login: MysaaJava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@shgew I applied your changes
