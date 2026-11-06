@@ -1,96 +1,157 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.opentelemetry-exporter-http-transport: init at 0.64b0
-Date: Fri, 06 Nov 2026 00:27:38 +0000
-Message-ID: <583829.patch.ddeb99aa6a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mistralai: 2.10.1 -> 3.6.0
+Date: Fri, 06 Nov 2026 00:27:39 +0000
+Message-ID: <583829.patch.67a3295cbeb1@nixpkgs.nixlore.dev>
 In-Reply-To: <583829@nixpkgs.nixlore.dev>
 References: <583829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583829/commits/ddeb99aa6a04ae24179c33b872accb2a5fb2c2ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583829/commits/67a3295cbeb11893665c8844c001c3fa4b441824
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77571904ad99d7f4738cd4deb3c48cb71e0f7a86)
----
- .../default.nix                               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
+Changelog: https://github.com/mistralai/client-python/blob/main/RELEASES.md
 
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
-new file mode 100644
-index 000000000000..0ca852844490
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  opentelemetry-api,
-+  opentelemetry-instrumentation,
-+
-+  # optional-dependencies
-+  requests,
-+  urllib3,
-+
-+  # tests
-+  mocket,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "opentelemetry-exporter-http-transport";
-+  # This package is in the same repository as `opentelemetry-api`,
-+  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
-+  inherit (opentelemetry-instrumentation) version;
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  inherit (opentelemetry-api) src;
-+
-+  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-http-transport";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ opentelemetry-api ];
-+
-+  optional-dependencies = {
-+    requests = [ requests ];
-+    urllib3 = [ urllib3 ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.exporter.http.transport" ];
-+
-+  nativeCheckInputs = [
-+    mocket
-+    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  meta = opentelemetry-api.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-http-transport";
-+    description = "Pluggable HTTP transports for OpenTelemetry exporters";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74221c76a412..4a1350e98c63 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11839,6 +11839,10 @@ self: super: with self; {
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 681bbb99b7c616186473670d33e3e388de775644)
+---
+ pkgs/by-name/la/lasuite-docs/package.nix      | 25 ++++++++++++
+ .../python-modules/mistralai/default.nix      | 38 ++++++++++---------
+ 2 files changed, 45 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
+index 6584ead2daa5..07c43b581b99 100644
+--- a/pkgs/by-name/la/lasuite-docs/package.nix
++++ b/pkgs/by-name/la/lasuite-docs/package.nix
+@@ -40,6 +40,31 @@ let
  
-   opentelemetry-distro = callPackage ../development/python-modules/opentelemetry-distro { };
- 
-+  opentelemetry-exporter-http-transport =
-+    callPackage ../development/python-modules/opentelemetry-exporter-http-transport
-+      { };
+     dontInstall = true;
+   };
 +
-   opentelemetry-exporter-otlp =
-     callPackage ../development/python-modules/opentelemetry-exporter-otlp
-       { };
++  python3Packages' = python3Packages.overrideScope (
++    self: super: {
++      django-treebeard = super.django-treebeard.overridePythonAttrs (
++        finalAttrs: { src, ... }: {
++          version = "4.8.0";
++          src = src.override {
++            hash = "sha256-DrjI0HlrJhNqrYul3SO0xkkFwjWRn94OgvTA/Z3wv84=";
++          };
++        }
++      );
++      mcp = self.mcp_1;
++      # mistralai's MCP integration (unused here) requires mcp>=2
++      mistralai = super.mistralai.overridePythonAttrs (old: {
++        disabledTestPaths = old.disabledTestPaths or [ ] ++ [
++          "src/mistralai/extra/tests/test_connectors_gateway.py"
++          "src/mistralai/extra/tests/test_mcp_streamable_http.py"
++        ];
++      });
++    }
++  );
++in
++let
++  # Prevent using the wrong one.
++  python3Packages = python3Packages';
+ in
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
+index 7fc33720d0a2..79a777a4b700 100644
+--- a/pkgs/development/python-modules/mistralai/default.nix
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -1,14 +1,14 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
+ 
+   # build-system
+   hatchling,
+ 
+   # dependencies
+   eval-type-backport,
+-  httpx,
++  httpx2,
+   jsonpath-python,
+   opentelemetry-api,
+   opentelemetry-semantic-conventions,
+@@ -30,21 +30,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mistralai";
+-  version = "2.4.4";
++  version = "3.6.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "mistralai";
+-    repo = "client-python";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-e2G/bqU45hCfcPEhj4zf5X7EKjs/zWhxCkn9J0u4F7U=";
++  # Upstream stopped tagging releases on GitHub after v3.2.0
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-HNEw2gGXnY7Nw3Soi7eogFJLMYor40tuaQE8ozHenXA=";
+   };
+ 
+-  preBuild = ''
+-    python scripts/prepare_readme.py
+-  '';
+-
+   build-system = [
+     hatchling
+   ];
+@@ -54,7 +49,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+   dependencies = [
+     eval-type-backport
+-    httpx
++    httpx2
+     jsonpath-python
+     opentelemetry-api
+     opentelemetry-semantic-conventions
+@@ -69,6 +64,9 @@ buildPythonPackage (finalAttrs: {
+       griffe
+       mcp
+     ];
++    mcp = [
++      mcp
++    ];
+     gcp = [
+       google-auth
+       requests
+@@ -78,21 +76,25 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "mistralai" ];
+ 
+   nativeCheckInputs = [
+-    opentelemetry-sdk
++    pytest-asyncio
+     pytestCheckHook
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.agents
+   ++ finalAttrs.passthru.optional-dependencies.gcp;
+ 
+-  disabledTests = [
+-    # AssertionError: <Response [200 OK]> is not an instance of <class 'mistralai.extra.observability.otel.TracedResponse'>
+-    "TestOtelTracing"
++  disabledTestPaths = [
++    # ImportError: cannot import name 'HTTPX2ClientInstrumentor' from 'opentelemetry.instrumentation.httpx'
++    # (requires opentelemetry-instrumentation-httpx>=0.65b0)
++    "src/mistralai/extra/tests/test_otel_tracing.py"
++
++    # ModuleNotFoundError: No module named 'livekit'
++    "src/mistralai/extra/tests/voice_agents/"
+   ];
+ 
+   meta = {
+     description = "Python client library for Mistral AI platform";
+     homepage = "https://github.com/mistralai/client-python";
+-    changelog = "https://github.com/mistralai/client-python/blob/${finalAttrs.src.tag}/RELEASES.md";
++    changelog = "https://github.com/mistralai/client-python/blob/main/RELEASES.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       GaetanLepage
