@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batman-adv: 2026.3 -> 2026.4
-Date: Fri, 06 Nov 2026 13:58:13 +0000
-Message-ID: <583844.c6686533806@nixpkgs.nixlore.dev>
-In-Reply-To: <583844@nixpkgs.nixlore.dev>
-References: <583844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] aw-server-rust: add missing system libs
+Date: Fri, 06 Nov 2026 14:35:34 +0000
+Message-ID: <583811.r5801640118@nixpkgs.nixlore.dev>
+In-Reply-To: <583811@nixpkgs.nixlore.dev>
+References: <583811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583844#issuecomment-6686533806
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583811#pullrequestreview-5801640118
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584027
+Approved.
+
+don't use this program, but built, links correctly to `libsqlite3.so`, and binaries do seem to run.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
