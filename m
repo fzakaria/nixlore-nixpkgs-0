@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Banaantje04" <Banaantje04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.15.2 -> 0.15.3
-Date: Fri, 06 Nov 2026 22:47:12 +0000
-Message-ID: <584182.merged.1794005232@nixpkgs.nixlore.dev>
-In-Reply-To: <584182@nixpkgs.nixlore.dev>
-References: <584182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minecraft-server: Add operators file
+Date: Fri, 06 Nov 2026 22:52:39 +0000
+Message-ID: <584158.c6697800881@nixpkgs.nixlore.dev>
+In-Reply-To: <584158@nixpkgs.nixlore.dev>
+References: <584158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584182
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584158#issuecomment-6697800881
+X-GitHub-Login: Banaantje04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ecee91fda5906357725d0b8e286f5355807db32.
+Oop okay, ill fix this tomorrow
