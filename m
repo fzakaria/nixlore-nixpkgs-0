@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgmedev" <sgmedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rawpy: 0.27.1 -> 0.28.0
-Date: Fri, 06 Nov 2026 22:57:01 +0000
-Message-ID: <584192.patch.7a80739cacae@nixpkgs.nixlore.dev>
-In-Reply-To: <584192@nixpkgs.nixlore.dev>
-References: <584192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dungeondraft: init at 1.2.0.1
+Date: Fri, 06 Nov 2026 23:02:46 +0000
+Message-ID: <584193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584192/commits/7a80739cacae03d1ab3ff5f41817e7cc2c662194
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584193
+X-GitHub-Login: sgmedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rawpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added package for [Dungeondraft](https://dungeondraft.net/). This is loosely based on the stale #253034.
 
-diff --git a/pkgs/development/python-modules/rawpy/default.nix b/pkgs/development/python-modules/rawpy/default.nix
-index ea694eb93ccf..1a0fd9684175 100644
---- a/pkgs/development/python-modules/rawpy/default.nix
-+++ b/pkgs/development/python-modules/rawpy/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rawpy";
--  version = "0.27.1";
-+  version = "0.28.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "letmaik";
-     repo = "rawpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wEs9IUyG4oQP0OhVPi7+YRR6LmcHHALQOKdoF1d9YNM=";
-+    hash = "sha256-zmI5MPMg5rcQK0LCX1TqO1J78R8PXTSRMxM+SksNvJI=";
-   };
- 
-   # cmake is only needed to build libraw when `RAWPY_USE_SYSTEM_LIBRAW` is disabled
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584193
+base-commit: 4d7065ba0805a821a14d9830fc8fcf260c718189
