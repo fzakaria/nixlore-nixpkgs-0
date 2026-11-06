@@ -1,66 +1,54 @@
-From: "zendo" <linzway@qq.com>
+From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ikill: drop
-Date: Fri, 06 Nov 2026 15:29:21 +0000
-Message-ID: <584052.patch.ce6f7bc6acc2@nixpkgs.nixlore.dev>
-In-Reply-To: <584052@nixpkgs.nixlore.dev>
-References: <584052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linaudit: init at 0.0.0-unstable-2026-11-6
+Date: Fri, 06 Nov 2026 15:30:00 +0000
+Message-ID: <584053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584052/commits/ce6f7bc6acc23507cedf7116fac4c0fc20a11476
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584053
+X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ik/ikill/package.nix | 28 ----------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/by-name/ik/ikill/package.nix
+I have packaged this tool that is usefult to audit a linux system in servers, desktop and containers:
+- used rustPlatform.buildRustPackage for the derivation itself
+- fetched the source code with fetchFromGitHub
+- patched the "fn barrido_completo" that gives an error on the nix sandbox adding #[ignore] because it has the "#[test]" flag that indicates it's only for tests
+- added __structuredAttrs = true
+- added myself as maintainer
 
-diff --git a/pkgs/by-name/ik/ikill/package.nix b/pkgs/by-name/ik/ikill/package.nix
-deleted file mode 100644
-index 1e19b3f531b9..000000000000
---- a/pkgs/by-name/ik/ikill/package.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--}:
--
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "ikill";
--  version = "1.6.0";
--
--  src = fetchFromGitHub {
--    owner = "pombadev";
--    repo = "ikill";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-hOQBBwxkVnTkAZJi84qArwAo54fMC0zS+IeYMV04kUs=";
--  };
--
--  cargoHash = "sha256-Xbl9cQKWxtwNQqWW41mQrVAsvMLUkTb0irDLD/XstMI=";
--
--  meta = {
--    description = "Interactively kill running processes";
--    homepage = "https://github.com/pombadev/ikill";
--    maintainers = with lib.maintainers; [ zendo ];
--    license = lib.licenses.mit;
--    platforms = lib.platforms.linux;
--    mainProgram = "ikill";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e0e9acfa280a..3378e1e7fb3e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1260,6 +1260,7 @@ mapAliases {
-   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
-   icu69 = throw "ICU 69 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
-   igvm-tooling = throw "'igvm-tooling' has been removed as it is poorly maintained upstream and a dependency has been marked insecure."; # Added 2025-09-03
-+  ikill = throw "'ikill' has been removed as it was unmaintained upstream"; # Added 2026-11-06
-   ikos = throw "ikos has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
-   ilmbase = throw "'ilmbase' has been removed as it was unmaintained upstream and has several known vulnerabilities"; # Added 2026-08-28
-   imagemagick6 = throw "'imagemagick6' was removed because it is outdated. Use 'imagemagick' instead."; # added 2026-02-27
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584053
+base-commit: 18890228197dacaf317c7180be94aa005e9f7afe
