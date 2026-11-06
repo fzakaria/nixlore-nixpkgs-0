@@ -1,41 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] nautilus: 51.0.1 -> 51.1
-Date: Fri, 06 Nov 2026 18:25:22 +0000
-Message-ID: <584116.patch.8f1012274156@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] orca: 51.0 -> 51.1
+Date: Fri, 06 Nov 2026 18:25:23 +0000
+Message-ID: <584116.patch.cd756c13fa27@nixpkgs.nixlore.dev>
 In-Reply-To: <584116@nixpkgs.nixlore.dev>
 References: <584116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/8f10122741566510a95962536b2c6392a3c3ad80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584116/commits/cd756c13fa27265eed0a501ad849f4dc6333cc55
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/51.0.1...51.1
+https://gitlab.gnome.org/GNOME/orca/-/compare/51.0...51.1
 ---
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
+ pkgs/by-name/or/orca/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index 1c30f66248f2..2198d6da4f53 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -45,7 +45,7 @@
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index 013d1003e8d8..007a9676d271 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -34,13 +34,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "51.0.1";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "orca";
+-  version = "51.0";
 +  version = "51.1";
  
-   outputs = [
-     "out"
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-oA25CP1lAmy9XcY04S0YnejrorA/EF0kJTQXaKXukvs=";
-+    hash = "sha256-pwO8FS0Y0WHZ2rlX4jkKNuYka7XCTeexXJYk/PovKBY=";
+     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-i8PkS8W3tm7H4MxcgmlcAHVmGSJ0XSVyT1/ISiVgIQg=";
++    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
    };
  
    patches = [
