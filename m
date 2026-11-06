@@ -1,72 +1,47 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] awscli2: make the vendored botocore prefer the system CA bundle
-Date: Fri, 06 Nov 2026 20:51:56 +0000
-Message-ID: <584152.patch.30cf85037e35@nixpkgs.nixlore.dev>
-In-Reply-To: <584152@nixpkgs.nixlore.dev>
-References: <584152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] telegram-desktop: 7.3.5 -> 7.4.1, _64gram: 1.2.10 -> 1.2.11
+Date: Fri, 06 Nov 2026 20:52:08 +0000
+Message-ID: <584153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584152/commits/30cf85037e35eca3f1a1b74b8e68b471acf9db46
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584153
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awscli2 uses its own copy of botocore (awscli/botocore), not
-python3Packages.botocore. It copies the cacert bundle into
-awscli/botocore/cacert.pem at build time. It ignores
-NIX_SSL_CERT_FILE, SSL_CERT_FILE and the system store at run time.
+## Things done
 
-Override where() in awscli/botocore/httpsession.py so that
-get_cert_path() returns NIX_SSL_CERT_FILE, SSL_CERT_FILE,
-/etc/ssl/certs/ca-certificates.crt or /etc/ssl/cert.pem when one
-exists. The previous behaviour stays as the fallback. AWS_CA_BUNDLE and
-the ca_bundle setting still take precedence.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The S3 CRT transfer client still uses DEFAULT_CA_BUNDLE (the cacert
-copy), because awscrt cannot read the "TRUSTED CERTIFICATE" blocks in
-ca-bundle.crt.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Part of #576541.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Assisted-by: Claude Code (claude-opus-5)
-(cherry picked from commit 23a59d049dd98b966f791d83e3b8fe1e0ac56352)
 ---
- pkgs/by-name/aw/awscli2/package.nix         |  1 +
- pkgs/by-name/aw/awscli2/system-ca-bundle.py | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/aw/awscli2/system-ca-bundle.py
-
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index c30ddabf05f2..f74d3613b301 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -87,6 +87,7 @@ py.pkgs.buildPythonApplication rec {
-     sed -i '/pip>=/d' requirements/bootstrap.txt
- 
-     ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
-+    cat ${./system-ca-bundle.py} >> awscli/botocore/httpsession.py
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/aw/awscli2/system-ca-bundle.py b/pkgs/by-name/aw/awscli2/system-ca-bundle.py
-new file mode 100644
-index 000000000000..12f52a7a1d6b
---- /dev/null
-+++ b/pkgs/by-name/aw/awscli2/system-ca-bundle.py
-@@ -0,0 +1,15 @@
-+
-+# appended to awscli/botocore/httpsession.py by nixpkgs
-+_nix_upstream_where = where
-+
-+
-+def where():
-+    for path in (
-+        os.environ.get("NIX_SSL_CERT_FILE"),
-+        os.environ.get("SSL_CERT_FILE"),
-+        "/etc/ssl/certs/ca-certificates.crt",
-+        "/etc/ssl/cert.pem",
-+    ):
-+        if path and os.path.isfile(path):
-+            return path
-+    return _nix_upstream_where()
+GitHub: https://github.com/NixOS/nixpkgs/pull/584153
+base-commit: 1cc5ac9c4413bf656df12bcd8890b646d88f0579
