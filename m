@@ -1,37 +1,118 @@
 From: "Joel Hooimeyer" <me@sgme.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sgme
-Date: Fri, 06 Nov 2026 23:02:47 +0000
-Message-ID: <584193.patch.27b1dde71148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dungeondraft: init at 1.2.0.1
+Date: Fri, 06 Nov 2026 23:02:48 +0000
+Message-ID: <584193.patch.49584eabde9b@nixpkgs.nixlore.dev>
 In-Reply-To: <584193@nixpkgs.nixlore.dev>
 References: <584193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584193/commits/27b1dde71148fe9c8e6043a2c01936e8c0b67e04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584193/commits/49584eabde9b7124cfa70818902de107a85acd74
 X-GitHub-Login: sgmedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/du/dungeondraft/package.nix | 93 ++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/du/dungeondraft/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e3af96a1cffa..4a041f311dd3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26839,6 +26839,14 @@
-     name = "sg-qwt";
-     githubId = 115715554;
-   };
-+  sgme = {
-+    name = "Joel Hooimeyer";
-+    github = "sgmedev";
-+    githubId = 30369708;
-+    email = "me@sgme.dev";
-+    matrix = "@me:sgme.dev";
-+    keys = [ { fingerprint = "1564 7B74 F2A8 5ABF 612A  9FE3 DCFB C76B 68FD 635F"; } ];
+diff --git a/pkgs/by-name/du/dungeondraft/package.nix b/pkgs/by-name/du/dungeondraft/package.nix
+new file mode 100644
+index 000000000000..993ca84f20fe
+--- /dev/null
++++ b/pkgs/by-name/du/dungeondraft/package.nix
+@@ -0,0 +1,93 @@
++{
++  alsa-lib,
++  dpkg,
++  lib,
++  libGL,
++  libkrb5,
++  libpulseaudio,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxinerama,
++  libxrandr,
++  libxrender,
++  makeWrapper,
++  requireFile,
++  stdenv,
++  udev,
++  zenity,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  pname = "dungeondraft";
++  version = "1.2.0.1";
++
++  src = requireFile {
++    name = "Dungeondraft-${finalAttrs.version}-Linux64.deb";
++    url = "https://dungeondraft.net/";
++    hash = "sha256-UvvUCQ1RkhwBPMet/zD0JjI7DPbF4ixzOX85Fi3v/BE=";
 +  };
-   sgo = {
-     email = "stig@stig.io";
-     github = "stigtsp";
++
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libGL
++    libkrb5
++    libpulseaudio
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxinerama
++    libxrandr
++    libxrender
++    udev
++    zlib
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share}
++    cp -R opt/Dungeondraft $out/share/dungeondraft
++    cp -R usr/share/. $out/share
++
++    makeWrapper $out/share/dungeondraft/Dungeondraft.x86_64 $out/bin/dungeondraft \
++      --prefix PATH : ${lib.makeBinPath [ zenity ]}
++
++    substituteInPlace $out/share/applications/Dungeondraft.desktop \
++      --replace-fail /opt/Dungeondraft/Dungeondraft.x86_64 $out/bin/dungeondraft \
++      --replace-fail /opt/Dungeondraft $out/share/dungeondraft
++
++    runHook postInstall
++  '';
++
++  # Setting the interpreter before the rpath causes a layout issue
++  postFixup = ''
++    patchelf --set-rpath ${lib.makeLibraryPath finalAttrs.buildInputs} $out/share/dungeondraft/Dungeondraft.x86_64
++    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} $out/share/dungeondraft/Dungeondraft.x86_64
++    find $out/share/dungeondraft -name "*.so" -exec patchelf --set-rpath ${lib.makeLibraryPath finalAttrs.buildInputs} {} +
++  '';
++
++  meta = {
++    homepage = "https://dungeondraft.net/";
++    description = "Tabletop encounter map creation tool";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ sgme ];
++    mainProgram = "dungeondraft";
++  };
++})
