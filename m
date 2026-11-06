@@ -1,92 +1,72 @@
 From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] devpi-server: 6.20.3 -> 6.21.0
-Date: Fri, 06 Nov 2026 17:30:03 +0000
-Message-ID: <584100.patch.6a44353c2efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.devpi-web: 5.1.1 -> 5.2.0
+Date: Fri, 06 Nov 2026 17:30:04 +0000
+Message-ID: <584100.patch.53e9b0bde96f@nixpkgs.nixlore.dev>
 In-Reply-To: <584100@nixpkgs.nixlore.dev>
 References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/6a44353c2efc6f8f3e7d10d9a095d28b6a671dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/53e9b0bde96fadc5e4d00a07a7e2fd8eb275688f
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new dependencies from upstream: `lazy`, `legacy-cgi` and `ruamel-yaml`.
-Remove unnecessary test exclusions.
----
- pkgs/by-name/de/devpi-server/unwrapped.nix | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+Remove no longer used `tomli` dependency.
 
-diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-index 8034bed06763..273f4acf1451 100644
---- a/pkgs/by-name/de/devpi-server/unwrapped.nix
-+++ b/pkgs/by-name/de/devpi-server/unwrapped.nix
-@@ -15,6 +15,8 @@
-   execnet,
-   httpx,
-   itsdangerous,
-+  lazy,
-+  legacy-cgi,
-   packaging,
-   packaging-legacy,
-   passlib,
-@@ -23,6 +25,7 @@
-   py,
-   pyramid,
-   repoze-lru,
-+  ruamel-yaml,
-   strictyaml,
-   waitress,
+Disable `test_markdown_description_with_content_type`, because it is
+broken upstream: https://github.com/devpi/devpi/issues/1136
+---
+ .../development/python-modules/devpi-web/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
+index a1b5d1f08b8c..d43249a9907c 100644
+--- a/pkgs/development/python-modules/devpi-web/default.nix
++++ b/pkgs/development/python-modules/devpi-web/default.nix
+@@ -17,7 +17,6 @@
+   pyramid-chameleon,
+   readme-renderer,
+   setuptools,
+-  tomli,
+   whoosh,
  
-@@ -42,14 +45,14 @@
+   # tests
+@@ -29,14 +28,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "devpi-server";
--  version = "6.20.3";
-+  version = "6.21.0";
+   pname = "devpi-web";
+-  version = "5.1.1";
++  version = "5.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "devpi";
      repo = "devpi";
-     tag = "server-${finalAttrs.version}";
--    hash = "sha256-6OoINJu8DoDCZzu/umdINH0UQXh19pQ2e6XQjJpdAYc=";
+     tag = "web-${finalAttrs.version}";
+-    hash = "sha256-PEQZlQIM8WVmF8d3LBKoVrFoIwdf0FY85p4jpoPQyyg=";
 +    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
    };
  
-   postPatch = ''
-@@ -69,6 +72,8 @@ buildPythonPackage (finalAttrs: {
-     execnet
-     httpx
-     itsdangerous
-+    lazy
-+    legacy-cgi
-     packaging
-     packaging-legacy
-     passlib
-@@ -77,6 +82,7 @@ buildPythonPackage (finalAttrs: {
-     py
+   sourceRoot = "${finalAttrs.src.name}/web";
+@@ -59,7 +58,6 @@ buildPythonPackage (finalAttrs: {
      pyramid
-     repoze-lru
-+    ruamel-yaml
-     setuptools_80
-     strictyaml
-     waitress
-@@ -109,16 +115,6 @@ buildPythonPackage (finalAttrs: {
-     "./test_devpi_server"
+     pyramid-chameleon
+     readme-renderer
+-    tomli
+     whoosh
+   ]
+   ++ readme-renderer.optional-dependencies.md;
+@@ -71,7 +69,11 @@ buildPythonPackage (finalAttrs: {
+     webtest
    ];
  
--  disabledTestPaths = [
--    "test_devpi_server/test_nginx_replica.py"
--    "test_devpi_server/test_streaming_nginx.py"
--    "test_devpi_server/test_streaming_replica_nginx.py"
--  ];
--
--  disabledTests = [
--    "test_fetch_later_deleted" # incompatible with newer pytest
--  ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   pythonImportsCheck = [ "devpi_server" ];
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = [
++    # https://github.com/devpi/devpi/issues/1136
++    "test_markdown_description_with_content_type"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # https://github.com/devpi/devpi/issues/1114
+     "test_dont_index_deleted_mirror"
+   ];
