@@ -1,34 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "notaclementine" <notaclementine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: 0.14.0 -> 0.15.0
-Date: Fri, 06 Nov 2026 07:34:56 +0000
-Message-ID: <583889.c6679747515@nixpkgs.nixlore.dev>
-In-Reply-To: <583889@nixpkgs.nixlore.dev>
-References: <583889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kino-tui: init at 0.7.1
+Date: Fri, 06 Nov 2026 07:34:57 +0000
+Message-ID: <583870.rc4490092637@nixpkgs.nixlore.dev>
+In-Reply-To: <583870.rc4489842785@nixpkgs.nixlore.dev>
+References: <583870@nixpkgs.nixlore.dev> <583870.rc4489842785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583889#issuecomment-6679747515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583870#discussion_r4490092637
+X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yvnth wants to merge this PR.
+> diff --git a/pkgs/by-name/ki/kino-tui/package.nix b/pkgs/by-name/ki/kino-tui/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  meta = {
+> +    description = "Terminal client for browsing and playing Plex or Jellyfin media";
+> +    homepage = "https://github.com/mmcdole/kino";
+> +    changelog = "https://github.com/mmcdole/kino/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "kino";
+> +    maintainers = with lib.maintainers; [
+> +      eConnah
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: yvnth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: yvnth is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged: CI has failed (#305350).
-
-> [!TIP]
-> PRs cannot be merged while CI is failing.
-> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
+ah yeah i totally forgot about that
