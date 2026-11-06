@@ -1,54 +1,109 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ale: init at 1.3.0
-Date: Fri, 06 Nov 2026 23:30:36 +0000
-Message-ID: <584200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ale: init at 1.3.0
+Date: Fri, 06 Nov 2026 23:30:37 +0000
+Message-ID: <584200.patch.7f22a4f45b91@nixpkgs.nixlore.dev>
+In-Reply-To: <584200@nixpkgs.nixlore.dev>
+References: <584200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584200/commits/7f22a4f45b91f560d8102cd9df1fb46441ca8c3b
 X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [ALE](https://github.com/DOI-USGS/ale), the USGS library that interpolates spacecraft positions and orientations for planetary camera models. usgscsm and ISIS3 both depend on it, and I'm working on getting those into nixpkgs too (csmapi is already in).
-
-A few things worth knowing:
-- It's only the C++ library for now. `ALE_BUILD_LOAD` is off because `ale::load()` pulls in the Python `ale` module, which isn't packaged yet. usgscsm doesn't need it anyway.
-- While packaging it I ran into two bugs and fixed them upstream (DOI-USGS/ale#748 and #749). Both are merged but not released yet, so they're applied as patches until the next version.
-- Tests run against nixpkgs' gtest instead of the googletest submodule. All 139 upstream tests pass, and there's a `hasCmakeConfigModules` check on top.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584200
-base-commit: 57e9810e4733a7ba99f8885acf98818e81c8b4ea
+ pkgs/by-name/al/ale/package.nix | 83 +++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/al/ale/package.nix
+
+diff --git a/pkgs/by-name/al/ale/package.nix b/pkgs/by-name/al/ale/package.nix
+new file mode 100644
+index 000000000000..923df5b5922f
+--- /dev/null
++++ b/pkgs/by-name/al/ale/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  eigen,
++  gtest,
++  nlohmann_json,
++  nix-update-script,
++  testers,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ale";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "DOI-USGS";
++    repo = "ale";
++    tag = finalAttrs.version;
++    hash = "sha256-XoBTwTwRex8UuKfe/09FlG1zEO8dzM6yN4TJd0PPr80=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # Both merged after 1.3.0; drop with the next release.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/DOI-USGS/ale/commit/cec74858266c3057e2c1bcd99d6324a581c26d95.patch";
++      excludes = [ "CHANGELOG.md" ];
++      hash = "sha256-FRsHXzrWfpxiXtvxfNbRb6JsskbjqvWyr7iN15JH/W0=";
++    })
++    (fetchpatch {
++      url = "https://github.com/DOI-USGS/ale/commit/f4ee48bdb7598eadc8f50e05203eac6e0ae8fa9d.patch";
++      excludes = [ "CHANGELOG.md" ];
++      hash = "sha256-0A4Bbbt+KxYBTqcAIUMv6zoayuqzlV6jwGgkaYgV4kc=";
++    })
++  ];
++
++  postPatch = ''
++    cat > cmake/gtest.cmake <<EOF
++    find_package(GTest REQUIRED)
++    add_library(gtest ALIAS GTest::gtest)
++    add_library(gmock ALIAS GTest::gmock)
++    EOF
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ eigen ];
++
++  propagatedBuildInputs = [ nlohmann_json ];
++
++  checkInputs = [ gtest ];
++
++  cmakeFlags = [
++    # ale::load() needs the Python ale module.
++    (lib.cmakeBool "ALE_BUILD_LOAD" false)
++    (lib.cmakeBool "ALE_BUILD_DOCS" false)
++    (lib.cmakeBool "ALE_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++  ];
++
++  doCheck = true;
++
++  passthru = {
++    tests.cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "ale" ];
++      package = finalAttrs.finalPackage;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Abstraction Layer for Ephemerides: position and rotation interpolation for planetary sensor models";
++    homepage = "https://github.com/DOI-USGS/ale";
++    changelog = "https://github.com/DOI-USGS/ale/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ arunoruto ];
++    platforms = lib.platforms.unix;
++  };
++})
