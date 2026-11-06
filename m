@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/qemu-vm: miscellaneous bug fixes in virtiofsd runner script
-Date: Fri, 06 Nov 2026 14:09:06 +0000
-Message-ID: <583618.r5801234907@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 14:09:20 +0000
+Message-ID: <583618.c6686787649@nixpkgs.nixlore.dev>
 In-Reply-To: <583618@nixpkgs.nixlore.dev>
 References: <583618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583618#pullrequestreview-5801234907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583618#issuecomment-6686787649
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Thanks!
