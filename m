@@ -1,24 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.ppx_windtrap: init at 0.1.0; ocamlPackages.{matrix,mosaic,toffee}: init at 0.1.0; ocamlPackages.k7: init at 0.9.0; ocamlPackages.{console,console-eio}: init at 0.9.0
-Date: Fri, 06 Nov 2026 12:02:02 +0000
-Message-ID: <583240.rc4492185133@nixpkgs.nixlore.dev>
-In-Reply-To: <583240.patch.d0fc6f28c1cb@nixpkgs.nixlore.dev>
-References: <583240@nixpkgs.nixlore.dev> <583240.patch.d0fc6f28c1cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.vcfloat: support Rocq 9.0 to 9.2, add missing releases
+Date: Fri, 06 Nov 2026 12:18:12 +0000
+Message-ID: <583210.c6684636384@nixpkgs.nixlore.dev>
+In-Reply-To: <583210@nixpkgs.nixlore.dev>
+References: <583210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583240#discussion_r4492185133
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583210#issuecomment-6684636384
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -2165,6 +2177,8 @@ let
->          timedesc-tzdb = callPackage ../development/ocaml-modules/timedesc/tzdb.nix { };
->          timedesc-tzlocal = callPackage ../development/ocaml-modules/timedesc/tzlocal.nix { };
->  
-> +        toffee = callPackage ../development/ocaml-modules/mosaic/toffee.nix { };
-> +
->          tiny_httpd = callPackage ../development/ocaml-modules/tiny_httpd { };
-
-May this list be kept sorted in alphabetical order? Thanks.
+In case you want to use an older version, for completes. Now, I have everything on 9.x but just 2 weeks ago I had one project I had to use 8.x. Easy to overwrite this way.
