@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highlight: 4.21 -> 4.22
-Date: Fri, 06 Nov 2026 04:26:11 +0000
-Message-ID: <583863.patch.e9363c4ec5ca@nixpkgs.nixlore.dev>
-In-Reply-To: <583863@nixpkgs.nixlore.dev>
-References: <583863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] appdaemon: 4.5.13 -> 4.5.15
+Date: Fri, 06 Nov 2026 04:39:24 +0000
+Message-ID: <583864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583863/commits/e9363c4ec5ca57c7fef2aaaa7d40c8cdb6de8fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583864
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/highlight/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/AppDaemon/appdaemon/compare/4.5.13...4.5.15
 
-diff --git a/pkgs/by-name/hi/highlight/package.nix b/pkgs/by-name/hi/highlight/package.nix
-index efc5d403670a..70f4b9658470 100644
---- a/pkgs/by-name/hi/highlight/package.nix
-+++ b/pkgs/by-name/hi/highlight/package.nix
-@@ -16,7 +16,7 @@ let
-   lua = lua5_2_compat;
-   self = stdenv.mkDerivation (finalAttrs: {
-     pname = "highlight";
--    version = "4.21";
-+    version = "4.22";
- 
-     strictDeps = true;
-     __structuredAttrs = true;
-@@ -25,7 +25,7 @@ let
-       owner = "saalen";
-       repo = "highlight";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-lIfaiVM6M6RN4DeTGTdASNavFljyDRpts3a+N6I2gJY=";
-+      hash = "sha256-tfWCQVebU54dZsnfiU92oBHgwS0l2npY6+EyuIiINAM=";
-     };
- 
-     enableParallelBuilding = true;
+Changelog: https://github.com/AppDaemon/appdaemon/blob/4.5.15/docs/HISTORY.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/583864
+base-commit: 5202e105ca0c9c6779fdfa6bb27d4410abc41b5b
