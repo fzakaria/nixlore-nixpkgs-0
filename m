@@ -1,42 +1,63 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.music-assistant-client: 1.5.1 -> 1.6.0
-Date: Fri, 06 Nov 2026 01:23:50 +0000
-Message-ID: <583840.patch.0f151e4d8ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.midea-local: 12.2.0 -> 15.0.0
+Date: Fri, 06 Nov 2026 01:23:51 +0000
+Message-ID: <583840.patch.c3454b18dd6a@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/0f151e4d8ca7bb69a688205b248a4da2a4a2f16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/c3454b18dd6aa0812b27f51f055d77225943eff1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/client/compare/v1.5.1...v1.6.0
+Diff: https://github.com/midea-lan/midea-local/compare/v12.2.0...v15.0.0
 
-Changelog: https://github.com/music-assistant/client/releases/tag/v1.6.0
+Changelog: https://github.com/midea-lan/midea-local/releases/tag/v15.0.0
 ---
- .../python-modules/music-assistant-client/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/midea-local/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
-index 7c0e082acbb9..cccd88896444 100644
---- a/pkgs/development/python-modules/music-assistant-client/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-client/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
+index c9e2850d33d5..3d7f4eb395e4 100644
+--- a/pkgs/development/python-modules/midea-local/default.nix
++++ b/pkgs/development/python-modules/midea-local/default.nix
+@@ -13,21 +13,27 @@
+   platformdirs,
+   typing-extensions,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "music-assistant-client";
--  version = "1.5.1";
-+  version = "1.6.0";
+   pname = "midea-local";
+-  version = "12.2.0";
++  version = "15.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "client";
+     owner = "midea-lan";
+     repo = "midea-local";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-8EsLeRtPH/YZyl8uKyzA1L5n+6lkGAFqYipVbaW4sSg=";
-+    hash = "sha256-BPFx8/G4XfzuOLmssMMhVppmPgKFrdI/R6OKneoToT4=";
+-    hash = "sha256-zaEVje2/whWj8PtKNO1WnpKkTdfwG+wor2raNrlAc4w=";
++    hash = "sha256-I192LNuG2Efxdv4JwN2bLqmSm4E5M0q4ksMwC3t3bvk=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=84.2.1" "setuptools"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -44,6 +50,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
