@@ -1,64 +1,62 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sub-store: 2.42.5 -> 2.44.5
-Date: Fri, 06 Nov 2026 13:45:53 +0000
-Message-ID: <584021.patch.63e99154b0a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sub-store-frontend: 2.34.1 -> 2.34.2
+Date: Fri, 06 Nov 2026 13:45:54 +0000
+Message-ID: <584021.patch.769c8843329e@nixpkgs.nixlore.dev>
 In-Reply-To: <584021@nixpkgs.nixlore.dev>
 References: <584021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584021/commits/63e99154b0a200eb4a0dde1dc33e8eb701d9f4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584021/commits/769c8843329e14bd73bc06fedda37dd5981891f7
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/sub-store/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/su/sub-store-frontend/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
-index 12c1a6884f94..1b43ef6fb15d 100644
---- a/pkgs/by-name/su/sub-store/package.nix
-+++ b/pkgs/by-name/su/sub-store/package.nix
-@@ -16,13 +16,13 @@ let
+diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
+index 00d9d1961aa8..8ffb610260d1 100644
+--- a/pkgs/by-name/su/sub-store-frontend/package.nix
++++ b/pkgs/by-name/su/sub-store-frontend/package.nix
+@@ -3,24 +3,24 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+ 
+-  pnpm_10,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   nix-update-script,
+   nodejs,
+ }:
+ let
+-  pnpm = pnpm_10;
++  pnpm = pnpm_11;
  in
  buildNpmPackage (finalAttrs: {
-   pname = "sub-store";
--  version = "2.42.5";
-+  version = "2.44.5";
+   pname = "sub-store-frontend";
+-  version = "2.34.1";
++  version = "2.34.2";
  
    src = fetchFromGitHub {
      owner = "sub-store-org";
-     repo = "Sub-Store";
+     repo = "Sub-Store-Front-End";
      tag = finalAttrs.version;
--    hash = "sha256-JP5cwINQfdXK4JySCSJEDyG6dHlyXI4Nx3BWQ5Rj2ko=";
-+    hash = "sha256-Z4iFVoW4+zRfVkJ8wVmnUWmCGzeT9tFiUgfRlGnEtWQ=";
+-    hash = "sha256-LQww3UvscvsymA9eI1i7HfxutK0lqXifWT47VJUHGOc=";
++    hash = "sha256-nrUtfYMbbNjGNllL56NogJb2wsvAR46uBkSl7S2SHYI=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/backend";
-@@ -32,6 +32,12 @@ buildNpmPackage (finalAttrs: {
-     pnpm
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pnpm-lock.yaml \
-+      --replace-fail 'resolution: {tarball: https://github.com/Delusions6515/shoutrrr-ts/releases/download/v0.2.0/shoutrrr-ts-0.2.0.tgz}' \
-+        'resolution: {integrity: sha512-K/Cj26Dbg1epa163VfprhsP50aFmGTi71ocI9ch0uSZFdUr+P11bgLGdk88bX2w/w/nlwm8jZJ5dCugfYhqDUw==, tarball: https://github.com/Delusions6515/shoutrrr-ts/releases/download/v0.2.0/shoutrrr-ts-0.2.0.tgz}'
-+  '';
-+
-   npmDeps = null;
+   nativeBuildInputs = [
+@@ -32,8 +32,8 @@ buildNpmPackage (finalAttrs: {
    pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-@@ -39,10 +45,11 @@ buildNpmPackage (finalAttrs: {
-       version
-       src
-       sourceRoot
-+      postPatch
-       ;
+     inherit (finalAttrs) pname version src;
      inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-EhLZOQGjc3A3wLsJyeV9P0woAewK8GWpQnyIRIYVgB8=";
-+    hash = "sha256-KPH5h9ofuyu0PZlSSE0PjI/0yYFTKs72Q10h0y+KF74=";
+-    fetcherVersion = 3;
+-    hash = "sha256-EV6NpYQV9kQ4/2j012r0x66o5L9lNAYNvc5wI7DXiAU=";
++    fetcherVersion = 4;
++    hash = "sha256-FF3DaiYyPmdSRxT6iA+In+AeMswt0BUkVqAzTqYQ92Q=";
    };
  
    npmConfigHook = pnpmConfigHook;
