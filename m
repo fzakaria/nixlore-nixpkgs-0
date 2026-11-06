@@ -1,53 +1,107 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfrida-core: fix linking on musl
-Date: Fri, 06 Nov 2026 01:03:47 +0000
-Message-ID: <583834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfrida-core: fix linking on musl
+Date: Fri, 06 Nov 2026 01:03:48 +0000
+Message-ID: <583834.patch.ead1deb9202d@nixpkgs.nixlore.dev>
+In-Reply-To: <583834@nixpkgs.nixlore.dev>
+References: <583834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583834/commits/ead1deb9202d698592d25ba07ed11f55416a286d
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently when building statically on linux or on musl for any other reason, this package will happily build and provide the binary for glibc, which won't work down the line.
-
-This PR fixes this by detecting whether we are building for musl and downloading the appropriate binary. Inspiration was taken from [GHC's 9.8.4-binary.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/ghc/9.8.4-binary.nix)
-
-No version change was performed, nothing should have changed for glibc builds.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583834
-base-commit: 0b5817a3d66cb2f82b2f2d083edc254923fc7999
+ pkgs/by-name/li/libfrida-core/package.nix | 51 ++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/li/libfrida-core/package.nix b/pkgs/by-name/li/libfrida-core/package.nix
+index ec44d6bac209..0ea7571ac500 100644
+--- a/pkgs/by-name/li/libfrida-core/package.nix
++++ b/pkgs/by-name/li/libfrida-core/package.nix
+@@ -7,13 +7,16 @@
+   jq,
+   common-updater-scripts,
+ }:
++let
++  sourceSetName = if stdenvNoCC.hostPlatform.isMusl then "musl" else "defaultLibc";
++in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "libfrida-core";
+   version = "17.26.2";
+ 
+   src =
+-    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
+-      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++    finalAttrs.passthru.sources.${sourceSetName}.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system} with libc ${sourceSetName}");
+   dontUnpack = true;
+ 
+   installPhase = ''
+@@ -27,17 +30,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     sources = {
+-      x86_64-linux = fetchurl {
+-        url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-x86_64.tar.xz";
+-        hash = "sha256-bhdRm3Avgv+Lf7CNRLI5Mo3kyhpOY1Ky3dfS42fyPOw=";
++      defaultLibc = {
++        x86_64-linux = fetchurl {
++          url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-x86_64.tar.xz";
++          hash = "sha256-bhdRm3Avgv+Lf7CNRLI5Mo3kyhpOY1Ky3dfS42fyPOw=";
++        };
++        aarch64-linux = fetchurl {
++          url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-arm64.tar.xz";
++          hash = "sha256-07lF3f0qwPn1fFSNlTk3XgDOSv/s/IJ3CwzTdpDbuS0=";
++        };
++        aarch64-darwin = fetchurl {
++          url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-macos-arm64.tar.xz";
++          hash = "sha256-om+G9Pqxud5rSBk3YZfzSQBolKz6gT0ZjJ9p40B6crQ=";
++        };
+       };
+-      aarch64-linux = fetchurl {
+-        url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-arm64.tar.xz";
+-        hash = "sha256-07lF3f0qwPn1fFSNlTk3XgDOSv/s/IJ3CwzTdpDbuS0=";
+-      };
+-      aarch64-darwin = fetchurl {
+-        url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-macos-arm64.tar.xz";
+-        hash = "sha256-om+G9Pqxud5rSBk3YZfzSQBolKz6gT0ZjJ9p40B6crQ=";
++      musl = {
++        x86_64-linux = fetchurl {
++          url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-x86_64-musl.tar.xz";
++          hash = "sha256-oZKyHDdh8eDMP2jQa5DSZIxgAOclSJwuJu26f7VqcV0=";
++        };
++        aarch64-linux = fetchurl {
++          url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-arm64-musl.tar.xz";
++          hash = "sha256-VNu/zZFD9UmX8zwmQE9ubQCHNilFnPxz0obbVzHA/FA=";
++        };
+       };
+     };
+     updateScript = writeShellScript "update-libfrida-core" ''
+@@ -54,8 +69,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         echo "The new version is the same as the old version."
+         exit 0
+       fi
+-      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
+-        update-source-version "libfrida-core" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
++      for source in ${
++        lib.escapeShellArgs (
++          lib.concatMap (
++            libc: map (platform: "${libc}.${platform}") (builtins.attrNames finalAttrs.passthru.sources.${libc})
++          ) (builtins.attrNames finalAttrs.passthru.sources)
++        )
++      }; do
++        update-source-version "libfrida-core" "$NEW_VERSION" --ignore-same-version --source-key="sources.$source"
+       done
+     '';
+   };
+@@ -66,7 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     changelog = "https://frida.re/news/";
+     license = lib.licenses.wxWindowsException31;
+     maintainers = with lib.maintainers; [ nilathedragon ];
+-    platforms = builtins.attrNames finalAttrs.passthru.sources;
++    platforms = builtins.attrNames finalAttrs.passthru.sources.${sourceSetName};
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ })
