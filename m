@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpu_features: 0.10.1 -> 0.11.0
-Date: Thu, 05 Nov 2026 03:03:45 +0000
-Message-ID: <526761.merged.1793847825@nixpkgs.nixlore.dev>
-In-Reply-To: <526761@nixpkgs.nixlore.dev>
-References: <526761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cantools: 41.4.3 -> 45.1.0
+Date: Fri, 06 Nov 2026 00:42:14 +0000
+Message-ID: <526845.c6673467855@nixpkgs.nixlore.dev>
+In-Reply-To: <526845@nixpkgs.nixlore.dev>
+References: <526845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526761
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526845#issuecomment-6673467855
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c5193ce00fa2a0642256bb95584b162d55b844.
+#581148
