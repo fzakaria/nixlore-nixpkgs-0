@@ -1,44 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Fri, 06 Nov 2026 20:46:01 +0000
-Message-ID: <569968.c6695104160@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia.withPackages: two performance improvements
+Date: Fri, 06 Nov 2026 21:29:38 +0000
+Message-ID: <569972.rc4497814042@nixpkgs.nixlore.dev>
+In-Reply-To: <569972.patch.a052bfe56767@nixpkgs.nixlore.dev>
+References: <569972@nixpkgs.nixlore.dev> <569972.patch.a052bfe56767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-6695104160
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569972#discussion_r4497814042
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
+> @@ -62,7 +62,11 @@ runCommand "julia-depot"
+>        cp "$project/Project.toml" "$JULIA_PROJECT/Project.toml"
+>  
+>        mkdir -p $out/depot/artifacts
+> -      export JULIA_DEPOT_PATH="$out/depot"
+> +
+> +      # Keep Julia's own depots on the path, to avoid recompiling stdlibs
+> +      bundledDepots=$(julia --startup-file=no -e 'print(join(Base.DEPOT_PATH[2:end], ":"))')
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package pnpm.tests`
-Commit: `45c5ac5216891bbcfd535ed925aa4a0cc798aee1`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- pnpm.tests.pnpm.pnpm_11_v4
-
-  ✅ 10 tests built:
-
-- pnpm.tests.pnpm.opencloud.idp-web
-- pnpm.tests.pnpm.pnpm_12_v4
-- pnpm.tests.pnpm.pnpm_12_v5
-- pnpm.tests.pnpm.pnpm_12_v5_gvs
-- pnpm.tests.version
-- pnpm.tests.pnpm.pnpm-fixup-state-db
-- pnpm.tests.pnpm.pnpm-empty-lockfile
-- pnpm.tests.pnpm.opencloud.web
-- pnpm.tests.pnpm.pnpm-workspaces.legacy
-- pnpm.tests.pnpm.pnpm-workspaces.structured
-
-This is the current state.
-
-We could propagate the current pnpm version to the fixup script to handle this just for pnpm v12. Perhaps we should also pass fetcherVersion so we can get rid of this in the future using a fetcherVersion bump
+We should make this a passthru of julia so that no shelling out is required?
