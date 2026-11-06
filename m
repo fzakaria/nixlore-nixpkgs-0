@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ufo5260987423.magic-scheme: 0.0.17 -> 0.0.19
-Date: Fri, 06 Nov 2026 01:20:44 +0000
-Message-ID: <583369.c6674067165@nixpkgs.nixlore.dev>
-In-Reply-To: <583369@nixpkgs.nixlore.dev>
-References: <583369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2-agent: 2.16.3 -> 2.16.6
+Date: Fri, 06 Nov 2026 01:29:11 +0000
+Message-ID: <583376.c6674237379@nixpkgs.nixlore.dev>
+In-Reply-To: <583376@nixpkgs.nixlore.dev>
+References: <583376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583369#issuecomment-6674067165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583376#issuecomment-6674237379
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
 
-Command: `nixpkgs-review pr 583369`
-Commit: [`1b74f1770f075f5bbe37b0cb004a22cd03df534e`](https://github.com/NixOS/nixpkgs/commit/1b74f1770f075f5bbe37b0cb004a22cd03df534e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b74f1770f075f5bbe37b0cb004a22cd03df534e..pull/583369/head))
-Merge: [`ca944ded280254059f9c8b900cb3d04c97ab41dd`](https://github.com/NixOS/nixpkgs/commit/ca944ded280254059f9c8b900cb3d04c97ab41dd)
+Command: `nixpkgs-review pr 583376`
+Commit: [`47150e266609591f9bf23c5d15572b5e2be3aca2`](https://github.com/NixOS/nixpkgs/commit/47150e266609591f9bf23c5d15572b5e2be3aca2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47150e266609591f9bf23c5d15572b5e2be3aca2..pull/583376/head))
+Merge: [`a97ab2a222d8f28be99daa65643affeb523aba82`](https://github.com/NixOS/nixpkgs/commit/a97ab2a222d8f28be99daa65643affeb523aba82)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42142987391/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42142910593/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6ayqrhbd44af1wnkxygs51izdgz0fqk7-vscode-extension-ufo5260987423-magic-scheme-0.0.18
+  /nix/store/ciykv2l0z325bk5k68yla03mhkksa470-icinga2-agent-2.16.6 \
+  /nix/store/ngb85hqnvlssafss50px3jncmkpa2j2i-icinga2-agent-2.16.6-doc
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +43,27 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nn6dvk8nzlrrpr48g2l1zkfvfl9z56li-vscode-extension-ufo5260987423-magic-scheme-0.0.18
+  /nix/store/cmnri8lh334p4jskwz6a9zmfzhdpj0f5-icinga2-agent-2.16.6 \
+  /nix/store/nzcr127m5n5maas6b6cjx007nxvwpbvh-icinga2-agent-2.16.6-doc
 ```
 ---
 ### `x86_64-linux`
 
+  :x: 1 package failed to build:
+
+- icinga2
+
   :white_check_mark: 1 package built:
 
-- vscode-extensions.ufo5260987423.magic-scheme
+- icinga2-agent
 
 ---
 ### `aarch64-linux`
 
+  :x: 1 package failed to build:
+
+- icinga2
+
   :white_check_mark: 1 package built:
 
-- vscode-extensions.ufo5260987423.magic-scheme
+- icinga2-agent
