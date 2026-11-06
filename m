@@ -1,8 +1,8 @@
 From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-components.icloud3: init at 3.7.7
-Date: Fri, 06 Nov 2026 11:30:26 +0000
-Message-ID: <582910.closed.1793964626@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 11:30:31 +0000
+Message-ID: <582910.reopened.1793964631@nixpkgs.nixlore.dev>
 In-Reply-To: <582910@nixpkgs.nixlore.dev>
 References: <582910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
