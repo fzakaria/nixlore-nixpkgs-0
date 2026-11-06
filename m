@@ -1,61 +1,68 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.govee-local-api: 3.1.0 -> 3.3.1
-Date: Fri, 06 Nov 2026 01:23:53 +0000
-Message-ID: <583840.patch.b4bb1268838b@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.mastodon-py: 2.2.2 -> 2.3.3
+Date: Fri, 06 Nov 2026 01:23:54 +0000
+Message-ID: <583840.patch.d35979fd7bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/b4bb1268838ba3523cd6839ab4937b4015769192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840/commits/d35979fd7bddb6c0f0da0b0936fbf2aa4a86ea6e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Galorhallen/govee-local-api/compare/v3.1.0...v3.3.1
+Diff: https://github.com/halcy/Mastodon.py/compare/v2.2.2...v2.3.3
 
-Changelog: https://github.com/Galorhallen/govee-local-api/releases/tag/v3.3.1
+Changelog: https://github.com/halcy/Mastodon.py/blob/v2.3.3/CHANGELOG.rst
 ---
- .../python-modules/govee-local-api/default.nix      | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/mastodon-py/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
-index 5b8788ff3541..ade27e6afd4a 100644
---- a/pkgs/development/python-modules/govee-local-api/default.nix
-+++ b/pkgs/development/python-modules/govee-local-api/default.nix
-@@ -3,29 +3,28 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-   pytestCheckHook,
-+  uv-build,
+diff --git a/pkgs/development/python-modules/mastodon-py/default.nix b/pkgs/development/python-modules/mastodon-py/default.nix
+index 198ac923c578..67813e5f6259 100644
+--- a/pkgs/development/python-modules/mastodon-py/default.nix
++++ b/pkgs/development/python-modules/mastodon-py/default.nix
+@@ -16,37 +16,38 @@
+   pytest-vcr,
+   requests-mock,
+   setuptools,
++  websocket-client,
  }:
  
  buildPythonPackage rec {
-   pname = "govee-local-api";
--  version = "3.1.0";
-+  version = "3.3.1";
+   pname = "mastodon-py";
+-  version = "2.2.2";
++  version = "2.3.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Galorhallen";
-     repo = "govee-local-api";
+     owner = "halcy";
+     repo = "Mastodon.py";
      tag = "v${version}";
--    hash = "sha256-0MrT99GbtBrYkKxathl51YvaKnyflNQgwnp8JP1zrRc=";
-+    hash = "sha256-JjrO9lOIrkp595+O6usa8wVrKmWyoywHEeIOP5HxL0Q=";
+-    hash = "sha256-/1oOouJjCCBCymfl9ps3eMDs099cqRY5f4j2jMKKBfE=";
++    hash = "sha256-c0AHqqb9nBKKccoEPx/jsUm4szGP/CEdBYQbFEAdEF4=";
    };
  
-   postPatch = ''
--    # dont depend on poetry at runtime
--    # https://github.com/Galorhallen/govee-local-api/pull/75/files#r1943826599
--    sed -i '/poetry = "^1.8.5"/d' pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.11.30,<0.12" "uv_build"
-   '';
+   build-system = [ setuptools ];
  
--  build-system = [ poetry-core ];
-+  build-system = [ uv-build ];
+   dependencies = [
+-    blurhash
+     decorator
+     python-dateutil
+-    python-magic
+     requests
+   ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   optional-dependencies = {
+     blurhash = [ blurhash ];
+     grapheme = [ graphemeu ];
++    magic = [ python-magic ];
+     webpush = [
+       http-ece
+       cryptography
+     ];
++    websocket_streaming = [ websocket-client ];
+   };
  
+   nativeCheckInputs = [
