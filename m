@@ -1,15 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: add ethancedwards8 as darwin maintainer
-Date: Fri, 06 Nov 2026 17:23:46 +0000
-Message-ID: <584050.merged.1793985826@nixpkgs.nixlore.dev>
-In-Reply-To: <584050@nixpkgs.nixlore.dev>
-References: <584050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.62 -> 3.2.1
+Date: Fri, 06 Nov 2026 17:27:27 +0000
+Message-ID: <584034.r5804273564@nixpkgs.nixlore.dev>
+In-Reply-To: <584034@nixpkgs.nixlore.dev>
+References: <584034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584050
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584034#pullrequestreview-5804273564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c81c569e39b3c1106b90f1f374711672647679e.
+Approved.
+
+staging is just to much to build for my hardware ...
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
