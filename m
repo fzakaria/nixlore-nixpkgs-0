@@ -1,57 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Banaantje04" <Banaantje04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.joserfc: 1.7.4 -> 1.7.7
-Date: Fri, 06 Nov 2026 21:07:19 +0000
-Message-ID: <584157.patch.a6f369efd71a@nixpkgs.nixlore.dev>
-In-Reply-To: <584157@nixpkgs.nixlore.dev>
-References: <584157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/minecraft-server: Add operators file
+Date: Fri, 06 Nov 2026 21:09:29 +0000
+Message-ID: <584158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584157/commits/a6f369efd71ab10fe3a81e83af7cef5b1d7046df
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584158
+X-GitHub-Login: Banaantje04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/authlib/joserfc/compare/1.7.4...1.7.7
+- Add ops.json in a similar way to whitelist.json
+- Since currently ops.json is stateful even if the server is configured
+  declaratively, only overwrite ops.json when operators are actually
+  defined to not clobber an existing ops.json.
 
-Changelog: https://github.com/authlib/joserfc/blob/1.7.7/docs/changelog.rst
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/joserfc/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/joserfc/default.nix b/pkgs/development/python-modules/joserfc/default.nix
-index c91f5026d6be..658c294b3b1b 100644
---- a/pkgs/development/python-modules/joserfc/default.nix
-+++ b/pkgs/development/python-modules/joserfc/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "joserfc";
--  version = "1.7.4";
-+  version = "1.7.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "authlib";
-     repo = "joserfc";
-     tag = finalAttrs.version;
--    hash = "sha256-VE5WWkklZXMBPS+mXcJj+HLgyBYZkxu2AthLo5V78J8=";
-+    hash = "sha256-birvQGduuehzxZyZsZ1a6l9Y1yMgHKsJqS4MQNAam8E=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -39,14 +39,6 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
--  disabledTests = [
--    # https://github.com/authlib/joserfc/issues/94
--    "test_ECDH_ES_with_EC_key"
--    "test_import_p512_key"
--    "test_ec_incorrect_curve"
--    "test_ES512"
--  ];
--
-   pythonImportsCheck = [ "joserfc" ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/584158
+base-commit: 6e80156f14a63697db078e43473999c01cb0ea6a
