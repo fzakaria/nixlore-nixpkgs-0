@@ -1,31 +1,15 @@
-From: "absintheg" <289622555+absintheg@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos-firewall-tool: wrap close command
-Date: Fri, 06 Nov 2026 11:50:08 +0000
-Message-ID: <583983.patch.dc1a8f88c62c@nixpkgs.nixlore.dev>
-In-Reply-To: <583983@nixpkgs.nixlore.dev>
-References: <583983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: 2026.08.26.post1 -> 2026.11.01
+Date: Fri, 06 Nov 2026 11:52:37 +0000
+Message-ID: <583980.merged.1793965957@nixpkgs.nixlore.dev>
+In-Reply-To: <583980@nixpkgs.nixlore.dev>
+References: <583980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983/commits/dc1a8f88c62cdcba85418298f92bfe7b1663a1d7
-X-GitHub-Login: absintheg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583980
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/firewall.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-index d026e66c75c2..76fe69f38e29 100644
---- a/nixos/tests/firewall.nix
-+++ b/nixos/tests/firewall.nix
-@@ -104,7 +104,7 @@
-         ${testOpenPort}
- 
-         # Close the opened port.
--        nixos-firewall-tool close tcp 80
-+        walled.succeed("nixos-firewall-tool close tcp 80")
-         attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
-       '';
-     in
+Merged into master as edcdc920da4ffab5cb32456566d7aea655f6c3e4.
