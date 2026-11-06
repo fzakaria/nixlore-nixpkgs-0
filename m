@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonds: 1.1-unstable-2026-08-24 -> 1.1-unstable-2026-10-27
-Date: Fri, 06 Nov 2026 18:23:34 +0000
-Message-ID: <581255.merged.1793989414@nixpkgs.nixlore.dev>
-In-Reply-To: <581255@nixpkgs.nixlore.dev>
-References: <581255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.26.0 -> 0.26.2
+Date: Fri, 06 Nov 2026 22:07:46 +0000
+Message-ID: <581237.c6697066382@nixpkgs.nixlore.dev>
+In-Reply-To: <581237@nixpkgs.nixlore.dev>
+References: <581237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581255
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581237#issuecomment-6697066382
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32cfc943fe34fdec30ccd670443929c1fadb3ade.
+@NixOS/nixpkgs-merge-bot merge
