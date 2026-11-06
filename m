@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pylamarzocco: 2.4.4 -> 2.5.4
-Date: Fri, 06 Nov 2026 01:15:14 +0000
-Message-ID: <581984.closed.1793927714@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 01:15:16 +0000
+Message-ID: <581984.reopened.1793927716@nixpkgs.nixlore.dev>
 In-Reply-To: <581984@nixpkgs.nixlore.dev>
 References: <581984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
