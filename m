@@ -1,44 +1,50 @@
-From: "rntpts" <git@rntpts.de>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmarc-report-converter: enable structuredAttrs
-Date: Sat, 07 Nov 2026 23:51:42 +0000
-Message-ID: <584747.patch.c5f716b39162@nixpkgs.nixlore.dev>
-In-Reply-To: <584747@nixpkgs.nixlore.dev>
-References: <584747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] furmark: add update script, 2.10.* -> 2.11.0.4
+Date: Sat, 07 Nov 2026 23:52:27 +0000
+Message-ID: <584748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584747/commits/c5f716b391625c3d817eacd212673f480d4399a9
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584748
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dm/dmarc-report-converter/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Updates furmark to latest version on x86_64 (tested and runs) and aarch64 (can't really test).
+update script was written by OpenCode:deepseek-v4.1-flash and tested by running it with `nix-update`
 
-diff --git a/pkgs/by-name/dm/dmarc-report-converter/package.nix b/pkgs/by-name/dm/dmarc-report-converter/package.nix
-index 4fd548ebfbf8..1e5f69075a91 100644
---- a/pkgs/by-name/dm/dmarc-report-converter/package.nix
-+++ b/pkgs/by-name/dm/dmarc-report-converter/package.nix
-@@ -10,6 +10,8 @@ buildGoModule (finalAttrs: {
-   pname = "dmarc-report-converter";
-   version = "0.8.1";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "tierpod";
-     repo = "dmarc-report-converter";
-@@ -19,7 +21,11 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = null;
- 
--  checkFlags = [ "-mod=vendor ./cmd/... ./pkg/..." ];
-+  checkFlags = [
-+    "-mod=vendor"
-+    "./cmd/..."
-+    "./pkg/..."
-+  ];
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584748
+base-commit: 9dd58c067f99a3777b6f5577e1db9cc13f6836ef
