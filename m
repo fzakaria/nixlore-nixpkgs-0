@@ -1,66 +1,51 @@
-From: "Alessio Caiazza" <code.git@caiazza.info>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgnord: 0.2.2 -> 0.2.2-unstable-2026-11-01
-Date: Sat, 07 Nov 2026 10:52:21 +0000
-Message-ID: <584378.patch.aad28aa9372f@nixpkgs.nixlore.dev>
-In-Reply-To: <584378@nixpkgs.nixlore.dev>
-References: <584378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium-server: use nixpkgs' node
+Date: Sat, 07 Nov 2026 10:53:45 +0000
+Message-ID: <584379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584378/commits/aad28aa9372f578df42591c3f30737fe08a4ade8
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584379
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wgnord 0.2.2 identifies itself as NordApp 3.18.5. NordVPN's
-credentials API now returns the literal string "DEPRECATED" as
-nordlynx_private_key for that client version, so `wgnord c` writes
-`PrivateKey = DEPRECATED` and `wg setconf` rejects the config.
+Motivation: https://github.com/NixOS/nixpkgs/issues/578375#issuecomment-6588847852
 
-Upstream has not tagged a release since 0.2.2. A GitHub workflow bumps
-the User-Agent version on master instead, so track master and add
-unstableGitUpdater to keep following those bumps.
+cc @yawkat
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/wg/wgnord/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wg/wgnord/package.nix b/pkgs/by-name/wg/wgnord/package.nix
-index e2eaeb6a0fad..9afda20e68ce 100644
---- a/pkgs/by-name/wg/wgnord/package.nix
-+++ b/pkgs/by-name/wg/wgnord/package.nix
-@@ -10,18 +10,19 @@
-   jq,
-   lib,
-   resholve,
-+  unstableGitUpdater,
-   wireguard-tools,
- }:
- 
- resholve.mkDerivation (finalAttrs: {
-   pname = "wgnord";
--  version = "0.2.2";
-+  version = "0.2.2-unstable-2026-11-01";
- 
-   src = fetchFromGitHub {
-     owner = "phirecc";
-     repo = "wgnord";
--    rev = finalAttrs.version;
--    hash = "sha256-K7O3SI24bkaLuEF+7FmbXUx7H0gPKsLttEmSCc3PT2c=";
-+    rev = "40dd4efea71b1843e8abe9f3b6931dfe1253f7a7";
-+    hash = "sha256-uPNatCT5/anyRPljTzGombWsA2iY54Hjd3TpHwQTBX8=";
-   };
- 
-   postPatch = ''
-@@ -61,6 +62,10 @@ resholve.mkDerivation (finalAttrs: {
-     ];
-   };
- 
-+  # Upstream bumps the NordApp version sent as User-Agent without tagging
-+  # releases. Outdated versions get "DEPRECATED" instead of a private key.
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "NordVPN Wireguard (NordLynx) client in POSIX shell";
-     homepage = "https://github.com/phirecc/wgnord";
+GitHub: https://github.com/NixOS/nixpkgs/pull/584379
+base-commit: e67094c623ceb39bd7c36a6e608a2fa71db14177
