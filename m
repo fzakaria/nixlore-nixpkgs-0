@@ -1,105 +1,24 @@
-From: "Daniel Laing" <daniel@daniellaing.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mailmerge: init at 2.3.0
-Date: Sat, 07 Nov 2026 19:27:26 +0000
-Message-ID: <584653.patch.44b795560360@nixpkgs.nixlore.dev>
-In-Reply-To: <584653@nixpkgs.nixlore.dev>
-References: <584653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hentai-at-home: 1.6.5 -> 1.6.6
+Date: Sat, 07 Nov 2026 19:27:51 +0000
+Message-ID: <584654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584653/commits/44b79556036088d49f72de24ddade201b869d2da
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailmerge/package.nix         |  1 +
- .../python-modules/mailmerge/default.nix      | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ma/mailmerge/package.nix
- create mode 100644 pkgs/development/python-modules/mailmerge/default.nix
+Bot-based backport to `release-26.05`, triggered by a label in #584339.
 
-diff --git a/pkgs/by-name/ma/mailmerge/package.nix b/pkgs/by-name/ma/mailmerge/package.nix
-new file mode 100644
-index 000000000000..bd3e88f1caf8
---- /dev/null
-+++ b/pkgs/by-name/ma/mailmerge/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication mailmerge
-diff --git a/pkgs/development/python-modules/mailmerge/default.nix b/pkgs/development/python-modules/mailmerge/default.nix
-new file mode 100644
-index 000000000000..b133cbef56cf
---- /dev/null
-+++ b/pkgs/development/python-modules/mailmerge/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonApplication,
-+  fetchFromGitHub,
-+  pythonImportsCheckHook,
-+  pytestCheckHook,
-+  setuptools,
-+  click,
-+  html5lib,
-+  jinja2,
-+  markdown,
-+  freezegun,
-+  pytest-mock,
-+}:
-+buildPythonApplication (finalAttrs: {
-+  pname = "mailmerge";
-+  version = "2.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "awdeorio";
-+    repo = "mailmerge";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gSfO61AwM4C1nOOA2C5pboeN4Wpjk8aJhx7sjSBqd8A=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    click
-+    html5lib
-+    jinja2
-+    markdown
-+  ];
-+
-+  preCheck = ''
-+    export PATH="$PATH:$out/bin"
-+  '';
-+
-+  nativeCheckInputs = [
-+    pythonImportsCheckHook
-+    pytestCheckHook
-+    freezegun
-+    pytest-mock
-+  ];
-+
-+  pythonImportsCheck = [
-+    "mailmerge"
-+  ];
-+
-+  meta = {
-+    description = "Command line mail merge tool";
-+    homepage = "https://github.com/awdeorio/mailmerge";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ daniellaing ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebb6b0ca8d29..807178942e39 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10536,6 +10536,8 @@ self: super: with self; {
- 
-   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
- 
-+  mailmerge = callPackage ../development/python-modules/mailmerge { };
-+
-   mailsuite = callPackage ../development/python-modules/mailsuite { };
- 
-   maison = callPackage ../development/python-modules/maison { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584654
+base-commit: accaf9284c9a550729272efc7aa3b3853131e9d4
