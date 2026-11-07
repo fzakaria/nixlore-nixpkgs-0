@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snowflake*: adopt
-Date: Sat, 07 Nov 2026 16:00:44 +0000
-Message-ID: <584076.merged.1794067244@nixpkgs.nixlore.dev>
-In-Reply-To: <584076@nixpkgs.nixlore.dev>
-References: <584076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.4.1 -> 0.4.3
+Date: Sat, 07 Nov 2026 18:58:20 +0000
+Message-ID: <584078.c6711662084@nixpkgs.nixlore.dev>
+In-Reply-To: <584078@nixpkgs.nixlore.dev>
+References: <584078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584076
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584078#issuecomment-6711662084
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aafb8fdd1d81618e19ece261947bb655e5925a60.
+@NixOS/nixpkgs-merge-bot merge
