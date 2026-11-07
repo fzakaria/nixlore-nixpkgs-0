@@ -1,21 +1,15 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-firewall-tool: add port closing option
-Date: Fri, 06 Nov 2026 20:54:43 +0000
-Message-ID: <583983.r5806842770@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 00:31:23 +0000
+Message-ID: <583983.merged.1794011483@nixpkgs.nixlore.dev>
 In-Reply-To: <583983@nixpkgs.nixlore.dev>
 References: <583983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983#pullrequestreview-5806842770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583983
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-I tested locally as well and it works.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Merged into staging-nixos as 90eee658a901a2102525149b54d9bca989617d4f.
