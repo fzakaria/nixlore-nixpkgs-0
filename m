@@ -1,43 +1,57 @@
-From: "Moraxyc" <i@qaq.li>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hath-rust: 1.18.0 -> 1.19.0
-Date: Sat, 07 Nov 2026 07:29:42 +0000
-Message-ID: <584319.patch.d99b598ef16c@nixpkgs.nixlore.dev>
-In-Reply-To: <584319@nixpkgs.nixlore.dev>
-References: <584319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jcode: init at 0.99.1
+Date: Sat, 07 Nov 2026 07:29:59 +0000
+Message-ID: <584320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584319/commits/d99b598ef16cb34eafa35330278e39fc1549d3f7
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584320
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/james58899/hath-rust/releases/tag/v1.19.0
----
- pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+jcode is a coding agent harness written in Rust, built for heavy multi-agent development workflows. It provides a terminal UI, an agent client protocol (ACP) adapter, a background daemon and single-shot/`repl` modes.
 
-diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
-index 765fb2dc73b2..9ea67050f138 100644
---- a/pkgs/by-name/ha/hath-rust/package.nix
-+++ b/pkgs/by-name/ha/hath-rust/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hath-rust";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "james58899";
-     repo = "hath-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jU9JEkF4nfk+xXGSHQfGKSYKFJWD5G3qNbcAgydI0fA=";
-+    hash = "sha256-WPGQOLSRDVQHnhEHaiVJLEtZVhckHDldIJKCTpy0LQY=";
-   };
- 
--  cargoHash = "sha256-goEeP/a/UfTsb/0yHgOWaY6dAakKMycl4vddYearTeM=";
-+  cargoHash = "sha256-gC3Ca0Db/zZtMJO08VuRLMm4EGNcs6HF++b5tlaON2g=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+This adds `pkgs.by-name.jc.jcode`, which packages the upstream prebuilt release binaries for Linux and macOS on x86_64 and aarch64. The prebuilt archives are used instead of building from source because upstream is a large Rust workspace with a heavy dependency tree.
+
+Upstream release archives do not have a uniform layout: the x86_64-linux archive contains a launcher script next to the real ELF binary, while every other archive contains the binary alone. The binary is therefore located by inspecting its ELF/Mach-O magic bytes rather than by file name.
+
+Anonymous usage telemetry is disabled by default in the wrapper, so that using the package does not opt users into collecting statistics.
+
+Upstream homepage: https://github.com/1jehuang/jcode
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584320
+base-commit: 41d11e1b44cd563a582376e8f9602e393a2dabf3
