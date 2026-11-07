@@ -1,24 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 262.1 -> 262.2
-Date: Fri, 06 Nov 2026 23:45:10 +0000
-Message-ID: <584077.c6698862127@nixpkgs.nixlore.dev>
-In-Reply-To: <584077@nixpkgs.nixlore.dev>
-References: <584077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Dux suite: 2.1.0 -> 2.1.1
+Date: Sat, 07 Nov 2026 00:49:41 +0000
+Message-ID: <584096.r5808979656@nixpkgs.nixlore.dev>
+In-Reply-To: <584096@nixpkgs.nixlore.dev>
+References: <584096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584077#issuecomment-6698862127
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584096#pullrequestreview-5808979656
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the networkd NixOS test coverage against with 262.2, and all the networkd tests in `systemd.nixosTests` pass.
-- `systemd-networkd{,-bridge,-dhcpserver,-dhcpserver-static-leases,-vrf}`
-- `systemd-initrd-networkd-*`
-- `initrd-network-openvpn`
-- `systemd-resolved`
-- `systemd-timesyncd*`
-- `predictable-interface-names.*`
-- `ipv6`
-- `corerad`
-- `hostname`
+Approved.
+
+Reviewed-by: Curious-r <Curious-r@users.noreply.github.com>
