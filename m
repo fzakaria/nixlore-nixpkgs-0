@@ -1,15 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat-native: 2.0.16 -> 2.0.17
-Date: Sat, 07 Nov 2026 21:23:40 +0000
-Message-ID: <583686.merged.1794086620@nixpkgs.nixlore.dev>
-In-Reply-To: <583686@nixpkgs.nixlore.dev>
-References: <583686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingcon: 5.2.1 -> 5.2.2
+Date: Sat, 07 Nov 2026 22:58:40 +0000
+Message-ID: <583668.r5815462608@nixpkgs.nixlore.dev>
+In-Reply-To: <583668@nixpkgs.nixlore.dev>
+References: <583668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583686
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583668#pullrequestreview-5815462608
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd3a5ec55c5deca9b4f6b5bd1c41f8afe4adde3e.
+Approved.
+
+LGTM
+
+Checked the following:
+
+- Commit message follows the rules.
+- License still matches the upstream license.
+- The package builds.
+  `nix build github:r-ryantm/nixpkgs/748e4c5dedb52f97bf52302b156f22ec08f23273#clingcon`
+- The binary runs.
+  - `./result/bin/clingcon --version`
+  - `./result/bin/clingcon --help`
+
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
