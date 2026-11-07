@@ -1,56 +1,34 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fotowall: fix source hash, modernize
-Date: Sat, 07 Nov 2026 09:38:53 +0000
-Message-ID: <584357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fotowall: fix source hash
+Date: Sat, 07 Nov 2026 09:38:54 +0000
+Message-ID: <584357.patch.1bb52452e316@nixpkgs.nixlore.dev>
+In-Reply-To: <584357@nixpkgs.nixlore.dev>
+References: <584357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584357/commits/1bb52452e316eff3640950df019c3626ad8ca495
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tag was deleted and recreated upstream.
-
 Diff: https://github.com/fotowall/fotowall/compare/66921aa0a5e18846d88a06f14178dbc123938941...v1.1.4
 
 Hydra: https://hydra.nixos.org/build/350189855
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-cc @arntanguy
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584357
-base-commit: f347e0020d5d1e341bc7c3ce1b5561901438f9e3
+ pkgs/by-name/fo/fotowall/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fo/fotowall/package.nix b/pkgs/by-name/fo/fotowall/package.nix
+index cc2ac03f56dd..901472c173bc 100644
+--- a/pkgs/by-name/fo/fotowall/package.nix
++++ b/pkgs/by-name/fo/fotowall/package.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     owner = "fotowall";
+     repo = "fotowall";
+     rev = "v${version}";
+-    hash = "sha256-1aFHHt1DtjtEF5NievhlzVR1JbUS+3W98Klfi5bcPSk=";
++    hash = "sha256-9v8ybq+zKGiS5PT/88SYg9lXBclE3bj57FDL3uf4Eqc=";
+   };
+ 
+   nativeBuildInputs = [
