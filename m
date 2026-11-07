@@ -1,69 +1,50 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terminal-typeracer: 2.1.5 -> 2.2.0
-Date: Sat, 07 Nov 2026 12:50:10 +0000
-Message-ID: <584467.patch.7e01f9729f20@nixpkgs.nixlore.dev>
-In-Reply-To: <584467@nixpkgs.nixlore.dev>
-References: <584467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mango: 0.18.4 -> 0.18.5, add maintainer
+Date: Sat, 07 Nov 2026 12:50:11 +0000
+Message-ID: <584468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584467/commits/7e01f9729f206373694bc0eeb690bb4f44ffae8d
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584468
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ttyperacer/terminal-typeracer/-/releases/v2.1.6
-https://gitlab.com/ttyperacer/terminal-typeracer/-/releases/v2.2.0
----
- pkgs/by-name/te/terminal-typeracer/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+https://github.com/mangowm/mango/releases/tag/0.18.5
+Diff: https://github.com/mangowm/mango/compare/0.18.4...0.18.5
 
-diff --git a/pkgs/by-name/te/terminal-typeracer/package.nix b/pkgs/by-name/te/terminal-typeracer/package.nix
-index cb2ffe9ad4f8..63e60933588e 100644
---- a/pkgs/by-name/te/terminal-typeracer/package.nix
-+++ b/pkgs/by-name/te/terminal-typeracer/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   rustPlatform,
-   pkg-config,
-+  libgit2,
-   openssl,
-   sqlite,
-   libiconv,
-@@ -12,20 +13,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "terminal-typeracer";
--  version = "2.1.5";
-+  version = "2.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "ttyperacer";
-     repo = "terminal-typeracer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7LKpOO+PVGGtFJh1dZW/n/zovTxxZbb2VQwzgmjZhIY=";
-+    hash = "sha256-xBuHYxpMh/gfdbzCK6lWr6n2rY6WcF3v1/Kx6AtzvKk=";
-   };
- 
--  cargoHash = "sha256-PECQ6KoHLPgUosC7gxniIoLHA5tWb0JfAUm93XFCcpk=";
-+  cargoHash = "sha256-/g7xRWN+yiN9k3+nfxvQ3Ku4Yr7orHwa5jcXY3S+HSg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    libgit2
-     openssl
-     sqlite
-   ]
-@@ -33,11 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libiconv
-   ];
- 
--  env = {
--    OPENSSL_NO_VENDOR = 1;
--    LIBGIT2_NO_VENDOR = 0;
--  };
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584468
+base-commit: 93c4ba30b128d7cf44bd64e6a3f47ed4690a2f3c
