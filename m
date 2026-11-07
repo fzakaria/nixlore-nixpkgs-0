@@ -1,27 +1,15 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Sat, 07 Nov 2026 16:11:49 +0000
-Message-ID: <580697.rc4502659227@nixpkgs.nixlore.dev>
-In-Reply-To: <580697.rc4502294598@nixpkgs.nixlore.dev>
-References: <580697@nixpkgs.nixlore.dev> <580697.rc4502294598@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 16:14:09 +0000
+Message-ID: <580697.c6709642732@nixpkgs.nixlore.dev>
+In-Reply-To: <580697@nixpkgs.nixlore.dev>
+References: <580697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502659227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#issuecomment-6709642732
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
-> @@ -7,37 +7,71 @@
-> [...]
-> +  version = "11.2";
->  
->    src = fetchFromGitHub {
->      owner = "icsharpcode";
->      repo = "ILSpy";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-YkZEStCI6Omu8HgClm5qHnXxm5pKJVILtbydY8vAFic=";
-> +    hash = "sha256-olflnm588sAYJODz0523SQjfVfhx+NWkJ2U3BcpfcvQ=";
-
-commenting those out breaks 9 tests :( I'll disable them for now
+pushed out with the .git changes commented out and tests disabled due to breakage
