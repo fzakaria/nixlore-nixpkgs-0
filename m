@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubble: 1.20.2 -> 1.20.4
-Date: Sat, 07 Nov 2026 00:41:16 +0000
-Message-ID: <584209.merged.1794012076@nixpkgs.nixlore.dev>
-In-Reply-To: <584209@nixpkgs.nixlore.dev>
-References: <584209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tamsyn: modernize, fix src, remove homepage and downloadPage
+Date: Sat, 07 Nov 2026 00:41:23 +0000
+Message-ID: <584217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584217
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 081bc352a12dbcf102fb7f5931c211cf88e1e05d.
+Bot-based backport to `release-26.05`, triggered by a label in #581375.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584217
+base-commit: cc70a374708c15c58c4e8892e421d2fef28ada7b
