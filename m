@@ -1,16 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zotero (aarch64-darwin)
-Date: Sat, 07 Nov 2026 17:09:09 +0000
-Message-ID: <584186.c6710445277@nixpkgs.nixlore.dev>
-In-Reply-To: <584186@nixpkgs.nixlore.dev>
-References: <584186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runpodctl: modernize
+Date: Sat, 07 Nov 2026 23:36:36 +0000
+Message-ID: <584155.r5815583843@nixpkgs.nixlore.dev>
+In-Reply-To: <584155@nixpkgs.nixlore.dev>
+References: <584155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584186#issuecomment-6710445277
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584155#pullrequestreview-5815583843
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra doesn't build zotero anymore, as it depends on the unfree and insecure marked Firefox 140.
-The darwin sandbox issue was also found and a fix contributed in https://github.com/NixOS/nixpkgs/pull/582165.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
