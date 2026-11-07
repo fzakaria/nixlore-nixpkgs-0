@@ -1,51 +1,48 @@
-From: "Benedikt Peetz" <benedikt.peetz@b-peetz.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: move `bpeetz` to `soispha`
-Date: Sat, 07 Nov 2026 20:46:52 +0000
-Message-ID: <584680.patch.2885df85f517@nixpkgs.nixlore.dev>
-In-Reply-To: <584680@nixpkgs.nixlore.dev>
-References: <584680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5_2: add support for ROS3 backend support
+Date: Sat, 07 Nov 2026 20:50:56 +0000
+Message-ID: <584681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584680/commits/2885df85f5177eb418a59fec25a2b41c46284a63
-X-GitHub-Login: bpeetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584681
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3cb094fad792..bd62403f2288 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4175,14 +4175,6 @@
-     githubId = 115711;
-     name = "bpaulin";
-   };
--  bpeetz = {
--    name = "Benedikt Peetz";
--    email = "benedikt.peetz@b-peetz.de";
--    matrix = "@soispha:vhack.eu";
--    github = "bpeetz";
--    githubId = 140968250;
--    keys = [ { fingerprint = "8321 ED3A 8DB9 99A5 1F3B  F80F F268 2914 EA42 DE26"; } ];
--  };
-   bpmct = {
-     name = "Ben Potter";
-     email = "ben@coder.com";
-@@ -27765,6 +27757,13 @@
-     githubId = 7116239;
-     keys = [ { fingerprint = "E067 520F 5EF2 C175 3F60  50C0 BA46 725F 6A26 7442"; } ];
-   };
-+  soispha = {
-+    name = "Soispha Peetz";
-+    email = "soispha@b-peetz.de";
-+    matrix = "@soispha:vhack.eu";
-+    github = "soispha";
-+    githubId = 132207423;
-+  };
-   Soliprem = {
-     email = "me@soliprem.eu";
-     matrix = "@soliprem:soliprem.eu";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584681
+base-commit: 7f02255e5e351a2674745ae6894ee54065c0c111
