@@ -1,35 +1,24 @@
-From: "Jeidnx" <Jeidnx@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-{builder,releases}: 0.155.0 -> 0.164.0
-Date: Fri, 06 Nov 2026 19:36:06 +0000
-Message-ID: <581121.c6693677483@nixpkgs.nixlore.dev>
-In-Reply-To: <581121@nixpkgs.nixlore.dev>
-References: <581121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli2: 2.36.31 -> 2.39.3
+Date: Sat, 07 Nov 2026 01:54:29 +0000
+Message-ID: <581111.rc4499464585@nixpkgs.nixlore.dev>
+In-Reply-To: <581111.patch.55fb5ffc0aa2@nixpkgs.nixlore.dev>
+References: <581111@nixpkgs.nixlore.dev> <581111.patch.55fb5ffc0aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581121#issuecomment-6693677483
-X-GitHub-Login: Jeidnx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111#discussion_r4499464585
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thanks for fixing the package!
+> diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+> @@ -19,6 +19,16 @@ let
+>    py = python3 // {
+>      pkgs = python3.pkgs.overrideScope (
+>        final: prev: {
+> +        # awscli2 requires awscrt>=0.38.0. Updating python3Packages.awscrt
+> +        # rebuilds thousands of packages, so it has to go through staging.
+> +        awscrt = prev.awscrt.overridePythonAttrs (prev: rec {
 
-Built locally and tested basic functionality.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581121`
-Commit: `3066df7b17376e084eb7190eacd88a36c9e2c24c`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- opentelemetry-collector-builder
-- opentelemetry-collector (opentelemetry-collector-releases.otelcol)
-- opentelemetry-collector-releases.otelcol-otlp
-- opentelemetry-collector-releases.otelcol-k8s
-- opentelemetry-collector-contrib (opentelemetry-collector-releases.otelcol-contrib)
+would update this package along with `awscli2` in a separate commit rather than adding this.
