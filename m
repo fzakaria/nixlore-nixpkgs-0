@@ -1,62 +1,25 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
-Date: Sat, 07 Nov 2026 18:32:42 +0000
-Message-ID: <545397.c6711385917@nixpkgs.nixlore.dev>
-In-Reply-To: <545397@nixpkgs.nixlore.dev>
-References: <545397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qBittorrent: add configFile option
+Date: Sat, 07 Nov 2026 18:33:03 +0000
+Message-ID: <545150.rc4503232739@nixpkgs.nixlore.dev>
+In-Reply-To: <545150.rc4337271827@nixpkgs.nixlore.dev>
+References: <545150@nixpkgs.nixlore.dev> <545150.rc4337271827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6711385917
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545150#discussion_r4503232739
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -170,16 +186,20 @@ in
+>            "nss-lookup.target"
+>          ];
+>          wantedBy = [ "multi-user.target" ];
+> -        restartTriggers = optionals (cfg.serverConfig != { }) [ configFile ];
+> +        restartTriggers =
+> +          optionals (cfg.serverConfig != { }) [ generatedConfigFile ]
+> +          ++ optionals (cfg.configFile != null) [ cfg.configFile ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545397`
-Commit: `d310033ed0fd2db00e02cb67b9593df20a7fd964`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- snowflake-cli
-
-  ✅ 8 packages built:
-
-- python313Packages.dbt-snowflake
-- python313Packages.snowflake-connector-python
-- python313Packages.snowflake-sqlalchemy
-- python313Packages.snowflake-core
-- python314Packages.snowflake-connector-python
-- python314Packages.dbt-snowflake
-- python314Packages.snowflake-sqlalchemy
-- python314Packages.snowflake-core
-
----
-
-snowflake-cli
-<pre>no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built snowflake_cli-3.13.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/snowflake_cli-3.13.1...OK
-Repacking wheel as ./snowflake_cli-3.13.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for snowflake_cli-3.13.1-py3-none-any.whl
-  - click not installed</pre>
+since we know this won't work let's not include it.
