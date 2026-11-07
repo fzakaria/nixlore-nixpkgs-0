@@ -1,54 +1,64 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blender: add test that runs Blender's own test suite, build from source repo
-Date: Sat, 07 Nov 2026 04:29:34 +0000
-Message-ID: <584269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blender: build from source repo instead of release tarball
+Date: Sat, 07 Nov 2026 04:29:35 +0000
+Message-ID: <584269.patch.70f384799194@nixpkgs.nixlore.dev>
+In-Reply-To: <584269@nixpkgs.nixlore.dev>
+References: <584269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584269/commits/70f3847991948636ebbe74fa66aac1fe318f3175
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit msgs for elaboration.
+Blender release tarball used to be a compilation from multiple repos,
+which previously made this challenging, but now everything necessary is
+within the main repo. Need to `fetchLFS` since some required files are
+stored in LFS. Even though `forceFetchGit` is implicit with `fetchLFS`,
+make it explicit anyway since tarball fetchzip will fail due to anti-bot
+protection.
 
-Stacked atop:
-- https://github.com/NixOS/nixpkgs/pull/584261
+A few reasons to do this:
 
-and draft till that is merged, but otherwise I consider this ready for review.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Makes it easier to change to build against arbitrary upstream commits
+- Potentially reduces xz-style supply chain attacks
+- It gets us the test files, allowing us to potentially run the Blender
+  test suite for validation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584269
-base-commit: 70e8f47b9b70aafec7a41b8633eab126a41a58b5
+ pkgs/by-name/bl/blender/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index f14f067a33d7..5a4f706772dc 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -15,8 +15,8 @@
+   dbus,
+   draco,
+   embree,
++  fetchFromGitea,
+   fetchFromGitHub,
+-  fetchzip,
+   ffmpeg_7,
+   fftw,
+   fftwFloat,
+@@ -130,10 +130,14 @@ stdenv'.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  src = fetchzip {
+-    name = "source";
+-    url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-umFiI2GnG54t9LQAKUpC2ZHVeq+oN5xmpOf4H+nql6M=";
++  src = fetchFromGitea {
++    domain = "projects.blender.org";
++    owner = "blender";
++    repo = "blender";
++    tag = "v${finalAttrs.version}";
++    forceFetchGit = true; # tarball downloads are behind anti-bot protection
++    fetchLFS = true;
++    hash = "sha256-auBd3YaQ3NvzsMoI7rDcaI1m6XVT6o9p6heKtAzZnI4=";
+   };
+ 
+   patches = [
