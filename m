@@ -1,15 +1,17 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "Tadomika-Ari" <Tadomika-Ari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loupe: 50.0 -> 51.1
-Date: Sat, 07 Nov 2026 08:54:44 +0000
-Message-ID: <584258.closed.1794041684@nixpkgs.nixlore.dev>
-In-Reply-To: <584258@nixpkgs.nixlore.dev>
-References: <584258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-wallpaperengine: 0.0.1-unstable-2026-06-09 -> 0.0.1-unstable-2026-10-30
+Date: Sat, 07 Nov 2026 10:04:21 +0000
+Message-ID: <584259.r5811485073@nixpkgs.nixlore.dev>
+In-Reply-To: <584259@nixpkgs.nixlore.dev>
+References: <584259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584258
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584259#pullrequestreview-5811485073
+X-GitHub-Login: Tadomika-Ari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Tadomika-Ari <Tadomika-Ari@users.noreply.github.com>
