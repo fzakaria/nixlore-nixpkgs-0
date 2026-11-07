@@ -1,29 +1,26 @@
-From: "mikegerber" <mikegerber@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode 1.144.0
-Date: Sat, 07 Nov 2026 19:01:06 +0000
-Message-ID: <584492.c6711691369@nixpkgs.nixlore.dev>
-In-Reply-To: <584492@nixpkgs.nixlore.dev>
-References: <584492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: add reload triggers
+Date: Sat, 07 Nov 2026 19:03:51 +0000
+Message-ID: <584510.rc4503332725@nixpkgs.nixlore.dev>
+In-Reply-To: <584510.rc4502442769@nixpkgs.nixlore.dev>
+References: <584510@nixpkgs.nixlore.dev> <584510.rc4502442769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584492#issuecomment-6711691369
-X-GitHub-Login: mikegerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584510#discussion_r4503332725
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-26.05 does not have this:
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -881,6 +881,15 @@ in
+>                  "crowdsec-setup.service"
+>                ];
+>  
+> +              reloadTriggers = [
+> +                cfg.extraGroups
+> +                cfg.name
+> +                cfg.readOnlyPaths
+> +
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/generic.nix#L478-L482
-
-Workaround:
-
-```nix
-        vscode = pkgs.vscode.overrideAttrs (old: {
-          # ln: target 'resources/app/node_modules/@vscode/ripgrep/bin/rg': No such file or directory
-          postPatch = builtins.replaceStrings
-            [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
-            [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-            old.postPatch;
-        });
-```
+Done
