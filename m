@@ -1,56 +1,168 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ts1-signatures: rename to th1
-Date: Sat, 07 Nov 2026 18:20:41 +0000
-Message-ID: <584624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ts1-signatures: rename to th1
+Date: Sat, 07 Nov 2026 18:20:42 +0000
+Message-ID: <584624.patch.174fbb6eb207@nixpkgs.nixlore.dev>
+In-Reply-To: <584624@nixpkgs.nixlore.dev>
+References: <584624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584624/commits/174fbb6eb207d58baa469905e551f13600e1f2bb
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
+Match the project name from pyproject.toml, which pythonRuntimeDepsCheck requires.
 
-Hydra build: https://hydra.nixos.org/build/349556298
-Cause: pythonRuntimeDepsCheck fails: the project is called th1 in pyproject.toml, so no package metadata is found for pname ts1-signatures
-Fix: Rename the package to th1 (project name), keep a warnAlias for ts1-signatures and update the curl-impersonate NixOS test
-Tested: `nix-build -A python313Packages.th1` on x86_64-linux; `nixpkgs-review rev HEAD --systems x86_64-linux` (2 rebuild(s), no new failures)
-
-AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584624
-base-commit: 7542fbab010fe36eaa96b95f02d162b9399770f0
+ nixos/tests/curl-impersonate.nix              |  2 +-
+ .../python-modules/th1/default.nix            | 41 +++++++++++++++++++
+ .../python-modules/ts1-signatures/default.nix | 41 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 5 files changed, 45 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/python-modules/th1/default.nix
+ delete mode 100644 pkgs/development/python-modules/ts1-signatures/default.nix
+
+diff --git a/nixos/tests/curl-impersonate.nix b/nixos/tests/curl-impersonate.nix
+index d18fa665acee..04157ad29afe 100644
+--- a/nixos/tests/curl-impersonate.nix
++++ b/nixos/tests/curl-impersonate.nix
+@@ -122,7 +122,7 @@ let
+           pyyaml
+           pytest-asyncio
+           dpkt
+-          ts1-signatures
++          th1
+         ]
+       }"
+ 
+diff --git a/pkgs/development/python-modules/th1/default.nix b/pkgs/development/python-modules/th1/default.nix
+new file mode 100644
+index 000000000000..677cef8a8bca
+--- /dev/null
++++ b/pkgs/development/python-modules/th1/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  dpkt,
++  pyyaml,
++  pytestCheckHook,
++}:
++buildPythonPackage {
++  pname = "th1";
++  version = "0-unstable-2024-08-10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "yifeikong";
++    repo = "th1";
++    rev = "efa682bd37c668ae00d2225deb753e01f6cd1406";
++    hash = "sha256-fz5EFPO5UPPbFnqe4wE1y2lIROPByse9awyBa49o8ZE=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    dpkt
++    pyyaml
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    "test_nghttpd_log_parsing" # Attempts to load things from logs/ which it cannot find for some reason.
++  ];
++
++  meta = {
++    description = "TLS and HTTP signature and fingerprint library";
++    homepage = "https://github.com/yifeikong/th1";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/development/python-modules/ts1-signatures/default.nix b/pkgs/development/python-modules/ts1-signatures/default.nix
+deleted file mode 100644
+index fca8f786323b..000000000000
+--- a/pkgs/development/python-modules/ts1-signatures/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  setuptools,
+-  dpkt,
+-  pyyaml,
+-  pytestCheckHook,
+-}:
+-buildPythonPackage {
+-  pname = "ts1-signatures";
+-  version = "0-unstable-2024-08-10";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "yifeikong";
+-    repo = "th1";
+-    rev = "efa682bd37c668ae00d2225deb753e01f6cd1406";
+-    hash = "sha256-fz5EFPO5UPPbFnqe4wE1y2lIROPByse9awyBa49o8ZE=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    dpkt
+-    pyyaml
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  disabledTests = [
+-    "test_nghttpd_log_parsing" # Attempts to load things from logs/ which it cannot find for some reason.
+-  ];
+-
+-  meta = {
+-    description = "TLS and HTTP signature and fingerprint library";
+-    homepage = "https://github.com/yifeikong/th1";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 66acc4e78ea8..c998e887aa58 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -812,6 +812,7 @@ mapAliases {
+   treeo = throw "treeo has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
+   treex = throw "treex has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
+   trezor_agent = throw "'trezor_agent' has been renamed to/replaced by 'trezor-agent'"; # Converted to throw 2025-10-29
++  ts1-signatures = warnAlias "'ts1-signatures' has been renamed to 'th1'" th1; # Added 2026-11-07
+   tvdb_api = throw "'tvdb_api' has been renamed to/replaced by 'tvdb-api'"; # Converted to throw 2025-10-29
+   tweedledum = throw "'tweedledum' has been removed due to lack of upstream maintenance."; # Added 2025-11-22
+   twitter = throw "'twitter' has been removed because it was archived upstream"; # Added 2026-09-06
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebb6b0ca8d29..7c3880bb7302 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20888,6 +20888,8 @@ self: super: with self; {
+ 
+   tftpy = callPackage ../development/python-modules/tftpy { };
+ 
++  th1 = callPackage ../development/python-modules/th1 { };
++
+   theben-conexa-smgw = callPackage ../development/python-modules/theben-conexa-smgw { };
+ 
+   thefuzz = callPackage ../development/python-modules/thefuzz { };
+@@ -21456,8 +21458,6 @@ self: super: with self; {
+ 
+   trytond = callPackage ../development/python-modules/trytond { };
+ 
+-  ts1-signatures = callPackage ../development/python-modules/ts1-signatures { };
+-
+   tsfresh = callPackage ../development/python-modules/tsfresh { };
+ 
+   tsid = callPackage ../development/python-modules/tsid { inherit (pkgs) tsid; };
