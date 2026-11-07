@@ -1,15 +1,15 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
-Date: Sat, 07 Nov 2026 03:31:43 +0000
-Message-ID: <584231.c6701685291@nixpkgs.nixlore.dev>
-In-Reply-To: <584231@nixpkgs.nixlore.dev>
-References: <584231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amethyst-mod-manager-unfree: 2.6.1 -> 2.6.2
+Date: Sat, 07 Nov 2026 03:47:03 +0000
+Message-ID: <584230.c6701843542@nixpkgs.nixlore.dev>
+In-Reply-To: <584230@nixpkgs.nixlore.dev>
+References: <584230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231#issuecomment-6701685291
-X-GitHub-Login: goffrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584230#issuecomment-6701843542
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I already did the rewrite. Technically things still build with only the version bump (+ `pam` in buildInputs). The oo7-daemon-login thing fixes keyring unlock on login, and the dbus thing is just a cleanup.
+New rarfile introduced in python deps: https://github.com/ChrisDKN/Amethyst-Mod-Manager/commit/11e6e101ea0be5645cbc01f876567bab69155310
