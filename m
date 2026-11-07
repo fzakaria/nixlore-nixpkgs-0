@@ -1,38 +1,15 @@
-From: "lennart" <lennart@cope.cool>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/90] python3Packages.werkzeug: 3.1.8 -> 3.1.9
-Date: Sat, 07 Nov 2026 22:41:16 +0000
-Message-ID: <584726.patch.50029a4dd891@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/90] Merge staging-next into staging
+Date: Sat, 07 Nov 2026 22:41:17 +0000
+Message-ID: <584726.patch.7c490ec016f7@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/50029a4dd89104a79aafff05cff812467bb9dff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/7c490ec016f7797ce32863f394b7d011092bae82
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://werkzeug.palletsprojects.com/en/stable/changes/#version-3-1-9
----
- pkgs/development/python-modules/werkzeug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index 91f68d18880d..b68f0dc003f9 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -27,12 +27,12 @@
- 
- buildPythonPackage rec {
-   pname = "werkzeug";
--  version = "3.1.8";
-+  version = "3.1.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-m61hpCaNrBEvHFzUYwpW7eYBtu1CAwBneoaQg9cKTEQ=";
-+    hash = "sha256-Vcp8cKdWib6TeqJ/j/SwGPBv9IOPxzBFVgvw9aEpEGA=";
-   };
- 
-   build-system = [ flit-core ];
+[nixlore: commit 7c490ec016f7797ce32863f394b7d011092bae82 is a merge and has no patch of its own.]
