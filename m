@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilite: 3.6.4 -> 3.6.6
-Date: Sat, 07 Nov 2026 20:37:48 +0000
-Message-ID: <583117.c6712718940@nixpkgs.nixlore.dev>
-In-Reply-To: <583117@nixpkgs.nixlore.dev>
-References: <583117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.12.0 -> 2.13.0
+Date: Sat, 07 Nov 2026 23:32:19 +0000
+Message-ID: <583128.rc4504162574@nixpkgs.nixlore.dev>
+In-Reply-To: <583128.rc4498955704@nixpkgs.nixlore.dev>
+References: <583128@nixpkgs.nixlore.dev> <583128.rc4498955704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583117#issuecomment-6712718940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583128#discussion_r4504162574
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584679
+> diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
+> @@ -25,5 +25,20 @@
+>      machine.wait_for_open_port(3001)
+>  
+>      machine.succeed('curl --fail http://localhost:3001/api/health')
+> +
+> +    with subtest("Restarts after a restore-style shutdown"):
+
+I'll drop the test change and make sure it's merged.
