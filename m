@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.17.0 -> 1.17.1
-Date: Sat, 07 Nov 2026 19:20:15 +0000
-Message-ID: <584370.c6711896115@nixpkgs.nixlore.dev>
-In-Reply-To: <584370@nixpkgs.nixlore.dev>
-References: <584370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hentai-at-home: 1.6.5 -> 1.6.6
+Date: Sat, 07 Nov 2026 19:21:12 +0000
+Message-ID: <584339.r5814541568@nixpkgs.nixlore.dev>
+In-Reply-To: <584339@nixpkgs.nixlore.dev>
+References: <584339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584370#issuecomment-6711896115
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584339#pullrequestreview-5814541568
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bitbloxhub wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
+Client starts.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584339`
+Commit: `15191bd2085ec0bdf28731874f48aa9c554a7b25`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- hentai-at-home
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
