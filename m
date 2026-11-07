@@ -1,47 +1,55 @@
-From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
+From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 2.2.5 -> 2.2.6
-Date: Sat, 07 Nov 2026 04:55:28 +0000
-Message-ID: <584275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 2.2.5 -> 2.2.6
+Date: Sat, 07 Nov 2026 04:55:29 +0000
+Message-ID: <584275.patch.43155fb4b68a@nixpkgs.nixlore.dev>
+In-Reply-To: <584275@nixpkgs.nixlore.dev>
+References: <584275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584275/commits/43155fb4b68af7287d9c96b443f3584910cf13ee
 X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/anomalyco/opencode/compare/v2.2.5...v2.2.6
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v2.2.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584275
-base-commit: 31a2f466e408d78481351f61c16b2c9f8bed7d7d
+ pkgs/by-name/op/opencode/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index dcaf31b443c2..59e30d748996 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -79,9 +79,9 @@ let
+ 
+       outputHash =
+         if stdenv.hostPlatform.isLinux then
+-          "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA="
++          "sha256-UOF9owEBSuVKX/hBhef7Wr4ymlNgTL21BiVBr+9a8Zo="
+         else if stdenv.hostPlatform.isDarwin then
+-          "sha256-dIveiaiPFGSItwLyeMuPDxTE9gpvvnlTCB/+nG24qCc="
++          "sha256-6VvzodSiEko+Q9UldOJ0V4eV2Gd6JelpYNUMBnI5W/c="
+         else
+           throw "Unsupported platform";
+       outputHashMode = "recursive";
+@@ -89,7 +89,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "2.2.5";
++  version = "2.2.6";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/a1czcXi12KWPXcESqplNdOZcjEs8gWCMO7w4nQYLkw=";
++    hash = "sha256-6Of4/r4SKYtxMbHISu8/4yzSpCfHNGuTwfKdAKjNJnM=";
+   };
+ 
+   postPatch =
