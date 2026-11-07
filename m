@@ -1,73 +1,32 @@
-From: "Igor Voloc" <igor.voloc@ringcentral.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/44] opencode{,-desktop}: 1.18.4 -> 1.18.9
-Date: Sat, 07 Nov 2026 05:36:46 +0000
-Message-ID: <584289.patch.32acbc0f7be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/44] opencode: 1.18.9 -> 1.18.11
+Date: Sat, 07 Nov 2026 05:36:47 +0000
+Message-ID: <584289.patch.4935dce3cebd@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/32acbc0f7be87676c27f8fe713d2c90774068b4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/4935dce3cebdffdc9220e9d86f431ddbe9bf89d8
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v1.18.9
-
-Co-authored-by: Thierry Delafontaine <delafthi@pm.me>
-
-Assisted-by: OpenCode (openai/gpt-5.6-sol)
-(cherry picked from commit fc6181cbaaf8b13d2bf1a9033dbee7084496b1bc)
+(cherry picked from commit 9d590febde3a5eae8a2fbb70a45f5391bde62214)
 ---
- pkgs/by-name/op/opencode-desktop/package.nix | 6 ++++--
- pkgs/by-name/op/opencode/package.nix         | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-index ed92f8528acb..c655c6fc2e64 100644
---- a/pkgs/by-name/op/opencode-desktop/package.nix
-+++ b/pkgs/by-name/op/opencode-desktop/package.nix
-@@ -2,7 +2,7 @@
-   autoPatchelfHook,
-   bun,
-   copyDesktopItems,
--  electron_41,
-+  electron_42,
-   lib,
-   makeBinaryWrapper,
-   makeDesktopItem,
-@@ -17,7 +17,7 @@
- }:
- 
- let
--  electron = electron_41;
-+  electron = electron_42;
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode-desktop";
-@@ -47,10 +47,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   # resolve on glibc systems. They aren't loaded at runtime on the host libc anyway.
-   autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    NODE_OPTIONS = "--max-old-space-size=4096";
-     OPENCODE_CHANNEL = "prod";
-     MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-     OPENCODE_DISABLE_MODELS_FETCH = true;
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index f709a903f832..0d12b3ccd11c 100644
+index 0d12b3ccd11c..a45729f83de6 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
 @@ -17,7 +17,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "opencode";
--  version = "1.18.4";
-+  version = "1.18.9";
+-  version = "1.18.9";
++  version = "1.18.11";
  
    __structuredAttrs = true;
    strictDeps = true;
@@ -75,8 +34,8 @@ index f709a903f832..0d12b3ccd11c 100644
      owner = "anomalyco";
      repo = "opencode";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-tGMO5JktINO8kXAHFQftn+JCrzwvpmNipTa8V0aIfNI=";
-+    hash = "sha256-uvKzjPquhjm5OdDdoqexJQfDkN0OOXOW8RbdSka12NQ=";
+-    hash = "sha256-uvKzjPquhjm5OdDdoqexJQfDkN0OOXOW8RbdSka12NQ=";
++    hash = "sha256-Rg+NeRLeu0e+WSTZd8oJzV3XMMxXZCZ5LImDcCraX8g=";
    };
  
    node_modules = stdenv.mkDerivation {
@@ -84,8 +43,8 @@ index f709a903f832..0d12b3ccd11c 100644
      # NOTE: Required else we get errors that our fixed-output derivation references store paths
      dontFixup = true;
  
--    outputHash = "sha256-jMZSDlqNObSmWJZ0Xn0IwfYC2+mBbRYorfgD5Y2sHWs=";
-+    outputHash = "sha256-cXA4umq5rPApiQdpFGB8jGmFB+e1+WkoFZUXKak1za0=";
+-    outputHash = "sha256-cXA4umq5rPApiQdpFGB8jGmFB+e1+WkoFZUXKak1za0=";
++    outputHash = "sha256-lHr4g4Kw9CvyDHiuyuCDsyk9vOXzz/My5bI9/zd5aYE=";
      outputHashAlgo = "sha256";
      outputHashMode = "recursive";
    };
