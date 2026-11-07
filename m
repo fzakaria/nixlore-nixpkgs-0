@@ -1,61 +1,77 @@
-From: "asumbek" <asumbek@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rtw88_0-unstable-2026-02-12_=E2=86=92_0-unstabl?= =?utf-8?q?e-2026-10-25?=
-Date: Sat, 07 Nov 2026 12:31:44 +0000
-Message-ID: <584461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: 2.1.0 -> 2.1.1
+Date: Sat, 07 Nov 2026 12:34:02 +0000
+Message-ID: <584459.c6707001760@nixpkgs.nixlore.dev>
+In-Reply-To: <584459@nixpkgs.nixlore.dev>
+References: <584459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584461
-X-GitHub-Login: asumbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584459#issuecomment-6707001760
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-### Package name
+Command: `nixpkgs-review pr 584459`
+Commit: [`1f2f15f372a7bda709249cd34444f20241fa0635`](https://github.com/NixOS/nixpkgs/commit/1f2f15f372a7bda709249cd34444f20241fa0635) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f2f15f372a7bda709249cd34444f20241fa0635..pull/584459/head))
+Merge: [`781c6c755636a6127f9d99365c637594c242d8ca`](https://github.com/NixOS/nixpkgs/commit/781c6c755636a6127f9d99365c637594c242d8ca)
 
-rtw88
+Triggered by @Misaka13514 (54669781)
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/42372462536/attempts/1
 
-### Upstream version
+Download packages from cache:
 
-0-unstable-2026-10-25 (Oct. 25 2026)
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/105mc84axzn8xms77v3nc56x7alk8pbh-hyfetch-2.1.1-man \
+  /nix/store/cd37s6csipnipbkpa50aj9pwahrz07zr-hyfetch-2.1.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/aa5c9fyrakq704np9df8knl09rqs4cjj-hyfetch-2.1.1 \
+  /nix/store/rnn1h10iy1pbffzzksch6szg2qan57kc-hyfetch-2.1.1-man
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/7djyzaappamfrdw9j2xxqx90wfsvrmfi-hyfetch-2.1.1-man \
+  /nix/store/7772i9bwynd3gniazmji4767lkg3fp5b-hyfetch-2.1.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-### Nixpkgs version
-
-0-unstable-2026-02-12
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@TvoroG 
+- hyfetch
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- hyfetch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584461
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- hyfetch
