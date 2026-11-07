@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.4.3 -> 4.4.4
-Date: Sat, 07 Nov 2026 09:37:57 +0000
-Message-ID: <583531.merged.1794044277@nixpkgs.nixlore.dev>
-In-Reply-To: <583531@nixpkgs.nixlore.dev>
-References: <583531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lcms2: enable strictDeps, enable structuredAttrs, modernize
+Date: Sat, 07 Nov 2026 21:43:01 +0000
+Message-ID: <583540.r5815136886@nixpkgs.nixlore.dev>
+In-Reply-To: <583540@nixpkgs.nixlore.dev>
+References: <583540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583531
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583540#pullrequestreview-5815136886
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09060b0c1df17871798f7221b4313d9146da44f1.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
