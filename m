@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotop-c: 1.32 -> 1.33
-Date: Fri, 06 Nov 2026 17:56:15 +0000
-Message-ID: <582358.merged.1793987775@nixpkgs.nixlore.dev>
-In-Reply-To: <582358@nixpkgs.nixlore.dev>
-References: <582358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: 0.9.8 -> 0.10.0
+Date: Sat, 07 Nov 2026 06:40:33 +0000
+Message-ID: <582354.c6703480826@nixpkgs.nixlore.dev>
+In-Reply-To: <582354@nixpkgs.nixlore.dev>
+References: <582354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582354#issuecomment-6703480826
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ad4a947f38f63ed9fc48d963fa5bbd3b68d708.
+#583982
