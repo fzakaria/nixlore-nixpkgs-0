@@ -1,58 +1,24 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hentai-at-home: 1.6.5 -> 1.6.6
-Date: Sat, 07 Nov 2026 19:27:52 +0000
-Message-ID: <584654.patch.d454fe8b330e@nixpkgs.nixlore.dev>
-In-Reply-To: <584654@nixpkgs.nixlore.dev>
-References: <584654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] llvmPackages_18.compiler-rt: fix Darwin build
+Date: Sat, 07 Nov 2026 19:29:59 +0000
+Message-ID: <584655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584654/commits/d454fe8b330e7510e200cea853a82d5a31ae5d83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584655
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://forums.e-hentai.org/index.php?showtopic=234458
-(cherry picked from commit 15191bd2085ec0bdf28731874f48aa9c554a7b25)
----
- pkgs/by-name/he/hentai-at-home/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523142.
 
-diff --git a/pkgs/by-name/he/hentai-at-home/package.nix b/pkgs/by-name/he/hentai-at-home/package.nix
-index 7dfb5ac2f0db..aa30174377ac 100644
---- a/pkgs/by-name/he/hentai-at-home/package.nix
-+++ b/pkgs/by-name/he/hentai-at-home/package.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
-   stdenvNoCC,
--  fetchzip,
-+  fetchurl,
-+  unzip,
-   jdk_headless,
-   makeWrapper,
-   buildPackages,
-@@ -9,15 +10,18 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "hentai-at-home";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
--  src = fetchzip {
--    url = "https://repo.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
--    hash = "sha512-oKyvzHZTPwSTcjsNOQ0LIl6rV+b7JDnuWbYKFogWWkyKcR/xDcNPNhUrKv8QLH6a1AQ2T8DYkxcJYnjhgsaovA==";
--    stripRoot = false;
-+  src = fetchurl {
-+    url = "https://upld.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
-+    # sha256 from upstream: https://e-hentai.org/hentaiathome.php
-+    hash = "sha256-WyfjAC4d6OHTaKKU0koLac89wcvJchxlySt1DmUoGoc=";
-   };
- 
-+  sourceRoot = ".";
-+
-   nativeBuildInputs = [
-+    unzip
-     jdk_headless
-     makeWrapper
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584655
+base-commit: accaf9284c9a550729272efc7aa3b3853131e9d4
