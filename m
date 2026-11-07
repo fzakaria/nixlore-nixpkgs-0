@@ -1,72 +1,56 @@
-From: "whoomee" <git@miglix.eu>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.geopandas: 1.1.4 -> 1.2.0
-Date: Sat, 07 Nov 2026 18:19:59 +0000
-Message-ID: <584622.patch.b5ecfe96d6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <584622@nixpkgs.nixlore.dev>
-References: <584622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dragonfly: rename to dragonfly2
+Date: Sat, 07 Nov 2026 18:20:37 +0000
+Message-ID: <584623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584622/commits/b5ecfe96d6addb3778d75524233cbc7c48a46757
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584623
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/geopandas/default.nix      | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ZHF: #584347
 
-diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
-index dd0ea0aa62f8..d17501cc60fc 100644
---- a/pkgs/development/python-modules/geopandas/default.nix
-+++ b/pkgs/development/python-modules/geopandas/default.nix
-@@ -4,7 +4,8 @@
-   fetchFromGitHub,
- 
-   # build-system
--  setuptools,
-+  hatchling,
-+  hatch-vcs,
- 
-   # dependencies
-   packaging,
-@@ -32,17 +33,20 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "geopandas";
--  version = "1.1.4";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "geopandas";
-     repo = "geopandas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7XWPPLuJjc6x+Vb16z0bEjYe1lX710vz5Rwjg/WFHH0=";
-+    hash = "sha256-KXFNAsbeDLUupQSFnUSrvnSXqr5b8WUeDYaFbBvj9Xo=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
-   dependencies = [
-     packaging
-@@ -84,6 +88,15 @@ buildPythonPackage (finalAttrs: {
-     "test_read_file_url"
-   ];
- 
-+  disabledTestPaths = [
-+    # ValueError: 'mask' parameter requires Shapely >= 2.0
-+    "geopandas/io/tests/test_file.py"
-+    # ValueError: No geometry column found in the Arrow table.
-+    "geopandas/io/tests/test_geoarrow.py"
-+    # requires geodatasets, causing infinite recursion
-+    "geopandas/tests/test_plotting.py"
-+  ];
-+
-   enabledTestPaths = [ "geopandas" ];
- 
-   pythonImportsCheck = [ "geopandas" ];
+Hydra build: https://hydra.nixos.org/build/351524780
+Cause: pythonRuntimeDepsCheck fails: the PyPI project is called dragonfly2, so no package metadata is found for pname dragonfly
+Fix: Rename the package to the normalized PyPI name dragonfly2 and keep an implicit alias `dragonfly = dragonfly2`
+Tested: `nix-build -A python313Packages.dragonfly2` on x86_64-linux; `nixpkgs-review rev HEAD --systems x86_64-linux` (2 rebuild(s), no new failures)
+
+AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584623
+base-commit: ed0301bb23158f6693450944e43f31e9297afbc8
