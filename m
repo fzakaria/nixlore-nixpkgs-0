@@ -1,17 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fickling: 0.1.12 -> 0.1.13
-Date: Sat, 07 Nov 2026 18:46:45 +0000
-Message-ID: <584493.r5814395837@nixpkgs.nixlore.dev>
-In-Reply-To: <584493@nixpkgs.nixlore.dev>
-References: <584493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: add reload triggers
+Date: Sat, 07 Nov 2026 18:59:06 +0000
+Message-ID: <584510.rc4503316467@nixpkgs.nixlore.dev>
+In-Reply-To: <584510.rc4502442769@nixpkgs.nixlore.dev>
+References: <584510@nixpkgs.nixlore.dev> <584510.rc4502442769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584493#pullrequestreview-5814395837
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584510#discussion_r4503316467
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -881,6 +881,15 @@ in
+>                  "crowdsec-setup.service"
+>                ];
+>  
+> +              reloadTriggers = [
+> +                cfg.extraGroups
+> +                cfg.name
+> +                cfg.readOnlyPaths
+> +
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+hm... fair point https://public-files.tornaxo7.de/emojis/thonk.png One second, I'll add them
