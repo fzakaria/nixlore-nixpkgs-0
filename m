@@ -1,58 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] merkaartor: fix desktop icon
-Date: Sat, 07 Nov 2026 10:51:59 +0000
-Message-ID: <584377.patch.a74230f329fd@nixpkgs.nixlore.dev>
-In-Reply-To: <584377@nixpkgs.nixlore.dev>
-References: <584377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wgnord: 0.2.2 -> 0.2.2-unstable-2026-11-01
+Date: Sat, 07 Nov 2026 10:52:20 +0000
+Message-ID: <584378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584377/commits/a74230f329fd12bbabb78c53d52b780947e2cc9a
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584378
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch fixes `app_id` under Wayland for runtime desktop icon. Previously
-`WAYLAND_DEBUG=client merkaartor |& grep app_id` would show `"org.merkaartor."`
----
- .../me/merkaartor/desktop-filename.patch        | 17 +++++++++++++++++
- pkgs/by-name/me/merkaartor/package.nix          |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/me/merkaartor/desktop-filename.patch
+wgnord 0.2.2 identifies itself as NordApp 3.18.5. NordVPN's credentials API now returns the literal string "DEPRECATED" as nordlynx_private_key for that client version, so `wgnord c` writes `PrivateKey = DEPRECATED` and `wg setconf` rejects the config.
 
-diff --git a/pkgs/by-name/me/merkaartor/desktop-filename.patch b/pkgs/by-name/me/merkaartor/desktop-filename.patch
-new file mode 100644
-index 000000000000..b34d2070faff
---- /dev/null
-+++ b/pkgs/by-name/me/merkaartor/desktop-filename.patch
-@@ -0,0 +1,17 @@
-+diff --git i/src/Main.cpp w/src/Main.cpp
-+index 76ad20da..b8cad3d3 100644
-+--- i/src/Main.cpp
-++++ w/src/Main.cpp
-+@@ -129,6 +129,7 @@ int main(int argc, char** argv)
-+ 
-+     QCoreApplication::setOrganizationName("Merkaartor");
-+     QCoreApplication::setOrganizationDomain("merkaartor.org");
-++    QGuiApplication::setDesktopFileName("org.merkaartor.merkaartor");
-+ #ifdef FRISIUS_BUILD
-+     QCoreApplication::setApplicationName("Frisius");
-+ #else
-+@@ -294,4 +295,3 @@ int main(int argc, char** argv)
-+ 
-+     return x;
-+ }
-+-
-diff --git a/pkgs/by-name/me/merkaartor/package.nix b/pkgs/by-name/me/merkaartor/package.nix
-index 2e8562f0bb99..14e2eb697d4d 100644
---- a/pkgs/by-name/me/merkaartor/package.nix
-+++ b/pkgs/by-name/me/merkaartor/package.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/openstreetmap/merkaartor/commit/28cca84e9f5db0aaba87c2084ed32f9677598823.diff";
-       hash = "sha256-so0La5djYhWF6NqLpShWa3vGl5A2jkS3Xwg5Pe1yse4=";
-     })
-+    # calls `app.setDesktopFileName` - distros that don't wrap the binary apparently don't need this.
-+    ./desktop-filename.patch
-   ];
- 
-   # protobuf's headers pull in abseil, and the abseil in nixpkgs is built as
+Upstream has not tagged a release since 0.2.2. A GitHub workflow bumps the User-Agent version on master instead, so track master and add unstableGitUpdater to keep following those bumps.
+
+https://github.com/phirecc/wgnord/issues/14 asked having releases following each User-Agent bump but got no answer.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584378
+base-commit: 765fbfe5a451f5de4b99659ed9f668e2e593f74c
