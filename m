@@ -1,27 +1,27 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waybar: 0.15.0 -> 0.16.0
-Date: Sat, 07 Nov 2026 11:00:26 +0000
-Message-ID: <583754.rc4501412416@nixpkgs.nixlore.dev>
-In-Reply-To: <583754.rc4501374781@nixpkgs.nixlore.dev>
-References: <583754@nixpkgs.nixlore.dev> <583754.rc4501374781@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 11:10:23 +0000
+Message-ID: <583754.c6706041444@nixpkgs.nixlore.dev>
+In-Reply-To: <583754@nixpkgs.nixlore.dev>
+References: <583754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583754#discussion_r4501412416
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583754#issuecomment-6706041444
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
-> @@ -63,37 +65,39 @@
-> [...]
->        inherit version;
->  
->        src = fetchFromGitHub {
->          owner = "LukashonakV";
->          repo = "cava";
-> -        tag = "v${version}";
-> -        hash = "sha256-IX1B375gTwVDRjpRfwKGuzTAZOV2pgDWzUd4bW2cTDU=";
-> +        rev = "${version}";
+## `nixpkgs-review` result
 
-Good point for both, done!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583754`
+Commit: `0987880e58964420e8ce164b45b5e75cefd6c7d3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- waybar
