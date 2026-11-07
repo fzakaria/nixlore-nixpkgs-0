@@ -1,54 +1,103 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebox: 0.26.2 -> 0.27.1
-Date: Sat, 07 Nov 2026 14:52:20 +0000
-Message-ID: <584524.patch.9e1b965c3aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <584524@nixpkgs.nixlore.dev>
-References: <584524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 335 -> 337
+Date: Sat, 07 Nov 2026 14:58:29 +0000
+Message-ID: <584520.c6708575746@nixpkgs.nixlore.dev>
+In-Reply-To: <584520@nixpkgs.nixlore.dev>
+References: <584520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584524/commits/9e1b965c3aa496b3536c942b0cadaba9b5b0b9ac
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584520#issuecomment-6708575746
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sysadminsmedia/homebox/compare/v0.26.2...v0.27.1
----
- pkgs/by-name/ho/homebox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 900dd2a21b5456458c2e1eacfdeb4f7f087991ef → 768cd448fe52841cc4722dbe18fd38ee37a8eee6
+```sh
+npb -s x86_64-linux -s aarch64-linux --base 900dd2a21b5456458c2e1eacfdeb4f7f087991ef --head f4139dd1d47863657faf441cf92f3a9864856569 --patch f4139dd1d47863657faf441cf92f3a9864856569...768cd448fe52841cc4722dbe18fd38ee37a8eee6
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-index 3c895adea089..ae0071014543 100644
---- a/pkgs/by-name/ho/homebox/package.nix
-+++ b/pkgs/by-name/ho/homebox/package.nix
-@@ -13,18 +13,18 @@
- }:
- let
-   pname = "homebox";
--  version = "0.26.2";
-+  version = "0.27.1";
-   src = fetchFromGitHub {
-     owner = "sysadminsmedia";
-     repo = "homebox";
-     tag = "v${version}";
--    hash = "sha256-JUhRpUWbydy28Xw7j6oCKJLBmaOxcruWAdkqm+hvouY=";
-+    hash = "sha256-dsZurmNjtJ8Dzpu/SPipI2/0ucZe/eQ5/sOdUovW6fo=";
-   };
- in
- buildGoModule {
-   inherit pname version src;
- 
--  vendorHash = "sha256-peQaPSbxGn8MnbZPqCi5ptW+dMh9l4W1hB6HqBLTqh4=";
-+  vendorHash = "sha256-1vpEn0KqzAn0aMdvb134zD2OwPSutB16aLm163nuCLw=";
-   modRoot = "backend";
-   # the goModules derivation inherits our buildInputs and buildPhases
-   # Since we do pnpm thing in those it fails if we don't explicitly remove them
-@@ -42,7 +42,7 @@ buildGoModule {
-     src = "${src}/frontend";
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-oHS2uMWyuqpiK7yWznmZ2mgxPJpWsyOZL2wz6zBu0cc=";
-+    hash = "sha256-irtyrx4gK2G6eZdscG+yghzgxnjbpAp0sGhkuaPt3/A=";
-   };
-   pnpmRoot = "../frontend";
- 
+### `x86_64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
+
+### `aarch64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
