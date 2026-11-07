@@ -1,19 +1,16 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ATLauncher: networking is completely broken
-Date: Fri, 06 Nov 2026 07:44:08 +0000
-Message-ID: <536972.c6679898058@nixpkgs.nixlore.dev>
-In-Reply-To: <536972@nixpkgs.nixlore.dev>
-References: <536972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fickling: 0.1.11 -> 0.1.12
+Date: Sat, 07 Nov 2026 01:43:55 +0000
+Message-ID: <536985.c6700530658@nixpkgs.nixlore.dev>
+In-Reply-To: <536985@nixpkgs.nixlore.dev>
+References: <536985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536972#issuecomment-6679898058
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536985#issuecomment-6700530658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, thanks for putting up the report!
-
-If going into nixpkgs, this should be paired with an `updateScript` that updates this hash along with a version bump. That'll make it much less brittle.
-
-I've asked upstream if they think it's reasonable to patch this, or some change can be made to allowlist Nix hashes (unlikely).
+Successfully created backport PR for `release-26.05`:
+- #584235
