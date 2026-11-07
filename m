@@ -1,17 +1,55 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 26.11 - Zero Hydra Failures
-Date: Sat, 07 Nov 2026 09:24:03 +0000
-Message-ID: <584347.c6705018181@nixpkgs.nixlore.dev>
-In-Reply-To: <584347@nixpkgs.nixlore.dev>
-References: <584347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fpc: save $SDKROOT in config
+Date: Sat, 07 Nov 2026 09:25:08 +0000
+Message-ID: <584348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584347#issuecomment-6705018181
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584348
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The main goal of this PR is to embed the Darwin SDK path (`${apple-sdk.sdkroot}`) in FPC’s installed configuration files using `-XR` argument.
 
-https://discourse.nixos.org/t/zero-hydra-failures-26-11-edition/81027/1
+Downstream packages then no longer need to export SDK-related linker flags in their build scripts. This [confuses](https://github.com/NixOS/nixpkgs/pull/577231#discussion_r4348201395) people and looks hacky.
+
+Also this reverts/simplifies changes I've introduced in https://github.com/NixOS/nixpkgs/pull/577231.
+
+Implementation and validation were AI-assisted using Copilot.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584348
+base-commit: ccbec447d3f61af773548fb3e9fc92b7c1a6ffd0
