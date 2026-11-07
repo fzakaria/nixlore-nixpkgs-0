@@ -1,19 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: fix build with system libs
-Date: Sat, 07 Nov 2026 09:47:35 +0000
-Message-ID: <584295.r5811393591@nixpkgs.nixlore.dev>
-In-Reply-To: <584295@nixpkgs.nixlore.dev>
-References: <584295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: 2026.84.0 -> 2026.92.0
+Date: Sat, 07 Nov 2026 09:48:16 +0000
+Message-ID: <584309.r5811404046@nixpkgs.nixlore.dev>
+In-Reply-To: <584309@nixpkgs.nixlore.dev>
+References: <584309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584295#pullrequestreview-5811393591
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584309#pullrequestreview-5811404046
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Builds on x86_64-linux, LGTM.
-
-Unrelated change, but could we also add the fix below to the postInstall? It would break if the build platform can't execute the binary.
+Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
