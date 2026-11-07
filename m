@@ -1,98 +1,63 @@
-From: "Ben Merritt" <ben@haradion.net>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4v: add Linux desktop entries
-Date: Sat, 07 Nov 2026 16:59:50 +0000
-Message-ID: <584574.patch.3aae2342edcc@nixpkgs.nixlore.dev>
-In-Reply-To: <584574@nixpkgs.nixlore.dev>
-References: <584574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-versioned: remove
+Date: Sat, 07 Nov 2026 17:03:01 +0000
+Message-ID: <584575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584574/commits/3aae2342edccc00eb187bab84645397a868f2958
-X-GitHub-Login: blm768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584575
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p4/p4v/linux.nix       |  6 ++++++
- pkgs/by-name/p4/p4v/p4admin.desktop | 13 +++++++++++++
- pkgs/by-name/p4/p4v/p4merge.desktop | 13 +++++++++++++
- pkgs/by-name/p4/p4v/p4v.desktop     | 13 +++++++++++++
- 4 files changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/p4/p4v/p4admin.desktop
- create mode 100644 pkgs/by-name/p4/p4v/p4merge.desktop
- create mode 100644 pkgs/by-name/p4/p4v/p4v.desktop
+ZHF: #584347
 
-diff --git a/pkgs/by-name/p4/p4v/linux.nix b/pkgs/by-name/p4/p4v/linux.nix
-index 665bf22da20f..2368f8348566 100644
---- a/pkgs/by-name/p4/p4v/linux.nix
-+++ b/pkgs/by-name/p4/p4v/linux.nix
-@@ -109,6 +109,12 @@ stdenv.mkDerivation {
-     for f in p4admin p4merge p4v p4vc; do
-       ln -s ${unwrapped}/bin/$f $out/bin
-     done
-+    mkdir -p $out/share
-+    ln -s ${unwrapped}/lib/P4VResources/icons $out/share/icons
-+    mkdir -p $out/share/applications
-+    substituteAll ${./p4v.desktop} $out/share/applications/p4v.desktop
-+    substituteAll ${./p4admin.desktop} $out/share/applications/p4admin.desktop
-+    substituteAll ${./p4merge.desktop} $out/share/applications/p4merge.desktop
-   '';
-   preferLocalBuild = true;
- 
-diff --git a/pkgs/by-name/p4/p4v/p4admin.desktop b/pkgs/by-name/p4/p4v/p4admin.desktop
-new file mode 100644
-index 000000000000..a0c24a1bc201
---- /dev/null
-+++ b/pkgs/by-name/p4/p4v/p4admin.desktop
-@@ -0,0 +1,13 @@
-+[Desktop Entry]
-+Name=P4Admin
-+Version=@version@
-+Name[en_GB]=P4Admin
-+GenericName=Perforce Administrative Tool
-+GenericName[en_GB]=Perforce Administrative Tool
-+Comment=Administer Perforce Servers
-+Type=Application
-+Exec=@out@/bin/p4admin %U
-+TryExec=@out@/bin/p4admin
-+Icon=@out@/share/icons/p4admin.png
-+Terminal=false
-+Categories=Development;RevisionControl;Qt;
-diff --git a/pkgs/by-name/p4/p4v/p4merge.desktop b/pkgs/by-name/p4/p4v/p4merge.desktop
-new file mode 100644
-index 000000000000..5dc4051eb6fe
---- /dev/null
-+++ b/pkgs/by-name/p4/p4v/p4merge.desktop
-@@ -0,0 +1,13 @@
-+[Desktop Entry]
-+Name=P4Merge
-+Version=@version@
-+Name[en_GB]=P4Merge
-+GenericName=Perforce Merge Tool
-+GenericName[en_GB]=Perforce Merge Tool
-+Comment=Diff and merge files
-+Type=Application
-+Exec=@out@/bin/p4merge %U
-+TryExec=@out@/bin/p4merge
-+Icon=@out@/share/icons/p4merge.png
-+Terminal=false
-+Categories=Development;RevisionControl;Qt;
-diff --git a/pkgs/by-name/p4/p4v/p4v.desktop b/pkgs/by-name/p4/p4v/p4v.desktop
-new file mode 100644
-index 000000000000..f2a5fd8deab2
---- /dev/null
-+++ b/pkgs/by-name/p4/p4v/p4v.desktop
-@@ -0,0 +1,13 @@
-+[Desktop Entry]
-+Name=P4V
-+Version=@version@
-+Name[en_GB]=P4V
-+GenericName=Perforce Visual Client
-+GenericName[en_GB]=Perforce Visual Client
-+Comment=Interact with Perforce repositories
-+Type=Application
-+Exec=@out@/bin/p4v %U
-+TryExec=@out@/bin/p4v
-+Icon=@out@/share/icons/p4v.png
-+Terminal=false
-+Categories=Development;RevisionControl;Qt;
+Hydra build: https://hydra.nixos.org/build/350250181
+
+Remove `python3Packages.flask-versioned` instead of fixing it:
+
+- Upstream (pilt/flask-versioned) has had no commit since 2015-01-13; the packaged revision is from 2010-12-21 and the last PyPI release (0.9.4) is from 2010.
+- The package has no maintainers and nothing in nixpkgs references it.
+- Fixing the build would need patches for setuptools 83 (`pkg_resources`, date-tagged metadata version) on top of an unmaintained package.
+
+An alias throwing a removal message is added to `python-aliases.nix`.
+
+Tested: `nix-env -qaP -f .` evaluates without errors on x86_64-linux and `python313Packages.flask-versioned` now throws the removal message.
+
+AI disclosure: this change and description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the results myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584575
+base-commit: d63e5b96ca17ae27b5d248d29564e31ff7a83f02
