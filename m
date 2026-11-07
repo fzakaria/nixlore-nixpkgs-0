@@ -1,15 +1,15 @@
-From: "frske" <frske@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prowlarr: harden systemd unit
-Date: Fri, 06 Nov 2026 22:13:35 +0000
-Message-ID: <579557.c6697162301@nixpkgs.nixlore.dev>
-In-Reply-To: <579557@nixpkgs.nixlore.dev>
-References: <579557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groonga: 16.1.3 -> 16.1.4
+Date: Sat, 07 Nov 2026 15:36:41 +0000
+Message-ID: <579567.merged.1794065801@nixpkgs.nixlore.dev>
+In-Reply-To: <579567@nixpkgs.nixlore.dev>
+References: <579567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579557#issuecomment-6697162301
-X-GitHub-Login: frske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579567
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it is worth, I do have the same change in my configuration, and nothing broke so far. Not a maintainer but this can be merged without problems.
+Merged into master as 2213f1d71420b62612345d67c252eb333652f772.
