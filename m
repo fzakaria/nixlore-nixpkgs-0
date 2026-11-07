@@ -1,31 +1,19 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tvnamer: fix build
-Date: Sat, 07 Nov 2026 21:28:02 +0000
-Message-ID: <584703.patch.b5ad91cb46ac@nixpkgs.nixlore.dev>
-In-Reply-To: <584703@nixpkgs.nixlore.dev>
-References: <584703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/castsponsorskip: fix config generation
+Date: Sat, 07 Nov 2026 21:30:44 +0000
+Message-ID: <584689.r5815099071@nixpkgs.nixlore.dev>
+In-Reply-To: <584689@nixpkgs.nixlore.dev>
+References: <584689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584703/commits/b5ad91cb46ace6844c73e1063fe52fe111bdeaee
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584689#pullrequestreview-5815099071
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tv/tvnamer/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/tv/tvnamer/package.nix b/pkgs/by-name/tv/tvnamer/package.nix
-index 5e5e3e8a940a..18ac64a6de38 100644
---- a/pkgs/by-name/tv/tvnamer/package.nix
-+++ b/pkgs/by-name/tv/tvnamer/package.nix
-@@ -17,6 +17,8 @@ let
-           sha256 = "sha256-gTAjJpaGBF+OAeIonMHn6a5asi3dHihJqQk6s6tycOs=";
-         };
- 
-+        patches = [ ];
-+
-         nativeBuildInputs = with final; [
-           setuptools
-         ];
+Thanks for the fix. I am not actually using custom config so that slipped through my testing :(
+
+Reviewed-by: wariuccio <wariuccio@users.noreply.github.com>
