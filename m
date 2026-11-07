@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nextcloud35Packages.apps.recognize: init at 13.2.0, nextcloud34.packages.apps.recognize: 12.0.0 -> 12.0.3
-Date: Sat, 07 Nov 2026 09:41:36 +0000
-Message-ID: <584086.merged.1794044496@nixpkgs.nixlore.dev>
-In-Reply-To: <584086@nixpkgs.nixlore.dev>
-References: <584086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 2.2.1 -> 2.2.2
+Date: Sat, 07 Nov 2026 11:21:17 +0000
+Message-ID: <584094.r5811898553@nixpkgs.nixlore.dev>
+In-Reply-To: <584094@nixpkgs.nixlore.dev>
+References: <584094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584086
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584094#pullrequestreview-5811898553
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fb06c97985a67224c3de916d0f67817f01363c5a.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
