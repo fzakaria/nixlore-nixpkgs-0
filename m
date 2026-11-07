@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvm: fix darwin tests with __darwinAllowLocalNetworking = true;
-Date: Sat, 07 Nov 2026 04:36:09 +0000
-Message-ID: <584250.merged.1794026169@nixpkgs.nixlore.dev>
-In-Reply-To: <584250@nixpkgs.nixlore.dev>
-References: <584250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvm: 0.9.4 -> 0.9.5
+Date: Sat, 07 Nov 2026 04:44:54 +0000
+Message-ID: <584248.c6702405516@nixpkgs.nixlore.dev>
+In-Reply-To: <584248@nixpkgs.nixlore.dev>
+References: <584248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584250
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584248#issuecomment-6702405516
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a5919dd47d8ddb07c74127afbaa1f859a93e699.
+failure fix merged here https://github.com/NixOS/nixpkgs/pull/584250
+
+@NixOS/nixpkgs-merge-bot merge
