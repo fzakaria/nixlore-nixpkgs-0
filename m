@@ -1,50 +1,48 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "thejesh23" <thejesh23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arf: fix build with system libs
-Date: Sat, 07 Nov 2026 21:05:02 +0000
-Message-ID: <584690.patch.f8d7778896ad@nixpkgs.nixlore.dev>
-In-Reply-To: <584690@nixpkgs.nixlore.dev>
-References: <584690@nixpkgs.nixlore.dev>
+Subject: nixos/httpd: logFormat = "none" still writes access.log
+Date: Sat, 07 Nov 2026 21:11:29 +0000
+Message-ID: <584691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584690/commits/f8d7778896adcb6a29079459fd53b085fdc34f05
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584691
+X-GitHub-Login: thejesh23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rustPlatform.cargoSetupHook` now forces several common C libraries to
-be linked to the Nixpkgs library rather than the vendored library.
----
- pkgs/by-name/ar/arf/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ar/arf/package.nix b/pkgs/by-name/ar/arf/package.nix
-index f0ccae9d1333..f9a121e56d9c 100644
---- a/pkgs/by-name/ar/arf/package.nix
-+++ b/pkgs/by-name/ar/arf/package.nix
-@@ -8,6 +8,8 @@
-   coreutils,
-   writableTmpDirAsHomeHook,
-   air-formatter,
-+  pkg-config,
-+  sqlite,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -35,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
-   '';
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-   # The tests spawn R and the R packages `dplyr`/`askpass` (plus their
-   # transitive dependencies). `R` in `buildInputs` is needed so that R's setup
-   # hook populates `R_LIBS_SITE`; `R` in `nativeCheckInputs` is needed so that
-@@ -43,6 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     R
-     rPackages.askpass
-     rPackages.dplyr
-+    sqlite
-   ];
- 
-   nativeCheckInputs = [
+- Unstable (26.11)
+
+### Describe the bug
+
+`logFormat = "none"` is documented to disable access logging entirely, but:
+
+- with `logPerVirtualHost = true` (the default), every virtual host still writes its own access and error log;
+- with `logPerVirtualHost = false`, the module emits `CustomLog <logDir>/access.log none`, and Apache treats `none` as a literal format, appending `none` to `access.log` on every request.
+
+Log rotation is turned off for `none`, so these files grow without bound.
+
+### Steps to reproduce
+
+1. `services.httpd.enable = true; services.httpd.logFormat = "none";` (optionally `logPerVirtualHost = false;`)
+2. Send a few requests.
+3. `cat /var/log/httpd/access*.log`
+
+### Expected behaviour
+
+No access log is written.
+
+### Additional context
+
+Found by reading the module on master (3da79ecf); reproduced in a NixOS VM test. Investigated with AI assistance (Claude Code, claude-opus-5-5) and reviewed by me.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a duplicate of an existing issue.
+- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
+- [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/584691
