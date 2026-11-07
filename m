@@ -1,54 +1,31 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/44] opencode{,-desktop}: 1.17.4 -> 1.17.7
-Date: Sat, 07 Nov 2026 05:36:31 +0000
-Message-ID: <584289.patch.5c23f099e079@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/44] opencode: remove superherointj from maintainers
+Date: Sat, 07 Nov 2026 05:36:32 +0000
+Message-ID: <584289.patch.ce09405ddc0e@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/5c23f099e079ee7d25c7d45d0716bdd0c8a73a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/ce09405ddc0e2d32a2d4dcfe0cc870833edcf498
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v1.17.5
-https://github.com/anomalyco/opencode/releases/tag/v1.17.6
-https://github.com/anomalyco/opencode/releases/tag/v1.17.7
-
-(cherry picked from commit f31ccd0b1747743a2d7c8f4a720c6161ab2a16ae)
+(cherry picked from commit 1098d335bc4456e2e612a4b77212309a73524022)
 ---
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index a41a8aeeabdb..0388c7f8f58e 100644
+index 0388c7f8f58e..10acdeb271a2 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.17.4";
-+  version = "1.17.7";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ppWpyi1iGmL5UF6FuERf7tnN9kRkphaiyN3IoHcFY6A=";
-+    hash = "sha256-rTeJuwqc11r6Xiksfg5IoTezK2ZtG3GlenQCxTW04P4=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-V9LtFMyZj/rYXZ2R+ALbAL5yCZF58DZdCRg2KqdGVqs=";
-+    outputHash = "sha256-DntnRo2N32nhjv8YxedIbRMtEkSsXAOrpFmK6six/g4=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+@@ -203,7 +203,6 @@ stdenv.mkDerivation (finalAttrs: {
+       delafthi
+       DuskyElf
+       graham33
+-      superherointj
+     ];
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     platforms = [
