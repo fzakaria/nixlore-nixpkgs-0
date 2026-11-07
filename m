@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi-pack: 0.7.11 -> 0.7.12
-Date: Fri, 06 Nov 2026 19:31:04 +0000
-Message-ID: <583928.merged.1793993464@nixpkgs.nixlore.dev>
-In-Reply-To: <583928@nixpkgs.nixlore.dev>
-References: <583928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_opencode_1.15.10_=E2=86=92_1.19.5?=
+Date: Sat, 07 Nov 2026 05:43:08 +0000
+Message-ID: <583929.c6702946086@nixpkgs.nixlore.dev>
+In-Reply-To: <583929@nixpkgs.nixlore.dev>
+References: <583929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583928
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583929#issuecomment-6702946086
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4340a16d38fc6804e23e5bcfc6834882cfdf9f57.
+I opened a backport to bump the version on stable to the latest v1 release (1.19.3). From here on, we're moving forward with v2. If you want the most recent v1 version, I'd suggest using [numtide/llm-agents.nix](https://github.com/numtide/llm-agents.nix).
