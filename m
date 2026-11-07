@@ -1,57 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] amethyst-mod-manager{,-unfree}: 2.6.1 -> 2.6.2, format, unfree no auto update, versionCheckHook, add maintainer, system sqlite
-Date: Sat, 07 Nov 2026 12:10:46 +0000
-Message-ID: <584263.r5812112983@nixpkgs.nixlore.dev>
-In-Reply-To: <584263@nixpkgs.nixlore.dev>
-References: <584263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.2.5 -> 2.2.6
+Date: Sat, 07 Nov 2026 16:08:07 +0000
+Message-ID: <584275.r5813488314@nixpkgs.nixlore.dev>
+In-Reply-To: <584275@nixpkgs.nixlore.dev>
+References: <584275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584263#pullrequestreview-5812112983
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584275#pullrequestreview-5813488314
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks good.
+**nitpick (non-blocking):** The commit message is missing `Diff:` and `Changelog:` lines.
 
-I submitted a change upstream to check for version info, so please add this:
-
-``` diff
---- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
-+++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-@@ -19,6 +19,7 @@
-   rustPlatform,
-   umu-launcher,
-   util-linux,
-+  versionCheckHook,
-   vgmstream,
-   winetricks,
-   xdg-utils,
-@@ -73,9 +74,6 @@
-     qt6.qtbase
-   ];
- 
--  # no tests
--  doCheck = false;
--
-   postFixup = ''
-     makeWrapperArgs+=(
-         --prefix PYTHONPATH : "$program_PYTHONPATH"
-@@ -127,6 +125,11 @@
-     "run_qt"
-   ];
- 
-+  # no upstream tests; only run the version check
-+  nativeCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/amethyst-mod-manager-cli";
-+  versionCheckProgramArg = "--version";
-+
-   runtimeInputs = [
-     _7zz
-     bash
+Several previous opencode bumps include them ([744d7b7a3369](https://github.com/NixOS/nixpkgs/commit/744d7b7a33699704e85160f7f64282dc8e9aa463), [8117fff20097](https://github.com/NixOS/nixpkgs/commit/8117fff20097e840a7872c4c4e41a91fb3d81cf2)), and [CONTRIBUTING](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages) asks simple version updates to reference the changelog. This file hasn't been consistent about it, though.
 
 ```
+Diff: https://github.com/anomalyco/opencode/compare/v2.2.5...v2.2.6
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v2.2.6
+```
 
-Also please add me to maintainers, and ensure the automation/AI policy is checked. Thanks.
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
