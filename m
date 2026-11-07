@@ -1,45 +1,64 @@
 From: "thejesh23" <thejesh23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/duckdns: token sent with TLS verification disabled
-Date: Sat, 07 Nov 2026 21:11:32 +0000
-Message-ID: <584693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/httpd: don't write access log when logFormat is "none"
+Date: Sat, 07 Nov 2026 21:11:48 +0000
+Message-ID: <584694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584694
 X-GitHub-Login: thejesh23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes #584691
 
-- Unstable (26.11)
+When `logFormat` is `none`:
+- don't emit the global `CustomLog` (Apache logged the literal string `none`);
+- skip the per-vhost access/error logs, which `logPerVirtualHost` (default `true`) still wrote, unrotated.
 
-### Describe the bug
+Tested with a NixOS VM test (aarch64-linux VMs on an aarch64-darwin host). [Test + module files](https://gist.github.com/thejesh23/b1a3f9ee4bb6026242c0f94d4d501f38), run with `nix-build test.nix`.
 
-The DuckDNS update script calls `curl -k`, so the account token is sent without verifying the server certificate and can be captured by anyone who can intercept the connection.
+| `logFormat = "none"` | before | after |
+|---|---|---|
+| `logPerVirtualHost = false` | `none` per request in `access.log` | no access log |
+| `logPerVirtualHost = true` | normal per-vhost access log | no access log |
 
-### Steps to reproduce
+With `logFormat = "common"`, access logging still works after the change.
 
-1. See the `curl` call in `nixos/modules/services/misc/duckdns.nix`.
+The change and the test were prepared with Claude Code (claude-opus-5-5) and reviewed by me.
 
-### Expected behaviour
+## Things done
 
-TLS certificates are verified. NixOS ships a CA bundle at the path curl uses by default, so `-k` isn't needed.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Notify maintainers
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@notthebee
-
-### Additional context
-
-Found by reading the module on master (3da79ecf); not reproduced on a NixOS host. Investigated with AI assistance (Claude Code, claude-opus-5-5) and reviewed by me.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a duplicate of an existing issue.
-- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
-- [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584693
+GitHub: https://github.com/NixOS/nixpkgs/pull/584694
+base-commit: bd3a5ec55c5deca9b4f6b5bd1c41f8afe4adde3e
