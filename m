@@ -1,25 +1,62 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qBittorrent: add configFile option
-Date: Sat, 07 Nov 2026 18:12:26 +0000
-Message-ID: <545150.rc4503157811@nixpkgs.nixlore.dev>
-In-Reply-To: <545150.rc4337271827@nixpkgs.nixlore.dev>
-References: <545150@nixpkgs.nixlore.dev> <545150.rc4337271827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
+Date: Sat, 07 Nov 2026 18:29:20 +0000
+Message-ID: <545397.c6711349610@nixpkgs.nixlore.dev>
+In-Reply-To: <545397@nixpkgs.nixlore.dev>
+References: <545397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545150#discussion_r4503157811
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6711349610
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
-> @@ -170,16 +186,20 @@ in
->            "nss-lookup.target"
->          ];
->          wantedBy = [ "multi-user.target" ];
-> -        restartTriggers = optionals (cfg.serverConfig != { }) [ configFile ];
-> +        restartTriggers =
-> +          optionals (cfg.serverConfig != { }) [ generatedConfigFile ]
-> +          ++ optionals (cfg.configFile != null) [ cfg.configFile ];
+## `nixpkgs-review` result
 
-Yeah, this doesn't work. I am fin with just merging as is and have people deal with it. If someone has a suggestion please patch it in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545397 --checkout commit`
+Commit: `d310033ed0fd2db00e02cb67b9593df20a7fd964`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- snowflake-cli
+
+  ✅ 8 packages built:
+
+- python313Packages.snowflake-connector-python
+- python313Packages.dbt-snowflake
+- python313Packages.snowflake-core
+- python314Packages.snowflake-connector-python
+- python313Packages.snowflake-sqlalchemy
+- python314Packages.snowflake-core
+- python314Packages.snowflake-sqlalchemy
+- python314Packages.dbt-snowflake
+
+---
+
+snowflake-cli
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built snowflake_cli-3.13.1-py3-none-any.whl
+Finished creating a wheel...
+/nix/var/nix/builds/nix-36870-110439508/source/dist /nix/var/nix/builds/nix-36870-110439508/source
+Unpacking to: unpacked/snowflake_cli-3.13.1...OK
+Repacking wheel as ./snowflake_cli-3.13.1-py3-none-any.whl...OK
+/nix/var/nix/builds/nix-36870-110439508/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for snowflake_cli-3.13.1-py3-none-any.whl
+  - click not installed</pre>
