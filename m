@@ -1,21 +1,33 @@
 From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: backport loaddefs-gen fixes
-Date: Sat, 07 Nov 2026 11:54:58 +0000
-Message-ID: <583977.rc4501595656@nixpkgs.nixlore.dev>
-In-Reply-To: <583977.rc4501095763@nixpkgs.nixlore.dev>
-References: <583977@nixpkgs.nixlore.dev> <583977.rc4501095763@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 12:05:52 +0000
+Message-ID: <583977.c6706717799@nixpkgs.nixlore.dev>
+In-Reply-To: <583977@nixpkgs.nixlore.dev>
+References: <583977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#discussion_r4501595656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#issuecomment-6706717799
 X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> please rebase it onto nixpkgs-unstable
 
-The mirror's not completely insecure as long as I get the commit IDs from upstream (which I did)... but I haven't kept up with how secure Git / GitHub are against SHA1 collisions, if a better mirror is available we might as well use it, and using the less secure mirror here would set a bad example.
+Ugh, missed that bit in CONTRIBUTING (which I swear I read, but I don't re-read it on each PR and apparently can't keep all of it in my head).
 
-@jian-lin do you want me to send a separate PR that switches the existing patches to  https://github.com/emacsmirror/emacs, or is Savannah good enough (noting "normal" users will never hit it, cache.nixos.org will cache the downloaded patch... I recently tried bootstrapping nixpkgs with substituters disabled and found out the hard way how useful cache.nixos.org caching sources is)?
+>  It is interesting to read your debugging process
 
-(I'll close this PR, and in either case I don't think it makes sense to fetch some patches from Savannah and others from GitHub: let's not switch just new patches.)
+Hah: I have a habit of using bug trackers as note-keeping applications, any semblance of a "process" is accidental :) 
+
+> Note that typst-ts-mode has worked around this issue by manually expanding the define-compilation-mode macro
+
+Well spotted... (I searched their bug tracker but stopped after I'd found the open issue I mentioned, should've kept looking through closed issues / PRs)
+
+> I slightly prefer not backporting these fixes in Nixpkgs
+
+I see where you're coming from, especially since upstream considered the change too risky to backport: unfortunately packages like typst-ts-mode will then probably have to work around this anyway to work with non-nixpkgs Emacs 31. (And so far I'm not aware of another package being broken by this.)
+
+(As far as I can tell this did work in older Emacs, see [my comment here](https://codeberg.org/meow_king/typst-ts-mode/issues/103#issuecomment-27372426), so it's all a bit unfortunate)
+
+I'll close this PR (but may revisit hacking around this in melpa2nix if I stumble across another broken package... that did seem to work, but it's ugly enough I don't want to go down that path if it's no longer necessary.)
