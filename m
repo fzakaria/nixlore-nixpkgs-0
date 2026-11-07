@@ -1,22 +1,27 @@
-From: "gabrielzschmitz" <gabrielzschmitz@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tomato-c: add gabrielzschmitz as maintainer
-Date: Sat, 07 Nov 2026 20:04:47 +0000
-Message-ID: <584666.c6712368330@nixpkgs.nixlore.dev>
-In-Reply-To: <584666@nixpkgs.nixlore.dev>
-References: <584666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt6: fix QtCore import with Qt 6.12 on Darwin
+Date: Sat, 07 Nov 2026 20:05:57 +0000
+Message-ID: <584657.c6712380949@nixpkgs.nixlore.dev>
+In-Reply-To: <584657@nixpkgs.nixlore.dev>
+References: <584657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584666#issuecomment-6712368330
-X-GitHub-Login: gabrielzschmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584657#issuecomment-6712380949
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context, this PR was previously discussed in:
+## `nixpkgs-review` result
 
-- https://github.com/NixOS/nixpkgs/pull/583702
-- https://github.com/NixOS/nixpkgs/pull/547225
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As requested by @smancill, I'm mentioning him here.
+Command: `nixpkgs-review pr 584657 --package python3Packages.pyqt6`
+Commit: `90b113326f867718e5bc75ca2474b8bfc8a5d131`
 
-Also, a special thanks to @3JlOy-PYCCKUi for maintaining the package on their own until now!
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- python3Packages.pyqt6
