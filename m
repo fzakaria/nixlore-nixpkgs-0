@@ -1,52 +1,24 @@
-From: "Pui Yong Qing" <puiyongqing@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bilibili-tui: fix build & enable __structuredAttrs
-Date: Sat, 07 Nov 2026 16:46:15 +0000
-Message-ID: <584568.patch.7d0575bbce4a@nixpkgs.nixlore.dev>
-In-Reply-To: <584568@nixpkgs.nixlore.dev>
-References: <584568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sngrep: 1.8.4 -> 1.9.0
+Date: Sat, 07 Nov 2026 16:46:41 +0000
+Message-ID: <584569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584568/commits/7d0575bbce4aa060127b6c1b77cd0e7e7927a992
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bilibili-tui/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #583740.
 
-diff --git a/pkgs/by-name/bi/bilibili-tui/package.nix b/pkgs/by-name/bi/bilibili-tui/package.nix
-index 1442cbbff5cb..0be4d171fa8e 100644
---- a/pkgs/by-name/bi/bilibili-tui/package.nix
-+++ b/pkgs/by-name/bi/bilibili-tui/package.nix
-@@ -6,6 +6,7 @@
-   stdenv,
-   pkg-config,
-   makeBinaryWrapper,
-+  aws-lc,
-   openssl,
-   cacert,
-   mpv-unwrapped,
-@@ -16,6 +17,7 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bilibili-tui";
-   version = "1.0.14";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "MareDevi";
-@@ -28,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
--  ]
--  ++ lib.optional (!stdenv.hostPlatform.isDarwin) pkg-config;
-+    pkg-config
-+  ];
- 
--  buildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) openssl;
-+  buildInputs = [ aws-lc ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) openssl;
- 
-   env.OPENSSL_NO_VENDOR = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584569
+base-commit: eaacde607cc319d3a8f362734ff189244c28a7d0
