@@ -1,19 +1,31 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: fix segfault on startup with patchelf 0.19
-Date: Sat, 07 Nov 2026 13:01:04 +0000
-Message-ID: <584391.c6707269425@nixpkgs.nixlore.dev>
-In-Reply-To: <584391@nixpkgs.nixlore.dev>
-References: <584391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-pihole-exporter: 1.3.0 -> 1.3.1
+Date: Sat, 07 Nov 2026 13:02:31 +0000
+Message-ID: <584395.r5812349841@nixpkgs.nixlore.dev>
+In-Reply-To: <584395@nixpkgs.nixlore.dev>
+References: <584395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584391#issuecomment-6707269425
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584395#pullrequestreview-5812349841
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for this! I wanna be a bit careful before we get this merged because I recall at one point the patchelf update had been reverted/was going to be for the short term because of some issues.
-> 
-> I can't seem to find the note I'm thinking of, do you happen to know the status of that?
+Approved.
 
-Maybe we could gate this by patchelf version?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584395`
+Commit: `698693b1a48a4eae7f632ad687895c7c27747674`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- prometheus-pihole-exporter
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
