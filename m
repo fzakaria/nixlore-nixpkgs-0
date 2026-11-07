@@ -1,47 +1,42 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rayburst: add missing system lib
-Date: Sat, 07 Nov 2026 09:33:37 +0000
-Message-ID: <584351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rayburst: add missing system lib
+Date: Sat, 07 Nov 2026 09:33:38 +0000
+Message-ID: <584351.patch.8b45aae9a003@nixpkgs.nixlore.dev>
+In-Reply-To: <584351@nixpkgs.nixlore.dev>
+References: <584351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584351/commits/8b45aae9a0034252261c8d393ffe5aa3344527fd
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584351
-base-commit: 4682cf51dd6dfe1ef79a4dddbc8b1b83f9f6d289
+ pkgs/by-name/ra/rayburst/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ra/rayburst/package.nix b/pkgs/by-name/ra/rayburst/package.nix
+index 49cb5938f03b..a45e8e07de25 100644
+--- a/pkgs/by-name/ra/rayburst/package.nix
++++ b/pkgs/by-name/ra/rayburst/package.nix
+@@ -16,6 +16,7 @@
+   openssl,
+   webkitgtk_4_1,
+   libayatana-appindicator,
++  sqlite,
+   actool,
+   wrapGAppsHook4,
+   desktop-file-utils,
+@@ -69,7 +70,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # we don't want to wrap aria2c
+   dontWrapGApps = true;
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     glib-networking
+     openssl
+     webkitgtk_4_1
