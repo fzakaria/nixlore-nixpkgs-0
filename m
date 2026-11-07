@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-float: 8.3.2 -> 8.3.3
-Date: Fri, 06 Nov 2026 21:38:17 +0000
-Message-ID: <581503.merged.1794001097@nixpkgs.nixlore.dev>
-In-Reply-To: <581503@nixpkgs.nixlore.dev>
-References: <581503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.44.2 -> 0.44.11
+Date: Sat, 07 Nov 2026 23:55:35 +0000
+Message-ID: <581482.merged.1794095735@nixpkgs.nixlore.dev>
+In-Reply-To: <581482@nixpkgs.nixlore.dev>
+References: <581482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581503
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581482
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68791d23279fe9ec6221776538f21dc24f823f16.
+Merged into master as 0f3092595d2dcd7ae4ee22ef9fbc87540d8f8230.
