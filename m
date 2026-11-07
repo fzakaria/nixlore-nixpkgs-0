@@ -1,15 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "Chaddai" <Chaddai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] reposilite: 3.6.4 -> 3.6.6
-Date: Sat, 07 Nov 2026 21:33:42 +0000
-Message-ID: <584679.c6713299009@nixpkgs.nixlore.dev>
-In-Reply-To: <584679@nixpkgs.nixlore.dev>
-References: <584679@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: keepassxc
+Date: Sat, 07 Nov 2026 21:36:12 +0000
+Message-ID: <584700.c6713324173@nixpkgs.nixlore.dev>
+In-Reply-To: <584700@nixpkgs.nixlore.dev>
+References: <584700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584679#issuecomment-6713299009
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584700#issuecomment-6713324173
+X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Sorry, this did not surface when I searched for issue with Keepassxc (or as possible duplicate in the creation process)??
