@@ -1,27 +1,15 @@
-From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastchess: 1.8.2-alpha -> 1.8.3-alpha
-Date: Sat, 07 Nov 2026 19:19:08 +0000
-Message-ID: <584649.c6711884418@nixpkgs.nixlore.dev>
-In-Reply-To: <584649@nixpkgs.nixlore.dev>
-References: <584649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.32.1 -> 3.32.2
+Date: Sat, 07 Nov 2026 19:19:30 +0000
+Message-ID: <584644.merged.1794079170@nixpkgs.nixlore.dev>
+In-Reply-To: <584644@nixpkgs.nixlore.dev>
+References: <584644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584649#issuecomment-6711884418
-X-GitHub-Login: Zirconium419122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584644
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584649`
-Commit: `59f32661cbbb307bb85023910da35183ee977e4e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fastchess
+Merged into release-26.05 as accaf9284c9a550729272efc7aa3b3853131e9d4.
