@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.humanize: remove dependency on pytest-benchmark to reduce closure size
-Date: Sat, 07 Nov 2026 02:25:38 +0000
-Message-ID: <584239.closed.1794018338@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 02:25:40 +0000
+Message-ID: <584239.reopened.1794018340@nixpkgs.nixlore.dev>
 In-Reply-To: <584239@nixpkgs.nixlore.dev>
 References: <584239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
