@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshified: 1.2.8 -> 1.2.9
-Date: Sat, 07 Nov 2026 09:33:56 +0000
-Message-ID: <584134.merged.1794044036@nixpkgs.nixlore.dev>
-In-Reply-To: <584134@nixpkgs.nixlore.dev>
-References: <584134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nvtx: 3.6.0 -> 3.7.0
+Date: Sat, 07 Nov 2026 09:52:49 +0000
+Message-ID: <584138.r5811426521@nixpkgs.nixlore.dev>
+In-Reply-To: <584138@nixpkgs.nixlore.dev>
+References: <584138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584134
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584138#pullrequestreview-5811426521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57fddfd29b17f02aa9a2f7a819497cafa611a705.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
