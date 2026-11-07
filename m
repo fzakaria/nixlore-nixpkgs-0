@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
-Date: Sat, 07 Nov 2026 18:29:20 +0000
-Message-ID: <545397.c6711349610@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 18:32:42 +0000
+Message-ID: <545397.c6711385917@nixpkgs.nixlore.dev>
 In-Reply-To: <545397@nixpkgs.nixlore.dev>
 References: <545397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6711349610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545397#issuecomment-6711385917
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 545397 --checkout commit`
+Command: `nixpkgs-review pr 545397`
 Commit: `d310033ed0fd2db00e02cb67b9593df20a7fd964`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   ❌ 1 package failed to build:
 
@@ -28,14 +28,14 @@ Commit: `d310033ed0fd2db00e02cb67b9593df20a7fd964`
 
   ✅ 8 packages built:
 
-- python313Packages.snowflake-connector-python
 - python313Packages.dbt-snowflake
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-sqlalchemy
 - python313Packages.snowflake-core
 - python314Packages.snowflake-connector-python
-- python313Packages.snowflake-sqlalchemy
-- python314Packages.snowflake-core
-- python314Packages.snowflake-sqlalchemy
 - python314Packages.dbt-snowflake
+- python314Packages.snowflake-sqlalchemy
+- python314Packages.snowflake-core
 
 ---
 
@@ -50,10 +50,10 @@ pypa build flags: --no-isolation --outdir dist/ --wheel
 * Building wheel...
 Successfully built snowflake_cli-3.13.1-py3-none-any.whl
 Finished creating a wheel...
-/nix/var/nix/builds/nix-36870-110439508/source/dist /nix/var/nix/builds/nix-36870-110439508/source
+/build/source/dist /build/source
 Unpacking to: unpacked/snowflake_cli-3.13.1...OK
 Repacking wheel as ./snowflake_cli-3.13.1-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-36870-110439508/source
+/build/source
 Finished executing pypaBuildPhase
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
