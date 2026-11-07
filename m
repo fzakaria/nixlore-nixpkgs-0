@@ -1,52 +1,54 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] aws-lc: clean up passthru.tests
-Date: Sat, 07 Nov 2026 14:11:17 +0000
-Message-ID: <584503.patch.22baaf53be63@nixpkgs.nixlore.dev>
-In-Reply-To: <584503@nixpkgs.nixlore.dev>
-References: <584503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.318 -> 2.1.319
+Date: Sat, 07 Nov 2026 14:11:56 +0000
+Message-ID: <584504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584503/commits/22baaf53be63866e3885971f61b31081a1b0c45e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584504
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-lc/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index d806aeeceac9..61430cf24e3d 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -8,6 +8,7 @@
-   go,
-   perl,
-   rust-bindgen,
-+  versionCheckHook,
-   testers,
-   nix-update-script,
-   aws-lc,
-@@ -125,16 +126,14 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput share/rust "$dev"
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    tests = {
--      version = testers.testVersion {
--        package = finalAttrs.finalPackage;
--        command = "aws-lc-bssl version";
--      };
--      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--    };
-+    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-     updateScript = nix-update-script { };
-   };
- 
+Bumps claude-code and the VS Code extension in lockstep to 2.1.319 (supersedes the CLI-only #584490).
+closes https://github.com/NixOS/nixpkgs/pull/584490
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584504
+base-commit: 57e6e4f760944b1f4dee80ab446426a3120f10fb
