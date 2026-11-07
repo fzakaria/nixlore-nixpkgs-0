@@ -1,66 +1,89 @@
-From: "rohan879" <rohan879@users.noreply.github.com>
+From: "rohan879" <rohanshah120603@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] herdr-core: 0.1.15 -> 0.1.18, herdr-desktop: 0.1.10 -> 0.1.13
-Date: Sat, 07 Nov 2026 19:13:50 +0000
-Message-ID: <584646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] herdr-core: 0.1.15 -> 0.1.18
+Date: Sat, 07 Nov 2026 19:13:51 +0000
+Message-ID: <584646.patch.3f308847fa55@nixpkgs.nixlore.dev>
+In-Reply-To: <584646@nixpkgs.nixlore.dev>
+References: <584646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584646/commits/3f308847fa55416453d61b8fe0d25aad9fe9f3c8
 X-GitHub-Login: rohan879
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates herdr-core and herdr-desktop together. Upstream releases them as a pair, and the app runs the core from the herdr-core package.
+Changelog: https://github.com/herdrdev/herdr-core/blob/v0.1.18/CHANGELOG.md
 
-Changelogs:
-- https://github.com/herdrdev/herdr-core/blob/v0.1.18/CHANGELOG.md
-- https://github.com/herdrdev/herdr-app/blob/v0.1.13/CHANGELOG.md
-
-herdr-desktop fails to build on master right now. Since #537108, cargoSetupHook makes zstd-sys link the system zstd, which the package did not provide. The second commit adds pkg-config and zstd, like the other "fix build with system libs" commits. With it, 0.1.10 builds and passes its tests again.
-
-The r-ryantm attempts failed on test failures in the sandbox. The tests in these releases expect /var/tmp, /bin/bash, /bin/test, curl, git, jq, openssl and fonts, so the bumps point them at store paths and $TMPDIR and add check inputs. Four more desktop tests are skipped, each with its reason in a comment: three find-bar tests read element bounds that only debug builds record, and one needs /usr/bin and a /bin/sh that is not BusyBox.
-
-Only x86_64-linux was built. Both packages already skip their tests on Darwin, and the Darwin-only patches still match the new sources, but Darwin is untested. I have been using both versions on NixOS through an overlay since this morning.
+Upstream renamed the line in machines.rs that the release-build patch
+replaces, so the patch now targets the new line. The tests in this
+release write to /var/tmp in two more files, need curl for an installer
+test, and run the macOS release scripts, which call jq and openssl.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-nixpkgs-review result (x86_64-linux, commit a2008e937ced)
-✅ 2 packages built:
-- herdr-core
-- herdr-desktop
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584646
-base-commit: 8d102d0206782452639df4eecb6dcbb6d0deb0f4
+ pkgs/by-name/he/herdr-core/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
+index 64fb26736561..569bb8d353dd 100644
+--- a/pkgs/by-name/he/herdr-core/package.nix
++++ b/pkgs/by-name/he/herdr-core/package.nix
+@@ -14,14 +14,16 @@
+   gnused,
+   gnutar,
+   gzip,
++  jq,
+   libarchive,
++  openssl,
+   python3,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "herdr-core";
+-  version = "0.1.15";
++  version = "0.1.18";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "herdr-core";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-v0BFg3FEBkaf8DDIEFCj5GAuiFnNmW2r2vaBa+csWyo=";
++    hash = "sha256-MSq0Tzlv0/aOQvuXkeuVuGx3vpUauxI1YAeLpKy7WG4=";
+   };
+ 
+-  cargoHash = "sha256-vd9qS9g9Fx49hadRlXq1y4OnVo+btZdAvynxk8nbC4c=";
++  cargoHash = "sha256-d3dTX5qvikpkIABz0ecDjPu1pA0LsSmPu5j4Oum6R3c=";
+ 
+   # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
+   # Zig reads its root certificates from the system keychains, which the
+@@ -118,10 +120,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # lacks those exact store paths. Every machine gets this version's
+       # statically linked release build instead, as other CPUs already do.
+       substituteInPlace crates/herdr-core/src/machines.rs \
+-        --replace-fail 'let exe = if there == here {' 'let exe = if false {'
++        --replace-fail 'let bin = if there == here && (' 'let bin = if false && ('
+ 
+       # The tests use /var/tmp, which the sandbox lacks.
+-      for f in crates/herdr-core/{src/platform/systemd.rs,src/remote/tests.rs,src/runtime/tests.rs,tests/common/mod.rs,tests/m1.rs}; do
++      for f in crates/herdr-core/{src/platform/systemd.rs,src/remote/tests.rs,src/runtime/tests.rs,src/viewers/tests.rs,tests/common/mod.rs,tests/m1.rs,tests/macos_distribution.rs}; do
+         substituteInPlace "$f" --replace-fail /var/tmp "$TMPDIR"
+       done
+ 
+@@ -148,8 +150,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   nativeCheckInputs = [
++    # One installer test runs install.sh with the build's PATH.
++    curl
+     git
+     python3
++    # tests/macos_distribution.rs runs the macOS release scripts against
++    # stub tools; the scripts also call these.
++    jq
++    openssl
+   ];
+ 
+   # The Darwin sandbox blocks what several tests need, such as localhost
