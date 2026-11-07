@@ -1,48 +1,56 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-sdk-crypto-nodejs: fix build with system libs
-Date: Sat, 07 Nov 2026 05:39:52 +0000
-Message-ID: <584291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-sdk-crypto-nodejs: fix build with system libs
+Date: Sat, 07 Nov 2026 05:39:53 +0000
+Message-ID: <584291.patch.bc978bc15a8c@nixpkgs.nixlore.dev>
+In-Reply-To: <584291@nixpkgs.nixlore.dev>
+References: <584291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584291/commits/bc978bc15a8c479ee39dbddd8eeb58dadf99d6dd
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584291
-base-commit: 80f7f198c1ef82d912a744ad31f21b2e4e39dd1d
+ pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+index 593fa9eafa67..983bc5683a82 100644
+--- a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
++++ b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+@@ -8,6 +8,8 @@
+   napi-rs-cli,
+   nodejs,
+   libiconv,
++  pkg-config,
++  sqlite,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-rust-sdk-crypto-nodejs";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-itTtLOLkqhcEQDmeVbYVokbTZw0xxdEi4BblIzY0iVY=";
+   };
+ 
+@@ -32,9 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
+     rustc
+     napi-rs-cli
+     nodejs
++    pkg-config
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+   buildPhase = ''
+     runHook preBuild
