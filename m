@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.10.7 -> 2026.11.0
-Date: Sat, 07 Nov 2026 07:13:06 +0000
-Message-ID: <583931.c6703783419@nixpkgs.nixlore.dev>
-In-Reply-To: <583931@nixpkgs.nixlore.dev>
-References: <583931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-channel: 0.4.1 -> 0.5.2
+Date: Sat, 07 Nov 2026 07:18:13 +0000
+Message-ID: <583946.c6703830258@nixpkgs.nixlore.dev>
+In-Reply-To: <583946@nixpkgs.nixlore.dev>
+References: <583946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583931#issuecomment-6703783419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583946#issuecomment-6703830258
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
 
-Command: `nixpkgs-review pr 583931`
-Commit: [`89aa55863b4847bd5d1b979b9c9c67c8a57e1899`](https://github.com/NixOS/nixpkgs/commit/89aa55863b4847bd5d1b979b9c9c67c8a57e1899) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89aa55863b4847bd5d1b979b9c9c67c8a57e1899..pull/583931/head))
-Merge: [`9b9cf566a1f427229ec1807a4696ece6aba18291`](https://github.com/NixOS/nixpkgs/commit/9b9cf566a1f427229ec1807a4696ece6aba18291)
+Command: `nixpkgs-review pr 583946`
+Commit: [`f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9`](https://github.com/NixOS/nixpkgs/commit/f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9..pull/583946/head))
+Merge: [`bec15e16a78d05132259568b62d331260e73ef65`](https://github.com/NixOS/nixpkgs/commit/bec15e16a78d05132259568b62d331260e73ef65)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42350189278/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42350124344/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/x05zc0f88wgflrps2ppw182gqrsga5mv-python3.14-marq24-tibber_local-2026.11.0
+  /nix/store/2yp11hnf20xsjxp1jmkv280gypjkrwnd-river-channel-0.5.2 \
+  /nix/store/mq76fi9ffhwkp2awh72hlh7l4pn6ps5h-rhine-0.4.1
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +43,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vmjgx6yhr83k9ym323rlwrqk665ks9q8-python3.14-marq24-tibber_local-2026.11.0
+  /nix/store/7a7vzd02hb2cr58qll9k7cc33d3fpp8w-rhine-0.4.1 \
+  /nix/store/8i9wvkqls4wq5mp95zyyn9jyqmsljigk-river-channel-0.5.2
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-custom-components.tibber_local
+- river-channel
+- rhine
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-custom-components.tibber_local
+- river-channel
+- rhine
