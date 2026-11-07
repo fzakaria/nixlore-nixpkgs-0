@@ -1,31 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/90] ebtables: unconditionalize patch
-Date: Sat, 07 Nov 2026 22:41:35 +0000
-Message-ID: <584726.patch.7976810e4521@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/90] qt6.{qtModule,qtbase}: enable structuredAttrs
+Date: Sat, 07 Nov 2026 22:41:36 +0000
+Message-ID: <584726.patch.6d30ce0c4dea@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/7976810e45213102e4bd9d8e72efc460f9d266e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/6d30ce0c4deaf76c686bdebbccb967c0d2eaf9ee
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eb/ebtables/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/qt-6/modules/qtbase/default.nix | 2 ++
+ pkgs/development/libraries/qt-6/qtModule.nix               | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/eb/ebtables/package.nix b/pkgs/by-name/eb/ebtables/package.nix
-index c682fc37b5ba..ff7cd35c231e 100644
---- a/pkgs/by-name/eb/ebtables/package.nix
-+++ b/pkgs/by-name/eb/ebtables/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 99c435cd0943..9531036b0881 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -374,6 +374,8 @@ stdenv.mkDerivation {
+     inherit qtPluginPrefix qtQmlPrefix;
    };
  
-   # Fix build with linux-headers 7.3
--  patches = lib.optionals stdenv.hostPlatform.isAarch64 [
-+  patches = [
-     (fetchpatch {
-       url = "https://lore.kernel.org/netfilter-devel/CAD04=wrZafKknWixGGRZWtYD_ydfdL4Uk39s_RkwZ6WUEVATKg@mail.gmail.com/2-0001-include-drop-bundled-copy-of-linux-types.h.patch";
-       hash = "sha256-bEOXZTK557fVfRDrgd0RZX2N3XJxJG78S/MnvdG0UqY=";
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.qt.io/";
+     description = "Cross-platform application framework for C++";
+diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+index fe2257159dd7..ccc847be188f 100644
+--- a/pkgs/development/libraries/qt-6/qtModule.nix
++++ b/pkgs/development/libraries/qt-6/qtModule.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation (
+     separateDebugInfo = args.separateDebugInfo or true;
+ 
+     dontWrapQtApps = args.dontWrapQtApps or true;
++
++    __structuredAttrs = true;
+   }
+ )
+ // {
