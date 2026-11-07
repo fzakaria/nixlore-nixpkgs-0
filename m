@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.zstandard:_0.17.0_=E2=86=92_0.17.?= =?utf-8?q?1?=
-Date: Fri, 06 Nov 2026 11:00:44 +0000
-Message-ID: <580716.merged.1793962844@nixpkgs.nixlore.dev>
-In-Reply-To: <580716@nixpkgs.nixlore.dev>
-References: <580716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
+Date: Sat, 07 Nov 2026 14:47:06 +0000
+Message-ID: <580697.rc4502241624@nixpkgs.nixlore.dev>
+In-Reply-To: <580697.rc4432272170@nixpkgs.nixlore.dev>
+References: <580697@nixpkgs.nixlore.dev> <580697.rc4432272170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580716
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502241624
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b412117e2869af6cd48adb8cf0ca61a9aaacc46.
+> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
+> @@ -7,37 +7,57 @@
+> [...]
+> +    ];
+> +
+> +  dotnet-runtime =
+> +    with dotnetCorePackages;
+> +    combinePackages [
+> +      runtime_10_0
+> +      runtime_11_0
+> +    ];
+
+This resolves my concern. Very dumb that it requires both.
