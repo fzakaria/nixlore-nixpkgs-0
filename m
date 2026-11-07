@@ -1,57 +1,15 @@
-From: "Moraxyc" <i@qaq.li>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hentai-at-home: 1.6.5 -> 1.6.6
-Date: Sat, 07 Nov 2026 08:58:59 +0000
-Message-ID: <584339.patch.15191bd2085e@nixpkgs.nixlore.dev>
-In-Reply-To: <584339@nixpkgs.nixlore.dev>
-References: <584339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-11-07
+Date: Sat, 07 Nov 2026 08:59:01 +0000
+Message-ID: <584329.merged.1794041941@nixpkgs.nixlore.dev>
+In-Reply-To: <584329@nixpkgs.nixlore.dev>
+References: <584329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584339/commits/15191bd2085ec0bdf28731874f48aa9c554a7b25
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584329
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://forums.e-hentai.org/index.php?showtopic=234458
----
- pkgs/by-name/he/hentai-at-home/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/he/hentai-at-home/package.nix b/pkgs/by-name/he/hentai-at-home/package.nix
-index 7dfb5ac2f0db..aa30174377ac 100644
---- a/pkgs/by-name/he/hentai-at-home/package.nix
-+++ b/pkgs/by-name/he/hentai-at-home/package.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
-   stdenvNoCC,
--  fetchzip,
-+  fetchurl,
-+  unzip,
-   jdk_headless,
-   makeWrapper,
-   buildPackages,
-@@ -9,15 +10,18 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "hentai-at-home";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
--  src = fetchzip {
--    url = "https://repo.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
--    hash = "sha512-oKyvzHZTPwSTcjsNOQ0LIl6rV+b7JDnuWbYKFogWWkyKcR/xDcNPNhUrKv8QLH6a1AQ2T8DYkxcJYnjhgsaovA==";
--    stripRoot = false;
-+  src = fetchurl {
-+    url = "https://upld.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
-+    # sha256 from upstream: https://e-hentai.org/hentaiathome.php
-+    hash = "sha256-WyfjAC4d6OHTaKKU0koLac89wcvJchxlySt1DmUoGoc=";
-   };
- 
-+  sourceRoot = ".";
-+
-   nativeBuildInputs = [
-+    unzip
-     jdk_headless
-     makeWrapper
-   ];
+Merged into master as e8050d5840bc920ed03a0db97aafd743ab84c9f4.
