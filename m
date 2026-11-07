@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuple: install shell completions on Linux
-Date: Sat, 07 Nov 2026 19:16:20 +0000
-Message-ID: <584645.c6711854866@nixpkgs.nixlore.dev>
-In-Reply-To: <584645@nixpkgs.nixlore.dev>
-References: <584645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastchess: 1.8.2-alpha -> 1.8.3-alpha
+Date: Sat, 07 Nov 2026 19:19:08 +0000
+Message-ID: <584649.c6711884418@nixpkgs.nixlore.dev>
+In-Reply-To: <584649@nixpkgs.nixlore.dev>
+References: <584649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584645#issuecomment-6711854866
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584649#issuecomment-6711884418
+X-GitHub-Login: Zirconium419122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7929
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584649`
+Commit: `59f32661cbbb307bb85023910da35183ee977e4e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fastchess
