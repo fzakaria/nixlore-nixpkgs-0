@@ -1,25 +1,17 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iso4217parse: 0.6.2-unstable-2026-09-08 -> 0.6.2
-Date: Sat, 07 Nov 2026 12:42:26 +0000
-Message-ID: <584220.c6707083225@nixpkgs.nixlore.dev>
-In-Reply-To: <584220@nixpkgs.nixlore.dev>
-References: <584220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] throne: 1.3.2 -> 1.4.1; thronectl: init at 0.4.0
+Date: Sat, 07 Nov 2026 12:56:24 +0000
+Message-ID: <584212.c6707221900@nixpkgs.nixlore.dev>
+In-Reply-To: <584212@nixpkgs.nixlore.dev>
+References: <584212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584220#issuecomment-6707083225
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584212#issuecomment-6707221900
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect that while this isn't following a tagged release, we need
-
-```
-passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
-```
-
-Also the changelog link is wrong, should be https://github.com/tammoippen/iso4217parse/releases/tag/v0.6.2
-
-So I'm inclined not to bother merging this
+Since we're close to release of stable-26.11, breaking changes are currently restricted.
+Are there any changes that would be considered breaking?
+If yes, are they major enough so that people would be annoyed by it if we included it in the next stable?
