@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.24.0 -> 1.27.1
-Date: Sat, 07 Nov 2026 11:32:46 +0000
-Message-ID: <580004.closed.1794051166@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 11:32:48 +0000
+Message-ID: <580004.reopened.1794051168@nixpkgs.nixlore.dev>
 In-Reply-To: <580004@nixpkgs.nixlore.dev>
 References: <580004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
