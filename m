@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obfs4: 0.9.0 -> 0.10.0
-Date: Sat, 07 Nov 2026 11:45:08 +0000
-Message-ID: <584359.merged.1794051908@nixpkgs.nixlore.dev>
-In-Reply-To: <584359@nixpkgs.nixlore.dev>
-References: <584359@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 26.11 - Zero Hydra Failures
+Date: Sat, 07 Nov 2026 11:59:26 +0000
+Message-ID: <584347.c6706654029@nixpkgs.nixlore.dev>
+In-Reply-To: <584347@nixpkgs.nixlore.dev>
+References: <584347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584359
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584347#issuecomment-6706654029
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645d106689d96783ef6fdcd24e570db72da5532d.
+We nave two new tools this cycle! 
+- https://maintainermode.org/zhf
+- https://nixkeeper.com/?view=attention&filter=builds
